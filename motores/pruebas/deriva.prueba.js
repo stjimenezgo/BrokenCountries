@@ -124,6 +124,82 @@ export function caso_calibracion_recaudo(impl = real) {
   cerca(pb, objetivo, 1e-4, 'balance primario logrado');
 }
 
+// ---------------------------------------------------------------- anclas del enganche real (createWorld({ anclas }))
+
+// Los valores de las tres anclas, en las unidades del enganche (fracciones; spread en fracción anual), contra las cifras de
+// docs/motores/M9-zoom-de-steven.md (tabla «Estado») y de datos/colombia_historico.json.
+export function caso_anclas_reales_valores(impl = real) {
+  const a = impl.leerAnclasReales();
+  const esperado = {
+    2010: { deuda: 0.386, pb: -0.0113, spread: 0.0172, rf: 0.0193, nota: 'BB+', inflacion: 0.0318, desempleo: 0.1198, aprobacion: 0.631, tasa_implicita: 0.0707 },
+    2014: { deuda: 0.402, pb: -0.0018, spread: 0.0196, rf: 0.0164, nota: 'BBB', inflacion: 0.0366, desempleo: 0.094, aprobacion: 0.435, tasa_implicita: 0.0555 },
+    2026: { deuda: 0.6445, pb: -0.0354, spread: 0.0198, rf: 0.0477, nota: 'BB+', inflacion: 0.051, desempleo: 0.0889 },
+  };
+  for (const [n, e] of Object.entries(esperado)) {
+    for (const [k, v] of Object.entries(e)) {
+      if (typeof v === 'string') afirma(a[n][k] === v, `${n}.${k}: ${a[n][k]} en vez de ${v}`);
+      else cerca(a[n][k], v, k === 'tasa_implicita' ? 5e-5 : 1e-9, `${n}.${k}`);
+    }
+  }
+  afirma(a['2026'].anio_dato === 2025 && a['2026'].anio === 2026, 'el ancla 2026 usa el último dato anual, el de 2025');
+  afirma(a['2026'].aprobacion === null && a['2026'].tasa_implicita === null, '2026 no tiene aprobación (la serie EAD termina en 2018) ni tasa implícita (M9: sin dato)');
+}
+
+// Lo que se le pasa a createWorld en cada peldaño de la escalera.
+export function caso_campos_del_enganche(impl = real) {
+  const a = impl.leerAnclasReales();
+  const campos = (n, nivel) => impl.camposAncla(a[n], nivel);
+  // cada peldaño suma campos al anterior y no quita ninguno
+  for (const n of Object.keys(a)) {
+    let antes = new Set();
+    for (const nivel of impl.NIVELES) {
+      const ahora = new Set(Object.keys(campos(n, nivel)));
+      for (const k of antes) afirma(ahora.has(k), `${n}: el peldaño «${nivel}» perdió el campo ${k}`);
+      antes = ahora;
+    }
+  }
+  const c10 = campos('2010', 'completa'), c26 = campos('2026', 'completa');
+  afirma(!('tasas_del_saldo' in c26) && !('aprobacion' in c26), '2026 deja en el neutro las tasas del saldo y la aprobación');
+  afirma(!('composicion_deuda' in c10) && !('deficit_suavizado' in c10) && !('informalidad_por_region' in c10), 'la composición, el déficit suavizado y la informalidad quedan en el neutro');
+  afirma(!('spread_previo' in campos('2010', 'fiscal')) && 'spread_previo' in campos('2010', 'spread') && !('tasa_mundial' in campos('2010', 'spread')), 'el spread entra en el peldaño «spread», no antes, y la tasa mundial después');
+  afirma('tasa_mundial' in campos('2010', 'mercado') && !('nota' in campos('2010', 'mercado')) && 'nota' in campos('2010', 'saldo') && !('inflacion' in campos('2010', 'saldo')), 'cada peldaño trae sus campos');
+  // el desempleo por región, ponderado por población, es el nacional del ancla, y conserva el perfil del año base
+  const pond = (c) => REGIONS.reduce((x, r) => x + r.pop * c.desempleo_por_region[r.id], 0) / REGIONS.reduce((x, r) => x + r.pop, 0);
+  cerca(pond(c10), 0.1198, 1e-12, 'desempleo nacional de 2010'); cerca(pond(c26), 0.0889, 1e-12, 'desempleo nacional de 2026');
+  cerca(c10.desempleo_por_region.pacifico / c10.desempleo_por_region.antioquia, 0.13 / 0.09, 1e-12, 'razón Pacífico/Antioquia del año base');
+  // tasas del saldo (regla de M9): i_fx = r* + s, i_mul = i_fx − 1 punto, y el promedio ponderado es la tasa implícita
+  const t = c10.tasas_del_saldo, wMul = P.multiShare, wFx = (1 - wMul) * P.fxShare, wDom = (1 - wMul) * (1 - P.fxShare);
+  cerca(t.iFx, 0.0193 + 0.0172, 1e-12, 'i_fx'); cerca(t.iMulti, t.iFx - 0.01, 1e-12, 'i_mul');
+  cerca(wDom * t.iDom + wFx * t.iFx + wMul * t.iMulti, a['2010'].tasa_implicita, 1e-12, 'promedio ponderado de las tasas del saldo');
+  // y createWorld los acepta todos (un nombre mal escrito lanza) y arranca en el dato
+  const h = createWorld({ seed: 1, anclas: c10 }).hist[0];
+  cerca(h.debtGDP, 0.386, 1e-9, 'deuda/PIB del primer registro'); cerca(h.u, 0.1198, 1e-9, 'desempleo del primer registro');
+  afirma(h.rating === 'BB+' && h.spread === 0.0172, `nota y spread del primer registro: ${h.rating}, ${h.spread}`);
+}
+
+// Con el enganche real el mundo arranca en el balance primario del dato (el neutro, en +0,65 %) y P y REGIONS no se tocan.
+export function caso_enganche_real_arranca_en_el_dato(impl = real) {
+  const P0 = JSON.stringify([P, REGIONS]);
+  const c26 = impl.camposAncla(impl.leerAnclasReales()['2026'], 'completa');
+  const r = impl.trayectoria(1000, { anclas: { ...c26, z_anc: -0.5 } }, 40);
+  cerca(r.pb1, -0.0354, 0.02, 'balance primario del primer trimestre (una semilla; el neutro da +0,7 %)');
+  afirma(r.tau !== null && r.tau >= 2 && r.tau <= 40, `desde 2026 debe haber default dentro de 40 trimestres (salió ${r.tau})`);
+  afirma(JSON.stringify([P, REGIONS]) === P0, 'el enganche real dejó rastro en P o REGIONS');
+  afirma(impl.trayectoria(1000, null, 1).pb1 > 0, 'el arranque por defecto tiene balance primario positivo');
+}
+
+// z_anc deja el spread medio del primer trimestre en el EMBIG del ancla (se recomputa aparte con las mismas semillas).
+export function caso_despeje_zanc(impl = real) {
+  const campos = impl.camposAncla(impl.leerAnclasReales()['2014'], 'mercado');
+  const z = impl.despejarZanc(campos, 0.0196, { semillas: 5, iteraciones: 18 });
+  afirma(Math.abs(z.z_anc) < 8, `z_anc fuera de la bisección: ${z.z_anc}`);
+  let s = 0;
+  for (let i = 1; i <= 5; i++) { const w = createWorld({ seed: i, anclas: { ...campos, z_anc: z.z_anc } }); step(w); s += w.hist[1].spread / 5; }
+  cerca(s, 0.0196, 5e-5, 'spread medio del primer trimestre con el z_anc despejado');
+  cerca(z.spread_logrado, s, 1e-12, 'spread que reporta el despeje');
+  afirma(Math.abs(z.z_anc) > 0.2, 'en 2014 el z_anc despejado no puede ser 0: sin él el spread arranca en ≈ 70-90 pb');
+}
+
 // ---------------------------------------------------------------- mutantes: cada uno rompe su prueba
 
 const waldZ164 = (k, n) => { const p = k / n, h = 1.64 * Math.sqrt((p * (1 - p)) / n); return { lo: p - h, hi: p + h }; };
@@ -146,12 +222,23 @@ export const mutantes = {
   caso_ancla_cambia_el_arranque: { ...real, conAncla: (cambios, fn) => real.conAncla({}, fn) },
   // devuelve el recaudo sin calibrar
   caso_calibracion_recaudo: { ...real, calibrarRecaudo: () => ({ targetRevenue: P.targetRevenue, pb_logrado: 0, error: 0, iteraciones: 0 }) },
+  // la deuda en puntos porcentuales (38,6) en vez de fracción (0,386)
+  caso_anclas_reales_valores: { ...real, leerAnclasReales: () => Object.fromEntries(Object.entries(real.leerAnclasReales()).map(([n, a]) => [n, { ...a, deuda: a.deuda * 100 }])) },
+  // el desempleo por región queda en el perfil del año base, sin mover al nacional del ancla
+  caso_campos_del_enganche: { ...real, camposAncla: (a, nivel) => { const c = real.camposAncla(a, nivel); if (c.desempleo_por_region) c.desempleo_por_region = Object.fromEntries(REGIONS.map((r) => [r.id, r.u0])); return c; } },
+  // ignora las anclas: arranca por defecto
+  caso_enganche_real_arranca_en_el_dato: { ...real, trayectoria: (seed, cfg, T) => real.trayectoria(seed, null, T) },
+  // no despeja: deja z_anc en 0
+  caso_despeje_zanc: { ...real, despejarZanc: () => ({ z_anc: 0, spread_logrado: 0, semillas: 0, iteraciones: 0 }) },
 };
 
 // ---------------------------------------------------------------- formato de tools/pruebas.js
 // Cada caso se corre con la implementación real y otra vez con su mutante: el mutante debe romper el caso con
 // la afirmación del propio caso, no con un error de programa (TypeError, ReferenceError), que no probaría nada.
-const casos = { caso_intervalos, caso_compuerta_limite_superior, caso_resumen_celda, caso_primer_default_censura, caso_diferencia_pareada, caso_ancla_restaura, caso_ancla_cambia_el_arranque, caso_calibracion_recaudo };
+const casos = {
+  caso_intervalos, caso_compuerta_limite_superior, caso_resumen_celda, caso_primer_default_censura, caso_diferencia_pareada, caso_ancla_restaura, caso_ancla_cambia_el_arranque, caso_calibracion_recaudo,
+  caso_anclas_reales_valores, caso_campos_del_enganche, caso_enganche_real_arranca_en_el_dato, caso_despeje_zanc,
+};
 const detecta = (n) => () => {
   try { casos[n](mutantes[n]); } catch (e) {
     if (e instanceof TypeError || e instanceof ReferenceError) throw new Error(`el mutante de ${n} revienta con un error de programa, no con la prueba: ${e.message}`);
