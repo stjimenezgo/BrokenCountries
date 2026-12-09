@@ -7,7 +7,7 @@
  "hallazgos": "Tres hallazgos de esta especificación (cálculos propios indicativos, hechos solo con la ventana de calibración 1970-2005): (1) la reacción fiscal de Bohn no se distingue de cero en Colombia (ρ_b = 0,002, e.e. 0,025, con la brecha del producto de un filtro unilateral; 0,009, e.e. 0,030, con el de dos lados), así que con un costo real de la deuda positivo la rama estimada no estabiliza la deuda y solo sirve para la historia anterior a la regla fiscal; (2) la identidad de la deuda deja un ajuste de flujos de +1,5 puntos del PIB al año, más que el aumento de la deuda, así que la valoración cambiaria tiene que ir aparte; (3) los canales con efecto medido no explican la caída de la PTF de los noventa, y su cuña se queda con toda la varianza: hoy M2 no pasaría su prueba de estructura en crecimiento.",
  "correccion": "Corregido el 5-dic-2026 con los hallazgos de tres verificadores independientes (matemática, evidencia, y choques y acople); la sección «Verificación», al final, dice qué se hizo con cada uno.",
  "convenciones": {
-  "notacion": "t es el año; las razones van en % del PIB salvo que se diga otra cosa; «obs» es lo observado y «cf» el contrafactual; w es una cuña. El tipo dice si la ecuación es una identidad contable, una dinámica (con parámetros), una observación (cómo se compara con los datos), una decisión o una regla. El peldaño es el de la escalera de la arquitectura (1 dato o contabilidad, 2 efecto medido en Colombia, 3 en otro país, 4 dinámica calibrada, 5 sin efecto medido). Una ecuación vale lo que su insumo más débil: el peldaño que lleva cada una es el de su insumo más débil con cifra, y entre paréntesis se nombran los términos de otro peldaño; los de peldaño 5 quedan fuera de las cifras, del Shapley y de las medidas robustas (`docs/CHOQUES-MOTOR.md` §5.1).",
+  "notacion": "t es el año; las razones van en % del PIB salvo que se diga otra cosa; «obs» es lo observado y «cf» el contrafactual; w es una cuña. El tipo dice si la ecuación es una identidad contable, una dinámica (con parámetros), una observación (cómo se compara con los datos), una decisión o una regla. El peldaño es el de la escalera de la arquitectura (1 dato o contabilidad, 2 efecto medido en Colombia, 3 en otro país, 4 dinámica calibrada, 5 sin efecto medido). Una ecuación vale lo que su insumo más débil: el peldaño que lleva cada una es el de su insumo más débil con cifra, y entre paréntesis se nombran los términos de otro peldaño; los de peldaño 5 quedan fuera de las cifras, del Shapley y de las medidas robustas (`docs/CHOQUES-MOTOR.md` §5.1). La marca «rec» en una entrada (por ejemplo V^rec) dice que llega por un enlace de conducta con el peso aleatorio de M2.28: v^rec = v⁰ + ω(v − v⁰), y en los términos en diferencias Δv^rec = ω Δv. Con σ = 0 y π = 0 (neutro) es la entrada sin marca; los enlaces contables nunca la llevan.",
   "unidades": "Las tasas (i, π, π*, r*, r̄, r^dom y u) van en %, y el spread sp en puntos básicos, como en sus tablas; donde entran a un factor de crecimiento o a un logaritmo se dividen por 100, y el spread se divide por 100 para pasar a puntos cuando se suma a una tasa; así está escrito en cada ecuación. γ, el crecimiento del PIB nominal, es fracción. Los parámetros medidos en puntos porcentuales (β_N, m_C, m_F, β_D y β_AG) se dividen por 100 donde entran a una variable en log o en fracción. Los montos en pesos (subasta, acuerdos, gasto de emergencia, Ingreso Solidario, FEPC, renta petrolera) se pasan a % del PIB con el PIB nominal del año, P_tY_t. M2 calcula la producción y el capital en unidades de la PWT (US$ de 2021) y reporta el PIB en pesos constantes de 2015 con un factor de puente fijo de M0; la inversión pública de M3 entra en proporción a su valor observado, sin convertir unidades.",
   "orden_del_ano": "M2 corre octavo, con lo que M1, M7, M5, M8, M3, M6 y M4 ya decidieron ese año: (1) lee entradas; (2) PTF estructural y ciclo (M2.4-M2.6); (3) producción y desempleo (M2.1-M2.3: una ecuación en u, monótona); (4) acumulación y sectores (M2.7-M2.11); (5) inflación y deflactor (M2.22), que el sector externo y el fisco necesitan para pasar a nominal; (6) sector externo (M2.12-M2.14); (7) fisco: recaudo, renta petrolera, gasto, regla, fondo, deuda e intereses (M2.15-M2.21), con 2 o 3 vueltas al paso (2) si el impulso fiscal (m_F) está prendido; (8) distribución (M2.23-M2.25); (9) observación y cuñas (M2.26, M2.0); (10) salidas para M9 en el mismo año y para M1, M3, M4, M5, M6, M7 y M8 el año siguiente.",
   "choques": "Un efecto sin estudio no es cero: entra como intervalo ancho y marcado «sin evidencia», o como exploración sin cifra si ningún estudio mide algo de su clase (regla 5). Hay tres clases: exógenos (precios, tasa de la Fed, clima, sismos, pandemia, migración venezolana), semiendógenos (calificación y spread, ayuda y preferencias de EE. UU., comercio con Venezuela, FMI, ideas cuya adopción depende del país) y propios (decisiones de política). La separación de factores de Q2a usa solo los exógenos. Las siete familias le llegan a M2; abajo, una subsección por familia con sus cruces de la matriz. Cada término de un cruce vive en la ecuación que se cita a su lado y no se suma aparte (un efecto, un canal). En cada cruce, «Se valida con» lista los eventos que pueden probarlo; «Anclan» los que fijaron uno de sus parámetros o están en la muestra de su estudio, y por eso no lo validan; «Contexto» los que M2 no puede usar para probarlo, porque no tienen término en ese cruce o su reacción es de otro motor.",
@@ -160,6 +160,14 @@
    "unidad": "pesos constantes por persona",
    "rango": "mayor que 0",
    "inicial": "Sin dato antes de 1980. Arranca en 1980 (solo urbano) y 1992 (nacional) con los deciles del PIP (`f13-pip-colombia-pobreza-ingreso`); desde 2001, con microdatos (ECH y GEIH)"
+  },
+  {
+   "simbolo": "A^IA_t",
+   "latex": "A^{IA}_t",
+   "que": "Desempleo atribuible a la IA: lo que ella agrega al desempleo, que se reabsorbe a la velocidad ν_u (M2.27)",
+   "unidad": "puntos de la fuerza laboral",
+   "rango": "0 a 6,5",
+   "inicial": "0 hasta 2024 (la IA generativa llega en 2024 en M1); sin dato observado"
   }
  ],
  "ecuaciones": [
@@ -167,7 +175,7 @@
    "id": "M2.0",
    "nombre": "Regla de cuñas: historia + Δ",
    "latex": "x_t = f_x\\!\\left(\\mathbf{s}_{t-1},\\mathbf{z}_t;\\theta\\right) + w^x_t,\\qquad w^x_t \\equiv x^{\\text{obs}}_t - f_x\\!\\left(\\mathbf{s}^{\\text{obs}}_{t-1},\\mathbf{z}^{\\text{obs}}_t;\\theta\\right),\\qquad \\Delta x_t = f_x\\!\\left(\\mathbf{s}^{\\text{cf}}_{t-1},\\mathbf{z}^{\\text{cf}}_t;\\theta\\right) - f_x\\!\\left(\\mathbf{s}^{\\text{obs}}_{t-1},\\mathbf{z}^{\\text{obs}}_t;\\theta\\right)",
-   "explicacion": "Cada serie que M2 explica (PTF, capital, empleo, inversión privada, desempleo, inflación, tipo de cambio real, recaudo, renta petrolera, balance primario, deuda, participaciones sectoriales e ingreso de los grupos) se parte en lo que da su ecuación y una cuña w, la parte que el modelo no explica. Con las cuñas año a año la corrida base es la historia; un contrafactual cambia una palanca, conserva las mismas cuñas, y su efecto es la diferencia Δ. Con cuñas año a año la historia sale igual con cualquier valor de los parámetros, así que la calibración y la prueba de estructura se hacen con la cuña congelada en su promedio de 1970-2005; cada Δ se publica también con cuña proporcional y congelada.",
+   "explicacion": "Cada serie que M2 explica (PTF, capital, empleo, inversión privada, desempleo, inflación, tipo de cambio real, recaudo, renta petrolera, balance primario, deuda, participaciones sectoriales e ingreso de los grupos) se parte en lo que da su ecuación y una cuña w, la parte que el modelo no explica. Con las cuñas año a año la corrida base es la historia; un contrafactual cambia una palanca, conserva las mismas cuñas, y su efecto es la diferencia Δ. Con cuñas año a año la historia sale igual con cualquier valor de los parámetros, así que la calibración y la prueba de estructura se hacen con la cuña congelada en su promedio de 1970-2005; cada Δ se publica también con cuña proporcional y congelada. Desde el 8-dic, las entradas que llegan de otros motores por un enlace de conducta (no contable) entran con un peso aleatorio alrededor de 1 (M2.28, operador A1); con la dispersión en cero es el acople de hoy, y base y contrafactual comparten los sorteos.",
    "tipo": "regla",
    "peldano": 1,
    "peldano_terminos": ""
@@ -193,7 +201,7 @@
   {
    "id": "M2.3",
    "nombre": "Desempleo (ley de Okun con ancla fija)",
-   "latex": "u_t = u_{t-1} + \\nu_u\\left(u^{*}-u_{t-1}\\right) - \\kappa_u\\left(100\\,\\Delta\\ln Y_t - \\bar g_t\\right) + 100\\,\\sigma_{IA}\\,\\Delta F^{IA}_t\\left(1-\\frac{u_{t-1}}{100}\\right) - \\beta^{mig}_e\\,\\Delta s^{mig}_t\\,\\nu^{\\text{baja}}_t + w^u_t,\\qquad \\bar g_t = 100\\left(\\tau^{(t-1)}_{t-1}-\\tau^{(t-1)}_{t-2}\\right)",
+   "latex": "u_t = u_{t-1} + \\nu_u\\left(u^{*}-u_{t-1}\\right) - \\kappa_u\\left(100\\,\\Delta\\ln Y_t - \\bar g_t\\right) + 100\\,\\sigma_{IA}\\,\\Delta F^{IA,\\text{rec}}_t\\left(1-\\frac{u_{t-1}}{100}\\right) - \\beta^{mig}_e\\,\\Delta s^{mig,\\text{rec}}_t\\,\\nu^{\\text{baja}}_t + w^u_t,\\qquad \\bar g_t = 100\\left(\\tau^{(t-1)}_{t-1}-\\tau^{(t-1)}_{t-2}\\right)",
    "explicacion": "El desempleo sube cuando el PIB crece menos que su tendencia ḡ y vuelve a su ancla u* a la velocidad ν_u. La tendencia τ^(t−1) es la del filtro HP (λ = 100) aplicado a ln Y desde 1950 (PWT) hasta el año anterior, y ḡ es su pendiente final: solo usa el pasado, sigue al propio PIB del modelo y es el mismo filtro que da la brecha ŷ de M2.18. Con u* fijo hay un solo punto de reposo (u = u* cuando el PIB crece a su tendencia); el promedio móvil de diez años de la versión anterior dejaba cualquier u como punto fijo. u* es la media de 1976-2005 (11,3 %) en la calibración y la bóveda, y la de 2016-2025 (10,5 %) en los escenarios (OIT vía WDI). Dos choques entran aquí: el empleo que sustituye la IA, 100·σ_IA·ΔF^IA·(1 − u/100), y el desempleo de los nativos de baja calificación por la llegada de migrantes, −β^mig_e·Δs^mig·ν^baja, con ν^baja la parte de la fuerza laboral de baja calificación (GEIH, por bajar). Los desplazados pasan al desempleo y la economía los reabsorbe a la velocidad ν_u (supuesto: el ritmo no está medido). Como el PIB depende del empleo y el empleo del desempleo, el año se resuelve con una ecuación en u monótona y de raíz única (artificios). Con esta especificación y datos de 1976-2005, κ_u = 0,54 (e.e. 0,11) y ν_u = 0,19 (0,08), con u* implícito de 10,5 % (cálculo propio indicativo); κ_u y ν_u son libres y se calibran con el patrón 9. La prueba de rango exige 2 ≤ u ≤ 25.",
    "tipo": "dinámica",
    "peldano": 4,
@@ -202,7 +210,7 @@
   {
    "id": "M2.4",
    "nombre": "PTF estructural con canales",
-   "latex": "\\ln\\bar A_t = \\ln\\bar A_{t-1} - \\beta_V\\,\\Delta\\ln V_t + \\beta_\\tau\\,s^M_t\\,\\Delta\\chi_t + \\theta_G\\,\\Delta\\ln G^E_t - \\alpha_t\\,\\frac{G^C_t}{K_t}\\,\\Delta\\ln G^C_t + (1-\\alpha_t)\\,\\Delta\\!\\left(\\psi^S_t+\\psi^C_t\\right) + \\sum_i s_{i,t}\\,\\Delta\\ln A^{\\text{choq}}_{i,t} + \\theta_{IA}\\,\\Delta F^{IA}_t + w^A_t",
+   "latex": "\\ln\\bar A_t = \\ln\\bar A_{t-1} - \\beta_V\\,\\Delta\\ln V^{\\text{rec}}_t + \\beta_\\tau\\,s^M_t\\,\\Delta\\chi_t + \\theta_G\\,\\Delta\\ln G^{E,\\text{rec}}_t - \\alpha_t\\,\\frac{G^C_t}{K_t}\\,\\Delta\\ln G^C_t + (1-\\alpha_t)\\,\\Delta\\!\\left(\\psi^S_t+\\psi^C_t\\right) + \\sum_i s_{i,t}\\,\\Delta\\ln A^{\\text{choq}}_{i,t} + \\theta_{IA}\\,\\Delta F^{IA,\\text{rec}}_t + w^A_t",
    "explicacion": "La productividad estructural cambia por los canales con efecto en el banco: la violencia (tasa de homicidios V, de M4); la selección de empresas por la apertura (χ es la fracción de la rebaja de aranceles de 1984 a 1992-1998 que está en vigor, pesada por la participación de la manufactura del año: con χ constante el término es cero aunque cambie s^M); el capital público efectivo, con la elasticidad total θ_G de Bom y Ligthart menos lo que el capital público ya aporta dentro de K (α·G^C/K ≈ 0,06 en 1970): si todo lo invertido se vuelve útil el efecto total es θ_G, y si todo se fuga es cero; las instituciones y la confianza (M2.5); los choques sectoriales de M2.11 (saltos tecnológicos y roya), pesados por la participación de cada sector; y la IA, con θ_IA por unidad de adopción (sin evidencia). Lo que no explican lo absorbe la cuña w^A, que se calcula después de los canales; su promedio de 1970-2005 es la deriva de la prueba de estructura. Antes de 2000 no hay ejecución ni fuga observadas: G^E = G^C en la base y la fuga se recorre en su rango de sensibilidad (M3). La regresión de Cárdenas trae también un término del Gini (−0,75); no entra en la base, porque cerraría un círculo entre distribución y productividad sin identificación: queda como variante.",
    "tipo": "dinámica",
    "peldano": 3,
@@ -211,7 +219,7 @@
   {
    "id": "M2.5",
    "nombre": "Efectos de nivel con rampa: instituciones y confianza",
-   "latex": "\\psi^S_t = \\beta_S\\sum_{s\\le t}\\min\\!\\left(\\frac{t-s+1}{H_S},1\\right)\\Delta S_s,\\qquad \\psi^C_t = \\beta_C\\sum_{s\\le t-1}\\min\\!\\left(\\frac{t-s}{H_C},1\\right)\\Delta\\Theta_s,\\qquad \\left|\\sum_{s\\le t}\\Delta S_s\\right|\\le \\Delta S^{\\max}",
+   "latex": "\\psi^S_t = \\beta_S\\sum_{s\\le t}\\min\\!\\left(\\frac{t-s+1}{H_S},1\\right)\\Delta S^{\\text{rec}}_s,\\qquad \\psi^C_t = \\beta_C\\sum_{s\\le t-1}\\min\\!\\left(\\frac{t-s}{H_C},1\\right)\\Delta\\Theta^{\\text{rec}}_s,\\qquad \\left|\\sum_{s\\le t}\\Delta S_s\\right|\\le \\Delta S^{\\max}",
    "explicacion": "Un cambio en la capacidad estatal S (en desviaciones estándar del WGI entre países, desde M4 con el puente de M0) o en la confianza interpersonal Θ (en puntos, desde M6) sube el ingreso de largo plazo según estudios entre países, pero ese nivel llega despacio: el efecto crece en línea recta hasta completarse en H años. La confianza llega de M6 con un año de rezago, así que su rampa empieza el año siguiente al cambio. En la PTF entra multiplicado por (1 − α), porque los estudios miden el ingreso total y el capital responde solo. El cambio acumulado de capacidad se acota a lo que recorrió Colombia en el índice de Hanson y Sigman de 1970 a 2015 (de −0,156 a 0,618, `hanson-sigman-state-capacity`), pasado a DE con el puente de M0, y se avisa si ψ sale de ±0,5: con β_S = 0,55, +1 DE ya da 0,55. Los dos canales no se suman en la misma corrida: el efecto directo de la confianza desaparece al controlar por calidad jurídica (Björnskov y Méon, vía T09).",
    "tipo": "dinámica",
    "peldano": 3,
@@ -220,7 +228,7 @@
   {
    "id": "M2.6",
    "nombre": "Ciclo: suma de los términos de choque de corto plazo",
-   "latex": "\\begin{aligned} c_t &= \\beta_T\\,\\frac{(X/Y)_t}{(X/Y)_{\\text{ref}}}\\,\\ln\\frac{TOT_t}{TOT^{\\text{tend}}_t} + c^N_t + c^D_t + \\frac{m_C}{100}\\,\\bar R_t - c_P\\,I^{\\text{paro}}_t + \\zeta_X\\,\\frac{X^{(p)}_t-\\bar X^{(p)}_t}{P_tY_t/e_t} - \\frac{m_F}{100}\\,\\Delta pb_t\\\\ c^N_t &= \\rho_N\\,c^N_{t-1} + \\frac{\\beta_N(k_t)}{100}\\,\\frac{s^{\\text{agro}}_t}{s^{\\text{agro}}_{\\text{ref}}},\\qquad c^D_t = -\\frac{\\beta_D}{100}\\,\\text{daño}_t + \\alpha_t\\ln\\frac{K_t}{K_t-D^s_t}\\\\ \\ln TOT^{\\text{tend}}_t &= \\tfrac{1}{10}\\sum_{j=1}^{10}\\ln TOT_{t-j},\\qquad \\bar X^{(p)}_t = \\tfrac13\\sum_{j=1}^{3}X^{(p)}_{t-j} \\end{aligned}",
+   "latex": "\\begin{aligned} c_t &= \\beta_T\\,\\frac{(X/Y)_t}{(X/Y)_{\\text{ref}}}\\,\\ln\\frac{TOT^{\\text{rec}}_t}{TOT^{\\text{tend}}_t} + c^N_t + c^D_t + \\frac{m_C}{100}\\,\\bar R^{\\text{rec}}_t - c_P\\,I^{\\text{paro,rec}}_t + \\zeta_X\\,\\frac{X^{(p),\\text{rec}}_t-\\bar X^{(p)}_t}{P_tY_t/e_t} - \\frac{m_F}{100}\\,\\Delta pb_t + \\nu_c\\left(\\Delta\\ell^{h}_t-\\Delta\\ell^{h,\\text{ref}}_t\\right)^{\\text{rec}} + \\nu_H\\left(\\ln p^H_t-\\ln p^{H,\\text{ref}}_t\\right)^{\\text{rec}}\\\\ c^N_t &= \\rho_N\\,c^N_{t-1} + \\frac{\\beta_N(k^{\\text{rec}}_t)}{100}\\,\\frac{s^{\\text{agro}}_t}{s^{\\text{agro}}_{\\text{ref}}},\\qquad c^D_t = -\\frac{\\beta_D}{100}\\,\\text{daño}^{\\text{rec}}_t + \\alpha_t\\ln\\frac{K_t}{K_t-D^s_t}\\\\ \\ln TOT^{\\text{tend}}_t &= \\tfrac{1}{10}\\sum_{j=1}^{10}\\ln TOT_{t-j},\\qquad \\bar X^{(p)}_t = \\tfrac13\\sum_{j=1}^{3}X^{(p)}_{t-j} \\end{aligned}",
    "explicacion": "El ciclo de la productividad medida suma los choques de corto plazo. Los términos de intercambio cuentan sobre su tendencia (la media de los diez años anteriores, que solo usa el pasado), con el efecto escalado por la apertura del año frente a la media de la muestra del estudio (1994-2011, por calcular). El Niño cuenta según la categoría del pico del ONI que da M1 (moderado, fuerte o extremo), escalado por el peso del agro frente al del periodo del estudio (por fijar: el original no se leyó), con su memoria ρ_N; La Niña no tiene término propio: entra por el daño de sus inundaciones. En un desastre el capital destruido ya falta en la producción del año (M2.7), y el término α ln(K/(K − D^s)) devuelve la parte del desastre súbito para que el primer año dé la pérdida medida, −β_D·daño (las pérdidas de fondo de los eventos menores actúan como más depreciación, sin compensación); desde el segundo año pesan el capital que falta y la reconstrucción. Siguen el rigor del aislamiento, los paros nacionales, la caída de las exportaciones a un socio que se cierra frente a su promedio de los tres años anteriores, en dólares sobre el PIB nominal en dólares (el efecto se apaga cuando el promedio alcanza el nuevo nivel) y el impulso del balance primario Δpb con el multiplicador m_F (sin estudio en el catálogo). Los parámetros medidos en puntos se dividen por 100 para pasar a log. El impulso del mismo año cierra un lazo con el fisco (pb depende de ŷ y del recaudo): el punto fijo es una contracción si m_F·max(ρ_y, ηR/100) < 1, es decir, m_F < 2,8 con los extremos de este documento, y esa cota se exige en el muestreo. En historia + Δ solo importan las diferencias de cada término.",
    "tipo": "dinámica",
    "peldano": 4,
@@ -247,7 +255,7 @@
   {
    "id": "M2.9",
    "nombre": "Inversión privada",
-   "latex": "\\ln \\iota_t = \\ln \\iota_{t-1} + \\kappa_I\\left(\\ln \\iota^*_t-\\ln \\iota_{t-1}\\right) + w^\\iota_t,\\qquad \\ln \\iota^*_t = \\ln\\bar\\iota - \\nu_V\\ln\\frac{V_t}{\\bar V} - \\nu_r\\left(r^*_t + \\frac{\\mathit{sp}_t}{100} - \\pi^*_t - \\bar r\\right) - \\nu_U\\,IER_t",
+   "latex": "\\ln \\iota_t = \\ln \\iota_{t-1} + \\kappa_I\\left(\\ln \\iota^*_t-\\ln \\iota_{t-1}\\right) + w^\\iota_t,\\qquad \\ln \\iota^*_t = \\ln\\bar\\iota - \\nu_V\\ln\\frac{V^{\\text{rec}}_t}{\\bar V} - \\nu_r\\left(r^*_t + \\frac{\\mathit{sp}_t}{100} - \\pi^*_t - \\bar r\\right)^{\\text{rec}} - \\nu_U\\,IER^{\\text{rec}}_t + \\frac{\\nu_L}{\\bar\\iota}\\left(\\Delta\\ell^{f}_t-\\Delta\\ell^{f,\\text{ref}}_t\\right)^{\\text{rec}} + \\frac{\\nu_N}{\\bar\\iota}\\left(\\frac{N_t-N^{\\text{ref}}_t}{\\hat Y_t}\\right)^{\\text{rec}}",
    "explicacion": "La tasa de inversión privada ι (en las unidades del acervo de la PWT) se acerca cada año a un objetivo que baja con la violencia, con el costo real del financiamiento externo (tasa de EE. UU. más el spread, que llega en puntos básicos, menos la inflación de EE. UU., todo en puntos porcentuales) y con la inestabilidad de las reglas (índice IER de M1). ῑ, V̄ y r̄ son las medias de 1970-2005: normalizaciones que no cambian Δ, porque la ecuación es lineal en logaritmos. La respuesta a la violencia ν_V se deriva para que la parte del daño de la violencia que pasa por menos capital sea de 10 % a 28 % (Vargas 2003; Rubio 1995); las respuestas al costo del capital y a la inestabilidad de las reglas no tienen estudio colombiano y no dan cifra. La velocidad κ_I lleva un previo marcado sin evidencia hasta estimarla. Los términos de intercambio no entran aquí: su efecto total en el PIB (M2.6) ya incluye la inversión, y contarlos dos veces sería doble conteo.",
    "tipo": "dinámica",
    "peldano": 2,
@@ -265,7 +273,7 @@
   {
    "id": "M2.11",
    "nombre": "Agregación de choques sectoriales",
-   "latex": "\\Delta\\ln\\bar A_t\\Big|_{\\text{choques}} = \\sum_i s_{i,t}\\,\\Delta\\ln A^{\\text{choq}}_{i,t},\\qquad \\Delta\\ln A^{\\text{choq}}_{i,t} = \\sum_{k\\in i}\\Delta\\Xi_{k,t} + \\Delta\\ln A^{\\text{roya}}_{i,t},\\qquad \\Delta\\Xi_{k,t} = \\Delta_k\\left[\\varpi_k(t)-\\varpi_k(t-1)\\right],\\qquad s_{i,t} = \\frac{VA_{i,t}}{Y_t}",
+   "latex": "\\Delta\\ln\\bar A_t\\Big|_{\\text{choques}} = \\sum_i s_{i,t}\\,\\Delta\\ln A^{\\text{choq}}_{i,t},\\qquad \\Delta\\ln A^{\\text{choq}}_{i,t} = \\sum_{k\\in i}\\Delta\\Xi_{k,t} + \\Delta\\ln A^{\\text{roya}}_{i,t},\\qquad \\Delta\\Xi_{k,t} = \\Delta_k\\,\\Delta\\varpi^{\\text{rec}}_k(t),\\qquad s_{i,t} = \\frac{VA_{i,t}}{Y_t}",
    "explicacion": "Un choque que mueve la productividad de un sector (una semilla, la roya, la apertura en la manufactura) mueve la del país según el peso del sector en el valor agregado (teorema de Hulten). Ξ_k es el nivel de productividad que deja el salto tecnológico k, con el avance ϖ_k que da M1; A^roya es la pérdida del café dentro del agro, en nivel (cruce de tecnología): cuando la roya pasa, el nivel vuelve. Ignora los encadenamientos entre sectores; la variante con pesos de Domar usa la matriz insumo-producto del DANE.",
    "tipo": "identidad",
    "peldano": 3,
@@ -292,7 +300,7 @@
   {
    "id": "M2.14",
    "nombre": "Tipo de cambio real y nominal (corrección de error)",
-   "latex": "\\Delta\\ln q_t = -a_T\\,\\Delta\\ln TOT_t - a_F\\,\\Delta\\mathcal{F}^{\\text{exo}}_t - a_E\\left(\\ln q_{t-1}-\\ln\\bar q_{t-1}\\right) + w^q_t,\\qquad \\ln\\bar q_t = q_0 - b_T\\ln TOT_t - b_F\\,\\mathcal{F}^{\\text{exo}}_t,\\qquad \\Delta\\ln e_t = \\Delta\\ln q_t + \\ln\\!\\left(1+\\frac{\\pi_t}{100}\\right) - \\ln\\!\\left(1+\\frac{\\pi^*_t}{100}\\right)",
+   "latex": "\\Delta\\ln q_t = -a_T\\,\\Delta\\ln TOT^{\\text{rec}}_t - a_F\\,\\Delta\\mathcal{F}^{\\text{exo,rec}}_t - a_E\\left(\\ln q_{t-1}-\\ln\\bar q_{t-1}\\right) + w^q_t,\\qquad \\ln\\bar q_t = q_0 - b_T\\ln TOT^{\\text{rec}}_t - b_F\\,\\mathcal{F}^{\\text{exo,rec}}_t,\\qquad \\Delta\\ln e_t = \\Delta\\ln q_t + \\ln\\!\\left(1+\\frac{\\pi_t}{100}\\right) - \\ln\\!\\left(1+\\frac{\\pi^*_t}{100}\\right)",
    "explicacion": "El peso se aprecia en términos reales (q baja) cuando suben los términos de intercambio o entran más divisas, y vuelve a un equilibrio q̄ que también se mueve con ellos: una bonanza permanente cambia el equilibrio y no solo el impacto. Todos los coeficientes son mayores o iguales que 0, y el signo menos de a_F hace que más divisas aprecien el peso. ℱ^exo son los flujos que el país no decide (inversión extranjera, remesas y renta petrolera, en % del PIB); la renta ilegal que estima M4 (ℱ^ilegal) es una estimación del propio proyecto, no un dato: queda fuera de la estimación y se prueba aparte, como exploración. Los coeficientes se estiman por corrección de error con el ITCR de 1970-2005 (por bajar); hasta entonces son «sin evidencia». Como contraste de orden de magnitud, los términos de intercambio explican ≈ 1 % de la varianza del tipo de cambio real en 2001-2016 (Oviedo y Sierra 2019, FAVAR, vía T07). La tasa nominal e sale del real y de la diferencia de inflaciones, y mueve la deuda externa en M2.20. Prueba de signo: una bonanza sintética (términos de intercambio +20 %) debe apreciar el peso.",
    "tipo": "dinámica",
    "peldano": 5,
@@ -310,7 +318,7 @@
   {
    "id": "M2.16",
    "nombre": "Renta petrolera del GNC",
-   "latex": "R^{\\text{pet}}_t = \\kappa^{\\text{pet}}_t\\,Q^{\\text{oil}}_t\\,e_t\\left(\\frac{P^{\\text{oil}}_{t-1}}{P^{\\text{oil}}_{\\text{ref}}}\\right)^{\\theta_p},\\qquad \\ln\\kappa^{\\text{pet}}_t = \\ln\\kappa^{\\text{pet}}_{t-1} + w^{\\text{pet}}_t",
+   "latex": "R^{\\text{pet}}_t = \\kappa^{\\text{pet}}_t\\,Q^{\\text{oil}}_t\\,e_t\\left(\\frac{P^{\\text{oil,rec}}_{t-1}}{P^{\\text{oil}}_{\\text{ref}}}\\right)^{\\theta_p},\\qquad \\ln\\kappa^{\\text{pet}}_t = \\ln\\kappa^{\\text{pet}}_{t-1} + w^{\\text{pet}}_t",
    "explicacion": "R^pet es el componente exportador de los dividendos que Ecopetrol transfiere al GNC (en pesos corrientes; en las identidades, sobre el PIB nominal). Sigue al precio implícito de exportación del año anterior (en dólares por barril) con elasticidad θ_p, y a la cantidad y la tasa de cambio con elasticidad 1 (parte mecánica). El estudio no separó el efecto de la cantidad, así que puede haber doble conteo: la variante sin Q·e va en la sensibilidad. Va en niveles, así que si la producción se acaba la renta va a cero sin el −∞ del logaritmo; κ^pet es el nivel que cierra con lo observado. El componente de ventas internas de los dividendos y el impuesto de renta de las petroleras quedan en «otros» y en «renta» de M2.15, sin canal propio del precio del crudo (sin evidencia); las regalías no son del GNC: van al SGR (M3). Es el canal fiscal de las bonanzas y de las caídas del petróleo.",
    "tipo": "dinámica",
    "peldano": 2,
@@ -346,7 +354,7 @@
   {
    "id": "M2.20",
    "nombre": "Deuda",
-   "latex": "b^{n}_t = \\frac{1+i_t/100}{1+\\gamma_t}\\,b^{n}_{t-1} + \\frac{\\sigma^{fx}_{t-1}\\,b_{t-1}}{1+\\gamma_t}\\left(\\frac{e_t}{e_{t-1}}-1\\right) - pb_t + a_t,\\qquad b_t = b^{n}_t + F_t = b^{M}_t + b^{\\text{mer}}_t,\\qquad b^{M}_t = \\frac{b^{M}_{t-1}}{1+\\gamma_t}\\,\\frac{e_t}{e_{t-1}} + \\frac{100\\,e_t\\left(\\text{des}^M_t-\\text{am}^M_t\\right)}{P_tY_t},\\qquad 1+\\gamma_t=\\frac{P_tY_t}{P_{t-1}Y_{t-1}}",
+   "latex": "b^{n}_t = \\frac{1+i_t/100}{1+\\gamma_t}\\,b^{n}_{t-1} + \\frac{\\sigma^{fx}_{t-1}\\,b_{t-1}}{1+\\gamma_t}\\left(\\frac{e_t}{e_{t-1}}-1\\right) - pb_t + a^{\\text{resc}}_t + a_t,\\qquad b_t = b^{n}_t + F_t = b^{M}_t + b^{\\text{mer}}_t,\\qquad b^{M}_t = \\frac{b^{M}_{t-1}}{1+\\gamma_t}\\,\\frac{e_t}{e_{t-1}} + \\frac{100\\,e_t\\left(\\text{des}^M_t-\\text{am}^M_t\\right)}{P_tY_t},\\qquad 1+\\gamma_t=\\frac{P_tY_t}{P_{t-1}Y_{t-1}}",
    "explicacion": "La deuda neta del fondo es la del año anterior más sus intereses, menos lo que crece el PIB nominal (con el deflactor P de M2.22), más lo que encarece la deuda externa una devaluación (o abarata una apreciación: −2,9 puntos en 2025), menos el superávit primario, más otros ajustes a (la cuña de la deuda). Con las series compuestas de 1976-2005 esos otros ajustes suman 44 puntos del PIB (+1,5 al año, frente a 31,6 de aumento de la deuda; cálculo propio); sin 1997-2002 suman 25,5 (+1,1 al año) y sin 1989-1991, 38,8: buena parte viene de la crisis de 1999 y del empalme de definiciones. Por eso la valoración cambiaria va aparte y no en la cuña. El puente multilateral cambia la composición, no el nivel: los desembolsos que trae M1 (FMI, Banco Mundial y BID, en dólares, pasados a % del PIB con e y P_tY_t), netos de amortizaciones (de la serie de SUAMECA en la historia y, en escenarios, el saldo sobre su plazo medio, supuesto) suben la deuda multilateral b^M y bajan en lo mismo la de mercado; una línea precautoria solo cuenta si se giró.",
    "tipo": "identidad",
    "peldano": 1,
@@ -364,7 +372,7 @@
   {
    "id": "M2.22",
    "nombre": "Inflación y deflactor",
-   "latex": "\\pi_t = \\bar\\pi_t + \\rho_\\pi\\left(\\pi_{t-1}-\\bar\\pi_{t-1}\\right) + \\mu_m\\,m_t + 100\\,\\mu_e\\,\\Delta\\ln e_{t-1} + \\mu_*\\left(\\pi^*_t-\\bar\\pi^*\\right) + \\beta^{\\pi}_N(k_{t-1}) + w^\\pi_t,\\qquad \\bar\\pi_t = \\tfrac13\\left(\\tilde m_t+\\tilde m_{t-1}+\\tilde m_{t-2}\\right),\\quad \\tilde m_s = \\begin{cases}\\pi^{\\text{meta}}_s, & s\\ge 1991\\\\ \\pi_{s-1}, & s<1991\\end{cases},\\qquad \\ln P_t = \\ln P_{t-1} + \\ln\\!\\left(1+\\frac{\\pi_t}{100}\\right) + w^P_t",
+   "latex": "\\pi_t = \\bar\\pi_t + \\rho_\\pi\\left(\\pi_{t-1}-\\bar\\pi_{t-1}\\right) + \\mu_m\\,m_t + 100\\,\\mu_e\\,\\Delta\\ln e_{t-1} + \\mu_*\\left(\\pi^{*,\\text{rec}}_t-\\bar\\pi^*\\right) + \\beta^{\\pi}_N(k^{\\text{rec}}_{t-1}) + w^\\pi_t,\\qquad \\bar\\pi_t = \\tfrac13\\left(\\tilde m_t+\\tilde m_{t-1}+\\tilde m_{t-2}\\right),\\quad \\tilde m_s = \\begin{cases}\\pi^{\\text{meta}}_s, & s\\ge 1991\\\\ \\pi_{s-1}, & s<1991\\end{cases},\\qquad \\ln P_t = \\ln P_{t-1} + \\ln\\!\\left(1+\\frac{\\pi_t}{100}\\right) + w^P_t",
    "explicacion": "La inflación vuelve a su ancla π̄ con persistencia ρ_π. El ancla es explícita y solo usa el pasado: desde 1991, la meta anunciada del Banco de la República (serie por bajar; la trae M1 como regla vigente); antes, la inflación del año anterior; las dos suavizadas con una media de tres años para que el cambio de régimen no haga saltar la inflación de golpe. ρ_π se calibra con las desviaciones frente a esa ancla y no con el nivel del patrón 7, que el cambio de ancla cumple por construcción. Choques: la monetización del déficit (μ_m), el traspaso de la devaluación del año anterior (μ_e), la inflación de EE. UU. frente a su media de 1970-2005 (μ_*), los tres sin estudio en el catálogo, y El Niño con un año de rezago (la fase es la de octubre a diciembre que da M1 y los alimentos suben de 5 a 9 meses después). El deflactor del PIB P sigue al IPC con una cuña w^P; sirve para pasar del PIB real al nominal (deuda y recaudo) y del salario nominal al real (distribución).",
    "tipo": "dinámica",
    "peldano": 4,
@@ -373,7 +381,7 @@
   {
    "id": "M2.23",
    "nombre": "Ingreso de los 20 grupos",
-   "latex": "y_{g,t} = \\frac{1}{N_t}\\sum_{X\\in\\mathcal X_t}\\frac{\\mu_{g,X}\\,X}{\\sum_h n_{h,t}\\,\\mu_{h,X}},\\qquad \\mathcal X_t = \\left\\{W_{sf,t},\\ (1-\\Lambda_t)\\left(Y^N_t-REM_t\\right),\\ TR_{p,t},\\ REM_t,\\ -R^{\\text{dir}}_{j,t}\\right\\},\\qquad W_{sf,t} = \\Lambda_t\\left(Y^N_t-REM_t\\right)s_{s,t}\\,\\varsigma_{sf,t},\\qquad \\mu_{g,\\text{inf},t} = \\mu_{g,\\text{inf}}\\,e^{\\beta^{mig}_w s^{mig}_{g,t}}",
+   "latex": "y_{g,t} = \\frac{1}{N_t}\\sum_{X\\in\\mathcal X_t}\\frac{\\mu_{g,X}\\,X}{\\sum_h n_{h,t}\\,\\mu_{h,X}},\\qquad \\mathcal X_t = \\left\\{W_{sf,t},\\ (1-\\Lambda_t)\\left(Y^N_t-REM_t\\right),\\ TR_{p,t},\\ REM_t,\\ -R^{\\text{dir}}_{j,t}\\right\\},\\qquad W_{sf,t} = \\Lambda_t\\left(Y^N_t-REM_t\\right)s_{s,t}\\,\\varsigma_{sf,t},\\qquad \\mu_{g,\\text{inf},t} = \\mu_{g,\\text{inf}}\\,e^{\\beta^{mig}_w s^{mig,\\text{rec}}_{g,t}}",
    "explicacion": "El ingreso por persona de cada grupo (decil urbano o rural) suma su parte de cada masa: la salarial W de cada sector s y formalidad f, las rentas del capital, cada transferencia monetaria p según su incidencia (subsidios pensionales regresivos, Familias en Acción, Ingreso Solidario), las remesas, menos los impuestos directos. La parte de cada grupo se arma con exposiciones por persona μ_{g,X}, medidas una vez con microdatos del año base, y con el tamaño de cada grupo n_g de cada año: las partes suman 1 cada año y un grupo que se achica por la urbanización no gana ingreso por persona solo por composición (con partes fijas, la razón rural/urbano pasaba de 0,92 a 2,43 sin cambio real: cálculo del verificador). Las celdas con n_g < 0,1 % se funden con la vecina. La masa salarial y las rentas del capital se reparten sobre el ingreso nacional sin remesas (Y^N − REM), y las remesas entran una sola vez, por su canal. La migración baja el ingreso laboral informal de los grupos expuestos (β^mig_w por s^mig_g, dentro de la masa informal, que sigue cerrando); su efecto en el empleo entra por el desempleo (M2.3). El SGP es gasto en especie: no entra al ingreso monetario con que se mide la pobreza oficial, solo al ingreso extendido de la variante CEQ. Prueba de cierre: Σ_g n_g·N·y_g = Y^N + ΣTR − R^dir cada año (tolerancia 10⁻⁹); un factor de nivel por año base ajusta la masa de la encuesta a la de las cuentas nacionales. Las masas van en pesos constantes de 2015 (con el factor de puente de M0). Lo que cambia cada año son las masas: participación del trabajo, peso de cada sector, informalidad (de M6, en ς), transferencias, remesas e impuestos.",
    "tipo": "identidad",
    "peldano": 1,
@@ -405,14 +413,32 @@
    "tipo": "observación",
    "peldano": 1,
    "peldano_terminos": ""
+  },
+  {
+   "id": "M2.27",
+   "nombre": "Incidencia de la IA en los 20 grupos",
+   "latex": "\\begin{gathered} A^{IA}_t = (1-\\nu_u)\\,A^{IA}_{t-1} + 100\\,\\sigma_{IA}\\,\\Delta F^{IA,\\text{rec}}_t\\left(1-\\frac{u_{t-1}}{100}\\right),\\qquad \\lambda^{IA}_{g,t} = \\xi_g\\,\\frac{A^{IA}_t}{100-u_t},\\qquad \\mu_{g,W,t} = \\mu_{g,W}\\left(1-\\lambda^{IA}_{g,t}\\right) \\\\[6pt] \\xi_g = \\frac{\\tilde\\xi_g}{\\sum_h s^{E}_h\\,\\tilde\\varphi_h},\\qquad \\tilde\\xi_g = e_{a(g)}\\left(1+\\gamma_{\\text{dec}}\\,\\frac{r_g-5{,}5}{4{,}5}\\right),\\qquad N^{IA}_t = \\varepsilon^{\\text{exp}}\\,F^{IA}_t \\end{gathered}",
+   "explicacion": "La IA no pega igual a todos los grupos. M2.3 deja el desempleo que ella causa a nivel nacional, σ_IA·ΔF^IA, que se reabsorbe a la velocidad ν_u; aquí se lleva su parte, A^IA (puntos de la fuerza laboral), y se reparte entre los 20 grupos según su exposición: la masa salarial que le toca a cada grupo, μ_{g,W} de M2.23, baja en λ^IA_g, la parte de sus ocupados desplazada. Las partes se renormalizan cada año (la suma ponderada de μ_{g,W} es 1, M2.23), así que aquí la IA no crea ni destruye masa salarial: la mueve entre grupos; el nivel total ya lo traen el empleo y la productividad de M2.1 a M2.4. La exposición ξ_g normaliza a 1 el promedio ponderado por el empleo (s^E_h es la parte del grupo h en el empleo, GEIH) y sale de dos cifras de Colombia (OIT y Banco Mundial 2024, Figura 12: 3,9 % del empleo urbano y 0,8 % del rural con alto potencial de automatización, e_urb y e_rur) y de la dirección que da la misma fuente (más alta con más educación e ingreso): r_g es el decil del grupo (1 a 10) y γ_dec, que no tiene cifra, va de 0 (sin gradiente) a 1 (el decil más pobre no está expuesto y el más rico lo está al doble). Con los extremos (A^IA de 6,5 puntos, e_urb duplicado, γ_dec = 1 y un desempleo de hasta 25 %) λ^IA_g queda por debajo de 0,25, así que la masa salarial de ningún grupo se anula (cálculo de este trabajo). N^IA = ε^exp·F^IA es el empleo, como fracción del total, que ya usa IA (F^IA es fracción de los empleos expuestos, de 26 % a 38 % del empleo en América Latina; con rango duplicado, de 20 % a 44 %): una salida informativa. La complementariedad (de 8 % a 14 % de los empleos con potencial de aumento de productividad) no tiene canal propio: llega solo por θ_IA (PTF, M2.4) y se reparte con la masa salarial. Neutro: con F^IA = 0 o σ_IA = 0, A^IA = 0 y μ_{g,W,t} no cambia (γ_dec solo reparte lo que hay). Mide una distribución nacional entre grupos con una exposición urbano-rural medida y un gradiente por decil sin medir: sirve para la dirección y el orden de magnitud.",
+   "tipo": "dinámica",
+   "peldano": 3,
+   "peldano_terminos": "3 (ε^exp, e_urb, e_rur: de otro país, rango duplicado); 5 (γ_dec)"
+  },
+  {
+   "id": "M2.28",
+   "nombre": "Peso aleatorio de los enlaces de conducta (A1)",
+   "latex": "\\begin{gathered} v^{\\text{rec}}_{e,t} = v^{0}_{e,t} + \\omega_{e,t}\\,\\big(v_{e,t} - v^{0}_{e,t}\\big),\\qquad \\omega_{e,t} = \\kappa_{e,t}\\,e^{\\sigma_e z_{e,t} - \\sigma_e^2/2},\\qquad \\kappa_{e,t} \\sim \\text{Bernoulli}(1-\\pi_e) \\\\[6pt] z_{e,t} = \\phi_e\\,z_{e,t-1} + \\sqrt{1-\\phi_e^2}\\,\\Big(\\sqrt{\\rho_c}\\,\\eta_{i(e),t} + \\sqrt{1-\\rho_c}\\,\\epsilon_{e,t}\\Big),\\qquad \\eta_{i,t},\\ \\epsilon_{e,t} \\sim \\mathcal{N}(0,1)\\ \\text{independientes} \\\\[6pt] \\sigma_e = 0,\\ \\pi_e = 0 \\ \\Rightarrow\\ v^{\\text{rec}}_{e,t} = v_{e,t}\\ \\text{(el acople de hoy)};\\qquad \\text{enlaces contables: } \\sigma_e = 0,\\ \\pi_e = 0\\ \\text{siempre} \\end{gathered}",
+   "explicacion": "Hasta hoy, lo que un motor le manda a otro llega tal cual: un acople «hidráulico». Ahora, cada enlace e (variable v de un motor i que M2 recibe) que sea de conducta —es decir, que pase por un coeficiente de comportamiento (β, θ, ν, μ, ζ, a, b…)— llega con un peso ω_{e,t} que cambia al azar cada año alrededor de 1, con memoria φ_e y con cortes ocasionales de probabilidad π_e (el enlace se corta ese año y llega v⁰). v⁰ es el valor de referencia de esa entrada: el del año anterior en los términos en diferencias (así Δv^rec = ω Δv) y el valor neutro o de referencia en los de nivel (columna «v⁰» de la tabla de enlaces). Los enlaces contables (identidades de plata, presupuesto, población, reglas legales) quedan con σ = 0 y π = 0 siempre: la plata debe cuadrar. El factor común η_{i(e)} es el mismo para todos los enlaces que salen del mismo motor i (M1, M3, M4, M5, M6 y M11), con correlación ρ_c; ε_{e,t} es propio del enlace (no es la elasticidad de ingreso ε_A de M2.10); η no es la elasticidad del recaudo de M2.15. El factor lognormal tiene media 1 (con los cortes, la media de ω es 1 − π_e). La base y el contrafactual comparten los sorteos (semillas pareadas); en la historia las cuñas se calculan por semilla y en los escenarios el resultado sale como bandas. σ_e se calibra con la dispersión del efecto entre episodios observados; para ningún enlace de M2 existe (cada efecto sale de un estudio o de un evento), así que se aplica la regla «sin dato» de M0 y los parámetros quedan sin cifra, con neutro 0 (σ_e = π_e = 0). M0 y M10 escriben el operador en su forma canónica (también la cota de la cola lognormal de ω, que importa solo con σ_e > 0); esta ecuación es su aplicación a M2. Prueba de rechazo: si la cobertura de las bandas fuera de muestra (bóveda 2006-2026) no mejora frente a σ = 0, σ vuelve a 0.",
+   "tipo": "regla",
+   "peldano": 5,
+   "peldano_terminos": "5: σ_e, φ_e, π_e y ρ_c no tienen cifra"
   }
  ],
  "choques": [
   {
    "familia": "tecnología",
    "cruce": "tecnologia.economia",
-   "termino_latex": "\\Delta\\Xi_{k,t} = \\Delta_k\\left[\\varpi_k(t)-\\varpi_k(t-1)\\right]\\ \\text{(M2.11)};\\qquad \\ln A^{\\text{roya}}_{\\text{agro},t} = s^{\\text{café}}_t\\,\\ln\\!\\left[1-\\ell\\,(1-r_t)\\right]\\mathbf 1[\\text{roya}_t]\\ \\text{(nivel, M2.11)};\\qquad u_t \\mathrel{+}= 100\\,\\sigma_{IA}\\,\\Delta F^{IA}_t\\left(1-\\tfrac{u_{t-1}}{100}\\right)\\ \\text{(M2.3)};\\qquad \\ln\\bar A_t \\mathrel{+}= \\theta_{IA}\\,\\Delta F^{IA}_t\\ \\text{(M2.4)}",
-   "canal": "Salto de la PTF de un sector con meseta (semillas, mecanización): el avance ϖ lo da M1 y el salto entra a la PTF del país con el peso del sector (M2.11). La roya baja la productividad del agro en el peso del café dentro del agro (s^café, DANE, por bajar), en nivel: cuando la roya pasa, el nivel vuelve; las variedades resistentes r la mitigan. La IA sustituye empleo según su curva de adopción F^IA (Bass de M1): los desplazados de cada año pasan al desempleo (M2.3) y la economía los reabsorbe a la velocidad ν_u; su efecto en la productividad, θ_IA, no tiene estudio. Todos son términos de las ecuaciones citadas, no se suman aparte. El efecto de los celulares en la dispersión de precios agrícolas (−13 %, Níger) no tiene traducción al ingreso rural: queda fuera de las ecuaciones (exploración sin término). No queda evento propio para validar: la roya de 2008-2011 fijó ℓ, la medición de 2024 fijó σ_IA y los saltos agrícolas se calibran con los episodios de 1966-2005 de la matriz.",
+   "termino_latex": "\\Delta\\Xi_{k,t} = \\Delta_k\\,\\Delta\\varpi^{\\text{rec}}_k(t)\\ \\text{(M2.11)};\\qquad \\ln A^{\\text{roya}}_{\\text{agro},t} = s^{\\text{café}}_t\\,\\ln\\!\\left[1-\\ell\\,(1-r^{\\text{rec}}_t)\\right]\\mathbf 1[\\text{roya}_t]\\ \\text{(nivel, M2.11)};\\qquad u_t \\mathrel{+}= 100\\,\\sigma_{IA}\\,\\Delta F^{IA,\\text{rec}}_t\\left(1-\\tfrac{u_{t-1}}{100}\\right)\\ \\text{(M2.3)};\\qquad \\ln\\bar A_t \\mathrel{+}= \\theta_{IA}\\,\\Delta F^{IA,\\text{rec}}_t\\ \\text{(M2.4)};\\qquad \\mu_{g,W,t} = \\mu_{g,W}\\left(1-\\lambda^{IA}_{g,t}\\right)\\ \\text{(M2.27)}",
+   "canal": "Salto de la PTF de un sector con meseta (semillas, mecanización): el avance ϖ lo da M1 y el salto entra a la PTF del país con el peso del sector (M2.11). La roya baja la productividad del agro en el peso del café dentro del agro (s^café, DANE, por bajar), en nivel: cuando la roya pasa, el nivel vuelve; las variedades resistentes r la mitigan. La IA sustituye empleo según su curva de adopción F^IA (Bass de M1): los desplazados de cada año pasan al desempleo (M2.3) y la economía los reabsorbe a la velocidad ν_u; su efecto en la productividad, θ_IA, no tiene estudio. Todos son términos de las ecuaciones citadas, no se suman aparte. El efecto de los celulares en la dispersión de precios agrícolas (−13 %, Níger) no tiene traducción al ingreso rural: queda fuera de las ecuaciones (exploración sin término). No queda evento propio para validar: la roya de 2008-2011 fijó ℓ, la medición de 2024 fijó σ_IA y los saltos agrícolas se calibran con los episodios de 1966-2005 de la matriz. Desde el 8-dic, F^IA llega de M1 en red entre departamentos y con memoria larga (M1.19), y la IA también mueve la distribución entre los 20 grupos (M2.27): el desempleo que causa se reparte según la exposición de cada grupo (3,9 % del empleo urbano y 0,8 % del rural con alto potencial de automatización; más alta con más ingreso), y la masa salarial de cada grupo baja en esa parte. La exposición de 26 % a 38 % del empleo y la sustitución de 2 % a 5 % son de otra región (rango duplicado: 20 % a 44 % y 0,5 % a 6,5 %).",
    "clase": "exógeno (la llegada); la adopción depende del país",
    "rezago": "Salto agrícola: adopción lineal en la ventana T_k y luego meseta. Roya: caída inmediata y recuperación en 6-7 años con la renovación. IA: exposición medida en 2024; el ritmo de sustitución no está medido.",
    "parametros": [
@@ -475,6 +501,46 @@
      "unidad": "log de PTF",
      "fuente": "Sin evidencia: intervalo de 0 al salto medido de su clase, Δ_k",
      "sin_evidencia": true
+    },
+    {
+     "simbolo": "ε^exp",
+     "que": "Fracción del empleo expuesta a la IA generativa",
+     "bajo": 0.2,
+     "central": 0.32,
+     "alto": 0.44,
+     "unidad": "fracción del empleo",
+     "fuente": "OIT y Banco Mundial (2024), WP 121 (`ilo-wb-wp121-genai-latam`): de 26 % a 38 % de los empleos de América Latina; rango duplicado (regla de M0) alrededor de 32 %. Solo traduce F^IA (fracción de los empleos expuestos) a empleo total; no mueve las ecuaciones",
+     "sin_evidencia": false
+    },
+    {
+     "simbolo": "e_urb",
+     "que": "Empleo urbano con alto potencial de automatización por IA",
+     "bajo": 0.0195,
+     "central": 0.039,
+     "alto": 0.078,
+     "unidad": "fracción del empleo urbano",
+     "fuente": "WP 121, Colombia, Figura 12, p. 30 (`ilo-wb-wp121-genai-latam`): 3,9 %; punto sin rango, ×0,5 y ×2. La exposición se calculó con una correspondencia ocupacional de otro país. La fuente dice que es más alta con más educación e ingreso",
+     "sin_evidencia": false
+    },
+    {
+     "simbolo": "e_rur",
+     "que": "Empleo rural con alto potencial de automatización por IA",
+     "bajo": 0.004,
+     "central": 0.008,
+     "alto": 0.016,
+     "unidad": "fracción del empleo rural",
+     "fuente": "WP 121, Colombia, Figura 12, p. 30: 0,8 %; punto sin rango, ×0,5 y ×2",
+     "sin_evidencia": false
+    },
+    {
+     "simbolo": "γ_dec",
+     "que": "Gradiente de la exposición a la IA por decil dentro de cada área (0 = sin gradiente; 1 = el decil más pobre no está expuesto y el más rico lo está al doble)",
+     "bajo": 0,
+     "central": null,
+     "alto": 1,
+     "unidad": "fracción",
+     "fuente": "Sin evidencia (con techo): la fuente da la dirección (más exposición con más educación e ingreso) pero no la magnitud por decil; de 0 a 1 por cota de definición (φ no baja de 0)",
+     "sin_evidencia": true
     }
    ],
    "solidez": "media",
@@ -531,7 +597,7 @@
   {
    "familia": "terceros",
    "cruce": "terceros.economia",
-   "termino_latex": "X^{(p)}_t = X^{(p)}_{t-1}\\exp\\!\\left[-\\lambda_X K_t + g_{ap}\\,\\text{ap}_t\\left(1-\\frac{X^{(p)}_{t-1}}{X^{\\max}}\\right)\\right]\\ \\text{(en M1; } g_{ap}\\text{ propuesto)};\\qquad c_t \\mathrel{+}= \\zeta_X\\,\\frac{X^{(p)}_t-\\bar X^{(p)}_t}{P_tY_t/e_t}\\ \\text{(M2.6)}",
+   "termino_latex": "X^{(p)}_t = X^{(p)}_{t-1}\\exp\\!\\left[-\\lambda_X K_t + g_{ap}\\,\\text{ap}_t\\left(1-\\frac{X^{(p)}_{t-1}}{X^{\\max}}\\right)\\right]\\ \\text{(en M1; } g_{ap}\\text{ propuesto)};\\qquad c_t \\mathrel{+}= \\zeta_X\\,\\frac{X^{(p),\\text{rec}}_t-\\bar X^{(p)}_t}{P_tY_t/e_t}\\ \\text{(M2.6)}",
    "canal": "Un socio que se cierra (Venezuela en 2009-2010 y desde 2015) o se abre (preferencias andinas ATPA y ATPDEA, TLC con EE. UU., China) cambia la demanda externa de manufacturas y agro. M1 es dueño de las exportaciones al socio, de su cierre (decaimiento λ_X, medido; M1.18) y de la reapertura, que hoy es una fecha de escenario: se le propone un crecimiento logístico hasta el nivel previo X^max con g_ap, sin evidencia. M2 convierte la caída frente al promedio de los tres años anteriores en producto con ζ_X, sin estudio con identificación; el efecto se apaga cuando el promedio alcanza el nuevo nivel. Las rebajas arancelarias de Colombia en un TLC entran por la tarifa de comercio exterior de M2.15 (regla de M1); la preferencia que recibe Colombia es exposición del socio en M1 (el ATPDEA cubría 13.918 millones de USD, 54,7 % de lo vendido a EE. UU. en ago-2002 a abr-2006; `ficha-plan-2002:4`). Con g_ap y ζ_X sin evidencia, los eventos validan la dirección, no la magnitud.",
    "clase": "semiendógeno",
    "rezago": "Mismo año del cierre; el efecto en el ciclo dura unos tres años, lo que tarda el promedio en alcanzar el nuevo nivel.",
@@ -664,7 +730,7 @@
   {
    "familia": "ideas y movimientos",
    "cruce": "ideas_movimientos.economia",
-   "termino_latex": "c_t \\mathrel{-}= c_P\\,I^{\\text{paro}}_t\\ \\text{(M2.6)},\\qquad I^{\\text{paro}}_t = \\text{Paro}_t\\,\\frac{I_t}{I_{2021}};\\qquad \\ln Q^{\\text{oil}}_t,\\ \\ln Q^{\\text{carbón}}_t \\mathrel{+}= \\Delta Q^{\\text{consulta}}\\,N^{\\text{cons}}_t\\ \\ \\text{(en M1, hasta la SU-095 de 2018)}",
+   "termino_latex": "c_t \\mathrel{-}= c_P\\,I^{\\text{paro,rec}}_t\\ \\text{(M2.6)},\\qquad I^{\\text{paro}}_t = \\text{Paro}_t\\,\\frac{I_t}{I_{2021}};\\qquad \\ln Q^{\\text{oil}}_t,\\ \\ln Q^{\\text{carbón}}_t \\mathrel{+}= \\Delta Q^{\\text{consulta}}\\,N^{\\text{cons}}_t\\ \\ \\text{(en M1, hasta la SU-095 de 2018)}",
    "canal": "Los paros y bloqueos nacionales destruyen producción en proporción a su intensidad. M5 da la intensidad de la protesta I_t (luchas por año) y si hubo paro nacional (0 o 1); M2 los pasa a episodios equivalentes al paro de 2021 (I^paro = 1 en 2021), y c_P es el costo de un episodio así, de 1 a 2 meses. Las consultas populares frenaron la inversión minera mientras el canal estuvo abierto (hasta la sentencia SU-095 de 2018): la producción es de M1, que restaría ΔQ^consulta por consulta aprobada (N^cons); sin magnitud, exploración sin cifra, y los eventos de consultas solo prueban la dirección. La protesta también puede mover la evasión y la informalidad por las normas de M6, que llegan a M2 por ev_j y ς.",
    "clase": "semiendógeno",
    "rezago": "Mismo año.",
@@ -738,8 +804,8 @@
   {
    "familia": "natural",
    "cruce": "natural.economia",
-   "termino_latex": "c^N_t = \\rho_N\\,c^N_{t-1} + \\frac{\\beta_N(k_t)}{100}\\,\\frac{s^{\\text{agro}}_t}{s^{\\text{agro}}_{\\text{ref}}}\\ \\text{(M2.6)};\\qquad \\pi_t \\mathrel{+}= \\beta^\\pi_N(k_{t-1})\\ \\text{(M2.22)};\\qquad D_t = D^s_t + \\frac{\\Delta^{\\text{men}}_t}{100}\\,Y_t,\\ \\ D^s_t = \\frac{\\text{daño}_t}{100}\\,Y_t\\ \\text{(M2.7)},\\quad c^D_t = -\\frac{\\beta_D}{100}\\,\\text{daño}_t + \\alpha_t\\ln\\frac{K_t}{K_t-D^s_t}\\ \\text{(M2.6)}",
-   "canal": "El Niño seca el agro y la hidroelectricidad: baja el crecimiento del año del pico según su categoría (moderado, fuerte o extremo por el pico del ONI, con los umbrales de M1), escalado por el peso del agro, y sube la inflación del año siguiente (alimentos de 5 a 9 meses después de la fase de octubre a diciembre). La Niña no tiene término propio: entra por el daño de sus inundaciones. Un desastre súbito destruye capital dentro del año (la producción ya usa K − D) y el término de compensación hace que el primer año dé la pérdida medida, −β_D·daño; desde el segundo año pesan el capital que falta y la reconstrucción (inversión pública de M3 y, si se explora, el impulso fiscal con m_F). Las pérdidas de los eventos menores de M1 (Δ^men, de 0,06 a 0,15 % del PIB por año) son un fondo de destrucción de capital, sin compensación: actúan como más depreciación. Prueba unitaria: con un daño de 2,2 % del PIB, el primer año da −0,19 % y el segundo no repite esa pérdida. Todos son términos de las ecuaciones citadas.",
+   "termino_latex": "c^N_t = \\rho_N\\,c^N_{t-1} + \\frac{\\beta_N(k^{\\text{rec}}_t)}{100}\\,\\frac{s^{\\text{agro}}_t}{s^{\\text{agro}}_{\\text{ref}}}\\ \\text{(M2.6)};\\qquad \\pi_t \\mathrel{+}= \\beta^\\pi_N(k^{\\text{rec}}_{t-1})\\ \\text{(M2.22)};\\qquad D_t = D^s_t + \\frac{\\Delta^{\\text{men}}_t}{100}\\,Y_t,\\ \\ D^s_t = \\frac{\\text{daño}_t}{100}\\,Y_t\\ \\text{(M2.7)},\\quad c^D_t = -\\frac{\\beta_D}{100}\\,\\text{daño}^{\\text{rec}}_t + \\alpha_t\\ln\\frac{K_t}{K_t-D^s_t}\\ \\text{(M2.6)}",
+   "canal": "El Niño seca el agro y la hidroelectricidad: baja el crecimiento del año del pico según su categoría (moderado, fuerte o extremo por el pico del ONI, con los umbrales de M1), escalado por el peso del agro, y sube la inflación del año siguiente (alimentos de 5 a 9 meses después de la fase de octubre a diciembre). La Niña no tiene término propio: entra por el daño de sus inundaciones. Un desastre súbito destruye capital dentro del año (la producción ya usa K − D) y el término de compensación hace que el primer año dé la pérdida medida, −β_D·daño; desde el segundo año pesan el capital que falta y la reconstrucción (inversión pública de M3 y, si se explora, el impulso fiscal con m_F). Las pérdidas de los eventos menores de M1 (Δ^men, de 0,06 a 0,15 % del PIB por año) son un fondo de destrucción de capital, sin compensación: actúan como más depreciación. Prueba unitaria: con un daño de 2,2 % del PIB, el primer año da −0,19 % y el segundo no repite esa pérdida. Todos son términos de las ecuaciones citadas. Desde el 8-dic (decisión 11), los daños, las emergencias y la categoría de El Niño que llegan de M1 crecen con el tiempo (senda climática de M1.37): M2 no cambia de ecuaciones, pero β_N, β^π_N, β_D y ρ_R se estimaron con el clima de 1970-2026 y con la senda se suponen constantes (sin adaptación ni cambio de vulnerabilidad); más El Niño extremo mueve el crecimiento por la categoría (−0,9 puntos).",
    "clase": "exógeno",
    "rezago": "El Niño: crecimiento en el año del pico (fase de octubre a diciembre de M1; el fechado del original no se pudo confirmar); inflación el año siguiente; persistencia en el nivel según ρ_N. Desastre súbito: pérdida medida el mismo año; capital y reconstrucción desde el siguiente (el gasto se reparte en tres años, cruce fiscal).",
    "parametros": [
@@ -877,7 +943,7 @@
   {
    "familia": "sanitario",
    "cruce": "sanitario.economia",
-   "termino_latex": "c_t \\mathrel{+}= \\frac{m_C}{100}\\,\\bar R_t\\ \\text{(M2.6)},\\qquad \\beta^{\\text{SEIR}}(t)=\\beta_0\\left(1-\\kappa\\,\\frac{R(t)}{100}\\right)\\ \\text{(en M1)}",
+   "termino_latex": "c_t \\mathrel{+}= \\frac{m_C}{100}\\,\\bar R^{\\text{rec}}_t\\ \\text{(M2.6)},\\qquad \\beta^{\\text{SEIR}}(t)=\\beta_0\\left(1-\\kappa\\,\\frac{R(t)}{100}\\right)\\ \\text{(en M1)}",
    "canal": "La epidemia y el aislamiento hunden la producción del año en proporción al rigor medio de las medidas R̄ (índice OxCGRT); el desempleo y la pobreza salen de M2.3 y M2.24. Parte del choque de 2020 es la recesión mundial simultánea, que entra por los términos de intercambio y las exportaciones: la separación de factores de Q2a debe repartir los dos. m_C es una cota que sale de 2020, así que el PIB de 2020 no prueba este canal (circularidad): se prueba con 2021 y la reapertura.",
    "clase": "exógeno (la pandemia); propio (el rigor)",
    "rezago": "Mismo trimestre; rebote en 2021 (+10,8 %) y 2022 (+7,3 %).",
@@ -943,7 +1009,7 @@
   {
    "familia": "migratorio",
    "cruce": "migratorio.economia",
-   "termino_latex": "N^L_t = \\text{part}_t\\,PET_t + \\text{part}^V_t\\,M^{V,PET}_t\\ \\text{(M2.2)};\\qquad u_t \\mathrel{+}= -\\beta^{mig}_e\\,\\Delta s^{mig}_t\\,\\nu^{\\text{baja}}_t\\ \\text{(M2.3)};\\qquad \\mu_{g,\\text{inf},t} = \\mu_{g,\\text{inf}}\\,e^{\\beta^{mig}_w s^{mig}_{g,t}}\\ \\text{(M2.23)};\\qquad REM_t\\ \\text{(M2.13 y M2.23, una sola vez)}",
+   "termino_latex": "N^L_t = \\text{part}_t\\,PET_t + \\text{part}^V_t\\,M^{V,PET}_t\\ \\text{(M2.2)};\\qquad u_t \\mathrel{+}= -\\beta^{mig}_e\\,\\Delta s^{mig,\\text{rec}}_t\\,\\nu^{\\text{baja}}_t\\ \\text{(M2.3)};\\qquad \\mu_{g,\\text{inf},t} = \\mu_{g,\\text{inf}}\\,e^{\\beta^{mig}_w s^{mig,\\text{rec}}_{g,t}}\\ \\text{(M2.23)};\\qquad REM_t\\ \\text{(M2.13 y M2.23, una sola vez)}",
    "canal": "La llegada de migrantes sube la fuerza laboral (con su propia participación) y la oferta de trabajo informal y de baja calificación: baja el ingreso laboral informal de los grupos expuestos, por la exposición de cada grupo y dentro de la masa informal, que sigue cerrando, y sube el desempleo de los nativos de baja calificación; por el bloque de 20 grupos suben la pobreza y el Gini. El salario por hora y la tasa de empleo son márgenes distintos del ingreso laboral, así que usar los dos no cuenta dos veces. La emigración trae remesas, que entran una sola vez. Los estudios usan 2013-2019, dentro de la bóveda de M2, y el éxodo fijó los parámetros: este canal no se valida con la misma migración; su prueba es el patrón reservado de Lombardo y otros (2021). La regularización (RAMV y PEP en 2018, ETPV en 2021-2023) no tiene término en M2: va por la informalidad de M6.",
    "clase": "exógeno",
    "rezago": "Mismo año; efecto local (departamento), que en el modelo nacional actúa sobre la cola baja y el sector informal.",
@@ -1059,7 +1125,7 @@
   {
    "familia": "económico externo",
    "cruce": "economico_externo.economia",
-   "termino_latex": "c_t \\mathrel{+}= \\beta_T\\tfrac{(X/Y)_t}{(X/Y)_{\\text{ref}}}\\ln\\frac{TOT_t}{TOT^{\\text{tend}}_t}\\ \\text{(M2.6)};\\quad TT_t\\ \\text{(M2.13)};\\quad \\Delta\\ln q_t \\mathrel{-}= a_T\\,\\Delta\\ln TOT_t\\ \\text{(M2.14)};\\quad \\ln\\iota^*_t \\mathrel{-}= \\nu_r\\left(r^*_t+\\tfrac{\\mathit{sp}_t}{100}-\\pi^*_t-\\bar r\\right)\\ \\text{(M2.9)};\\quad \\pi_t \\mathrel{+}= 100\\,\\mu_e\\,\\Delta\\ln e_{t-1} + \\mu_*\\left(\\pi^*_t-\\bar\\pi^*\\right)\\ \\text{(M2.22)}",
+   "termino_latex": "c_t \\mathrel{+}= \\beta_T\\tfrac{(X/Y)_t}{(X/Y)_{\\text{ref}}}\\ln\\frac{TOT^{\\text{rec}}_t}{TOT^{\\text{tend}}_t}\\ \\text{(M2.6)};\\quad TT_t\\ \\text{(M2.13)};\\quad \\Delta\\ln q_t \\mathrel{-}= a_T\\,\\Delta\\ln TOT_t\\ \\text{(M2.14)};\\quad \\ln\\iota^*_t \\mathrel{-}= \\nu_r\\left(r^*_t+\\tfrac{\\mathit{sp}_t}{100}-\\pi^*_t-\\bar r\\right)\\ \\text{(M2.9)};\\quad \\pi_t \\mathrel{+}= 100\\,\\mu_e\\,\\Delta\\ln e_{t-1} + \\mu_*\\left(\\pi^{*,\\text{rec}}_t-\\bar\\pi^*\\right)\\ \\text{(M2.22)}",
    "canal": "Los precios de exportación, ponderados por su peso (M2.12), mueven el producto del año (ciclo), el ingreso nacional (ganancia de intercambio), el tipo de cambio real (enfermedad holandesa parcial) y, por el costo del capital, la inversión; la devaluación y la inflación de EE. UU. pasan a la inflación (sin evidencia). Todos son términos de las ecuaciones citadas, no se suman aparte. La tasa de la Reserva Federal encarece la deuda que se refinancia (M2.21). Las crisis financieras mundiales (régimen raro de M1) llegan a la vez por precios, exportaciones, remesas e inversión extranjera. El tipo de cambio sale de M2.14, no es un choque de entrada. El 0,18 de Dube y Vargas (salario agrícola y café) no se usa aquí: es del patrón 18 de M4.",
    "clase": "exógeno (precios, tasa de la Fed e inflación de EE. UU.); semiendógeno (EMBI)",
    "rezago": "Términos de intercambio: mismo año en el ciclo; en el tipo de cambio, impacto el mismo año y el resto por la corrección hacia q̄ (velocidad a_E). Tasa de EE. UU.: en la inversión, el mismo año; en los intereses, con la deuda que se refinancia (17 % el primer año y la mitad en 3,8 años con μ = 1/6). Inflación: el traspaso de la devaluación con un año de rezago.",
@@ -1139,7 +1205,7 @@
   {
    "familia": "económico externo",
    "cruce": "economico_externo.fiscal",
-   "termino_latex": "R^{\\text{pet}}_t = \\kappa^{\\text{pet}}_t\\,Q^{\\text{oil}}_t\\,e_t\\left(\\frac{P^{\\text{oil}}_{t-1}}{P^{\\text{oil}}_{\\text{ref}}}\\right)^{\\theta_p}\\ \\text{(M2.16)};\\qquad g^{FEPC}_t = \\psi_{FEPC,t}\\,\\max\\!\\left(0,\\ P^{\\text{Brent}}_t-P^{\\text{local}}_t\\right)\\ \\text{(M2.17)};\\qquad i_t\\ \\text{(M2.21)}",
+   "termino_latex": "R^{\\text{pet}}_t = \\kappa^{\\text{pet}}_t\\,Q^{\\text{oil}}_t\\,e_t\\left(\\frac{P^{\\text{oil,rec}}_{t-1}}{P^{\\text{oil}}_{\\text{ref}}}\\right)^{\\theta_p}\\ \\text{(M2.16)};\\qquad g^{FEPC}_t = \\psi_{FEPC,t}\\,\\max\\!\\left(0,\\ P^{\\text{Brent}}_t-P^{\\text{local}}_t\\right)\\ \\text{(M2.17)};\\qquad i_t\\ \\text{(M2.21)}",
    "canal": "La renta petrolera (componente exportador de los dividendos de Ecopetrol) sigue al precio con un año de rezago; el impuesto ad valorem al café sigue al valor exportado del mismo año y entra a la renta de materias primas del fondo (M2.19) con la tarifa de la regla de M1; el subsidio a los combustibles (FEPC) se mueve al revés, con una sensibilidad que se escala con el volumen y la tasa de cambio; las tasas externas encarecen la deuda nueva; la tasa de cambio revalúa la deuda externa (M2.20). Todos son términos de las ecuaciones citadas.",
    "clase": "exógeno",
    "rezago": "Dividendos: un año (2014 → 2015-2016). Impuesto al café: el mismo año. Intereses: según el plazo de la deuda.",
@@ -2026,11 +2092,11 @@
    "latex": "\\theta_{IA}",
    "que": "Ganancia de productividad por la adopción completa de IA generativa",
    "neutro": 0,
-   "bajo": 0.0,
+   "bajo": -0.074,
    "central": null,
    "alto": 0.074,
    "unidad": "log de PTF por unidad de adopción",
-   "fuente": "Sin evidencia: el estudio mide exposición (8 % a 14 % de los empleos con potencial de aumento de productividad), no efecto. Intervalo de 0 al salto de productividad medido de su clase (Δ_k, opción (b) de la Pregunta 1)",
+   "fuente": "Sin evidencia: el estudio mide exposición (8 % a 14 % de los empleos con potencial de aumento de productividad), no efecto. Intervalo simétrico, tan ancho como el salto de productividad medido de su clase (Δ_k), por la regla M0.6: ninguna identidad fija el signo (revisión del 9-dic; antes iba de 0 al techo)",
    "peldano": 5,
    "rol": "sin evidencia"
   },
@@ -2176,6 +2242,162 @@
    "fuente": "Sin medir. Techo recomendado por el Comité de la Regla Fiscal vía el MFMP 2019 (`ficha-plan-2014:6`): intervalo de 0 al techo (opción (b) de la Pregunta 1)",
    "peldano": 5,
    "rol": "sin evidencia (con techo)"
+  },
+  {
+   "simbolo": "ε^exp",
+   "latex": "\\varepsilon^{\\text{exp}}",
+   "que": "Fracción del empleo expuesta a la IA generativa",
+   "neutro": 0,
+   "bajo": 0.2,
+   "central": 0.32,
+   "alto": 0.44,
+   "unidad": "fracción del empleo",
+   "fuente": "OIT y Banco Mundial (2024), WP 121 (`ilo-wb-wp121-genai-latam`): de 26 % a 38 % de los empleos de América Latina; rango duplicado (regla de M0) alrededor de 32 %. Solo traduce F^IA (fracción de los empleos expuestos) a empleo total; no mueve las ecuaciones",
+   "peldano": 3,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "e_urb",
+   "latex": "e_{\\text{urb}}",
+   "que": "Empleo urbano con alto potencial de automatización por IA",
+   "neutro": 0,
+   "bajo": 0.0195,
+   "central": 0.039,
+   "alto": 0.078,
+   "unidad": "fracción del empleo urbano",
+   "fuente": "WP 121, Colombia, Figura 12, p. 30 (`ilo-wb-wp121-genai-latam`): 3,9 %; punto sin rango, ×0,5 y ×2. La exposición se calculó con una correspondencia ocupacional de otro país. La fuente dice que es más alta con más educación e ingreso",
+   "peldano": 3,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "e_rur",
+   "latex": "e_{\\text{rur}}",
+   "que": "Empleo rural con alto potencial de automatización por IA",
+   "neutro": 0,
+   "bajo": 0.004,
+   "central": 0.008,
+   "alto": 0.016,
+   "unidad": "fracción del empleo rural",
+   "fuente": "WP 121, Colombia, Figura 12, p. 30: 0,8 %; punto sin rango, ×0,5 y ×2",
+   "peldano": 3,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "γ_dec",
+   "latex": "\\gamma_{\\text{dec}}",
+   "que": "Gradiente de la exposición a la IA por decil dentro de cada área (0 = sin gradiente; 1 = el decil más pobre no está expuesto y el más rico lo está al doble)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 1,
+   "unidad": "fracción",
+   "fuente": "Sin evidencia (con techo): la fuente da la dirección (más exposición con más educación e ingreso) pero no la magnitud por decil; de 0 a 1 por cota de definición (φ no baja de 0)",
+   "peldano": 5,
+   "rol": "sin evidencia (con techo)"
+  },
+  {
+   "simbolo": "ν_L",
+   "latex": "\\nu_L",
+   "que": "Del flujo de crédito a las empresas (frente a la corrida de referencia) al objetivo de la inversión privada (M2.9; puente M11.17)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción de la inversión por punto del PIB de crédito",
+   "fuente": "la cifra, el rango y la fuente viven en M11 (dueño del puente); aquí solo se nombra el término. Neutro 0: con M11 apagado M2 queda sin canal financiero, como hoy",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "ν_N",
+   "latex": "\\nu_N",
+   "que": "Del crédito hipotecario nuevo (frente a la referencia) a la inversión residencial en el objetivo de M2.9 (puente M11.18; en M11 se llamaba ν_V)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción de la inversión por punto del PIB de crédito",
+   "fuente": "la cifra, el rango y la fuente viven en M11 (dueño del puente); aquí solo se nombra el término. Neutro 0: con M11 apagado M2 queda sin canal financiero, como hoy",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "ν_c",
+   "latex": "\\nu_c",
+   "que": "Del flujo de crédito de consumo a los hogares (frente a la referencia) al ciclo M2.6 (puente M11.17)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "puntos del ciclo por punto del PIB de crédito",
+   "fuente": "la cifra, el rango y la fuente viven en M11 (dueño del puente); aquí solo se nombra el término. Neutro 0: con M11 apagado M2 queda sin canal financiero, como hoy",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "ν_H",
+   "latex": "\\nu_H",
+   "que": "Del precio real de la vivienda (frente a la referencia) a la construcción en el ciclo M2.6 (puente M11.18)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "puntos del ciclo por log del precio",
+   "fuente": "la cifra, el rango y la fuente viven en M11 (dueño del puente); aquí solo se nombra el término. Neutro 0: con M11 apagado M2 queda sin canal financiero, como hoy",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "σ_e",
+   "latex": "\\sigma_e",
+   "que": "Dispersión (log) del peso aleatorio de un enlace de conducta (A1, M2.28)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": null,
+   "unidad": "log",
+   "fuente": "Sin cifra: la dispersión del efecto entre episodios observados no está medida para ningún enlace de M2; se aplica la regla «sin dato» de M0. Prueba de rechazo: si la cobertura de las bandas fuera de muestra no mejora frente a σ = 0, vuelve a 0",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "π_e",
+   "latex": "\\pi_e",
+   "que": "Probabilidad de que un enlace de conducta se corte en un año (A1)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": null,
+   "unidad": "probabilidad",
+   "fuente": "Sin cifra: sin dato de cortes de los enlaces (regla «sin dato» de M0)",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "φ_e",
+   "latex": "\\phi_e",
+   "que": "Persistencia anual del peso aleatorio de un enlace (A1)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "sin unidad",
+   "fuente": "Sin cifra: irrelevante con σ = 0; regla «sin dato» de M0 Neutro: inerte con σ_e = 0.",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "ρ_c",
+   "latex": "\\rho_c",
+   "que": "Correlación entre los pesos de los enlaces que salen del mismo motor (A1)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "sin unidad",
+   "fuente": "Sin cifra: irrelevante con σ = 0; regla «sin dato» de M0 Neutro: inerte con σ_e = 0.",
+   "peldano": 5,
+   "rol": "sin evidencia"
   }
  ],
  "entradas": [
@@ -2183,205 +2405,289 @@
    "variable": "Magnitudes, rangos, peldaño y procedencia de cada efecto; factores de puente (PIB de la PWT a pesos de 2015, capacidad estatal a DE del WGI)",
    "unidad": "—",
    "de": "M0",
-   "cuando": "fuera del paso"
+   "cuando": "fuera del paso",
+   "tipo_enlace": "no aplica",
+   "detalle_enlace": "parámetros de M0: fuera del paso"
   },
   {
    "variable": "Precios del café, el petróleo, el carbón y el oro; precio de las importaciones; términos de intercambio (dueño M1, que los llama TI)",
    "unidad": "US$; índice",
    "de": "M1 (la arista M1 → M2 del diagrama dice precios, tasas, clima, migración y reglas: le faltan tecnología, terceros y pandemia)",
-   "cuando": "mismo año (la renta petrolera usa el precio del año anterior)"
+   "cuando": "mismo año (la renta petrolera usa el precio del año anterior)",
+   "tipo_enlace": "mixto",
+   "detalle_enlace": "contable: M2.12 y M2.13 (identidades); conducta: e01, e02 y e03"
   },
   {
    "variable": "Exportaciones por producto (café, petróleo, carbón, oro), para los pesos σ^X y el impuesto al café",
    "unidad": "millones de US$",
    "de": "M1 (series observadas; en escenarios, su regla)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "pesos y recaudo del impuesto al café (identidades)"
   },
   {
    "variable": "Producción de petróleo y de café (en escenarios, con la regla de M1, que restaría ΔQ^consulta)",
    "unidad": "barriles; sacos",
    "de": "M1 (serie observada; en escenarios, regla)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "cantidad de la renta petrolera (elasticidad 1, mecánica)"
   },
   {
    "variable": "Tasa de la Reserva Federal r* e inflación de EE. UU. π*",
    "unidad": "% anual",
    "de": "M1",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "mixto",
+   "detalle_enlace": "contable: costo de la deuda y Δln e (M2.20, M2.21, M2.14); conducta: e04 y e05"
   },
   {
    "variable": "Spread soberano sp (EMBI), semiendógeno",
    "unidad": "puntos básicos",
    "de": "M1 (serie observada; en un contrafactual queda igual: su reacción es de M9)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "mixto",
+   "detalle_enlace": "contable: tasa efectiva (M2.21); conducta: e04"
   },
   {
    "variable": "Fase, pico y categoría de ENSO (moderado, fuerte o extremo con los umbrales de M1); daño de los desastres súbitos; pérdidas de fondo de los eventos menores Δ^men",
    "unidad": "categoría y °C; % del PIB",
    "de": "M1",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "mixto",
+   "detalle_enlace": "contable: capital destruido D_t (M2.7); conducta: e06 y e07"
   },
   {
    "variable": "Rigor medio del aislamiento R̄",
    "unidad": "índice 0-100 (OxCGRT)",
    "de": "M1",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "conducta",
+   "detalle_enlace": "e08"
   },
   {
    "variable": "Reglas vigentes: tarifas legales (con el impuesto al café), regla del SGP, regla fiscal y cláusula de escape observada, aranceles (χ), meta de inflación del Banco de la República",
    "unidad": "varias",
    "de": "M1 (registro ADICO; la cláusula en escenarios es de M2)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "reglas legales: tarifas, SGP, regla fiscal, cláusula de escape, aranceles y meta de inflación"
   },
   {
    "variable": "Curvas de adopción: IA F^IA y variedades resistentes r (la factura electrónica F^FE la usa M6, no M2)",
    "unidad": "fracción",
    "de": "M1 (Bass y escalones)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "conducta",
+   "detalle_enlace": "e10 y e12"
   },
   {
    "variable": "Exportaciones al socio que se cierra X^V, su cierre K y la reapertura (fecha de escenario)",
    "unidad": "millones de US$; 0-1",
    "de": "M1 (dueño; M1.18)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "conducta",
+   "detalle_enlace": "e09"
   },
   {
    "variable": "Desembolsos del FMI, el Banco Mundial y el BID (solo lo girado); financiamiento multilateral disponible B^max, informativo. Las amortizaciones son de M2 (integración del 5-dic; serie de SUAMECA en la historia; en escenarios, el saldo sobre el plazo medio)",
    "unidad": "millones de US$",
    "de": "M1 (observados; en escenarios, su regla de activación)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "desembolsos y financiamiento disponible (M2.20)"
   },
   {
    "variable": "Avance de los saltos técnicos ϖ_k (M1 los llama w_k) e índice de estabilidad de reglas IER",
    "unidad": "fracción; conteo",
    "de": "M1",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "conducta",
+   "detalle_enlace": "e11 y e13"
   },
   {
    "variable": "Régimen de crisis global (informativo: llega por precios, exportaciones, remesas e inversión extranjera)",
    "unidad": "0-1",
    "de": "M1",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "no aplica",
+   "detalle_enlace": "informativo: no entra a ninguna ecuación"
   },
   {
    "variable": "Remesas y renta neta al exterior",
    "unidad": "% del PIB",
    "de": "M1 (series observadas que transmite; en escenarios, palanca de M10)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "mixto",
+   "detalle_enlace": "contable: ingreso nacional (M2.13); conducta: e14"
   },
   {
    "variable": "Tasa de interés de los TES (para i^dom en la historia; en escenarios la calcula M2)",
    "unidad": "% anual",
    "de": "M1 (serie observada que transmite; por bajar)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "costo de la deuda interna (M2.21)"
   },
   {
    "variable": "Stock nacional de migrantes venezolanos M^V y su parte en edad de trabajar; regularización",
    "unidad": "personas; fracción",
    "de": "M1 (dueño del stock y el flujo nacionales; M7 los reparte por departamento)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "mixto",
+   "detalle_enlace": "contable: fuerza laboral (M2.2); conducta: e15"
   },
   {
    "variable": "Población en edad de trabajar por área (urbana y rural) y población total, urbana y rural. La participación laboral no llega: es estado de M2",
    "unidad": "personas; fracción",
    "de": "M7 (la arista M7 → M2 del diagrama dice fuerza laboral: debe decir población en edad de trabajar y escolaridad)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "población: identidad"
   },
   {
    "variable": "Escolaridad por cohorte, que M2 convierte en capital humano h con los retornos de Núñez y Sánchez (2000) vía Cárdenas (13,4 %, 10,1 % y 6,8 %; `cardenas-2001-crecimiento-colombia`)",
    "unidad": "años",
    "de": "M7 (educación)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "capital humano de la PWT"
   },
   {
    "variable": "Reformas aprobadas o retiradas (tarifas, bases, pensiones, SGP) y acuerdos de gasto",
    "unidad": "varias",
    "de": "M5",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "leyes aprobadas o retiradas (reglas)"
   },
   {
    "variable": "Intensidad de la protesta I_t y paro nacional; M2 los pasa a I^paro (episodios equivalentes al paro de 2021)",
    "unidad": "luchas por año; 0-1",
    "de": "M5 (falta en la arista M5 → M2 del diagrama, que solo dice reformas)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "conducta",
+   "detalle_enlace": "e17"
   },
   {
    "variable": "Normas caídas en las cortes, con su efecto diferido en recaudo o gasto",
    "unidad": "lista",
    "de": "M5",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "reglas caídas (efecto diferido, regla)"
   },
   {
    "variable": "Inversión pública ejecutada I^G y efectiva I^ef (M3 es dueño de las dos y de la cota por la fuga φ); acervo de obras inconclusas. M2 usa la razón de cada una con su valor observado",
    "unidad": "billones de pesos de 2015; fracción",
    "de": "M3",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "mixto",
+   "detalle_enlace": "contable: acervos de capital público (M2.7 y M2.8); conducta: e16"
   },
   {
    "variable": "Gasto ejecutado en caja y rezago presupuestal, para la identidad fiscal",
    "unidad": "billones de pesos de 2015",
    "de": "M3",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "identidad fiscal"
   },
   {
    "variable": "Evasión del IVA y de la renta ev_j, con el efecto de la factura electrónica ya dentro (M6.8); desde 2005",
    "unidad": "fracción del recaudo potencial",
    "de": "M6",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "evasión: identidad del recaudo (M2.15)"
   },
   {
    "variable": "Informalidad laboral y necesidad",
    "unidad": "fracción de los ocupados",
    "de": "M6",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "partes de la masa salarial (M2.23)"
   },
   {
    "variable": "Pago de cartera declarada (recaudo por gestión)",
    "unidad": "fracción",
    "de": "M6",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "recaudo por gestión (M2.15)"
   },
   {
    "variable": "Confianza interpersonal Θ",
    "unidad": "% que dice que se puede confiar",
    "de": "M6 (dueña de la confianza; la serie es de M7). La arista M6 → M2 del diagrama solo dice evasión e informalidad",
-   "cuando": "año anterior"
+   "cuando": "año anterior",
+   "tipo_enlace": "conducta",
+   "detalle_enlace": "e18"
   },
   {
    "variable": "Tasa de homicidios V",
    "unidad": "por 100.000 habitantes",
    "de": "M4",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "conducta",
+   "detalle_enlace": "e19"
   },
   {
    "variable": "Capacidad estatal S. M4 la da en agencias (red de AGJR) y el canal β_S la necesita en DE del WGI entre países: el puente lo fija M0 con Hanson y Sigman (1970-2015). Contrato (integración del 5-dic): la capacidad propia es de M3 y la red de AGJR, en agencias, de M4, que debe restaurarla (hoy no la calcula nadie)",
    "unidad": "índice de agencias; DE",
    "de": "M4",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "conducta",
+   "detalle_enlace": "e20"
   },
   {
    "variable": "Renta de la coca y de la economía ilegal ℱ^ilegal: se prueba aparte, fuera de la estimación del tipo de cambio real",
    "unidad": "% del PIB",
    "de": "M4 (falta en la arista M4 → M2 del diagrama)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "conducta",
+   "detalle_enlace": "exploración: fuera de la estimación del tipo de cambio real; sin término hoy (no es enlace con peso)"
   },
   {
    "variable": "Desplazamiento y tierra abandonada: sin canal con cifra en M2 (los cruces de tierra los lleva M4)",
    "unidad": "personas; ha",
    "de": "M4",
-   "cuando": "año anterior"
+   "cuando": "año anterior",
+   "tipo_enlace": "no aplica",
+   "detalle_enlace": "sin canal con cifra en M2"
   },
   {
    "variable": "Fracción del experimento de la red de capacidad municipal f^AG",
    "unidad": "0-1",
    "de": "M10 (palanca del experimento de Q3; integración del 5-dic: M4 no la produce)",
-   "cuando": "mismo año"
+   "cuando": "mismo año",
+   "tipo_enlace": "no aplica",
+   "detalle_enlace": "palanca de M10"
+  },
+  {
+   "variable": "Crédito de M11 frente a la corrida de referencia: flujos a las empresas (ℓ^f) y de consumo (ℓ^h), crédito hipotecario nuevo N y precio real de la vivienda p^H",
+   "unidad": "fracción del PIB; log",
+   "de": "M11",
+   "cuando": "mismo año (M11 corre en el paso 8, antes que M2)",
+   "tipo_enlace": "conducta",
+   "detalle_enlace": "e21: puentes M11.17 y M11.18 (ν_L y ν_N en M2.9; ν_c y ν_H en M2.6); sin cifra, neutro 0"
+  },
+  {
+   "variable": "Costo neto de los rescates financieros a^resc (desembolsos menos recuperaciones de FOGAFIN, M11.16)",
+   "unidad": "% del PIB",
+   "de": "M11",
+   "cuando": "mismo año",
+   "tipo_enlace": "contable",
+   "detalle_enlace": "suma a la identidad de la deuda (M2.20); neutro 0, y con M11 apagado sigue en la cuña a, como hoy"
   },
   {
    "variable": "Modos, escenarios y palancas (s^B, remesas, participación laboral y σ^fx de escenario, variantes de cuña y de estructura)",
    "unidad": "—",
    "de": "M10",
-   "cuando": "fuera del paso"
+   "cuando": "fuera del paso",
+   "tipo_enlace": "no aplica",
+   "detalle_enlace": "palancas y modos de M10"
   }
  ],
  "salidas": [
@@ -2667,7 +2973,7 @@
    "criterio": "Se registran con fecha y huella al cerrar E1 y se comparan con los datos oficiales: es la única prueba ciega."
   }
  ],
- "neutro": "Con todos los canales en su valor neutro (β_V = β_τ = θ_G = β_S = β_C = θ_IA = 0; ν_V = ν_r = ν_U = 0; a_T = a_F = b_T = b_F = 0; todos los términos de choque en 0; m_F = 0; s^B = 0) y las cuñas año a año, incluidas las del capital, el empleo, el tipo de cambio real y el deflactor, M2 reproduce la historia observada de 1970-2026 en todas sus series con dato: la PTF y el capital de la PWT, el empleo, la deuda compuesta, el recaudo de la DIAN, el desempleo (desde 1975), la inflación y la pobreza y el Gini de cada serie oficial. El fondo de ahorro es el observado (FAEP y FAE), y la palanca s^B solo agrega encima. No reproduce el modelo de Steven, porque M2 no existe en él. Hacia el zoom su neutro es no mandar nada: el enganche 1 de M9 queda sin anclas (el zoom arranca de los valores de `src/config.js`) y el enganche 7 (regla de reacción fiscal) queda apagado, así que `node tools/regresion.js` da la misma huella. Prueba de neutralidad: con M2 en neutro, Δ = 0 para cualquier contrafactual cuyo único canal sean los parámetros apagados, y M9 da idéntico. Los contrafactuales que mueven tarifas (M2.15), reglas del SGP (M2.17) o la regla fiscal (M2.18) siguen dando Δ ≠ 0 con los canales apagados: son contabilidad, no un canal.",
+ "neutro": "Con todos los canales en su valor neutro (β_V = β_τ = θ_G = β_S = β_C = θ_IA = 0; ν_V = ν_r = ν_U = 0; a_T = a_F = b_T = b_F = 0; todos los términos de choque en 0; m_F = 0; s^B = 0) y las cuñas año a año, incluidas las del capital, el empleo, el tipo de cambio real y el deflactor, M2 reproduce la historia observada de 1970-2026 en todas sus series con dato: la PTF y el capital de la PWT, el empleo, la deuda compuesta, el recaudo de la DIAN, el desempleo (desde 1975), la inflación y la pobreza y el Gini de cada serie oficial. El fondo de ahorro es el observado (FAEP y FAE), y la palanca s^B solo agrega encima. No reproduce el modelo de Steven, porque M2 no existe en él. Hacia el zoom su neutro es no mandar nada: el enganche 1 de M9 queda sin anclas (el zoom arranca de los valores de `src/config.js`) y el enganche 7 (regla de reacción fiscal) queda apagado, así que `node tools/regresion.js` da la misma huella. Prueba de neutralidad: con M2 en neutro, Δ = 0 para cualquier contrafactual cuyo único canal sean los parámetros apagados, y M9 da idéntico. Los contrafactuales que mueven tarifas (M2.15), reglas del SGP (M2.17) o la regla fiscal (M2.18) siguen dando Δ ≠ 0 con los canales apagados: son contabilidad, no un canal. Con los mecanismos del 8-dic en su neutro (σ_e = 0 y π_e = 0 en todos los enlaces de conducta, A1; ν_L = ν_N = ν_c = ν_H = 0 y a^resc = 0, los puentes de M11; F^IA = 0 o σ_IA = 0 en M2.27) las ecuaciones de M2 son exactamente las de hoy, y esa es la versión que se publica al lado, como sensibilidad.",
  "artificios": [
   "Inversión de cuñas: w = x observado − f(x) en una pasada por serie y por año; costo despreciable.",
   "Punto fijo de PIB y desempleo dentro del año (M2.1-M2.3): una ecuación en u, monótona y de raíz única (su derivada, 1 − κ_u(1 − α)·100/(100 − u), es positiva para u < 57 con κ_u ≤ 0,82 y α ≥ 0,48); se resuelve con bisección o Newton en 3 a 5 iteraciones. No es lineal: ln(1 − u/100) no lo es. El impulso fiscal del mismo año (m_F) cierra un lazo con el fisco que se resuelve con 2 o 3 iteraciones de punto fijo, que convergen si m_F·max(ρ_y, ηR/100) < 1.",
@@ -2698,7 +3004,10 @@
   "Contrato, para el coordinador. Dueños: M2 de la participación laboral, de la cláusula de escape en escenarios (M1 solo la registra), de la tasa de los TES y de la rigidez por componente (M3 la lee); M1 del stock y el flujo nacionales de migrantes (M7 reparte por departamento), de los términos de intercambio (M2.12 es contraste) y de las exportaciones al socio; M3 de la inversión ejecutada y efectiva (M2 solo acumula los acervos); M6 de la evasión, con el efecto de la factura electrónica, y de la confianza (M6 y M7 dicen ambos que la mandan). La capacidad estatal la piden M4 y M3. Aristas que faltan o se quedan cortas en el diagrama: M2 → M1 (PIB por habitante, tipo de cambio real y cláusula de escape), M2 → M3, M2 → M4 (valor agregado), M2 → M7 (ingreso y desempleo), M2 → M10; M1 → M2 no nombra tecnología, terceros ni pandemia; M4 → M2 no nombra la renta ilegal ni f^AG; M5 → M2 no nombra la protesta; M6 → M2 no nombra la confianza; M7 → M2 dice fuerza laboral y debe decir población en edad de trabajar y escolaridad. Unidades y nombres: M2 calcula en unidades de la PWT y reporta en pesos de 2015 con un factor de puente de M0; M1 llama TI a los términos de intercambio, e al tipo de cambio real y w_k al avance tecnológico. M9 espera recaudo del gobierno general (22,5 % en su año base) y M2 da el del GNC (14,7 % del PIB en 2025): el enganche 1 necesita un factor de cobertura medido en el año de anclaje. La matriz de choques necesita las mismas correcciones de eventos que aquí van en «Anclan» y «Contexto».",
   "Roles por revisar en `procedencia.json`: Hernández (2013) como ancla del ciclo por términos de intercambio deja a FMI (2006) como contraste; Lombardo y otros (2021) pasaría de ancla a patrón reservado del bloque de distribución; el 0,18 de Dube y Vargas es del patrón 18 de M4 y M2 no lo usa; Bellon y otros (2022) es ancla de M6, no de M2.",
   "En un contrafactual el spread queda igual al observado (su reacción es de M9): M2 subestima el ahorro de intereses de una deuda más baja, y la diferencia se reporta aparte con el zoom.",
-  "Crítica de Lucas: las cuñas y las elasticidades (η, ε^B, β_T) pueden cambiar con la política; se declara como supuesto y se publica la sensibilidad a la forma de la cuña."
+  "Crítica de Lucas: las cuñas y las elasticidades (η, ε^B, β_T) pueden cambiar con la política; se declara como supuesto y se publica la sensibilidad a la forma de la cuña.",
+  "La distribución de la IA entre los 20 grupos se arma con dos cifras de Colombia (3,9 % urbano y 0,8 % rural, de una correspondencia ocupacional de otro país) y un gradiente por decil sin cifra (γ_dec); no hay estimación colombiana de cuánto del desempleo por IA le toca a cada decil, ni de la complementariedad (8 % a 14 % de los empleos con potencial de aumento), que solo entra por θ_IA. Sirve para la dirección y el orden de magnitud.",
+  "Los pesos aleatorios de los enlaces (A1) no tienen cifra: ninguna de las 21 relaciones de conducta de M2 tiene una dispersión del efecto entre episodios; entran con neutro 0 y la regla «sin dato» de M0, y solo se prenden si la cobertura fuera de muestra de las bandas mejora.",
+  "El crédito de M11 entra por los puentes M11.17 y M11.18 del mismo año (ν_L, ν_N, ν_c y ν_H, sin estudio colombiano con identificación: de cero al techo contable) y el costo neto de los rescates por a^resc en la deuda. Con M11 apagado M2 no tiene canal financiero. La mala asignación del capital (debilidad 4) no tiene canal: sigue en la cuña de la PTF."
  ],
  "preguntas_para_edwin": [
   {
@@ -2709,7 +3018,8 @@
     "(b) De cero al techo cuando la contabilidad o la definición fijan el signo, con la misma marca «sin evidencia» y la misma calidad baja.",
     "(c) No mostrar cifra hasta que haya estudio."
    ],
-   "recomendacion": "(b): no muestra signos imposibles y conserva el techo; lo único que quita es la parte del intervalo que la contabilidad descarta."
+   "recomendacion": "(b): no muestra signos imposibles y conserva el techo; lo único que quita es la parte del intervalo que la contabilidad descarta.",
+   "respuesta_8dic": "Respuesta de Edwin (8-dic, pregunta 7 del documento de ecuaciones): Sí (opción (b)). Cómo se aplica: ya estaba aplicada en este documento: de cero al techo solo cuando la contabilidad o la definición fijan el signo."
   }
  ],
  "verificacion_nota": "El 5-dic-2026 tres verificadores independientes revisaron esta especificación, cada uno con una lente: matemática, 35 (8 de gravedad alta, 16 de gravedad media, 11 de gravedad baja); evidencia, 30 (2 de gravedad alta, 15 de gravedad media, 13 de gravedad baja); choques y acople, 30 (6 de gravedad alta, 18 de gravedad media, 6 de gravedad baja). Se aplicaron los de gravedad alta y media que resultaron correctos y los bajos que eran baratos; las cifras que cambian se recalcularon con los datos del repositorio (MCO con errores de Newey-West). Donde un hallazgo se aplicó solo en parte o no se aplicó, la última columna dice por qué. Los cambios de otros archivos que piden algunos hallazgos (diagrama, matriz de choques, catálogo, `contrato.js`) quedan anotados en «Debilidades y alternativas» y no se hicieron aquí.",
@@ -3300,5 +3610,201 @@
    "f^AG es una palanca de M10, no una salida de M4."
   ],
   "detalle": "docs/ECUACIONES-MOTORES.md y datos/ecuaciones_motores.json"
+ },
+ "enlaces_a1": {
+  "nota": "Enlaces de entrada: contables y de conducta (A1). Un enlace es contable si el valor que llega entra a una identidad (plata, presupuesto, población, reglas legales): la plata debe cuadrar, así que su peso aleatorio es siempre 1 (σ = 0 y π = 0). Es de conducta si pasa por un coeficiente de comportamiento (β, θ, ν, μ, ζ, a, b): entra con el peso de M2.28. De las 35 filas de «Entradas» (las 34 de antes y la nueva de M11), 13 son contables, 7 mixtas (su parte contable y su parte de conducta se separan por ecuación), 10 de conducta y 5 no aplican (parámetros, informativas o palancas). Las relaciones de conducta son 21: en la tabla, «v⁰» es el valor de referencia que llega cuando el enlace se corta y el que resta en la desviación; en los términos en diferencias es el valor del año anterior. El factor común η de un motor de origen lo comparten sus enlaces.",
+  "enlaces": [
+   {
+    "id": "e01",
+    "variable": "Términos de intercambio TOT_t",
+    "origen": "M1",
+    "termino": "β_T·ln(TOT/TOT^tend) (M2.6)",
+    "v0": "TOT^tend_t, la media de los diez años anteriores"
+   },
+   {
+    "id": "e02",
+    "variable": "Términos de intercambio en el tipo de cambio real",
+    "origen": "M1",
+    "termino": "a_T·Δln TOT y b_T·ln TOT (M2.14)",
+    "v0": "ln TOT_{t−1}"
+   },
+   {
+    "id": "e03",
+    "variable": "Precio del petróleo del año anterior",
+    "origen": "M1",
+    "termino": "θ_p (M2.16)",
+    "v0": "P^oil_ref"
+   },
+   {
+    "id": "e04",
+    "variable": "Costo real del financiamiento externo (r*, sp, π*)",
+    "origen": "M1",
+    "termino": "ν_r (M2.9)",
+    "v0": "el paréntesis en 0 (el costo medio de 1970-2005)"
+   },
+   {
+    "id": "e05",
+    "variable": "Inflación de EE. UU. π*",
+    "origen": "M1",
+    "termino": "μ_* (M2.22)",
+    "v0": "π̄*, su media de 1970-2005"
+   },
+   {
+    "id": "e06",
+    "variable": "Categoría de El Niño k_t",
+    "origen": "M1",
+    "termino": "β_N y ρ_N (M2.6); β^π_N (M2.22)",
+    "v0": "neutral (sin efecto)"
+   },
+   {
+    "id": "e07",
+    "variable": "Daño de los desastres súbitos",
+    "origen": "M1",
+    "termino": "β_D (M2.6)",
+    "v0": "0"
+   },
+   {
+    "id": "e08",
+    "variable": "Rigor medio del aislamiento R̄",
+    "origen": "M1",
+    "termino": "m_C (M2.6)",
+    "v0": "0"
+   },
+   {
+    "id": "e09",
+    "variable": "Exportaciones al socio que se cierra X^(p)",
+    "origen": "M1",
+    "termino": "ζ_X (M2.6)",
+    "v0": "el promedio de los tres años anteriores"
+   },
+   {
+    "id": "e10",
+    "variable": "Adopción de IA F^IA",
+    "origen": "M1",
+    "termino": "σ_IA (M2.3 y M2.27); θ_IA (M2.4)",
+    "v0": "F^IA_{t−1}"
+   },
+   {
+    "id": "e11",
+    "variable": "Avance de los saltos técnicos ϖ_k",
+    "origen": "M1",
+    "termino": "Δ_k (M2.11)",
+    "v0": "ϖ_k(t−1)"
+   },
+   {
+    "id": "e12",
+    "variable": "Variedades resistentes r_t",
+    "origen": "M1",
+    "termino": "ℓ en la roya (M2.11)",
+    "v0": "r_{t−1}"
+   },
+   {
+    "id": "e13",
+    "variable": "Índice de estabilidad de reglas IER",
+    "origen": "M1",
+    "termino": "ν_U (M2.9)",
+    "v0": "su media de 1970-2005"
+   },
+   {
+    "id": "e14",
+    "variable": "Divisas exógenas ℱ^exo (remesas, inversión extranjera, renta petrolera)",
+    "origen": "M1",
+    "termino": "a_F y b_F (M2.14)",
+    "v0": "ℱ^exo_{t−1}"
+   },
+   {
+    "id": "e15",
+    "variable": "Migrantes venezolanos s^mig",
+    "origen": "M1",
+    "termino": "β^mig_e (M2.3) y β^mig_w (M2.23)",
+    "v0": "s^mig_{t−1}"
+   },
+   {
+    "id": "e16",
+    "variable": "Efectividad de la inversión pública (I^ef/I^G)",
+    "origen": "M3",
+    "termino": "θ_G (M2.4)",
+    "v0": "Δln G^E = 0 (el valor del año anterior)"
+   },
+   {
+    "id": "e17",
+    "variable": "Protesta y paro nacional I^paro",
+    "origen": "M5",
+    "termino": "c_P (M2.6)",
+    "v0": "0"
+   },
+   {
+    "id": "e18",
+    "variable": "Confianza interpersonal Θ",
+    "origen": "M6",
+    "termino": "β_C (M2.5)",
+    "v0": "Θ_{t−1}"
+   },
+   {
+    "id": "e19",
+    "variable": "Tasa de homicidios V",
+    "origen": "M4",
+    "termino": "β_V (M2.4) y ν_V (M2.9)",
+    "v0": "V_{t−1} en la diferencia; V̄, su media de 1970-2005, en el nivel"
+   },
+   {
+    "id": "e20",
+    "variable": "Capacidad estatal S",
+    "origen": "M4 (M3 da la capacidad propia)",
+    "termino": "β_S (M2.5)",
+    "v0": "S_{t−1}"
+   },
+   {
+    "id": "e21",
+    "variable": "Crédito de M11 (ℓ^f, ℓ^h, N y p^H)",
+    "origen": "M11",
+    "termino": "ν_L y ν_N (M2.9); ν_c y ν_H (M2.6)",
+    "v0": "la corrida de referencia de M11 (sin cambio de palanca el efecto es 0)"
+   }
+  ],
+  "conteo_entradas": {
+   "contable": 13,
+   "mixto": 7,
+   "conducta": 10,
+   "no_aplica": 5,
+   "total": 35
+  }
+ },
+ "cambios_8dic": {
+  "que_cambio": [
+   "**Enlaces contables y de conducta (A1).** Cada fila de «Entradas» lleva ahora su tipo: de las 35 (34 y la nueva de M11), 13 son contables, 7 mixtas, 10 de conducta y 5 no aplican (parámetros, informativas o palancas); la tabla de enlaces lista las 21 relaciones de conducta (e01 a e21) con su ecuación y su valor de referencia v⁰. Por qué: pedido de acople con peso aleatorio; la plata debe cuadrar, así que los enlaces contables quedan con σ = 0 siempre.",
+   "**M2.28 (nueva), peso aleatorio A1.** v^rec = v⁰ + ω(v − v⁰) con ω lognormal de media 1, memoria φ_e, factor común por motor de origen (ρ_c) y cortes π_e; neutro σ = π = 0 (acople de hoy). Se escribió en los términos de conducta de M2.3 a M2.6, M2.9, M2.11, M2.14, M2.16, M2.22 y M2.23 con la marca «rec». Los parámetros no tienen cifra (regla «sin dato» de M0).",
+   "**Entrada de M11, «crédito y condiciones financieras» (Ψ).** Fila nueva en «Entradas» con neutro 0 (sin canal financiero, como hoy) y dos ganchos con neutro 0: ν_Ψ·Ψ en la inversión privada (M2.9) y ζ_Ψ·ΔΨ en la PTF (M2.4). Por qué: decisión D8, motor financiero M11; la integración los conecta.",
+   "**El canal de la IA hacia la productividad y el empleo.** M2.3 y M2.4 conservan σ_IA (2 % a 5 %, sustitución) y θ_IA (productividad, sin evidencia), ahora con F^IA de M1 en red y con memoria; M2.27 (nueva) reparte el desempleo atribuible a la IA entre los 20 grupos con la exposición de Colombia (3,9 % urbano, 0,8 % rural) y un gradiente por decil; ε^exp (26 % a 38 %, duplicado 20 % a 44 %) traduce F^IA a empleo total. Decisión 10.",
+   "**Clima (decisión 11).** Sin cambio de ecuaciones: los daños, las emergencias y la categoría de El Niño de M1 crecen con el tiempo y llegan por las mismas ecuaciones (M2.6, M2.7, M2.22). Se declara que β_N, β^π_N, β_D y ρ_R se estimaron con el clima de 1970-2026 y se suponen constantes.",
+   "**Parámetros, estado, neutro, debilidades y pregunta.** 10 parámetros nuevos (ε^exp, e_urb, e_rur, γ_dec, ν_Ψ, ζ_Ψ, σ_e, π_e, φ_e, ρ_c); 1 fila de estado nueva (A^IA); neutro ampliado; 3 debilidades nuevas; la pregunta 1 del documento lleva la respuesta de Edwin (decisión 7)."
+  ],
+  "para_la_integracion": [
+   "**Variables nuevas.** De M11 a M2: Ψ_t (desviaciones estándar; año anterior; neutro 0; M11 tiene que declarar a M2 como destino). Internas de M2: A^IA_t y λ^IA_{g,t} (M2.27) y N^IA_t = ε^exp·F^IA_t (salida informativa a M10). Los pesos ω_{e,t}, κ_{e,t} y z_{e,t} de A1 (M2.28), con un factor común η por motor de origen: M1, M3, M4, M5, M6 y M11.",
+   "**Para quien escriba A1 en su forma canónica (M0 y M10).** La tabla «Enlaces de conducta» lista los 21 enlaces de M2 (e01 a e21), su origen, el término que los recibe y su v⁰; las 13 entradas contables (y la parte contable de las 7 mixtas) van con σ = 0 y π = 0. Los términos en diferencias usan v⁰ = valor del año anterior (Δv^rec = ωΔv); los de nivel, el valor neutro o de referencia de la tabla. Con M0: el factor lognormal tiene media 1 y la media de ω con cortes es 1 − π_e; si la forma canónica pide que ω tenga media 1 con cortes, hay que reescalar κ.",
+   "**Contrato.** Filas de «Entradas» con su tipo (`tipo_enlace` en `datos/motores/M2.json`) y la lista `enlaces_a1`. La entrada de M11 debe sumarse a `datos/ecuaciones_motores.json` (variable Ψ, dueño M11, lector M2, año anterior, neutro 0) y la arista M11 → M2 al diagrama. De M2 a M11, M11 declarará lo que necesite (PIB, inflación, tasas y deuda del GNC, del año anterior); M2 no cambió sus salidas.",
+   "**M1.** M1 entrega F^IA por departamento y agregada (M1.38) y ya no una sola curva; M2 usa la agregada y la expone en M2.3, M2.4 y M2.27. Los cruces `tecnologia.economia` y `natural.economia` cambian de texto, no de módulos. Con la senda climática, M2 recibe más daño y más categorías extremas de El Niño sin cambiar sus ecuaciones.",
+   "**Comprobación de neutralidad.** Con σ_e = π_e = 0, Ψ = 0 y F^IA = 0 (o σ_IA = 0) las ecuaciones son las de hoy; no se tocó `src/` y `node tools/regresion.js` da «Sin regresión». Los LaTeX con la marca «rec» pasan KaTeX."
+  ],
+  "preguntas_para_edwin": [
+   {
+    "pregunta": "¿Cómo entra M11 a M2: con un solo índice de crédito, o con ese índice y el costo fiscal de un rescate financiero?",
+    "ejemplo": "Hoy la identidad de la deuda (M2.20) deja un ajuste de flujos de +1,5 puntos del PIB al año en 1976-2005 (44 puntos acumulados, frente a 31,6 de aumento de la deuda), en buena parte por la crisis de 1999, y esa parte la absorbe la cuña. Un índice de crédito (Ψ) mueve la inversión y la productividad, pero no explica que una crisis de bancos le cueste plata al Estado: eso es contabilidad (σ = 0 en A1), no conducta.",
+    "opciones": [
+     "(a) Solo Ψ, como quedó: el rescate sigue en la cuña de la deuda.",
+     "(b) Ψ más un segundo enlace contable, «costo fiscal del rescate financiero», que suma a la identidad de la deuda (M2.20).",
+     "(c) Solo el enlace contable, sin Ψ en M2."
+    ],
+    "recomendacion": "(b): el crédito es de conducta (peso aleatorio) y el rescate es contabilidad (plata que debe cuadrar); separarlos es lo que pide A1."
+   }
+  ],
+  "revision_9dic": [
+   "**Un solo camino para el crédito.** El 8-dic quedaron dos puertas para lo mismo: el índice Ψ de M11 del año anterior (con ν_Ψ en M2.9 y ζ_Ψ en M2.4) y los puentes de M11.17 y M11.18 del mismo año. Se deja solo el de M11, que corre en el paso 8, antes que M2: M2.9 suma ν_L (crédito a empresas) y ν_N (hipotecario nuevo), y M2.6 suma ν_c (consumo) y ν_H (precio de la vivienda), todos frente a la corrida de referencia y con la marca «rec» de A1. Ψ, ν_Ψ y ζ_Ψ se retiran; la cifra de los puentes vive en M11.",
+   "**El rescate aparte en la deuda.** M2.20 suma a^resc_t, el costo neto de los rescates de M11 (contable, σ = 0), separado de los otros ajustes a_t. Con M11 apagado, a^resc = 0 y el rescate sigue en la cuña, como hoy (pregunta 11 de la lista de la integración, opción b).",
+   "**Nombre.** El puente hipotecario se llamaba ν_V en M11 y chocaba con ν_V de M2.9 (la respuesta a la violencia): en los dos motores pasa a ν_N.",
+   "**Neutro.** Con ν_L = ν_N = ν_c = ν_H = 0 y a^resc = 0, M2.4, M2.6, M2.9 y M2.20 son las del 5-dic.",
+   "**Clasificación de los enlaces.** Donde la tabla de «Entradas» de M2 difiere de `datos/acople_aleatorio.json`, manda el JSON: los enlaces que vienen de M1 (e01 a e15) pasan con σ = 0 mientras Edwin no conteste si los choques externos también llevan peso aleatorio (pregunta 18 de la lista consolidada), y la inversión efectiva de M3 (e16) es contable, porque M2 la suma al capital público en pesos.",
+   "**Adopción digital de M7.** M2 lee `m7.digital` (adopción de celular, internet y banda ancha) del mismo año, como dice el contrato; la tabla de «Entradas» no la listaba."
+  ]
  }
 }

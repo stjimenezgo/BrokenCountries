@@ -116,6 +116,54 @@
       "unidad": "razón",
       "rango": "1/30 a 30 por el previo; 1 es neutro",
       "inicial": "1 (en 1970 ningún actor político local está aliado con un armado contrainsurgente en el catálogo)"
+    },
+    {
+      "simbolo": "w_ik",
+      "latex": "w_{ik,t}",
+      "que": "Peso de la red entre actores: cuánto mira $i$ a $k$ para saber con quién se alían los demás (F1, M8.24)",
+      "unidad": "fracción",
+      "rango": "0 a 1; las filas suman 1",
+      "inicial": "No actúa con $w_{Y} = 0$"
+    },
+    {
+      "simbolo": "Y_ij",
+      "latex": "Y_{ij,t}",
+      "que": "Arrastre del par: lo que la red de cada uno tiene aliado con el otro, promediado entre los dos (M8.25)",
+      "unidad": "fracción",
+      "rango": "0 a 1",
+      "inicial": "0: sin aliados previos no hay arrastre"
+    },
+    {
+      "simbolo": "chi_arr",
+      "latex": "\\chi^{\\text{arr}}_{ij,t}",
+      "que": "1 si el arrastre del par supera el umbral medio de los dos (M8.25)",
+      "unidad": "indicador",
+      "rango": "{0, 1}",
+      "inicial": "0"
+    },
+    {
+      "simbolo": "theta_i",
+      "latex": "\\theta_{i}",
+      "que": "Umbral de arrastre de cada actor, fijo toda la corrida (F3)",
+      "unidad": "fracción",
+      "rango": "0 a 1",
+      "inicial": "Se sortea $\\mathcal U[0, 1]$ al empezar la corrida, con el generador propio de M8 (como $\\xi_{i}$ de M8.7)"
+    },
+    {
+      "simbolo": "S_ola",
+      "latex": "S^{\\text{ola}}_{r,t}",
+      "que": "Tamaño de la ola de arrastre: pares que pasan a ser aliados efectivos en el año (M8.26)",
+      "unidad": "conteo",
+      "rango": "0 a $N(N-1)/2$",
+      "inicial": "0"
+    },
+    {
+      "simbolo": "omega_A1",
+      "latex": "\\omega_{e,t}",
+      "que": "Peso aleatorio del enlace de conducta $e$ que entra a M8 (A1, M8.27)",
+      "unidad": "razón",
+      "rango": "≥ 0; media 1",
+      "inicial": "1 (neutro: $\\sigma_{e} = 0$ y $\\pi_{e} = 0$)"
     }
   ],
   "ecuaciones": [
@@ -139,7 +187,7 @@
       "id": "M8.3",
       "nombre": "Utilidad por pares",
       "latex": "u_{ij,t} = w_R\\,\\tilde R_{ij,t} + w_T\\,\\tilde T_{ij,t} - w_D\\,\\tilde D_{ij,t} - w_X\\,\\tilde X_{ij,t} + w_C\\,C_{ij,t} + w_I\\,I_{ij,t} + \\sum_{k}\\beta_k\\, \\tilde\\chi_{k,ij,t}, \\qquad u_{ij,t} = u_{ji,t}",
-      "explicacion": "Es lo que dos actores sacan de estar juntos, igual para los dos: suma complementariedad, amenaza común, confianza e inercia, y resta distancia de fines y costo de exposición; los choques suman su propio término escalado (sección de choques). $\\bar u_{ij,t}$ es esta misma utilidad sin la suma de choques. Los seis pesos valen 1 por regla y no se ajustan para que salga el catálogo. Con los seis en 0 la utilidad vale 0 en todos los pares, todo empata y la regla «en un empate, se queda» congela la partición inicial: eso no es «sin alianzas»; el neutro del juego es M8 apagado.",
+      "explicacion": "Es lo que dos actores sacan de estar juntos, igual para los dos: suma complementariedad, amenaza común, confianza e inercia, y resta distancia de fines y costo de exposición; los choques suman su propio término escalado (sección de choques). $\\bar u_{ij,t}$ es esta misma utilidad sin la suma de choques. Los seis pesos valen 1 por regla y no se ajustan para que salga el catálogo. Con los seis en 0 la utilidad vale 0 en todos los pares, todo empata y la regla «en un empate, se queda» congela la partición inicial: eso no es «sin alianzas»; el neutro del juego es M8 apagado. Desde el 8-dic, cuando hay que distinguirla de la que incluye el arrastre (M8.25), esta utilidad se escribe $\\ddot u_{ij,t}$; con $w_{Y} = 0$ son la misma.",
       "tipo": "decisión",
       "peldano": 5
     },
@@ -203,7 +251,7 @@
       "id": "M8.10",
       "nombre": "Inercia",
       "latex": "I_{ij,t} = \\hat A_{ij,t-1}",
-      "explicacion": "Si ya eran aliados efectivos, seguir juntos vale un punto más para los dos. Depende solo del año anterior, así que dentro del año es fija y no rompe la simetría. Con la confianza forma una banda de histéresis de $w_C\\,C_{\\max} + w_I$, de 2 a 3 términos con los pesos centrales: una alianza rota no se rehace hasta que sus fundamentos superen esa banda (debilidades).",
+      "explicacion": "Si ya eran aliados efectivos, seguir juntos vale un punto más para los dos. Depende solo del año anterior, así que dentro del año es fija y no rompe la simetría. Con la confianza forma una banda de histéresis de $w_C\\,C_{\\max} + w_I$, de 2 a 3 términos con los pesos centrales: una alianza rota no se rehace hasta que sus fundamentos superen esa banda (debilidades). Con el arrastre (M8.25) la banda suma hasta $w_{Y}$ más.",
       "tipo": "identidad",
       "peldano": 5
     },
@@ -219,7 +267,7 @@
       "id": "M8.12",
       "nombre": "Potencial",
       "latex": "\\Phi(\\Pi) = \\sum_{S \\in \\Pi}\\ \\sum_{\\{i,j\\} \\subseteq S} u_{ij,t}, \\qquad U_i(S'\\cup\\{i\\}) - U_i(S) = \\Phi(\\Pi') - \\Phi(\\Pi)",
-      "explicacion": "$S$ es el grupo actual de $i$, $S'$ el grupo al que se pasa (sin $i$) y $\\Pi'$ la partición después del cambio. Como cada par gana lo mismo, lo que gana un actor al cambiarse de grupo es exactamente lo que sube el potencial. Por eso el juego es potencial (Monderer y Shapley 1996), siempre existe una partición estable de Nash (Bogomolnaia y Jackson 2002) y las mejores respuestas llegan a ella en un número finito de pasos. En un juego hedónico general puede no haber ninguna (Ballester 2004).",
+      "explicacion": "$S$ es el grupo actual de $i$, $S'$ el grupo al que se pasa (sin $i$) y $\\Pi'$ la partición después del cambio. Como cada par gana lo mismo, lo que gana un actor al cambiarse de grupo es exactamente lo que sube el potencial. Por eso el juego es potencial (Monderer y Shapley 1996), siempre existe una partición estable de Nash (Bogomolnaia y Jackson 2002) y las mejores respuestas llegan a ella en un número finito de pasos. En un juego hedónico general puede no haber ninguna (Ballester 2004). El arrastre de M8.25 es un término de pares, simétrico y fijo dentro del año, así que esta identidad sigue valiendo (prueba de escritorio del 8-dic: diferencia máxima de $6 \\times 10^{-15}$ en 3.000 movimientos con $w_{Y}$ de 0,5 a 2).",
       "tipo": "identidad",
       "peldano": 5
     },
@@ -243,7 +291,7 @@
       "id": "M8.15",
       "nombre": "Pruebas de cada corrida",
       "latex": "\\text{ARI}\\!\\left(\\Pi^{*,(1)}_{r,t},\\ \\Pi^{*,(2)}_{r,t}\\right) \\ge 0{,}9 \\ \\ \\lor\\ \\ \\frac{\\lvert \\Phi^{(1)} - \\Phi^{(2)}\\rvert}{\\lvert \\Phi^{(1)}\\rvert} \\le 0{,}01, \\qquad \\delta_{\\text{pares}} = \\frac{\\#\\left\\{(i,j) : S_i \\ne S_j,\\ u_{ij} > U_i(S_i),\\ u_{ij} > U_j(S_j)\\right\\}}{\\#\\left\\{(i,j) : S_i \\ne S_j\\right\\}}, \\qquad \\eta^{-} = \\frac{\\#\\left\\{(i,j) : A_{ij} = 1,\\ u_{ij} < 0\\right\\}}{\\#\\left\\{(i,j) : A_{ij} = 1\\right\\}}",
-      "explicacion": "Se publican cuatro cosas. (1) Las vueltas máximas y la tolerancia: la convergencia la garantiza el teorema del potencial, así que una arena-año que no converja dentro del tope es un error de implementación, no un dato del modelo. (2) La unicidad: la partición escogida con dos lotes de semillas debe coincidir (índice de Rand ajustado, ARI, de 0,9 o más; Hubert y Arabie 1985) o diferir en potencial en 1 % o menos, en al menos 95 % de las arenas-año; exigir la misma partición exacta fallaría con 30 a 40 jugadores aunque las candidatas fueran casi igual de buenas. (3) $\\delta_{\\text{pares}}$, la fracción de pares en grupos distintos que querrían irse juntos: una prueba de bloqueo por pares al estilo de Jackson y Wolinsky (1996), no su teorema. (4) $\\eta^{-}$, la fracción de pares del mismo grupo con utilidad negativa, que mide cuánto pesa la transitividad de los grupos. $\\delta_{\\text{pares}}$ y $\\eta^{-}$ no se exigen; si su denominador es 0 (un solo grupo o un solo actor; nadie junto), valen «no aplica».",
+      "explicacion": "Se publican cuatro cosas. (1) Las vueltas máximas y la tolerancia: la convergencia la garantiza el teorema del potencial, así que una arena-año que no converja dentro del tope es un error de implementación, no un dato del modelo. (2) La unicidad: la partición escogida con dos lotes de semillas debe coincidir (índice de Rand ajustado, ARI, de 0,9 o más; Hubert y Arabie 1985) o diferir en potencial en 1 % o menos, en al menos 95 % de las arenas-año; exigir la misma partición exacta fallaría con 30 a 40 jugadores aunque las candidatas fueran casi igual de buenas. (3) $\\delta_{\\text{pares}}$, la fracción de pares en grupos distintos que querrían irse juntos: una prueba de bloqueo por pares al estilo de Jackson y Wolinsky (1996), no su teorema. (4) $\\eta^{-}$, la fracción de pares del mismo grupo con utilidad negativa, que mide cuánto pesa la transitividad de los grupos. $\\delta_{\\text{pares}}$ y $\\eta^{-}$ no se exigen; si su denominador es 0 (un solo grupo o un solo actor; nadie junto), valen «no aplica». Con el arrastre prendido las cuatro pruebas corren igual (la partición sigue siendo estable de Nash) y se agrega el tamaño de las olas (M8.26).",
       "tipo": "regla",
       "peldano": 5
     },
@@ -317,6 +365,38 @@
       "latex": "\\Pr\\!\\left(\\text{registro}_{ij,t} = 1 \\mid \\hat A_{ij,t} = 1\\right) = \\rho_{c_{ij}}(t), \\qquad \\Pr\\!\\left(\\text{registro}_{ij,t} = 1 \\mid \\hat A_{ij,t} = 0\\right) = f_{FP}\\,\\rho_{1}(t)\\,\\mathbf{1}[c_{ij} = 1], \\qquad \\rho_{1}(t) = \\bar\\rho_{1}\\,\\operatorname{clip}_{[0,\\,1]}\\!\\left(\\frac{2026 - t - 7}{20 - 7}\\right)",
       "explicacion": "El catálogo no ve todas las alianzas. Una ilícita entra solo con fallo o informe oficial (10 de los 38 hechos ilícitos del catálogo, 26 %, se sostienen en un informe oficial y no en un fallo), y llega tarde: entre el pacto y la condena pasan de 7 a 11 años en los congresistas y unos 20 en un alcalde (nota F12A, cinco casos). Por eso la tasa de registro de lo ilícito depende de la edad del hecho al corte de 2026: con un rezago repartido entre 7 y 20 años, un pacto de 2018 tiene 0,08 veces la tasa plena, uno de 2010, 0,69, y uno de 2006 o antes, la tasa plena $\\bar\\rho_{1}$. Sin ese factor el modelo «aprendería» que las alianzas ilícitas desaparecieron después de 2013, porque desde entonces no hay ninguna cerrada en el catálogo. Las tasas de las demás clases ($\\rho_{2}$ a $\\rho_{4}$) no dependen del tiempo. Las alianzas del modelo se pasan por esta tasa antes de compararlas con el catálogo. Así tampoco «aprende» que la única alianza político-armada es la contrainsurgente: de los hechos con respaldo de fallo, 20 involucran a paramilitares y 1 a guerrillas, y esa diferencia es en parte de lo que procesaron las cortes.",
       "tipo": "observación",
+      "peldano": 5
+    },
+    {
+      "id": "M8.24",
+      "nombre": "Red entre actores: a quién mira cada uno (F1)",
+      "latex": "w_{ik,t}=\\frac{\\left(d_{ik}+d_{0}\\right)^{-\\alpha_{N}}}{\\sum_{l\\in\\mathcal N_{r,t}\\setminus\\lbrace i\\rbrace}\\left(d_{il}+d_{0}\\right)^{-\\alpha_{N}}},\\qquad d_{ik}=D_{\\ell(i,k)}=D_{1}\\,r^{\\ell(i,k)-1},\\qquad \\ell(i,k)=\\begin{cases}1&\\text{mismo tipo}\\\\ 2&\\text{otro tipo del mismo bloque}\\\\ 3&\\text{otro bloque}\\end{cases}",
+      "explicacion": "Cada actor mira a los demás de su arena con un peso que cae como una potencia de la distancia de árbol, con la misma regla en cada nivel (F1, `M10.F1`): el nivel 1 son los actores de su mismo tipo (dos bancadas, dos armados del mismo tipo), el 2 los de otro tipo del mismo bloque y el 3 los de otro bloque; $d_{ik} = D_{1} r^{\\ell - 1}$ con $D_{1} = d_{0} = 1$ y $r = 2$ (regla). Los bloques son tres y salen de los tipos de M8.1: político-institucional (gobierno nacional y local, bancadas, actores políticos locales y fuerza pública local), armado (insurgentes, contrainsurgentes y sucesores, crimen organizado) y social y económico (gremios, empresas, sindicatos, movimientos, organizaciones civiles y étnicas, iglesias y medios). Hoy M8 no copia a nadie, así que no hay una vecindad de hoy ($W^{0} = 0$): en la forma de F1 queda solo la parte lejana ($\\zeta_{i} = 1$) y el neutro no es $\\alpha = \\infty$ sino $w_{Y} = 0$ (M8.25), que apaga el uso de la red. Con $\\alpha_{N}$ grande solo cuentan los de la distancia más corta (los del mismo tipo o, si no hay, los del bloque); con $\\alpha_{N} = 0$ cada actor pesa igual. Las filas suman 1, nadie se mira a sí mismo y los pesos son no negativos. Ninguna distancia está medida en Colombia (peldaño 5). Variantes: pesar por los recursos de cada actor (M8.5a), la distancia entre las posiciones $\\xi$ de M8.7 o la territorial entre las subregiones de presencia.",
+      "tipo": "regla",
+      "peldano": 5
+    },
+    {
+      "id": "M8.25",
+      "nombre": "Arrastre con umbrales heterogéneos (F3)",
+      "latex": "\\begin{gathered} Y_{ij,t}=\\tfrac{1}{2}\\left(\\frac{\\sum_{k\\neq i,j}w_{ik,t}\\,\\hat A_{jk,t-1}}{1-w_{ij,t}}+\\frac{\\sum_{k\\neq i,j}w_{jk,t}\\,\\hat A_{ik,t-1}}{1-w_{ji,t}}\\right),\\qquad \\chi^{\\text{arr}}_{ij,t}=\\mathbf{1}\\left[Y_{ij,t}>0,\\ Y_{ij,t}\\ge\\tfrac{1}{2}\\left(\\theta_{i}+\\theta_{j}\\right)\\right],\\qquad \\theta_{i}\\sim\\mathcal U[0,1] \\\\ u_{ij,t}=\\ddot u_{ij,t}+w_{Y}\\,\\chi^{\\text{arr}}_{ij,t}\\,\\mathbf{1}\\left[\\ddot u_{ij,t}>0\\right],\\qquad \\ddot u_{ij,t}=\\text{la utilidad de M8.3},\\qquad w_{Y}=0\\ \\Rightarrow\\ u_{ij,t}=\\ddot u_{ij,t} \\end{gathered}",
+      "explicacion": "El efecto de arrastre: a un par le conviene más aliarse cuando los aliados de sus aliados ya están con el otro. $Y_{ij,t}$ es la fracción de la red de $i$ que el año anterior era aliada efectiva de $j$ (y al revés), promediada, así que es simétrica y está entre 0 y 1; se divide por $1 - w_{ij,t}$ para que el otro miembro del par no cuente en la red. Cada actor tiene un umbral $\\theta_{i}$ y el arrastre se enciende cuando $Y$ pasa el umbral medio del par: son los umbrales heterogéneos de F3 (`M10.F3`) con la mezcla uniforme completa ($\\eta = 1$, el caso crítico), porque M8 no tiene umbrales de hoy que mezclar; no hay umbrales medidos de élites ni de armados (los de González-Bailón y otros 2011 son de protesta en España). Entonces la utilidad del par sube $w_{Y}$, **solo si ya era positiva** (la puerta de signo). La cascada de F3 corre entre años y no dentro del año: la iteración monótona dentro del año de F3 rompería la simetría de pares, y con ella el juego potencial; con el año anterior, una alianza nueva sube el arrastre de los vecinos de red al año siguiente, que cruzan su umbral según $\\theta$, y con umbrales heterogéneos las olas son de tamaño muy desigual. Cuatro propiedades, todas comprobadas en la prueba de escritorio del 8-dic: (1) $u$ sigue siendo simétrica y no cambia dentro del año (usa el año anterior, como la inercia de M8.10), así que el juego sigue siendo potencial exacto y M8.12 a M8.14 valen sin cambio; (2) el signo de ningún par cambia ($u > 0$ si y solo si $\\ddot u > 0$), así que los aliados efectivos, el costo de exposición y la rivalidad armada no se alteran por la puerta; (3) $\\lvert u - \\ddot u \\rvert \\le w_{Y}$; (4) sin aliados previos $Y = 0$ y el arrastre no arranca solo. Sin la puerta de signo (arrastre aditivo en todos los pares), la prueba de escritorio dejaba a los dos armados rivales como aliados efectivos en 15 % de los años con $w_{Y} = 1$ y en 52 % con $w_{Y} = 2$, contra 0 % sin arrastre: la puerta es indispensable. Con el arrastre, la banda de histéresis de M8.10 suma hasta $w_{Y}$ más.",
+      "tipo": "decisión",
+      "peldano": 5
+    },
+    {
+      "id": "M8.26",
+      "nombre": "Olas de arrastre y lo que le agregan al semáforo",
+      "latex": "S^{\\text{ola}}_{r,t}=\\tfrac{1}{2}\\sum_{i\\neq j}\\mathbf{1}\\left[\\hat A_{ij,r,t}=1,\\ \\hat A_{ij,r,t-1}=0\\right],\\qquad \\hat\\tau=1+n\\Big/\\sum_{m=1}^{n}\\ln\\frac{S^{\\text{ola}}_{(m)}}{S^{\\text{ola}}_{\\min}},\\qquad \\Delta p_{ij,r,t}=p^{(w_{Y})}_{ij,r,t}-p^{(0)}_{ij,r,t}",
+      "explicacion": "Se publican con cada corrida tres cosas, sin exigirlas. (1) $S^{\\text{ola}}$: cuántos pares pasan a ser aliados efectivos en el año; es el tamaño de la cascada. (2) $\\hat\\tau$: el exponente de la cola de esos tamaños, $P(S > s) \\propto s^{-(\\tau - 1)}$, con el estimador de Hill sobre los tamaños del ensamble por encima de $S^{\\text{ola}}_{\\min}$ ($n$ olas); $\\tau$ no se pone, sale de la corrida, y describe al ensamble: con las 33 entradas y salidas de partidos de WhoGov no se puede ajustar una potencia (el protocolo de Clauset, Shalizi y Newman 2009 pide una cola de al menos 100 observaciones; cita de método no verificada). (3) $\\Delta p$: la diferencia del semáforo con y sin arrastre, con las mismas semillas: dice qué celdas cambian de banda por el arrastre. El semáforo sigue siendo un semáforo (D5): tres bandas con la regla de M8.21, sin cifras nuevas; $\\Delta p$ solo marca. Con $w_{Y} = 0$, $S^{\\text{ola}}$ es el de hoy y $\\Delta p = 0$.",
+      "tipo": "regla de reporte",
+      "peldano": 5
+    },
+    {
+      "id": "M8.27",
+      "nombre": "Peso aleatorio de los enlaces de conducta que entran a M8 (A1)",
+      "latex": "\\begin{gathered} h_{e}\\left(v^{\\text{rec}}_{e,t}\\right)=h_{e}\\left(v^{0}_{e,t}\\right)+\\omega_{e,t}\\left[h_{e}\\left(v_{e,t}\\right)-h_{e}\\left(v^{0}_{e,t}\\right)\\right],\\qquad \\omega_{e,t}=\\kappa_{e,t}\\,e^{\\sigma_{e}z_{e,t}-\\sigma_{e}^{2}/2},\\qquad \\kappa_{e,t}=\\frac{B_{e,t}}{1-\\pi_{e}},\\quad B_{e,t}\\sim\\text{Bernoulli}(1-\\pi_{e}) \\\\ z_{e,t}=\\varphi_{e}\\,z_{e,t-1}+\\sqrt{1-\\varphi_{e}^{2}}\\left(\\sqrt{\\rho_{c}}\\,\\eta_{i,t}+\\sqrt{1-\\rho_{c}}\\,\\varepsilon_{e,t}\\right),\\qquad \\sigma_{e}=0,\\ \\pi_{e}=0\\ \\Rightarrow\\ \\omega_{e,t}=1,\\ v^{\\text{rec}}_{e,t}\\equiv v_{e,t} \\end{gathered}",
+      "explicacion": "Cada enlace de conducta que entra a M8 (once, en la tabla «Peso aleatorio de los enlaces de conducta» de la sección «Entradas y salidas») llega con el peso $\\omega_{e,t}$ de `M10.A1`: media 1, con memoria ($\\varphi_{e}$), con cortes de probabilidad $\\pi_{e}$ (si se corta un año, llega el neutro $v^{0}$; si pasa, pesa $1/(1-\\pi_{e})$) y con un factor común $\\eta_{i,t}$ para los enlaces que salen del mismo motor ($\\rho_{c}$). $h_{e}$ es la escala del tipo de variable (identidad, logaritmo, logit o log-razón): con ella $v^{\\text{rec}}$ no sale de su rango y las probabilidades de control, ponderadas en log-razón, siguen sumando 1. Son de conducta los que M8 usa como señal (la clasificación de `datos/acople_aleatorio.json`: M2 → M8, M3 → M8, M4 → M8, M5 → M8, M6 → M8 y M7 → M8). Quedan con $\\sigma = 0$ los estados de choque y eventos de M1 (que ya llevan su intervalo de M0, un efecto, una incertidumbre), los datos de M0, y de M7 la población y los migrantes. Las escalas $m^{0}_{a}$, $s^{0}_{a}$ y $Q^{0}_{0{,}95}$ de M8.4 y M8.5a se calculan una vez con las entradas sin pesar y no se recalculan: con $\\omega > 1$ un valor puede salir de la ventana, y los recortes a tres escalas hacen su trabajo. Base y contrafactual comparten los sorteos (semillas pareadas): en la historia, las cuñas se calculan por semilla; en los escenarios, el resultado sale como bandas. Con $\\sigma_{e} = 0$ y $\\pi_{e} = 0$, $\\omega = 1$ y llega $v$ exacto (neutro: el acople de hoy). La letra $\\varphi_{e}$ (persistencia) lleva el subíndice del enlace. Prueba de rechazo: si la cobertura de las bandas fuera de muestra (bóveda 2013-2024) no mejora frente a $\\sigma = 0$, $\\sigma$ vuelve a 0.",
+      "tipo": "regla",
       "peldano": 5
     }
   ],
@@ -510,7 +590,7 @@
       "familia": "ideas_movimientos",
       "cruce": "ideas_movimientos.alianzas",
       "termino_latex": "\\chi^{\\text{idea}}_{ij,t} = \\max_{k}\\ \\min\\!\\left(a_{i,k,t},\\ a_{j,k,t}\\right), \\qquad \\chi^{\\text{ola}}_{ij,t} = \\tfrac{1}{2}\\left(y^{\\text{mov}}_{i}\\,\\hat x^{\\text{mov}}_{j,t} + y^{\\text{mov}}_{j}\\,\\hat x^{\\text{mov}}_{i,t}\\right)\\tilde I^{\\text{prot}}_{t}",
-      "canal": "(a) un marco compartido acerca los fines: $a_{i,k,t}$ es el apoyo a la agenda $k$ (paz negociada, diversidad sexual, aborto, ambiente frente a extracción, anticorrupción, derechos de las mujeres, derecho a protestar) en la base de $i$, que se arma con el $a_{k,d,c,t}$ de M7 (agenda por departamento y cohorte) y una tabla fija, antes de calibrar y marcada «sin evidencia», de qué departamentos y cohortes forman la base de cada tipo de actor; el término toma la agenda que los dos comparten más. (b) En una ola de protesta la movilización vale más como recurso y suben las alianzas de movimientos con bancadas: $\\tilde I^{\\text{prot}}_t$ es la intensidad de la protesta de M5 (luchas por año) dividida por su máximo de 1970-2026; su persistencia anual es la $\\rho_I$ de M5 (0,82, entre 0,37 y 0,86), no un parámetro de M8. (c) Los actores nuevos (una bancada con curules, un movimiento con miembros) entran a la arena por M8.1, sin parámetro.",
+      "canal": "(a) un marco compartido acerca los fines: $a_{i,k,t}$ es el apoyo a la agenda $k$ (las ocho agendas de M7, propuesta del 8-dic pendiente de la aprobación de Edwin: paz negociada, ambiente frente a extracción, derechos de las mujeres y decisión reproductiva, diversidad sexual, anticorrupción, derecho a protestar, acogida de migrantes y autonomía territorial y étnica; hasta el 7-dic eran siete) en la base de $i$, que se arma con el $a_{k,d,c,t}$ de M7 (agenda por departamento y cohorte) y una tabla fija, antes de calibrar y marcada «sin evidencia», de qué departamentos y cohortes forman la base de cada tipo de actor; el término toma la agenda que los dos comparten más. (b) En una ola de protesta la movilización vale más como recurso y suben las alianzas de movimientos con bancadas: $\\tilde I^{\\text{prot}}_t$ es la intensidad de la protesta de M5 (luchas por año) dividida por su máximo de 1970-2026; su persistencia anual es la $\\rho_I$ de M5 (0,82, entre 0,37 y 0,86), no un parámetro de M8. (c) Los actores nuevos (una bancada con curules, un movimiento con miembros) entran a la arena por M8.1, sin parámetro.",
       "clase": "Semiendógeno: la idea llega de fuera; su adopción depende del país.",
       "rezago": "La matriz dice «ciclo electoral». No es un parámetro de M8: la alianza se forma en el año y su efecto en el voto llega a M5 en la elección siguiente, porque M5 lee la partición con un año de rezago y solo la usa en años de elección.",
       "parametros": [
@@ -1305,6 +1385,116 @@
       "fuente": "Se fija en datos/patrones.json antes de calibrar; sin cifra aquí",
       "peldano": 5,
       "rol": "regla de calibración"
+    },
+    {
+      "simbolo": "w_Y",
+      "latex": "w_{Y}",
+      "que": "Peso del arrastre: lo que suma a la utilidad de un par positivo cuando su red ya está con el otro (M8.25)",
+      "neutro": 0,
+      "bajo": 0,
+      "central": null,
+      "alto": 2,
+      "unidad": "términos de utilidad (adimensional)",
+      "fuente": "Sin estudio colombiano: ningún estudio del catálogo mide el arrastre en la formación de alianzas o coaliciones. El alto, 2, es una regla de esta especificación (la banda de histéresis de M8.10 pasa de 3 a 5 términos como máximo). Prueba de escritorio del 8-dic (11 actores, 60 semillas, 30 años): con 1 y 2, los pares aliados efectivos al final pasan de 17,0 a 17,3 y 18,0",
+      "peldano": 5,
+      "rol": "exploración (rango de sensibilidad)",
+      "nota": "neutro: 0 apaga el arrastre; la utilidad es la de hoy"
+    },
+    {
+      "simbolo": "alpha_N",
+      "latex": "\\alpha_{N}",
+      "que": "Exponente de la caída del peso con la distancia de árbol en la red entre actores (F1; M8.24)",
+      "neutro": null,
+      "neutro_modo": "no actúa con $w_{Y} = 0$ (no hay vecindad de hoy)",
+      "bajo": 0.5,
+      "central": null,
+      "alto": 6,
+      "unidad": "adimensional",
+      "fuente": "Sin estudio colombiano: nadie mide a quién mira un actor para saber con quién se alían los demás. Mismo rango que `M10.F1` (de 0,5 a 6)",
+      "peldano": 5,
+      "rol": "sin evidencia (rango de sensibilidad)"
+    },
+    {
+      "simbolo": "d0_N",
+      "latex": "d_{0},\\ D_{1},\\ r",
+      "que": "Distancia de ablandamiento, distancia del primer nivel y razón entre niveles de la distancia de árbol entre actores (F1; M8.24)",
+      "neutro": null,
+      "neutro_modo": "no actúan con $w_{Y} = 0$",
+      "bajo": null,
+      "central": 1,
+      "alto": null,
+      "unidad": "niveles de distancia ($d_{0} = D_{1} = 1$; $r = 2$)",
+      "fuente": "Regla de esta especificación, la misma que en M7.26: tres niveles (mismo tipo, mismo bloque, otro bloque) con distancias 1, 2 y 4",
+      "peldano": 5,
+      "rol": "fijado por regla"
+    },
+    {
+      "simbolo": "theta_i",
+      "latex": "\\theta_{i}",
+      "que": "Umbral de arrastre de cada actor (F3; M8.25)",
+      "neutro": null,
+      "neutro_modo": "no actúa con $w_{Y} = 0$",
+      "bajo": 0,
+      "central": null,
+      "alto": 1,
+      "unidad": "fracción",
+      "fuente": "Sin dato: no hay umbrales medidos de élites ni de armados, y M8 no tiene umbrales de hoy que mezclar (en F3 es $\\eta = 1$). Se sortea uniforme en [0, 1] al empezar cada corrida y queda fijo, con el generador propio de M8 (la forma de M8.7 para $\\xi_{i}$)",
+      "peldano": 5,
+      "rol": "sin evidencia (rango de sensibilidad)"
+    },
+    {
+      "simbolo": "sigma_A1",
+      "latex": "\\sigma_{e}",
+      "que": "Dispersión del logaritmo del peso aleatorio de un enlace de conducta (A1, M8.27)",
+      "neutro": 0,
+      "bajo": 0,
+      "central": null,
+      "alto": 0.5,
+      "unidad": "desviación estándar de $\\ln \\omega$ (adimensional)",
+      "fuente": "Sin dato: no hay episodios con la dispersión del efecto medida para estos enlaces; el rango es el de `M10.A1` (techo de exploración propuesto, sin evidencia) y el ancho lo fijará la regla «sin dato» de M0.22",
+      "peldano": 5,
+      "rol": "sin evidencia (rango de sensibilidad)"
+    },
+    {
+      "simbolo": "pi_A1",
+      "latex": "\\pi_{e}",
+      "que": "Probabilidad anual de que un enlace de conducta se corte (A1, M8.27)",
+      "neutro": 0,
+      "bajo": 0,
+      "central": null,
+      "alto": 0.3,
+      "unidad": "probabilidad por año",
+      "fuente": "Sin dato; rango de `M10.A1` (el enlace que pasa pesa $1/(1-\\pi) = 1{,}43$ con 0,3)",
+      "peldano": 5,
+      "rol": "sin evidencia (rango de sensibilidad)"
+    },
+    {
+      "simbolo": "phi_A1",
+      "latex": "\\varphi_{e}",
+      "que": "Persistencia anual del peso aleatorio (A1, M8.27)",
+      "neutro": null,
+      "neutro_modo": "no actúa con $\\sigma_{e} = 0$",
+      "bajo": 0,
+      "central": null,
+      "alto": 0.9,
+      "unidad": "autocorrelación anual",
+      "fuente": "Sin dato; rango de `M10.A1` (cota dura $\\varphi < 1$)",
+      "peldano": 5,
+      "rol": "sin evidencia (rango de sensibilidad)"
+    },
+    {
+      "simbolo": "rho_c_A1",
+      "latex": "\\rho_{c}",
+      "que": "Parte de la varianza de $z$ que viene del factor común del motor emisor (A1, M8.27)",
+      "neutro": null,
+      "neutro_modo": "no actúa con $\\sigma_{e} = 0$",
+      "bajo": 0,
+      "central": null,
+      "alto": 0.5,
+      "unidad": "fracción",
+      "fuente": "Sin dato; rango de `M10.A1`",
+      "peldano": 5,
+      "rol": "sin evidencia (rango de sensibilidad)"
     }
   ],
   "entradas": [
@@ -1486,6 +1676,14 @@
         "M10"
       ],
       "cuando": "M10"
+    },
+    {
+      "variable": "Marca de arrastre: $\\Delta p_{ij,r,t}$ (qué celdas del semáforo cambian de banda al prender el arrastre) y tamaños de ola $S^{\\text{ola}}_{r,t}$ con su $\\hat\\tau$ (diagnóstico, exploración)",
+      "unidad": "frecuencia; conteo; adimensional",
+      "a": [
+        "M10"
+      ],
+      "cuando": "M10, el mismo año"
     }
   ],
   "contrato": [
@@ -1582,6 +1780,18 @@
       "serie": "kroc-pam-colombia-barometer-2025: 578 estipulaciones; completas de 23,5 % (dic-2018) a 33,9 % (nov-2024)",
       "periodo": "2016-2024",
       "criterio": "Solo descriptivo: la alianza legal posterior al acuerdo no debe romperse mientras avanza la implementación"
+    },
+    {
+      "patron": "Arrastre (prueba de rechazo, 8-dic)",
+      "serie": "`datos/alianzas_documentadas.json` (retroprueba y ablación de arriba) y `h2-whogov-4-0-gabinetes-1966-2025` (33 eventos de partidos)",
+      "periodo": "1970-2025 (validación cruzada) y 2013-2025",
+      "criterio": "Con $w_{Y} > 0$ el modelo debe (1) ganarle a $w_{Y} = 0$ en la retroprueba de validación cruzada por familia, por fuera del intervalo de 95 % (bootstrap por familia), con el mismo número de alarmas; (2) no empeorar la rivalidad armada (menos de 10 % de las díada-año aliadas) ni $\\eta^{-}$ ni la ablación; y (3) acertar más el agrupamiento de las entradas de partidos al gabinete: el índice $\\sum_{t}\\binom{n_{t}}{2}$ de entradas del mismo año frente a las fechas permutadas (19 entradas en 2013-2025: potencia baja). Si no, $w_{Y} = 0$ y el arrastre queda solo como prueba de sensibilidad y mapa de exploración."
+    },
+    {
+      "patron": "Peso aleatorio de los enlaces de conducta (A1, 8-dic)",
+      "serie": "Las salidas de M8 con bóveda: $s^{L}$ frente a `coalicion_senado_inicio` y las entradas y salidas de partidos de WhoGov",
+      "periodo": "2013-2025",
+      "criterio": "Como `M10.A1`: la cobertura de 90 % de las bandas con $\\hat\\sigma$ queda más cerca de 0,90 que con $\\sigma = 0$ y el puntaje de intervalo (M0.19, $\\alpha = 0{,}10$) baja, con la diferencia fuera de cero por bootstrap por bloques; si no, $\\sigma = 0$ por clase de enlaces. Con 3 hechos que pueden validar y 33 eventos de WhoGov la potencia es baja: si no concluye, $\\sigma_{e} = 0$ en lo publicado."
     }
   ],
   "calidad_esperada": "Con el catálogo, el «si» queda en calidad baja: después de 2012 solo hay 3 hechos que pueden validar. La única clase con una prueba en el tiempo de verdad es la coalición de gobierno, con los 33 eventos de gabinete de WhoGov (2013-2025), que vienen de otra fuente; si la pasa, el «si» de esa clase puede subir a calidad media. El «cuánto» existe solo para el voto en el tipo político–armado contrainsurgente. M8 no tiene prueba de Δ: ningún cambio de política sobre alianzas tiene una estimación independiente. Si fallan la retroprueba, la ablación o el Brier, M8 queda como explorador de escenarios y sus números no salen en las respuestas (sección 2.5 de la arquitectura).",
@@ -1751,7 +1961,7 @@
     },
     "nota": "Clasificación preliminar propia; la definitiva la fija la ola 2c, que debería agregar al catálogo una columna de clase y otra de «puede validar». Guion: clasificar.py en la carpeta de trabajo de la sesión."
   },
-  "neutro": "Con M8 apagado: no hay multiplicador del voto ($\\mu = 0$; multiplicador 1 en M5), M8 no le entrega nada a M4 y la coalición y las cuotas vienen forzadas: en modo histórico, las observadas (datos/politica_gobernabilidad.json, PresCab y WhoGov); en modo escenario, la coalición preelectoral que arma M5 (por defecto, los partidos que inscribieron al elegido, como dispone la Ley 1909 de 2018 según la nota H2). No hay semáforo. Entonces M4 y M5 dan lo mismo que sin M8 (prueba 1 de la sección 2.5), la coalición reproduce la historia observada y el zoom de Steven no cambia: M9 no lee nada de M8, el motor de Steven no tiene alianzas (limitación L3 del diagnóstico) y M8 no toca src/, así que la huella de tools/regresion.js queda igual. Con M8 prendido en historia + Δ, la corrida base entrega diferencias nulas (M8.19a) y M5 reproduce la historia: es otra prueba. Poner los seis pesos en 0 no es el neutro: la utilidad vale 0 en todos los pares, todo empata y la partición inicial queda congelada.",
+  "neutro": "Con M8 apagado: no hay multiplicador del voto ($\\mu = 0$; multiplicador 1 en M5), M8 no le entrega nada a M4 y la coalición y las cuotas vienen forzadas: en modo histórico, las observadas (datos/politica_gobernabilidad.json, PresCab y WhoGov); en modo escenario, la coalición preelectoral que arma M5 (por defecto, los partidos que inscribieron al elegido, como dispone la Ley 1909 de 2018 según la nota H2). No hay semáforo. Entonces M4 y M5 dan lo mismo que sin M8 (prueba 1 de la sección 2.5), la coalición reproduce la historia observada y el zoom de Steven no cambia: M9 no lee nada de M8, el motor de Steven no tiene alianzas (limitación L3 del diagnóstico) y M8 no toca src/, así que la huella de tools/regresion.js queda igual. Con M8 prendido en historia + Δ, la corrida base entrega diferencias nulas (M8.19a) y M5 reproduce la historia: es otra prueba. Poner los seis pesos en 0 no es el neutro: la utilidad vale 0 en todos los pares, todo empata y la partición inicial queda congelada. **Mecanismos del 8-dic.** Con $w_{Y} = 0$, $\\sigma_{e} = 0$ y $\\pi_{e} = 0$, M8 da exactamente lo de hoy: $u_{ij,t} = \\ddot u_{ij,t}$ (prueba de escritorio: diferencia máxima de utilidad 0,0), el potencial, las mejores respuestas y el semáforo son los de M8.12 a M8.21, y $\\omega_{e,t} = 1$ deja pasar cada entrada. Con $w_{Y} > 0$ el juego sigue teniendo una partición estable: la utilidad es simétrica, no cambia dentro del año y la identidad del potencial vale (diferencia máxima de $6 \\times 10^{-15}$ en 3.000 movimientos con $w_{Y}$ de 0,5 a 2); las mejores respuestas convergieron en 200 de 200 órdenes con $w_{Y}$ de 0 a 2, con a lo sumo 4 vueltas, y las 200 particiones fueron de Nash. Poner $w_{Y} = 0$ no es apagar M8: el neutro del juego sigue siendo M8 apagado.",
   "artificios": [
     "Mejores respuestas en un juego potencial exacto (Monderer y Shapley 1996; Bogomolnaia y Jackson 2002). Cada vuelta recorre $N$ actores y sus grupos: con $N \\le 20$ son menos de 4.000 sumas por vuelta, y en la prueba de escritorio bastaron de 2 a 6 vueltas. Microsegundos por arena-año en JavaScript.",
     "Escoger el equilibrio con $K = \\max(20, N)$ arranques y el mayor potencial (M8.14): busca el maximizador del potencial, que es el equilibrio que sobrevive a errores pequeños de tipo logit (Blume 1993); recocido simulado si el máximo no se repite entre lotes.",
@@ -1763,7 +1973,10 @@
     "Modelo de observación (M8.23): adelgazamiento binomial de las alianzas efectivas simuladas con la tasa de registro sorteada de su rango y el factor de rezago.",
     "Logit condicional de McFadden reestimado sobre las coaliciones simuladas, para el contraste de signo con Freudenreich; máxima verosimilitud con BFGS.",
     "Azar propio: M8 usa su generador, así que no toca los sorteos de los demás motores ni la huella.",
-    "Prueba de escritorio del 5-dic, rehecha con las ecuaciones corregidas (valores ilustrativos en una subregión de 11 actores, no son resultados; posiciones $\\mathcal{U}[0, 1]$ por actor; guiones en trabajo-local/ecuaciones/M8-correccion/m8_nucleo_v2.py, correr_pruebas_v2.py y congreso_v2.py, salidas en pruebas_v2.txt y congreso_v2.txt): (1) Convergencia: 0 de 200 órdenes sin converger con detección baja, central y alta, con 2 a 6 vueltas. (2) Potencial exacto: en 3.000 movimientos al azar, la ganancia del actor y el cambio del potencial difieren a lo sumo en $4{,}4 \\times 10^{-15}$ (error de redondeo). (3) El orden importa y los arranques lo resuelven: con 10 actores y detección baja, 139 de 200 órdenes llegan al máximo global del potencial (que la enumeración de las 115.975 particiones confirma); con 20 arranques, los 100 lotes lo encuentran. Con detección central y alta, 200 de 200. (4) Ruptura por exposición e histéresis: con detección baja ($\\bar\\pi^{J} = 0{,}01$, $\\nu^{M} = 0{,}2$) el par gobierno local–armado contrainsurgente es aliado efectivo y suma confianza e inercia (su utilidad pasa de +0,92 a +2,92 en cinco años). Cuando la detección sube ($\\bar\\pi^{J} = 0{,}488$, $\\nu^{M} = 0{,}8$) la alianza se rompe ese mismo año, por poco (−0,04: el recorte deja la exposición en tres escalas, apenas más de lo que suman la confianza y la inercia). Cuando la detección vuelve a bajar, la utilidad del par vuelve a +0,92 pero en 12 años la alianza no se rehace: la partición quedó en otro equilibrio estable. (5) Tres trampas: si la escala de la exposición se recalcula cada año, la utilidad del par sale −0,04 con detección baja, central y alta (la detección deja de pesar); si la ganancia se mide desde cero, con detección baja se arma un grupo de 10 de 11 actores que junta al Estado con los dos armados enemigos; con los seis pesos en 0, la partición inicial no se mueve. (6) Grupos transitivos: aun con la escala corregida, entre 9 % y 26 % de los pares que comparten grupo tienen utilidad negativa (por ejemplo, la fuerza pública local con el armado contrainsurgente, con detección baja); por eso el semáforo cuenta solo los aliados efectivos. (7) Posición sin dato: con 50 sorteos de las posiciones, el par gobierno local–armado contrainsurgente es aliado efectivo en 46 con detección baja y en 29 con la central. (8) Congreso: con las curules del Senado de 2010 (bancadas anónimas de 28, 22, 17, 9, 8, 8, 5 y 5 sobre 102) y 500 juegos de utilidades al azar, 12 no tienen gabinete aceptable (el gobierno queda en minoría), y mover una curul entre dos bancadas que no son del gobierno cambia el gabinete en 67 % de los casos con «al menos la mitad» y la regla de Riker pura, en 29 % con mayoría estricta y en 5,5 % con la banda de 3 curules. En un ejemplo con utilidades fijas, el gabinete con la banda suma 55 curules (53,9 %) y el apoyo 72 (70,6 %); los datos traen 82,4 % para la coalición de cinco partidos de ese año (coalicion_senado_inicio, supuesto de T06) y 73,5 % para los partidos con ministro (nota H2). Es solo una muestra de que la regla produce gabinetes pequeños con apoyos más grandes."
+    "Prueba de escritorio del 5-dic, rehecha con las ecuaciones corregidas (valores ilustrativos en una subregión de 11 actores, no son resultados; posiciones $\\mathcal{U}[0, 1]$ por actor; guiones en trabajo-local/ecuaciones/M8-correccion/m8_nucleo_v2.py, correr_pruebas_v2.py y congreso_v2.py, salidas en pruebas_v2.txt y congreso_v2.txt): (1) Convergencia: 0 de 200 órdenes sin converger con detección baja, central y alta, con 2 a 6 vueltas. (2) Potencial exacto: en 3.000 movimientos al azar, la ganancia del actor y el cambio del potencial difieren a lo sumo en $4{,}4 \\times 10^{-15}$ (error de redondeo). (3) El orden importa y los arranques lo resuelven: con 10 actores y detección baja, 139 de 200 órdenes llegan al máximo global del potencial (que la enumeración de las 115.975 particiones confirma); con 20 arranques, los 100 lotes lo encuentran. Con detección central y alta, 200 de 200. (4) Ruptura por exposición e histéresis: con detección baja ($\\bar\\pi^{J} = 0{,}01$, $\\nu^{M} = 0{,}2$) el par gobierno local–armado contrainsurgente es aliado efectivo y suma confianza e inercia (su utilidad pasa de +0,92 a +2,92 en cinco años). Cuando la detección sube ($\\bar\\pi^{J} = 0{,}488$, $\\nu^{M} = 0{,}8$) la alianza se rompe ese mismo año, por poco (−0,04: el recorte deja la exposición en tres escalas, apenas más de lo que suman la confianza y la inercia). Cuando la detección vuelve a bajar, la utilidad del par vuelve a +0,92 pero en 12 años la alianza no se rehace: la partición quedó en otro equilibrio estable. (5) Tres trampas: si la escala de la exposición se recalcula cada año, la utilidad del par sale −0,04 con detección baja, central y alta (la detección deja de pesar); si la ganancia se mide desde cero, con detección baja se arma un grupo de 10 de 11 actores que junta al Estado con los dos armados enemigos; con los seis pesos en 0, la partición inicial no se mueve. (6) Grupos transitivos: aun con la escala corregida, entre 9 % y 26 % de los pares que comparten grupo tienen utilidad negativa (por ejemplo, la fuerza pública local con el armado contrainsurgente, con detección baja); por eso el semáforo cuenta solo los aliados efectivos. (7) Posición sin dato: con 50 sorteos de las posiciones, el par gobierno local–armado contrainsurgente es aliado efectivo en 46 con detección baja y en 29 con la central. (8) Congreso: con las curules del Senado de 2010 (bancadas anónimas de 28, 22, 17, 9, 8, 8, 5 y 5 sobre 102) y 500 juegos de utilidades al azar, 12 no tienen gabinete aceptable (el gobierno queda en minoría), y mover una curul entre dos bancadas que no son del gobierno cambia el gabinete en 67 % de los casos con «al menos la mitad» y la regla de Riker pura, en 29 % con mayoría estricta y en 5,5 % con la banda de 3 curules. En un ejemplo con utilidades fijas, el gabinete con la banda suma 55 curules (53,9 %) y el apoyo 72 (70,6 %); los datos traen 82,4 % para la coalición de cinco partidos de ese año (coalicion_senado_inicio, supuesto de T06) y 73,5 % para los partidos con ministro (nota H2). Es solo una muestra de que la regla produce gabinetes pequeños con apoyos más grandes.",
+    "Red entre actores y arrastre (F1 y F3). La matriz $W$ de $N \\times N$ por arena y año (con logaritmos para no desbordar con $\\alpha_{N}$ grande) y el arrastre como producto $W \\hat A_{t-1}$: del orden de $N^{3}$ sumas por arena-año, con $N \\le 40$ unas $6 \\times 10^{4}$. Los umbrales $\\theta_{i}$ se sortean una vez por corrida con el generador propio de M8. Costo: Microsegundos por arena-año en JavaScript (estimado, no medido); no cambia el costo de las mejores respuestas.",
+    "Ensamble con el arrastre y los pesos de A1. El hipercubo latino del semáforo suma dos dimensiones ($w_{Y}$ y $\\alpha_{N}$) y una de $\\sigma$ común a los enlaces de M8; los pesos $\\omega_{e,t}$ los sortea M10 con semillas pareadas entre base y contrafactual, y con A1 prendido el ensamble pasa de 5 a 20 semillas por juego de parámetros (M10.A1). Para $\\Delta p$ se corre el mismo ensamble con $w_{Y} = 0$ y las mismas semillas. Costo: Duplica el ensamble solo en la corrida de exploración; el publicado corre una vez.",
+    "Estimador de Hill de las olas (M8.26). $\\hat\\tau = 1 + n / \\sum \\ln(S_{(m)}/S_{\\min})$ sobre los tamaños de ola del ensamble. Costo: Despreciable."
   ],
   "debilidades": [
     "Los grupos son transitivos. Si $i$ está con $j$ y $j$ con $k$, el modelo pone a $i$ con $k$. En la prueba de escritorio, entre 9 % y 26 % de los pares que comparten grupo tienen utilidad negativa, y en el banco del verificador matemático casi todas las corridas dejaban algún par de enemigos (el Estado y los armados) en el mismo grupo. Por eso el semáforo, la confianza, la inercia y las rupturas usan solo aliados efectivos, y el grupo se publica aparte con $\\eta^{-}$. Alternativas: un término de hostilidad $-w_H H_{ij}$ para pares en conflicto armado activo (si $H$ sale de UCDP, la validación de rivalidad deja de valer, porque sería eco), o formación de redes con estabilidad por pares (Jackson y Wolinsky 1996); con utilidades aditivas por enlace es trivial (el enlace existe si $u_{ij} > 0$) y pierde la interdependencia, y con externalidades se pierde la garantía de equilibrio.",
@@ -1782,7 +1995,13 @@
     "Validación corta. Después de 2012 hay 11 hechos cerrados y solo 3 pueden validar: 6 son de prensa verificada, uno es de iglesias con partidos y otro solo se sostiene en un informe del año en curso. La prueba en el tiempo del catálogo no se puede hacer en ninguna clase; solo la coalición de gobierno tiene otra fuente (WhoGov). Medios (2 hechos) e iglesias (4) no se validan ni se muestran hasta la ola 2c. De terceros no queda ningún evento de validación que no sea de prensa, y en tecnología, uno. Alternativa: que la ola 2c busque fallo, informe oficial o estudio para los hechos de 2013-2025 que hoy solo tienen prensa.",
     "El gobierno nacional no colude en la base. La arquitectura deja la tolerancia local con armados solo como escenario. Es una decisión de diseño que puede sesgar a favor de quien gobierna; por eso se publica también la corrida con la bandera prendida.",
     "Crítica de Lucas. Las reglas de decisión son fijas; una política nueva puede cambiar cómo se alían los actores, y eso no lo ve el modelo.",
-    "Paso anual. Los pactos regionales se cerraban de uno a cuatro meses antes de las elecciones (nota F12A); el año los agrega y no distingue el orden dentro del año."
+    "Paso anual. Los pactos regionales se cerraban de uno a cuatro meses antes de las elecciones (nota F12A); el año los agrega y no distingue el orden dentro del año.",
+    "El arrastre no tiene evidencia colombiana. Ningún estudio del catálogo mide cuánto pesa que los aliados de mis aliados se alíen con alguien: $w_{Y}$, $\\alpha_{N}$ y los umbrales son rangos de peldaño 5, y la prueba de rechazo (la retroprueba de validación cruzada y el agrupamiento de las entradas al gabinete, con 19 entradas en 2013-2025) tiene poca potencia. Si no gana, $w_{Y} = 0$.",
+    "El arrastre ensancha la tendencia a los grupos grandes y la histéresis. Ya había tendencia a grupos grandes (los grupos son transitivos) y una banda de histéresis de 2 a 3 términos; con el arrastre la banda llega a 5 y, sin la puerta de signo, los rivales armados terminaban juntos. La puerta evita el cambio de signo, no la tendencia: se publican $\\eta^{-}$ y el tamaño de los grupos con y sin arrastre.",
+    "La red usa tipos y bloques, no cercanía real. El nivel de distancia entre actores es una regla (mismo tipo, mismo bloque, otro bloque); la cercanía verdadera (reuniones, financiadores, territorio compartido, posición política) puede ser otra. Variantes: pesar por recursos, la distancia $\\lvert\\xi_{i} - \\xi_{k}\\rvert$ de M8.7 o la territorial; sin datos, queda el nivel.",
+    "La cascada corre entre años y no dentro del año. La iteración monótona dentro del año de F3 rompería la simetría de pares y con ella el juego potencial; con el año anterior se conserva la partición estable, pero las olas rápidas (varias adhesiones en meses de una misma elección, nota F12A) se agregan en un año.",
+    "El tamaño de las olas no se puede contrastar. $\\hat\\tau$ describe al ensamble; con 19 entradas y 14 salidas de partidos de WhoGov (2013-2025) no se ajusta una potencia, y las demás alianzas del catálogo (80 hechos) son demasiado pocas y de fechas inciertas para medir olas.",
+    "A1 con escalas congeladas. Las escalas de M8.4 y M8.5a se calculan una vez sin pesar; un $\\omega$ grande puede sacar un valor de la ventana y quedar recortado a tres escalas. Con once enlaces ponderados, el ensamble pide 20 semillas por juego de parámetros."
   ],
   "preguntas_para_edwin": [
     "¿Le escribimos a la autora de la base de alcaldes ligados a armados (Daly 2021) para pedirle permiso de usar sus datos y medir cuánto dura el control armado donde gana un alcalde aliado? Ejemplo. Hoy la única cifra de M8 es de votos: donde la presencia paramilitar era alta, los terceros partidos sacaron en el Senado de 2002 unos 16 puntos más que donde era baja, comparados con 1991. La base de Daly trae 515 elecciones de alcalde reñidas, 358 ganadas por el candidato ligado a armados en 220 municipios, y el control de cada armado por municipio; con ella se podría medir cuánto más dura el control armado donde ganó el aliado, con un diseño de regresión discontinua. El registro en Harvard Dataverse no declara licencia y pide contactar a la autora antes de usar los datos. Opciones: (a) escribirle ya, a nombre del proyecto; (b) no usar la base y dejar el canal del territorio sin cifra; (c) usar solo lo que dice el artículo, que da la dirección en inseguridad y crimen pero no la magnitud en el control que necesita M4. Recomendación: (a). Mientras responde, M8 no le entrega ningún multiplicador a M4 en lo publicado, y el efecto se explora en un intervalo ancho marcado «sin evidencia».",
@@ -2230,5 +2449,168 @@
       "M8.20 entra a M4 por la pérdida del dominio (M4.8), restando, como ya lo aplica M4."
     ],
     "detalle": "docs/ECUACIONES-MOTORES.md y datos/ecuaciones_motores.json"
+  },
+  "estatus_8dic": "**Cambios del 8-dic (decisión D5 y pedidos nuevos).** Edwin confirmó que las alianzas dan solo un semáforo, con cifra solo para el tipo político–armado contrainsurgente (D5): el semáforo no cambia de naturaleza. Se agregan dos cosas, ambas con un valor neutro que devuelve las ecuaciones de hoy: el **arrastre** en la formación de alianzas y coaliciones (cascadas de F3 sobre una red entre actores de F1, con la forma de `M10.F1` y `M10.F3`; M8.24 a M8.26), que sigue siendo exploración sin cifra y no toca la existencia de una partición estable (es un término de pares, simétrico y fijo dentro del año), y el **peso aleatorio** de los enlaces de conducta que entran a M8 (A1, forma de `M10.A1`; M8.27). La utilidad $u_{ij,t}$ de M8.3 se escribe $\\ddot u_{ij,t}$ cuando hay que distinguirla de la que incluye el arrastre; con $w_{Y} = 0$ son la misma.",
+  "a1_enlaces": {
+    "enlaces": [
+      {
+        "enlace": "e1",
+        "variable": "Valor agregado por sector (renta de gremios y empresas)",
+        "de": "M2",
+        "cuando": "año anterior",
+        "v0": "la serie observada (la corrida base de la misma pareja de parámetros y semilla)",
+        "escala": "logaritmo"
+      },
+      {
+        "enlace": "e2",
+        "variable": "Renta capturable local (SGP, SGR y regalías)",
+        "de": "M3",
+        "cuando": "año anterior",
+        "v0": "la serie observada (la corrida base)",
+        "escala": "logaritmo"
+      },
+      {
+        "enlace": "e3",
+        "variable": "Probabilidades de cada estado de control $\\pi$ y favorabilidad de controlar $F$ (M8.6 y M8.7)",
+        "de": "M4",
+        "cuando": "año anterior",
+        "v0": "la serie observada (la corrida base)",
+        "escala": "log-razón para $\\pi$ (siguen sumando 1); identidad para $F$ (en desviaciones estándar)"
+      },
+      {
+        "enlace": "e4",
+        "variable": "Renta de la coca y del oro por unidad, a precio de referencia",
+        "de": "M4",
+        "cuando": "año anterior",
+        "v0": "la serie observada (la corrida base)",
+        "escala": "logaritmo"
+      },
+      {
+        "enlace": "e5",
+        "variable": "Electores bajo dominio por tipo de armado (M8.19)",
+        "de": "M4",
+        "cuando": "año anterior",
+        "v0": "la serie observada (la corrida base)",
+        "escala": "logaritmo"
+      },
+      {
+        "enlace": "e6",
+        "variable": "Resultados electorales: curules por bancada o bloque y votos por bloque",
+        "de": "M5",
+        "cuando": "mismo año",
+        "v0": "la serie observada (la corrida base)",
+        "escala": "log-razón (composición que suma 1)"
+      },
+      {
+        "enlace": "e7",
+        "variable": "Intensidad de la protesta $I_{t}$ ($\\chi^{\\text{ola}}$)",
+        "de": "M5",
+        "cuando": "mismo año",
+        "v0": "la serie observada (media geométrica de 516 luchas por año en 1976-2014, M5.14)",
+        "escala": "logaritmo"
+      },
+      {
+        "enlace": "e8",
+        "variable": "Legitimidad $L$ (la $\\mathcal{L}$ de M8.9)",
+        "de": "M6",
+        "cuando": "año anterior",
+        "v0": "la serie observada (la corrida base)",
+        "escala": "logit"
+      },
+      {
+        "enlace": "e9",
+        "variable": "Capacidad judicial relativa $\\kappa^{J}$ (M8.8; la sanción desigual de la clasificación de M10)",
+        "de": "M6 (en la historia, la serie $c$ de M0)",
+        "cuando": "año anterior",
+        "v0": "la serie observada (la corrida base); su valor sin dato es 1",
+        "escala": "logaritmo"
+      },
+      {
+        "enlace": "e10",
+        "variable": "Capacidad de los medios ($\\nu^{M}$), afiliación y fieles por iglesia, densidad organizativa y recursos de cooperación, audiencia (recursos de M8.5)",
+        "de": "M7",
+        "cuando": "mismo año",
+        "v0": "la serie observada (la corrida base)",
+        "escala": "logit o logaritmo, según el rango de cada una"
+      },
+      {
+        "enlace": "e11",
+        "variable": "Apoyo a cada agenda $a_{k,d,c,t}$ ($\\chi^{\\text{idea}}$)",
+        "de": "M7",
+        "cuando": "mismo año",
+        "v0": "la serie observada (la corrida base)",
+        "escala": "logit"
+      }
+    ],
+    "excluidos": "Quedan con $\\sigma = 0$: los estados de choque y eventos de M1 (pandemia, damnificados, precios, adopción de drones y de pagos, apoyo externo, garantes, revelaciones y marco legal), que ya llevan su intervalo de M0 (un efecto, una incertidumbre); los datos de M0 (posiciones del Senado, series de condena observadas); y de M7, la población y los migrantes (contables). La confianza interpersonal de M6 entra al contrato pero M8 no la usa. La clasificación es la de `datos/acople_aleatorio.json`: el criterio es «cuadre frente a reacción», y M8 reacciona a estas variables como señal en vez de sumarlas en una identidad con su emisor.",
+    "parametros": [
+      "sigma_A1",
+      "pi_A1",
+      "phi_A1",
+      "rho_c_A1"
+    ]
+  },
+  "prueba_escritorio_8dic": {
+    "titulo": "Prueba de escritorio del 8-dic (arrastre; valores ilustrativos en la misma subregión de 11 actores, no son resultados; guion `pruebas_m8.py` de la carpeta de trabajo, sobre `m8_nucleo_v2.py`):",
+    "items": [
+      "Neutro: con $w_{Y} = 0$ la utilidad es la de hoy (diferencia máxima 0,0); sin aliados previos el arrastre vale 0 aunque $w_{Y} = 2$ (no arranca solo).",
+      "Red: las filas de $W$ suman 1; con tres bloques y un actor por tipo el nivel 1 está vacío y pesan solo los niveles 2 y 3 (distancias 2 y 4).",
+      "Estructura del juego: para $w_{Y}$ de 0 a 2, la utilidad es simétrica (diferencia 0), la desviación frente a la de hoy es a lo sumo $w_{Y}$, ningún par cambia de signo (0 de 16.500 pares-corridas), 200 de 200 órdenes convergen a una partición de Nash en a lo sumo 4 vueltas, el potencial sube en cada paso y la identidad del potencial se cumple (diferencia máxima de $6 \\times 10^{-15}$ en 3.000 movimientos).",
+      "Treinta años seguidos, 60 semillas (arranque: el Estado, la fuerza pública local y el gobierno local en un grupo; el armado contrainsurgente y el crimen organizado en otro): con $w_{Y}$ de 0, 1 y 2, los pares aliados efectivos al final son 17,0, 17,3 ± 1,0 y 18,0 ± 1,9; los años con entradas nuevas, 3 %, 4 % y 5 %; la ola mayor, 13, 13 y 15 pares; los rivales armados aliados efectivos, 0 % de los años en los tres casos. Con arrastre aditivo en todos los pares (sin la puerta de signo) eran 17,0, 22,3 ± 5,7 y 37,0 ± 12,8 pares y los rivales armados quedaban aliados en 0 %, 15 % y 52 % de los años: por eso la puerta. En esta arena chica el efecto con la puerta es pequeño; no prueba que lo sea en la arena nacional."
+    ]
+  },
+  "respuestas_8dic": [
+    {
+      "pregunta": "D5 (¿solo un semáforo, con cifra solo para el tipo político–armado contrainsurgente?)",
+      "respuesta": "Sí (semáforo al final, etapa E5)",
+      "como_se_aplica": "Sin cambio: el arrastre agrega una marca ($\\Delta p$), no una cifra."
+    },
+    {
+      "pregunta": "1 (escribir a la autora de la base de alcaldes, Daly 2021)",
+      "respuesta": "Sí: se piden todos los datos, a nombre de Edwin (pregunta 1 de `docs/ECUACIONES-MOTORES.md`)",
+      "como_se_aplica": "Opción (a): el canal de M8 al territorio ($\\mu_{T}$) sigue sin cifra hasta que responda."
+    },
+    {
+      "pregunta": "2 (registrarse en V-Party y PELA-USAL)",
+      "respuesta": "Sí: V-Party, y PELA-USAL solo si V-Party no cubre los partidos posteriores a 2019",
+      "como_se_aplica": "Opción (b) con (a) de respaldo; mientras llegan, las posiciones de los partidos se sortean."
+    }
+  ],
+  "cambios_8dic": {
+    "fecha": "2026-12-08",
+    "que_cambio": [
+      "**D5.** Las alianzas siguen siendo un semáforo, con cifra solo para el tipo político–armado contrainsurgente: el arrastre no agrega ninguna cifra; solo una marca ($\\Delta p$) de qué celdas cambian de banda.",
+      "**Efecto de arrastre (M8.24 a M8.26):** una red entre actores (F1: pesos que caen como potencia de una distancia de árbol de tipo, bloque y arena) y umbrales heterogéneos por actor (F3) suman $w_{Y}$ a la utilidad de un par que ya era positivo cuando la red de cada uno está con el otro. La utilidad sigue siendo simétrica y fija dentro del año, así que el juego sigue siendo potencial y siempre hay partición estable. Se agrega el tamaño de las olas y su exponente (descriptivo).",
+      "**La puerta de signo:** sin ella (arrastre aditivo en todos los pares) los dos armados rivales quedaban aliados efectivos en 15 % y 52 % de los años con $w_{Y}$ de 1 y 2 en la prueba de escritorio; con ella, el signo de ningún par cambia. Es un hallazgo de esta revisión.",
+      "**A1 (M8.27):** los once enlaces de conducta que entran a M8 (valor agregado de M2; renta capturable de M3; control, rentas ilegales y electores de M4; resultados electorales y protesta de M5; legitimidad y capacidad judicial de M6; medios, organizaciones, religión y agendas de M7) llevan el peso aleatorio de `M10.A1`, con su escala $h_{e}$ y $\\kappa = 1/(1-\\pi)$; los estados de choque y los datos quedan con $\\sigma = 0$. Neutro: $\\sigma = 0$ y $\\pi = 0$.",
+      "**Pruebas de rechazo nuevas:** el arrastre frente a $w_{Y} = 0$ en la retroprueba, la rivalidad, la ablación y el agrupamiento de entradas; A1 frente a $\\sigma = 0$. Si no ganan, vuelven a su neutro y quedan como sensibilidad.",
+      "**Textos que se actualizan:** el término de ideas de la reacción a choques usa las ocho agendas de la propuesta de M7 (antes siete); las preguntas 1 y 2 de este documento llevan la respuesta de Edwin."
+    ],
+    "comprobaciones": [
+      "**Dimensiones:** $w_{ik}$ y $Y_{ij}$ son fracciones (las filas de $W$ suman 1; $Y \\in [0, 1]$); $\\chi^{\\text{arr}}$ es un indicador; $w_{Y}$ y $u$ están en términos de utilidad, la misma unidad de los seis pesos de M8.3; $\\theta_{i} \\in [0, 1]$ como $Y$; $S^{\\text{ola}}$ es un conteo de pares; $\\omega$ es una razón y $v^{\\text{rec}}$ conserva la unidad de $v$.",
+      "**Cotas:** $\\lvert u - \\ddot u \\rvert \\le w_{Y} \\le 2$; la banda de histéresis pasa de 3 a 5 términos como máximo; $u > 0$ si y solo si $\\ddot u > 0$ (0 cambios de signo en 16.500 pares-corridas); la escala $h_{e}$ mantiene $v^{\\text{rec}}$ en el rango de $v$.",
+      "**Neutro = hoy, con partición estable:** con $w_{Y} = 0$ la utilidad es la de hoy (diferencia 0,0); con $w_{Y}$ de 0,5 a 2 la utilidad es simétrica, la identidad del potencial vale ($6 \\times 10^{-15}$ en 3.000 movimientos), 200 de 200 órdenes de mejores respuestas convergen a una partición de Nash y el potencial sube en cada paso: el juego potencial conserva su partición estable.",
+      "**KaTeX, JSON y regresión:** las fórmulas nuevas compilan con KaTeX 0.16 (verificador `katex_check.cjs`); `datos/motores/M8.json` parsea y dice lo mismo que este documento; `node tools/regresion.js` sigue dando «Sin regresión» (no se tocó `src/`)."
+    ],
+    "para_la_integracion": [
+      "**Ecuaciones nuevas:** M8.24 a M8.27 (cuatro): M8 pasa de 25 a 29. **Parámetros nuevos:** 8 filas (10 símbolos: $w_{Y}$, $\\alpha_{N}$, $d_{0}$, $D_{1}$ y $r$, $\\theta_{i}$ y los cuatro de A1), todas peldaño 5, ninguna libre: M8 sigue con un libre ($\\mu$); 38 pasa a 46 parámetros. $\\hat\\tau$ no es un parámetro: sale de la corrida.",
+      "**Variables nuevas del contrato:** ninguna. El arrastre usa solo la partición de M8 del año anterior ($\\hat A_{t-1}$); la marca $\\Delta p$ y las olas $S^{\\text{ola}}$ van a M10 como diagnóstico (mismo año).",
+      "**Flechas:** ninguna nueva. Con A1 pesan las que ya existen y entran a M8 (la clasificación de `datos/acople_aleatorio.json`): M2 → M8 (valor agregado), M3 → M8 (renta capturable), M4 → M8 (control, favorabilidad, rentas ilegales, electores; año anterior), M5 → M8 (resultados electorales y protesta; mismo año), M6 → M8 (legitimidad y sanción; año anterior) y M7 → M8 (medios, religión, organizaciones y agendas; mismo año). M7 pasa a entregar ocho agendas, no siete: la tabla fija de qué departamentos y cohortes forman la base de cada tipo de actor (M8.1, «Ideas y movimientos») debe extenderse a las dos nuevas.",
+      "**Lo que pide M10:** sortear los $\\omega_{e,t}$ con el factor común por motor emisor y semillas pareadas; sumar $w_{Y}$, $\\alpha_{N}$ y un $\\sigma$ común al ensamble; correr la exploración con y sin arrastre con las mismas semillas para $\\Delta p$; sumar los parámetros nuevos al cribado de Morris.",
+      "**Formas canónicas:** M8.24, M8.25 y M8.27 usan las de `M10.F1`, `M10.F3` y `M10.A1` con sus letras. Dos precisiones para M10: (1) F1 y F3 suponen un motor que hoy copia a alguien; M8 no, así que su neutro es $w_{Y} = 0$ y no $\\alpha = \\infty$ ni $\\eta = 0$, y F3 entre años (no dentro del año) para conservar el juego potencial; (2) la clasificación de las aristas dice que M8 lee de M4 las rentas de la coca y del oro con A1, aunque M8.5 las usa a precio de referencia: por la escala logarítmica, $v^{\\text{rec}}$ sigue siendo positiva.",
+      "**Cuentas de ECUACIONES-MOTORES.md:** la ficha de M8 (25 ecuaciones, 38 parámetros, libres: $\\mu$) pasa a 29 ecuaciones y 46 parámetros, con el mismo libre. ARQUITECTURA-MOTOR.md, sección 2.5: el arrastre es exploración y no cambia el semáforo.",
+      "**Citas de método sin verificar en esta sesión:** Clauset, Shalizi y Newman (2009, ajuste de potencias). Ninguna se agregó al catálogo."
+    ],
+    "preguntas_para_edwin": [
+      {
+        "pregunta": "¿El arrastre entra al semáforo que se publica o solo a un mapa aparte «con y sin arrastre»?",
+        "ejemplo": "Hoy dos actores salen «aliados con frecuencia alta» según el ensamble sin arrastre. Con el arrastre prendido, alguna celda podría pasar de «media» a «alta» porque los aliados de sus aliados ya están con el otro; nadie ha medido cuánto pesa eso en Colombia. Con 19 entradas de partidos al gabinete en 2013-2025, la prueba no tiene potencia para decidirlo.",
+        "opciones": "(a) Solo un mapa aparte: el semáforo publicado se calcula con $w_{Y} = 0$ y se le agrega una marca en las celdas que cambian de banda con el arrastre. (b) Entra al ensamble del semáforo con $w_{Y}$ de 0 a 2, y el semáforo ya lo incluye. (c) No se incluye.",
+        "recomendacion": "(a): sin estudio el efecto no es cero, pero su tamaño depende de un parámetro que nadie ha medido, y así el semáforo sigue siendo el de D5 mientras el mapa le dice a Edwin dónde el arrastre podría cambiar la lectura."
+      }
+    ],
+    "revision_9dic": [
+      "**Adopción digital de M7.** M8 lee `m7.digital` del mismo año, como dice el contrato; la tabla de «Entradas» no la listaba. Es de conducta y lleva A1, como la clasifica `datos/acople_aleatorio.json` (las alianzas responden a la adopción digital)."
+    ]
   }
 }

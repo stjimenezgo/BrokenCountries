@@ -3,19 +3,27 @@
 > 5-dic-2026 · Rama `contrafactuales-pnd`. Responde al pedido de Edwin de que las ecuaciones de cada motor reaccionen a choques externos: avances tecnológicos, influencia de terceros y movimientos que cambian lo que piensa la sociedad local, más los choques naturales, sanitarios, migratorios y económicos. Complementa la sección 2.7 de `docs/ARQUITECTURA-MOTOR.md` y respeta sus reglas 5 (sin estudio no es cero) y 6 (un estudio, un rol). No cambia código.
 >
 > **Datos:** `datos/matriz_choques.json` (66 cruces con evidencia, 190 parámetros) y `datos/choques_historicos.json` (189 eventos, 1970-2026). **Fuentes:** las notas y catálogos verificados F17 a F20, las fichas de plan (sección 8), los catálogos F02, F05, F10, F13 y F16, y los dos archivos de alianzas de la fase 1. No se agregó ninguna fuente nueva.
+>
+> **Actualizado el 8-dic-2026** (rama `contrafactuales-pnd`). La matriz suma la columna «financiero» de M11 (decisión D8 de Edwin), la IA como eje de las tecnologías (decisión 10), el clima que se acrecienta (decisión 11), la cobertura celular medida (pregunta 14) y el intervalo «de cero al techo» (pregunta 7). `datos/matriz_choques.json` pasa a **80 entradas y 326 parámetros** (eran 73 y 293) y `datos/choques_historicos.json` sigue en 222 eventos. Cada cambio lleva «(8-dic)» y nada de lo escrito antes se borró: las cuentas de las secciones anteriores son las del 5-dic. No cambia código: `src/` no se tocó.
 
 ## Lo esencial
 
 - **84 cruces posibles** (7 tipos de choque × 12 motores). **66 tienen evidencia**: 15 con solidez alta, 24 media y 27 baja. **18 no tienen ninguna** (sección 5).
+- **(8-dic) Con M11, 91 cruces posibles** (7 tipos de choque × 13 motores: la columna nueva es «financiero»). 80 tienen entrada en la matriz: 75 con evidencia (14 de solidez alta, 28 media y 33 baja) y 5 marcadas «sin evidencia»; 11 no tienen entrada. Es la cuenta del archivo tal como queda: los complementos del 5-dic ya habían subido los cruces con evidencia de 66 a 68 y agregado 5 con intervalo.
+- **(8-dic) Los siete cruces de M11 (`<familia>.financiero`)** son de solidez media (terceros, sanitario y económico externo) o baja (tecnología, ideas y movimientos, natural y migratorio). Todos tienen eventos que los anclan o los validan, pero solo tecnología × financiero trae un efecto medido en Colombia (Ingreso Solidario: +14 puntos en la apertura de cuentas, peldaño 2). En los otros seis, los términos entran de cero al techo contable, sin evidencia (peldaño 5), o en exploración sin cifra donde su clase no tiene ningún efecto medido (la IA y la fintech en la mora, los desastres en la mora agropecuaria y la norma de pago).
+- **(8-dic) El clima se acrecienta en los escenarios** (decisión 11): desde 2027 la pérdida esperada de los desastres, la frecuencia de las emergencias y la intensidad de El Niño y La Niña crecen con una senda (M1.37, M1.8, M1.9 y M1.10); la versión estacionaria de 1970-2026 queda como neutro y como sensibilidad. Los cruces `natural.*` cambian de estado, no de módulos (sección 4.1).
+- **(8-dic) La IA generativa es el eje de las tecnologías de 2027-2040** (decisión 10), con cuatro más: pagos inmediatos (Bre-B), internet satelital, gobierno e identidad digital, y biotecnología y variedades adaptadas al clima. La IA entra por M2 (empleo, productividad y los 20 grupos), M3, M4, M5, M6, M7 y M11; solo su efecto en el empleo tiene un estudio (de otra región, peldaño 3, con el rango duplicado): en M5, M6, M7 y M11 va sin cifra.
+- **(8-dic) De cero al techo** (decisión 7; M0.6). Si la contabilidad o la definición fijan el signo de un efecto sin estudio, su intervalo va de cero al techo y no es simétrico; la marca «sin evidencia» y el peldaño 5 no cambian. En la matriz lo lleva `migratorio.fiscal` (0 a 0,5 % del PIB por año) y los términos de cota contable de M11.
 - **Lo sólido** es lo económico y lo natural: precios y términos de intercambio, renta petrolera, El Niño y los desastres, la COVID, la migración venezolana en salarios y pobreza, y la ayuda de EE. UU. en el territorio y en la coca. Ahí hay efectos medidos en Colombia o contabilidad oficial.
 - **Lo débil** es lo social: casi todo lo que la tecnología y las ideas le hacen a la política, la protesta y la confianza viene de otros países (peldaño 3, rango duplicado). Religión, opinión y medios casi no tienen efectos medidos de ningún choque.
-- **Cada motor recibe el choque como un término aditivo** en su ecuación, con su canal, su rezago y su rango (sección 1). Sin evidencia, el término entra como un intervalo simétrico alrededor de cero, marcado y con calidad baja, nunca como cero.
+- **Cada motor recibe el choque como un término aditivo** en su ecuación, con su canal, su rezago y su rango (sección 1). Sin evidencia, el término entra como un intervalo simétrico alrededor de cero, marcado y con calidad baja, nunca como cero (8-dic: simétrico, o de cero al techo cuando la contabilidad o la definición fijan el signo).
 - **Difusión:** Bass para las tecnologías (en Colombia q/p va de 40 a 400: casi todo es contagio); umbrales y contagio complejo para la movilización (persistencia anual de la protesta ρ ≈ 0,86); Markov para El Niño y La Niña; Poisson para los desastres; pulso con decaimiento para la migración. Las ideas cambian por escalones y cohortes, no por una curva suave.
-- **Escenarios:** frecuencias de 1970-2026 con intervalos exactos. Los choques raros (pandemia, El Niño extremo, sismo de magnitud 7 cerca de una ciudad) van como pruebas de estrés, no como promedios (sección 4).
+- **Escenarios:** frecuencias de 1970-2026 con intervalos exactos. Los choques raros (pandemia, El Niño extremo, sismo de magnitud 7 cerca de una ciudad) van como pruebas de estrés, no como promedios (sección 4). (8-dic) Desde 2027 el clima ya no es estacionario: crece con la senda de M1.37.
 - **Tres decisiones que propone este documento** (para el arquitecto y para Edwin):
   1. el rol de cada estudio de choque (ancla, calibración o validación), para el registro `datos/procedencia.json` que pide la arquitectura y que aún no existe;
   2. un episodio que fijó un parámetro no valida ese mismo canal: va a `eventos_anclaje` (por ejemplo, la migración de 2013-2019 en salarios);
   3. el corte de calibración de M7 en 2012, con los ajustes de Bass entrenados hasta 2008-2012 como prueba fuera de muestra.
+  - (8-dic) Edwin aceptó las dos primeras como decisión D13 («un rol por estudio, y el episodio que fija un parámetro no lo valida»); la tercera sigue como propuesta. La decisión D12 hace experimental la capa de creencias de M7: los cruces de opinión (`*.opinion`) llevan su prueba de rechazo y la dinámica de opinión de la sección 3.4 va sin cifras.
 
 ## 1. Cómo entra un choque en las ecuaciones
 
@@ -28,10 +36,10 @@ x_j,t = f_j(estado_t−1, palancas_t) + Σ_k Σ_c β_j,k,c · g_c(S_k,t−ℓ, e
 ```
 
 - `S_k,t` es el estado del choque de tipo k, con la forma que le da su proceso:
-  - **tecnología:** la adopción `A_k(t)` de una curva de Bass, o un salto Δ con meseta (una semilla, una variedad);
+  - **tecnología:** la adopción `A_k(t)` de una curva de Bass, o un salto Δ con meseta (una semilla, una variedad); desde el 8-dic, un Bass en red entre departamentos y con memoria larga (M1.19 y M1.20; F1 y F2), con neutro idéntico a hoy;
   - **terceros:** un pulso con memoria (`S_t = ρ·S_t−1 + e_t`: ayuda, préstamos), un umbral con exención (certificación) o un decaimiento del comercio con un socio que se cierra;
   - **ideas y movimientos:** la fracción que adopta una idea (Bass con techo móvil y relevo de cohortes) y la intensidad de la protesta `I_t` (umbrales);
-  - **natural:** la fase y la intensidad de El Niño o La Niña (cadena de Markov) y los desastres súbitos (Poisson con función de daño);
+  - **natural:** la fase y la intensidad de El Niño o La Niña (cadena de Markov) y los desastres súbitos (Poisson con función de daño); desde el 8-dic con una senda climática creciente en los escenarios (M1.37);
   - **sanitario:** un SEIR con el rigor de las medidas y el ciclo del dengue;
   - **migratorio:** el stock y el flujo, con pico y decaimiento, repartidos por municipio;
   - **económico externo:** precios y tasas (AR(1) o remuestreo por regímenes) multiplicados por la exposición fija de cada lugar.
@@ -41,14 +49,16 @@ x_j,t = f_j(estado_t−1, palancas_t) + Σ_k Σ_c β_j,k,c · g_c(S_k,t−ℓ, e
 
 **Tres clases** (sección 2.7 de la arquitectura). Exógenos: precios, tasa de la Reserva Federal, clima, sismos, COVID, migración venezolana. Semiendógenos: calificaciones, ayuda, certificación y preferencias de EE. UU., comercio con Venezuela, precio de la coca, FMI; también las ideas, cuya llegada es externa y cuya adopción depende del país. Propios: las decisiones de política. **La separación de factores de Q2a usa solo los exógenos.**
 
+**(8-dic) Pesos aleatorios en los enlaces y copia de conductas.** Dos pedidos nuevos de Edwin tocan este capítulo. (1) El peso aleatorio de cada enlace de conducta entre motores (A1, `M10.A1`): el receptor usa v^rec = v⁰ + ω·(v − v⁰), con ω de media 1, memoria y cortes ocasionales; el neutro (σ = 0 y π = 0) es el acople de hoy, y los enlaces contables (plata, población) llevan σ = 0 siempre. Las 11 flechas de M1 hacia los motores (precios, tasas, clima, pandemia, migración, ayuda, certificación, tecnología, reglas, calendario y eventos) quedan con σ = 0: son datos externos, y la variación de su efecto entre episodios ya está en el ancho del banco (M0.5 y M0.6); un efecto lleva una sola incertidumbre. Si Edwin decide otra cosa (pregunta 1 de M10), el cambio es un campo de `datos/acople_aleatorio.json`. M0.22 dice de dónde sale cada σ: el intervalo de la media si el enlace es de conducta, o el de predicción con σ = 0 si es contable, para no contar dos veces la dispersión entre contextos. (2) La copia de conductas con modelos fractales (F1, F2 y F3): a quién se copia (red autosimilar), con qué memoria (diferencia fraccional) y con qué cascadas (umbrales heterogéneos de cola pesada). Los neutros devuelven la ecuación de hoy y ninguno tiene α, H ni τ medidos en Colombia (peldaño 5, o 3 con el rango doble). Ninguno de los dos cambia un cruce de la matriz: cambian cómo se propaga dentro de cada motor el estado del choque.
+
 ### 1.2 La reacción de cada motor
 
 | Motor (módulo) | Qué reacciona | Términos de choque, con su valor central (detalle en el JSON) |
 |---|---|---|
-| economía (M2) | PTF sectorial, capital, empleo, tipo de cambio real, deciles | Salto agrícola con meseta (arroz +0,79 log en 1966-1974; PTF agro +0,07); roya: pérdida = 0,48·(1 − r); términos de intercambio (+20 % en el crudo → +0,2-0,3 % del PIB); El Niño −0,5/−0,6/−0,9 pp de crecimiento y +7,3 pp de alimentos a 5-9 meses; capital −daño; aislamiento con m ∈ [−0,11; 0] pp por punto de rigor; migración: salario −0,4 % y pobreza +0,5 pp por punto de migrantes; comercio con un socio que se cierra decae 0,38-0,73 al año; paros: 0,4-0,6 % del PIB por año de paros grandes |
+| economía (M2) | PTF sectorial, capital, empleo, tipo de cambio real, deciles | Salto agrícola con meseta (arroz +0,79 log en 1966-1974; PTF agro +0,07); roya: pérdida = 0,48·(1 − r); términos de intercambio (+20 % en el crudo → +0,2-0,3 % del PIB); El Niño −0,5/−0,6/−0,9 pp de crecimiento y +7,3 pp de alimentos a 5-9 meses; capital −daño; aislamiento con m ∈ [−0,11; 0] pp por punto de rigor; migración: salario −0,4 % y pobreza +0,5 pp por punto de migrantes; comercio con un socio que se cierra decae 0,38-0,73 al año; paros: 0,4-0,6 % del PIB por año de paros grandes; (8-dic) la IA entra por el desempleo (M2.3), la productividad (M2.4) y el reparto entre los 20 grupos (M2.27), y el clima crece con la senda de M1.37 con los mismos coeficientes de 1970-2026 |
 | fiscal (M2, M9) | Recaudo, gasto, deuda, spread | Base declarada × (1 + 0,055-0,12) con la factura electrónica (Perú); ingreso petrolero con el precio del año anterior; FEPC: 0,42 billones por dólar del Brent; reconstrucción = 0,54 × daño (0,32-1,46); COVID: déficit de 2,5 % a 7,8 % del PIB; puente multilateral (DPL y LCF) y precipicio del grado de inversión en el zoom |
 | estado (M3) | Asignación, ejecución, capacidad, instituciones | Ventana institucional: 5 de 5 emergencias mayores dejaron entidad o fondo; ejecución de la reconstrucción de 10-12 % a cuatro años (Fondo Adaptación, 2015); pagos digitales: +14 puntos de cuentas; Plan Colombia: 1,82 dólares de gasto propio por cada dólar de ayuda de EE. UU.; regalías por el precio |
-| territorio (M4) | Transiciones de control, violencia | Café × intensidad cafetera y petróleo × exposición (patrón de calibración 18); ln(ayuda) × base militar (estimado en la cadena; Dube y Naidu solo valida); eventos por municipio según la fase de ENSO; reglas armadas en la pandemia; exposición migratoria por enclave; drones y cobertura celular (signo por estimar) |
+| territorio (M4) | Transiciones de control, violencia | Café × intensidad cafetera y petróleo × exposición (patrón de calibración 18); ln(ayuda) × base militar (estimado en la cadena; Dube y Naidu solo valida); eventos por municipio según la fase de ENSO; reglas armadas en la pandemia; exposición migratoria por enclave; drones y cobertura celular (signo por estimar; 8-dic: la cobertura 4G de la cabecera se midió con 2015-2020, entre −0,63 y +0,89 logit, sin distinguirse de cero) |
 | ilegal (M4) | Coca, cocaína, oro ilegal | Producción = área × rendimiento (+6,6 % al año en 2014-2023; salto de +33 % en 2022-2023); submódulo de Mejía y Restrepo (−0,007 y −0,296); aspersión −0,022 a −0,03 ha por ha; choque andino +50 %; precios de la cocaína y del oro |
 | tierra (M4) | Uso, títulos, despojo | Series de tecnificación; despojo ∝ intensidad de la inundación × (1 − título) (supuesto); tomas de tierras como evento |
 | política (M5) | Aprobación, votos, reformas, cortes | Voto antisistema +0,086 por cobertura 3G (Europa); efecto de agrupación en emergencias (sin ancla); fieles → votos con eficiencia de un tercio; umbrales de consultas; certificación con exención (4 de 4) |
@@ -57,6 +67,7 @@ x_j,t = f_j(estado_t−1, palancas_t) + Σ_k Σ_c β_j,k,c · g_c(S_k,t−ℓ, e
 | religión (M7, M8) | Afiliación y voto confesional | Matriz de transición de Pew por cohorte; choque económico → afiliación pentecostal (1,603, Brasil) |
 | opinión (M6, M7) | Confianza, actitudes | −0,063 de confianza en el gobierno por cobertura 3G (−0,10 sin censura); brecha de cohorte de 9 puntos; escalones con sentencias |
 | alianzas (M8) | Quién se alía y cuándo | Recursos externos (apoyo codificado), garantes (γ sin estimar); el único multiplicador con cifra sigue siendo el político–armado |
+| financiero (M11) | (8-dic) Tasas, crédito, mora, capital, rescates y bancarización | Pagos por cuenta digital: +14 puntos en la apertura de cuentas (Ingreso Solidario); el spread y el capital por la calificación (Ba2 en 1999, Baa3 en 2011); la indexación del UPAC y la reliquidación de 1999; los alivios agropecuarios y del terremoto de 1999; los alivios de la pandemia (9,8 billones de pesos, 695.768 deudores); la regularización de migrantes y su bancarización; la tasa de la Fed, la crisis global y los términos de intercambio en el fondeo externo (de cero al techo contable). Sin cifra: la IA y la fintech en la mora, los desastres en la mora y la norma de pago |
 
 ## 2. La matriz choque × motor
 
@@ -76,6 +87,9 @@ x_j,t = f_j(estado_t−1, palancas_t) + Σ_k Σ_c β_j,k,c · g_c(S_k,t−ℓ, e
 | religión | — | — | M · auge evangélico | — | — | — | M · choque → pentecostales |
 | opinión | M · confianza en el gobierno | — | M · actitudes y cohortes | — | — | B · actitud hacia migrantes | — |
 | alianzas | B · tecnología entre armados | M · garantes, apoyo externo | M · movimientos y partidos | B · Estado-ONG | — | — | B · pacto cafetero |
+| financiero (8-dic) | B · cuentas digitales (+14 puntos); IA y fintech sin cifra | M · calificación, Basilea, FMI | B · UPAC, reliquidación y norma de pago | B · alivios y cartera agropecuaria | M · alivios de la pandemia | B · bancarización de migrantes | M · Fed, crisis global y términos de intercambio |
+
+(8-dic) La fila «financiero» es nueva (M11, decisión D8): sus siete cruces son los de `datos/matriz_choques.json` con motor `financiero`. La celda tecnología × territorio sigue en B: la cobertura 4G se midió con 2015-2020 y no se distingue de cero.
 
 ### 2.1 Los canales fuertes, con su cifra
 
@@ -94,6 +108,9 @@ x_j,t = f_j(estado_t−1, palancas_t) + Σ_k Σ_c β_j,k,c · g_c(S_k,t−ℓ, e
 | terceros × economía y estado | Exportaciones a Venezuela −77 % en 2008-2010 (1,9 % del PIB) y −97 % a 2019; Plan Colombia: 3.800 millones de USD de EE. UU. y 6.900 de Colombia en 2000-2005 | WITS; Mejía y Restrepo (entrada) |
 | tecnología × ilegal | Hoja de coca de 4,7 a 8,5 t/ha/año (2014-2023): +6,6 % al año y +33 % solo en 2022-2023; con la mitad del área en 2000-2006 la producción cayó solo 11 % | UNODC/SIMCI |
 | tecnología × medios | Bass: celular p = 0,0011, q = 0,456, m = 124 por 100; internet p = 0,0025, q = 0,258, m = 77 % | Ajustes propios de F17 y F19 |
+| tecnología × financiero (8-dic) | Pagos del Estado por cuenta digital: +14 puntos en la apertura de cuentas entre los elegibles (3.563 hogares) y +28 % de cuentas de ahorro digitales frente al control; abrir una cuenta no es usarla. La IA y la fintech en la mora: sin cifra | Ingreso Solidario (ancla de β_dig; el evento no lo valida) |
+| tecnología × territorio (8-dic) | 4G en la cabecera, 2015-2020: homicidios +5,1 % (−6,5 a +18,1) y asesinatos selectivos −4,4 % (−12,5 a +4,4); no se distingue de cero y la identificación es débil (peldaño 2) | MinTIC, Policía y CNMH (estimado); validación de 2021-2024 sellada |
+| económico externo × financiero (8-dic) | Resistencia de 2008-2009: solvencia de 14,9 % y mora de 4,6 % a dic-2009; el fondeo externo reacciona a la Fed, al spread y a los términos de intercambio con coeficientes de cero a su techo contable | Banco de la República, Reporte de Estabilidad Financiera de marzo de 2010 (validación) |
 
 ## 3. Modelos de difusión y sus parámetros
 
@@ -120,6 +137,8 @@ g_k,i(t) = 1 + β·(pulso de política o precio: subasta de espectro, subsidio, 
   - los efectos tienen términos cruzados (celular × recesión; internet × censura): un coeficiente fijo sobrestima en épocas buenas y subestima en crisis;
   - no usar Bass cuando el ritmo lo fija la oferta regulada (telefonía fija de 1960-2002), cuando el flujo es forzado (migración: error de 92.600 personas al año frente a un flujo medio de 259.000) ni cuando la adopción la fija un plazo (el ETPV: 29,7 % el primer mes y 87,3 % a los 11 meses).
 - **Saltos discretos:** semillas y variedades entran como Δ con meseta (arroz +120 % en 1966-1974), y las obligaciones legales como escalones (factura electrónica por grupos desde el 15-jun-2020).
+- **(8-dic) Copia entre unidades con red y memoria (F1 y F2).** La forma de arriba ya lleva los pesos w_ij entre unidades; desde el pedido del 8-dic esos pesos caen como una potencia de la distancia, Ω_j·(d_ij + d_0)^−α_k, anidada en municipio, subregión, departamento y nación (F1), y el impulso lleva memoria larga: una diferencia fraccional de orden δ_k = H_k − 1/2 (F2; Bass de orden fraccional). Con α = ∞ (solo vecinos), δ = 0 y ς = 0 devuelven el Bass de hoy. Ninguno tiene medición colombiana: α, H y ς entran como intervalo sin evidencia (peldaño 5) y, si no le ganan fuera de muestra a la versión de hoy, quedan como sensibilidad. M1 los usa en M1.19 y M1.20 (33 departamentos) y M7 en M7.26 y M7.27 (celular, internet y banda ancha).
+- **(8-dic) Cartera de 2027-2040 (M1.38 y M1.39).** La IA generativa arranca en 2024 con U₀ = 0 (el 18,0 % de los usuarios de internet que usó herramientas de IA en 2024 es de personas y no de empleos expuestos: da el orden de magnitud de p, no U₀; pregunta 2 de M1). Los pagos inmediatos no siguen Bass: el acceso lo fijó la regulación y M1 simula el uso. El internet satelital suma a la cobertura efectiva de M4, M6 y M7 la fracción de hogares sin banda ancha fija que se suscribe (neutro U^sat = 0). El gobierno digital y las variedades adaptadas (salto con meseta, 2030) completan la cartera.
 
 ### 3.2 Ideas: Bass con techo móvil y relevo de cohortes
 
@@ -133,6 +152,7 @@ M = M0 + γ·Norma_t             (una sentencia o una ley mueve el techo)
 - **Las actitudes cambian por escalones, no por curvas suaves:** «nunca se justifica la homosexualidad» cae de 62,6 % (1998) a 45,6 % (2005) y se queda en 45,5 % (2012); el aborto no se mueve (72,3 % y 73,8 %). Por eso M se mueve con eventos y las cohortes entran aparte: la brecha de LAPOP 2023 entre jóvenes y mayores es de 9 a 13 puntos.
 - **Religión: matriz de transición por cohorte.** Pew 2024: 22 % de los adultos fueron criados católicos y ya no lo son (13 pasaron a sin afiliación y 8 a protestantes); retención de 63 % (católicos) y 65 % (protestantes); entre los de 18 a 34 años, 50 % católicos y 33 % sin afiliación. Las series (Latinobarómetro 87 % → 57 %; LAPOP 83,4 % → 66,5 %; Pew 79 % → 60 %) sirven de banda: los niveles difieren por encuesta.
 - **De idea a voto:** votos = adherentes × participación × eficiencia (un tercio para los partidos pentecostales en 2010), con umbrales legales (2 % y 3 % en el Senado; un tercio del censo en las consultas). Prueba negativa: el voto cristiano municipal de 2014 no predice el No de 2016.
+- **(8-dic) Ideas con red, memoria y agendas.** La difusión de ideas por cohorte (M7.16) usa la red de F1 y el Bass de orden fraccional de F2 (M7.26 y M7.27), y la conversión religiosa depende de la influencia del entorno con la tasa nacional de Pew intacta (M7.28); los neutros son la tabla y el Bass de hoy. Las agendas pasan de siete a ocho, cada una con su contraagenda (M7.31; propuesta pendiente de Edwin). El apoyo a cada agenda mueve el voto de los partidos nuevos y, en una consulta sobre esa agenda, el resultado directo (M5.17); la contraagenda no tiene bloque propio y solo cuenta en la consulta.
 
 ### 3.3 Movilización: umbrales y contagio complejo
 
@@ -155,6 +175,8 @@ Pr(reforma retirada) = σ(α + κ·ln(S_t/S*) + λ·DivisiónÉlites_t − ν·R
 | φ, ψ, ω, κ, λ, ν | Sin valor | Pendientes: con dos retiros de reforma (2011 y 2021) no hay estimación |
 
 Lo que el CINEP muestra y el modelo debe reproducir: piso de 362 luchas al año (1991-1995) y pico de 937 (2011-2015); el paro baja de 41 % a 11 % del repertorio y la movilización sube de 27 % a 55-64 %; lo ambiental pasa de 1,2 % a 7 % de los motivos. Las ideas cambian primero el motivo y el repertorio, y después el volumen.
+
+**(8-dic) Memoria larga y cascadas de cola pesada (F2 y F3).** La protesta pasa de un AR(1) con ρ = 0,82 a una memoria larga, (1 − ρ_I·L)(1 − L)^δ_I, con el neutro δ_I = 0 (M5.14); con la serie del CINEP de 1976-2014 la verosimilitud no separa δ_I de ρ_I, así que δ_I queda sin cifra entre −0,4 y 0,4 y se contrasta con 2015-2019. El contagio entre departamentos usa la red de F1 y el paro nacional puede salir de una cascada de umbrales heterogéneos (una fracción η con umbral uniforme, neutro η = 0; M5.16 y M7.29); M4.33 hace lo mismo con las olas de violencia. Los exponentes τ salen de la corrida y se contrastan con lo observado: con el CNMH de 1993-2012, τ̂ = 2,50 ± 0,05 en los asesinatos selectivos por municipio-año y 3,69 ± 0,05 en las víctimas por masacre, con la lognormal ajustando igual o mejor (un contraste, no una prueba de potencia). Con 4 paros en 57 años y 33 departamentos el rango no distingue una potencia de una lognormal: hacen falta los municipios del CINEP.
 
 ### 3.4 Dinámica de opinión
 
@@ -187,6 +209,8 @@ En modo escenario, M1 genera los **exógenos** con procesos estimados en 1970-20
 
 ### 4.1 Procesos y parámetros
 
+**(8-dic) Clima creciente (decisión 11).** Los parámetros de esta tabla son los de 1970-2026 y valen como neutro y como sensibilidad. En los escenarios, desde 2027, la pérdida esperada de los desastres, la frecuencia de las emergencias y la intensidad de El Niño y La Niña crecen con la senda de la fila «Senda climática»: todos los cruces `natural.*` cambian de estado (de estacionario a creciente) y no de módulos. Los coeficientes de M2 (β_N, β^π_N, β_D y ρ_R) se estimaron con el clima de 1970-2026 y con la senda se suponen constantes: sin adaptación ni cambio de vulnerabilidad. La fuente del multiplicador (+8 % a +39 %) no dice a qué año se refiere; la pregunta 1 de M1 ofrece (a) 2050 en línea recta (central de +14 % en 2040), (b) 2040 (+39 % en el extremo alto) o (c) las dos, lado a lado; recomienda (c), pendiente de Edwin. Con la senda, el daño directo acumulado esperado de los desastres grandes de 2027-2040 pasa de 1,61 % del PIB (sin clima) a 1,64 % (bajo), 1,73 % (central) o 2,05 % (alto), ejemplo de M1.
+
 | Choque | Proceso | Parámetros (1970-2026) |
 |---|---|---|
 | El Niño y La Niña, por año | Markov de 3 estados con el ONI de OND | De La Niña: 0,476 sigue en La Niña, 0,238 pasa a neutral, 0,286 a El Niño. De neutral: 0,133 / 0,267 / 0,600. De El Niño: 0,474 / 0,316 / 0,211. Frecuencias: 39 % La Niña, 27 % neutral, 34 % El Niño |
@@ -204,7 +228,8 @@ En modo escenario, M1 genera los **exógenos** con procesos estimados en 1970-20
 | Calificación | Semiendógena: la da el mercado de deuda del zoom | Dos pérdidas del grado de inversión desde 1993 (1999 y 2021) |
 | Cierre de un socio grande | Régimen raro con decaimiento λ | 2009-2010 y 2015-2022 con Venezuela: 0,035 al año (0,004-0,127) |
 | Migración masiva | Pulso con pico y decaimiento | Un episodio (desde 2015); la captura del gobernante de Venezuela (ene-2026) abre escenarios de retorno o de nueva salida, sin frecuencia |
-| Tecnología nueva | Llegada con fecha de escenario y difusión de Bass | p de 0,001 a 0,007 y q de 0,25 a 0,46 (Colombia); el efecto sale del banco con rango duplicado si viene de otro país. Ejemplo: IA generativa con 26-38 % de empleos expuestos y 2-5 % de sustitución total |
+| Tecnología nueva | Llegada con fecha de escenario y difusión de Bass | p de 0,001 a 0,007 y q de 0,25 a 0,46 (Colombia); el efecto sale del banco con rango duplicado si viene de otro país. Ejemplo: IA generativa con 26-38 % de empleos expuestos y 2-5 % de sustitución total. (8-dic) Cartera de M1.38 para 2027-2040: la IA generativa como eje y cuatro más (pagos inmediatos Bre-B, internet satelital, gobierno e identidad digital, biotecnología y variedades adaptadas al clima), cada una con su unidad de adopción y su canal por dueño |
+| Senda climática (8-dic) | Multiplicador de la pérdida esperada χ_t, repartido en frecuencia (ξ_t) y severidad (s_t), y corrimiento del pico de ENSO | De +8 % a +39 % al llegar a T_ref (Gobierno de Colombia 2021, vía Banco Mundial 2022; sin central ni horizonte): con 2050 y aumento lineal, de +5 % a +23 % en 2040 (central +14 %); con 2040, de +8 % a +39 %. Pico de ENSO corrido de 0 a 0,30 °C por década desde 2026 (el techo es el límite superior del IC de la pendiente de 1970-2026, +0,087 °C; la historia no la distingue de cero). Con χ = 1 y ϖ = 0 es el proceso estacionario de esta tabla |
 
 ### 4.2 Choques que van juntos
 
@@ -229,6 +254,7 @@ Con uno a tres casos en 57 años no hay frecuencia útil. Esos choques van como 
 | Éxodo masivo | 1 (Venezuela) | 0,018 (0,0004-0,098) | Pulso de unos 3 millones en una década (como 2015-2024), con pico y decaimiento, entrando o saliendo |
 | Colapso de un régimen externo de precios | 1 (pacto de cuotas del café, 1989) | 0,018 (0,0004-0,098) | Caída de 36 % del precio con amortiguador del Fondo, o sin él |
 | Corte abrupto de la ayuda | 1 (USAID, 2025) | 0,018 (0,0004-0,098) | Recorte de 70 % de los fondos humanitarios y de la ayuda no antinarcóticos |
+| La Niña extrema (propuesta de M1, 8-dic) | 1 (2010-2011: daños y pérdidas por 11,2 billones de pesos, cerca de 2 % del PIB) | Sin frecuencia útil | Prueba de estrés con fecha elegida por M10 (daño de 2 % del PIB repartido en el año), con y sin ella: fue una temporada de lluvias y no un evento súbito, así que el generador de desastres no la produce. Pendiente de Edwin (pregunta 3 de M1) |
 
 ## 5. Canales sin evidencia
 
@@ -243,7 +269,13 @@ Lo fija la arquitectura (regla 5 y M0). Un canal sin estudio **no es cero**:
 
 Para el JSON y el contrato se propone: `"evidencia": "sin_evidencia"`, `"peldaño": 5`, `"intervalo": [−a, a]` y `"ancho_de": "<id del efecto de referencia>"`.
 
+**(8-dic) Cuando la contabilidad fija el signo (decisión 7, M0.6).** El intervalo «sin dato» va de cero al techo `s_c·a_c` y no es simétrico cuando la contabilidad o la definición del término fijan el signo del efecto (un gasto fiscal no es negativo; una cota de saldo no pasa de todo el saldo). La marca `sin_evidencia`, el peldaño 5 y la calidad baja son los mismos, y un signo que sale de una teoría o de un juicio político no cuenta. En el JSON: `"forma_intervalo": "de cero al techo"`, `"signo"` y `"signo_fijado_por"` junto a `intervalo`. Hoy lo lleva `migratorio.fiscal` (el gasto de M2 por atender migrantes, de 0 a 0,5 % del PIB por año; M2 lo escribió así en c_mig) y los términos de cota contable de los siete cruces de M11 (ε_G, ε_r, ε_sp, ε_T, θ_F, ζ^mtm, β_reg y χ^al; la duración de los TES, de 0,5 a 4 años, no es de cero al techo). M1 escribió así el corrimiento de ENSO (ϖ_O) y M2 la productividad de la IA (θ_IA), pero su signo sale de una teoría y no de una identidad: con el texto de M0.6 quedarían simétricos, y la matriz los deja como sus dueños los escribieron, marcados «sin evidencia». El cambio no mueve la cuenta de cruces «sin evidencia» (9 con ancho, 9 en exploración y 33 provisionales, en la cuenta de M0, que todavía no incluye a M11): solo la forma del intervalo.
+
+**(8-dic) Qué intervalo entra a un enlace (M0.22).** Cuando un efecto sale de un metaanálisis, M0 entrega el intervalo de la media si el enlace es de conducta y lleva el peso aleatorio de A1 (que pone la dispersión entre episodios con σ), y el intervalo de predicción con σ = 0 si el enlace es contable: la dispersión entre contextos se cuenta una vez. Hoy ninguna clase de enlace tiene σ medido y todos los parámetros de A1 y de F1 a F3 están en exploración (peldaño 5).
+
 ### 5.2 Los 18 cruces sin evidencia
+
+**(8-dic) Cuenta al día.** La tabla es la lista del 5-dic. Con los complementos y con M11, `datos/matriz_choques.json` cubre 91 cruces posibles: 80 con entrada (75 con evidencia y 5 marcados `sin_evidencia`, los de los complementos de opinión y religión) y 11 sin entrada, es decir, 16 sin evidencia. Los siete cruces de M11 no están en esta tabla: tienen eventos que los anclan o los validan, aunque seis de ellos no tienen un efecto medido (sección 5.3).
 
 | Cruce | Hipótesis a explorar (marcada como supuesto) | Ancho del intervalo | Qué lo cerraría |
 |---|---|---|---|
@@ -278,15 +310,17 @@ Seis cruces tienen eventos documentados y ningún parámetro: natural × políti
 | tecnología × sociedad | Fergusson y Molina 2021 (Facebook y protesta; falta la magnitud) | media, con un ancla más |
 | tecnología × territorio | Estimar con el panel de cobertura de MinTIC (2015-2023) y la violencia municipal | media o alta |
 
+(8-dic) Dos cambios a esta tabla. Tecnología × territorio ya se estimó con 2015-2020 (pregunta 14, M4.35): el 4G en la cabecera no cambia la violencia de forma distinguible de cero y el intervalo descarta efectos grandes; acota y no fija un signo, así que la solidez sigue en baja y el cruce queda con su intervalo de peldaño 2 con identificación débil; falta la validación de 2021-2024. Los siete cruces de M11 son de este tipo salvo tecnología × financiero: tienen eventos y, en la mayoría, solo cotas contables; lo que los subiría de solidez son los balances por entidad de la Superfinanciera y de FOGAFIN (pregunta 2 de M11) y la serie de alivios de la pandemia y de 2010-2012.
+
 ## 6. Los dos archivos de datos
 
 ### 6.1 `datos/matriz_choques.json`
 
-Un arreglo de 66 entradas, una por cruce con evidencia, en el orden choque × motor.
+Un arreglo de 66 entradas, una por cruce con evidencia, en el orden choque × motor. (8-dic) Hoy son 80: las 73 de los complementos del 5-dic más los siete cruces `<familia>.financiero` de M11, que van al final en el orden de las familias.
 
 | Campo | Qué es |
 |---|---|
-| `id`, `choque`, `motor` | `tecnologia.economia`, etc. Choques: tecnologia, terceros, ideas_movimientos, natural, sanitario, migratorio, economico_externo |
+| `id`, `choque`, `motor` | `tecnologia.economia`, etc. Choques: tecnologia, terceros, ideas_movimientos, natural, sanitario, migratorio, economico_externo; (8-dic) el motor puede ser `financiero` (M11), el decimotercero |
 | `canal`, `forma_funcional` | El mecanismo y su ecuación |
 | `parametros` | Lista de `{nombre, bajo, central, alto, unidad, fuente}` más `id_fuente`, `peldaño` (1 a 5), `rol` y, a veces, `nota` |
 | `rezago` | Texto con el rezago observado |
@@ -295,12 +329,15 @@ Un arreglo de 66 entradas, una por cruce con evidencia, en el orden choque × mo
 | `eventos_anclaje` | Eventos que ya fijaron un parámetro del canal: no prueban ese canal |
 | `solidez` | alta, media o baja |
 | `clase`, `clase_detalle` | exógeno, semiendógeno o propio; el detalle cuando la llegada y la adopción tienen clases distintas |
-| `modulos`, `corte_calibracion` | Módulos de la arquitectura y el corte del primero: M2 y M6 2005, M3 2015, M4 2012, M5 2014, M7 2012 (propuesto), M8 2012 |
+| `modulos`, `corte_calibracion` | Módulos de la arquitectura y el corte del primero: M2 y M6 2005, M3 2015, M4 2012, M5 2014, M7 2012 (propuesto), M8 2012 y, desde el 8-dic, M11 2005, el mismo de M2 |
 | `pendiente`, `notas` | Qué subiría la solidez; salvedades |
+| `evidencia`, `peldaño`, `intervalo`, `unidad_intervalo`, `ancho_de`, `calidad` | Solo en los cruces sin evidencia (`evidencia: sin_evidencia`, `peldaño: 5`, `calidad: baja`): el intervalo que entra por la regla 5.1 y de qué efecto sale su ancho |
+| `forma_intervalo`, `signo`, `signo_fijado_por` (8-dic) | Solo en `migratorio.fiscal`: `de cero al techo`, el signo y la identidad contable que lo fija (M0.6, decisión 7). Los demás intervalos son simétricos |
 
 - **Rangos:** `bajo ≤ central ≤ alto` en valor numérico (para un efecto negativo, «bajo» es el más negativo). `null` donde la fuente da un punto sin rango: el banco le pone el rango por regla, no por invención. Cuando el par bajo-alto describe dos años o dos casos y no incertidumbre, la unidad lo dice (por ejemplo, «bajo = 2024, alto = 2025»). Un «central» que es punto medio también lo dice.
 - **Roles propuestos** (para `datos/procedencia.json`): `ancla` fija un parámetro y no prueba nada; `calibracion` es un patrón que el modelo ajusta; `validacion` solo prueba; `entrada` es el tamaño o la trayectoria del choque; `estimado` es un cálculo propio sobre datos (Bass, decaimientos, AR(1), Markov, Poisson); `supuesto` es un valor derivado sin estimación propia. El código de construcción verificó que **ningún estudio tiene dos de los tres roles excluyentes** (ancla, calibración y validación). Los roles que fija la arquitectura se respetan: Dube y Vargas calibra (patrón 18), Dube y Naidu valida (patrón 24), Mejía y Restrepo es ancla, Prem, Vargas y Mejía valida (patrón 23).
 - **Cuentas:** 190 parámetros: 91 de entrada, 45 anclas (19 de peldaño 3, 18 de peldaño 2, 7 contables de peldaño 1 y 1 de peldaño 4), 19 estimados, 15 de validación, 11 supuestos y 9 de calibración.
+- **(8-dic) Cuentas al día:** 80 entradas y 326 parámetros: 117 de entrada, 74 estimados, 52 anclas (21 de peldaño 3, 20 de peldaño 2, 10 de peldaño 1 y 1 de peldaño 4), 33 de validación, 32 supuestos, 15 de calibración, 2 «no usar como choque» y 1 rango; por peldaño, 190 de peldaño 1, 58 de peldaño 2, 24 de peldaño 3, 7 de peldaño 4 y 47 de peldaño 5. Los siete cruces de M11 suman 21 parámetros y las demás entradas 12 (4 en `tecnologia.economia`, 3 en `tecnologia.territorio` y 5 en `natural.economia`). Por solidez: 14 altas, 28 medias y 38 bajas; por clase: 49 exógenos, 28 semiendógenos y 3 propios. M0 contó 292 parámetros en 73 entradas (53 de peldaño 2) cuando el archivo ya traía 293 (54): la diferencia es de uno.
 
 ### 6.2 `datos/choques_historicos.json`
 
@@ -333,12 +370,17 @@ Un arreglo de 189 eventos de 1970 a 2026, en orden de fecha: tecnología 23, ter
 6. **Microdatos** de Latinobarómetro y LAPOP (confianza, actitudes hacia migrantes y EE. UU., afiliación por región), del CINEP evento a evento y de la ECP 2008-2023.
 7. **Verificar los choques económicos** de las fichas de plan antes de usarlos como patrón.
 8. **Bass municipal** con MinTIC (2017-2023) para el techo con covariables.
+9. **(8-dic) Validar la cobertura celular con 2021-2024** (sello de un tercero, D9) y buscar un instrumento que no dependa de dónde instala el operador (las obligaciones de cobertura de las subastas de 2013 y 2019).
+10. **(8-dic) Cuatro eventos de M11 que faltan en `datos/choques_historicos.json`:** `eco-crisis-bancaria-1982-1986`, `eco-crisis-bancaria-1998-2000`, `ide-deudores-upac-c700-1999` y `ter-basilea-adopcion-1990` (los propone M11 a M1). Los cruces los citan solo en notas, no en `eventos_*`.
+11. **(8-dic) Balances por entidad de la Superfinanciera y de FOGAFIN** (pregunta 2 de M11, a nombre de Edwin): sin ellos F1 y F3 no salen del peldaño 5 y la capa de entidades de M11 queda apagada; también el costo fiscal de los alivios de 2010-2012 y de la pandemia.
+12. **(8-dic) Un horizonte para la senda climática** (pregunta 1 de M1) y la serie de emergencias por mes y fase de la UNGRD, para que «La Niña extrema» pueda ser un proceso y no una prueba de estrés con fecha (pregunta 3 de M1).
 
 ## Verificación de este trabajo
 
 - Los dos JSON parsean. El código de construcción (fuera del repo) comprobó: ids únicos; tipos, motores, clases y fechas válidos; cada evento citado en la matriz existe en la base; cada `id_fuente` existe en el catálogo, en las fichas de plan o en los archivos de alianzas; `bajo ≤ central ≤ alto`; y ningún estudio con dos roles excluyentes.
 - Las cifras salen de las notas verificadas F17 a F20, de los catálogos de la fase 1 y de las fichas de plan. Son cálculos propios, hechos aquí y marcados así: los intervalos exactos de Poisson y de las proporciones 4 de 4 y 5 de 5, la volatilidad y el AR(1) de los precios del Pink Sheet (archivo de la fase 1), el crecimiento medio del rendimiento de la coca, la cofinanciación de Plan Colombia (6.900/3.800) y los intervalos de 95 % de los coeficientes con error estándar publicado.
 - Lo que las notas dejaron sin verificar sigue marcado en cada evento: Bre-B, la variedad Colombia y la Castillo, el 58 % de automatización, el racionamiento de 1992, la emergencia económica de 2026 y las cifras de prensa de 2025-2026.
+- **(8-dic)** Los dos JSON parsean. `datos/matriz_choques.json` conserva el formato (indent de 2, UTF-8 sin BOM, LF); cada evento citado en las entradas existe en `datos/choques_historicos.json`; ninguna entrada nueva valida lo que ancla; `bajo ≤ central ≤ alto` en los parámetros nuevos (una fila anterior, el rango «Pérdida de crecimiento por episodio extremo» de natural × economía, ordena sus tres valores de moderado a extremo: −0,6, −0,9 y −1,8). Tres `id_fuente` nuevos (`banrep-ref-2010-03`, `fogafin-2009-crisis-financiera-noventa` y `ley-546-1999`) son ids que M11 propone y que agrega el catálogo; los demás ya existen o son `nota:M1`, `nota:M2` y `nota:M11` (valores que fija el motor dueño, sin fuente externa). Los cinco términos de la senda climática y los tres del 4G son de M1 y M4; los 21 parámetros de M11 salen de su JSON (`datos/motores/M11.json`). No se afirma ningún delito: sobre los fallos de 1999 se dice que el modelo los toma como reglas dadas.
 
 ## Complementos
 
@@ -629,3 +671,28 @@ El hueco: cuatro cruces de opinión (terceros, natural, sanitario y económico e
 - La ola de 2010 del Latinobarómetro se levantó en septiembre, con la emergencia en marcha; la de 2011, en julio-agosto.
 - La ronda 2021 de LAPOP pudo cambiar de modo de encuesta: por verificar en su informe técnico antes de usar sus niveles.
 - Los ítems del Latinobarómetro cambian de formato (la confianza en la Iglesia salta de 80,6 % en 1998 a 53,8 % en 2001 y vuelve a 75,3 % en 2005): no se usa esa serie.
+
+## Cambios del 8-dic
+
+### Qué cambió, por qué y con qué decisión
+
+- **Siete cruces nuevos, `<familia>.financiero` (M11; decisión D8).** `tecnologia.financiero` (solidez baja), `terceros.financiero` (media), `ideas_movimientos.financiero` (baja), `natural.financiero` (baja), `sanitario.financiero` (media), `migratorio.financiero` (baja) y `economico_externo.financiero` (media). Cada uno con su canal, su forma funcional, sus parámetros, su rezago, sus eventos de anclaje y de validación, su clase y su corte de calibración (2005, como M2). Solo tecnología × financiero tiene un efecto medido en Colombia (β_dig, peldaño 2); los términos de cota contable de los otros van de cero al techo, sin evidencia, y la IA, la fintech, los desastres y la norma de pago en la mora quedan sin cifra.
+- **`tecnologia.financiero` y la IA como eje (decisión 10).** M1 entrega U_IA y U_pag a M11; su efecto en la mora o el margen es exploración sin cifra y no se suma otra vez en otro motor. Los demás cruces de tecnología cambian de texto, no de módulos: `tecnologia.economia` (la IA por M2.3, M2.4 y M2.27; cuatro parámetros nuevos: el empleo urbano y rural expuesto, γ_dec y θ_IA), `tecnologia.estado` (la IA y el gobierno digital a la capacidad de M3, sin cifra), `tecnologia.medios`, `tecnologia.fiscal`, `tecnologia.ilegal` (ι_d en los drones), y las notas de `tecnologia.politica` y `tecnologia.opinion` (la IA como entrada de desinformación y opinión, sin efecto medido).
+- **Clima creciente (decisión 11).** Los once cruces `natural.*` que ya tenían entrada dicen que su estado pasa de estacionario a creciente; los cinco parámetros de la senda (χ_T, T_ref, θ_c, φ_f y ϖ_O) viven en `natural.economia`. La sección 4.1 lo explica y anota que los coeficientes de M2 se estimaron con 1970-2026 y se suponen constantes.
+- **Cobertura celular medida (pregunta 14).** `tecnologia.territorio` suma el intervalo colombiano de 2015-2020 (homicidios, asesinatos selectivos y β_cob de −0,63 a +0,89 logit, peldaño 2 con identificación débil); la solidez sigue en baja.
+- **De cero al techo (pregunta 7; M0.6) y M0.22.** La regla 5.1 admite el intervalo de cero al techo cuando la contabilidad o la definición fijan el signo; `migratorio.fiscal` lo lleva, con su intervalo y tres campos nuevos (`forma_intervalo`, `signo` y `signo_fijado_por`). M0.22 dice qué intervalo de un metaanálisis se entrega a un enlace: el de la media si es de conducta y el de predicción con σ = 0 si es contable.
+- **Ideas y movimientos.** Texto nuevo en `ideas_movimientos.politica`, `.sociedad` y `.alianzas` (ocho agendas; F1, F2 y F3) y una nota en `.economia` sobre la norma de los pares del zoom. D12 y D13: la capa de creencias de M7 es experimental y la regla de un rol por estudio se aplica a los siete cruces nuevos.
+- **Pesos aleatorios (A1) y copia fractal (F1 a F3).** Se anotan en 1.1 y en 3.1 a 3.3: no cambian ningún cruce, y las 11 flechas de M1 pasan con σ = 0.
+- **Cuentas.** De 73 a 80 entradas y de 293 a 326 parámetros; de 84 a 91 cruces posibles.
+
+### Para la integración
+
+- **M0 (`Los 84 cruces`, `\mathcal{A}`, `N^{\text{mat}}`).** La tabla de M0 debe pasar a 91 cruces y clasificar los siete de M11; propuesta de estado, que fija M0: tecnología × financiero, A (β_dig) con la parte de la IA y la fintech en exploración (X); terceros, sanitario, migratorio y económico externo × financiero, ancho «sin dato» de cero al techo contable (I); ideas y natural × financiero, exploración provisional (P). La cuenta de parámetros de M0 (292, con 53 de peldaño 2) debe pasar a 326 (58 de peldaño 2).
+- **`datos/choques_historicos.json`.** Faltan los cuatro eventos que propone M11 (`eco-crisis-bancaria-1982-1986`, `eco-crisis-bancaria-1998-2000`, `ide-deudores-upac-c700-1999` y `ter-basilea-adopcion-1990`); este trabajo no tocó ese archivo.
+- **`datos/catalogo_fuentes.json`.** Los ids `banrep-ref-2010-03`, `fogafin-2009-crisis-financiera-noventa` y `ley-546-1999` de la matriz deben existir; los demás de M1 (`bm-2023-ccdr-colombia`, `cai-2014-extreme-el-nino` y otros) los citan los motores, no esta matriz.
+- **`docs/ECUACIONES-MOTORES.md` y `datos/ecuaciones_motores.json`.** La sección 3 («capa de choques común») y el cuadro de choques por motor deben contar siete cruces más de M11 y decir «de cero al techo» donde hoy dice «simétrico». M11 tiene 7 términos de choque (uno por familia) y 21 parámetros en la matriz.
+- **`docs/ARQUITECTURA-MOTOR.md`.** La sección 2.7 (choques externos) debe sumar la fila de tecnología con la IA como eje, la senda climática creciente y la clase de los cruces de M11; el contador «84 cruces» pasa a 91.
+
+### Preguntas para Edwin
+
+Ninguna nueva. Siguen abiertas las de M1 (el horizonte de la senda climática, el arranque de la IA y «La Niña extrema» como prueba de estrés) y la de M10 (si los choques externos de M1 llevan también el peso aleatorio de A1): este documento las aplica con la recomendación de cada una y se corrige con la respuesta.

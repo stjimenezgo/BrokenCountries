@@ -7871,5 +7871,42 @@
       "F20",
       "fase1:PND-2026"
     ]
+  },
+  {
+    "id": "eco-crisis-bancaria-1998-2000",
+    "tipo": "economico_externo",
+    "subtipo": "resultado: crisis bancaria",
+    "desde": "1998",
+    "hasta": "2000",
+    "magnitud": 15.4,
+    "unidad": "% del PIB de 1999 en recursos públicos comprometidos en el salvamento (1998-2001)",
+    "motores_afectados": [
+      "financiero",
+      "economia",
+      "fiscal"
+    ],
+    "descripcion": "Resultado observado, no choque: la crisis financiera de fin de siglo. El salvamento comprometió recursos públicos que excedieron el 15,4 % del PIB de 1999; se recuperó el 73,7 %, equivalente al 11,3 % del PIB, así que el costo neto fue cerca de 4,1 %. Es el patrón reservado 33 de M11 (solo el nivel bruto; el neto no se valida porque la razón de recuperación fija ϱ^rec). Disparo externo (frenazo de los flujos de capital tras Asia y Rusia, 1997-1998) más la vulnerabilidad interna (UPAC atado a la DTF, precio de la vivienda, deuda de hogares).",
+    "fuente": "FOGAFIN y Universidad Externado (2009). Crisis financiera colombiana en los años noventa: origen, resolución y lecciones, cuadros 17 y 18 [catálogo: fogafin-2009-crisis-financiera-noventa]",
+    "url": "https://www.fogafin.gov.co/sites/default/files/2025-11/Crisis%20financiera%20colombiana%20en%20los%20an%CC%83os%2090.pdf",
+    "clase": "resultado",
+    "tipos_relacionados": [],
+    "magnitud_rango": null,
+    "otras_magnitudes": [
+      {
+        "valor": 11.3,
+        "unidad": "% del PIB de 1999",
+        "que": "recuperado (73,7 % de lo comprometido)"
+      },
+      {
+        "valor": 4.1,
+        "unidad": "% del PIB de 1999",
+        "que": "costo neto (bruto menos recuperado)"
+      }
+    ],
+    "origen": [
+      "M11 (8-dic-2026)",
+      "revisión del 9-dic: cifras leídas en el original"
+    ],
+    "verificacion": "verificado"
   }
 ]

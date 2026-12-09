@@ -196,15 +196,15 @@
       "que": "Año de llegada de la tecnología $k$ (en el celular, el internet y la banda ancha, M1 da la llegada y la cobertura, y M7 calcula la adopción)",
       "unidad": "año",
       "rango": "—",
-      "inicial": "Celular: 1994, con 0,25 suscripciones por 100 (`tec-celular-llegada-1994`); internet: 0,2 % de usuarios en 1995 (`wdi-colombia-api`); en los ajustes de Bass de F17 el origen de los dos es $t_0 = 1993$ (el año anterior al primer dato positivo); banda ancha fija: serie desde 2000; IA generativa: 2024 (`tec-automatizacion-ia-2024`); drones armados: primer uso ofensivo documentado en 2019 (`tec-drones-armados-2018-2025`)"
+      "inicial": "Celular: 1994, con 0,25 suscripciones por 100 (`tec-celular-llegada-1994`); internet: 0,2 % de usuarios en 1995 (`wdi-colombia-api`); en los ajustes de Bass de F17 el origen de los dos es $t_0 = 1993$ (el año anterior al primer dato positivo); banda ancha fija: serie desde 2000; IA generativa: 2024 (`tec-automatizacion-ia-2024`); drones armados: primer uso ofensivo documentado en 2019 (`tec-drones-armados-2018-2025`); internet satelital: servicio desde febrero de 2023 (`mintic-satelital-2026`); pagos inmediatos (Bre-B): 6-oct-2025 (`banrep-bre-b`); gobierno digital: sin fecha única, índice de la ONU desde 2003 (`un-desa-egov-2024`); variedades adaptadas al clima: 2030, fecha de escenario"
     },
     {
-      "simbolo": "U_k,t",
-      "latex": "U_{k,t}",
-      "que": "Adopción de las tecnologías que lleva M1: cuentas de pago digital e IA generativa",
-      "unidad": "fracción de los adultos o de los empleos expuestos",
+      "simbolo": "U_k,t,U_k,i,t",
+      "latex": "U_{k,t},\\ U_{k,i,t}",
+      "que": "Adopción de las tecnologías que lleva M1 (IA generativa, pagos digitales e inmediatos, internet satelital y gobierno digital), por unidad $i$ (33 departamentos) y agregada a la nación con los pesos de M1.38",
+      "unidad": "fracción de los empleos expuestos, de los adultos, de los hogares sin banda ancha fija o de los trámites, según la tecnología",
       "rango": "0 a 1",
-      "inicial": "Cuenta de dinero móvil: 2,2 % de los adultos (2014), 4,7 % (2017), 21,8 % (2021) y 39,2 % (2024) (`worldbank-findex-colombia`); IA generativa: 0 antes de 2024"
+      "inicial": "Cuenta de dinero móvil: 2,2 % de los adultos (2014), 4,7 % (2017), 21,8 % (2021) y 39,2 % (2024) (`worldbank-findex-colombia`); IA generativa: 0 antes de 2024 en los empleos expuestos (el dato de uso, de personas, es 18,0 % de los usuarios de internet en 2024: `dane-entic-hogares-2024`); Bre-B: más de 36 millones de usuarios registrados (página del Banco de la República sin fecha; en su primer aniversario, más de 116 millones de llaves; `banrep-bre-b`); satelital y gobierno digital: sin serie. Hogares con internet en 2024: 72,5 % en cabeceras y 41,9 % en centros poblados y rural disperso (`dane-ecv-2024`)"
     },
     {
       "simbolo": "D^dron_t",
@@ -237,6 +237,30 @@
       "unidad": "% de centros poblados",
       "rango": "2015-2023",
       "inicial": "`mintic-cobertura-movil-centro-poblado-2015-2023`; antes de 2015 solo hay la serie nacional de abonados 3G (`tec-internet-movil-3g-demanda-2012-2014`, cota inferior de la cobertura)"
+    },
+    {
+      "simbolo": "cob^ef_m,t",
+      "latex": "\\text{cob}^{\\text{ef}}_{m,t}",
+      "que": "Cobertura efectiva de la red en el municipio: la terrestre más la que aporta el internet satelital (M1.39)",
+      "unidad": "% de centros poblados",
+      "rango": "2015-2023 (la terrestre)",
+      "inicial": "Igual a $\\text{cob}_{k,m,t}$ mientras $U^{\\text{sat}} = 0$; `mintic-cobertura-movil-centro-poblado-2015-2023`"
+    },
+    {
+      "simbolo": "C_t",
+      "latex": "\\mathcal{C}_t",
+      "que": "Índice de intensificación climática: 0 hasta 2026 y sube hacia 1 en el año de referencia $T_{\\text{ref}}$ (M1.37)",
+      "unidad": "sin unidad",
+      "rango": "0 a 1",
+      "inicial": "0 en 2026: los datos hasta ese año ya traen el clima observado"
+    },
+    {
+      "simbolo": "chi_t,xi_t,s_t",
+      "latex": "\\chi_t,\\ \\xi_t,\\ s_t",
+      "que": "Multiplicador de la pérdida esperada por cambio climático y sus partes por frecuencia y por severidad ($\\chi_t = \\xi_t s_t$; M1.37)",
+      "unidad": "razón",
+      "rango": "1 a 1,39 (1,44 en el contraste del CCDR)",
+      "inicial": "1,000 en 2026 (neutro: 1 siempre, el proceso estacionario de 1970-2026)"
     },
     {
       "simbolo": "w_k,t",
@@ -444,35 +468,46 @@
       "id": "M1.7",
       "nombre": "Fase de El Niño y La Niña",
       "latex": "\\Pr\\big(F_t = j \\mid F_{t-1} = i\\big) = \\Pi_{ij}, \\qquad i, j \\in \\{\\text{Niña},\\ \\text{neutral},\\ \\text{Niño}\\}",
-      "explicacion": "La fase de cada año depende solo de la del año anterior, con las frecuencias de paso de 1970-2025 (fase = signo del ONI de octubre a diciembre, umbral ±0,5 °C). De La Niña: 10/21 sigue, 5/21 pasa a neutral y 6/21 a El Niño; de neutral: 2/15, 4/15 y 9/15; de El Niño: 9/19, 6/19 y 4/19. Se usan las fracciones, que suman 1 (en decimales redondeados, la fila de El Niño sumaría 1,001). Después de un Niño viene una Niña casi la mitad de las veces.",
+      "explicacion": "La fase de cada año depende solo de la del año anterior, con las frecuencias de paso de 1970-2025 (fase = signo del ONI de octubre a diciembre, umbral ±0,5 °C). De La Niña: 10/21 sigue, 5/21 pasa a neutral y 6/21 a El Niño; de neutral: 2/15, 4/15 y 9/15; de El Niño: 9/19, 6/19 y 4/19. Se usan las fracciones, que suman 1 (en decimales redondeados, la fila de El Niño sumaría 1,001). Después de un Niño viene una Niña casi la mitad de las veces. Para 2027-2040 la cadena queda con las frecuencias de 1970-2025 en todos los escenarios: el IPCC (AR6, capítulo 4) no halla consenso entre modelos sobre un cambio de la amplitud de la temperatura del mar de ENSO (confianza media) ni da una razón para mover las frecuencias de paso; lo que sí espera, como muy probable, es más variabilidad de la lluvia de ENSO en el Pacífico tropical (`noaa-climate-gov-enso-ipcc`, que resume el capítulo 4). Ese cambio entra por la intensidad (M1.8) y por el daño (M1.37), no por $\\Pi$.",
       "tipo": "dinámica",
       "peldano": 1
     },
     {
       "id": "M1.8",
       "nombre": "Intensidad y categoría",
-      "latex": "O_t = \\begin{cases} O_{t-1} & F_t = F_{t-1} \\neq \\text{neutral} \\\\ \\text{un pico de } \\hat{\\mathcal{O}}_{F_t} & F_t \\neq F_{t-1},\\ F_t \\neq \\text{neutral} \\\\ 0 & F_t = \\text{neutral} \\end{cases}, \\qquad \\text{cat}_t = \\begin{cases} \\text{extremo} & \\lvert O_t \\rvert \\ge 2{,}25 \\\\ \\text{fuerte} & 1{,}5 \\le \\lvert O_t \\rvert < 2{,}25 \\\\ \\text{moderado} & 1{,}0 \\le \\lvert O_t \\rvert < 1{,}5 \\\\ \\text{débil} & 0{,}5 \\le \\lvert O_t \\rvert < 1{,}0 \\\\ \\text{neutral} & \\lvert O_t \\rvert < 0{,}5 \\end{cases}",
-      "explicacion": "El pico es el del episodio activo en octubre-diciembre, así que fase, pico y efecto usan la misma variable y un año neutral vale 0 (antes se mezclaban la fase de octubre-diciembre y el máximo del año calendario, y 26 de los 29 años neutrales tenían un pico de 0,5 o más). Cuando empieza un episodio, su pico se sortea entre los picos observados de los episodios de esa fase (16 de El Niño y 17 de La Niña en 1970-2024), y se conserva mientras la fase siga (dos años seguidos de la misma fase se tratan como un episodio). La categoría de El Niño es la que M2 usa para su efecto: −0,5, −0,6 o −0,9 puntos de crecimiento con El Niño moderado, fuerte o extremo, que son proyecciones condicionales de Andrian y otros leídas en CEPAL; el débil no tiene efecto medido. La Niña lleva su categoría con los mismos cortes, sin ese efecto. Los cortes de 0,5, 1,0 y 1,5 son los de `ENSO_EPISODIOS` (débil, moderado y fuerte); el de 2,25 es el umbral de extremo de Andrian y otros en el índice Niño 3.4, que aquí se asimila al ONI, así que el «muy fuerte» de `ENSO_EPISODIOS` (2,0 o más) queda repartido entre fuerte y extremo. Se prefiere el remuestreo a la normal $\\mathcal{N}(1{,}42;\\ 0{,}61^2)$ porque la normal da la mitad de los años extremos que se observaron (0,029 por año frente a 3 en 57 años).",
+      "latex": "O_t = \\begin{cases} O_{t-1} & F_t = F_{t-1} \\neq \\text{neutral} \\\\ \\text{un pico de } \\hat{\\mathcal{O}}_{F_t} + \\operatorname{sgn}(F_t)\\,\\varpi_O\\,\\frac{\\max\\{t-2026,\\,0\\}}{10} & F_t \\neq F_{t-1},\\ F_t \\neq \\text{neutral} \\\\ 0 & F_t = \\text{neutral} \\end{cases}, \\qquad \\text{cat}_t = \\begin{cases} \\text{extremo} & \\lvert O_t \\rvert \\ge 2{,}25 \\\\ \\text{fuerte} & 1{,}5 \\le \\lvert O_t \\rvert < 2{,}25 \\\\ \\text{moderado} & 1{,}0 \\le \\lvert O_t \\rvert < 1{,}5 \\\\ \\text{débil} & 0{,}5 \\le \\lvert O_t \\rvert < 1{,}0 \\\\ \\text{neutral} & \\lvert O_t \\rvert < 0{,}5 \\end{cases}",
+      "explicacion": "El pico es el del episodio activo en octubre-diciembre, así que fase, pico y efecto usan la misma variable y un año neutral vale 0 (antes se mezclaban la fase de octubre-diciembre y el máximo del año calendario, y 26 de los 29 años neutrales tenían un pico de 0,5 o más). Cuando empieza un episodio, su pico se sortea entre los picos observados de los episodios de esa fase (16 de El Niño y 17 de La Niña en 1970-2024), y se conserva mientras la fase siga (dos años seguidos de la misma fase se tratan como un episodio). Desde 2027 el pico sorteado se corre $\\varpi_O$ °C por década, hacia El Niño y La Niña más intensos por igual (el IPCC espera más variabilidad de la lluvia de ENSO, no solo de El Niño); con $\\varpi_O = 0$ (neutro) es el sorteo de 1970-2026. El intervalo no tiene evidencia directa: la pendiente de los picos de El Niño de 1970-2026 es +0,087 °C por década con error estándar de 0,099 (17 episodios; sin el de 2026, +0,017 con 0,100 y 16), así que la historia no la distingue de cero, y el techo de 0,30 es el límite superior de su intervalo de 95 % (cálculo de este trabajo con `ENSO_EPISODIOS`). Con ese techo, la fracción de episodios de El Niño extremos ($\\lvert O \\rvert \\ge 2{,}25$) pasa de 12 % a 21 %, y los años de El Niño extremo, de 5,9 % a 8,5 % por año en 2027-2040; con 0,15 (punto medio, por convención), a 16 % y 6,9 % (cálculo de este trabajo, con la cadena de M1.7 y los 16 picos de 1970-2024). Como M2 lee la categoría, más picos extremos mueven su efecto en el crecimiento (−0,9 puntos con El Niño extremo) sin ningún término nuevo en M2. La categoría de El Niño es la que M2 usa para su efecto: −0,5, −0,6 o −0,9 puntos de crecimiento con El Niño moderado, fuerte o extremo, que son proyecciones condicionales de Andrian y otros leídas en CEPAL; el débil no tiene efecto medido. La Niña lleva su categoría con los mismos cortes, sin ese efecto. Los cortes de 0,5, 1,0 y 1,5 son los de `ENSO_EPISODIOS` (débil, moderado y fuerte); el de 2,25 es el umbral de extremo de Andrian y otros en el índice Niño 3.4, que aquí se asimila al ONI, así que el «muy fuerte» de `ENSO_EPISODIOS` (2,0 o más) queda repartido entre fuerte y extremo. Se prefiere el remuestreo a la normal $\\mathcal{N}(1{,}42;\\ 0{,}61^2)$ porque la normal da la mitad de los años extremos que se observaron (0,029 por año frente a 3 en 57 años).",
       "tipo": "dinámica",
       "peldano": 1,
-      "tipo_detalle": "dinámica con regla de clasificación"
+      "tipo_detalle": "dinámica con regla de clasificación",
+      "peldano_nota": "Peldaño 1 (la historia); 5 ($\\varpi_O$)"
     },
     {
       "id": "M1.9",
       "nombre": "Desastres súbitos y pérdidas de fondo",
-      "latex": "N_t \\sim \\text{Poisson}(\\lambda_D), \\qquad \\Delta_t = \\chi \\sum_{n=1}^{N_t} d_n, \\quad d_n \\sim \\hat{\\mathcal{D}}, \\qquad \\Delta^{\\text{men}}_t = \\chi\\,\\delta_{\\text{men}}",
-      "explicacion": "Los desastres grandes (250 muertos o más) llegan al azar, unos 0,12 por año; casi siempre hay 0 o 1 en un año, pero puede haber 2 o más (probabilidad de 0,7 % por año). El daño de cada uno se sortea entre los daños directos observados de esa misma clase de evento, todos del ERN y con la misma definición: Tierradentro 0,18, Armero 0,70, Popayán 0,98 y Eje Cafetero 1,88 % del PIB de su año (Tumaco 1979 y Mocoa 2017 no tienen cifra de daño). La magnitud del sismo no predice el daño: Popayán (magnitud 5,5) dejó 287 muertos y Atrato Medio (7,2), 26. El sismo de 2026 (2,3 a 3,4 % del PIB, prensa, con definiciones distintas) va como variante de la cola, y el daño directo más indirecto del Eje Cafetero (2,2 %, CEPAL) como variante de la definición. Los eventos menores restan cada año una pérdida de fondo, medida hasta 2000 y extrapolada sin cambio hasta 2040. $\\chi$ es un multiplicador de la pérdida esperada por cambio climático, 1 en la base; no cambia la frecuencia.",
+      "latex": "N_t \\sim \\text{Poisson}\\big(\\lambda_D\\,\\xi_t\\big), \\qquad \\Delta_t = s_t\\sum_{n=1}^{N_t} d_n, \\quad d_n \\sim \\hat{\\mathcal{D}}, \\qquad \\Delta^{\\text{men}}_t = \\chi_t\\,\\delta_{\\text{men}}, \\qquad \\chi_t = \\xi_t\\,s_t",
+      "explicacion": "Los desastres grandes (250 muertos o más) llegan al azar, unos 0,12 por año; casi siempre hay 0 o 1 en un año, pero puede haber 2 o más (probabilidad de 0,7 % por año). El daño de cada uno se sortea entre los daños directos observados de esa misma clase de evento, todos del ERN y con la misma definición: Tierradentro 0,18, Armero 0,70, Popayán 0,98 y Eje Cafetero 1,88 % del PIB de su año (Tumaco 1979 y Mocoa 2017 no tienen cifra de daño). La magnitud del sismo no predice el daño: Popayán (magnitud 5,5) dejó 287 muertos y Atrato Medio (7,2), 26. El sismo de 2026 (2,3 a 3,4 % del PIB, prensa, con definiciones distintas) va como variante de la cola, y el daño directo más indirecto del Eje Cafetero (2,2 %, CEPAL) como variante de la definición. Los eventos menores restan cada año una pérdida de fondo, medida hasta 2000 y extrapolada hasta 2040 con el multiplicador $\\chi_t$. **Cambio del 8-dic (decisión 11):** desde 2027, $\\chi_t$ ya no vale 1 en los escenarios: es la senda de M1.37, que sube con el tiempo; $\\xi_t$ y $s_t$ son la parte del aumento que llega por frecuencia y por severidad ($\\chi_t = \\xi_t s_t$). La fuente de $\\chi$ no dice cuál de las dos, así que $\\phi_f$ (M1.37) va de 0 (todo severidad, lo que decía la versión anterior) a 1 (todo frecuencia). Neutro: $\\chi_t = \\xi_t = s_t = 1$ devuelve el Poisson y los daños de hoy (el proceso estacionario de 1970-2026, que se publica al lado como sensibilidad); con $\\xi_t = 1$ el código toma el sorteo de hoy. Salvedad: el multiplicador se aplica a toda la pérdida, sismos incluidos, porque la fuente lo da para la pérdida anual promedio del país; si solo creciera la parte hidrometeorológica, el mismo aumento total se concentraría en ella (debilidad 25).",
       "tipo": "dinámica",
-      "peldano": 1
+      "peldano": 1,
+      "peldano_nota": "Peldaño 1 (la historia); 4 ($\\chi_T$); 5 ($\\phi_f$)"
     },
     {
       "id": "M1.10",
       "nombre": "Emergencias por municipio según la fase",
-      "latex": "n_{m,h,t} \\sim \\text{BinNeg}\\big(\\text{media } \\lambda_{m,h}\\; g_{h}(F_t)\\;\\zeta_{r(m),t},\\ \\text{dispersión } \\alpha_h\\big), \\qquad h \\in \\{\\text{inundación y movimiento en masa},\\ \\text{incendio}\\}",
-      "explicacion": "Cada municipio tiene su tasa de emergencias por tipo de amenaza; la fase de ENSO la sube o la baja, y un factor común de su región ($\\zeta$, con media 1) hace que una misma inundación toque varios municipios a la vez. La binomial negativa da colas más gruesas que la Poisson, y las tasas se estiman con contracción hacia la media de la región, porque hay unos 6 años de datos de la UNGRD con muchos ceros. La dirección por fase la dan 2022 (con La Niña, 58 % de las emergencias fueron movimientos en masa, inundaciones y crecientes) y 2019 y 2024 (con El Niño, 55 % a 70 % fueron incendios), pero no la razón $g_h$, porque falta la composición de los años neutrales: $g_h$ va sin evidencia hasta tener 15 años o más de emergencias por mes y fase. Es el insumo de M4 para la firma de ENSO por municipio.",
+      "latex": "n_{m,h,t} \\sim \\text{BinNeg}\\big(\\text{media } \\lambda_{m,h}\\; g_{h}(F_t)\\;\\xi_t\\;\\zeta_{r(m),t},\\ \\text{dispersión } \\alpha_h\\big), \\qquad h \\in \\{\\text{inundación y movimiento en masa},\\ \\text{incendio}\\}",
+      "explicacion": "Cada municipio tiene su tasa de emergencias por tipo de amenaza; la fase de ENSO la sube o la baja, y un factor común de su región ($\\zeta$, con media 1) hace que una misma inundación toque varios municipios a la vez. La binomial negativa da colas más gruesas que la Poisson, y las tasas se estiman con contracción hacia la media de la región, porque hay unos 6 años de datos de la UNGRD con muchos ceros. La dirección por fase la dan 2022 (con La Niña, 58 % de las emergencias fueron movimientos en masa, inundaciones y crecientes) y 2019 y 2024 (con El Niño, 55 % a 70 % fueron incendios), pero no la razón $g_h$, porque falta la composición de los años neutrales: $g_h$ va sin evidencia hasta tener 15 años o más de emergencias por mes y fase. Es el insumo de M4 para la firma de ENSO por municipio. **Cambio del 8-dic:** la tasa lleva el factor de frecuencia $\\xi_t$ de M1.37 (neutro 1): el IPCC espera, para el noroccidente de Suramérica, más inundaciones pluviales y de ríos (confianza alta) y, para el norte, más precipitación extrema e inundaciones pluviales desde 2 °C de calentamiento (confianza media) y más días secos y sequía (confianza alta; hoja regional de Centro y Suramérica, AR6 GT I, `ipcc-ar6-wg1-regional-csa`). Un solo $\\xi_t$ para inundaciones, movimientos en masa e incendios es una simplificación; el CCDR de Colombia ya muestra que los desastres hidrometeorológicos vienen aumentando en frecuencia desde 1950 (Figura 1.4, `bm-2023-ccdr-colombia`).",
       "tipo": "dinámica",
       "peldano": 1,
       "peldano_nota": "Peldaño 1 (tasas por construir); 5 ($g_h$)"
+    },
+    {
+      "id": "M1.37",
+      "nombre": "Senda climática 2027-2040",
+      "latex": "\\mathcal{C}_t = \\min\\Big\\{1,\\ \\Big(\\frac{\\max\\{t-2026,\\ 0\\}}{T_{\\text{ref}} - 2026}\\Big)^{\\theta_c}\\Big\\}, \\qquad \\chi_t = 1 + \\big(\\chi_T - 1\\big)\\,\\mathcal{C}_t, \\qquad \\xi_t = \\chi_t^{\\,\\phi_f}, \\qquad s_t = \\chi_t^{\\,1-\\phi_f}",
+      "explicacion": "Decisión 11 de Edwin (8-dic): el cambio climático se acrecienta, así que la pérdida esperada crece con el tiempo en todos los escenarios de 2027 a 2040; la versión estacionaria de 1970-2026 queda como neutro y como sensibilidad, al lado. La senda sale de una sola cifra con su rango: $\\chi_T$, el multiplicador de la pérdida anual promedio al llegar al año de referencia $T_{\\text{ref}}$ (+8 % a +39 %, estimación del Gobierno de 2021, la Estrategia Climática de Largo Plazo E2050, citada por el Banco Mundial; `bm-2022-nota-riesgo-desastres`, p. 6, que no da horizonte ni dice si cambia la frecuencia o la severidad). El índice $\\mathcal{C}_t$ va de 0 en 2026 (los datos hasta ese año ya traen el clima observado) a 1 en $T_{\\text{ref}}$, con la forma $\\theta_c$ (1 es lineal); $\\chi_t = \\xi_t s_t$ reparte el aumento entre frecuencia ($\\xi_t$, que sube las tasas de M1.9 y M1.10) y severidad ($s_t$, que sube el daño de M1.9), con $\\phi_f$ la parte del aumento que llega por frecuencia. Con $\\chi_T = 1$ y $\\varpi_O = 0$ (M1.8) todo vuelve a M1.7 a M1.10 de hoy.\n\n**Qué dicen las fuentes y su peldaño.** (1) La cifra de $\\chi_T$ es una proyección oficial, no un efecto medido (peldaño 4). El CCDR de Colombia (Banco Mundial, julio de 2023, pp. 5-6; `bm-2023-ccdr-colombia`, leído en el original) usa la misma estimación del Gobierno: pérdida anual promedio de USD 1.100 a 1.200 millones frente a USD 833 millones sin daño climático adicional (+32 % a +44 %), y un modelo de equilibrio general (MANAGE) da una caída del PIB de 1,5 % a 2,5 % en 2050 sin adaptación; el contraste queda por encima del techo de 39 % y se usa solo como referencia. El estudio del DNP con el BID y la CEPAL (2014) estima el impacto macroeconómico del cambio climático en 0,5 % del PIB por año, y el del Banco de la República (documento ESPE 102, 2022), −7,8 % del PIB en 2100 con calentamiento sin mitigación (intervalo de 95 %: −13,3 % a −4,3 %); ninguno da una senda hasta 2040 (`dnp-bid-cepal-2014-eiecc`, `banrep-espe-102-2022`, leídos en resúmenes). Los escenarios del IDEAM no se leyeron: quedan como contraste pendiente. (2) El IPCC (AR6, grupo I, hoja regional de Centro y Suramérica) da la dirección con confianza: más inundaciones pluviales y de ríos en el noroccidente de Suramérica (alta), más precipitación extrema desde 2 °C en el norte (media) y más sequía (alta). (3) La señal física de aquí a 2040 es pequeña frente a la cifra de 2050: según el CCDR, la temperatura media de Colombia pasa de 24,97 °C (2014) a 26,02-26,21 °C en 2050 (SSP2-4.5 y SSP3-7.0), unos 0,03 °C por año, y los días con más de 20 mm solo suben de 21,21 a 21,44-21,67 al año (+1 % a +2 %), con aumentos en la Amazonia y la costa y bajas en las tierras altas; lo que sube mucho es el calor (de 13 a 66-77 días al año con más de 35 °C). Por eso la senda central llega a 2040 con menos de la mitad del techo.\n\n**Tres trayectorias** (la central es el punto medio del intervalo, por convención de este documento, no una estimación). Bajo ($\\chi_T = 1{,}08$, $T_{\\text{ref}} = 2050$, $\\theta_c = 1{,}5$): $\\chi_t$ de 1,005 en 2030, 1,018 en 2035 y 1,036 en 2040. Central (1,235, 2050, 1): 1,039, 1,088 y 1,137. Alto (1,39, 2040, 0,5): 1,208, 1,313 y 1,390. Con $\\phi_f = 0{,}5$ y los cuatro daños del ERN, en el ejemplo de la pregunta 2 (probabilidad de al menos un desastre grande en 2027-2040, daño directo acumulado esperado y percentil 95; cálculo de este trabajo con 100.000 corridas por caso): estacionaria, 82,2 %, 1,61 % del PIB y 4,45; bajo, 82,3 %, 1,64 y 4,50; central, 83,2 %, 1,73 y 4,71; alto, 85,7 %, 2,05 y 5,34. Las pérdidas de fondo de los eventos menores suman en 14 años 2,16 % del PIB (estacionaria), 2,31 (central) y 2,74 (alto). La mediana de la pregunta 2 (1,2 %) salta entre casos por los pocos eventos (cada corrida lleva 0 a 3 eventos de cuatro tamaños), así que aquí se da el valor esperado.\n\n**Qué no resuelve.** El horizonte de la cifra (2040 o 2050) es una lectura, no un dato (pregunta 1 de «Cambios del 8-dic»); la composición por amenaza de la pérdida esperada no está en lo leído; y el multiplicador es de peldaño 4 en su magnitud y de 5 en su forma ($\\theta_c$) y en el reparto entre frecuencia y severidad ($\\phi_f$).",
+      "tipo": "regla de escenario",
+      "peldano": 4,
+      "peldano_nota": "Peldaño 4 ($\\chi_T$); 5 ($T_{\\text{ref}}$, $\\theta_c$, $\\phi_f$)"
     },
     {
       "id": "M1.11",
@@ -557,21 +592,21 @@
     },
     {
       "id": "M1.19",
-      "nombre": "Difusión de Bass",
-      "latex": "\\begin{gathered} \\frac{dU_k}{dt} = \\Big(p_k + q_k\\,\\frac{U_k}{m_{k,t}}\\Big)\\big(m_{k,t} - U_k\\big)^{+}\\,g_{k,t}, \\qquad g_{k,t} = 1 + \\beta_g\\,\\text{Pulso}_{t-1}, \\qquad U_k(t_{0,k}) = U^{\\text{obs}}_{k} \\\\[6pt] U_k(t) = m_k\\,\\frac{1 - e^{-(p_k + q_k)(t - t_{0,k})}}{1 + \\frac{q_k}{p_k}\\,e^{-(p_k + q_k)(t - t_{0,k})}} \\qquad \\text{(si } m \\text{ y } g \\text{ no cambian, } U_k(t_{0,k}) = 0 \\text{ y } p_k > 0\\text{)} \\end{gathered}",
-      "explicacion": "Una tecnología se adopta por dos vías: por cuenta propia ($p$) y por contagio de los que ya la usan ($q$), hasta un techo $m$. En Colombia casi todo ha sido contagio: $q/p$ va de 40 a 415 en los ajustes de ventana completa del celular, el internet y la banda ancha, y llega a 3.370 en el del celular entrenado hasta 2008. M1 usa esta forma para la fracción que adopta las tecnologías que otros motores le piden (cuentas de pago digital para M3 e IA generativa para M2); los drones armados son un flujo y van aparte (M1.33). Una tecnología nueva arranca de 0 en el origen $t_{0,k}$ de su ajuste (en el celular y el internet es 1993: con 1995, el mismo par $p$ y $q$ da 24,6 % de internet en 2010 en lugar de 34,2 %); una que ya va en curso arranca de lo observado (las cuentas de pago digital, de 39,2 % en 2024). Si $p = 0$ y $U = 0$, la tecnología nunca despega: es el caso límite y no una división entre cero. Con el techo móvil (M1.20), la parte $(m - U)^{+}$ impide que la adopción retroceda si el techo baja: no hay desadopción. Para una tecnología sin serie, el par $(p, q)$ se sortea entre los ocho ajustados en Colombia, no por separado. $g_{k,t}$ es el pulso de un programa que paga en cuenta (la fracción de hogares que avisa M3), con $\\beta_g$ en su intervalo marcado. La adopción del celular, el internet y la banda ancha es de M7 (su ecuación M7.5), que recibe de M1 la llegada y la cobertura.",
+      "nombre": "Difusión de Bass en red, con memoria larga (F1 y F2)",
+      "latex": "\\begin{gathered} \\frac{dU_{k,i}}{dt} = (1-L)^{\\delta_k}\\,f_{k,i,t}, \\qquad f_{k,i,t} = \\Big(p_{k,i,t} + q_k\\,I_{k,i,t}\\Big)\\big(m_{k,i,t} - U_{k,i}\\big)^{+}\\,g_{k,t}, \\qquad g_{k,t} = 1 + \\beta_g\\,\\text{Pulso}_{t-1}, \\qquad U_{k,i}(t_{0,k}) = U^{\\text{obs}}_{k,i} \\\\[6pt] I_{k,i,t} = \\sum_{j \\ne i} w_{ij,t}\\,\\frac{U_{k,j}}{m_{k,j,t}}, \\qquad w_{ij,t} = \\frac{\\Omega_{j,t}\\,(d_{ij} + d_0)^{-\\alpha_k}}{\\sum_{l \\ne i}\\Omega_{l,t}\\,(d_{il} + d_0)^{-\\alpha_k}}, \\qquad p_{k,i,t} = p_k\\,\\frac{e^{\\varsigma_p\\,z_{i,t}}}{\\sum_{l}\\Omega_{l,t}\\,e^{\\varsigma_p\\,z_{l,t}}} \\\\[6pt] U_{k,i}(t_{n+1}) = U_{k,i}(t_n) + h^{\\,1-\\delta_k}\\sum_{j=0}^{J}\\pi_j(\\delta_k)\\,f_{k,i}(t_{n-j}), \\qquad \\pi_j(\\delta) = \\frac{\\Gamma(j-\\delta)}{\\Gamma(j+1)\\,\\Gamma(-\\delta)}, \\qquad h = \\tfrac{1}{12}, \\quad J = 12K, \\quad \\delta_k = H_k - \\tfrac12 \\\\[6pt] U_k(t) = m_k\\,\\frac{1 - e^{-(p_k + q_k)(t - t_{0,k})}}{1 + \\frac{q_k}{p_k}\\,e^{-(p_k + q_k)(t - t_{0,k})}} \\qquad \\text{(neutro: } \\delta_k = 0,\\ \\varsigma_p = 0,\\ \\varsigma_Z = 0,\\ m \\text{ y } g \\text{ constantes, } U_k(t_{0,k}) = 0 \\text{ y } p_k > 0\\text{)} \\end{gathered}",
+      "explicacion": "Una tecnología se adopta por dos vías: por cuenta propia ($p$) y por contagio de los que ya la usan ($q$), hasta un techo $m$. En Colombia casi todo ha sido contagio: $q/p$ va de 40 a 415 en los ajustes de ventana completa del celular, el internet y la banda ancha, y llega a 3.370 en el del celular entrenado hasta 2008. M1 usa esta forma para la fracción que adopta las tecnologías que otros motores le piden (la cartera de M1.38: IA generativa, pagos digitales e inmediatos, internet satelital y gobierno digital); los drones armados son un flujo y van aparte (M1.33). Una tecnología nueva arranca de 0 en el origen $t_{0,k}$ de su ajuste (en el celular y el internet es 1993: con 1995, el mismo par $p$ y $q$ da 24,6 % de internet en 2010 en lugar de 34,2 %); una que ya va en curso arranca de lo observado (las cuentas de pago digital, de 39,2 % en 2024). Si $p = 0$ y $U = 0$, la tecnología nunca despega: es el caso límite y no una división entre cero. Con el techo móvil (M1.20), la parte $(m - U)^{+}$ impide que la adopción retroceda si el techo baja: no hay desadopción. Para una tecnología sin serie, el par $(p, q)$ se sortea entre los ocho ajustados en Colombia, no por separado. $g_{k,t}$ es el pulso de un programa que paga en cuenta (la fracción de hogares que avisa M3), con $\\beta_g$ en su intervalo marcado. La adopción del celular, el internet y la banda ancha es de M7 (su ecuación M7.5), que recibe de M1 la llegada y la cobertura.\n\n**Cambio del 8-dic (pedido de copia de conductas con modelos fractales).** La ecuación ya no corre sobre una sola nación sino sobre $n$ unidades $i$: por defecto los 32 departamentos y Bogotá; con los datos municipales de MinTIC, los municipios anidados en subregión, departamento y nación con la misma regla en cada nivel. Dos mecanismos nuevos, cada uno con su neutro. **F1, a quién se copia:** la imitación $I_{k,i,t}$ no es la adopción nacional sino un promedio de la adopción relativa al techo de las otras unidades, con peso $w_{ij} \\propto \\Omega_j (d_{ij} + d_0)^{-\\alpha_k}$ normalizado; $d_{ij}$ es la distancia (por defecto, en km entre capitales; puede ser de red, por vías, comercio o migración, o social) y $\\Omega_j$ el tamaño de la unidad vecina (la base de la tecnología: empleo expuesto, adultos u hogares), así que con $\\alpha_k = 0$ es el contagio nacional ponderado por tamaño y con $\\alpha_k$ grande, solo los vecinos. Para que la geografía importe, las unidades tienen que diferir: la innovación $p_{k,i,t}$ sube con la cobertura de la unidad ($z_{i,t}$, estandarizada entre unidades; $\\varsigma_p$) y el techo con su ingreso, su urbanización y su cobertura (M1.20, $\\varsigma_Z$); el promedio de $p$ ponderado por tamaño sigue siendo $p_k$. **F2, memoria larga:** la velocidad de adopción no responde solo al impulso de hoy sino a toda su historia, con pesos que caen como una potencia, $dU/dt = (1-L)^{\\delta_k} f$, con $\\delta_k = H_k - 1/2$ y los pesos $\\pi_j$ de la tercera línea, truncados a $K$ años. Es el Bass de orden fraccional $1 - \\delta_k$ (derivada de Caputo) escrito como diferencia fraccional del impulso: con la misma ventana, los dos esquemas dan lo mismo (comprobado con los ocho pares $(p, q)$, diferencia máxima 0,000).\n\n**Neutro.** $\\varsigma_p = 0$, $\\varsigma_Z = 0$ y $\\delta_k = 0$ (con $H = 1/2$) devuelven exactamente la ecuación de hoy: las unidades son iguales, así que $\\alpha_k$ y las distancias no importan, y el operador es la derivada ordinaria; con $\\delta_k = 0$ el código toma la integración de hoy (la forma cerrada o los 12 subpasos), no el esquema con memoria. Comprobado con 33 unidades y $\\alpha_k$ de 0 a 3: 0,371 de adopción en 2040 con los $(p, q)$ del internet de 1994-2024, igual que el Bass nacional de paso mensual (la forma cerrada da 0,379: la diferencia es de discretización, y el esquema con memoria usa el mismo paso).\n\n**Qué hace cada uno** (cálculo de este trabajo, fuera del modelo). La memoria frena la difusión: con los ocho pares $(p, q)$ ajustados en Colombia y origen en 2024, la banda de la IA en los empleos expuestos es, en 2030, 2035 y 2040, de 1,6 % a 9,7 %, 13,7 % a 61,2 % y 37,9 % a 95,7 % con $\\delta = 0$ (forma cerrada); de 1,2 % a 7,0 %, 7,0 % a 38,0 % y 16,9 % a 74,7 % con $\\delta = 0{,}2$; y de 0,9 % a 4,8 %, 3,3 % a 19,8 % y 6,5 % a 44,6 % con $\\delta = 0{,}4$ (paso mensual). Los $(p, q)$ ajustados con $\\delta = 0$ se usan tal cual con $\\delta > 0$, así que esa banda es una sensibilidad de la memoria y no una reestimación (con $\\delta > 0$ las unidades de $p$ y $q$ pasan a año$^{-(1-\\delta)}$); el esquema recorta $U$ a $[U_n, m]$ en cada subpaso, porque los $\\pi_j$ con $j \\ge 1$ son negativos y el incremento podría salir negativo cuando el impulso cae. La red mueve poco el agregado y más el orden: con 33 departamentos de población aproximada, innovación mayor donde hay más cobertura ($\\varsigma_p = 1$) y $\\alpha_k$ de 0 a 3, la adopción nacional de 2040 queda entre 0,363 y 0,376 frente a 0,371 sin red; en 2035, el departamento líder (Bogotá) pasa de 14,8 % con $\\alpha = 0$ a 16,5 % con $\\alpha = 3$, y el último, de 10,8 % a 9,9 %.\n\n**Evidencia y prueba de rechazo.** No hay $\\alpha$, $H$ ni $\\varsigma$ medidos en Colombia: entran como intervalo sin evidencia (peldaño 5). Referencia de orden de magnitud, de otro objeto: Keller (2002) halla que los derrames de tecnología entre países se reducen a la mitad a unos 1.200 km (de 800 a 1.900 km en un borrador), lo que con $d_0 = 100$ km equivale a $\\alpha$ de 0,30 a 0,43; no se usa como central. Se estiman con los datos municipales de MinTIC (2015-2023) y los departamentales del DANE (ECV y ENTIC) con 2015-2020 y se prueban con 2021-2023: si la versión con red y memoria no mejora el error fuera de muestra frente al Bass nacional de hoy, queda solo como prueba de sensibilidad (el central es la versión de hoy).",
       "tipo": "dinámica",
       "peldano": 1,
-      "peldano_nota": "Peldaño 1 (forma y ajustes colombianos); 5 en la adopción de tecnologías sin serie"
+      "peldano_nota": "Peldaño 1 (forma y ajustes colombianos); 5 ($\\alpha_k$, $\\delta_k$, $\\varsigma_p$ y la adopción de tecnologías sin serie)"
     },
     {
       "id": "M1.20",
-      "nombre": "Techo móvil",
-      "latex": "m_{k,t} = \\operatorname{logit}^{-1}\\Big(\\operatorname{logit}\\bar m_k + b_k\\,\\big(Z_{t-1} - Z_{\\text{ref}}\\big)\\Big), \\qquad Z_t = \\tfrac{1}{3}\\Big(z\\big(\\ln y_t\\big) + z\\big(u_t\\big) + z\\big(\\text{cob}_{k,t}\\big)\\Big)",
-      "explicacion": "El techo sube con un solo índice $Z$ que junta el ingreso por habitante, la urbanización y la cobertura de la red del año anterior ($z$ estandariza cada una con su media y su desviación de 1994-2025), porque las tres crecen juntas y por separado no se identifican. En el año de referencia vale el techo ajustado $\\bar m_k$, y siempre queda entre 0 y 1 (la forma anterior, un cociente de dos logísticas, podía pasar de 1). Sin covariables ($b_k = 0$) es el Bass de techo fijo, que en el celular y el internet falla fuera de muestra por 4 a 13 puntos.",
+      "nombre": "Techo móvil por unidad, con memoria (F1 y F2)",
+      "latex": "\\begin{gathered} m_{k,i,t} = \\operatorname{logit}^{-1}\\Big(\\operatorname{logit}\\bar m_k + b_k\\,\\big(Z^{\\text{mem}}_{k,i,t} - Z_{\\text{ref}}\\big)\\Big), \\qquad Z^{\\text{mem}}_{k,i,t} = \\sum_{l=0}^{K}\\omega^{Z}_{l}\\,\\tilde Z_{k,i,t-1-l}, \\qquad \\omega^{Z}_{l} = \\frac{\\psi_l(\\delta_Z)}{\\sum_{r=0}^{K}\\psi_r(\\delta_Z)}, \\qquad \\psi_l(\\delta) = \\frac{\\Gamma(l+\\delta)}{\\Gamma(l+1)\\,\\Gamma(\\delta)} \\\\[6pt] \\tilde Z_{k,i,t} = (1-\\varsigma_Z)\\,Z_{k,t} + \\varsigma_Z\\,Z_{k,i,t}, \\qquad Z_{k,t} = \\tfrac{1}{3}\\Big(z\\big(\\ln y_t\\big) + z\\big(u_t\\big) + z\\big(\\text{cob}_{k,t}\\big)\\Big), \\qquad Z_{k,i,t} = \\tfrac{1}{3}\\Big(z\\big(\\ln y_{i,t}\\big) + z\\big(u_{i,t}\\big) + z\\big(\\text{cob}_{k,i,t}\\big)\\Big) \\end{gathered}",
+      "explicacion": "El techo sube con un solo índice $Z$ que junta el ingreso por habitante, la urbanización y la cobertura de la red del año anterior ($z$ estandariza cada una con su media y su desviación de 1994-2025), porque las tres crecen juntas y por separado no se identifican. En el año de referencia vale el techo ajustado $\\bar m_k$, y siempre queda entre 0 y 1 (la forma anterior, un cociente de dos logísticas, podía pasar de 1). Sin covariables ($b_k = 0$) es el Bass de techo fijo, que en el celular y el internet falla fuera de muestra por 4 a 13 puntos.\n\n**Cambio del 8-dic.** El techo es por unidad y tiene memoria. (i) El índice de cada departamento mezcla el nacional con el suyo, $\\tilde Z = (1-\\varsigma_Z) Z + \\varsigma_Z Z_i$; $Z_i$ usa el ingreso por habitante de M2 por departamento (con las participaciones fijas del PIB departamental del DANE), la urbanización de M7 por departamento y la cobertura de la unidad, todas estandarizadas con la media y la desviación nacionales. (ii) F2: el techo responde a la historia del índice y no solo a su valor de hace un año, con los pesos de la inversa de F2, $\\psi_l(\\delta) = \\Gamma(l+\\delta)/(\\Gamma(l+1)\\Gamma(\\delta))$, que también caen como una potencia y se normalizan para sumar 1 en una ventana de $K$ años (con $\\delta_Z \\to 0$ todo el peso queda en $l = 0$). (iii) F1 actúa por la cobertura y por el contagio: la cobertura de la unidad entra a su índice y la adopción relativa al techo de cada unidad es la que copian sus vecinas en M1.19. **Neutro:** $\\varsigma_Z = 0$ y $\\delta_Z = 0$ devuelven el techo de hoy ($Z^{\\text{mem}} = Z_{t-1}$, igual para todas las unidades). Mientras $b_k$ no se estime, el techo por unidad es exploración; el efecto de $\\varsigma_Z$ y $\\delta_Z$ se prueba con los mismos datos y el mismo rechazo de M1.19.",
       "tipo": "dinámica",
       "peldano": 5,
-      "peldano_nota": "Peldaño 5 hasta estimar $b_k$"
+      "peldano_nota": "Peldaño 5 hasta estimar $b_k$, $\\varsigma_Z$ y $\\delta_Z$"
     },
     {
       "id": "M1.21",
@@ -594,11 +629,29 @@
     {
       "id": "M1.33",
       "nombre": "Ataques con drones armados (flujo)",
-      "latex": "D^{\\text{dron}}_t = D^{\\text{dron}}_{2025}\\,e^{\\,g_d\\,\\min\\{t - 2025,\\ n_d\\}}, \\qquad t > 2025",
-      "explicacion": "Los drones armados no se modelan con Bass: los ataques son un flujo, no una fracción que adopta, y pasaron de 61 (2024) a 333 (2025), un salto de 5,5 veces en un año que los $q$ de los ajustes colombianos no pueden dar (como mucho, unas 2 veces por año). Con dos datos no hay proceso que estimar: en los escenarios, M10 elige la trayectoria con $g_d$ entre −1,70 (vuelve a 61) y +1,70 (repite el salto de 2024-2025) durante $n_d$ años, y la trayectoria va marcada «sin evidencia». En el modo histórico, el observado.",
+      "latex": "D^{\\text{dron}}_t = D^{\\text{dron}}_{2025}\\,\\exp\\Big\\{g_d\\,\\min\\{t - 2025,\\ n_d\\} + \\iota_d\\,\\big(F^{IA}_t - F^{IA}_{2025}\\big)\\Big\\}, \\qquad t > 2025",
+      "explicacion": "Los drones armados no se modelan con Bass: los ataques son un flujo, no una fracción que adopta, y pasaron de 61 (2024) a 333 (2025), un salto de 5,5 veces en un año que los $q$ de los ajustes colombianos no pueden dar (como mucho, unas 2 veces por año). Con dos datos no hay proceso que estimar: en los escenarios, M10 elige la trayectoria con $g_d$ entre −1,70 (vuelve a 61) y +1,70 (repite el salto de 2024-2025) durante $n_d$ años, y la trayectoria va marcada «sin evidencia». En el modo histórico, el observado. **Cambio del 8-dic:** se agrega $\\iota_d\\,(F^{IA}_t - F^{IA}_{2025})$ (neutro $\\iota_d = 0$): la IA puede abaratar o encarecer la guerra con drones (puntería, coordinación, detección) y el sentido no está medido, así que entra como intervalo simétrico de −1,70 a +1,70 log por unidad de adopción, el ancho del único crecimiento medido. No afirma que un grupo concreto use IA hoy: sin informe oficial ni fallo, el canal es exploración.",
       "tipo": "regla",
       "peldano": 5,
       "tipo_detalle": "regla de escenario"
+    },
+    {
+      "id": "M1.38",
+      "nombre": "Cartera de tecnologías 2027-2040 y su paso a la nación",
+      "latex": "U_{k,t} = \\sum_i \\Omega^{k}_{i,t}\\,U_{k,i,t}, \\qquad \\Omega^{k}_{i,t} = \\frac{x_{k,i,t-1}}{\\sum_j x_{k,j,t-1}}, \\qquad F^{IA}_t \\equiv U_{\\text{IA},t}",
+      "explicacion": "Decisión 10 de Edwin (8-dic): los escenarios de 2027 a 2040 traen las tecnologías que se propongan, con la IA generativa como eje. M1 lleva cinco, todas con Bass en red y memoria (M1.19) salvo que la fila diga otra cosa y cada una con un canal claro hacia al menos un motor. La adopción nacional de cada una es el promedio de las unidades con la base propia de la tecnología del año anterior ($x_{k,i}$: empleo expuesto, adultos, hogares sin banda ancha fija o entidades públicas); con unidades iguales no cambia nada. «Peldaño del canal» es el del efecto que aplica el receptor, no el de la adopción: la adopción de toda la cartera es de peldaño 5 salvo la forma y los ajustes colombianos del Bass, y el dato de arranque de la IA y de las cuentas de pago. **Se consideraron y se dejaron fuera** (sin canal claro hacia un motor): energía solar distribuida (la autogeneración a pequeña escala suma unos 741 MW en 28.491 registros, según una nota de prensa sin fecha de corte, `energiaestrategica-agpe-sin-fecha`; ningún motor tiene precio de la energía, así que no tiene término; entra cuando M2 lo tenga), vehículos eléctricos, cadenas de bloques y robótica (la sustitución de empleo ya está en la IA). Los pagos inmediatos y el gobierno digital comparten el canal de M3 y del pulso $g$: se declara una sola vez.",
+      "tipo": "regla de escenario con identidad de agregación",
+      "peldano": 5,
+      "peldano_nota": "Peldaño 1 (agregación); 5 (adopción de las tecnologías nuevas)"
+    },
+    {
+      "id": "M1.39",
+      "nombre": "Cobertura efectiva con internet satelital",
+      "latex": "\\text{cob}^{\\text{ef}}_{m,t} = \\text{cob}^{\\text{terr}}_{m,t} + \\big(1 - \\text{cob}^{\\text{terr}}_{m,t}\\big)\\,U^{\\text{sat}}_{i(m),t}",
+      "explicacion": "La cobertura que M1 entrega a M4, M6 y M7 pasa a ser la terrestre más la parte que falta, cubierta por la fracción de hogares sin banda ancha fija que se suscribe a un servicio satelital en el departamento $i(m)$ del municipio $m$. Neutro: $U^{\\text{sat}} = 0$ devuelve la cobertura terrestre de hoy (`mintic-cobertura-movil-centro-poblado-2015-2023`). Los efectos de la cobertura que aplican los receptores son los de móvil y 3G; que valgan para internet satelital es un supuesto.",
+      "tipo": "identidad",
+      "peldano": 5,
+      "peldano_nota": "Peldaño 1 (identidad); 5 ($U^{\\text{sat}}$ y el paso de móvil a satelital)"
     },
     {
       "id": "M1.22",
@@ -742,7 +795,7 @@
         "tecnologia.politica"
       ],
       "termino_latex": "S^{\\text{tec}}_{k,m,t} = \\big(\\tau_k,\\ \\text{cob}_{k,m,t}\\big)",
-      "canal": "La llegada y la cobertura del celular, el internet y la banda ancha van a M7, que calcula su adopción (M7.5) y se la pasa a M5 (umbrales de protesta: +4,6 % de probabilidad por +10 % de penetración de redes, Rusia; peldaño 3, con el rango duplicado que fija M0) y a M6 (confianza: −6,3 puntos por cobertura 3G plena, IC de −10,4 a −2,2, otros países; peldaño 3, con rango duplicado de −14,5 a +1,9); la cobertura va también a M4 y M6.",
+      "canal": "La llegada y la cobertura del celular, el internet y la banda ancha van a M7, que calcula su adopción (M7.5) y se la pasa a M5 (umbrales de protesta: +4,6 % de probabilidad por +10 % de penetración de redes, Rusia; peldaño 3, con el rango duplicado que fija M0) y a M6 (confianza: −6,3 puntos por cobertura 3G plena, IC de −10,4 a −2,2, otros países; peldaño 3, con rango duplicado de −14,5 a +1,9); la cobertura va también a M4 y M6. Actualización del 8-dic (decisión 10): el internet satelital suma a la cobertura efectiva (M1.39) y la IA es una entrada de desinformación y opinión de M5, M6 y M7, sin efecto medido (exploración).",
       "clase": "exógeno (llegada); semiendógeno (cobertura: depende de la inversión y de las subastas)",
       "rezago": "Mismo año.",
       "parametros": [
@@ -774,7 +827,7 @@
         "tecnologia.territorio"
       ],
       "termino_latex": "\\frac{dU_k}{dt} = \\Big(p_k + q_k\\,\\frac{U_k}{m_{k,t}}\\Big)\\big(m_{k,t} - U_k\\big)^{+}\\,g_{k,t}, \\qquad g_{k,t} = 1 + \\beta_g\\,\\text{Pulso}_{t-1}, \\qquad U_k(t_{0,k}) = U^{\\text{obs}}_{k}, \\qquad m_{k,t} = \\operatorname{logit}^{-1}\\Big(\\operatorname{logit}\\bar m_k + b_k\\,\\big(Z_{t-1} - Z_{\\text{ref}}\\big)\\Big)",
-      "canal": "Las cuentas de pago digital van a M3 (+14 puntos de cuentas por ser elegible a Ingreso Solidario, peldaño 2, que es también la referencia del pulso g: el efecto se aplica una sola vez); la IA generativa, a M2 (26 % a 38 % de los empleos expuestos y 2 % a 5 % sustituibles, América Latina, peldaño 3, con rango duplicado de 20 % a 44 % y de 0,5 % a 6,5 %). Los drones armados son un flujo aparte (M1.33). Los efectos son de los receptores; M1 entrega la adopción.",
+      "canal": "Las cuentas de pago digital van a M3 (+14 puntos de cuentas por ser elegible a Ingreso Solidario, peldaño 2, que es también la referencia del pulso g: el efecto se aplica una sola vez); la IA generativa, a M2 (26 % a 38 % de los empleos expuestos y 2 % a 5 % sustituibles, América Latina, peldaño 3, con rango duplicado de 20 % a 44 % y de 0,5 % a 6,5 %). Los drones armados son un flujo aparte (M1.33). Los efectos son de los receptores; M1 entrega la adopción. Actualización del 8-dic (decisión 10): la IA y el gobierno digital van a la capacidad propia de M3, y los pagos inmediatos al costo de entregar transferencias (el mismo efecto del pulso $g$, aplicado una vez).",
       "clase": "exógeno (llegada); semiendógeno (adopción: depende del ingreso, la urbanización y la cobertura del año anterior)",
       "rezago": "Índice del techo y pulso de política (M3): año anterior. La adopción del año llega el mismo año.",
       "parametros": [
@@ -844,7 +897,7 @@
         "tecnologia.economia"
       ],
       "termino_latex": "w_{k,t} = \\min\\Big\\{1,\\ \\max\\Big\\{0,\\ \\frac{t - \\tau_k}{T_k}\\Big\\}\\Big\\}, \\qquad T_k \\ge 1; \\qquad r_t = r_{2010} + \\big(r_{\\text{hoy}} - r_{2010}\\big)\\,w_{\\text{café},t}\\ \\ \\text{con}\\ \\tau = 2010,\\ T = 14",
-      "canal": "M2 aplica el salto técnico (arroz: +0,79 log puntos de rendimiento en 1966-1974) a medida que avanza w, con la ventana T_k de M1 (M2 no usa una propia); las variedades resistentes r_t van a M2 (pérdida de café = 0,48 × (1 − r) en una epidemia de roya, que va como prueba de estrés); la exposición del empleo a la IA (26 % a 38 % de los empleos expuestos y 2 % a 5 % sustituibles, América Latina, peldaño 3, con rango duplicado) es de M2, con la llegada y la difusión que da M1. Las técnicas petroleras y la subasta de renovables no tienen término en M1: son eventos con fecha para M2.",
+      "canal": "M2 aplica el salto técnico (arroz: +0,79 log puntos de rendimiento en 1966-1974) a medida que avanza w, con la ventana T_k de M1 (M2 no usa una propia); las variedades resistentes r_t van a M2 (pérdida de café = 0,48 × (1 − r) en una epidemia de roya, que va como prueba de estrés); la exposición del empleo a la IA (26 % a 38 % de los empleos expuestos y 2 % a 5 % sustituibles, América Latina, peldaño 3, con rango duplicado) es de M2, con la llegada y la difusión que da M1. Las técnicas petroleras y la subasta de renovables no tienen término en M1: son eventos con fecha para M2. Actualización del 8-dic (decisión 10): la IA llega a M2 por tres ecuaciones (M2.3 desempleo, M2.4 productividad y M2.27 incidencia en los 20 grupos); las variedades adaptadas al clima (2030) entran por M1.21 y M2.11.",
       "clase": "exógeno (llegada); semiendógeno (adopción)",
       "rezago": "Adopción en 5 a 8 años y luego meseta.",
       "parametros": [
@@ -890,7 +943,7 @@
         "tecnologia.estado"
       ],
       "termino_latex": "\\theta_{\\ell,t} = \\theta^{0}_{\\ell} + \\sum_{j \\in \\mathcal{J}^{+}_{\\ell}} V_{j,t}\\,\\psi^{X}_{j}\\,\\Delta\\theta_{\\ell,j}(t)",
-      "canal": "Las obligaciones legales con plazo (factura electrónica por grupos desde el 15-jun-2020) entran por el registro de reglas con su calendario; M6 y M2 aplican el efecto (+5,5 % a +12 % de ventas declaradas, Perú, peldaño 3, con rango duplicado de 3,6 % a 16,6 %).",
+      "canal": "Las obligaciones legales con plazo (factura electrónica por grupos desde el 15-jun-2020) entran por el registro de reglas con su calendario; M6 y M2 aplican el efecto (+5,5 % a +12 % de ventas declaradas, Perú, peldaño 3, con rango duplicado de 3,6 % a 16,6 %). Actualización del 8-dic (decisión 10): los pagos inmediatos y el gobierno digital se declaran una sola vez, en M3 y M6.",
       "clase": "propio (la obligación); exógena la técnica",
       "rezago": "Primer año tras la obligación.",
       "parametros": [
@@ -914,7 +967,7 @@
         "tecnologia.territorio"
       ],
       "termino_latex": "\\ln y^{\\text{coca}}_t = \\ln y^{\\text{coca}}_{t-1} + g_y, \\qquad D^{\\text{dron}}_t = D^{\\text{dron}}_{2025}\\,e^{\\,g_d\\,\\min\\{t - 2025,\\ n_d\\}}",
-      "canal": "M4: producción de coca = área × rendimiento de la hoja; los drones armados entran a la letalidad de M4 (signo y magnitud sin estimar), y van también a M3 y M8.",
+      "canal": "M4: producción de coca = área × rendimiento de la hoja; los drones armados entran a la letalidad de M4 (signo y magnitud sin estimar), y van también a M3 y M8. Actualización del 8-dic (decisión 10): los drones llevan $\\iota_d$ (efecto de la IA, sin evidencia) y la cobertura efectiva incluye el internet satelital.",
       "clase": "semiendógeno",
       "rezago": "Mismo año.",
       "parametros": [
@@ -1222,7 +1275,7 @@
         "natural.territorio"
       ],
       "termino_latex": "\\Pr\\big(F_t = j \\mid F_{t-1} = i\\big) = \\Pi_{ij}, \\qquad i, j \\in \\{\\text{Niña},\\ \\text{neutral},\\ \\text{Niño}\\}, \\qquad O_t = \\begin{cases} O_{t-1} & F_t = F_{t-1} \\neq \\text{neutral} \\\\ \\text{un pico de } \\hat{\\mathcal{O}}_{F_t} & F_t \\neq F_{t-1},\\ F_t \\neq \\text{neutral} \\\\ 0 & F_t = \\text{neutral} \\end{cases}, \\qquad \\text{cat}_t = \\begin{cases} \\text{extremo} & \\lvert O_t \\rvert \\ge 2{,}25 \\\\ \\text{fuerte} & 1{,}5 \\le \\lvert O_t \\rvert < 2{,}25 \\\\ \\text{moderado} & 1{,}0 \\le \\lvert O_t \\rvert < 1{,}5 \\\\ \\text{débil} & 0{,}5 \\le \\lvert O_t \\rvert < 1{,}0 \\\\ \\text{neutral} & \\lvert O_t \\rvert < 0{,}5 \\end{cases}",
-      "canal": "M2: −0,5, −0,6 o −0,9 puntos de crecimiento con El Niño moderado, fuerte o extremo (proyecciones condicionales de Andrian y otros) e inflación de alimentos +7,3 puntos de 5 a 9 meses después de uno fuerte (M2 lee la categoría del año anterior); M4: firma por municipio (M1.10).",
+      "canal": "M2: −0,5, −0,6 o −0,9 puntos de crecimiento con El Niño moderado, fuerte o extremo (proyecciones condicionales de Andrian y otros) e inflación de alimentos +7,3 puntos de 5 a 9 meses después de uno fuerte (M2 lee la categoría del año anterior); M4: firma por municipio (M1.10). Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
       "clase": "exógeno",
       "rezago": "Crecimiento en el año del pico; alimentos de 5 a 9 meses.",
       "parametros": [
@@ -1275,7 +1328,7 @@
         "natural.economia"
       ],
       "termino_latex": "N_t \\sim \\text{Poisson}(\\lambda_D), \\qquad \\Delta_t = \\chi \\sum_{n=1}^{N_t} d_n, \\quad d_n \\sim \\hat{\\mathcal{D}}, \\qquad \\Delta^{\\text{men}}_t = \\chi\\,\\delta_{\\text{men}}",
-      "canal": "M2 (capital destruido) y M3 (reconstrucción de 0,54 veces el daño, de 0,32 a 1,46); también M4 y M8.",
+      "canal": "M2 (capital destruido) y M3 (reconstrucción de 0,54 veces el daño, de 0,32 a 1,46); también M4 y M8. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
       "clase": "exógeno",
       "rezago": "Inmediato; reconstrucción en 1 a 3 años.",
       "parametros": [
@@ -1320,7 +1373,7 @@
         "natural.estado"
       ],
       "termino_latex": "\\Pr\\big(\\text{regla nueva en } t + \\ell \\mid \\text{emergencia mayor}_t\\big) = p_{\\text{vent}}\\,f_{\\ell},\\ \\ \\ell = 0, \\ldots, 3",
-      "canal": "El registro de reglas (M1) suma la entidad o el fondo nuevo como evento, sin un Delta theta propio; M3 lo usa en la ejecución de la reconstrucción.",
+      "canal": "El registro de reglas (M1) suma la entidad o el fondo nuevo como evento, sin un Delta theta propio; M3 lo usa en la ejecución de la reconstrucción. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
       "clase": "exógeno (el evento); propio (la respuesta)",
       "rezago": "De 3 días (comité de 1979) a 3 años (Ley 46 de 1988): reparto f_l de 0 a 3 años.",
       "parametros": [
@@ -1349,7 +1402,7 @@
         "natural.territorio"
       ],
       "termino_latex": "n_{m,h,t} \\sim \\text{BinNeg}\\big(\\text{media } \\lambda_{m,h}\\; g_{h}(F_t)\\;\\zeta_{r(m),t},\\ \\text{dispersión } \\alpha_h\\big), \\qquad h \\in \\{\\text{inundación y movimiento en masa},\\ \\text{incendio}\\}",
-      "canal": "M4: emergencias por municipio y tipo según la fase de ENSO.",
+      "canal": "M4: emergencias por municipio y tipo según la fase de ENSO. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
       "clase": "exógeno",
       "rezago": "Mismo año.",
       "parametros": [
@@ -2068,7 +2121,7 @@
         "natural.ilegal"
       ],
       "termino_latex": "S^{\\text{nat}}_t = \\big(F_t,\\ O_t,\\ \\text{cat}_t,\\ N_t,\\ \\Delta_t,\\ n_{m,h,t}\\big)",
-      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M4 (`datos/matriz_choques.json`).",
+      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M4 (`datos/matriz_choques.json`). Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
       "clase": "exógeno",
       "rezago": "Mismo año.",
       "parametros": [],
@@ -2085,7 +2138,7 @@
         "natural.tierra"
       ],
       "termino_latex": "S^{\\text{nat}}_t = \\big(F_t,\\ O_t,\\ \\text{cat}_t,\\ N_t,\\ \\Delta_t,\\ n_{m,h,t}\\big)",
-      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M4 (`datos/matriz_choques.json`).",
+      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M4 (`datos/matriz_choques.json`). Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
       "clase": "exógeno",
       "rezago": "Mismo año; el despojo histórico tomó años.",
       "parametros": [],
@@ -2102,7 +2155,7 @@
         "natural.politica"
       ],
       "termino_latex": "S^{\\text{nat}}_t = \\big(F_t,\\ O_t,\\ \\text{cat}_t,\\ N_t,\\ \\Delta_t,\\ n_{m,h,t}\\big)",
-      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M5 (`datos/matriz_choques.json`).",
+      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M5 (`datos/matriz_choques.json`). Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
       "clase": "exógeno",
       "rezago": "Días a meses.",
       "parametros": [],
@@ -2119,7 +2172,7 @@
         "natural.sociedad"
       ],
       "termino_latex": "S^{\\text{nat}}_t = \\big(F_t,\\ O_t,\\ \\text{cat}_t,\\ N_t,\\ \\Delta_t,\\ n_{m,h,t}\\big)",
-      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M7, M8 (`datos/matriz_choques.json`).",
+      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M7, M8 (`datos/matriz_choques.json`). Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
       "clase": "exógeno",
       "rezago": "Mismo año.",
       "parametros": [],
@@ -2136,7 +2189,7 @@
         "natural.alianzas"
       ],
       "termino_latex": "S^{\\text{nat}}_t = \\big(F_t,\\ O_t,\\ \\text{cat}_t,\\ N_t,\\ \\Delta_t,\\ n_{m,h,t}\\big)",
-      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M8 (`datos/matriz_choques.json`).",
+      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M8 (`datos/matriz_choques.json`). Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
       "clase": "exógeno",
       "rezago": "Meses.",
       "parametros": [],
@@ -2408,7 +2461,7 @@
         "natural.opinion"
       ],
       "termino_latex": "S^{\\text{nat}}_t = \\big(F_t,\\ O_t,\\ \\text{cat}_t,\\ N_t,\\ \\Delta_t,\\ n_{m,h,t}\\big)",
-      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M6, M7 (`datos/matriz_choques.json`).",
+      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M6, M7 (`datos/matriz_choques.json`). Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
       "clase": "exógeno",
       "rezago": "Rondas de 2011 a 2014 (0 a 3 años después de la emergencia).",
       "parametros": [],
@@ -2425,7 +2478,7 @@
         "natural.religion"
       ],
       "termino_latex": "S^{\\text{nat}}_t = \\big(F_t,\\ O_t,\\ \\text{cat}_t,\\ N_t,\\ \\Delta_t,\\ n_{m,h,t}\\big)",
-      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M7, M8 (`datos/matriz_choques.json`).",
+      "canal": "M1 produce, el receptor aplica: M1 entrega fase, pico y categoría de ENSO; desastres $N_t$ y $\\Delta_t$; emergencias $n_{m,h,t}$; damnificados; el canal y su efecto son de M7, M8 (`datos/matriz_choques.json`). Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
       "clase": "exógeno",
       "rezago": "Rondas de 2011 a 2017.",
       "parametros": [],
@@ -2564,6 +2617,13 @@
       "tasa": "$\\psi_V$ = 1/2",
       "como_se_usa": "Cierre y pulso migratorio en el mismo año",
       "llega_a": "M2, M4, M7"
+    },
+    {
+      "choque": "La Niña extrema con daño estacional",
+      "casos": "1 (2010-2011)",
+      "tasa": "0,018 (0,0004 a 0,098)",
+      "como_se_usa": "Daño de 2 % del PIB (11,2 billones de pesos de 2010-2011; CEPAL 2012 y DNP 2021, `bm-2023-ccdr-colombia`) repartido en el año, en una fecha elegida y con un pico de La Niña de 1,0 °C o más; fue una temporada de lluvias y no un evento súbito, así que no pasa por el generador de M1.9",
+      "llega_a": "M2, M3, M4"
     }
   ],
   "parametros_nota": "«Neutro» es el valor que apaga el mecanismo; se usa solo para la huella y la prueba de neutralidad (regla 5). En las persistencias $\\phi$, el neutro 1 apaga el mecanismo solo junto con la sorpresa en 0 (con $\\phi = 1$ y sorpresa positiva queda una caminata sin nivel al que volver); en los parámetros del zoom, el neutro es el valor que reproduce a Steven, no el que apaga. Donde dice «sin evidencia», el valor no se inventa: el parámetro lleva un intervalo por construcción, dicho así en la fuente, que en `datos/motores/M1.json` tiene los campos `sin_evidencia`, `intervalo` y `ancho_de`, y nunca entra como cero; donde dice «sin cifra», el canal queda como exploración hasta medirlo. Roles: los de `docs/CHOQUES-MOTOR.md` §6.1 (ancla, calibración, validación, entrada, estimado, supuesto). Ninguno es libre.",
@@ -3219,14 +3279,14 @@
     },
     {
       "simbolo": "chi",
-      "latex": "\\chi",
-      "que": "Multiplicador de la pérdida anual esperada por cambio climático",
+      "latex": "\\chi_T",
+      "que": "Multiplicador de la pérdida anual esperada por cambio climático al llegar al año de referencia $T_{\\text{ref}}$, $\\chi_T$ (M1.37); 1 es el proceso estacionario de 1970-2026",
       "neutro": 1,
       "bajo": 1.08,
       "central": null,
       "alto": 1.39,
       "unidad": "razón",
-      "fuente": "`bm-2022-nota-riesgo-desastres`, p. 2: estimación del Gobierno de Colombia de 2021, citada (+8 % a +39 %); la fuente no da central, horizonte ni si cambia la frecuencia o la severidad. La base usa χ = 1 y la variante recorre 1,08 a 1,39",
+      "fuente": "`bm-2022-nota-riesgo-desastres`, p. 6: estimación del Gobierno de Colombia de 2021 (E2050), citada por el Banco Mundial, de +8 % a +39 % en la pérdida anual promedio; la fuente no da central, horizonte ni si cambia la frecuencia o la severidad. Contraste del CCDR de 2023 (`bm-2023-ccdr-colombia`, p. 6, la misma estimación del Gobierno): USD 1.100 a 1.200 millones frente a USD 833 millones sin daño adicional, de +32 % a +44 %. Desde el 8-dic la base de los escenarios lleva la senda $\\chi_t$ (M1.37) y la versión con $\\chi_T = 1$ es el neutro y la sensibilidad",
       "peldano": 4,
       "rol": "supuesto",
       "sin_evidencia": false
@@ -3947,7 +4007,7 @@
       "central": null,
       "alto": null,
       "unidad": "año",
-      "fuente": "Celular 1994 (`tec-celular-llegada-1994`) e internet 1995 (`wdi-colombia-api`), con origen $t_0 = 1993$ en los ajustes de F17; drones armados 2019 (`tec-drones-armados-2018-2025`) e IA generativa 2024 (`tec-automatizacion-ia-2024`)",
+      "fuente": "Celular 1994 (`tec-celular-llegada-1994`) e internet 1995 (`wdi-colombia-api`), con origen $t_0 = 1993$ en los ajustes de F17; drones armados 2019 (`tec-drones-armados-2018-2025`) e IA generativa 2024 (`tec-automatizacion-ia-2024`); internet satelital febrero de 2023 (`mintic-satelital-2026`); pagos inmediatos 6-oct-2025 (`banrep-bre-b`); variedades adaptadas al clima 2030 (fecha de escenario)",
       "peldano": 1,
       "rol": "entrada",
       "sin_evidencia": false
@@ -4386,6 +4446,299 @@
       "peldano": 1,
       "rol": "entrada",
       "sin_evidencia": false
+    },
+    {
+      "simbolo": "varpi_O",
+      "latex": "\\varpi_O",
+      "que": "Corrimiento del pico de ENSO por década desde 2026, en las dos fases (M1.8)",
+      "neutro": 0,
+      "bajo": 0,
+      "central": null,
+      "alto": 0.3,
+      "unidad": "°C por década",
+      "fuente": "Supuesto de escenario por la decisión 11 de Edwin («con más daño: se acrecienta el cambio climático»): el signo lo fija esa decisión, no la regla M0.6 ni un estudio (revisión del 9-dic). Sin evidencia; ancho: el techo es el límite superior del IC de 95 % de la pendiente de los picos de El Niño de 1970-2026, +0,087 °C por década (e.e. 0,099, n = 17; sin 2026, +0,017 con e.e. 0,100, n = 16), cálculo de este trabajo con `ENSO_EPISODIOS` (`noaa-oni-enso`): la historia no la distingue de cero. El IPCC (AR6, cap. 4, vía `noaa-climate-gov-enso-ipcc`) no halla consenso sobre un cambio de la amplitud de la temperatura del mar de ENSO (confianza media) pero espera, como muy probable, más variabilidad de la lluvia; Cai y otros (2014; `cai-2014-extreme-el-nino`) hallan que los El Niño extremos se duplican con el calentamiento en modelos CMIP3 y CMIP5 (otra escala: da la dirección, no la magnitud). Con el techo, la fracción de episodios extremos pasa de 12 % a 21 % (cálculo de este trabajo)",
+      "peldano": 5,
+      "rol": "supuesto",
+      "sin_evidencia": true,
+      "intervalo": [
+        0,
+        0.3
+      ],
+      "ancho_de": "el límite superior del IC de 95 % de la pendiente observada de los picos de El Niño, 1970-2026"
+    },
+    {
+      "simbolo": "T_ref",
+      "latex": "T_{\\text{ref}}",
+      "que": "Año al que se refiere el multiplicador $\\chi_T$ de la pérdida esperada (M1.37)",
+      "neutro": null,
+      "bajo": 2040,
+      "central": null,
+      "alto": 2050,
+      "unidad": "año",
+      "fuente": "Sin evidencia; la nota del Banco Mundial no da horizonte. 2050 es el de la estrategia que cita la cifra (E2050, Gobierno de Colombia 2021) y el del CCDR de 2023 (que da la misma estimación); 2040 pone todo el aumento dentro del horizonte de los escenarios (pregunta 1 de «Cambios del 8-dic») Neutro: inerte con $\\chi_T = 1$.",
+      "peldano": 5,
+      "rol": "supuesto",
+      "sin_evidencia": true,
+      "intervalo": [
+        2040,
+        2050
+      ],
+      "ancho_de": "las dos lecturas del horizonte: 2040 y 2050"
+    },
+    {
+      "simbolo": "theta_c",
+      "latex": "\\theta_c",
+      "que": "Forma de la senda climática: exponente del avance $\\mathcal{C}_t$ (1 es lineal; menor que 1, adelantada)",
+      "neutro": null,
+      "bajo": 0.5,
+      "central": null,
+      "alto": 1.5,
+      "unidad": "sin unidad",
+      "fuente": "Sin evidencia; ancho: de una senda adelantada (0,5, como si ya estuviera ocurriendo: los desastres hidrometeorológicos aumentan en frecuencia desde 1950, CCDR Figura 1.4) a una retrasada (1,5, daño convexo en el calentamiento); lineal por convención Neutro: inerte con $\\chi_T = 1$.",
+      "peldano": 5,
+      "rol": "supuesto",
+      "sin_evidencia": true,
+      "intervalo": [
+        0.5,
+        1.5
+      ],
+      "ancho_de": "de 0,5 a 1,5 por construcción"
+    },
+    {
+      "simbolo": "phi_f",
+      "latex": "\\phi_f",
+      "que": "Parte del aumento de la pérdida esperada que llega por la frecuencia de los eventos (el resto, por su severidad)",
+      "neutro": 0,
+      "bajo": 0,
+      "central": null,
+      "alto": 1,
+      "unidad": "fracción",
+      "fuente": "Sin evidencia; ancho: toda la escala (0 a 1), por definición. La fuente de $\\chi$ no dice si cambia la frecuencia o la severidad; 0 es la versión anterior (solo severidad). El IPCC da ambos cambios para la lluvia extrema (más frecuente y más intensa)",
+      "peldano": 5,
+      "rol": "supuesto",
+      "sin_evidencia": true,
+      "intervalo": [
+        0,
+        1
+      ],
+      "ancho_de": "toda la escala (0 a 1), por definición"
+    },
+    {
+      "simbolo": "alpha_k",
+      "latex": "\\alpha_k",
+      "que": "Caída con la distancia del peso con que una unidad copia a otra (F1; $w \\propto \\Omega (d + d_0)^{-\\alpha}$)",
+      "neutro": 0,
+      "bajo": 0,
+      "central": null,
+      "alto": 3,
+      "unidad": "sin unidad",
+      "fuente": "Sin evidencia; ancho: de contagio nacional ponderado por tamaño (0) a solo vecinos (3: con $d_0 = 100$ km, un departamento a 1.000 km pesa 0,6 % de uno a 100 km). Referencia de orden de magnitud, de otro objeto (derrames de tecnología entre países): Keller (2002), mitad a unos 1.200 km (800 a 1.900), que con $d_0 = 100$ km da $\\alpha$ de 0,30 a 0,43 (`keller-2002-aer-difusion-geografia`). Sin efecto en el agregado si las unidades son iguales",
+      "peldano": 5,
+      "rol": "supuesto",
+      "sin_evidencia": true,
+      "intervalo": [
+        0,
+        3
+      ],
+      "ancho_de": "de contagio nacional (0) a solo vecinos (3), por construcción"
+    },
+    {
+      "simbolo": "d_0",
+      "latex": "d_0",
+      "que": "Escala de distancia de F1 (evita pesos infinitos entre unidades pegadas)",
+      "neutro": null,
+      "bajo": 50,
+      "central": 100,
+      "alto": 200,
+      "unidad": "km",
+      "fuente": "Convención de cómputo: del orden de la distancia entre capitales vecinas Neutro: inerte con $\\varsigma_p = \\varsigma_Z = 0$ (unidades iguales).",
+      "peldano": 5,
+      "rol": "convención",
+      "sin_evidencia": false
+    },
+    {
+      "simbolo": "delta_k",
+      "latex": "\\delta_k",
+      "que": "Memoria larga de la adopción (F2): $\\delta_k = H_k - 1/2$, con $H_k$ el exponente de Hurst",
+      "neutro": 0,
+      "bajo": 0,
+      "central": null,
+      "alto": 0.4,
+      "unidad": "sin unidad",
+      "fuente": "Sin evidencia: no hay $H$ medido para la adopción de tecnologías en Colombia ni en un estudio leído aquí; ancho: $H$ de 0,5 a 0,9 por construcción ($\\delta$ de 0 a 0,4). Con $\\delta = 0$ (H = 1/2) es el Bass de hoy",
+      "peldano": 5,
+      "rol": "supuesto",
+      "sin_evidencia": true,
+      "intervalo": [
+        0,
+        0.4
+      ],
+      "ancho_de": "H de 0,5 a 0,9 por construcción"
+    },
+    {
+      "simbolo": "K",
+      "latex": "K",
+      "que": "Ventana de la memoria larga (F2), en años",
+      "neutro": null,
+      "bajo": 10,
+      "central": 30,
+      "alto": 30,
+      "unidad": "años",
+      "fuente": "Convención de cómputo: con 16 años de horizonte, 30 no trunca; 10 sí Neutro: inerte con $\\delta_k = \\delta_Z = 0$.",
+      "peldano": 5,
+      "rol": "convención",
+      "sin_evidencia": false
+    },
+    {
+      "simbolo": "varsigma_p",
+      "latex": "\\varsigma_p",
+      "que": "Sensibilidad de la innovación $p$ de cada unidad a su cobertura (F1: hace que las unidades difieran)",
+      "neutro": 0,
+      "bajo": 0,
+      "central": null,
+      "alto": 1,
+      "unidad": "log de $p$ por desviación estándar de cobertura",
+      "fuente": "Sin evidencia; ancho: de 0 (unidades iguales) a 1, del orden del logaritmo de la razón urbano-rural del uso de herramientas de IA en 2024, ln 2,5 = 0,92 (20,4 % frente a 8,1 %, `dane-entic-hogares-2024`; la desviación estándar de cobertura entre departamentos no está calculada)",
+      "peldano": 5,
+      "rol": "supuesto",
+      "sin_evidencia": true,
+      "intervalo": [
+        0,
+        1
+      ],
+      "ancho_de": "de 0 a 1, del orden de ln 2,5"
+    },
+    {
+      "simbolo": "varsigma_Z",
+      "latex": "\\varsigma_Z",
+      "que": "Peso del índice propio de cada unidad en su techo (0 es el índice nacional)",
+      "neutro": 0,
+      "bajo": 0,
+      "central": null,
+      "alto": 1,
+      "unidad": "fracción",
+      "fuente": "Sin evidencia; ancho: toda la escala (0 a 1), por definición (mezcla del índice nacional y del propio)",
+      "peldano": 5,
+      "rol": "supuesto",
+      "sin_evidencia": true,
+      "intervalo": [
+        0,
+        1
+      ],
+      "ancho_de": "toda la escala (0 a 1), por definición"
+    },
+    {
+      "simbolo": "delta_Z",
+      "latex": "\\delta_Z",
+      "que": "Memoria larga del índice del techo (F2, pesos de la inversa)",
+      "neutro": 0,
+      "bajo": 0,
+      "central": null,
+      "alto": 0.4,
+      "unidad": "sin unidad",
+      "fuente": "Sin evidencia; el mismo ancho de $\\delta_k$",
+      "peldano": 5,
+      "rol": "supuesto",
+      "sin_evidencia": true,
+      "intervalo": [
+        0,
+        0.4
+      ],
+      "ancho_de": "de 0 a 0,4 por construcción"
+    },
+    {
+      "simbolo": "iota_d",
+      "latex": "\\iota_d",
+      "que": "Efecto de la adopción de IA en el flujo de ataques con drones (M1.33)",
+      "neutro": 0,
+      "bajo": -1.7,
+      "central": null,
+      "alto": 1.7,
+      "unidad": "log de ataques por unidad de adopción",
+      "fuente": "Sin evidencia; ancho: el único crecimiento medido del flujo, de 61 a 333 ataques en 2024-2025 (`unmas-colombia-drones-2026`); el sentido no está medido. No afirma que un grupo concreto use IA",
+      "peldano": 5,
+      "rol": "supuesto",
+      "sin_evidencia": true,
+      "intervalo": [
+        -1.7,
+        1.7
+      ],
+      "ancho_de": "el único crecimiento medido, de 61 a 333 ataques en 2024-2025"
+    },
+    {
+      "simbolo": "x_k,i",
+      "latex": "x_{k,i,t}",
+      "que": "Base de cada unidad para los pesos de agregación y de F1 ($\\Omega$): empleo expuesto, adultos, hogares sin banda ancha fija o entidades",
+      "neutro": null,
+      "bajo": null,
+      "central": null,
+      "alto": null,
+      "unidad": "personas, hogares o entidades",
+      "fuente": "Por construir con la GEIH y la exposición ocupacional de `ilo-wb-wp121-genai-latam` (IA), el DANE (adultos y hogares) y M7 (población por departamento, año anterior). Con bases iguales no cambia nada Neutro: inerte con unidades iguales.",
+      "peldano": 1,
+      "rol": "entrada",
+      "sin_evidencia": false
+    },
+    {
+      "simbolo": "m_bar_nuevas",
+      "latex": "\\bar m_{\\text{pag}},\\ \\bar m_{\\text{sat}},\\ \\bar m_{\\text{gd}}",
+      "que": "Techo de los pagos inmediatos, el internet satelital y el gobierno digital",
+      "neutro": null,
+      "bajo": 0,
+      "central": null,
+      "alto": 1,
+      "unidad": "fracción",
+      "fuente": "Sin evidencia; ancho: toda la escala (0 a 1), por construcción (sin series de uso) Neutro: inerte mientras la tecnología no llegue ($U = 0$).",
+      "peldano": 5,
+      "rol": "supuesto",
+      "sin_evidencia": true,
+      "intervalo": [
+        0,
+        1
+      ],
+      "ancho_de": "toda la escala (0 a 1), por construcción"
+    },
+    {
+      "simbolo": "U_ENTIC",
+      "latex": "U^{\\text{IA,pers}}_{2024}",
+      "que": "Uso de herramientas de IA por las personas de 5 años y más que usaron internet, 2024",
+      "neutro": null,
+      "bajo": 0.081,
+      "central": 0.18,
+      "alto": 0.204,
+      "unidad": "fracción",
+      "fuente": "`dane-entic-hogares-2024` (boletín técnico del 1-ago-2025): 18,0 % en el total, 20,4 % en cabeceras y 8,1 % en centros poblados y rural disperso; 19,7 % de los hombres y 16,5 % de las mujeres (leído en un resumen de búsqueda). No separa la IA generativa y no es adopción laboral: da el orden de magnitud de $p$ de la IA y la razón urbano-rural, no $U_0$ Es un dato: no tiene neutro.",
+      "peldano": 1,
+      "rol": "entrada",
+      "sin_evidencia": false
+    },
+    {
+      "simbolo": "n_BreB",
+      "latex": "n^{\\text{Bre-B}}",
+      "que": "Usuarios registrados de pagos inmediatos (cifra de una página sin fecha, después de los seis meses)",
+      "neutro": null,
+      "bajo": null,
+      "central": 36,
+      "alto": null,
+      "unidad": "millones de usuarios",
+      "fuente": "`banrep-bre-b`: más de 36 millones de usuarios registrados (página sin fecha) y, en el primer aniversario del 6-oct-2025, más de 116 millones de llaves; a los seis meses, 34 millones de usuarios y 103 millones de llaves. Mide registro, no uso: el uso es lo que simula M1 Es un dato: no tiene neutro.",
+      "peldano": 1,
+      "rol": "entrada",
+      "sin_evidencia": false
+    },
+    {
+      "simbolo": "hog_int",
+      "latex": "h^{\\text{int}}_{2024}",
+      "que": "Hogares con internet, cabeceras y centros poblados y rural disperso, 2024",
+      "neutro": null,
+      "bajo": 0.419,
+      "central": null,
+      "alto": 0.725,
+      "unidad": "fracción de los hogares",
+      "fuente": "`dane-ecv-2024` (comunicado de la ECV 2024): 72,5 % en cabeceras y 41,9 % en centros poblados y rural disperso; en 2025, 56,9 % en el rural según MinTIC (no verificado en el original). Ancla del arranque del internet satelital (la brecha que cierra) Es un dato: no tiene neutro.",
+      "peldano": 1,
+      "rol": "entrada",
+      "sin_evidencia": false
     }
   ],
   "entradas": [
@@ -4454,6 +4807,18 @@
       "unidad": "—",
       "de": "M0",
       "cuando": "Fuera del paso"
+    },
+    {
+      "variable": "PIB por habitante por departamento, $\\ln y_{i,t-1}$",
+      "unidad": "log de pesos constantes",
+      "de": "M2",
+      "cuando": "Año anterior (techo por departamento de M1.20; solo si $\\varsigma_Z > 0$)"
+    },
+    {
+      "variable": "Población en edad de trabajar y urbanización por departamento",
+      "unidad": "personas; fracción",
+      "de": "M7",
+      "cuando": "Año anterior (pesos $\\Omega$ de M1.19 y M1.38 y techo por departamento; la población es de M7)"
     }
   ],
   "salidas": [
@@ -4646,7 +5011,7 @@
       "cuando": "Mismo año"
     },
     {
-      "variable": "Llegada $\\tau_k$ y cobertura $\\text{cob}_{k,m,t}$ de cada tecnología",
+      "variable": "Llegada $\\tau_k$ y cobertura $\\text{cob}_{k,m,t}$ de cada tecnología, con la cobertura efectiva $\\text{cob}^{\\text{ef}}_{m,t}$ (internet satelital incluido)",
       "unidad": "año; % de centros poblados",
       "a": [
         "M4",
@@ -4656,12 +5021,17 @@
       "cuando": "Mismo año"
     },
     {
-      "variable": "Adopción de las tecnologías de M1, $U_{k,t}$ (cuentas de pago digital, IA), y variedades resistentes $r_t$",
+      "variable": "Adopción de las tecnologías de M1, $U_{k,t}$ y $U_{k,i,t}$ (IA generativa, pagos digitales e inmediatos, internet satelital y gobierno digital), y variedades resistentes y adaptadas $r_t$, $w_{k,t}$",
       "unidad": "fracción",
       "a": [
         "M2",
         "M3",
-        "M8"
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M11 (nuevo)"
       ],
       "cuando": "Mismo año"
     },
@@ -4672,6 +5042,14 @@
         "M3",
         "M4",
         "M8"
+      ],
+      "cuando": "Mismo año"
+    },
+    {
+      "variable": "Senda climática $\\chi_t$, $\\xi_t$, $s_t$ y corrimiento $\\varpi_O$ (informativos: ya están dentro de $\\Delta_t$, $N_t$, $n_{m,h,t}$ y $\\text{cat}_t$)",
+      "unidad": "razón; °C por década",
+      "a": [
+        "M10"
       ],
       "cuando": "Mismo año"
     },
@@ -4895,6 +5273,16 @@
       "patron": "Estimación (no es calibración: M1 no ajusta parámetros a patrones): Llegada y cobertura de cada tecnología; adopción de las que lleva M1",
       "serie": "`wdi-colombia-api`, `mintic-cobertura-movil-centro-poblado-2015-2023`, `worldbank-findex-colombia`, `unmas-colombia-drones-2026`",
       "periodo": "1994-2025 (la cobertura municipal, 2015-2023)"
+    },
+    {
+      "patron": "Pendiente de los picos de episodios de ENSO (corrimiento $\\varpi_O$: solo su techo)",
+      "serie": "`noaa-oni-enso`, `ENSO_EPISODIOS`",
+      "periodo": "1970-2026"
+    },
+    {
+      "patron": "Uso de herramientas de IA por personas (orden de magnitud de $p$ de la IA; razón urbano-rural de $\\varsigma_p$)",
+      "serie": "`dane-entic-hogares-2024`",
+      "periodo": "2024"
     }
   ],
   "validacion": [
@@ -5002,11 +5390,25 @@
       "periodo": "—",
       "criterio": "Se rechaza si la suma de los términos no iguala el Δ total",
       "resultado_previo": "Identidad"
+    },
+    {
+      "patron": "Bass en red con memoria frente al Bass nacional de hoy",
+      "serie": "`mintic-cobertura-movil-centro-poblado-2015-2023` (municipal) y ECV y ENTIC del DANE (departamental)",
+      "periodo": "Estimar 2015-2020; probar 2021-2023",
+      "criterio": "Se rechaza si el error absoluto medio por departamento no baja frente al Bass nacional (con los parámetros efectivos contados), o $\\alpha_k$, $\\delta_k$ o $\\varsigma$ no se identifican",
+      "resultado_previo": "Por correr: faltan los datos municipales de MinTIC y los departamentales; mientras tanto la versión de hoy es el central y las fractales, sensibilidad (peldaño 5)"
+    },
+    {
+      "patron": "Senda climática: que el neutro devuelva lo de hoy y que la pendiente de los picos de ENSO no se tome por medida",
+      "serie": "`noaa-oni-enso`; M1.8 a M1.10 con $\\chi_T = 1$ y $\\varpi_O = 0$",
+      "periodo": "1970-2026",
+      "criterio": "Se rechaza si con el neutro el sorteo de M1.8 a M1.10 cambia frente a la versión de 1970-2026, o el IC de la pendiente observada de los picos no incluye el techo de $\\varpi_O$",
+      "resultado_previo": "Pendiente de los picos de El Niño: +0,087 °C por década (e.e. 0,099) con 2026 y +0,017 (0,100) sin 2026: incluye 0 y el techo de 0,30 es su límite superior. El neutro: por correr con el código"
     }
   ],
   "patrones_que_usan_m1": "(no son de M1, pero dependen de él): el 2 (caídas del PIB de 1999 y 2020), el 5 (deuda), el 18 (precios por exposición en M4), el 19 (coca, con el rendimiento de la hoja) y los reservados 6 (calificaciones) y 24 (ayuda de EE. UU.).",
   "rechazo": "que la huella cambie (no se conecta al zoom); que el registro no reproduzca las trayectorias legales (la regla se corrige antes de usarla); que el SEIR dé compartimentos negativos en alguna esquina; que dos o más de los cuatro precios fallen la cobertura también con el remuestreo por regímenes (entonces M1 deja de dar escenarios de precios con probabilidades y solo da trayectorias de estrés con fecha). La adopción de las tecnologías que lleva M1 no se puede probar con los datos de hoy: va como trayectoria de escenario, marcada, y no como cifra.",
-  "neutro": "Tres neutros. (1) Neutro hacia el zoom (el que pide la arquitectura). El enganche 2 de `src/model.js` en neutro deja correr el `exogenous` de Steven (M1.30): $\\phi_{c,q} = 0{,}93$, $\\sigma_{c,q} = 0{,}06$, $\\phi_{r,q} = 0{,}92$, $\\sigma_{r,q} = 0{,}0025$ y $\\bar r_f = 0{,}04$. M1 no le escribe nada al zoom y `node tools/regresion.js` debe dar idéntico. Reproduce el modelo de Steven. (2) Modo histórico (forzado). M1 pasa las series observadas (M1.1). Reproduce la historia de los choques, sin error de modelo: es la línea base de historia + Δ. (3) Choques apagados. Sorpresas en 0 junto con $\\phi_k = 1$ y $g_{\\text{oro}} = 0$ (precios, tasas, inflación de EE. UU. y MUV congelados en su valor del año de arranque; van juntos porque con $\\phi = 1$ y sorpresas queda una caminata), $G = 0$, ENSO siempre neutral ($O = 0$), $N = 0$ y $\\chi = 1$, $Q = 0$, $F^{V} = 0$, ayuda congelada ($\\varepsilon_A = 0$ y $D = 0$), $K = 0$, ninguna tecnología nueva llega y las que ya están quedan congeladas en su adopción del año de arranque ($p = q = 0$ con $U_k(t_0)$ fijo), $g_y = 0$, drones constantes, sin eventos de ideas y con las reglas congeladas en las del año de arranque. No reproduce ni la historia ni a Steven: es un mundo sin choques ni cambios de reglas, que sirve como $f_0$ de la separación de factores y para la prueba de neutralidad de los demás motores. Los parámetros sin evidencia ($\\kappa^{W}_A$, $\\kappa^{\\neg W}_A$, $\\eta_D$, $b_k$, $\\beta_g$, $g_h$, $\\theta_D$, $\\vartheta$, $\\delta_V$, $p_{\\text{ola}}$) van en su neutro solo en la huella y en esta prueba; en las respuestas entran con su intervalo.",
+  "neutro": "Tres neutros. (1) Neutro hacia el zoom (el que pide la arquitectura). El enganche 2 de `src/model.js` en neutro deja correr el `exogenous` de Steven (M1.30): $\\phi_{c,q} = 0{,}93$, $\\sigma_{c,q} = 0{,}06$, $\\phi_{r,q} = 0{,}92$, $\\sigma_{r,q} = 0{,}0025$ y $\\bar r_f = 0{,}04$. M1 no le escribe nada al zoom y `node tools/regresion.js` debe dar idéntico. Reproduce el modelo de Steven. (2) Modo histórico (forzado). M1 pasa las series observadas (M1.1). Reproduce la historia de los choques, sin error de modelo: es la línea base de historia + Δ. (3) Choques apagados. Sorpresas en 0 junto con $\\phi_k = 1$ y $g_{\\text{oro}} = 0$ (precios, tasas, inflación de EE. UU. y MUV congelados en su valor del año de arranque; van juntos porque con $\\phi = 1$ y sorpresas queda una caminata), $G = 0$, ENSO siempre neutral ($O = 0$), $N = 0$ y $\\chi = 1$, $Q = 0$, $F^{V} = 0$, ayuda congelada ($\\varepsilon_A = 0$ y $D = 0$), $K = 0$, ninguna tecnología nueva llega y las que ya están quedan congeladas en su adopción del año de arranque ($p = q = 0$ con $U_k(t_0)$ fijo), $g_y = 0$, drones constantes, sin eventos de ideas y con las reglas congeladas en las del año de arranque. No reproduce ni la historia ni a Steven: es un mundo sin choques ni cambios de reglas, que sirve como $f_0$ de la separación de factores y para la prueba de neutralidad de los demás motores. Los parámetros sin evidencia ($\\kappa^{W}_A$, $\\kappa^{\\neg W}_A$, $\\eta_D$, $b_k$, $\\beta_g$, $g_h$, $\\theta_D$, $\\vartheta$, $\\delta_V$, $p_{\\text{ola}}$) van en su neutro solo en la huella y en esta prueba; en las respuestas entran con su intervalo. (4) Neutro de los mecanismos del 8-dic. Con $\\chi_T = 1$, $\\varpi_O = 0$, $\\iota_d = 0$, $U^{\\text{sat}} = 0$, $\\delta_k = \\delta_Z = 0$ y $\\varsigma_p = \\varsigma_Z = 0$ (con cualquier $\\alpha_k$) M1.7 a M1.10, M1.19, M1.20, M1.33 y la cobertura son las de hoy: el proceso estacionario de 1970-2026 y el Bass nacional. Es también la versión que se publica al lado de la senda climática y de la red con memoria, como sensibilidad.",
   "artificios": [
     {
       "nombre": "Mínimos cuadrados cerrados para los AR(1) (precios, tasas, inflación de EE. UU., ayuda), con bootstrap por bloques conjunto de $\\phi$ y $\\mu$",
@@ -5093,7 +5495,7 @@
     "El AR(1) de Steven es tres veces más tranquilo que lo observado. Su precio de la minería cambia con una desviación de 0,09 por año (en promedios anuales, simulado aquí) frente a 0,27 a 0,33 en el café y el petróleo, y su tasa mundial con 0,45 puntos por año frente a 1,3 a 1,8. La deriva del zoom (36 % de default a 40 trimestres) está medida con ese AR(1): si en las pruebas de estrés hacia adelante se le dan los procesos de M1, la deriva cambia y hay que volver a medirla. Además, el signo con que la tasa mundial sube el riesgo en el zoom (+10 en $z$) es el contrario al que se observa entre el Tesoro y el EMBI de Colombia (−61,7 puntos básicos por punto, `h7-bcrp-embig-colombia-diario-pd04715xd`).",
     "Muestras cortas y eventos raros. Las tasas de Poisson salen de 2 a 7 eventos; la pandemia y el éxodo, de uno; cada fila de la cadena de ENSO, de 15 a 21 años; y las tasas de desastres y de sismos son cotas inferiores (listas incompletas). Por eso los raros van como pruebas de estrés con fecha y no como probabilidades.",
     "La clasificación de ENSO cambia la cadena. Con la fase de octubre a diciembre (la del catálogo), neutral sigue a neutral 27 % de las veces; con la regla de «6 de 12 trimestres en un episodio» (`ENSO_FASE_ANUAL` de `datos/choques_exogenos.json`), 64 %. Ahora fase, pico y efecto usan la misma variable (el episodio activo en octubre-diciembre, M1.8), pero el efecto de Andrian y otros es por episodio y M2 lo aplica por año: hay que fijar en `datos/patrones.json` qué año recibe el efecto de un episodio que cruza dos años.",
-    "Sin tendencia climática. El Niño de 2026 (+2,73 °C) ya superó todo lo observado desde 1950, y la única cifra de cambio climático del catálogo (+8 % a +39 % en la pérdida anual esperada) no dice su horizonte ni si cambia la frecuencia o la severidad. La base es estacionaria; el multiplicador va como variante (ver la pregunta 2).",
+    "Tendencia climática sin horizonte ni reparto. El Niño de 2026 (+2,73 °C) ya superó todo lo observado desde 1950, y la única cifra de cambio climático del catálogo (+8 % a +39 % en la pérdida anual esperada) no dice su horizonte ni si cambia la frecuencia o la severidad. Desde el 8-dic (decisión 11) los escenarios llevan una senda creciente (M1.37) y la versión estacionaria de 1970-2026 queda como neutro y como sensibilidad; pero la magnitud de 2027-2040 depende de una lectura del horizonte (pregunta 1 de «Cambios del 8-dic») y la señal física de aquí a 2040 es pequeña frente a la de 2050 (M1.37).",
     "El daño no tiene función. La magnitud no predice el daño, y el daño sale de remuestrear los cuatro eventos de la clase con cifra; DesInventar, la base municipal, dio error al descargarla. Alternativa: pedirla a la UNGRD, a OSSO o a UNDRR y estimar la vulnerabilidad por municipio.",
     "El SEIR nacional homogéneo está mal identificado. El mes del pico depende de los infectados iniciales y de $R_0$ (de abril a noviembre de 2020, y sin epidemia con $R_0 = 1{,}4$); $\\kappa_{\\text{rig}}$ ya no es un parámetro aparte, sino que se deduce de 2020 en cada sorteo de $R_0$, así que 2020 no prueba nada; y la duración infecciosa sale de restar dos intervalos (2,4 días, con un mínimo de 1 por construcción). Como los canales económicos solo usan el rigor, el SEIR sirve para la carga sanitaria y las pruebas de estrés; en el modo histórico se usa la curva observada. Alternativa: un SEIR por departamento, acoplado por movilidad.",
     "El dengue no sigue un ciclo fijo. El ciclo de tres años explicaba 2010-2019 y fallaba en 2022; ahora va por renovación, con 4 de 6 años en riesgo. El vínculo con El Niño depende de qué ventana del ONI se use (r = 0,62 con septiembre a enero; coeficiente negativo con el promedio anual) y no se separa de la epidemia: queda sin evidencia y exploratorio.",
@@ -5106,7 +5508,12 @@
     "2026 sigue abierto. El Niño de 2026, el sismo de Chocó, la captura del gobernante de Venezuela y la descertificación de 2025-2026 son condiciones iniciales de los escenarios, no pruebas: ningún evento del año en curso valida nada, y las validaciones se cortan en 2025.",
     "El puente del FMI se acabó. La Línea de Crédito Flexible se canceló el 1-oct-2025: los escenarios arrancan sin financiamiento multilateral disponible, y una línea nueva es un escenario con fecha, no un dato.",
     "El comercio con un socio que se cierra sale de dos episodios. Con un piso de 150 millones de USD las dos caídas dan la misma tasa, pero piso y tasa salen de los mismos datos y no hay con qué probarlos; la reapertura y la recuperación (0,30 log por año) también salen de dos casos.",
-    "Ayuda y certificación con muestra mínima. La ayuda es muy irregular (sorpresa de 0,73 en log), la certificación tiene dos episodios y la exención de 1996 no está confirmada en un documento. Los costos de la descertificación con y sin exención no tienen cifra: van con su intervalo, y la parte antinarcótica, que la ley exime, queda fuera del recorte."
+    "Ayuda y certificación con muestra mínima. La ayuda es muy irregular (sorpresa de 0,73 en log), la certificación tiene dos episodios y la exención de 1996 no está confirmada en un documento. Los costos de la descertificación con y sin exención no tienen cifra: van con su intervalo, y la parte antinarcótica, que la ley exime, queda fuera del recorte.",
+    "La Niña de 2010-2011 no sale del generador. Dejó daños y pérdidas por 11,2 billones de pesos, cerca de 2 % del PIB (CEPAL 2012 y DNP 2021, vía `bm-2023-ccdr-colombia`, p. 6), y fue una temporada de lluvias de meses y no un evento súbito, que es lo que genera M1.9 (desastres de 250 muertos o más); el proceso solo produce pérdidas de fondo de 0,10 a 0,18 % del PIB por año. Con la senda climática es el primer evento que habría que generar: queda como prueba de estrés con fecha (tabla de pruebas de estrés) y como pregunta 3 de «Cambios del 8-dic».",
+    "La IA no arranca de cero. El 18,0 % de los usuarios de internet de 5 años y más usó herramientas de IA en 2024 (`dane-entic-hogares-2024`); M1.38 la arranca de 0 en los empleos expuestos porque no hay medida de uso laboral y las unidades no coinciden. La elección pesa más que cualquier otro parámetro: con los ocho pares $(p, q)$, arrancar de 0,18 en 2024 da 50 % a 93 % en 2030 (frente a 1,5 % a 9 %) y 92 % a 100 % en 2040 (cálculo de este trabajo, paso mensual). Es la pregunta 2 de «Cambios del 8-dic».",
+    "Los fractales no tienen medida en Colombia y la red mueve poco el agregado. $\\alpha_k$, $H_k$ y $\\varsigma$ entran como intervalo sin evidencia; la prueba con los datos municipales de MinTIC y departamentales del DANE (2015-2020 contra 2021-2023) está por correr y manda: si la versión con red y memoria no mejora fuera de muestra, queda como sensibilidad. Con 33 departamentos, la red cambia el orden de adopción más que su nivel nacional (0,363 a 0,376 frente a 0,371 en 2040). La memoria sí cambia el nivel: frena la difusión.",
+    "El multiplicador climático se aplica a toda la pérdida. La fuente da el aumento de la pérdida anual promedio del país; $\\chi_t$ se aplica a los sismos y a los eventos hidrometeorológicos por igual, aunque el cambio climático no mueve la sismicidad. Si solo crecieran las amenazas climáticas, el mismo aumento total se concentraría en ellas. Falta la composición de la pérdida anual esperada por amenaza (ERN, UNGRD o el Banco Mundial) para pasar de $\\chi_t$ a un multiplicador por amenaza.",
+    "Fuentes leídas en resumen. Las cifras de Bre-B, ECV 2024, ENTIC Hogares 2024, índice de gobierno digital, cultivos transgénicos y autogeneración vienen de páginas oficiales leídas a través de resúmenes de búsqueda o de prensa que las cita; el CCDR (Banco Mundial 2023), la hoja regional del IPCC y la nota de NOAA sobre ENSO se leyeron en el original. Antes de usar una cifra en una respuesta hay que abrir el original."
   ],
   "preguntas_para_edwin": [
     {
@@ -5117,7 +5524,8 @@
         "(b) Además, las que usted nombre (por ejemplo, pagos inmediatos o energía solar en los techos), cada una sin efecto medido y por tanto con intervalo ancho y la marca «sin evidencia».",
         "(c) Ninguna nueva: solo las tecnologías observadas hasta 2026."
       ],
-      "recomendacion": "(a), más una «tecnología genérica» de exploración para mostrar qué tan sensible es cada respuesta a una llegada que nadie ha medido."
+      "recomendacion": "(a), más una «tecnología genérica» de exploración para mostrar qué tan sensible es cada respuesta a una llegada que nadie ha medido.",
+      "respuesta_8dic": "Respuesta de Edwin (8-dic, decisión 10): «Las que propongas, con la IA como eje.» Cómo se aplica: la IA generativa queda como tecnología central con Bass en red y memoria, y se agregan cuatro más con canal claro (pagos inmediatos, internet satelital, gobierno e identidad digital, biotecnología y variedades adaptadas): M1.38."
     },
     {
       "pregunta": "¿Los escenarios hasta 2040 suponen que El Niño, La Niña y los desastres siguen como en 1970-2026, o con más daño por el cambio climático?",
@@ -5127,7 +5535,8 @@
         "(b) Multiplicar la pérdida esperada por 1,08 a 1,39 en todos los escenarios.",
         "(c) Las dos, lado a lado, en cada respuesta."
       ],
-      "recomendacion": "(c). La base estacionaria es la que tiene evidencia; el multiplicador es una cifra oficial pero sin horizonte, así que se muestra al lado y marcado, no mezclado."
+      "recomendacion": "(c). La base estacionaria es la que tiene evidencia; el multiplicador es una cifra oficial pero sin horizonte, así que se muestra al lado y marcado, no mezclado.",
+      "respuesta_8dic": "Respuesta de Edwin (8-dic, decisión 11): «Con más daño: el cambio climático se acrecienta.» Cómo se aplica: la pérdida esperada, la frecuencia de las emergencias y la intensidad de El Niño crecen con el tiempo en todos los escenarios (M1.8 a M1.10 y M1.37); la versión estacionaria queda como neutro y como sensibilidad."
     }
   ],
   "verificacion_nota": "El 5-dic tres verificadores revisaron este motor por separado: uno la matemática (las 30 ecuaciones y los 82 parámetros, con simulaciones), otro la evidencia (cada cifra contra el catálogo, la matriz, las fichas y las series) y otro los choques y el acople (la matriz de choques y las entradas y salidas de los demás motores). Sus cálculos con los datos del repositorio cuadraron; los problemas eran de forma, de uso de las fuentes y de acople. Se volvieron a calcular aquí, con `datos/choques_exogenos.json`, `datos/colombia_historico.json` y la tabla de H5, los números nuevos: las medias de los precios, la deriva del oro, la inflación de EE. UU., el MUV, las pendientes del Tesoro, el recentrado de las piscinas, el residuo de los términos de intercambio, la ayuda en USD de 2025, la coca de referencia, el dengue, el comercio con piso, el reparto del daño y la simulación de la pregunta 2, los intervalos exactos y las bandas de Bass. Lo que pide cambiar otros archivos (la matriz de choques, `docs/CHOQUES-MOTOR.md`, las especificaciones de M2, M5 y M6, y el diagrama de motores) queda anotado y no se tocó, porque esta tarea corrige solo los dos archivos de M1.",
@@ -5610,5 +6019,110 @@
       "Un solo reparto de los migrantes: el total por departamento es de M7 y M4 lo baja a municipio con el enclave fijo de M1."
     ],
     "detalle": "docs/ECUACIONES-MOTORES.md y datos/ecuaciones_motores.json"
+  },
+  "cartera_tecnologias_2027_2040": [
+    {
+      "tecnologia": "IA generativa (eje)",
+      "por_que_entra": "Tecnología de uso general con la llegada más reciente y la exposición medida en Colombia; mueve el empleo, la productividad, el Estado, la guerra, la opinión y el crédito.",
+      "datos": "Exposición de 26 % a 38 % del empleo en América Latina, 2 % a 5 % sustituible del todo y 8 % a 14 % con potencial de aumento (OIT y Banco Mundial 2024, `ilo-wb-wp121-genai-latam`); en Colombia, 3,9 % del empleo urbano y 0,8 % del rural con alto potencial de automatización (5,5 % de las mujeres y 1,6 % de los hombres; Figura 12). Uso: el 18,0 % de los usuarios de internet de 5 años y más usó herramientas de IA en 2024 (20,4 % en cabeceras y 8,1 % en centros poblados y rural disperso; `dane-entic-hogares-2024`, boletín del 1-ago-2025, que no separa la IA generativa).",
+      "adopcion_en_m1": "Fracción de los empleos expuestos; $t_0$ = 2024, $U_0 = 0$ (el dato de uso es de personas, otra unidad: da el orden de magnitud de $p$ y la razón urbano-rural de 2,5 de $\\varsigma_p$); $\\bar m = 1$.",
+      "canal": "Por dueño, abajo.",
+      "peldano_del_canal": "3 (empleo, con rango duplicado); 5 (productividad, Estado, guerra, opinión, crédito)"
+    },
+    {
+      "tecnologia": "Pagos inmediatos (Bre-B)",
+      "por_que_entra": "El sistema de pagos inmediatos del Banco de la República cambia el costo de pagar, de entregar plata del Estado y de abrirle el crédito a quien no tiene historial.",
+      "datos": "Entró en operación el 6-oct-2025 (`banrep-bre-b`): 64,4 millones de operaciones entre el 6 y el 31 de octubre de 2025; a los seis meses, más de 670 millones de transacciones por más de 105 billones de pesos, más de 103 millones de llaves y 34 millones de usuarios registrados; en su primer aniversario, más de 116 millones de llaves, y más de 36 millones de usuarios registrados en una página del Banco sin fecha; 62 % de las operaciones, de menos de 50.000 pesos; 218 entidades en enero de 2026. Antes: cuentas de dinero móvil en 39,2 % de los adultos en 2024 (`worldbank-findex-colombia`).",
+      "adopcion_en_m1": "El acceso lo fijó la regulación (más de 36 millones de usuarios registrados, del orden de la población adulta, por confirmar con la de M7), así que el registro no sigue Bass (regla de `docs/CHOQUES-MOTOR.md` §3.1: no usar Bass cuando el ritmo lo fija la oferta regulada). Lo que M1 simula es el uso: fracción de los pagos minoristas hechos por pagos inmediatos; $t_0$ = oct-2025, $U_0 = 0$ (sin serie de uso); $\\bar m$ sin evidencia.",
+      "canal": "M3 (costo de entregar transferencias: +14 puntos de cuentas por ser elegible a Ingreso Solidario, `ipa-ingreso-solidario-2022`; el pulso $g$ de M1.19 es ese mismo efecto y se aplica una sola vez); M6 (evasión, sin cifra); M11 (inclusión y crédito: salida).",
+      "peldano_del_canal": "2 (M3); 5 (M6, M11)"
+    },
+    {
+      "tecnologia": "Internet satelital (órbita baja)",
+      "por_que_entra": "Cierra la brecha de conexión donde la red terrestre no llega; M1 ya entrega la cobertura a M4, M6 y M7.",
+      "datos": "Starlink inició servicio en Colombia en febrero de 2023 con permisos de MinTIC; en 2026 MinTIC tramita el primer «sandbox» regulatorio sectorial para soluciones satelitales (entre los proponentes, Starlink, Hughes y Comcel; `mintic-satelital-2026`). Hogares con internet en 2024: 72,5 % en cabeceras y 41,9 % en centros poblados y rural disperso (ECV 2024, `dane-ecv-2024`); 56,9 % en el rural en 2025 según MinTIC, que cita el comunicado de la ECV 2025 (no verificado en el original). No hay cifra de suscriptores satelitales.",
+      "adopcion_en_m1": "Fracción de los hogares sin banda ancha fija que se suscriben; $t_0$ = 2023, $U_0 = 0$, $\\bar m$ sin evidencia; entra a la cobertura efectiva (M1.39).",
+      "canal": "M7 (adopción); M5 (+4,6 % de probabilidad de protesta por +10 % de penetración de redes, Rusia); M6 (−6,3 puntos de confianza por cobertura 3G plena, otros países); M4 (efecto de la cobertura celular en la violencia, pregunta 14 de Edwin: se estima con 2015-2020 y se valida con 2021-2024). Pasar de cobertura móvil a internet satelital es un supuesto.",
+      "peldano_del_canal": "3 (M5, M6, con rango duplicado); 2 (M4, cuando se estime); 5 (el paso de móvil a satelital)"
+    },
+    {
+      "tecnologia": "Gobierno e identidad digital",
+      "por_que_entra": "La cédula digital, la Carpeta Ciudadana Digital y la interoperabilidad bajan el costo de cumplir y de que el Estado ejecute; es el camino por el que la IA llega a la capacidad estatal.",
+      "datos": "Índice de gobierno digital de la ONU: Colombia 0,752 y puesto 68 en 2024 (promedio mundial 0,638; participación electrónica, puesto 46; `un-desa-egov-2024`, leído en un resumen). La cédula digital no es obligatoria; no hay cifra pública de expedición en lo leído.",
+      "adopcion_en_m1": "Fracción de los trámites nacionales hechos en línea; sin serie ($U_0$ y $\\bar m$ sin evidencia); $t_0$ = 2024.",
+      "canal": "M3 (capacidad, su dueño; sin cifra); M6 (evasión: el efecto de la factura electrónica, +5,5 % a +12 % de ventas declaradas en Perú, ya está en M6.8 y no se suma aquí); M2 por M6.",
+      "peldano_del_canal": "5 (M3); 3 (M6, ya contado)"
+    },
+    {
+      "tecnologia": "Biotecnología y variedades adaptadas al clima",
+      "por_que_entra": "Es la respuesta técnica al clima de M1.37: variedades tolerantes al calor, la sequía o el encharcamiento.",
+      "datos": "Área con cultivos transgénicos: 154.677 ha en 2023 (ICA, vía Portafolio y Agronegocios; Meta, 61.338 ha); maíz transgénico de 131.000 a 164.000 ha en 2024-2025 (AgroBio, vía Contexto Ganadero; `ica-agrobio-transgenicos`). Variedades resistentes a la roya: de 35 % (2010) a 87 % (2024) del área cafetera (`wcr-colombia-cafe`).",
+      "adopcion_en_m1": "Salto técnico con meseta (M1.21): $w_{k,t}$ lineal en la ventana $T_k$ de 5 a 8 años; llegada de las variedades adaptadas en 2030, fecha de escenario.",
+      "canal": "M2 (PTF del agro por M2.11: salto $\\Delta_k$ análogo de 0,074 log, de 0,037 a 0,148). No mitiga el daño climático en M2: sin estudio, exploración.",
+      "peldano_del_canal": "3 (el salto); 5 (la mitigación del clima)"
+    }
+  ],
+  "canales_de_la_ia_por_dueno": [
+    "**M2: productividad, empleo y distribución entre los 20 grupos.** M1 entrega $F^{IA}_t$ (adopción en los empleos expuestos). M2 la traduce con la exposición de 26 % a 38 % del empleo y la sustitución de 2 % a 5 % (OIT y Banco Mundial 2024; otra región, así que rango duplicado: de 20 % a 44 % y de 0,5 % a 6,5 %): $\\sigma_{IA}\\,\\Delta F^{IA}$ al desempleo (M2.3), $\\theta_{IA}\\,\\Delta F^{IA}$ a la productividad (M2.4) y la incidencia por grupo (M2.27).",
+    "**M3: capacidad estatal y gobierno digital.** M1 entrega $U_{\\text{IA},i,t}$ y $U_{\\text{gd},i,t}$ por departamento; M3 pone el efecto en su capacidad propia. No hay efecto medido en Colombia: intervalo sin evidencia, que fija M3.",
+    "**M4: armados con drones e IA.** Por M1.33 ($\\iota_d$) y por la cobertura efectiva (M1.39); la cifra de ataques sigue siendo la del escenario de M10.",
+    "**M5, M6 y M7: desinformación y opinión.** M1 entrega $U_{\\text{IA},t}$; M7 lo vuelve capacidad de los medios y M5 y M6 aplican sus efectos (umbrales de protesta y confianza). Ninguno tiene un efecto medido de la IA (los medidos son los de las redes sociales, peldaño 3): sin ningún efecto medido de su clase el canal queda en exploración, sin cifra (regla 5.1 de `docs/CHOQUES-MOTOR.md`).",
+    "**M11: crédito y motor financiero.** M1 entrega $U_{\\text{IA},t}$ y $U_{\\text{pag},t}$ a M11 (cruce nuevo `tecnologia.financiero`, propuesto); su efecto lo diseña quien construye M11. Hasta que M11 exista la salida no se conecta a nada: es el neutro de hoy."
+  ],
+  "tecnologias_descartadas": "**Se consideraron y se dejaron fuera** (sin canal claro hacia un motor): energía solar distribuida (la autogeneración a pequeña escala suma unos 741 MW en 28.491 registros, según una nota de prensa sin fecha de corte, `energiaestrategica-agpe-sin-fecha`; ningún motor tiene precio de la energía, así que no tiene término; entra cuando M2 lo tenga), vehículos eléctricos, cadenas de bloques y robótica (la sustitución de empleo ya está en la IA). Los pagos inmediatos y el gobierno digital comparten el canal de M3 y del pulso $g$: se declara una sola vez.",
+  "cambios_8dic": {
+    "que_cambio": [
+      "**M1.37 (nueva), senda climática 2027-2040.** Multiplicador de la pérdida esperada $\\chi_t$ (+8 % a +39 % al llegar a $T_{\\text{ref}}$), repartido en frecuencia ($\\xi_t$) y severidad ($s_t$). Por qué: decisión 11 de Edwin, más daño con el tiempo. Evidencia: Gobierno de Colombia 2021 vía Banco Mundial 2022, CCDR 2023 (leído en el original), IPCC AR6 (hoja regional), DNP-BID-CEPAL 2014 y Banco de la República 2022.",
+      "**M1.8, intensidad de ENSO.** El pico sorteado se corre $\\varpi_O$ °C por década (techo 0,30, el límite superior del IC de la pendiente observada). M1.7 queda igual: el IPCC no halla consenso sobre las frecuencias de las fases. Decisión 11.",
+      "**M1.9 y M1.10.** $N_t \\sim \\text{Poisson}(\\lambda_D \\xi_t)$, daño por $s_t$, fondo de eventos menores por $\\chi_t$ y tasas municipales de emergencias por $\\xi_t$; con $\\chi_t = 1$ son las de hoy. Decisión 11.",
+      "**M1.38 (nueva), cartera de tecnologías 2027-2040.** La IA generativa como eje y cuatro más (pagos inmediatos Bre-B, internet satelital, gobierno e identidad digital, biotecnología y variedades adaptadas), cada una con sus datos, su unidad de adopción y su canal por dueño; la IA, con los canales de M2, M3, M4, M5-M7 y M11. Decisión 10.",
+      "**M1.39 (nueva), cobertura efectiva con internet satelital.** Suma a la cobertura terrestre la fracción de hogares sin banda ancha fija que se suscribe; neutro $U^{\\text{sat}} = 0$. Decisión 10.",
+      "**M1.19 y M1.20 pasan a Bass en red con memoria larga.** F1 (a quién se copia, entre 33 departamentos, con peso $\\Omega_j (d_{ij} + d_0)^{-\\alpha_k}$) y F2 (diferencia fraccional del impulso con $\\delta_k = H_k - 1/2$); el techo es por unidad, con índice mezclado ($\\varsigma_Z$) y memoria ($\\delta_Z$). Con $\\varsigma_p = \\varsigma_Z = \\delta_k = \\delta_Z = 0$ devuelven la ecuación de hoy. Pedido de copia de conductas con modelos fractales; $\\alpha_k$, $H_k$ y $\\varsigma$ entran como intervalo sin evidencia (peldaño 5).",
+      "**M1.33, drones.** Se agrega $\\iota_d (F^{IA}_t - F^{IA}_{2025})$ con neutro 0 e intervalo simétrico, sin afirmar que un grupo use IA. Decisión 10.",
+      "**Estado, parámetros, entradas y salidas, pruebas de estrés, calibración y validación.** 3 filas de estado nuevas y 2 reescritas ($U_{k,t}$ y $\\tau_k$); 17 parámetros nuevos y 2 reescritos ($\\chi$ y $\\tau_k$); 2 entradas y 3 salidas nuevas o reescritas; la prueba de estrés «La Niña extrema»; 2 filas de calibración y 2 de validación.",
+      "**Debilidades 8 y 22 a 26**; las preguntas 1 y 2 de «Preguntas para Edwin» llevan su respuesta; «Modo neutro» agrega el neutro de los mecanismos de este día.",
+      "**No se hizo:** A1 (peso aleatorio) y F3 (cascadas) no entran a M1 (el pedido de M1 era F1 y F2); las entradas de M1 se clasifican abajo para quien escriba A1 en forma canónica."
+    ],
+    "para_la_integracion": [
+      "**Variables nuevas, con M1 de dueño.** $U_{k,i,t}$ por departamento y $U_{k,t}$ agregada para $k$ = IA generativa, pagos inmediatos, internet satelital y gobierno digital (fracción; mismo año); $\\text{cob}^{\\text{ef}}_{m,t}$ (% de centros poblados; mismo año; reemplaza a la cobertura terrestre en lo que leen M4, M6 y M7); $\\mathcal{C}_t$, $\\chi_t$, $\\xi_t$ y $s_t$ (informativas, para la bitácora de M10; ya están dentro de $\\Delta_t$, $N_t$, $n_{m,h,t}$ y $\\text{cat}_t$); $w_{k,t}$ de las variedades adaptadas al clima (fracción; mismo año).",
+      "**Flechas nuevas y su momento.** M2 → M1: PIB por habitante por departamento $\\ln y_{i,t-1}$ (año anterior; solo si $\\varsigma_Z > 0$). M7 → M1: población en edad de trabajar y urbanización por departamento (año anterior; pesos $\\Omega$ y techo por departamento). M1 → M11: $U_{\\text{IA},t}$ y $U_{\\text{pag},t}$ (mismo año; cruce nuevo `tecnologia.financiero`, a agregar a `datos/matriz_choques.json`, con M11 como receptor). M1 → M3: $U_{\\text{IA},i,t}$, $U_{\\text{gd},i,t}$ y $U_{\\text{pag},i,t}$ por departamento (mismo año). M1 → M5, M6 y M7: $U_{\\text{IA},t}$ (mismo año; cruces ya existentes `tecnologia.politica`, `tecnologia.opinion` y `tecnologia.medios`; el efecto, sin cifra, lo pone cada dueño). M1 → M4: $\\text{cob}^{\\text{ef}}_{m,t}$ y $D^{\\text{dron}}_t$ (mismo año; ya existían, ahora con la IA y el satelital).",
+      "**Lo que M2, M3, M5-M7 y M11 tienen que escribir.** M2 ya lee $F^{IA}$ y escribió la incidencia por grupo (M2.27) y el canal de M11 con neutro 0; M3 pone el efecto de $U_{\\text{IA}}$ y $U_{\\text{gd}}$ en su capacidad propia (sin cifra); M5, M6 y M7 declaran $U_{\\text{IA}}$ como entrada y aplican su término con intervalo sin evidencia o sin cifra; M11 declara $U_{\\text{IA}}$ y $U_{\\text{pag}}$ como entradas.",
+      "**Fuentes nuevas para `datos/catalogo_fuentes.json`** (ids propuestos; no se editó el catálogo): `dane-entic-hogares-2024` (DANE, boletín técnico del 1-ago-2025, `https://www.dane.gov.co/files/operaciones/ENTIC/bol-ENTICHogares-2024.pdf`; leído en resumen); `dane-ecv-2024` (comunicado de la ECV 2024; leído en resumen); `banrep-bre-b` (Banco de la República, `https://www.banrep.gov.co/es/pagos-inmediatos`; leído en resumen); `mintic-satelital-2026` (sandbox regulatorio sectorial, `https://mintic.gov.co`; leído en resumen); `un-desa-egov-2024` (ONU DAES, Encuesta de Gobierno Electrónico 2024; leído en resumen); `ica-agrobio-transgenicos` (ICA y AgroBio vía Portafolio, Agronegocios y Contexto Ganadero); `energiaestrategica-agpe-sin-fecha` (nota de prensa; solo para la lista de lo descartado); `bm-2023-ccdr-colombia` (Banco Mundial, julio de 2023, `https://documents1.worldbank.org/curated/en/099072023124010841/pdf/P1781041ddec681e189c0147a01aebf1315573ff6d8d.pdf`; leído en el original); `ipcc-ar6-wg1-regional-csa` (IPCC AR6 GT I, hoja regional de Centro y Suramérica, `https://www.ipcc.ch/report/ar6/wg1/downloads/factsheets/IPCC_AR6_WGI_Regional_Fact_Sheet_Central_South_America.pdf`; leído en el original); `noaa-climate-gov-enso-ipcc` (NOAA, «ENSO and Climate Change: What does the new IPCC report say?», `https://www.climate.gov/news-features/blogs/enso/enso-and-climate-change-what-does-new-ipcc-report-say`; leído en el original); `cai-2014-extreme-el-nino` (Cai y otros, Nature Climate Change 4: 111-116; leído en resumen); `dnp-bid-cepal-2014-eiecc` (DNP, BID y CEPAL, «Impactos económicos del cambio climático en Colombia»; leído en resumen); `banrep-espe-102-2022` (Banco de la República, documento ESPE 102, blog del 30-nov-2022; leído en resumen); `keller-2002-aer-difusion-geografia` (Keller, American Economic Review 92(1): 120-142; leído en resumen).",
+      "**Matriz de choques.** Agregar el cruce `tecnologia.financiero` (M1 produce, M11 aplica). Los cruces `natural.*` no cambian de módulos, pero su estado pasa de estacionario a creciente en los escenarios (decisión 11); `docs/CHOQUES-MOTOR.md` §4.1 dice «tasas de 1970-2026» y habría que anotar la senda.",
+      "**A1 y las entradas de M1** (clasificación sugerida para quien escriba A1 en forma canónica; M1 no la aplica). Contables, con $\\sigma = 0$: población y urbanización de M7 (identidades de población), reformas y fallos de M5 y cláusula de escape de M2 (reglas). De conducta: hectáreas de coca $H_{t-1}$ de M4 hacia $\\eta_D$; $\\ln y_{t-1}$ de M2 y $u_{t-1}$ de M7 hacia el índice $Z$ del techo ($b_k$); el pulso de los programas que pagan en cuenta de M3 hacia $g_{k,t}$ ($\\beta_g$); la intensidad de la protesta $I_{t-1}$ de M5 hacia la ventana de reglas ($p_{\\text{ola}}$); el tipo de cambio real $e_{t-1}$ de M2 hacia el precio interno del café ($\\vartheta$).",
+      "**Comprobación de neutralidad.** Con $\\chi_T = 1$, $\\varpi_O = 0$, $\\delta_k = \\delta_Z = 0$, $\\varsigma_p = \\varsigma_Z = 0$, $\\iota_d = 0$ y $U^{\\text{sat}} = 0$ se devuelven M1.7 a M1.10, M1.19, M1.20, M1.33 y la cobertura de hoy; no se tocó `src/` y `node tools/regresion.js` da «Sin regresión». Cuando el motor se programe, la prueba de huella debe correr con el neutro de este día y no con la senda."
+    ],
+    "preguntas_para_edwin": [
+      {
+        "pregunta": "¿Cómo leemos el horizonte del aumento de +8 % a +39 % en la pérdida esperada?",
+        "ejemplo": "La nota del Banco Mundial no dice a qué año se refiere; la estrategia que la origina (E2050) y el CCDR de 2023 miran a 2050. Si es a 2050 y el aumento crece en línea recta desde 2026, la pérdida esperada de 2040 es 5 % a 23 % mayor (central, 14 %); si todo el aumento ya cayera en 2040, sería 8 % a 39 % mayor. En el ejemplo de los desastres grandes de 2027-2040, el daño directo acumulado esperado pasa de 1,61 % del PIB (sin clima) a 1,64 % (bajo), 1,73 % (central) o 2,05 % (alto).",
+        "opciones": [
+          "(a) 2050, en línea recta: central de +14 % en 2040.",
+          "(b) 2040: todo el aumento dentro del horizonte (+39 % en el extremo alto).",
+          "(c) Las dos, lado a lado: (a) como lectura principal y (b) como la banda alta."
+        ],
+        "recomendacion": "(c): la cifra no trae horizonte, así que cualquier lectura es un supuesto; mostrar las dos evita elegir por la fuente. Lo que no se puede es volver a la versión estacionaria como principal: ya la decidió usted."
+      },
+      {
+        "pregunta": "¿La IA generativa arranca de cero en 2024 o del uso que ya mide el DANE?",
+        "ejemplo": "El DANE midió en 2024 que el 18,0 % de los usuarios de internet de 5 años y más usó herramientas de IA (20,4 % en cabeceras y 8,1 % en el rural), pero eso es de personas y de cualquier herramienta, no de empleos expuestos. Con los ocho pares $(p, q)$ de Colombia, arrancando de 0 la adopción en los empleos expuestos va de 1,5 % a 9 % en 2030 y de 37 % a 96 % en 2040; arrancando de 0,18, de 50 % a 93 % en 2030 y de 92 % a 100 % en 2040. El resultado de M2 sobre empleo cambia por un factor de varios según la elección.",
+        "opciones": [
+          "(a) De 0 en 2024: lo que no se midió en trabajadores no se supone.",
+          "(b) De 0,18: el uso de personas como aproximación del laboral.",
+          "(c) Pedir al DANE un módulo de uso de IA en el trabajo (GEIH o ENTIC Empresas) y, mientras tanto, (a) como principal y (b) como sensibilidad."
+        ],
+        "recomendacion": "(c): la única medida es de otra unidad; arrancar de ella sin decirlo sería elegir el resultado."
+      },
+      {
+        "pregunta": "¿Agregamos «La Niña extrema» a las pruebas de estrés con fecha?",
+        "ejemplo": "La Niña de 2010-2011 dejó daños y pérdidas por 11,2 billones de pesos, cerca de 2 % del PIB, la mayor de las pérdidas hidrometeorológicas que lista el Banco Mundial (`bm-2022-nota-riesgo-desastres`, Figura 7); como fue una temporada de lluvias y no un evento súbito, el generador de M1 (desastres súbitos de 250 muertos o más) no la produce y la senda climática no la alcanzaría: en los escenarios solo habría pérdidas de fondo de 0,10 a 0,18 % del PIB por año.",
+        "opciones": [
+          "(a) Sí, como prueba de estrés con fecha que elige M10 (daño de 2 % del PIB repartido en el año), con y sin ella.",
+          "(b) Como proceso: cada La Niña con pico de 1,0 °C o más trae un daño estacional con probabilidad propia (hace falta la serie de emergencias por mes y fase de la UNGRD).",
+          "(c) No."
+        ],
+        "recomendacion": "(a) ya, y (b) cuando la UNGRD entregue la serie: con un solo caso no hay frecuencia útil (la regla de las pruebas de estrés)."
+      }
+    ]
   }
 }

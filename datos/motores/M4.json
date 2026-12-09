@@ -1,9 +1,9 @@
 {
  "id": "M4",
  "nombre": "Territorio: control y favorabilidad",
- "que_resuelve": "Responde Q8a: quién disputa el control de cada departamento (E1) o municipio (E3) y cómo lo mueven las tendencias y los choques, con mapas por subregión de la probabilidad de dominio estatal, disputa y dominio armado por tipo, y la favorabilidad de controlar de cada actor, que es lo que pidió Edwin. Aporta a Q2a (cuánto pesaron los precios, la ayuda de EE. UU., Venezuela, el clima y la tecnología en la violencia y la coca), a Q2b (los armados como grupo que presiona), a Q3 (cómo la capacidad estatal, que M3 calcula con su red de municipios, cambia el control) y a Q7 (una medida no es robusta si sube la violencia). Lo hace con una cadena oculta de tres estados de control, con el tipo de armado en la disputa y el dominio, cuyas transiciones dependen de la favorabilidad neta de cada armado frente al Estado; de los estados salen la violencia por responsable, la coca, el desplazamiento, la tierra abandonada, el recaudo local y los votos coaccionables. Calidad esperada: baja a media, porque no hay verdad externa del control.",
- "escala": "33 departamentos con 2 o 3 estados en E1; unos 1.100 municipios con los límites de 1993 en E3, solo si pasa el control de datos de la semana 4; salida pública por las 16 subregiones PDET y el resto; acople con las 6 regiones del zoom",
- "paso": "Anual. Es el séptimo del paso anual: lee lo que ese año ya calcularon M1, M7, M5, M8, M3 y M6, y corre antes de M2. Municipal desde 1993 (versión departamental desde 1970, decisión D6). Estima con 1993-2012 y valida con 2013-2024.",
+ "que_resuelve": "Responde Q8a: quién disputa el control de cada departamento (E1) o municipio (E3) y cómo lo mueven las tendencias y los choques, con mapas por municipio (decisión D7) de la probabilidad de dominio estatal, disputa y dominio armado por tipo, y la favorabilidad de controlar de cada actor, que es lo que pidió Edwin, con intervalo y calidad en cada cifra. Aporta a Q2a (cuánto pesaron los precios, la ayuda de EE. UU., Venezuela, el clima y la tecnología en la violencia y la coca), a Q2b (los armados como grupo que presiona), a Q3 (cómo la capacidad estatal, que M3 calcula con su red de municipios, cambia el control) y a Q7 (una medida no es robusta si sube la violencia). Lo hace con una cadena oculta de tres estados de control, con el tipo de armado en la disputa y el dominio, cuyas transiciones dependen de la favorabilidad neta de cada armado frente al Estado; de los estados salen la violencia por responsable, la coca, el desplazamiento, la tierra abandonada, el recaudo local y los votos coaccionables. Calidad esperada: baja a media, porque no hay verdad externa del control.",
+ "escala": "33 departamentos con 2 o 3 estados en E1; unos 1.100 municipios con los límites de 1993 en E3, solo si pasa el control de datos de la semana 4; salida pública por municipio (decisión D7, 8-dic), con intervalo y calidad en cada cifra (sección «Qué se publica del mapa municipal»); se agrega a las 16 subregiones PDET y el resto, a los departamentos y a las 6 regiones del zoom para comparar y acoplar",
+ "paso": "Anual. Es el séptimo del paso anual: lee lo que ese año ya calcularon M1, M7, M5, M8, M3 y M6, y corre antes de M2. Desde 1993, sin reconstruir 1970-1992 (decisión D6, 8-dic): antes de 1993 M4 no corre, y lo que otros motores le leen (homicidios, coca) es dato observado de M1, marcado «dato, no modelo». Estima con 1993-2012 y valida con 2013-2024.",
  "corregido": "Corregido el 5-dic-2026 con los hallazgos de tres verificaciones independientes (matemática; evidencia; choques y acople). La sección «Verificación», al final, dice qué se hizo con cada uno. Lo que cambió de fondo: la cadena estima solo la favorabilidad neta de cada armado frente al Estado, con su escala fija; cada choque entra por un solo canal; los arranques son los de la cadena de 7 estados; la salida de un armado quita masa antes de las transiciones; el contrafactual no da valores negativos; la red de capacidad la calcula M3; M4 da el precio de la coca en escenarios; y el contrato dice qué entradas no tienen productor.",
  "notacion": "Notación: i es la unidad (departamento en E1, municipio con los límites de 1993 en E3); t, el año; s ∈ {E, D, A} el estado de control; k, j ∈ {I, C, O} el tipo de armado (insurgente, contrainsurgente o sucesor, criminal); a, el actor (E es el Estado). Los estados conjuntos son E, D_k y A_k. Glosario de símbolos que podrían confundirse: π_{i,t}(·) es la probabilidad de cada estado y π^arm_{i,t} = 1 − π_{i,t}(E) la de disputa o dominio armado; π⋆_{i,t}(v) es la probabilidad suavizada del EM; Vac es el vacío (no la violencia); V_{p,i,t} es la violencia letal del responsable p e ι_p su intensidad; Dsp son las personas desplazadas (no el estado D); m es solo el multiplicador de M8; Π^apt_t es la fracción del territorio apto para la coca en disputa o dominio armado (nacional) y Π^s_{r,t} la fracción de la población de la región r del zoom en el estado s; una Δ de un contrafactual es siempre la diferencia con la corrida base de la misma semilla.",
  "estado": [
@@ -21,7 +21,7 @@
    "que": "Probabilidad filtrada (en la historia) o propagada (en un escenario) de cada estado conjunto; π^arm = 1 − π(E) es la de disputa o dominio armado",
    "unidad": "fracción",
    "rango": "[0, 1]; suman 1",
-   "inicial": "1988-1992 filtrada con las bases de presencia (`osorio-2023-presencia-armados-siete-bases`) y las acciones bélicas del CNMH (`cnmh-sievcac-datos-gov-co-api`). La versión departamental arranca en 1970 con los eventos del CNMH, que tienen subregistro fuerte en los setenta (54 masacres en toda la década)"
+   "inicial": "Desde 1993 (decisión D6): la de 1993 sale del filtro con las observaciones de ese año y la distribución estacionaria de la cadena como previo (`osorio-2023-presencia-armados-siete-bases`, `cnmh-sievcac-datos-gov-co-api`); 1970-1992 no se reconstruye, y lo que otros motores leen de M4 antes de 1993 (homicidios, coca) es dato observado de M1"
   },
   {
    "simbolo": "Vac_{k,i,t}",
@@ -61,7 +61,7 @@
    "que": "Tierra abandonada o despojada acumulada, neta de la restitución",
    "unidad": "ha",
    "rango": "1,2 a 10 millones en el total nacional según la estimación (ocho bases y métodos distintos, no un intervalo estadístico)",
-   "inicial": "0 en 1985; se acumula con la ecuación M4.28. Ocho estimaciones del total en CNMH (2016), Tabla 49, p. 329 (`cnmh-2016-tierras-y-conflictos-rurales`)"
+   "inicial": "Desde 1993 (D6): el acervo de 1993 sale de las declaraciones de abandono de 1985-1992 (dato observado: κ_ab × h̄ × declarantes) y desde ahí se acumula con la ecuación M4.28. Ocho estimaciones del total en CNMH (2016), Tabla 49, p. 329 (`cnmh-2016-tierras-y-conflictos-rurales`)"
   },
   {
    "simbolo": "w^y_{i,t}",
@@ -70,6 +70,14 @@
    "unidad": "la de cada salida",
    "rango": "sin tope (ν suma 0)",
    "inicial": "Lo observado menos lo modelado en la corrida base (regla 1 de la arquitectura); en la prueba de estructura se congela en su promedio de 1993-2012"
+  },
+  {
+   "simbolo": "S_t",
+   "latex": "S_t",
+   "que": "Tamaño de la ola de violencia del año t: unidades que entraron a disputa o dominio armado por contagio dentro del año y no por empuje directo (solo en el modo de olas, M4.33)",
+   "unidad": "unidades (o fracción de las N unidades)",
+   "rango": "0 a N",
+   "inicial": "0 (neutro: sin olas). Se calcula en escenarios y contrafactuales con ι_olas = 1; no tiene dato observado: se contrasta con los tamaños del CNMH"
   }
  ],
  "estado_nota": "La favorabilidad no es un acervo: se recalcula cada año con M4.1 a M4.5 a partir de los componentes de la tabla que va con M4.3. La capacidad estatal tampoco es un estado de M4 por ahora: la propia la calcula M3 (M3.18) y M4 la lee (M4.16); la red de AGJR entre municipios queda asignada a M4 y está por restaurar (integración del 5-dic). Las dimensiones administrativa (desempeño municipal, desempeño fiscal, predial, ejecución) y electoral (quién gobierna) del vector de control son datos observados, no estados del modelo; las banderas de autoridad étnica y zona de silencio son datos fijos o lentos.",
@@ -123,7 +131,7 @@
    "id": "M4.1",
    "nombre": "Componentes en unidades comparables",
    "latex": "z_{c,i,t} = \\frac{x_{c,i,t} - \\bar{x}_{c}}{\\max\\big(s_{c},\\ \\varepsilon\\big)}, \\qquad \\bar{x}_{c},\\ s_{c}\\ \\text{agrupados en unidades y años de 1993-2012}",
-   "explicacion": "Cada componente de la favorabilidad (renta potencial de la coca, presupuesto, presencia del Estado…) se pasa a unidades comparables: se le resta su promedio y se divide por su desviación, calculados juntando todas las unidades y todos los años de 1993-2012 (así los componentes fijos, como la rugosidad, tienen desviación). Un componente sin datos en esa ventana (drones, desde 2018; cobertura de MinTIC, desde 2015) no se estandariza: entra como exploración con su escala declarada. La coca municipal de 1993-2000 se enlaza con la departamental con un factor explícito. En escenarios, z se recorta a ±4.",
+   "explicacion": "Cada componente de la favorabilidad (renta potencial de la coca, presupuesto, presencia del Estado…) se pasa a unidades comparables: se le resta su promedio y se divide por su desviación, calculados juntando todas las unidades y todos los años de 1993-2012 (así los componentes fijos, como la rugosidad, tienen desviación). Un componente sin datos en esa ventana (drones, desde 2018; cobertura de MinTIC, desde 2015) no se estandariza: entra como exploración con su escala declarada. La coca municipal de 1993-2000 se enlaza con la departamental con un factor explícito. En escenarios, z se recorta a ±4. Cuando el componente llega por un enlace de conducta (M4.32), el receptor usa z^rec = ω z: la referencia v⁰ es el promedio de 1993-2012, es decir z = 0, y con σ = π = 0 vale ω = 1.",
    "tipo": "identidad",
    "peldano": 1
   },
@@ -170,16 +178,16 @@
   {
    "id": "M4.7",
    "nombre": "Índices hacia el armado",
-   "latex": "\\eta_{E \\to D_k} = \\alpha_{ED} + \\gamma_k + N_{k,i,t} + \\rho^{+}\\big(\\bar{W}^{arm}_{i,t-1} - \\bar{W}^{arm}_{\\circ}\\big) + \\beta_V\\,\\text{Vac}_{k,i,t}, \\qquad \\eta_{D_k \\to A_k} = \\alpha_{DA} + N_{k,i,t} + \\rho^{+}\\big(\\bar{W}^{arm}_{i,t-1} - \\bar{W}^{arm}_{\\circ}\\big)",
-   "explicacion": "La entrada de un armado y su paso a dominio comparten el efecto de la favorabilidad neta, con coeficiente fijo en 1 (β⁺ ≡ 1 fija la escala: N y sus pesos solo se identifican juntos), y el del contagio de los vecinos (ρ⁺), medido como desvío frente a la fracción media de vecinos armados de 1993-2012 (W̄°), para que apagar el contagio no cambie el nivel. El vacío solo empuja la entrada. El multiplicador de M8 no entra aquí: actúa en la pérdida del dominio (M4.8).",
+   "latex": "\\eta_{E \\to D_k} = \\alpha_{ED} + \\gamma_k + N_{k,i,t} + \\rho^{+}\\big(\\bar{W}^{arm,(r)}_{i,t}(\\alpha) - \\bar{W}^{arm}_{\\circ}(\\alpha)\\big) + \\beta_V\\,\\text{Vac}_{k,i,t}, \\qquad \\eta_{D_k \\to A_k} = \\alpha_{DA} + N_{k,i,t} + \\rho^{+}\\big(\\bar{W}^{arm,(r)}_{i,t}(\\alpha) - \\bar{W}^{arm}_{\\circ}(\\alpha)\\big), \\qquad \\bar{W}^{arm,(0)}_{i,t}(\\alpha) = \\bar{W}^{arm}_{i,t-1}(\\alpha)",
+   "explicacion": "La entrada de un armado y su paso a dominio comparten el efecto de la favorabilidad neta, con coeficiente fijo en 1 (β⁺ ≡ 1 fija la escala: N y sus pesos solo se identifican juntos), y el del contagio (ρ⁺), medido como desvío frente a la fracción media de armados del entorno de 1993-2012 (W̄°), para que apagar el contagio no cambie el nivel. Desde el 8-dic el entorno no son solo los vecinos: W̄ es el índice de la red autosimilar de M4.10 (F1), con el exponente α, y con α = ∞ vale lo de hoy, exacto; W̄° se recalcula con la misma α. El superíndice (r) solo existe en el modo de olas (M4.33): r = 0 es el contagio de t − 1, el de siempre, y con ι_olas = 0 no hay otra ronda. El vacío solo empuja la entrada. El multiplicador de M8 no entra aquí: actúa en la pérdida del dominio (M4.8).",
    "tipo": "dinámica",
    "peldano": 2
   },
   {
    "id": "M4.8",
    "nombre": "Índices hacia el Estado",
-   "latex": "\\eta_{D_k \\to E} = \\alpha_{DE} - \\beta^{-} N_{k,i,t} - \\rho^{-}\\big(\\bar{W}^{arm}_{i,t-1} - \\bar{W}^{arm}_{\\circ}\\big), \\qquad \\eta_{A_k \\to D_k} = \\alpha_{AD} - \\beta^{-} N_{k,i,t} - \\rho^{-}\\big(\\bar{W}^{arm}_{i,t-1} - \\bar{W}^{arm}_{\\circ}\\big) - \\beta_S\\,\\overline{\\text{Rig}}_t - \\ln m^{T}_{k,i,t}",
-   "explicacion": "El Estado recupera una unidad en disputa, o abre la disputa donde domina un armado, con más probabilidad cuanto menor sea la favorabilidad neta del armado (β⁻ ≥ 0 se estima) y cuanto menos armados estén los vecinos. Durante una pandemia, las reglas sanitarias que imponen los armados donde dominan bajan la salida del dominio (β_S, con el rigor medio del año; exploración). ln m^T es el multiplicador de M8 (M8.20), en log de momios: resta en la pérdida del dominio, así que con μ_T > 0 el armado contrainsurgente aliado con un actor político local pierde menos el dominio, que es el sentido que le da M8 (integración del 5-dic: antes sumaba, con el signo contrario). Existe solo con M8 prendido, se acota en ±2,303 (m entre 0,1 y 10), actúa sobre los momios frente a quedarse y solo corre en exploración.",
+   "latex": "\\eta_{D_k \\to E} = \\alpha_{DE} - \\beta^{-} N_{k,i,t} - \\rho^{-}\\big(\\bar{W}^{arm}_{i,t-1}(\\alpha) - \\bar{W}^{arm}_{\\circ}(\\alpha)\\big), \\qquad \\eta_{A_k \\to D_k} = \\alpha_{AD} - \\beta^{-} N_{k,i,t} - \\rho^{-}\\big(\\bar{W}^{arm}_{i,t-1}(\\alpha) - \\bar{W}^{arm}_{\\circ}(\\alpha)\\big) - \\beta_S\\,\\overline{\\text{Rig}}_t - \\ln m^{T,rec}_{k,i,t}",
+   "explicacion": "El Estado recupera una unidad en disputa, o abre la disputa donde domina un armado, con más probabilidad cuanto menor sea la favorabilidad neta del armado (β⁻ ≥ 0 se estima) y cuanto menos armados estén los vecinos. Durante una pandemia, las reglas sanitarias que imponen los armados donde dominan bajan la salida del dominio (β_S, con el rigor medio del año; exploración). ln m^T es el multiplicador de M8 (M8.20), en log de momios: resta en la pérdida del dominio, así que con μ_T > 0 el armado contrainsurgente aliado con un actor político local pierde menos el dominio, que es el sentido que le da M8 (integración del 5-dic: antes sumaba, con el signo contrario). Existe solo con M8 prendido, se acota en ±2,303 (m entre 0,1 y 10), actúa sobre los momios frente a quedarse y solo corre en exploración. Con A1 llega como ω ln m^T (M4.32), antes del recorte. El contagio ρ⁻ usa el mismo índice W̄(α) de M4.10, y la salida no se contagia dentro del año: la cascada de M4.33 solo opera en la entrada.",
    "tipo": "dinámica",
    "peldano": 2
   },
@@ -193,11 +201,11 @@
   },
   {
    "id": "M4.10",
-   "nombre": "Rezago espacial",
-   "latex": "\\bar{W}^{arm}_{i,t-1} = \\sum_{j} w_{ij}\\,\\pi^{arm}_{j,t-1}, \\qquad \\pi^{arm}_{j,t-1} = 1 - \\pi_{j,t-1}(E), \\qquad \\sum_{j} w_{ij} = 1, \\qquad \\bar{W}^{E}_{i,t-1} = 1 - \\bar{W}^{arm}_{i,t-1}",
-   "explicacion": "Fracción de los vecinos (por límites y corredores: ríos, vías, fronteras y costas) que el año anterior estaba en disputa o bajo dominio armado; la del Estado es su complemento, así que es un solo regresor, y ρ⁺ y ρ⁻ se distinguen porque actúan en filas distintas de la matriz de transición. Una unidad sin vecinos (isla) toma el valor de su departamento. El contagio no distingue el tipo de armado: la versión por tipo (vecinos del mismo k) es una variante.",
-   "tipo": "identidad",
-   "peldano": 1
+   "nombre": "Rezago espacial: núcleo de potencia anidado (F1)",
+   "latex": "\\begin{gathered}\n\\bar{W}^{arm}_{i,t-1}(\\alpha) = \\sum_{j \\neq i} w_{ij}(\\alpha)\\,\\pi^{arm}_{j,t-1}, \\qquad \\pi^{arm}_{j,t-1} = 1 - \\pi_{j,t-1}(E), \\qquad w_{ij}(\\alpha) = \\big(1-\\zeta_i(\\alpha)\\big)\\,W^{0}_{ij} + \\zeta_i(\\alpha)\\,q_{ij}(\\alpha), \\qquad \\sum_{j \\neq i} w_{ij}(\\alpha) = 1 \\\\[6pt]\nq_{ij}(\\alpha) = \\frac{(d_{ij}+d_0)^{-\\alpha}\\,\\mathbf{1}\\{j \\notin \\mathcal{N}_i\\}}{\\sum_{k \\notin \\mathcal{N}_i \\cup \\{i\\}} (d_{ik}+d_0)^{-\\alpha}}, \\qquad \\zeta_i(\\alpha) = \\frac{\\sum_{k \\notin \\mathcal{N}_i \\cup \\{i\\}} (d_{ik}+d_0)^{-\\alpha}}{\\sum_{k \\neq i} (d_{ik}+d_0)^{-\\alpha}}, \\qquad \\mathcal{N}_i = \\{j : W^{0}_{ij} > 0\\} \\\\[6pt]\n\\text{anidado:}\\ \\ d_{ij} = D_{\\ell(i,j)},\\quad D_{\\ell} = D_1\\,r^{\\ell-1},\\quad m_{\\ell}(i) = \\frac{n_{\\ell}(i)\\,(D_{\\ell}+d_0)^{-\\alpha}}{\\sum_{\\ell'=1}^{3} n_{\\ell'}(i)\\,(D_{\\ell'}+d_0)^{-\\alpha}}, \\qquad \\bar{W}^{E}_{i,t-1} = 1 - \\bar{W}^{arm}_{i,t-1}, \\qquad \\alpha = \\infty \\Rightarrow w_{ij} = W^{0}_{ij}\n\\end{gathered}",
+   "explicacion": "Fracción de armados (en disputa o dominio) del entorno de cada unidad el año anterior, con la red autosimilar de `M10.F1`: la influencia de j sobre i cae como una potencia de la distancia, (d_ij + d₀)^(−α), con la misma regla en cada nivel (municipio ⊂ subregión ⊂ departamento ⊂ nación). W⁰ es la vecindad de hoy (límites y corredores: ríos, vías, fronteras y costas, con sus pesos) y N_i el conjunto de vecinos: w reparte el peso entre los vecinos, que conservan W⁰ y pesan 1 − ζ_i, y los lejanos, que pesan ζ_i y caen con la distancia. La distancia es entre centroides municipales en kilómetros y d₀ es la mediana de la distancia al vecino más cercano (por calcular con la capa municipal del Marco Geoestadístico Nacional). La variante anidada no necesita kilómetros: ℓ vale 1 para la misma subregión (PDET donde existe, subregión oficial del departamento fuera de ellas; el nivel que queda vacío se omite), 2 para el mismo departamento y 3 para el resto de la nación; n_ℓ(i) son los municipios del nivel y m_ℓ(i) su peso total, repartido por igual dentro del nivel. Con α → ∞ el peso lejano se anula y w = W⁰ exacto: en el código, el interruptor α = ∞ usa la tabla de hoy y no calcula potencias. Con α = 0 la parte lejana es uniforme (contagio nacional). Las filas suman 1, los pesos no son negativos y W̄ queda entre el mínimo y el máximo de π^arm: es un promedio. La fracción del Estado sigue siendo su complemento, así que es un solo regresor, y ρ⁺ y ρ⁻ se distinguen porque actúan en filas distintas de la matriz de transición. Una unidad sin vecinos (isla) toma el valor de su departamento, como hoy. W̄° (la media de 1993-2012 de la corrida base) se recalcula para cada α. El contagio no distingue el tipo de armado: la versión por tipo (vecinos del mismo k) es una variante. Ningún exponente de contagio está medido en Colombia (peldaño 5): α es un rango de sensibilidad y, cuando corra el EM, un perfil en una malla (α ∈ {0,5; 1; 2; 3; 4; 6; ∞}) con ρ± reestimados en cada punto; si el perfil no le gana a α = ∞ fuera de muestra (bóveda de 2013-2024), α vuelve a ∞.",
+   "tipo": "regla",
+   "peldano": 5
   },
   {
    "id": "M4.11",
@@ -251,7 +259,7 @@
    "id": "M4.17",
    "nombre": "Violencia letal por responsable",
    "latex": "\\mathbb{E}\\big[V_{k,i,t}\\big] = \\psi_V\\,\\iota_k\\,\\frac{\\text{pob}_{i,t}}{10^{5}}\\big[\\pi_{i,t}(D_k) + \\omega_A\\,\\pi_{i,t}(A_k)\\big]\\big(1 + \\lambda_d\\,A^{dr}_t\\big), \\qquad \\mathbb{E}\\big[V_{E,i,t}\\big] = \\psi_V\\,\\iota_E\\,\\frac{\\text{pob}_{i,t}}{10^{5}}\\sum_{k}\\pi_{i,t}(D_k)",
-   "explicacion": "Las muertes que causa cada tipo armado salen de la probabilidad de que dispute o domine la unidad, y las de agentes del Estado, de la disputa. ψ_V fija el nivel e ι es la intensidad de cada responsable: no es su parte del total, sino la intensidad por unidad de ocupación que reproduce el reparto de HRDAG (ι_k proporcional a la parte de k entre su ocupación media de 1985-2012 ponderada por población, normalizado para que la suma de ι por la ocupación sea 1). Los drones suben la letalidad de los armados según su adopción (λ_d, exploración; A^dr de M1). Los demás choques llegan aquí solo a través de los estados.",
+   "explicacion": "Las muertes que causa cada tipo armado salen de la probabilidad de que dispute o domine la unidad, y las de agentes del Estado, de la disputa. ψ_V fija el nivel e ι es la intensidad de cada responsable: no es su parte del total, sino la intensidad por unidad de ocupación que reproduce el reparto de HRDAG (ι_k proporcional a la parte de k entre su ocupación media de 1993-2012 ponderada por población, normalizado para que la suma de ι por la ocupación sea 1). Los drones suben la letalidad de los armados según su adopción (λ_d, exploración; A^dr de M1). Los demás choques llegan aquí solo a través de los estados.",
    "tipo": "dinámica",
    "peldano": 4
   },
@@ -259,7 +267,7 @@
    "id": "M4.18",
    "nombre": "Homicidios totales y violencia documentada",
    "latex": "h_{i,t} = \\frac{10^{5}}{\\text{pob}_{i,t}}\\sum_{p \\in \\{E,I,C,O\\}} V_{p,i,t} + h^{fondo}_{i,t}, \\qquad V^{doc}_{p,i,t} = \\bar{r}^{doc}\\,V_{p,i,t}, \\qquad V^{CNMH}_{p,i,t} = \\bar{r}^{CNMH}\\,V_{p,i,t}",
-   "explicacion": "La tasa de homicidios es la violencia del conflicto más un fondo que no viene de él (delincuencia y diferencias de registro), que es la cuña de esta salida: los picos de 1991 y 2002 del patrón 15 la prueban (si la cuña explica más de la mitad de la variación, la violencia baja de calidad). r̄^doc es lo que documenta la integración de 44 fuentes de HRDAG (0,554 de lo estimado); el CNMH solo documenta menos (r̄^CNMH, de 0,2 a 0,3, intervalo marcado), y con ese factor se compara el modelo con el CNMH.",
+   "explicacion": "La tasa de homicidios es la violencia del conflicto más un fondo que no viene de él (delincuencia y diferencias de registro), que es la cuña de esta salida: el pico de 2002 del patrón 15 la prueba (el de 1991 queda antes de 1993, D6) (si la cuña explica más de la mitad de la variación, la violencia baja de calidad). r̄^doc es lo que documenta la integración de 44 fuentes de HRDAG (0,554 de lo estimado); el CNMH solo documenta menos (r̄^CNMH, de 0,2 a 0,3, intervalo marcado), y con ese factor se compara el modelo con el CNMH.",
    "tipo": "identidad",
    "peldano": 1
   },
@@ -354,8 +362,8 @@
   {
    "id": "M4.30",
    "nombre": "Agregación",
-   "latex": "Y_{g,t} = \\frac{\\sum_{i \\in g}\\text{pob}_{i,t}\\,y_{i,t}}{\\sum_{i \\in g}\\text{pob}_{i,t}}, \\qquad g \\in \\{\\text{subregión PDET},\\ \\text{departamento},\\ \\text{región del zoom}\\}",
-   "explicacion": "Las salidas municipales se promedian con pesos de población (o se suman, si son conteos) a las 16 subregiones PDET y el resto (salida pública), a los 33 departamentos (validación) y a las 6 regiones del zoom (acople).",
+   "latex": "Y_{g,t} = \\frac{\\sum_{i \\in g}\\text{pob}_{i,t}\\,y_{i,t}}{\\sum_{i \\in g}\\text{pob}_{i,t}}, \\qquad g \\in \\{\\text{municipio (público, D7)},\\ \\text{subregión PDET},\\ \\text{departamento},\\ \\text{región del zoom}\\}",
+   "explicacion": "Las salidas municipales se promedian con pesos de población (o se suman, si son conteos) a las 16 subregiones PDET y el resto, a los 33 departamentos y a las 6 regiones del zoom. Desde el 8-dic (D7) la salida pública es el municipio, con intervalo y calidad (M4.34); las subregiones y los departamentos sirven para comparar y validar, y las regiones del zoom, para acoplar.",
    "tipo": "identidad",
    "peldano": 1
   },
@@ -366,6 +374,38 @@
    "explicacion": "La respuesta a «¿y si…?» es lo observado más la diferencia entre dos corridas con los mismos parámetros, las mismas cuñas y la misma semilla: una con la palanca cambiada y otra sin cambiarla. Para conteos y hectáreas (violencia, desplazamiento, coca, tierra) la forma principal es proporcional, que no da valores negativos; la aditiva, recortada en 0, se publica como sensibilidad, y si el Δ cambia de signo entre las dos no se publica cifra (regla 1 de la arquitectura). Después de aplicar el Δ, las hectáreas se reescalan para que sumen q·L. Para el control, la cuña es la innovación del filtro (ν: cuánto movieron las fuentes la probabilidad ese año; suma 0): el contrafactual propaga con sus propias transiciones, suma ν, recorta en 0 y renormaliza; en la corrida base reproduce la historia filtrada.",
    "tipo": "identidad",
    "peldano": 1
+  },
+  {
+   "id": "M4.32",
+   "nombre": "Peso aleatorio de las entradas de conducta (A1)",
+   "latex": "\\begin{gathered}\nz^{rec}_{c,i,t} = \\omega_{e(c),t}\\,z_{c,i,t}, \\qquad B^{nm,rec}_{r,t} = \\omega_{e_{6},t}\\,B^{nm}_{r,t}, \\qquad \\ln m^{T,rec}_{k,i,t} = \\omega_{e_{4},t}\\,\\ln m^{T}_{k,i,t}, \\qquad v^{rec}_{e,t} = v^{0}_{e} + \\omega_{e,t}\\big(v_{e,t} - v^{0}_{e}\\big) \\\\[6pt]\n\\omega_{e,t} = \\kappa_{e,t}\\,\\exp\\!\\Big(\\sigma_e\\,z_{e,t} - \\tfrac{1}{2}\\sigma_e^{2}\\Big), \\qquad \\kappa_{e,t} = \\frac{B_{e,t}}{1-\\pi_e}, \\quad B_{e,t} \\sim \\text{Bernoulli}(1-\\pi_e), \\qquad \\mathbb{E}[\\omega_{e,t}] = 1 \\\\[6pt]\nz_{e,t} = \\varphi_e\\,z_{e,t-1} + \\sqrt{1-\\varphi_e^{2}}\\,\\Big(\\sqrt{\\rho_c}\\,\\eta_{j,t} + \\sqrt{1-\\rho_c}\\,\\varepsilon_{e,t}\\Big), \\qquad \\sigma_e = 0,\\ \\pi_e = 0 \\ \\Rightarrow\\ \\omega_{e,t} \\equiv 1\n\\end{gathered}",
+   "explicacion": "Cada enlace de conducta que llega a M4 llega con el peso aleatorio de `M10.A1`: un factor de media 1 que cambia cada año con memoria (φ_e), que comparten los enlaces que salen del mismo motor emisor (η_j, con la fracción ρ_c) y que, con probabilidad π_e, corta el enlace ese año (κ = 0 y llega la referencia v⁰). Como M4 estandariza cada componente de la favorabilidad (M4.1), la referencia es z = 0 y el peso escala la desviación: z^rec = ω z. En el freno de la coca, B^nm ya es la distancia a la referencia en logit (M4.23), y en el multiplicador de M8, ln m = 0 es m = 1, así que se escalan igual. Las entradas contables pasan con σ = 0 siempre (la plata, la población y los datos que manda M1 como estado del mundo: precios, ayuda, clima, rigor, migrantes, transferencias, la inversión efectiva por habitante de M3, el contrato de M10 y el banco de M0), porque un efecto lleva una sola incertidumbre. Base y contrafactual comparten los sorteos (semillas pareadas); en la historia las cuñas se calculan por semilla, y en los escenarios el resultado sale en bandas. σ no se calibra todavía: no hay episodios con el efecto medido por enlace (peldaño 5), y mientras tanto es un rango de sensibilidad. Prueba de rechazo: si la cobertura fuera de muestra de las bandas de 80 % y 95 % de π y de los homicidios (bóveda de 2013-2024) no mejora frente a σ = 0, σ vuelve a 0. La lista de enlaces, con su referencia v⁰ y su momento, está en «Cambios del 8-dic».",
+   "tipo": "regla",
+   "peldano": 5
+  },
+  {
+   "id": "M4.33",
+   "nombre": "Olas de violencia: cascada dentro del año con umbrales heterogéneos (F3)",
+   "latex": "\\begin{gathered}\na^{(0)}_{i,t} = \\mathbf{1}\\big[u_{i,t} < p^{0}_{i,t}\\big], \\qquad a^{(r+1)}_{i,t} = \\max\\Big\\{a^{(r)}_{i,t},\\ \\mathbf{1}\\big[u_{i,t} < p^{(r)}_{i,t}\\big]\\Big\\}, \\qquad u_{i,t} \\sim \\mathcal{U}(0,1), \\qquad p^{0}_{i,t} = 1 - \\frac{1}{1 + \\sum_{k}\\exp \\eta^{(0)}_{E \\to D_k}} \\\\[6pt]\np^{(r)}_{i,t} = \\begin{cases} \\sigma\\Big(\\ln\\dfrac{p^{0}_{i,t}}{1-p^{0}_{i,t}} + \\rho^{+}\\sum_{j \\neq i} w_{ij}(\\alpha)\\,a^{(r)}_{j,t}\\Big) & \\text{con prob. } 1-\\eta\\ \\ (\\text{umbral de hoy}) \\\\[8pt] \\min\\Big(1,\\ p^{0}_{i,t} + \\sum_{j \\neq i} w_{ij}(\\alpha)\\,a^{(r)}_{j,t}\\Big) & \\text{con prob. } \\eta\\ \\ (\\text{umbral uniforme}) \\end{cases} \\\\[6pt]\nS_t = \\sum_{i} a^{(R)}_{i,t} - \\sum_{i} a^{(0)}_{i,t}, \\qquad R \\le R_{\\max}, \\qquad \\Pr(S > s) \\propto s^{-(\\tau-1)}\\ \\ (s_{\\min} \\le s \\le s_{\\max}), \\qquad \\iota_{olas} = 0 \\Rightarrow \\text{campo medio de M4.14}\n\\end{gathered}",
+   "explicacion": "Solo en escenarios y contrafactuales, y solo con el interruptor ι_olas = 1: la corrida sortea el estado de cada unidad en vez de propagar probabilidades (con ι_olas = 0 corre el campo medio de hoy, exacto, y esta ecuación no existe). En cada año, las unidades en estado E entran a disputa con la probabilidad p⁰ de M4.6 (con el contagio de t − 1, el de hoy); esa es la ronda 0. Las que entraron empujan a sus vecinos con los pesos de F1 y la cascada sigue hasta que nadie más entra o hasta R_max rondas. Una fracción η de las unidades tiene umbral uniforme (la respuesta al contagio tiene pendiente 1, el caso crítico de Granovetter y Watts, con ramificación 1); el resto responde como hoy, con la logística de ρ⁺, que es subcrítica. Con η = 0 la cascada existe pero es de cola corta (la prueba de control); con η > 0 la cola se hace pesada. El tipo armado que entra se sortea con los pesos de M4.6. La cascada solo opera en la entrada: la salida del dominio no se contagia dentro del año. S_t son las unidades que entraron por contagio y no por empuje directo; una ola es un componente conexo de ellas en la vecindad de hoy. No hay parámetro τ: sale de la corrida y se contrasta con lo observado (los tamaños del CNMH de 1993-2012, y los de HRDAG cuando se bajen). Cálculo de escritorio (400 unidades, 4 vecinos, empuje directo de 5 %): la ola añade 1,1 unidades en promedio con η = 0, 17,6 con η = 0,5 y 65,2 con η = 1 (no es un ajuste). Prueba de rechazo: si el τ simulado no cae dentro del observado ± 2 errores estándar, o si en lo observado la potencia no le gana a la lognormal y a la exponencial, η = 0 y ι_olas = 0.",
+   "tipo": "regla",
+   "peldano": 5
+  },
+  {
+   "id": "M4.34",
+   "nombre": "Índice público: intervalo, clase y calidad (D7 y pregunta 15)",
+   "latex": "\\begin{gathered}\n\\tilde{F}^{(s)}_{i,t} = \\frac{1}{\\sigma_F}\\left[\\frac{1}{\\lvert B\\rvert}\\sum_{c \\in B} w^{(s)}_c\\,z^{(s)}_{c,i,t} - \\frac{1}{\\lvert K\\rvert}\\sum_{c \\in K} w^{(s)}_c\\,z^{(s)}_{c,i,t} - \\mu_F\\right], \\qquad z^{(s)}_{c,i,t} = z_{c,i,t} + \\sigma^{med}_c\\,\\epsilon^{(s)}_{c,i,t}, \\qquad w^{(s)} \\sim \\text{Dirichlet}(\\kappa_w\\,\\mathbf{1}) \\\\[6pt]\n\\text{I90}_{i,t} = \\big[Q_{0{,}05},\\ Q_{0{,}95}\\big]\\big\\{\\tilde{F}^{(s)}_{i,t}\\big\\}_{s=1}^{S}, \\qquad P_{q,i,t} = \\frac{1}{S}\\sum_{s=1}^{S}\\mathbf{1}\\big[\\tau_{q-1} \\le \\tilde{F}^{(s)}_{i,t} < \\tau_{q}\\big], \\quad q = 1,\\dots,5, \\qquad \\text{cal}_{i,t} = \\begin{cases} \\text{alta} & \\max_q P_{q,i,t} \\ge \\bar p_a\\ \\wedge\\ \\text{cov}_{i,t} \\ge \\bar c_a \\\\ \\text{baja} & \\max_q P_{q,i,t} < \\bar p_b\\ \\vee\\ \\text{cov}_{i,t} < \\bar c_b \\\\ \\text{media} & \\text{en otro caso} \\end{cases}\n\\end{gathered}",
+   "explicacion": "Lo que se publica del mapa de favorabilidad de los armados (decisión D7 y pregunta 15: municipio a municipio). El valor central es F̃^pub de M4.2, con pesos iguales; alrededor de él se sortean S = 1.000 repeticiones que mueven los componentes por su error de medida (σ^med_c, en desviaciones estándar) y los pesos con una Dirichlet centrada en los pesos iguales (κ_w grande se parece al central). De ahí salen el intervalo de 90 % (percentiles 5 y 95), la probabilidad de cada una de cinco clases (los cortes τ son los quintiles del valor central de 1993-2012, fijos en el tiempo para que los años se comparen) y la calidad: alta si la clase más probable pasa de p̄_a y los componentes con dato pesan al menos c̄_a (cov); baja si la clase más probable no llega a p̄_b o si los componentes con dato pesan menos de c̄_b; media en el resto. Los cortes de calidad son una regla de diseño (0,8 y 0,8 para alta; 0,5 y 0,5 para baja) y se publica cuánto cambian las clases al moverlos. El índice estimado por la cadena (N, M4.5) se publica aparte, con su intervalo posterior y la calidad de la cadena; el titular es el descriptivo, que es transparente: cada componente es un dato público. Con σ^med = 0 y κ_w → ∞ el intervalo se reduce al valor central y la clase vale 1 en una sola clase.",
+   "tipo": "regla",
+   "peldano": 1
+  },
+  {
+   "id": "M4.35",
+   "nombre": "Efecto de la cobertura celular en la violencia: diseño de estimación (pregunta 14)",
+   "latex": "\\begin{gathered}\n\\ln\\big(1 + y_{i,t}\\big) = \\alpha_i + \\lambda_{d(i),t} + \\sum_{g \\in \\mathcal{G}}\\ \\sum_{\\ell \\neq -1} \\delta_{g,\\ell}\\,\\mathbf{1}[G_i = g]\\,\\mathbf{1}[t - g = \\ell] + x_{i,t}'\\gamma + u_{i,t}, \\qquad \\widehat{\\text{ATT}}_{\\ell} = \\sum_{g} \\frac{N_g}{\\sum_{g'} N_{g'}}\\,\\hat{\\delta}_{g,\\ell}, \\qquad \\widehat{\\text{ATT}} = \\frac{1}{\\lvert\\mathcal{L}^{+}\\rvert}\\sum_{\\ell \\ge 0}\\widehat{\\text{ATT}}_{\\ell} \\\\[6pt]\n\\hat{\\beta}_{cob} \\in \\Big\\{\\beta :\\ \\ln \\mathbb{E}\\big[V_{i,t}\\mid \\beta,\\ \\text{cob}_{i,t} = 1\\big] - \\ln \\mathbb{E}\\big[V_{i,t}\\mid 0\\big] \\in \\text{IC}_{95}\\big(\\widehat{\\text{ATT}}\\big)\\Big\\}, \\qquad H_0: \\delta_{g,\\ell} = 0\\ \\ (\\ell = -2, -3)\n\\end{gathered}",
+   "explicacion": "Diseño del estudio de evento del 8-dic (pregunta 14), con el estimador de Sun y Abraham (2021): y es el conteo municipal de homicidios (Policía) o de casos de asesinato selectivo (CNMH); G_i es el primer año con 4G de cualquier operador en la cabecera en el cuarto trimestre; λ_d(i),t son efectos fijos de departamento por año en la variante; el control son los municipios todavía sin 4G; ℓ = −1 es la referencia. Se contrasta con Callaway y Sant'Anna (2021), con la regresión de efectos fijos de municipio y año y con Poisson. La segunda línea pasa el intervalo del efecto en logaritmo al logit de β_cob por la misma inversión numérica que usa β_N, y la prueba de adelantos exige que los coeficientes de ℓ = −2 y −3 sean conjuntamente cero. No es parte de la cadena: es la estimación aparte que fija el intervalo de β_cob (peldaño 2, con identificación débil). Los resultados y la regla de validación con 2021-2024 están en la sección «Cobertura celular y violencia».",
+   "tipo": "regla",
+   "peldano": 2
   }
  ],
  "choques_intro": "La forma general es la de `docs/CHOQUES-MOTOR.md` (sección 1.1): cada choque suma un término con su canal, su exposición local y su rezago. En M4 la variable que reacciona es la favorabilidad neta de cada armado frente al Estado (M4.5), así que un choque cambia primero lo que le conviene a cada actor y de ahí las transiciones, la violencia, la coca y lo demás. Hay tres maneras de entrar, y cada variable usa una sola: como término G con su coeficiente; moviendo un componente z que ya está en la favorabilidad (renta de la coca, oro, protesta, educación, legitimidad), con el peso de ese componente; o, si el mecanismo no es de favorabilidad, en su propia ecuación (el sanitario en la salida del dominio; la ayuda, la aspersión, el anuncio y el choque andino en la contienda de la coca; la demanda en el precio).",
@@ -375,8 +415,8 @@
   {
    "familia": "Tecnología",
    "cruces": "`tecnologia.ilegal` (alta), `tecnologia.territorio` (baja), `tecnologia.tierra` (baja, fuera de M4)",
-   "con_cifra": "Renta potencial de la coca con el rendimiento y la conversión de M1 (estimado)",
-   "sin_cifra": "Drones en el control y en la letalidad, cobertura celular, técnica minera (exploración)",
+   "con_cifra": "Renta potencial de la coca con el rendimiento y la conversión de M1 (estimado); cobertura celular (intervalo del panel de 2015-2020, peldaño 2)",
+   "sin_cifra": "Drones en el control y en la letalidad, técnica minera (exploración)",
    "clase": "exógeno en la llegada; semiendógeno en la adopción"
   },
   {
@@ -422,7 +462,7 @@
    "clase": "exógeno; semiendógena la cocaína"
   }
  ],
- "choques_cuenta": "En total son 34 términos de choque en las 7 familias (la lista sale de las secciones de abajo). Con cifra o estimables en la cadena, 16: renta potencial de la coca, ayuda × base, aspersión local, costo de la aspersión en la contienda, erradicación e interdicción, escalón andino, educación, autonomías, legitimidad (si hay serie), cambio político local, El Niño y La Niña, tierra del desplazamiento, café, petróleo, oro y precio de la cocaína. Con intervalo marcado, 2: migración en el control (β_M) y en la coca (β_M,c); además pasan a intervalo β_N si la cadena no lo identifica y, dentro del término de la tierra, el subregistro (f_sub). Exploración sin cifra, 16: drones en el control y en la letalidad, cobertura, técnica minera, anuncio de 2014, refugio en Venezuela, desarrollo alternativo, protesta contra armados, movilización cocalera, desastres, rentas de la sequía, despojo por inundación, las dos de la pandemia, demanda externa de cocaína y bonanza en el despojo.",
+ "choques_cuenta": "En total son 34 términos de choque en las 7 familias (la lista sale de las secciones de abajo). Con cifra o estimables en la cadena, 16: renta potencial de la coca, ayuda × base, aspersión local, costo de la aspersión en la contienda, erradicación e interdicción, escalón andino, educación, autonomías, legitimidad (si hay serie), cambio político local, El Niño y La Niña, tierra del desplazamiento, café, petróleo, oro y precio de la cocaína. Con intervalo marcado, 3: migración en el control (β_M) y en la coca (β_M,c) y cobertura celular (β_cob, intervalo medido con el panel de 2015-2020); además pasan a intervalo β_N si la cadena no lo identifica y, dentro del término de la tierra, el subregistro (f_sub). Exploración sin cifra, 15: drones en el control y en la letalidad, técnica minera, anuncio de 2014, refugio en Venezuela, desarrollo alternativo, protesta contra armados, movilización cocalera, desastres, rentas de la sequía, despojo por inundación, las dos de la pandemia, demanda externa de cocaína y bonanza en el despojo.",
  "cruces_sin_termino": [
   {
    "cruce": "`tecnologia.tierra` (baja)",
@@ -508,11 +548,11 @@
     },
     {
      "simbolo": "β_cob",
-     "bajo": null,
-     "central": null,
-     "alto": null,
-     "unidad": "logit por fracción de cobertura",
-     "estado": "sin evidencia: exploración, signo desconocido (más violencia en África, Pierskalla y Hollenbach 2013; signo contrario en Irak). Sin la magnitud extraída no se puede fijar el ancho; al extraerla pasa a intervalo simétrico con el rango duplicado (peldaño 3), como pide la matriz"
+     "bajo": -0.63,
+     "central": 0,
+     "alto": 0.89,
+     "unidad": "logit por cobertura completa de la cabecera",
+     "estado": "medido en Colombia con el panel municipal de 2015-2020 (pregunta 14): no se distingue de cero; intervalo de −0,63 a +0,89 por inversión de β_N (aproximación de escritorio); peldaño 2 con identificación débil; validación sellada con 2021-2024"
     },
     {
      "simbolo": "θ_oro",
@@ -895,7 +935,7 @@
    "central": null,
    "alto": 0.25,
    "unidad": "logit por (log del precio × mil ha de café)",
-   "fuente": "Objetivo, con la misma regresión de efectos fijos sobre el panel simulado: Dube y Vargas (2013; cifras del borrador de 2008, marcadas «borrador» hasta cotejar la versión de revista; `f13-dube-vargas-2013-commodities-conflicto`). Con el panel de 1988-2005, Tabla IV B (con VI): −0,198 (e.e. 0,073) ataques guerrilleros, −0,057 (0,022) paramilitares, −0,285 (0,086) choques y −0,868 (0,364) muertes por municipio-año por (mil ha × log del precio); con un panel de 1994-2005, Tabla II: −0,141 (0,077), −0,048 (0,021), −0,261 (0,070) y −0,918 (0,309); no se mezclan. La columna de muertes cuenta solo si es significativa en la versión de revista (en la Tabla III del borrador, con VI, no lo es). +4 % a +9 % en el municipio cafetero medio con la caída de 0,68 log de 1997-2003. Rango previo por regla: de 0 al doble del mayor valor piloto del modelo de juguete (0,125, con β⁺ = 1)",
+   "fuente": "Objetivo, con la misma regresión de efectos fijos sobre el panel simulado: Dube y Vargas (2013; cifras del borrador de 2008, marcadas «borrador» hasta cotejar la versión de revista; `f13-dube-vargas-2013-commodities-conflicto`). Con el panel de 1988-2005 (contexto con D6, que parte de 1993; el objetivo es el de 1994-2005), Tabla IV B (con VI): −0,198 (e.e. 0,073) ataques guerrilleros, −0,057 (0,022) paramilitares, −0,285 (0,086) choques y −0,868 (0,364) muertes por municipio-año por (mil ha × log del precio); con un panel de 1994-2005, Tabla II: −0,141 (0,077), −0,048 (0,021), −0,261 (0,070) y −0,918 (0,309); no se mezclan. La columna de muertes cuenta solo si es significativa en la versión de revista (en la Tabla III del borrador, con VI, no lo es). +4 % a +9 % en el municipio cafetero medio con la caída de 0,68 log de 1997-2003. Rango previo por regla: de 0 al doble del mayor valor piloto del modelo de juguete (0,125, con β⁺ = 1)",
    "peldano": 4,
    "rol": "libre · patrón de calibración 18"
   },
@@ -908,7 +948,7 @@
    "central": null,
    "alto": 0.84,
    "unidad": "logit por (log del precio × cien mil barriles diarios)",
-   "fuente": "Objetivo: Dube y Vargas, Tabla IV A (panel de 1988-2005): producción (cien mil barriles diarios) × log del precio 0,805 (e.e. 0,139) y oleoducto (cientos de km) × log del precio 0,281 (0,113); +13 % (municipio productor medio) y +27 % (con oleoducto) de ataques paramilitares con el alza de 1,37 log de 1998-2005. Con κ_ol fijado con su cociente, el petróleo deja un solo criterio: β_p sigue libre solo si el patrón 18 llega a tres criterios independientes por libre (con la misma regresión sobre los datos observados de 2006-2012); si no, pasa a rango de sensibilidad de 0 a 0,84. Rango previo por regla: hasta el doble del mayor valor piloto (0,418)",
+   "fuente": "Objetivo: Dube y Vargas, Tabla IV A (panel de 1988-2005, que D6 no reconstruye: se reestima su regresión con el panel observado de 1994-2005 antes de calibrar): producción (cien mil barriles diarios) × log del precio 0,805 (e.e. 0,139) y oleoducto (cientos de km) × log del precio 0,281 (0,113); +13 % (municipio productor medio) y +27 % (con oleoducto) de ataques paramilitares con el alza de 1,37 log de 1998-2005. Con κ_ol fijado con su cociente, el petróleo deja un solo criterio: β_p sigue libre solo si el patrón 18 llega a tres criterios independientes por libre (con la misma regresión sobre los datos observados de 2006-2012); si no, pasa a rango de sensibilidad de 0 a 0,84. Rango previo por regla: hasta el doble del mayor valor piloto (0,418)",
    "peldano": 4,
    "rol": "libre · patrón de calibración 18 (condicionado: ver la cuenta)"
   },
@@ -921,7 +961,7 @@
    "central": null,
    "alto": null,
    "unidad": "muertes por 100.000 habitantes por unidad de ocupación ponderada",
-   "fuente": "Se calibra para que el total y la forma de la serie anual de HRDAG de 1985-2012 cuadren (`hrdag-jep-cev-subregistro-1985-2018`; el total publicado, 813.707 muertes de 777.852 a 852.756, es de 1985-2018 y toca la bóveda: se recalcula con 1985-2012 con la serie anual del paquete verdata, por descargar). Los picos de homicidios del patrón 15 (85,9 por 100.000 en 1991 y 70,4 en 2002) no lo calibran: prueban la cuña del fondo. Sin neutro: en el modo neutro M4 entrega la historia observada con sus cuñas",
+   "fuente": "Se calibra para que el total y la forma de la serie anual de HRDAG de 1993-2012 cuadren (`hrdag-jep-cev-subregistro-1985-2018`; el total publicado, 813.707 muertes de 777.852 a 852.756, es de 1985-2018 y toca la bóveda: se recalcula con 1993-2012 con la serie anual del paquete verdata, por descargar). Los picos de homicidios del patrón 15 (85,9 por 100.000 en 1991, antes de la ventana de M4 por D6, y 70,4 en 2002) no lo calibran: el de 2002 prueba la cuña del fondo. Sin neutro: en el modo neutro M4 entrega la historia observada con sus cuñas",
    "peldano": 4,
    "rol": "libre · patrón de calibración 15 (HRDAG)"
   },
@@ -1181,7 +1221,7 @@
    "central": null,
    "alto": null,
    "unidad": "logit por desviación estándar de ln(1 + protestas)",
-   "fuente": "Es uno de los δ. Estimable con las protestas contra armados de 1988-2010 (4.106 en 714 municipios; Moreno León 2021, `moreno-leon-2021-protesta-contra-armados`) si llegan los microdatos del CINEP; mientras tanto, exploración sin cifra. Signo libre por tipo: en 1988-2005 los combatientes atacan menos a quien protesta contra su enemigo (Moreno León 2017, Latin American Politics and Society 59(4): 3-25, citado en la nota de ese id). Hoy ningún motor produce la protesta contra armados por unidad",
+   "fuente": "Es uno de los δ. Estimable con las protestas contra armados de 1988-2010 (4.106 en 714 municipios; a la cadena entran las de 1993-2010, D6; Moreno León 2021, `moreno-leon-2021-protesta-contra-armados`) si llegan los microdatos del CINEP; mientras tanto, exploración sin cifra. Signo libre por tipo: en 1988-2005 los combatientes atacan menos a quien protesta contra su enemigo (Moreno León 2017, Latin American Politics and Society 59(4): 3-25, citado en la nota de ese id). Hoy ningún motor produce la protesta contra armados por unidad",
    "peldano": 5,
    "rol": "sin evidencia (exploración) hasta estimarlo"
   },
@@ -1298,7 +1338,7 @@
    "central": 0.554,
    "alto": 0.597,
    "unidad": "fracción registrada",
-   "fuente": "Cálculo propio con HRDAG: 450.665 muertes documentadas e imputadas frente a 813.707 estimadas en 1985-2018 (`hrdag-jep-cev-subregistro-1985-2018`, introducción y Tabla 2); el rango combina el intervalo del numerador (436.747-464.585) y el del denominador (777.852-852.756). No es la fracción del CNMH. Se recalcula con 1985-2012 para no tocar la bóveda",
+   "fuente": "Cálculo propio con HRDAG: 450.665 muertes documentadas e imputadas frente a 813.707 estimadas en 1985-2018 (`hrdag-jep-cev-subregistro-1985-2018`, introducción y Tabla 2); el rango combina el intervalo del numerador (436.747-464.585) y el del denominador (777.852-852.756). No es la fracción del CNMH. Se recalcula con 1993-2012 para no tocar la bóveda",
    "peldano": 1,
    "rol": "patrón de calibración 15 (HRDAG; el mismo rol que con ψ_V e ι)"
   },
@@ -1311,7 +1351,7 @@
    "central": null,
    "alto": 0.3,
    "unidad": "fracción registrada",
-   "fuente": "Sin evidencia directa: el CNMH (¡Basta Ya!, 2013) contó 220.000 muertes en 1958-2012, 0,27 de las 813.707 de HRDAG en 1985-2018, con periodos distintos (T12). Intervalo marcado; se recalcula con el SIEVCAC de 1985-2012 (`cnmh-sievcac-datos-gov-co-api`) frente a HRDAG del mismo periodo",
+   "fuente": "Sin evidencia directa: el CNMH (¡Basta Ya!, 2013) contó 220.000 muertes en 1958-2012, 0,27 de las 813.707 de HRDAG en 1985-2018, con periodos distintos (T12). Intervalo marcado; se recalcula con el SIEVCAC de 1993-2012 (`cnmh-sievcac-datos-gov-co-api`) frente a HRDAG del mismo periodo",
    "peldano": 5,
    "rol": "sin evidencia (intervalo)"
   },
@@ -1584,7 +1624,7 @@
    "central": null,
    "alto": null,
    "unidad": "razón (normalizada)",
-   "fuente": "Se calibran para que el reparto nacional de la corrida base reproduzca el de HRDAG de 1985-2012 (ι_k = parte_k / ocupación media_k, normalizado). Arranque, con ocupaciones iguales: las partes de la Tabla 13 con subregistro, con los «múltiples» (0,05) repartidos en proporción: contrainsurgentes 0,479 (paramilitares 0,46), insurgentes 0,292 (FARC-EP 0,23, ELN 0,03 y otras guerrillas 0,02), agentes del Estado 0,146 (0,14) y criminales 0,083 (otros grupos 0,08). Las de 1985-2018 tocan la bóveda: se recalculan con 1985-2012",
+   "fuente": "Se calibran para que el reparto nacional de la corrida base reproduzca el de HRDAG de 1993-2012 (ι_k = parte_k / ocupación media_k, normalizado). Arranque, con ocupaciones iguales: las partes de la Tabla 13 con subregistro, con los «múltiples» (0,05) repartidos en proporción: contrainsurgentes 0,479 (paramilitares 0,46), insurgentes 0,292 (FARC-EP 0,23, ELN 0,03 y otras guerrillas 0,02), agentes del Estado 0,146 (0,14) y criminales 0,083 (otros grupos 0,08). Las de 1985-2018 tocan la bóveda: se recalculan con 1993-2012",
    "peldano": 1,
    "rol": "patrón de calibración 15 (HRDAG)"
   },
@@ -1723,13 +1763,13 @@
    "latex": "\\beta_{cob}",
    "que": "Cobertura celular en la violencia y el control",
    "neutro": 0,
-   "bajo": null,
-   "central": null,
-   "alto": null,
-   "unidad": "logit por fracción de cobertura",
-   "fuente": "Sin evidencia: exploración, signo desconocido. Pierskalla y Hollenbach (2013) hallan más violencia en África, sin magnitud extraída (`pierskalla-hollenbach-2013`); en Irak el signo es el contrario. Al extraer la magnitud pasa a intervalo simétrico con el rango duplicado (peldaño 3), como pide la matriz; el panel de MinTIC empieza en 2015 (`mintic-cobertura-movil-centro-poblado-2015-2023`)",
-   "peldano": 5,
-   "rol": "sin evidencia (exploración)"
+   "bajo": -0.63,
+   "central": 0,
+   "alto": 0.89,
+   "unidad": "logit por cobertura completa de la cabecera",
+   "fuente": "Medido en Colombia el 8-dic (pregunta 14) con el panel municipal de 2015-2020: la llegada del 4G a la cabecera no cambia la violencia de forma distinguible de cero (ATT^hom_cob: +5,1 %, de −6,5 a +18,1; ATT^CNMH_cob: −4,4 %, de −12,5 a +4,4). El intervalo en logit sale de pasar el de la estimación (homicidios y CNMH, la unión de los dos) con la inversión numérica de β_N (4,7 logit por unidad de log hacia abajo y 5,3 hacia arriba): aproximación de escritorio, que se rehace con los parámetros estimados de la cadena. Pierskalla y Hollenbach (2013) hallan más violencia en África (`pierskalla-hollenbach-2013`, sin magnitud extraída); Shapiro y Weidmann (2015, citado de memoria: no está en el catálogo) menos en Irak: aquí no se confirma ninguno de los dos. Identificación débil (selección del despliegue, registro, ventana de 6 años): se publica el intervalo, no un signo. Validación sellada con 2021-2024",
+   "peldano": 2,
+   "rol": "estimado (intervalo del panel 2015-2020); validación sellada 2021-2024"
   },
   {
    "simbolo": "θ_oro",
@@ -1886,9 +1926,281 @@
    "fuente": "Sin evidencia: exploración. Vale 0 en la base; en escenarios lo fija M10",
    "peldano": 5,
    "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "α",
+   "latex": "\\alpha",
+   "que": "Exponente con que cae la influencia de otra unidad con la distancia (F1, M4.10)",
+   "neutro": null,
+   "bajo": 0.5,
+   "central": null,
+   "alto": 6,
+   "unidad": "adimensional",
+   "fuente": "Sin evidencia colombiana: ningún estudio mide el decaimiento del contagio de la violencia entre municipios con una potencia (Sánchez y Chacón 2005 mide un rezago de vecinos, y es el patrón reservado 17). Rango de `M10.F1` (de 0,5 a 6). Referencia de estructura: α_c = ln b / ln r, la dimensión de la jerarquía, cerca de 2 para la geografía plana; con α menor que 2 los lejanos dominan la suma. Se estima por perfil en una malla dentro del EM; si no le gana a ∞ fuera de muestra, vuelve a ∞",
+   "peldano": 5,
+   "rol": "rango de sensibilidad (exploración); estimado por perfil si corre el EM",
+   "valores_texto": {
+    "neutro": "∞ (solo W⁰, la vecindad de hoy)",
+    "central": "sin cifra"
+   }
+  },
+  {
+   "simbolo": "d₀",
+   "latex": "d_0",
+   "que": "Distancia de ablandamiento de la potencia (F1, M4.10)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "km, o niveles de la jerarquía anidada",
+   "fuente": "Dato derivado, no estimado: la mediana de la distancia al vecino más cercano de los centroides municipales (bajo y alto: la mitad y el doble), por calcular con la capa municipal del Marco Geoestadístico Nacional; en la variante anidada, d₀ = D₁ = 1 nivel",
+   "peldano": 1,
+   "rol": "dato derivado",
+   "valores_texto": {
+    "neutro": "no actúa con α = ∞",
+    "central": "por calcular"
+   }
+  },
+  {
+   "simbolo": "D₁, r, b",
+   "latex": "D_1,\\ r,\\ b",
+   "que": "Distancia del primer anillo, razón entre anillos y ramificación de la jerarquía anidada (F1, variante sin kilómetros)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "niveles de distancia; unidades por nivel",
+   "fuente": "Regla de esta especificación, la de M7.26 y `M10.F1`: D₁ = d₀ = 1, r = 2, con tres niveles sobre el municipio (subregión, departamento, nación); b sale de contar los municipios de cada nivel (n_ℓ(i)). Con b = 4 y r = 2, α_c = 2",
+   "peldano": 1,
+   "rol": "regla (estructura)",
+   "valores_texto": {
+    "neutro": "no actúan con α = ∞",
+    "central": "D₁ = 1, r = 2"
+   }
+  },
+  {
+   "simbolo": "ι_olas",
+   "latex": "\\iota_{olas}",
+   "que": "Interruptor del modo de olas: sortear el estado de cada unidad y correr la cascada de M4.33 en vez del campo medio",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": 1,
+   "unidad": "0 o 1",
+   "fuente": "Decisión de cómputo: con 0 corre el campo medio de hoy y M4.33 no existe; con 1 el escenario o el contrafactual corre por muestreo, con semillas pareadas. No se usa en la historia filtrada",
+   "peldano": "no aplica",
+   "rol": "decisión de cómputo (interruptor)"
+  },
+  {
+   "simbolo": "η",
+   "latex": "\\eta",
+   "que": "Fracción de unidades con umbral uniforme (la respuesta al contagio tiene pendiente 1) en la cascada de olas (F3, M4.33)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 1,
+   "unidad": "adimensional",
+   "fuente": "Cota dura 0 ≤ η ≤ 1; de 0 al techo porque la definición fija el signo (`M0.6`). Sin evidencia colombiana. El umbral uniforme es el caso crítico de Granovetter (1978) y Watts (2002). No calibra: se contrasta con el τ̂ observado y, si no pasa, vuelve a 0",
+   "peldano": 5,
+   "rol": "rango de sensibilidad (exploración)",
+   "valores_texto": {
+    "central": "sin cifra"
+   }
+  },
+  {
+   "simbolo": "R_max",
+   "latex": "R_{\\max}",
+   "que": "Rondas máximas de una cascada dentro del año (F3)",
+   "neutro": null,
+   "bajo": null,
+   "central": 50,
+   "alto": null,
+   "unidad": "rondas",
+   "fuente": "Decisión de cómputo (la de `M10.F3`); las veces que se toca R_max se cuentan y se avisan",
+   "peldano": "no aplica",
+   "rol": "decisión de cómputo"
+  },
+  {
+   "simbolo": "τ̂_mun",
+   "latex": "\\hat{\\tau}_{mun}",
+   "que": "Exponente de la cola de las víctimas de asesinato selectivo por municipio-año (CNMH, 1993-2012): contraste de F3, no insumo",
+   "neutro": null,
+   "bajo": null,
+   "central": 2.5,
+   "alto": null,
+   "unidad": "adimensional (exponente de la densidad; P(S > s) cae con pendiente −(τ − 1))",
+   "fuente": "Cálculo propio del 8-dic con `cnmh-sievcac-datos-gov-co-api` (tabla sysu-pezb, 11.787 municipio-años con víctimas, 141.855 víctimas; método de Clauset, Shalizi y Newman 2009 para datos discretos): τ̂ = 2,50 ± 0,05 con xmin = 30 (931 municipio-años en la cola). La lognormal ajusta igual (diferencia de log-verosimilitud de −0,57): no hay prueba de potencia. Mezcla el tamaño de la exposición con el contagio: no es el τ de la cascada entre municipios",
+   "peldano": 1,
+   "rol": "contraste (estimado, cálculo propio; no calibra)",
+   "valores_texto": {
+    "neutro": "no aplica"
+   }
+  },
+  {
+   "simbolo": "τ̂_mas",
+   "latex": "\\hat{\\tau}_{mas}",
+   "que": "Exponente de la cola de las víctimas por masacre (CNMH, 1993-2012): contraste de F3, no insumo",
+   "neutro": null,
+   "bajo": null,
+   "central": 3.69,
+   "alto": null,
+   "unidad": "adimensional (exponente de la densidad)",
+   "fuente": "Cálculo propio del 8-dic con `cnmh-sievcac-datos-gov-co-api` (tabla d78j-f66e, 2.964 masacres con 4 o más víctimas, 16.746 víctimas, máximo 60): τ̂ = 3,69 ± 0,05 con xmin = 4. La lognormal ajusta algo mejor (−1,53 de log-verosimilitud): una cola que se corta con el tamaño del evento. Es el tamaño de un evento, no de una cascada de municipios",
+   "peldano": 1,
+   "rol": "contraste (estimado, cálculo propio; no calibra)",
+   "valores_texto": {
+    "neutro": "no aplica"
+   }
+  },
+  {
+   "simbolo": "σ_e",
+   "latex": "\\sigma_e",
+   "que": "Dispersión del log-peso de un enlace de conducta que llega a M4 (A1, M4.32)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 0.5,
+   "unidad": "adimensional (desviación típica del logaritmo del peso)",
+   "fuente": "Techo de exploración de `M10.A1`, sin evidencia: con 0,5 el peso tiene coeficiente de variación de 0,53 y queda entre 0,39 y 2,01 en 90 % de los años. Se calibraría con la dispersión del efecto entre episodios (`M0.22`); con menos de 10 episodios por clase no se estima. Cinco enlaces activos: presencia estatal (M3), freno de la coca y legitimidad (M6), multiplicador (M8), escolaridad (M7) y valor agregado (M2), más la protesta contra armados (M5) cuando exista",
+   "peldano": 5,
+   "rol": "rango de sensibilidad (exploración)",
+   "valores_texto": {
+    "central": "sin cifra"
+   }
+  },
+  {
+   "simbolo": "φ_e",
+   "latex": "\\varphi_e",
+   "que": "Persistencia anual del log-peso de un enlace (A1)",
+   "neutro": null,
+   "bajo": 0,
+   "central": null,
+   "alto": 0.9,
+   "unidad": "por año",
+   "fuente": "Cota dura 0 ≤ φ < 1 (estacionariedad). El tope 0,9 es de exploración, del orden de la persistencia anual de la protesta (0,82 a 0,88), que es una referencia y no una medida de este peso. Sin evidencia",
+   "peldano": 5,
+   "rol": "rango de sensibilidad",
+   "valores_texto": {
+    "neutro": "no aplica con σ = 0",
+    "central": "sin cifra"
+   }
+  },
+  {
+   "simbolo": "π_e",
+   "latex": "\\pi_e",
+   "que": "Probabilidad anual de que un enlace de conducta se corte y llegue su valor de referencia (A1)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 0.3,
+   "unidad": "probabilidad por año",
+   "fuente": "Cota 0 ≤ π < 1; el tope 0,3 es de exploración: el enlace que pasa pesa 1/(1 − π) = 1,43. Sin evidencia",
+   "peldano": 5,
+   "rol": "rango de sensibilidad",
+   "valores_texto": {
+    "central": "sin cifra"
+   }
+  },
+  {
+   "simbolo": "ρ_c",
+   "latex": "\\rho_c",
+   "que": "Parte de la varianza de z que viene del factor común del motor emisor, compartido por sus enlaces de conducta (A1)",
+   "neutro": null,
+   "bajo": 0,
+   "central": null,
+   "alto": 0.5,
+   "unidad": "fracción",
+   "fuente": "Cota dura 0 ≤ ρ_c ≤ 1; el tope 0,5 es de exploración. Sin evidencia: se estimaría con la correlación entre los residuos del efecto de enlaces que salen del mismo motor. En M4 comparten factor los dos enlaces de M6 (freno de la coca y legitimidad)",
+   "peldano": 5,
+   "rol": "rango de sensibilidad",
+   "valores_texto": {
+    "neutro": "no aplica con σ = 0",
+    "central": "sin cifra"
+   }
+  },
+  {
+   "simbolo": "ATT^hom_cob",
+   "latex": "\\widehat{\\text{ATT}}^{hom}_{cob}",
+   "que": "Efecto de que llegue el 4G a la cabecera en los homicidios municipales (Policía), 2015-2020",
+   "neutro": 0,
+   "bajo": -6.5,
+   "central": 5.1,
+   "alto": 18.1,
+   "unidad": "% del conteo municipal (log(1 + y); estimador de Sun y Abraham)",
+   "fuente": "Cálculo propio del 8-dic (pregunta 14): `mintic-cobertura-movil-centro-poblado-2015-2023` y `mindefensa-policia-homicidio-municipal`; 741 municipios, 4.446 observaciones, 31 departamentos. Intervalo de 95 %, errores por departamento. Callaway y Sant'Anna: +2,1 % (−8,7 a +14,1); efectos fijos de municipio y año: +1,3 % (−3,5 a +6,5); Poisson: −1,0 % (−8,0 a +6,6). Adelantos conjuntamente cero (p = 0,59). No se distingue de cero",
+   "peldano": 2,
+   "rol": "estimado (panel municipal 2015-2020); validación sellada 2021-2024"
+  },
+  {
+   "simbolo": "ATT^CNMH_cob",
+   "latex": "\\widehat{\\text{ATT}}^{CNMH}_{cob}",
+   "que": "Efecto de que llegue el 4G a la cabecera en los casos de asesinato selectivo del CNMH, 2015-2020",
+   "neutro": 0,
+   "bajo": -12.5,
+   "central": -4.4,
+   "alto": 4.4,
+   "unidad": "% del conteo municipal (log(1 + y); estimador de Sun y Abraham)",
+   "fuente": "Igual que la fila anterior, con `cnmh-sievcac-datos-gov-co-api` (tabla sysu-pezb: asesinatos selectivos, 2.447 casos en el panel; no es toda la violencia del conflicto). Callaway y Sant'Anna: −3,3 % (−9,5 a +3,4); efectos fijos: −0,6 % (−4,3 a +3,2); adelantos conjuntamente cero (p = 0,60). No se distingue de cero",
+   "peldano": 2,
+   "rol": "estimado (panel municipal 2015-2020); validación sellada 2021-2024"
+  },
+  {
+   "simbolo": "κ_w",
+   "latex": "\\kappa_w",
+   "que": "Concentración de la Dirichlet con que se mueven los pesos del índice público (M4.34)",
+   "neutro": null,
+   "bajo": 5,
+   "central": 20,
+   "alto": 100,
+   "unidad": "adimensional",
+   "fuente": "Decisión de diseño, sin evidencia: con 20, cada peso de un componente se mueve cerca de una cuarta parte de su valor; con 100, apenas; con 5, mucho. Se publica la sensibilidad",
+   "peldano": 5,
+   "rol": "supuesto · rango de sensibilidad"
+  },
+  {
+   "simbolo": "σ^med_c",
+   "latex": "\\sigma^{med}_c",
+   "que": "Error de medida de cada componente del índice público",
+   "neutro": 0,
+   "bajo": 0,
+   "central": 0.25,
+   "alto": 0.5,
+   "unidad": "desviaciones estándar del componente",
+   "fuente": "Sin evidencia por componente: donde hay dos versiones de la misma serie (la coca de SIMCI revisada y la original; las luces armonizadas) se usa la desviación entre ellas; donde no, 0,25 (la mitad del techo de 0,5). Sin estudio no es cero",
+   "peldano": 5,
+   "rol": "supuesto · rango de sensibilidad"
+  },
+  {
+   "simbolo": "p̄_a, p̄_b, c̄_a, c̄_b",
+   "latex": "\\bar p_a,\\ \\bar p_b,\\ \\bar c_a,\\ \\bar c_b",
+   "que": "Cortes de la calidad del índice público: probabilidad de la clase más probable y peso de los componentes con dato (alta y baja)",
+   "neutro": null,
+   "bajo": 0.5,
+   "central": null,
+   "alto": 0.8,
+   "unidad": "probabilidad; fracción del peso",
+   "fuente": "Regla de diseño (0,8 y 0,8 para alta; 0,5 y 0,5 para baja), sin evidencia; se publica cuánto cambian las clases al moverlos",
+   "peldano": 5,
+   "rol": "regla · rango de sensibilidad",
+   "valores_texto": {
+    "central": "p̄_a = c̄_a = 0,8; p̄_b = c̄_b = 0,5"
+   }
+  },
+  {
+   "simbolo": "S",
+   "latex": "S",
+   "que": "Repeticiones con que se calcula el intervalo del índice público",
+   "neutro": null,
+   "bajo": null,
+   "central": 1000,
+   "alto": null,
+   "unidad": "repeticiones",
+   "fuente": "Decisión de cómputo: con 1.000, el error de Monte Carlo del percentil 95 es menor que una centésima de desviación estándar",
+   "peldano": "no aplica",
+   "rol": "decisión de cómputo"
   }
  ],
- "cuenta_parametros": "**Cuenta:** 5 libres (β_c, β_p, ψ_V, ψ_D, φ_q), dentro del tope de 5, con dos condiciones. (1) Regla 1 de la sección 4.5 (a lo sumo un libre por cada tres criterios independientes): el patrón 18 cuenta como un patrón; sus cuatro coeficientes del café salen de una misma regresión con un mismo choque, y con κ_ol fijado con el cociente de los dos del petróleo queda un solo criterio del petróleo, así que no llega a seis criterios independientes para β_c y β_p. Antes de sellar `patrones.json` se le agregan criterios independientes con la misma regresión sobre los datos observados de otros episodios (ruptura del pacto cafetero de 1989, con 1988-1993; bonanza petrolera de 2010-2012), que la matriz ya lista como eventos de calibración; si no se llega a tres por libre, β_p pasa a rango de sensibilidad y solo se ajusta β_c. ψ_V tiene la serie anual de HRDAG de 1985-2012 (el total y dos picos en años no vecinos); ψ_D, el año del pico, su concentración en las zonas de expansión contrainsurgente y el nivel del pico; φ_q, el año y el nivel del pico de la coca y el mínimo de 2012, si llega la serie anual de Γ^er. (2) Identificación: si más de un tercio de los libres no se identifica, vuelven al neutro. Los coeficientes estimados de la cadena son unos 60 a 80 en la versión municipal (unos 18 son tasas de registro atadas a su previo) y unos 10 en la departamental; con β⁺ fijo en 1 y la favorabilidad neta parametrizada por diferencias (δ, tres por componente), el número efectivo se publica después de esos recortes.",
+ "cuenta_parametros": "**Cuenta:** 5 libres (β_c, β_p, ψ_V, ψ_D, φ_q), dentro del tope de 5, con dos condiciones. (1) Regla 1 de la sección 4.5 (a lo sumo un libre por cada tres criterios independientes): el patrón 18 cuenta como un patrón; sus cuatro coeficientes del café salen de una misma regresión con un mismo choque, y con κ_ol fijado con el cociente de los dos del petróleo queda un solo criterio del petróleo, así que no llega a seis criterios independientes para β_c y β_p. Antes de sellar `patrones.json` se le agregan criterios independientes con la misma regresión sobre los datos observados de otros episodios (bonanza petrolera de 2010-2012 y, para el café, 2006-2012), que la matriz ya lista como eventos de calibración. La ruptura del pacto cafetero de 1989 (1988-1993) queda antes de 1993 y sale por D6, así que el conteo se rehace al sellar: si no se llega a tres por libre, β_p pasa a rango de sensibilidad y solo se ajusta β_c, y si β_c tampoco llega, los dos pasan a rango de sensibilidad (los libres bajan a 3 o 4, dentro del tope). ψ_V tiene la serie anual de HRDAG de 1993-2012 (el total y dos picos en años no vecinos); ψ_D, el año del pico, su concentración en las zonas de expansión contrainsurgente y el nivel del pico; φ_q, el año y el nivel del pico de la coca y el mínimo de 2012, si llega la serie anual de Γ^er. (2) Identificación: si más de un tercio de los libres no se identifica, vuelven al neutro. Los coeficientes estimados de la cadena son unos 60 a 80 en la versión municipal (unos 18 son tasas de registro atadas a su previo) y unos 10 en la departamental; con β⁺ fijo en 1 y la favorabilidad neta parametrizada por diferencias (δ, tres por componente), el número efectivo se publica después de esos recortes.",
  "entradas": [
   {
    "variable": "Precios reales del café, el petróleo y el oro, y precio por exposición",
@@ -2057,6 +2369,24 @@
    "unidad": "—",
    "de": "M10",
    "cuando": "fuera del paso"
+  },
+  {
+   "variable": "Distancia entre centroides municipales y jerarquía municipio ⊂ subregión ⊂ departamento ⊂ nación (F1)",
+   "unidad": "km; niveles",
+   "de": "dato fijo (DANE, Marco Geoestadístico Nacional; subregiones PDET y oficiales); sin motor",
+   "cuando": "fija"
+  },
+  {
+   "variable": "Pesos aleatorios ω_{e,t} de los enlaces de conducta (A1), con el factor común por motor emisor y las semillas pareadas",
+   "unidad": "adimensional",
+   "de": "M10",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Interruptor ι_olas, fracción η de umbrales uniformes y sorteos u_{i,t} de la cascada (F3)",
+   "unidad": "0 o 1; fracción; uniforme",
+   "de": "M10 (configuración y semillas)",
+   "cuando": "mismo año"
   }
  ],
  "salidas": [
@@ -2065,7 +2395,7 @@
    "unidad": "fracción",
    "a": [
     "M8 · año siguiente (por subregión)",
-    "M10 · mapas por subregión"
+    "M10 · mapas por municipio (D7)"
    ]
   },
   {
@@ -2087,8 +2417,8 @@
    "unidad": "por 100.000 habitantes",
    "a": [
     "M2 · mismo año",
-    "M5 · mismo año (cierre, paso 9)",
-    "M10 · mismo año (paso 9)"
+    "M5 · mismo año (cierre, paso 10)",
+    "M10 · mismo año (paso 10)"
    ]
   },
   {
@@ -2173,6 +2503,20 @@
    "a": [
     "M9 · mismo año"
    ]
+  },
+  {
+   "variable": "Tamaño de las olas de violencia S_t y de cada ola (solo en el modo de olas; exploración, sin cifra para decidir)",
+   "unidad": "unidades",
+   "a": [
+    "M10 · reporte y contraste con lo observado · mismo año"
+   ]
+  },
+  {
+   "variable": "Índice público de favorabilidad armada con intervalo de 90 %, probabilidad de cada clase y calidad, por municipio y año",
+   "unidad": "desviaciones estándar; probabilidad; alta, media o baja",
+   "a": [
+    "M10 · páginas públicas · cierre, paso 10"
+   ]
   }
  ],
  "como_se_estima": [
@@ -2184,17 +2528,17 @@
   {
    "patron": "Cadena oculta (estimación por EM, no calibración)",
    "serie": "Acciones bélicas del CNMH (`cnmh-sievcac-datos-gov-co-api`; cobertura por confirmar); presencia de las bases de Osorio (`osorio-2023-presencia-armados-siete-bases`: ViPAA desde 1998, CERAC-Restrepo, López en 1997-2005, CEDE solo guerrilla, UCDP estatal de `ucdp-ged-26-1` con su cambio de cobertura en 1999); anomalías de la MOE solo en 2010-2012 y si se consiguen (`moe-mapas-riesgo-electoral`: las series anteriores no se verificaron). Las alertas de la Defensoría (desde 2017) quedan fuera de la estimación",
-   "periodo": "1993-2012 municipal (1988-2012 para el patrón 18); departamental desde 1970. En 1993-2009 hay solo dos clases de observable: se publica cómo separan la disputa del dominio"
+   "periodo": "1993-2012, municipal y departamental (D6: no hay 1970-1992). En 1993-2009 hay solo dos clases de observable: se publica cómo separan la disputa del dominio"
   },
   {
    "patron": "Patrón 18 (β_c, β_p)",
-   "serie": "Dube y Vargas (2013; borrador de 2008, marcado hasta cotejar la versión de revista; `f13-dube-vargas-2013-commodities-conflicto`): Tabla IV (A, petróleo; B, café con VI) con la misma regresión de efectos fijos sobre el panel simulado de 1988-2005 (en el paquete de Osorio); la Tabla II solo con un panel de 1994-2005. Criterios independientes que se agregan antes de sellar: la misma regresión sobre los datos observados de 1988-1993 (ruptura del pacto cafetero de 1989) y de 2006-2012 (petróleo)",
-   "periodo": "1988-2012"
+   "serie": "Dube y Vargas (2013; borrador de 2008, marcado hasta cotejar la versión de revista; `f13-dube-vargas-2013-commodities-conflicto`): Tabla IV (A, petróleo; B, café con VI) con la misma regresión de efectos fijos sobre el panel simulado, que con D6 es el de 1994-2005 (la cadena parte de 1993): el café se compara con la Tabla II (1994-2005) y el petróleo, cuya Tabla IV A es de 1988-2005, con la misma regresión sobre el panel observado de 1994-2005 (por correr con el paquete de Osorio; la Tabla IV queda como contexto). Criterios independientes que se agregan antes de sellar: la misma regresión sobre los datos observados de 2006-2012 (petróleo y café); el de 1988-1993 (ruptura del pacto cafetero de 1989) sale por D6",
+   "periodo": "1993-2012"
   },
   {
    "patron": "Patrón 15 (ψ_V e ι)",
-   "serie": "Serie anual de HRDAG de 1985-2012: total y reparto por responsable, recalculados sin 2013-2018 (`hrdag-jep-cev-subregistro-1985-2018`). Los homicidios del DANE (`dane-eevv-defunciones-microdatos-1979-2022`) y de UNODC vía WDI prueban la cuña del fondo en la prueba de estructura (picos de 1991 y 2002)",
-   "periodo": "1985-2012 (homicidios desde 1979)"
+   "serie": "Serie anual de HRDAG de 1993-2012: total y reparto por responsable, recalculados sin 2013-2018 (`hrdag-jep-cev-subregistro-1985-2018`). Los homicidios del DANE (`dane-eevv-defunciones-microdatos-1979-2022`) y de UNODC vía WDI prueban la cuña del fondo en la prueba de estructura (pico de 2002; el de 1991 queda antes de 1993, D6)",
+   "periodo": "1993-2012"
   },
   {
    "patron": "Patrón 20 (ψ_D)",
@@ -2209,14 +2553,19 @@
   {
    "patron": "Patrón 16 (sin libre: lo reproduce la cadena)",
    "serie": "Fracción de municipios con actividad o presencia armada (bases de Osorio; CNMH)",
-   "periodo": "1988-2012 municipal; 1974-1992 departamental como prueba de estructura con cuñas congeladas"
+   "periodo": "1993-2012 municipal (D6: sin la prueba de estructura departamental de 1974-1992)"
+  },
+  {
+   "patron": "Pregunta 14 (cobertura celular y violencia; estimada, no libre)",
+   "serie": "MinTIC `mintic-cobertura-movil-centro-poblado-2015-2023` (tratamiento: 4G en la cabecera, de cualquier operador); Policía `mindefensa-policia-homicidio-municipal` y asesinatos selectivos del CNMH (`cnmh-sievcac-datos-gov-co-api`, tabla sysu-pezb), con la coca municipal (`simci-coca-municipal-2001-2024`) y la población de 5 a 16 años del MEN como controles; estimador de Sun y Abraham (M4.35)",
+   "periodo": "2015-2020 (este canal se estima aparte de la cadena, que parte de 1993)"
   }
  ],
  "validacion": [
   {
    "patron": "Patrón 17 (reservado)",
    "serie": "Sánchez y Chacón (2005), Cuadro 3 (`f16-sanchez-chacon-conflicto-estado-descentralizacion-1974-2002`)",
-   "periodo": "1985-2002",
+   "periodo": "1993-2002 (el estudio cubre 1974-2002; con D6 la ventana simulada es más corta, y se declara)",
    "criterio": "El mismo probit espacial sobre la presencia simulada da rezago espacial (0,39 FARC; 0,31 ELN) y temporal (0,19; 0,13) dentro del intervalo publicado"
   },
   {
@@ -2234,13 +2583,13 @@
   {
    "patron": "Patrón 24 (reservado)",
    "serie": "Dube y Naidu (2015) (`dube-naidu-2015-bases-bullets-ballots`; versión NBER), con las tres versiones de la serie de ayuda",
-   "periodo": "1988-2005",
+   "periodo": "1993-2005",
    "criterio": "Signo del efecto total simulado (directo y por M3, con M3 acoplado): la ayuda sube los ataques paramilitares en los municipios con base y no mueve los guerrilleros"
   },
   {
    "patron": "Patrón 26 (reservado)",
    "serie": "Ch, Shapiro, Steele y Vargas (2018) (`f14-ch-shapiro-steele-vargas-2018-impuestos-y-conflicto-municipal`)",
-   "periodo": "1988-2013",
+   "periodo": "1993-2013",
    "criterio": "Signo: predial y formalización suben con dominio contrainsurgente y bajan con dominio insurgente. Con el intervalo de ζ_k, M4.26 no puede dar el primer signo: fallo previsto, que se reporta sin agregar parámetros"
   },
   {
@@ -2287,7 +2636,7 @@
   },
   {
    "patron": "Prospectiva",
-   "serie": "Zonas en disputa por subregión, registradas con huella al cerrar E3",
+   "serie": "Zonas en disputa por municipio (D7), con intervalo y calidad, registradas con huella al cerrar E3",
    "periodo": "2027-2028",
    "criterio": "Se compara con datos oficiales, alertas de la Defensoría y mapas de la MOE; se publica el resultado"
   },
@@ -2296,6 +2645,36 @@
    "serie": "Mejía y Restrepo (2013), «Bushes and Bullets» (`mejia-restrepo-2013-bushes-and-bullets`): elasticidades de 0,125 (homicidios), 0,30 (desplazamiento) y 0,20 (ataques insurgentes) al valor de la coca",
    "periodo": "1994-2008",
    "criterio": "Signo y orden de magnitud, como patrón reservado nuevo"
+  },
+  {
+   "patron": "Pregunta 14 (sellada)",
+   "serie": "Los mismos datos de 2021-2024 (la cobertura llega a 2023-T3): los abre quien guarda el sello (D9) con `bajar_validacion.py`, después de verificar la huella del guion",
+   "periodo": "2021-2024",
+   "criterio": "Se confirma si el coeficiente de intensidad (fracción de los 5.819 centros poblados estables con 4G) cae dentro del intervalo registrado (homicidios: −0,105 a +0,010; asesinatos selectivos: −0,085 a +0,009) y no es positivo y significativo al 5 %. Se refuta si es positivo y significativo o si el punto cae por debajo del límite inferior. Si el intervalo de validación contiene todo el registrado, no concluye. La validación con cohortes nuevas de la cabecera no es posible: a 2023-T3 solo quedan 2 municipios sin 4G"
+  },
+  {
+   "patron": "Red autosimilar (F1)",
+   "serie": "Puntaje de Brier de las transiciones y AUC contra la fuente dejada fuera, con α estimado frente a α = ∞",
+   "periodo": "2013-2024",
+   "criterio": "Mejor que α = ∞ (la vecindad de hoy) por más que el error de bootstrap; si no, α = ∞ y el índice vuelve a ser el de hoy"
+  },
+  {
+   "patron": "Olas de violencia (F3, contraste)",
+   "serie": "Cola de las víctimas de asesinato selectivo por municipio-año y de las víctimas por masacre del CNMH (τ̂ = 2,50 y 3,69 con 1993-2012) y, cuando se bajen, los municipio-año estimados de HRDAG (`hrdag-jep-cev-subregistro-1985-2018`), contra los tamaños simulados de M4.33 sobre observables simulados",
+   "periodo": "1993-2012; fuera de muestra, 2013-2024",
+   "criterio": "El τ simulado cae dentro del observado ± 2 errores estándar de bootstrap, y en lo observado la potencia le gana a la lognormal y a la exponencial (Clauset, Shalizi y Newman 2009; hoy la lognormal ajusta igual o algo mejor); si no, η = 0 y ι_olas = 0"
+  },
+  {
+   "patron": "Peso aleatorio de los enlaces (A1)",
+   "serie": "Cobertura de las bandas de 80 % y 95 % de π y de la tasa de homicidios, con σ_e > 0 frente a σ_e = 0 y los mismos sorteos pareados",
+   "periodo": "2013-2024",
+   "criterio": "La cobertura mejora; si no, σ_e = 0"
+  },
+  {
+   "patron": "Índice público (cobertura del intervalo)",
+   "serie": "El índice de 2012 recalculado con las cifras revisadas (la coca de SIMCI revisada, las luces armonizadas, el predial)",
+   "periodo": "1993-2012, con las revisiones posteriores",
+   "criterio": "El intervalo de 90 % contiene el valor recalculado en al menos 90 % de los municipio-años; si no, σ^med_c sube hasta que lo logre y se publica el nuevo valor"
   }
  ],
  "rechazo": [
@@ -2305,16 +2684,21 @@
   "Si una cuña explica más de la mitad de la variación de su salida o tiene tendencia, los contrafactuales de esa salida bajan un nivel de calidad.",
   "Si más de un tercio de los libres no se identifica (intervalo posterior de 90 % mayor que la mitad del rango previo), esos libres vuelven al neutro. φ_q vuelve al neutro si no llega la serie anual de Γ^er.",
   "Si los nombres de los estados cambian entre arranques o con el etiquetado más que lo que se fije en `patrones.json`, se publica la versión de 2 estados.",
-  "Si un contrafactual cae en una zona con dos equilibrios (la prueba de estabilidad del campo medio), su resultado se marca «sujeto a histéresis» y no se publica como cifra para decidir."
+  "Si un contrafactual cae en una zona con dos equilibrios (la prueba de estabilidad del campo medio), su resultado se marca «sujeto a histéresis» y no se publica como cifra para decidir.",
+  "Cobertura celular (pregunta 14, 8-dic): si la validación sellada de 2021-2024 refuta el intervalo registrado, β_cob vuelve a exploración sin cifra y el resultado se publica como fallo, sin reajustar la especificación. Si no concluye (el intervalo contiene todo el registrado), se queda con el intervalo de 2015-2020 y su peldaño 2, marcado «sin validar».",
+  "Red autosimilar (F1): si con α estimado no se mejora el Brier ni el AUC de la bóveda frente a α = ∞, α = ∞.",
+  "Olas (F3): si el τ simulado no cae en el observado, o si en lo observado la potencia no le gana a la lognormal, η = 0 y ι_olas = 0, y el modo de olas queda como prueba de sensibilidad.",
+  "Peso aleatorio (A1): si σ_e > 0 no mejora la cobertura fuera de muestra, σ_e = 0.",
+  "Índice público: si el intervalo no cubre el valor recalculado con las revisiones en 90 % de los municipio-años, no se publica con ese ancho; si la calidad es baja en más de la mitad de los municipios de un departamento, ese departamento se publica con la clase más probable y sin cifra de índice."
  ],
- "neutro": "Neutro para la huella y la prueba de neutralidad: todos los términos de choque en 0 (los de G, los coeficientes de choque de la contienda y del precio, el sanitario en la salida del dominio y los de exploración), sin multiplicador de M8 (m = 1), el recaudo local sin respuesta (ζ = ζ_k = 0) y el zoom sin cambio (κ_s = 0 y χ = 0). La estructura estimada de la historia (interceptos, pesos δ, contagio ρ±, vacío β_V) se queda en sus valores, porque no es un choque: sus neutros (ρ± = 0, β_V = 0, sin reemplazo) son para las pruebas de parsimonia, no para la huella. ψ_V y ψ_D no se apagan. En ese modo M4 entrega a M2, M3, M5, M6 y M7 la historia observada de cada año (violencia, coca, desplazamiento, tierra, recaudo local), con las cuñas año a año: no es cero violencia. A M8 no le entrega favorabilidad (M8 apagado) y al zoom no le cambia nada: el enganche 4 de `model.js` queda con la dinámica de seguridad propia de Steven y extorsión 0, así que `node tools/regresion.js` da idéntico. Las probabilidades de control π se siguen calculando como salida descriptiva (atlas).",
+ "neutro": "Neutro para la huella y la prueba de neutralidad: todos los términos de choque en 0 (los de G, los coeficientes de choque de la contienda y del precio, el sanitario en la salida del dominio y los de exploración), sin multiplicador de M8 (m = 1), el recaudo local sin respuesta (ζ = ζ_k = 0) y el zoom sin cambio (κ_s = 0 y χ = 0). La estructura estimada de la historia (interceptos, pesos δ, contagio ρ±, vacío β_V) se queda en sus valores, porque no es un choque: sus neutros (ρ± = 0, β_V = 0, sin reemplazo) son para las pruebas de parsimonia, no para la huella. ψ_V y ψ_D no se apagan. En ese modo M4 entrega a M2, M3, M5, M6 y M7 la historia observada de cada año (violencia, coca, desplazamiento, tierra, recaudo local), con las cuñas año a año: no es cero violencia. A M8 no le entrega favorabilidad (M8 apagado) y al zoom no le cambia nada: el enganche 4 de `model.js` queda con la dinámica de seguridad propia de Steven y extorsión 0, así que `node tools/regresion.js` da idéntico. Las probabilidades de control π se siguen calculando como salida descriptiva (atlas). Los mecanismos del 8-dic tienen neutro exacto: α = ∞ (M4.10 devuelve W⁰, el rezago de hoy), ι_olas = 0 y η = 0 (no hay cascada dentro del año: el campo medio de hoy), σ_e = 0 y π_e = 0 (ω = 1 en todo enlace de conducta) y β_cob = 0 (la cobertura no mueve el control). El índice público no tiene neutro: es una salida, y con σ^med = 0 y κ_w → ∞ su intervalo se reduce al valor central. Cálculo propio (`revision.py`): con α = ∞ la matriz w es igual a W⁰ en todas sus entradas; con σ = 0 y π = 0, ω vale 1 sin diferencia.",
  "artificios": [
   "EM (Baum-Welch) para una cadena oculta no homogénea de 7 estados conjuntos, con covariables en las transiciones, binomial negativa en las observaciones y previos en las tasas de registro, los pesos y el contagio (máximo a posteriori). Con el rezago espacial por campo medio es un pseudo-EM: se registra la verosimilitud de cada iteración y se avisa si deja de subir. Paso E con avance y retroceso: N × T × S² ≈ 1.100 × 25 × 49 ≈ 1,3 millones de operaciones por fuente. Paso M: logit multinomial ponderado por Newton (IRLS) con unos 60 a 80 coeficientes y unas 200.000 filas, con el orden de las emisiones impuesto. Estimado: segundos por iteración en Node y horas para 20 arranques de 200 a 500 iteraciones; se mide en E0. En la versión departamental (33 unidades), milisegundos por iteración.",
   "Rezago espacial por campo medio: la cadena acoplada exacta tiene 7^N estados y no se puede calcular. Los vecinos entran con sus probabilidades suavizadas de la iteración anterior. Antes de usarlo se corre la prueba de recuperación con datos sintéticos de parámetros conocidos.",
   "Estabilidad del campo medio antes de cada contrafactual: se itera desde «todo Estado» y desde «todo armado»; si llegan a equilibrios distintos, la salida se marca «sujeta a histéresis» y se publica el ρ crítico de la corrida. Con los arranques corregidos y W̄ centrado hay dos equilibrios desde ρ⁺ = ρ⁻ = 2 (1,5 con la entrada baja); sin centrar, la entrada baja da dos equilibrios desde 3 y la central lleva la disputa o el dominio armado a 0,94 con 2 (cálculo propio, `recalculo.py`).",
   "Arranques múltiples y nombres de los estados anclados por el orden de las emisiones (presencia E < D < A; combates máximos en D). Se publica cuánto cambian los mapas entre arranques y con otro etiquetado.",
   "Incertidumbre con la matriz de información de Louis (1982) y, para las conclusiones finales, 50 réplicas de bootstrap paramétrico.",
-  "Inferencia indirecta para β_c y β_p: se simula el panel de 1988-2005, se corre la regresión de efectos fijos de Dube y Vargas sobre lo simulado y se minimiza la distancia a sus coeficientes (Tabla IV), ponderada por sus errores estándar (Nelder-Mead en dos dimensiones; unas 200 evaluaciones × 20 semillas; minutos). Con β⁺ fijo en 1, la escala con que se calibran es la misma con que se usan.",
+  "Inferencia indirecta para β_c y β_p: se simula el panel de 1994-2005 (D6), se corre la regresión de efectos fijos de Dube y Vargas sobre lo simulado y se minimiza la distancia a sus coeficientes (Tabla IV), ponderada por sus errores estándar (Nelder-Mead en dos dimensiones; unas 200 evaluaciones × 20 semillas; minutos). Con β⁺ fijo en 1, la escala con que se calibran es la misma con que se usan.",
   "Calibración de ψ_V (con ι), ψ_D y φ_q por mínimos cuadrados contra las series nacionales (búsqueda en una dimensión cada uno; segundos).",
   "Contienda de la coca en forma cerrada, con z dado (M4.22). Prueba de coherencia, no de validación: la respuesta simulada de la cocaína al consumidor a 1 % más de gasto de EE. UU. debe caer en el intervalo de ε_er y ε_in. Con z fijo, el área responde al gasto con elasticidad −(1 − q), de −0,68 a −0,84: si la prueba falla, z pasa a ser la mejor respuesta de los productores de Mejía y Restrepo (2016) al portar su forma exacta.",
   "Lazo coca–control: con la renta potencial en la favorabilidad, el lazo queda abierto en la estimación y en la simulación. La variante con la renta realizada se estima con el área predicha y publica la ganancia del lazo (radio espectral del jacobiano) en cada corrida.",
@@ -2322,7 +2706,12 @@
   "Binomial negativa (Poisson-gamma) para las fuentes de conteo, la violencia y el desplazamiento, que tienen sobredispersión.",
   "Pruebas: puntaje de Brier, AUC, validación cruzada espacial en 5 pliegues, umbral binomial de los reservados (con 6 reservados hacen falta los 6).",
   "Variantes de estructura, todas publicadas: 2 o 5 estados (zonas de Kalyvas), logit anidado frente a plano, sin reemplazo entre armados, contagio por tipo, renta realizada en la favorabilidad, Tullock frente a Hirshleifer en la contienda, cuña aditiva o proporcional.",
-  "Simulación de juguete (scripts `sim_m4.py`, `sim_m4b.py` y `sim_m4c.py` de la especificación, y `recalculo.py` de la corrección, en la carpeta de trabajo): con los arranques corregidos de la cadena de 7 estados (α_ED = −2,76; α_DE = α_DA = −0,48 con α_rep = −3; α_AD = −0,94) la fracción estacionaria en disputa o dominio armado es 0,54, la misma de la cadena de 3 estados con que se hicieron las primeras cuentas (0,27 y 0,64 con los extremos de la entrada); la memoria de la condición inicial cae a 5 % en unos 23 años (|λ₂| = 0,88); +4 % a +9 % de violencia en el municipio cafetero medio piden β_c de 0,035 a 0,125, y +13 % a +27 % en el petrolero piden β_p de 0,11 a 0,42, según la presencia de base (0,54 o 0,19); con la entrada de 0,16 repartida en tres tipos, β_V = ln 2,94 da una razón de entrada de 2,66 por año; para mover ±0,24 log la violencia de la unidad más expuesta el primer año, la favorabilidad neta tiene que moverse de −1,13 a +1,28 logit (de −0,20 a +0,28 en el equilibrio), y por ese canal la violencia no puede subir más de 0,8 log; con θ_L = 3,36, USD 26 millones por productor y n_p ≈ 2,3 la contienda reproduce las dos fotos de Mejía y Restrepo (un chequeo de coherencia, no una prueba: es la misma calibración); duplicar la violencia multiplica el desplazamiento por 1,55."
+  "Simulación de juguete (scripts `sim_m4.py`, `sim_m4b.py` y `sim_m4c.py` de la especificación, y `recalculo.py` de la corrección, en la carpeta de trabajo): con los arranques corregidos de la cadena de 7 estados (α_ED = −2,76; α_DE = α_DA = −0,48 con α_rep = −3; α_AD = −0,94) la fracción estacionaria en disputa o dominio armado es 0,54, la misma de la cadena de 3 estados con que se hicieron las primeras cuentas (0,27 y 0,64 con los extremos de la entrada); la memoria de la condición inicial cae a 5 % en unos 23 años (|λ₂| = 0,88); +4 % a +9 % de violencia en el municipio cafetero medio piden β_c de 0,035 a 0,125, y +13 % a +27 % en el petrolero piden β_p de 0,11 a 0,42, según la presencia de base (0,54 o 0,19); con la entrada de 0,16 repartida en tres tipos, β_V = ln 2,94 da una razón de entrada de 2,66 por año; para mover ±0,24 log la violencia de la unidad más expuesta el primer año, la favorabilidad neta tiene que moverse de −1,13 a +1,28 logit (de −0,20 a +0,28 en el equilibrio), y por ese canal la violencia no puede subir más de 0,8 log; con θ_L = 3,36, USD 26 millones por productor y n_p ≈ 2,3 la contienda reproduce las dos fotos de Mejía y Restrepo (un chequeo de coherencia, no una prueba: es la misma calibración); duplicar la violencia multiplica el desplazamiento por 1,55.",
+  "Red autosimilar (F1): con unos 1.100 municipios, la matriz w(α) tiene 1,2 millones de pares y se calcula exacta una vez por cada α de la malla (7 valores) y se guarda; el EM recorre la malla como un perfil, con ρ± reestimados en cada punto (7 veces el costo del paso M). La variante anidada cuesta O(N · 3) por año. Los pesos se calculan con logaritmos para no desbordar con α grande.",
+  "Olas (F3): muestreo por año con la regla de M4.33 (a lo sumo R_max = 50 rondas; en la práctica el número de rondas es el diámetro de la cascada), 100 semillas por juego de parámetros. Es la única parte de M4 que no corre por probabilidades.",
+  "Peso aleatorio (A1): un AR(1) por enlace y un factor común por emisor, con el generador de M10.16 (semilla por enlace y año); el costo es de un normal por enlace y año.",
+  "Estudio de evento (M4.35): efectos fijos por absorción (centrado por municipio y por año) y errores agrupados por departamento (33 conglomerados; 8 a 13 minutos para todas las variantes en Python con numpy), con bootstrap de 400 réplicas para Callaway y Sant'Anna.",
+  "Índice público (M4.34): 1.000 repeticiones por municipio-año con los componentes ya estandarizados: 1,1 mil municipios × 34 años × 1.000 son unos 37 millones de sorteos de un vector de unos 10 componentes, del orden de segundos."
  ],
  "debilidades": [
   "No hay verdad externa del control: los estados se nombran por su perfil de emisión, y los observables de inferencia y de prueba comparten sesgos de registro (zonas de silencio). Mitigación: fuente dejada fuera, verdad de campo, pesos de los grupos de fuentes y sensibilidad al etiquetado. Alternativa: 2 estados (presencia o no) si los 3 no son estables entre arranques. En 1993-2009 solo hay dos clases de observable para separar la disputa del dominio.",
@@ -2338,7 +2727,13 @@
   "Roles por revisar en la procedencia (decide el arquitecto): HRDAG queda con un solo rol, patrón de calibración 15 (ψ_V, ι y r̄_doc), y hay que agregarlo a la fila del patrón 15 en la arquitectura; Mejía y Restrepo es solo ancla (la foto de 2000-2006 sale de la validación); la Tabla 49 del CNMH fija el ancho de f_sub (la matriz la marca como calibración); Moreno León (2021) figura como calibración, pero sus coeficientes serían la forma del conteo de protestas en M5 (ancla); Angrist y Kugler fija el ancho de β_M, β_M,c y β_N y la entrada del escalón andino; «Bushes and Bullets» no tiene rol y se propone como patrón reservado nuevo; Idrobo, Mejía y Tribín-Uribe (2014) no está en el catálogo; ε_er y ε_in son peldaño 4 aquí (modelo calibrado, como en T12) y 2 en la matriz.",
   "Contrato pendiente (lo cierra el coordinador en `src/acople/contrato.js`): dueño de la red de capacidad (se propone M3, como propone M3; M4 la lee y deja de entregarla a M2, que debe leer de M3 la capacidad y la fracción del experimento de la red, f^AG); dueño de Γ^er y Γ^in (propuesta: M3, con la cofinanciación de Mejía y Restrepo, 0,586 y 0,329); productor de la protesta contra armados por unidad (propuesta: M5) y del registro de autonomías étnicas (propuesta: M1); dueño de la legitimidad (M6 o M7) con M4 como lector; M1 debe agregar a M4 como lector del rigor, de los eventos y del calendario local, y una fila para el rendimiento y la conversión de la coca; un solo dueño del reparto de los migrantes (M1 o M7). M7 lista a M4 como lector de la capacidad de los medios, que M4 no usa. Lo que otros motores esperan de M4 y M4 no produce: combatientes por grupo (M8; propuesta: M8 los lee de datos, en banda), extorsión en pesos (M8), violencia contra la prensa (M7; es dato de la FLIP) y desplazamiento por municipio de llegada (M7; propuesta: M7 lo reparte con la matriz de origen y destino observada del RUV). El índice «conflicto» (homicidios / 90) no tiene lector y salió de las salidas.",
   "Faltan aristas en el diagrama: M5 → M4 (protestas contra armados; mismo año), M2 → M4 (valor agregado; año anterior), M4 → M1 (hectáreas de coca para la certificación; año siguiente), M4 → M7 (desplazamiento y victimización; año siguiente) y M4 → M10 (mapas). La arista M7 → M4 dice «frontera», pero la frontera es exposición fija de M1: M7 da población, escolaridad y migrantes por departamento. CHOQUES-MOTOR.md dice 66 cruces con evidencia y 18 sin ninguna; la matriz tiene 73 entradas al 5-dic y la página lista 11 cruces sin entrada (3 de M4).",
-  "Alternativas que se publican como variantes y no como modelo: 2 o 5 estados (Kalyvas); logit anidado; sin reemplazo; contagio por tipo; Hirshleifer en la contienda; control continuo con un modelo de espacio de estados (filtro de Kalman) en vez de estados discretos; el bosque aleatorio de Bazzi y otros como rival, no como modelo."
+  "Alternativas que se publican como variantes y no como modelo: 2 o 5 estados (Kalyvas); logit anidado; sin reemplazo; contagio por tipo; Hirshleifer en la contienda; control continuo con un modelo de espacio de estados (filtro de Kalman) en vez de estados discretos; el bosque aleatorio de Bazzi y otros como rival, no como modelo.",
+  "Cobertura celular (pregunta 14): la ventana de 2015-2020 es corta (cinco cohortes, la de 2020 con 6 municipios), los operadores despliegan donde hay más gente (los municipios con más homicidios en 2013-2014 recibieron el 4G antes: la probabilidad anual de recibirlo sube 6,2 puntos por desviación estándar de la tasa de 2013-2014, en un modelo lineal, p = 0,003), los 25 municipios que nunca lo tuvieron son más pequeños y menos violentos (10 están en Santander, y puede ser un hueco del registro de MinTIC y no una zona remota), la cobertura puede cambiar lo que se denuncia sin cambiar lo que pasa, y el panel de MinTIC cambió de definición en 2021 (la columna del 4G y el universo de centros poblados). El resultado es nulo e impreciso: sirve para descartar efectos grandes (más de +18 % o menos de −12 % en la cabecera), no para fijar un signo.",
+  "La tabla de asesinatos selectivos del CNMH (sysu-pezb) no es toda la violencia del conflicto y cae de 11.357 casos en 2003 a 337 en 2015: su nivel bajo y la cobertura del registro limitan la potencia del canal.",
+  "Ningún exponente de F1, F2 ni F3 está medido en Colombia: α y η entran como rangos de sensibilidad y compiten con su neutro fuera de muestra. Las colas observadas del CNMH (τ̂ = 2,50 y 3,69) son de eventos y de municipio-años, no de cascadas entre municipios, y la lognormal las ajusta igual: son un contraste, no una calibración. Los municipio-años de HRDAG no se bajaron (el paquete está en IPFS y el catálogo reporta un 429).",
+  "F2 no entra a M4: la cadena es de estados categóricos, su persistencia ya la estiman los interceptos de salida (|λ₂| = 0,88: la memoria de la condición inicial cae a 5 % en unos 23 años, del mismo largo que la ventana de estimación, así que con 20 años no se separa una permanencia de ley de potencia de una geométrica), y el único lugar con memoria explícita, el vacío, se identifica con un episodio. Una variante semi-Markov con permanencias de cola pesada queda para cuando haya la duración de la presencia por municipio.",
+  "El mapa público por municipio (D7) puede leerse como «dónde le conviene a un armado» y estigmatizar a sus habitantes. Mitigación: siempre con intervalo y calidad, el nombre «condiciones favorables al control armado», el mapa del Estado al lado, y sin ranking ni listas ordenadas; el riesgo no desaparece (sección «Qué se publica del mapa municipal»).",
+  "D6 recorta el patrón 18: sin 1988-1992 el criterio del pacto cafetero de 1989 sale y el petróleo debe reestimarse con 1994-2005; el conteo de criterios por libre se rehace al sellar y β_p (y quizá β_c) pasan a rango de sensibilidad."
  ],
  "preguntas_para_edwin": [
   {
@@ -2349,7 +2744,8 @@
     "(b) dejarlo como exploración y estimarlo después de abrir la bóveda, solo para escenarios hacia 2040",
     "(c) no estimarlo"
    ],
-   "recomendacion": "(b): la bóveda queda limpia para todo M4; mientras tanto el canal se muestra marcado y sin cifra. Si Edwin necesita el canal antes de E3, (a)."
+   "recomendacion": "(b): la bóveda queda limpia para todo M4; mientras tanto el canal se muestra marcado y sin cifra. Si Edwin necesita el canal antes de E3, (a).",
+   "respuesta": "Respondida el 8-dic: sí, ya, con 2015-2020 para estimar y 2021-2024 para validar (opción (a)). Hecho: M4.35 y la sección «Cobertura celular y violencia»."
   },
   {
    "pregunta": "¿El mapa de favorabilidad de los armados se publica por subregión o solo queda en el laboratorio?",
@@ -2359,7 +2755,30 @@
     "(b) publicar por subregión los componentes (coca, oro, frontera, presencia del Estado) y dejar el índice armado en el laboratorio",
     "(c) solo laboratorio"
    ],
-   "recomendacion": "(b): da lo que Edwin pidió sin publicar un ranking de dónde conviene ser armado."
+   "recomendacion": "(b): da lo que Edwin pidió sin publicar un ranking de dónde conviene ser armado.",
+   "respuesta": "Respondida el 8-dic: sí, municipio a municipio, con el índice. Hecho: M4.34 y la sección «Qué se publica del mapa municipal»."
+  },
+  {
+   "pregunta": "¿Cómo se llama el mapa público del índice armado?",
+   "ejemplo": "«Favorabilidad de los armados» es lo que usted pidió, pero en un mapa por municipio puede leerse como «dónde le conviene a un armado».",
+   "opciones": [
+    "(a) «Condiciones favorables al control armado», con la nota de que no predice presencia ni juzga a sus habitantes y con el mapa del Estado al lado",
+    "(b) «Favorabilidad de los armados», como lo dijo usted",
+    "(c) «Zonas de disputa potencial»"
+   ],
+   "recomendacion": "(a): dice lo mismo sin atribuirle una intención al municipio.",
+   "estado": "abierta (8-dic)"
+  },
+  {
+   "pregunta": "¿Qué se muestra donde la calidad del índice es baja?",
+   "ejemplo": "De unos 1.100 municipios, algunos tienen casi todos sus componentes sin dato en 1993-2000 (la coca municipal parte de 2001) y su clase más probable no pasa de 50 %.",
+   "opciones": [
+    "(a) gris y «sin cifra»",
+    "(b) la clase más probable, rayada",
+    "(c) el valor con su intervalo ancho"
+   ],
+   "recomendacion": "(a): un número, aunque lleve intervalo, tiende a leerse como un hecho; lo rayado ya cubre a los de calidad media con la clase poco clara.",
+   "estado": "abierta (8-dic)"
   }
  ],
  "verificacion_intro": "Tres verificadores independientes revisaron esta especificación el 5-dic-2026: uno de la matemática (con simulaciones de la cadena de 7 estados, del mapeo de los choques, de la biestabilidad y de la red), uno de la evidencia (los 62 parámetros contra el catálogo, T12, F04, F13, F14 y la matriz) y uno de los choques y el acople (los 18 cruces de la matriz y el contrato con M1 a M10). Hallaron 91 problemas, con repeticiones entre ellos: 14 de gravedad alta, 53 de gravedad media y 24 de gravedad baja. Las cifras nuevas se recalcularon con `recalculo.py` en la carpeta de trabajo de la corrección. Donde dice «aplicado en parte» o «trasladado», la fila dice por qué.",
@@ -2927,5 +3346,336 @@
    "M10 lee los homicidios."
   ],
   "detalle": "docs/ECUACIONES-MOTORES.md y datos/ecuaciones_motores.json"
+ },
+ "actualizado_8dic": "**Actualizado el 8-dic-2026** con las decisiones de Edwin (D6, D7, D11 y las preguntas 14 y 15) y con los operadores comunes de copia de conductas y de peso aleatorio de los enlaces (F1, F3 y A1; F2 no entra a M4). M4.10 queda reescrita (núcleo de potencia anidado) y M4.7 y M4.8 ajustadas; ecuaciones nuevas M4.32 a M4.35; secciones nuevas «Cobertura celular y violencia» y «Qué se publica del mapa municipal»; el detalle, lo que necesita la integración y las preguntas, al final, en «Cambios del 8-dic».",
+ "q14": {
+  "titulo": "Cobertura celular y violencia (pregunta 14, 8-dic)",
+  "bloques": [
+   {
+    "tipo": "parrafo",
+    "texto": "Edwin respondió que sí: la cobertura celular se mide ya, con 2015-2020 para estimar y 2021-2024 para validar (`docs/DECISIONES-EDWIN.md`, pregunta 14). Esta sección dice cómo se diseñó la estimación (ecuación M4.35), qué dio con 2015-2020, qué se publica y qué falta. Los guiones, los datos de 2015-2020 y los resultados están en `tools/q14/` del repositorio (`estimar_2015_2020.py`, `resultado_2015_2020.json`, `preregistro.json`; su `README.md` dice cómo correrlos)."
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "Diseño"
+   },
+   {
+    "tipo": "lista",
+    "items": [
+     "**Pregunta.** ¿Cambia la violencia de un municipio cuando le llega la cobertura 4G? No hay estudio colombiano previo (el catálogo lo dice: «hoy no hay estudio causal colombiano»), y el signo es abierto: más violencia donde la cobertura ayuda a coordinar (Pierskalla y Hollenbach 2013, en África) o menos donde ayuda a denunciar (Shapiro y Weidmann 2015, en Irak, citado de memoria).",
+     "**Tratamiento.** Primer año en que la cabecera del municipio tiene 4G de cualquier operador en el cuarto trimestre (tratamiento escalonado y absorbente; 11 municipios muestran alguna reversa). Alterno continuo: la fracción de los 5.819 centros poblados estables con 4G, y lo mismo con 3G. Datos: `mintic-cobertura-movil-centro-poblado-2015-2023`, del 4.º trimestre de 2015 al 3.º de 2023 (407.281 filas, 1.121 unidades). El panel es completo hasta 2021-T1 y desde 2021-T2 trae solo las filas con cobertura; el 4G está en `cobertura_lte` hasta 2021-T1 y en `cobertuta_4g` desde 2021-T2, y el universo de centros poblados pasa de 5.865 a 7.139 en 2020-T2 y a 4.858 en 2021-T2: por eso el tratamiento se arma con los centros poblados estables.",
+     "**Resultados.** Homicidios municipales de la Policía (`mindefensa-policia-homicidio-municipal`; 73.463 en el panel de 2015-2020, frente a 73.466 en el total nacional) y casos de asesinato selectivo del CNMH (`cnmh-sievcac-datos-gov-co-api`, tabla sysu-pezb; 2.447 casos en el panel, de 2.462 en el total nacional). La tabla del CNMH no es toda la violencia del conflicto: cae de 11.357 casos en 2003 a 337 en 2015. Controles: hectáreas de coca municipales y población de 5 a 16 años del MEN (no se encontró la población total municipal).",
+     "**Muestra.** 1.102 municipios con cabecera observada. Ya tenían 4G en 2015-T4: 361 (se excluyen de la muestra principal y se reportan aparte). La reciben en 2016, 177; en 2017, 184; en 2018, 258; en 2019, 91; en 2020, 6. No la tenían a 2020: 25 (el control). La muestra principal es de 741 municipios y 4.446 observaciones.",
+     "**Estimadores (M4.35).** (a) Efectos fijos de municipio y año, con errores agrupados por departamento (31 a 33 conglomerados); (b) estudio de evento de Sun y Abraham (2021), con rezagos y adelantos; (c) Callaway y Sant'Anna (2021) con los todavía no tratados, 400 réplicas de bootstrap por departamento; (d) Poisson con efectos fijos; (e) efectos fijos de departamento por año; (f) prueba conjunta de que los adelantos de −2 y −3 son cero. Todo sobre ln(1 + conteo), con Poisson como robustez."
+    ]
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "Primera estimación (2015-2020)"
+   },
+   {
+    "tipo": "tabla",
+    "columnas": [
+     "Resultado",
+     "Efectos fijos",
+     "Sun y Abraham",
+     "Callaway y Sant'Anna",
+     "Poisson",
+     "Adelantos −2 y −3 (p)"
+    ],
+    "filas": [
+     [
+      "Homicidios",
+      "+1,3 % (−3,5 a +6,5)",
+      "+5,1 % (−6,5 a +18,1)",
+      "+2,1 % (−8,7 a +14,1)",
+      "−1,0 % (−8,0 a +6,6)",
+      "0,59"
+     ],
+     [
+      "Asesinatos selectivos (CNMH)",
+      "−0,6 % (−4,3 a +3,2)",
+      "−4,4 % (−12,5 a +4,4)",
+      "−3,3 % (−9,5 a +3,4)",
+      "+12,7 % (−20 a +59)",
+      "0,60"
+     ]
+    ]
+   },
+   {
+    "tipo": "parrafo",
+    "texto": "Intervalos de 95 %. Media por municipio-año: 5,3 homicidios y 0,33 casos del CNMH. Ninguna variante (departamento por año, controles, tratamiento «en algún trimestre») cambia el resultado, ni tampoco los homicidios urbanos (−2,7 %) ni los rurales (+7,9 %, de −2,6 a +19,7), ni los casos atribuidos a grupos armados o sin identificar. El tratamiento continuo (fracción de centros poblados con 4G) da −0,048 en homicidios (−0,105 a +0,010) y −0,070 en los rurales (−0,129 a −0,011, significativo al 5 %): es exploratorio, son muchas pruebas y no se lee como hallazgo. Un resultado falla: los casos del CNMH atribuidos a agentes del Estado no pasan la prueba de adelantos (p = 0,03). **Lo que dice:** con 2015-2020 no se distingue un efecto de cero, y el intervalo descarta efectos grandes en la cabecera (más de +18 % o menos de −12 %): acota, no fija un signo. En la escalera de evidencia es peldaño 2 (panel municipal colombiano), con identificación débil; en la práctica, algo menos."
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "Riesgos de identificación y lo que se evaluó"
+   },
+   {
+    "tipo": "lista",
+    "items": [
+     "**Selección del despliegue.** La 3G previa en la cabecera no la delata (1.101 de 1.102 ya la tenían). Los municipios con más homicidios en 2013-2014 recibieron el 4G antes (la probabilidad anual de recibirlo sube 6,2 puntos por desviación estándar de la tasa de homicidios de 2013-2014, en un modelo lineal, p = 0,003), y también los más grandes: el operador despliega donde hay más gente y violencia registrada. Los 25 municipios de control son más pequeños y menos violentos, y 10 están en Santander, que puede ser un hueco del registro de MinTIC y no una zona remota.",
+     "**Registro.** La cobertura puede cambiar lo que se denuncia sin cambiar lo que pasa: no se pudo separar; el único indicio es que no hay efecto en ninguna de las dos fuentes.",
+     "**El CNMH hacia el final.** 2017-2020 no cae (485, 465, 413 y 461 casos), pero el nivel es muy bajo.",
+     "**Causalidad inversa** (no llegó el 4G donde había armados). Con la violencia de 2013-2014 no hay señal de que la violencia previa retrase la llegada; es lo contrario.",
+     "**Definiciones del panel.** Cambian la columna del 4G y el universo de centros poblados (arriba).",
+     "**Pocos años y pocas cohortes.** Solo los adelantos −2 y −3 son informativos; −4 y −5 salen de una o dos cohortes, y la de 2020 tiene 6 municipios.",
+     "**Derrames entre vecinos.** No se modelan."
+    ]
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "Validación sellada (2021-2024) y efecto en las bóvedas"
+   },
+   {
+    "tipo": "parrafo",
+    "texto": "Se registró antes de mirar nada de 2021 en adelante: las consultas filtran los años en la propia consulta y el guion lo verifica con un `assert`; `bajar_validacion.py` está escrito y **sin correr**, y `preregistro.json` guarda la especificación, lo que se predice y la huella SHA-256 de los guiones (`estimar_2015_2020.py`: 17bfb6f8…; `consultas.py`: 530fbb44…; `bajar_validacion.py`: 9bc3493c…). Quien guarda el sello (D9: Edwin o el autor del motor actual, nunca quien construye) verifica la huella, corre `bajar_validacion.py --abrir-2021-2024`, arma el panel de 2015-2024 con el mismo código, estima la prueba primaria y aplica el criterio tal cual. La prueba primaria es de intensidad (la fracción de centros poblados con 4G), porque con cohortes nuevas de la cabecera no se puede: en 2021 llegan 20 municipios, en 2022 llegan 3 y a 2023-T3 solo quedan 2 sin 4G. Se confirma si el coeficiente cae en el intervalo registrado y no es positivo y significativo al 5 %; se refuta si es positivo y significativo; si el intervalo de validación contiene todo el registrado, no concluye."
+   },
+   {
+    "tipo": "parrafo",
+    "texto": "**Bóvedas.** La estimación abre 2015-2020 (y 2013-2014, para la prueba de selección) de dos series que M4 tenía como prueba: los homicidios municipales de la Policía y los asesinatos selectivos del CNMH, y además la coca municipal de esos años como control. Esas series quedan «vistas» para todas las demás pruebas de M4 en 2015-2020; solo 2021-2024 sigue ciega, y la prospectiva de 2027-2028 no se toca. La presencia armada, el desplazamiento y la coca nacional de 2021-2023 no se abrieron."
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "Qué se publica y qué no"
+   },
+   {
+    "tipo": "lista",
+    "items": [
+     "Se publica el intervalo (+5,1 % de −6,5 a +18,1 en homicidios; −4,4 % de −12,5 a +4,4 en asesinatos selectivos), el gráfico del estudio de evento con sus adelantos, el resultado de la prueba de adelantos, la tabla de cohortes y los riesgos de arriba, con la marca «peldaño 2, identificación débil, sin validar» hasta que se abra el sello. El resultado de 2021-2024 se publica tal cual salga, también si contradice.",
+     "No se publica un signo ni una cifra puntual como «efecto de la cobertura», y el canal no corre con cifra de decisión en los escenarios hacia 2040: entra con el intervalo de β_cob, centrado en 0."
+    ]
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "Qué falta"
+   },
+   {
+    "tipo": "lista",
+    "items": [
+     "La población total municipal (para tasas), las fechas reales de despliegue de las antenas (el panel es de cobertura declarada por trimestre), un instrumento que no dependa de dónde instala el operador (por ejemplo, las obligaciones de cobertura de las subastas de espectro de 2013 y 2019, `mintic-subasta-4g-2013`, si traen la lista de municipios), las otras tablas del CNMH (acciones bélicas, masacres, desplazamiento) y los efectos sobre vecinos.",
+     "Una validación con otra fuente de violencia (las alertas de la Defensoría desde 2017, UCDP) y una versión de los municipios sin cabecera observada (las 18 áreas no municipalizadas quedaron fuera)."
+    ]
+   }
+  ]
+ },
+ "publicacion_mapa": {
+  "titulo": "Qué se publica del mapa municipal (D7 y pregunta 15, 8-dic)",
+  "bloques": [
+   {
+    "tipo": "parrafo",
+    "texto": "Edwin decidió que los mapas públicos van por municipio (D7) y que el índice de favorabilidad de los armados se publica municipio a municipio (pregunta 15); la recomendación del panel era por subregión y solo los componentes. Esta sección dice qué se publica y cómo se muestra la incertidumbre para que ninguna cifra parezca una certeza. Vale para E3 (municipal): si E3 no pasa su compuerta (compuerta 3), el mapa público vuelve a departamentos y todo lo de aquí se aplica por departamento."
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "Qué se publica por municipio y año"
+   },
+   {
+    "tipo": "tabla",
+    "columnas": [
+     "Campo",
+     "Qué es",
+     "Cómo se calcula"
+    ],
+    "filas": [
+     [
+      "Índice",
+      "Favorabilidad descriptiva de controlar la unidad (M4.2), en desviaciones estándar y reestandarizada. Para los tres tipos armados es la misma, porque los componentes y los pesos son iguales; el del Estado va en el mismo cuadro",
+      "Valor central de M4.34, con pesos iguales"
+     ],
+     [
+      "Intervalo",
+      "De 90 %, en desviaciones estándar, y banda de percentiles («entre el percentil 70 y el 95»)",
+      "M4.34: 1.000 repeticiones"
+     ],
+     [
+      "Clase",
+      "Una de cinco (quintiles de 1993-2012, fijos en el tiempo), con la probabilidad de cada una",
+      "M4.34"
+     ],
+     [
+      "Calidad",
+      "Alta, media o baja, con sus tres razones: probabilidad de la clase, peso de los componentes con dato y tamaño de la cuña",
+      "M4.34 (cortes: parámetros p̄ y c̄)"
+     ],
+     [
+      "Aportes",
+      "Cuánto aporta cada componente (coca, oro, frontera, presencia del Estado, presupuesto capturable, votos) al índice, en desviaciones estándar",
+      "M4.2"
+     ],
+     [
+      "Índice estimado",
+      "Favorabilidad neta de cada armado frente al Estado (N, en logit), con su intervalo posterior y la calidad de la cadena",
+      "Cadena (M4.15); solo en la descarga, no en el mapa"
+     ],
+     [
+      "Marcas",
+      "Dato imputado, sin dato, año de proyección (escenario)",
+      "Regla"
+     ]
+    ]
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "Cómo se muestra la incertidumbre"
+   },
+   {
+    "tipo": "lista",
+    "items": [
+     "**Nunca un número solo.** Cada cifra va con su intervalo de 90 % y su calidad; la descarga no existe sin esas columnas.",
+     "**Clases, no decimales.** El mapa pinta la clase más probable (cinco tonos); el valor con decimales aparece solo en la ficha del municipio, con su intervalo.",
+     "**La probabilidad de la clase.** La ficha muestra las cinco probabilidades (por ejemplo, 62 % de clase 4, 30 % de clase 3 y 8 % de clase 5). Si la clase más probable no pasa de 50 %, el municipio no se pinta con un tono sólido: va rayado entre las dos clases más probables.",
+     "**Calidad baja, en gris.** Donde la calidad es baja el municipio sale gris con la leyenda «sin cifra»: no se publica clase ni índice, y queda su ficha con los componentes y sus fechas.",
+     "**El mapa de calidad siempre al lado.** No hay mapa del índice sin el de calidad en la misma vista, y la leyenda dice cuántos municipios son de calidad alta, media y baja.",
+     "**Sin rankings.** No hay listas ordenadas ni «los diez municipios más favorables»; la descarga se ordena por código. Dos municipios cuyas bandas de percentiles se cruzan no se distinguen, y la ficha lo dice.",
+     "**El par Estado y armado.** El índice del Estado (lo que le da y le cuesta controlar a él) va en el mismo cuadro: lo que se lee es una zona de disputa, no un municipio «malo».",
+     "**Observado, estimado y proyectado se ven distintos.** 1993-2026 con trazo sólido; desde 2027 son escenarios, con banda y sin valor central.",
+     "**El nombre y el texto.** El mapa se llama «condiciones favorables al control armado»; la nota dice que son datos públicos combinados con una regla fija, que no predicen presencia ni juzgan a sus habitantes y que el índice no dice quién sería el armado ni si ya está."
+    ]
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "Riesgos y qué se hace"
+   },
+   {
+    "tipo": "lista",
+    "items": [
+     "**Estigma.** Un mapa por municipio puede leerse como «dónde le conviene a un armado» y marcar a sus habitantes. Se mitiga con lo de arriba (intervalo, calidad, sin rankings, el par con el Estado, el nombre); el riesgo no desaparece, y la página debe decirlo.",
+     "**Los pesos iguales son una regla, no una medición.** Por eso el titular es el descriptivo y el estimado va aparte; M4.34 mueve los pesos con una Dirichlet y publica cuánto cambian las clases.",
+     "**Derecho de réplica.** Cada municipio tiene una ficha con todas sus entradas y la fecha de cada dato; las alcaldías y las gobernaciones pueden señalar un error de dato, y se publica la fecha de cada corrección. Es una propuesta: falta decidir quién la atiende.",
+     "**Sin fallo no hay delito.** El índice no afirma que haya un delito ni que una persona o un gobierno local se alíe con un armado; los actores son funciones, no personas, y esa clase de afirmación solo entra con fallo o informe oficial (M8)."
+    ]
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "D11: territorio por gobierno"
+   },
+   {
+    "tipo": "parrafo",
+    "texto": "La página que muestra el territorio por periodo de gobierno (control, violencia, coca, desplazamiento y este mapa) incluye todos los gobiernos desde 1993, también 2022-2026 y 2026-2030 (D11). Los gobiernos se citan por su periodo, no por su nombre. 2022-2026 va con «datos hasta» el último corte de cada serie y 2026-2030 solo tiene lo observado de 2026; de 2027 en adelante es escenario. La página no dice que un gobierno causó un hecho violento: muestra lo observado y la cuña, y cualquier atribución causal sale solo de un contrafactual (con intervalo y peldaño). No se afirma un delito sin fallo o informe oficial."
+   }
+  ]
+ },
+ "cambios_8dic": {
+  "titulo": "Cambios del 8-dic",
+  "bloques": [
+   {
+    "tipo": "subtitulo",
+    "texto": "Qué cambió, por qué y con qué decisión"
+   },
+   {
+    "tipo": "lista",
+    "items": [
+     "**D6 · desde 1993.** M4 parte de 1993 y no reconstruye 1970-1992: el estado inicial sale del filtro de 1993; se retiran la versión departamental desde 1970 y la prueba de estructura de 1974-1992 (patrón 16); las ventanas de HRDAG (patrón 15: ψ_V, ι y las fracciones documentadas), Sánchez y Chacón (17), Dube y Naidu (24) y Ch y otros (26) pasan a empezar en 1993; el pico de homicidios de 1991 deja de probar la cuña. El patrón 18 queda recortado: el café se compara con la Tabla II (1994-2005), el petróleo pide reestimar la regresión con 1994-2005 y el criterio del pacto cafetero de 1989 sale; el conteo de criterios por libre se rehace al sellar (β_p, y quizá β_c, a rango de sensibilidad).",
+     "**D7 y pregunta 15 · mapas por municipio.** La salida pública es el municipio, con el índice de favorabilidad de los armados publicado municipio a municipio. Nueva M4.34 (intervalo de 90 %, cinco clases con su probabilidad y calidad alta, media o baja), con la sección «Qué se publica del mapa municipal»: nunca un número solo, clases y no decimales, gris donde la calidad es baja, sin rankings, el mapa de calidad al lado y el par con el Estado. Se agregan cuatro filas de parámetros de la publicación (κ_w, σ^med, los cortes de calidad y S).",
+     "**D11 · todos los gobiernos.** La página de territorio por gobierno incluye 2022-2026 y 2026-2030, citados por periodo, con lo observado marcado y el escenario aparte, sin atribución causal y sin afirmar delitos sin fallo o informe oficial.",
+     "**Pregunta 14 · cobertura celular.** Se midió con 2015-2020: la llegada del 4G a la cabecera no cambia la violencia de forma distinguible de cero (homicidios +5,1 %, de −6,5 a +18,1; asesinatos selectivos −4,4 %, de −12,5 a +4,4). β_cob pasa de exploración sin cifra a intervalo (−0,63 a +0,89 logit, peldaño 2 con identificación débil). Nueva M4.35 con el diseño, la sección «Cobertura celular y violencia» con los riesgos, y la validación de 2021-2024 sellada con su huella. Las preguntas 14 y 15 de M4 quedan respondidas.",
+     "**F1 · contagio con un núcleo de potencia anidado.** M4.10 pasa de «solo los vecinos» a la red autosimilar de `M10.F1`: w = (1 − ζ) W⁰ + ζ q(α), con la vecindad de hoy como parte cercana y una potencia de la distancia en la lejana; anidada en subregión, departamento y nación. M4.7 y M4.8 usan ese índice (y W̄° se recalcula con α) y la entrada lleva el superíndice de ronda de las olas. Parámetros: α (neutro ∞), d₀, D₁, r y b.",
+     "**F3 · olas de violencia.** Nueva M4.33: cascada dentro del año con umbrales heterogéneos (una fracción η de unidades con umbral uniforme), solo en el modo de olas (ι_olas = 1) y solo en escenarios y contrafactuales. El tamaño no es un parámetro: sale de la corrida y se contrasta con lo observado. Con el CNMH de 1993-2012: víctimas de asesinato selectivo por municipio-año, τ̂ = 2,50 ± 0,05 (xmin = 30; 931 municipio-años en la cola), y víctimas por masacre, τ̂ = 3,69 ± 0,05 (xmin = 4; 2.964 masacres); en las dos la lognormal ajusta igual o mejor, así que son un contraste y no una prueba de potencia. HRDAG por municipio no se bajó (el paquete está en IPFS y el catálogo reporta un 429).",
+     "**F2 · no se agrega.** La cadena es de estados categóricos y una diferencia fraccional es de una serie continua; la persistencia del control ya la estiman los interceptos de salida (|λ₂| = 0,88: la memoria de la condición inicial cae a 5 % en unos 23 años, el largo de la ventana, así que con 20 años no se separa una permanencia de ley de potencia de una geométrica); y el vacío, único lugar con memoria explícita, se identifica con un episodio. Queda una variante semi-Markov con permanencias de cola pesada para cuando haya la duración de la presencia por municipio.",
+     "**A1 · peso aleatorio de las entradas de conducta.** Nueva M4.32. Siguen la clasificación de `datos/acople_aleatorio.json`: llevan peso la presencia estatal de M3 (la parte de capacidad; la inversión efectiva en pesos pasa con σ = 0), el freno de la coca y la legitimidad de M6, el multiplicador de M8, la escolaridad de M7, el valor agregado de M2 y, cuando exista, la protesta contra armados de M5; todo lo que manda M1 (precios, ayuda, clima, rigor, drones, cobertura), los migrantes y la población y las transferencias pasan con σ = 0. Neutro σ = 0 y π = 0. Parámetros σ_e, φ_e, π_e y ρ_c, los de `M10.A1`."
+    ]
+   },
+   {
+    "tipo": "tabla",
+    "columnas": [
+     "Enlace e",
+     "Variable (motor emisor)",
+     "Dónde entra en M4",
+     "Referencia v⁰",
+     "Momento"
+    ],
+    "filas": [
+     [
+      "e1",
+      "Presencia estatal, parte de capacidad s/100 (M3)",
+      "M4.16 → componente de la favorabilidad del Estado (M4.1)",
+      "Promedio de 1993-2012 (z = 0)",
+      "mismo año"
+     ],
+     [
+      "e2",
+      "Disposición a incumplir de los cultivadores (M6)",
+      "Freno de la coca B^nm (M4.23)",
+      "inc₀ (B^nm = 0)",
+      "mismo año"
+     ],
+     [
+      "e3",
+      "Legitimidad (M6)",
+      "Componente δ_leg (M4.3)",
+      "Promedio de 1993-2012 (z = 0)",
+      "año anterior"
+     ],
+     [
+      "e4",
+      "Multiplicador del territorio (M8)",
+      "Salida del dominio, ln m^T (M4.8)",
+      "m = 1 (ln m = 0)",
+      "mismo año"
+     ],
+     [
+      "e5",
+      "Escolaridad (M7)",
+      "Costo de reclutar, δ_k,edu (M4.3)",
+      "Promedio de 1993-2012 (z = 0)",
+      "mismo año"
+     ],
+     [
+      "e6",
+      "Valor agregado (M2)",
+      "Base de extorsión (M4.3 y M4.29)",
+      "Promedio de 1993-2012 (z = 0)",
+      "año anterior"
+     ],
+     [
+      "e7",
+      "Protesta contra armados (M5; hoy sin productor)",
+      "Resistencia civil, δ_k,prot (M4.3)",
+      "Promedio de 1993-2012 (z = 0)",
+      "mismo año"
+     ]
+    ]
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "Para la integración"
+   },
+   {
+    "tipo": "lista",
+    "items": [
+     "**Variables nuevas.** Pesos ω_{e,t} de los siete enlaces de arriba y el factor común por emisor (M3, M6, M8, M7, M2 y M5), que entrega M10 con las semillas pareadas (mismo año). Salidas de M4: tamaño de las olas S_t, solo reporte, a M10 (mismo año); índice público con intervalo, clase y calidad, a M10 y a las páginas (cierre, paso 10). Dato fijo sin motor: distancias entre centroides y jerarquía municipal (Marco Geoestadístico Nacional).",
+     "**Flechas nuevas.** Ninguna entre motores: A1 pesa flechas que ya existen (M3 → M4 presencia, M6 → M4 freno y legitimidad, M8 → M4 multiplicador, M7 → M4 escolaridad, M2 → M4 valor agregado; M5 → M4 protesta contra armados cuando tenga productor) con el mismo momento que ya tienen. Las salidas de M4 hacia otros motores (M8, M6, M3, M2, M5, M7, M1) llevan A1 en el receptor, no en M4. Corrección a `datos/acople_aleatorio.json`: M10 lista «capacidad de los medios» en M7 → M4, que M4 no usa; y la parte en pesos de la presencia (inversión efectiva) va con σ = 0.",
+     "**Roles de estudio (`datos/procedencia.json`).** La serie partida por periodo: `mintic-cobertura-movil-centro-poblado-2015-2023`, `mindefensa-policia-homicidio-municipal` y la tabla sysu-pezb del CNMH calibran el canal de cobertura en 2015-2020 y validan en 2021-2024 (la tabla sysu-pezb y los homicidios eran de prueba de M4: ahora 2015-2020 queda «visto»). Las tablas del CNMH son distintas y deben registrarse por id: 39qq-a72j (acciones bélicas: estimación de la cadena), sysu-pezb y d78j-f66e (asesinatos selectivos y masacres: prueba y contraste de las olas). Dube y Vargas, Tabla IV: contexto (el objetivo pasa a 1994-2005). Fuentes nuevas para `datos/catalogo_fuentes.json`: MEN, población de 5 a 16 años por municipio (nudc-7mev, usada solo como control) y las tablas d78j-f66e y 39qq-a72j del CNMH como ids propios.",
+     "**Arquitectura.** Patrones afectados por D6: 15, 16, 17, 18, 24 y 26 (ventanas desde 1993). La cuenta de libres de M4 baja de 5 a 3 o 4 si β_p (y quizá β_c) pasan a rango de sensibilidad; ningún parámetro nuevo es libre. La pregunta 14 abre 2015-2020 de homicidios y asesinatos selectivos: hay que declararlos «vistos» en el registro de bóvedas, y el sello de 2021-2024 lo guarda un tercero (D9).",
+     "**Contrato.** M4.10 (F1) y las demás entradas no cambian de unidad ni de dueño. El canal usa la cobertura 3G y 4G por municipio (MinTIC) y M1 lleva hoy solo la 3G municipal: debe agregar el 4G y declarar el cambio de definición del panel de 2021. M10 debe leer S_t y el índice público."
+    ]
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "Revisión propia (cálculos en `trabajo-local/m4-m5/calc/revision.py`)"
+   },
+   {
+    "tipo": "lista",
+    "items": [
+     "**Neutros.** Con α = ∞ el interruptor devuelve W⁰ sin calcular potencias, y con α finito creciente w converge a W⁰: el máximo de |w − W⁰| es 1,7 × 10⁻² con α = 20, 6,6 × 10⁻⁴ con 40, 2,4 × 10⁻⁵ con 60 y 3,1 × 10⁻⁸ con 100 (juguete de 80 unidades con vecindades desiguales); con σ = 0 y π = 0, ω ≡ 1 (diferencia máxima 0); con ι_olas = 0 no hay cascada (campo medio de hoy). En la matriz de juguete de 80 unidades con vecindades desiguales, las filas de w suman 1 con error de 3 × 10⁻¹⁶ para todo α entre 0 y ∞, no hay pesos negativos y W̄ queda entre el mínimo y el máximo de π^arm; con α = 12 la masa lejana ya es de 0,8 % y con α = 6 de 7,7 %.",
+     "**Cotas.** 0 ≤ ζ_i ≤ 1; las filas de w suman 1; ω tiene media 1 (simulada 1,0004 con σ = 0,5) y varianza e^{σ²}/(1 − π) − 1 (0,2841 frente a 0,2840 teórica; 0,8365 frente a 0,8343 con π = 0,3); las probabilidades de la cascada se recortan a [0, 1]; las cinco clases del índice público suman 1; el peso de ln m^T se recorta a ±2,303 después de ω.",
+     "**Dimensiones.** W̄ es fracción, α adimensional, d₀ en kilómetros (o niveles), ρ± en logit por fracción, ω y ln m adimensionales, ATT en % del conteo municipal, β_cob en logit por cobertura completa de la cabecera, el índice en desviaciones estándar, S_t en unidades.",
+     "**Identificabilidad.** α se identifica por perfil en una malla (el EM lo estima con ρ± reestimados) y se rechaza si no le gana a ∞; α y ρ± se confunden si W̄ casi no varía entre unidades, por lo que se publica la varianza de W̄(α) en cada punto; η no calibra (se contrasta); σ_e, φ_e, π_e y ρ_c no se identifican con menos de diez episodios por clase (rango de sensibilidad); el 4G de la cabecera está identificado solo a medias (adelantos −2 y −3).",
+     "**Juguete de F3.** Con 400 unidades, 4 vecinos y 5 % de empuje directo, la ola añade en promedio 1,1 unidades con η = 0, 17,6 con η = 0,5 y 65,2 con η = 1 (de subcrítica a crítica); es un cálculo de escritorio, no un ajuste.",
+     "**KaTeX.** Todas las ecuaciones nuevas y las reescritas compilan con KaTeX 0.16 (`katex_check.cjs`): 295 expresiones del .md y el .json de M4, 0 errores."
+    ]
+   },
+   {
+    "tipo": "subtitulo",
+    "texto": "Preguntas para Edwin"
+   },
+   {
+    "tipo": "lista",
+    "items": [
+     "**¿Cómo se llama el mapa público del índice armado?** Ejemplo: «Favorabilidad de los armados» es lo que usted pidió, pero en un mapa por municipio puede leerse como «dónde le conviene a un armado». Opciones: (a) «Condiciones favorables al control armado», con la nota de que no predice presencia ni juzga a sus habitantes y con el mapa del Estado al lado; (b) «Favorabilidad de los armados», como lo dijo usted; (c) «Zonas de disputa potencial». Recomendación: (a): dice lo mismo sin atribuirle una intención al municipio.",
+     "**¿Qué se muestra donde la calidad del índice es baja?** Ejemplo: De unos 1.100 municipios, algunos tienen casi todos sus componentes sin dato en 1993-2000 (la coca municipal parte de 2001) y su clase más probable no pasa de 50 %. Opciones: (a) gris y «sin cifra»; (b) la clase más probable, rayada; (c) el valor con su intervalo ancho. Recomendación: (a): un número, aunque lleve intervalo, tiende a leerse como un hecho; lo rayado ya cubre a los de calidad media con la clase poco clara."
+    ]
+   }
+  ]
  }
 }

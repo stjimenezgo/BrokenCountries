@@ -56670,5 +56670,2764 @@
       "F06"
     ],
     "ids_unidos": null
+  },
+  {
+    "id": "dane-entic-hogares-2024",
+    "nombre": "DANE: Encuesta de Tecnologías de la Información y las Comunicaciones en hogares (ENTIC Hogares) 2024, boletín técnico del 1-ago-2025",
+    "tipo": "documento",
+    "productor": "DANE (Departamento Administrativo Nacional de Estadística)",
+    "url": "https://www.dane.gov.co/files/operaciones/ENTIC/bol-ENTICHogares-2024.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2024,
+      "hasta": 2024,
+      "huecos": "El boletín no separa la IA generativa del uso de cualquier herramienta de IA. Es una cifra de personas, no de empleos expuestos. No se leyeron los cuadros ni los microdatos."
+    },
+    "unidad": "persona (usuarios de internet de 5 años y más)",
+    "variables": [
+      "uso de herramientas de inteligencia artificial por los usuarios de internet",
+      "área: cabeceras y centros poblados y rural disperso"
+    ],
+    "modulos": [
+      "sociedad",
+      "medios",
+      "economia"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Usuarios de internet de 5 años y más que usaron herramientas de IA, 2024",
+        "valor": 18.0,
+        "unidad": "% de los usuarios de internet",
+        "contexto": "20,4 % en cabeceras y 8,1 % en centros poblados y rural disperso; no separa la IA generativa de otras herramientas de IA",
+        "donde": "boletín técnico, citado por M1.38"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Lo usa M1.38 (cartera de tecnologías 2027-2040, la IA generativa como eje): el dato de uso da el orden de magnitud de p y la razón urbano-rural de 2,5 de ς_p; no fija U_0, que es 0 en 2024. Aparte de la página general de indicadores TIC del DANE (dane-tic-hogares, solo_pagina): este es el boletín de 2024.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M1 (8-dic-2026): leído en resumen, según el documento de M1. Integración (8-dic-2026): curl GET 200 application/pdf (707.976 bytes, Last-Modified 30-jul-2025); no se leyó el texto.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2025). Boletín técnico: Encuesta de Tecnologías de la Información y las Comunicaciones en Hogares (ENTIC Hogares) 2024. 1 de agosto de 2025. https://www.dane.gov.co/files/operaciones/ENTIC/bol-ENTICHogares-2024.pdf",
+    "catalogos": []
+  },
+  {
+    "id": "dane-ecv-2024",
+    "nombre": "DANE: comunicado de la Encuesta Nacional de Calidad de Vida (ECV) 2024, hogares con internet",
+    "tipo": "documento",
+    "productor": "DANE (Departamento Administrativo Nacional de Estadística)",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2024,
+      "hasta": 2024,
+      "huecos": "M1 no consignó la URL del comunicado. La ECV 2025 aparece solo como cifra citada por MinTIC (56,9 % de hogares rurales con internet), no verificada en el original."
+    },
+    "unidad": "hogar (cabeceras y centros poblados y rural disperso)",
+    "variables": [
+      "hogares con internet, cabeceras",
+      "hogares con internet, centros poblados y rural disperso"
+    ],
+    "modulos": [
+      "sociedad",
+      "medios",
+      "territorio"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Hogares con internet, 2024, cabeceras",
+        "valor": 72.5,
+        "unidad": "% de los hogares",
+        "contexto": "ECV 2024",
+        "donde": "citado por M1.39"
+      },
+      {
+        "nombre": "Hogares con internet, 2024, centros poblados y rural disperso",
+        "valor": 41.9,
+        "unidad": "% de los hogares",
+        "contexto": "ECV 2024",
+        "donde": "citado por M1.39"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Lo usa M1.39 (cobertura efectiva con internet satelital): la fracción de hogares sin banda ancha fija que se suscribe parte de U_0 = 0 en 2023. Distinto de f15-dane-encv-ecv-1993-2025 (catálogo de microdatos de la ECV) y de dane-ecv-tic-hogares (anexo de 2025).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M1 (8-dic-2026): comunicado leído en resumen, según el documento de M1; sin URL. La integración no lo localizó ni lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2025). Comunicado de prensa: Encuesta Nacional de Calidad de Vida (ECV) 2024. URL no consignada por M1.",
+    "catalogos": []
+  },
+  {
+    "id": "banrep-bre-b",
+    "nombre": "Banco de la República: Bre-B, sistema de pagos inmediatos (página «Pagos inmediatos»)",
+    "tipo": "documento",
+    "productor": "Banco de la República",
+    "url": "https://www.banrep.gov.co/es/pagos-inmediatos",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2025,
+      "hasta": 2026,
+      "huecos": "Página sin fecha de corte para algunas cifras (más de 36 millones de usuarios registrados). Las cifras del primer aniversario (más de 116 millones de llaves) están en banrep-bre-b-un-anio, que no se pudo leer."
+    },
+    "unidad": "operaciones, llaves y usuarios del sistema",
+    "variables": [
+      "operaciones",
+      "valor de las transacciones",
+      "llaves",
+      "usuarios registrados",
+      "entidades participantes"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Entrada en operación",
+        "valor": "6-oct-2025",
+        "unidad": "fecha",
+        "contexto": "Sistema de pagos inmediatos interoperados",
+        "donde": "citado por M1.38"
+      },
+      {
+        "nombre": "Operaciones entre el 6 y el 31 de octubre de 2025",
+        "valor": 64.4,
+        "unidad": "millones de operaciones",
+        "contexto": "primer mes",
+        "donde": "citado por M1.38"
+      },
+      {
+        "nombre": "Usuarios registrados (página del Banco sin fecha)",
+        "valor": "más de 36",
+        "unidad": "millones",
+        "contexto": "sin fecha de corte",
+        "donde": "citado por M1.38"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Lo usa M1.38 (pagos inmediatos): el acceso lo fijó la regulación, así que el registro no sigue Bass; M1 simula el uso. Hermana de banrep-bre-b-un-anio (comunicado del aniversario, estado pendiente).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M1 (8-dic-2026): leído en resumen, según el documento de M1. Integración (8-dic-2026): curl GET 200 text/html de 15.950 bytes, pero es la página del desafío «Radware Bot Manager Captcha», no el contenido del Banco; la lectura de M1 no se pudo repetir.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. Pagos inmediatos (Bre-B). https://www.banrep.gov.co/es/pagos-inmediatos. Consultado por M1 el 8-dic-2026.",
+    "catalogos": []
+  },
+  {
+    "id": "mintic-satelital-2026",
+    "nombre": "MinTIC: primer «sandbox» regulatorio sectorial para soluciones satelitales de internet (2026)",
+    "tipo": "documento",
+    "productor": "MinTIC (Ministerio de Tecnologías de la Información y las Comunicaciones)",
+    "url": "https://mintic.gov.co",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2023,
+      "hasta": 2026,
+      "huecos": "La URL de M1 es la portada de MinTIC, no el documento: la integración no localizó la página del sandbox. No hay cifra de suscriptores satelitales."
+    },
+    "unidad": "evento regulatorio",
+    "variables": [
+      "sandbox regulatorio sectorial para soluciones satelitales",
+      "proponentes (Starlink, Hughes y Comcel)",
+      "hogares rurales con internet en 2025 (cita de la ECV 2025)"
+    ],
+    "modulos": [
+      "medios",
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Hogares rurales con internet, 2025",
+        "valor": 56.9,
+        "unidad": "% de los hogares",
+        "contexto": "según MinTIC, que cita el comunicado de la ECV 2025; no verificado en el original",
+        "donde": "citado por M1.39"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Lo usa M1.39 (cobertura efectiva con internet satelital): Starlink llegó a Colombia en febrero de 2023 con permisos de MinTIC y en 2026 MinTIC tramita el sandbox. El 56,9 % de hogares rurales con internet en 2025 es una cita de MinTIC al comunicado de la ECV 2025, no verificada en el original.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M1 (8-dic-2026): leído en resumen, según el documento de M1. Integración (8-dic-2026): curl 200 text/html de 199 bytes en https://mintic.gov.co (portada o redirección); no se localizó el documento del sandbox.",
+      "fecha": "2026-12"
+    },
+    "cita": "MinTIC. Sandbox regulatorio sectorial para soluciones satelitales (2026). https://mintic.gov.co. Consultado por M1 el 8-dic-2026.",
+    "catalogos": []
+  },
+  {
+    "id": "un-desa-egov-2024",
+    "nombre": "ONU DAES: Encuesta de Gobierno Electrónico 2024 (índice de desarrollo del gobierno electrónico)",
+    "tipo": "indice",
+    "productor": "Departamento de Asuntos Económicos y Sociales de las Naciones Unidas (ONU DAES)",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2024,
+      "hasta": 2024,
+      "huecos": "M1 no consignó la URL y leyó solo un resumen. La cédula digital no es obligatoria y no hay cifra pública de expedición en lo leído."
+    },
+    "unidad": "país",
+    "variables": [
+      "índice de gobierno digital (EGDI)",
+      "índice de participación electrónica"
+    ],
+    "modulos": [
+      "estado",
+      "politica",
+      "medios"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Índice de gobierno digital de Colombia, 2024",
+        "valor": 0.752,
+        "unidad": "índice",
+        "contexto": "puesto 68; promedio mundial 0,638",
+        "donde": "citado por M1.38"
+      },
+      {
+        "nombre": "Participación electrónica de Colombia, 2024",
+        "valor": "puesto 46",
+        "unidad": "puesto",
+        "contexto": "",
+        "donde": "citado por M1.38"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Lo usa M1.38 (gobierno e identidad digital): Colombia 0,752 y puesto 68 en 2024, frente a un promedio mundial de 0,638; participación electrónica, puesto 46. La adopción en M1 (fracción de los trámites nacionales hechos en línea) no tiene serie.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M1 (8-dic-2026): leído en un resumen, según el documento de M1; sin URL. La integración no lo localizó ni lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "ONU DAES (2024). Encuesta de Gobierno Electrónico 2024. URL no consignada por M1.",
+    "catalogos": []
+  },
+  {
+    "id": "ica-agrobio-transgenicos",
+    "nombre": "Área con cultivos transgénicos en Colombia: cifras del ICA y de AgroBio citadas por Portafolio, Agronegocios y Contexto Ganadero",
+    "tipo": "documento",
+    "productor": "ICA (Instituto Colombiano Agropecuario) y AgroBio, citados por prensa (Portafolio, Agronegocios, Contexto Ganadero)",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2023,
+      "hasta": 2025,
+      "huecos": "Fuente secundaria: M1 tomó las cifras de notas de prensa; no consignó URLs y no abrió los informes del ICA ni de AgroBio."
+    },
+    "unidad": "hectáreas, nacional y por departamento (Meta)",
+    "variables": [
+      "área sembrada con cultivos transgénicos",
+      "área de maíz transgénico"
+    ],
+    "modulos": [
+      "economia",
+      "territorio",
+      "tierra"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Área con cultivos transgénicos, 2023",
+        "valor": 154677,
+        "unidad": "hectáreas",
+        "contexto": "Meta: 61.338 ha",
+        "donde": "ICA vía Portafolio y Agronegocios, citado por M1.38"
+      },
+      {
+        "nombre": "Maíz transgénico, 2024-2025",
+        "valor": "131.000 a 164.000",
+        "unidad": "hectáreas",
+        "contexto": "",
+        "donde": "AgroBio vía Contexto Ganadero, citado por M1.38"
+      }
+    ],
+    "calidad": "baja",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Lo usa M1.38 (variedades resistentes y adaptadas al clima, w_k): salto técnico con meseta. Aparte, las variedades resistentes a la roya del café salen de wcr-colombia-cafe (ya en el catálogo).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M1 (8-dic-2026): cifras leídas en notas de prensa que citan al ICA y a AgroBio, según el documento de M1; sin URL. La integración no las abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "ICA y AgroBio, citados por Portafolio, Agronegocios y Contexto Ganadero (notas de prensa). URLs no consignadas por M1.",
+    "catalogos": []
+  },
+  {
+    "id": "energiaestrategica-agpe-sin-fecha",
+    "nombre": "Energía Estratégica: nota de prensa sobre la autogeneración a pequeña escala (AGPE) en Colombia, sin fecha de corte",
+    "tipo": "documento",
+    "productor": "Energía Estratégica (medio de prensa)",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Nota de prensa sin fecha de corte y sin URL consignada. No tiene uso en ninguna ecuación."
+    },
+    "unidad": "registro de autogeneradores",
+    "variables": [
+      "capacidad instalada de autogeneración a pequeña escala",
+      "número de registros"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [],
+    "parametros": [
+      {
+        "nombre": "Autogeneración a pequeña escala",
+        "valor": 741,
+        "unidad": "MW",
+        "contexto": "28.491 registros; sin fecha de corte",
+        "donde": "citado por M1.38 (tecnologías descartadas)"
+      }
+    ],
+    "calidad": "baja",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). SOLO PARA LA LISTA DE LO DESCARTADO de M1 (energía solar distribuida): ningún motor tiene precio de la energía, así que no tiene término; entra cuando M2 lo tenga. No usar para calibrar ni validar.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M1 (8-dic-2026): cifra leída en una nota de prensa, según el documento de M1; sin URL. La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Energía Estratégica. Nota de prensa sobre autogeneración a pequeña escala (AGPE) en Colombia, sin fecha de corte. URL no consignada por M1.",
+    "catalogos": []
+  },
+  {
+    "id": "bm-2023-ccdr-colombia",
+    "nombre": "Banco Mundial (2023): Informe de Clima y Desarrollo del País (CCDR) de Colombia, julio de 2023",
+    "tipo": "documento",
+    "productor": "Banco Mundial",
+    "url": "https://documents1.worldbank.org/curated/en/099072023124010841/pdf/P1781041ddec681e189c0147a01aebf1315573ff6d8d.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1950,
+      "hasta": 2050,
+      "huecos": "Solo se citan las pp. 5-6 y la Figura 1.4; M1 no dice que se hayan revisado otras partes. El horizonte de la cifra de pérdidas es 2050."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "pérdida anual promedio por desastres",
+      "temperatura media",
+      "días con más de 20 mm de lluvia",
+      "días con más de 35 °C",
+      "frecuencia de desastres hidrometeorológicos"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Pérdida anual promedio por desastres con el clima adicional",
+        "valor": "1.100 a 1.200",
+        "unidad": "millones de USD por año",
+        "contexto": "frente a USD 833 millones sin daño climático adicional (+32 % a +44 %); misma estimación del Gobierno",
+        "donde": "p. 6"
+      },
+      {
+        "nombre": "Caída del PIB en 2050 sin adaptación",
+        "valor": "1,5 a 2,5",
+        "unidad": "% del PIB",
+        "contexto": "modelo de equilibrio general MANAGE",
+        "donde": "pp. 5-6"
+      },
+      {
+        "nombre": "Temperatura media de Colombia",
+        "valor": "24,97 en 2014; 26,02 a 26,21 en 2050",
+        "unidad": "°C",
+        "contexto": "SSP2-4.5 y SSP3-7.0",
+        "donde": "según M1.37"
+      },
+      {
+        "nombre": "Días al año con más de 35 °C",
+        "valor": "13; 66 a 77 en 2050",
+        "unidad": "días",
+        "contexto": "",
+        "donde": "según M1.37"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Contraste de la senda climática χ_t (M1.37), sin rol de parámetro: la cifra de χ_T es la estimación del Gobierno de 2021 citada en bm-2022-nota-riesgo-desastres; el CCDR usa la misma estimación y da +32 % a +44 %, por encima del techo de 39 %, así que se usa solo como referencia. El texto de M1 dice «leído en el original».",
+    "verificado": {
+      "estado": "leido",
+      "como": "M1 (8-dic-2026): leído en el original (pp. 5-6 y Figura 1.4), según el documento de M1. Integración (8-dic-2026): curl GET 200 application/pdf; no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Mundial (2023). Colombia: Country Climate and Development Report (CCDR). Julio de 2023. https://documents1.worldbank.org/curated/en/099072023124010841/pdf/P1781041ddec681e189c0147a01aebf1315573ff6d8d.pdf",
+    "catalogos": []
+  },
+  {
+    "id": "ipcc-ar6-wg1-regional-csa",
+    "nombre": "IPCC: Sexto Informe de Evaluación (AR6), Grupo de Trabajo I, hoja regional de Centro y Suramérica",
+    "tipo": "documento",
+    "productor": "IPCC (Grupo Intergubernamental de Expertos sobre el Cambio Climático)",
+    "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/factsheets/IPCC_AR6_WGI_Regional_Fact_Sheet_Central_South_America.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Hoja regional, no el informe completo; el año de publicación no lo consigna M1."
+    },
+    "unidad": "región (Centro y Suramérica)",
+    "variables": [
+      "precipitación extrema e inundaciones pluviales y de ríos",
+      "días secos y sequía"
+    ],
+    "modulos": [
+      "territorio",
+      "estado",
+      "economia"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Da la dirección del factor de frecuencia ξ_t (M1.37 y M1.9): más inundaciones pluviales y de ríos en el noroccidente de Suramérica (confianza alta), más precipitación extrema e inundaciones pluviales desde 2 °C en el norte (confianza media) y más días secos y sequía (confianza alta). No da magnitud ni plazo.",
+    "verificado": {
+      "estado": "leido",
+      "como": "M1 (8-dic-2026): leído en el original, según el documento de M1. Integración (8-dic-2026): curl GET 200 application/pdf; no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "IPCC. AR6, Grupo de Trabajo I, hoja regional de Centro y Suramérica (Regional Fact Sheet: Central and South America). https://www.ipcc.ch/report/ar6/wg1/downloads/factsheets/IPCC_AR6_WGI_Regional_Fact_Sheet_Central_South_America.pdf",
+    "catalogos": []
+  },
+  {
+    "id": "noaa-climate-gov-enso-ipcc",
+    "nombre": "NOAA Climate.gov: «ENSO and Climate Change: What does the new IPCC report say?»",
+    "tipo": "documento",
+    "productor": "NOAA (Climate.gov, blog de ENSO)",
+    "url": "https://www.climate.gov/news-features/blogs/enso/enso-and-climate-change-what-does-new-ipcc-report-say",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Blog que resume el AR6; no es el informe. M1 lo usa para el capítulo 4."
+    },
+    "unidad": "global",
+    "variables": [
+      "amplitud de ENSO",
+      "variabilidad de la lluvia asociada a ENSO"
+    ],
+    "modulos": [
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Sustenta M1.8 (intensidad de ENSO): el IPCC (AR6, cap. 4) no halla consenso sobre un cambio de la amplitud de la temperatura del mar de ENSO (confianza media), pero espera, como muy probable, más variabilidad de la lluvia; por eso M1.7 (frecuencias de las fases) queda igual y solo el pico se corre ϖ_O °C por década.",
+    "verificado": {
+      "estado": "leido",
+      "como": "M1 (8-dic-2026): leído en el original, según el documento de M1. Integración (8-dic-2026): curl GET 200 text/html; no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "NOAA Climate.gov. «ENSO and Climate Change: What does the new IPCC report say?». https://www.climate.gov/news-features/blogs/enso/enso-and-climate-change-what-does-new-ipcc-report-say",
+    "catalogos": []
+  },
+  {
+    "id": "cai-2014-extreme-el-nino",
+    "nombre": "Cai y otros (2014): los El Niño extremos y el calentamiento (Nature Climate Change 4: 111-116)",
+    "tipo": "estudio",
+    "productor": "Cai y otros; Nature Climate Change",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "M1 leyó el resumen; no consignó URL ni DOI. Otra escala: da la dirección, no la magnitud para Colombia."
+    },
+    "unidad": "modelos climáticos globales (CMIP3 y CMIP5)",
+    "variables": [
+      "frecuencia de El Niño extremos con el calentamiento"
+    ],
+    "modulos": [
+      "parametros",
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Contraste de M1.8: los El Niño extremos se duplican con el calentamiento en modelos CMIP3 y CMIP5; con el techo de ϖ_O la fracción de episodios extremos pasa de 12 % a 21 % (cálculo de M1, no de la fuente). No fija ningún parámetro.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M1 (8-dic-2026): leído en resumen, según el documento de M1; sin URL. La integración no lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Cai, W. y otros (2014). Nature Climate Change 4: 111-116. (Título, DOI y URL no consignados por M1.)",
+    "catalogos": []
+  },
+  {
+    "id": "dnp-bid-cepal-2014-eiecc",
+    "nombre": "DNP, BID y CEPAL (2014): Impactos económicos del cambio climático en Colombia",
+    "tipo": "estudio",
+    "productor": "Departamento Nacional de Planeación, Banco Interamericano de Desarrollo y CEPAL",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2014,
+      "hasta": 2100,
+      "huecos": "M1 leyó resúmenes; sin URL. No da una senda hasta 2040. Los escenarios del IDEAM no se leyeron."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "impacto macroeconómico del cambio climático (% del PIB por año)"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Impacto macroeconómico del cambio climático",
+        "valor": 0.5,
+        "unidad": "% del PIB por año",
+        "contexto": "no da senda hasta 2040",
+        "donde": "según M1.37"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Contraste de χ_T (M1.37), sin rol de parámetro: estima el impacto macroeconómico del cambio climático en 0,5 % del PIB por año.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M1 (8-dic-2026): leído en resumen, según el documento de M1; sin URL. La integración no lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "DNP, BID y CEPAL (2014). Impactos económicos del cambio climático en Colombia. URL no consignada por M1.",
+    "catalogos": []
+  },
+  {
+    "id": "banrep-espe-102-2022",
+    "nombre": "Banco de la República (2022): documento ESPE 102 sobre el impacto económico del cambio climático (blog del 30-nov-2022)",
+    "tipo": "estudio",
+    "productor": "Banco de la República",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2022,
+      "hasta": 2100,
+      "huecos": "M1 leyó el resumen del blog del 30-nov-2022; sin URL. No da una senda hasta 2040."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "PIB en 2100 con calentamiento sin mitigación"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Impacto en el PIB de 2100 con calentamiento sin mitigación",
+        "valor": -7.8,
+        "unidad": "% del PIB",
+        "contexto": "intervalo de 95 %: −13,3 % a −4,3 %",
+        "donde": "según M1.37"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Contraste de χ_T (M1.37), sin rol de parámetro: −7,8 % del PIB en 2100 con calentamiento sin mitigación (intervalo de 95 %: −13,3 % a −4,3 %).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M1 (8-dic-2026): leído en resumen (blog del 30-nov-2022), según el documento de M1; sin URL. La integración no lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República (2022). Documento ESPE 102; blog del 30-nov-2022. URL no consignada por M1.",
+    "catalogos": []
+  },
+  {
+    "id": "keller-2002-aer-difusion-geografia",
+    "nombre": "Keller (2002): geografía y difusión internacional de la tecnología (American Economic Review 92(1): 120-142)",
+    "tipo": "estudio",
+    "productor": "Keller; American Economic Review",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "M1 leyó el resumen; sin URL ni DOI. Es de otro objeto (derrames de tecnología entre países), no de adopción entre departamentos."
+    },
+    "unidad": "país",
+    "variables": [
+      "derrames de tecnología según la distancia"
+    ],
+    "modulos": [
+      "parametros",
+      "economia"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Distancia a la que los derrames de tecnología se reducen a la mitad",
+        "valor": "unos 1.200 (800 a 1.900 en un borrador)",
+        "unidad": "km",
+        "contexto": "entre países; con d_0 = 100 km equivale a α de 0,30 a 0,43",
+        "donde": "según M1.19"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M1 en «Cambios del 8-dic» (Para la integración, fuentes nuevas para el catálogo). Referencia de orden de magnitud de α_k (F1, M1.19 y M1.20), no se usa como central: los derrames se reducen a la mitad a unos 1.200 km (de 800 a 1.900 km en un borrador), lo que con d_0 = 100 km equivale a α de 0,30 a 0,43 (cálculo de M1).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M1 (8-dic-2026): leído en resumen, según el documento de M1; sin URL. La integración no lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Keller, W. (2002). American Economic Review 92(1): 120-142. (Título, DOI y URL no consignados por M1.)",
+    "catalogos": []
+  },
+  {
+    "id": "fogafin-2009-crisis-financiera-noventa",
+    "nombre": "FOGAFIN y Universidad Externado (2009): Crisis financiera colombiana en los años noventa: origen, resolución y lecciones institucionales",
+    "tipo": "documento",
+    "productor": "Fondo de Garantías de Instituciones Financieras (FOGAFIN) y Universidad Externado de Colombia",
+    "url": "https://www.fogafin.gov.co/sites/default/files/2025-11/Crisis%20financiera%20colombiana%20en%20los%20an%CC%83os%2090.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1985,
+      "hasta": 2008,
+      "huecos": "Los cuadros 17 y 18 dan el costo; la lectura de las filas de apoyos de liquidez queda por confirmar (M11). PROPUESTAS-PARA-EDWIN.md §11 dice que solo vio la tabla de contenido del buscador y no lo abrió; M11 dice que lo leyó: se toma lo de M11, que cita cuadros y notas."
+    },
+    "unidad": "nacional-anual y por tipo de entidad",
+    "variables": [
+      "costo fiscal bruto, recuperado y neto de la crisis",
+      "reparto del costo por tipo de entidad",
+      "número de establecimientos de crédito",
+      "alivios y reliquidaciones",
+      "apoyos de liquidez",
+      "parte pública de los activos bancarios"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Costo fiscal bruto de la crisis de 1998-2008",
+        "valor": 15.4,
+        "unidad": "% del PIB de 1999",
+        "contexto": "26,4 billones corrientes desembolsados (23,3 de 1999)",
+        "donde": "cuadros 17 y 18"
+      },
+      {
+        "nombre": "Recuperado",
+        "valor": 11.3,
+        "unidad": "% del PIB de 1999",
+        "contexto": "22 billones corrientes (17,2 de 1999); 73,7 % de lo desembolsado",
+        "donde": "cuadros 17 y 18"
+      },
+      {
+        "nombre": "Costo neto",
+        "valor": 4.1,
+        "unidad": "% del PIB de 1999",
+        "contexto": "bruto menos recuperado",
+        "donde": "cuadros 17 y 18"
+      },
+      {
+        "nombre": "Reparto del desembolso en pesos constantes de 1999",
+        "valor": "banca pública 47,9 %, privada 7,0 %, cooperativas 8,0 %, deudores hipotecarios 17,1 %, otras operaciones 20,1 %",
+        "unidad": "% del desembolso",
+        "contexto": "",
+        "donde": "cuadros 17 y 18"
+      },
+      {
+        "nombre": "Establecimientos de crédito",
+        "valor": "93 en 1985, 139 en 1995, 104 en 1998",
+        "unidad": "entidades",
+        "contexto": "",
+        "donde": "cuadro 2"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). ROL DOBLE POR RESOLVER (un estudio, un rol, D13): M11 lo usa como patrón reservado 33 (costo fiscal de 1998-2008, cuadros 17 y 18) y a la vez como ancla de ϱ^rec (fracción recuperada, 73,7 %) y de la cota ϱ^max (nota 231), y como fuente de datos pendientes (ϖ^pub, número de entidades). Con el mismo cuadro fijando ϱ^rec y validando el costo neto, la validación no es independiente. También es el ancla del contraste de F1 y F3 (28 quiebras de 82 entidades; seis bancos con más de 50 % de depósitos perdidos en 1998, nota 231).",
+    "verificado": {
+      "estado": "leido",
+      "como": "M11 (8-dic-2026): leído en el original (cuadros 2, 17 y 18 y nota 231), según el documento de M11. Integración (8-dic-2026): curl GET 200 application/pdf; no repitió la lectura. Revisión del 9-dic: PDF bajado y leído con pdftotext; los cuadros 17 y 18 existen (pp. 167-174) y el texto dice 15,4 % del PIB comprometido y 73,7 % recuperado, equivalente al 11,3 %.",
+      "fecha": "2026-12"
+    },
+    "cita": "FOGAFIN y Universidad Externado de Colombia (2009). Crisis financiera colombiana en los años noventa: origen, resolución y lecciones institucionales. Bogotá. https://www.fogafin.gov.co/sites/default/files/2025-11/Crisis%20financiera%20colombiana%20en%20los%20an%CC%83os%2090.pdf",
+    "catalogos": []
+  },
+  {
+    "id": "villar-salamanca-murcia-2005-credito-represion",
+    "nombre": "Villar, Salamanca y Murcia (2005): Crédito, represión financiera y flujos de capitales en Colombia: 1974-2003",
+    "tipo": "estudio",
+    "productor": "Leonardo Villar, David Salamanca y Andrés Murcia; Desarrollo y Sociedad (Universidad de los Andes)",
+    "url": "http://www.redalyc.org/articulo.oa?id=169114664004",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1974,
+      "hasta": 2003,
+      "huecos": "El crédito de VSM llega solo hasta 2003. La fórmula exacta de la cuña regulatoria de Carrasquilla y Zárate está en una imagen que M11 no leyó (el anexo A la simplifica a tres términos)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "crédito al sector privado sobre el PIB",
+      "endeudamiento externo privado",
+      "cuña regulatoria (encaje, inversiones forzosas, impuesto a las transacciones)"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "κ_ℓ: velocidad de corrección del crédito sobre el PIB",
+        "valor": 0.23,
+        "unidad": "fracción por año",
+        "contexto": "ecuación 4: −0,23 (t = −1,82; 29 observaciones de 1974-2003; método de Engle y Yoo)",
+        "donde": "ecuación 4"
+      },
+      {
+        "nombre": "ℓ_0: constante del equilibrio de largo plazo del crédito sobre el PIB",
+        "valor": 0.3,
+        "unidad": "fracción del PIB (PPA)",
+        "contexto": "t = 10,0",
+        "donde": "ecuación 3"
+      },
+      {
+        "nombre": "Crédito del sistema al sector privado",
+        "valor": "22,6 % (1974), 20,7 % (1979), 35,5 % (1997), 22,3 % (2003)",
+        "unidad": "% del PIB",
+        "contexto": "31,5 % en 1984 a PPA",
+        "donde": "cuadro 1"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Ancla de κ_ℓ y ℓ_0 (crédito sobre el PIB, M11.7), de peldaño 2: por ser ancla, su crédito de 1974-2003 NO es patrón de calibración de esos parámetros (la validación de esa ecuación es 2004-2026). Da además datos de las reglas de M1: encajes, encaje marginal de 100 % en 1975, 1977-1980 y 1991, e impuesto de 2, 3 y 4 por mil.",
+    "verificado": {
+      "estado": "leido",
+      "como": "M11 (8-dic-2026): leído en el original (cuadro 1, ecuaciones 3 y 4 y anexo A), según el documento de M11. La URL de Redalyc sale del encabezado del PDF; la integración comprobó curl GET 200 text/html en esa página y no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "Villar, L., Salamanca, D. y Murcia, A. (2005). Crédito, represión financiera y flujos de capitales en Colombia: 1974-2003. Desarrollo y Sociedad 55: 167-209. Universidad de los Andes. http://www.redalyc.org/articulo.oa?id=169114664004",
+    "catalogos": []
+  },
+  {
+    "id": "uribe-vargas-2002-reforma-crisis-consolidacion",
+    "nombre": "Uribe y Vargas (2002): Financial Reform, Crisis and Consolidation in Colombia",
+    "tipo": "estudio",
+    "productor": "José D. Uribe y Hernando Vargas; Banco de la República",
+    "url": null,
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1986,
+      "hasta": 2001,
+      "huecos": "Documento preparado para el taller preparatorio del Seminario de Madrid del Eurosistema y los bancos centrales latinoamericanos (21-22 de marzo de 2002). M11 no consignó la URL. La mora previa a 1997 no está en el documento."
+    },
+    "unidad": "nacional-anual y por tipo de entidad (CAV, bancos)",
+    "variables": [
+      "mora de las CAV y del sistema",
+      "participación de las CAV en los activos del sistema",
+      "peso de la DTF en la corrección monetaria",
+      "capital mínimo"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Mora de las CAV",
+        "valor": "8,7 % (1997), 13,3 % (1998), 22,1 % (1999)",
+        "unidad": "% de la cartera",
+        "contexto": "",
+        "donde": "p. 15"
+      },
+      {
+        "nombre": "Mora del sistema",
+        "valor": "7,1 % (1997), 10,7 % (1998), 13,8 % (1999)",
+        "unidad": "% de la cartera",
+        "contexto": "",
+        "donde": "p. 15"
+      },
+      {
+        "nombre": "Participación de las CAV en los activos del sistema",
+        "valor": "9,6 % (años setenta), 16,7 % (ochenta), 23,2 % (noventa)",
+        "unidad": "% de los activos",
+        "contexto": "4,1 %, 8,2 % y 14,1 % del PIB",
+        "donde": "pp. 11-12"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Patrón de calibración 32 de M11 (mora hipotecaria y del sistema de 1997-1999), el criterio que se espera que falle (hallazgo 1: la cuña se queda con entre 78 % y casi 99 % del alza), y fuente de datos de reglas (nota 13: capital; nota 14: ω^U). Un estudio, un rol: aquí calibración; los datos de reglas son entradas.",
+    "verificado": {
+      "estado": "leido",
+      "como": "M11 (8-dic-2026): leído en el original (pp. 11-12 y 15, notas 13 y 14), según el documento de M11; sin URL. La integración no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "Uribe, J. D. y Vargas, H. (2002). Financial Reform, Crisis and Consolidation in Colombia. Banco de la República, abril de 2002. Preparado para el Preparatory Workshop for the Madrid Seminar of the Eurosystem and Latin American Central Banks, 21-22 de marzo de 2002. URL no consignada por M11.",
+    "catalogos": []
+  },
+  {
+    "id": "gomez-gonzalez-kiefer-2006-bank-failure",
+    "nombre": "Gómez-González y Kiefer (2006): Bank Failure: Evidence from the Colombian Financial Crisis",
+    "tipo": "estudio",
+    "productor": "José E. Gómez-González (Cornell y Banco de la República) y Nicholas M. Kiefer (Cornell y OCC); CAE Working Paper 06-12",
+    "url": null,
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1998,
+      "hasta": 2001,
+      "huecos": "M11 no consignó la URL. El riesgo de quiebra es relativo y de crisis: usado cada año sin ajuste el prototipo de M11 perdía de 40 a 2,7 bancos en 15 años; M11 le agrega un nivel base en calma (supuesto marcado)."
+    },
+    "unidad": "entidad financiera (82 instituciones)",
+    "variables": [
+      "capitalización (CAP)",
+      "quiebra de entidades",
+      "riesgo mensual de quiebra"
+    ],
+    "modulos": [
+      "economia",
+      "estado"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "C: capitalización a partir de la cual el riesgo de quiebra cae más despacio",
+        "valor": 10.2,
+        "unidad": "% del activo",
+        "contexto": "resultados estables de 10 a 11 %",
+        "donde": "estimación del documento"
+      },
+      {
+        "nombre": "β_hi: semielasticidad del riesgo de quiebra a la capitalización",
+        "valor": -0.0596,
+        "unidad": "log-riesgo por punto de capital",
+        "contexto": "e.e. 0,0302; 82 instituciones, 28 quiebras, jun-1998 a dic-2001",
+        "donde": "cuadro 4, modelo restringido"
+      },
+      {
+        "nombre": "Riesgo mensual medio de quiebra en la crisis",
+        "valor": 0.81,
+        "unidad": "% por mes",
+        "contexto": "28 quiebras sobre 82 entidades en 42 meses",
+        "donde": "texto del documento"
+      },
+      {
+        "nombre": "Capitalización mediana en jun-1998",
+        "valor": "bancos 12,8 %, no bancos 18,1 %, total 14,4 %",
+        "unidad": "% del activo",
+        "contexto": "percentiles 25 y 75 del total: 11,4 % y 21,0 %",
+        "donde": "tabla 1"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Ancla de C, β_hi y λ̄ (M11.12-M11.14), de peldaño 2: por ser ancla, sus quiebras de 1998-2001 NO son patrón de calibración (van como contraste de F1 y F3). Muestra: 28 quiebras de 82 entidades en 42 meses, de junio de 1998 a diciembre de 2001.",
+    "verificado": {
+      "estado": "leido",
+      "como": "M11 (8-dic-2026): leído en el original (tabla 1 y cuadro 4), según el documento de M11; sin URL. La integración no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "Gómez-González, J. E. y Kiefer, N. M. (2006). Bank Failure: Evidence from the Colombian Financial Crisis. CAE Working Paper 06-12, Cornell University, octubre de 2006. URL no consignada por M11.",
+    "catalogos": []
+  },
+  {
+    "id": "carranza-estrada-2007-mortgage-default",
+    "nombre": "Carranza y Estrada (2007): An empirical characterization of mortgage default in Colombia between 1997 and 2004",
+    "tipo": "estudio",
+    "productor": "Juan Esteban Carranza y Dairo Estrada; Banco de la República, Borradores de Economía n.º 450",
+    "url": null,
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1997,
+      "hasta": 2004,
+      "huecos": "M11 no consignó la URL. Con los valores centrales de este estudio, el saldo indexado frente al precio de la vivienda explica menos de medio punto de los 13,4 puntos que subió la mora de las CAV en 1997-1999 (hallazgo 1 de M11)."
+    },
+    "unidad": "crédito hipotecario individual (datos de la Titularizadora Colombiana)",
+    "variables": [
+      "mora hipotecaria",
+      "razón saldo a valor de la garantía (LTV)",
+      "saldo, precio, plazo e ingreso"
+    ],
+    "modulos": [
+      "economia",
+      "estado"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "β_LTV: efecto del LTV en el log-momio de mora (derivado por M11)",
+        "valor": 0.28,
+        "unidad": "log-momios por log de LTV",
+        "contexto": "modelo 1: coeficientes −0,1776 (saldo) y +0,0589 (precio), medias K = 1,614 y P = 4,493 dan +0,287 y −0,265 por log; el modelo 4 da 0,17 a 0,29",
+        "donde": "cuadro 3"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Ancla de β_LTV (M11.10), de peldaño 2: por ser ancla, su mora de 1997-2004 NO es patrón de calibración de ese parámetro. La media del stock de su muestra (saldo 16,1 millones y precio esperado 44,9 millones) da un LTV de unos 0,36.",
+    "verificado": {
+      "estado": "leido",
+      "como": "M11 (8-dic-2026): leído en el original (cuadro 3, modelos 1 y 4), según el documento de M11; sin URL. La integración no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "Carranza, J. E. y Estrada, D. (2007). An empirical characterization of mortgage default in Colombia between 1997 and 2004. Banco de la República, Borradores de Economía n.º 450. URL no consignada por M11.",
+    "catalogos": []
+  },
+  {
+    "id": "julio-2006-regla-monetaria-colombia",
+    "nombre": "Julio (2006): The Monetary Policy Rule During the Transition to a Stable Level of Inflation: The Case of Colombia",
+    "tipo": "estudio",
+    "productor": "Juan Manuel Julio Román; Banco de la República, Borradores de Economía n.º 404",
+    "url": null,
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2006,
+      "huecos": "M11 no consignó la URL. El orden de los errores estándar del cuadro se asignó a los coeficientes por el texto (por confirmar). El periodo posterior a 2000 hasta 2006 cae casi todo dentro de la calibración: es ancla, no valida."
+    },
+    "unidad": "nacional-trimestral",
+    "variables": [
+      "regla de política monetaria con inflación objetivo",
+      "suavizamiento",
+      "respuesta a la brecha de inflación y a la del producto"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "ρ_i: suavizamiento de la regla de política",
+        "valor": 0.61,
+        "unidad": "adimensional",
+        "contexto": "e.e. 0,10; GMM sobre la regla de inflación objetivo completa (después de 2000)",
+        "donde": "cuadro de resultados"
+      },
+      {
+        "nombre": "φ_π: respuesta de la tasa a la brecha de la inflación esperada",
+        "valor": 1.21,
+        "unidad": "puntos por punto",
+        "contexto": "e.e. 0,30",
+        "donde": "cuadro de resultados"
+      },
+      {
+        "nombre": "φ_y: respuesta de la tasa a la brecha del producto",
+        "valor": 0.55,
+        "unidad": "puntos por punto",
+        "contexto": "e.e. 0,18",
+        "donde": "cuadro de resultados"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Ancla de ρ_i, φ_π y φ_y (regla del Banco de la República, M11.1), de peldaño 2; rango de ±1,96 errores estándar.",
+    "verificado": {
+      "estado": "leido",
+      "como": "M11 (8-dic-2026): leído en el original, según el documento de M11; sin URL. La integración no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "Julio Román, J. M. (2006). The Monetary Policy Rule During the Transition to a Stable Level of Inflation: The Case of Colombia. Banco de la República, Borradores de Economía n.º 404, agosto de 2006. URL no consignada por M11.",
+    "catalogos": []
+  },
+  {
+    "id": "escobar-et-al-2006-ipvu",
+    "nombre": "Escobar, Huertas, Mora y Romero (2006): Índice de precios de la vivienda usada en Colombia (IPVU), método de ventas repetidas",
+    "tipo": "estudio",
+    "productor": "Julio Escobar, Carlos Huertas, Dora Alicia Mora y José Vicente Romero; Banco de la República, Borradores de Economía n.º 368",
+    "url": null,
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1988,
+      "hasta": 2004,
+      "huecos": "M11 no consignó la URL. Año: M11 lo cita como 2006; el encabezado del archivo que M11 descargó dice «Diciembre de 2005». La serie del índice (SUAMECA indice_precios_vivienda_usada_ipvu) es de tres ciudades."
+    },
+    "unidad": "ciudad (Bogotá, Medellín y Cali)",
+    "variables": [
+      "índice de precios reales de la vivienda usada (1990 = 100)"
+    ],
+    "modulos": [
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Precio real de la vivienda, tres ciudades",
+        "valor": "−12,6 % (1989-1992), +16,6 % (1992-1995), −23,4 % (1995-2000), +1,3 % (2000-2004)",
+        "unidad": "variación real",
+        "contexto": "",
+        "donde": "serie del IPVU"
+      },
+      {
+        "nombre": "Caída del precio real por ciudad",
+        "valor": "Cali −39,5 % (1994-2001), Medellín −45,9 % (1995-2003), Bogotá −25,6 % (1996-2000)",
+        "unidad": "variación real",
+        "contexto": "",
+        "donde": "serie del IPVU"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Patrón de calibración 31 de M11 (precio real de la vivienda en tres fases), que identifica el parámetro libre θ_H (antes de gastar corridas se verifica con un Sobol de primer orden o el rango del jacobiano que θ_H se identifique).",
+    "verificado": {
+      "estado": "leido",
+      "como": "M11 (8-dic-2026): leído en el original, según el documento de M11; sin URL. La integración no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "Escobar, J., Huertas, C., Mora, D. A. y Romero, J. V. (2006). Índice de precios de la vivienda usada en Colombia, IPVU: método de ventas repetidas. Banco de la República, Borradores de Economía n.º 368 (encabezado del archivo: diciembre de 2005). URL no consignada por M11.",
+    "catalogos": []
+  },
+  {
+    "id": "laeven-valencia-2018-banking-crises",
+    "nombre": "Laeven y Valencia (2018): Systemic Banking Crises Revisited (IMF Working Paper WP/18/206)",
+    "tipo": "estudio",
+    "productor": "Luc Laeven y Fabian Valencia; Fondo Monetario Internacional",
+    "url": null,
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1970,
+      "hasta": 2017,
+      "huecos": "M11 no consignó la URL. Base mundial de crisis bancarias sistémicas; Colombia entra con la crisis de 1982-1986 (la de 1998-2000 la mide FOGAFIN 2009)."
+    },
+    "unidad": "país-crisis",
+    "variables": [
+      "costo fiscal bruto y neto",
+      "pérdida de producto",
+      "mora pico"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Colombia, crisis de 1982-1986: costo fiscal",
+        "valor": "13,2 % bruto y 10,2 % neto",
+        "unidad": "% del PIB",
+        "contexto": "",
+        "donde": "cuadro 2"
+      },
+      {
+        "nombre": "Colombia, crisis de 1982-1986: pérdida de producto",
+        "valor": 19.4,
+        "unidad": "% del PIB",
+        "contexto": "",
+        "donde": "cuadro 2"
+      },
+      {
+        "nombre": "Colombia, crisis de 1982-1986: mora pico",
+        "valor": 16.0,
+        "unidad": "% de la cartera",
+        "contexto": "",
+        "donde": "cuadro 2"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Patrón reservado 34 de M11 (costo de la crisis de 1982-1986: el costo bruto del modelo debe caer entre 5,0 % y 13,2 % del PIB); nunca ajusta ni fija nada. El 5,0 % es de Honohan y Klingebiel (2000) y Laeven y Valencia (2008), vía FOGAFIN.",
+    "verificado": {
+      "estado": "leido",
+      "como": "M11 (8-dic-2026): leído en el original (cuadro 2), según el documento de M11; sin URL. La integración no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "Laeven, L. y Valencia, F. (2018). Systemic Banking Crises Revisited. IMF Working Paper WP/18/206. URL no consignada por M11.",
+    "catalogos": []
+  },
+  {
+    "id": "rif-2023-inclusion-financiera",
+    "nombre": "Banca de las Oportunidades y Superfinanciera: inclusión financiera, acceso a productos (reporte de 2023)",
+    "tipo": "documento",
+    "productor": "Banca de las Oportunidades y Superintendencia Financiera de Colombia",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2023,
+      "huecos": "M11 solo consigna el id y las cifras; no dice qué parte se abrió ni da URL. El nombre completo del reporte («RIF») no está en M11: por confirmar. Otra cita de bancarización de migrantes (27 % con producto) es secundaria, sin fecha clara."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "adultos con algún producto financiero (acceso)",
+      "uso de productos financieros"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Adultos con algún producto financiero (acceso)",
+        "valor": "≈ 62 % (2010), 82,5 % (2019), 87,8 % (2020), 92,3 % (2022), 94,6 % (2023)",
+        "unidad": "% de los adultos",
+        "contexto": "uso: 72,6 % en 2020",
+        "donde": "citado por M11"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Patrón reservado 36 de M11 (bancarización 2010-2023: el acceso del modelo, con F^dig y la regularización observados, queda dentro de ±3 puntos); también da la serie para estimar la tendencia g_a (2008-2023, de validación). Hay datos de la Superfinanciera ya en el catálogo (f15-superfinanciera-inclusion-financiera-2021-2026).",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "M11 (8-dic-2026): cita las cifras con el id propuesto, sin decir qué se abrió; la integración no pudo comprobarlo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banca de las Oportunidades y Superintendencia Financiera de Colombia (2023). Reporte de inclusión financiera (RIF 2023). URL no consignada por M11.",
+    "catalogos": []
+  },
+  {
+    "id": "barajas-steiner-salazar-1999-spreads",
+    "nombre": "Barajas, Steiner y Salazar (1999): márgenes de intermediación bancaria en Colombia tras la liberalización (IMF Staff Papers)",
+    "tipo": "estudio",
+    "productor": "Barajas, Steiner y Salazar; IMF Staff Papers",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1974,
+      "hasta": 1996,
+      "huecos": "El PDF del documento de trabajo que obtuvo M11 es una imagen escaneada sin capa de texto: los coeficientes quedan por leer. M11 solo toma la forma (costos de operación, impuestos financieros, poder de mercado y calidad de la cartera) y el hallazgo cualitativo."
+    },
+    "unidad": "sistema bancario colombiano",
+    "variables": [
+      "margen de intermediación",
+      "poder de mercado",
+      "calidad de la cartera",
+      "impuestos financieros"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Ancla de θ^q (parte de la mora que se traslada al margen, M11.4), marcada «estimado (pendiente)»: el margen promedio no cambió entre 1974-1988 y 1991-1996, pero su composición sí (menos poder de mercado y más peso de la calidad de la cartera tras la liberalización). Mientras no se lean los coeficientes, θ^q entra de 0 a 1 por cota contable (peldaño 5).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M11 (8-dic-2026): PDF obtenido pero escaneado (imagen); texto y coeficientes sin leer, según el documento de M11; sin URL. La integración no lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Barajas, A., Steiner, R. y Salazar, N. (1999). IMF Staff Papers. (Título completo, volumen, páginas y URL no consignados por M11.)",
+    "catalogos": []
+  },
+  {
+    "id": "cardenas-badel-2003-crisis-hipotecaria",
+    "nombre": "Cárdenas y Badel (2003): la crisis hipotecaria colombiana de 1999 (documento del BID)",
+    "tipo": "estudio",
+    "productor": "Cárdenas y Badel; Banco Interamericano de Desarrollo",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 1997,
+      "hasta": 2003,
+      "huecos": "M11 solo leyó el resumen: el sitio del BID bloquea las descargas automáticas. Sin URL."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "crédito hipotecario nuevo",
+      "construcción",
+      "desempleo"
+    ],
+    "modulos": [
+      "economia",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Contraste cualitativo del canal de la vivienda (M11.18), sin rol de parámetro: hallan que la caída del crédito hipotecario nuevo desató una recesión de la construcción y más desempleo. Es dirección y duración, no magnitud.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M11 (8-dic-2026): leído solo el resumen, según el documento de M11; sin URL. La integración no lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Cárdenas, M. y Badel, A. (2003). Crisis hipotecaria colombiana de 1999. Banco Interamericano de Desarrollo. (Título exacto y URL no consignados por M11.)",
+    "catalogos": []
+  },
+  {
+    "id": "arias-2000-colombian-banking-crisis",
+    "nombre": "Arias (2000): The Colombian Banking Crisis: Macroeconomic Consequences and What to Expect",
+    "tipo": "estudio",
+    "productor": "Andres F. Arias; Banco de la República, Borradores de Economía n.º 157",
+    "url": null,
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2000,
+      "huecos": "M11 no consignó la URL. En el resumen del documento, la economía cayó 4 % en 1999 y el desempleo llegó a 20,4 % en junio de 2000."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "consecuencias macroeconómicas de la crisis bancaria",
+      "costos de bienestar"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Contraste de duración del canal del crédito hacia M2 (M11.17), sin rol de parámetro: modela una crisis bancaria con costos de bienestar «no despreciables y de unos cinco años». Ni siquiera hay una elasticidad colombiana de la inversión al crédito.",
+    "verificado": {
+      "estado": "leido",
+      "como": "M11 (8-dic-2026): leído en el original, según el documento de M11, que cita Borradores 157 con una frase textual; la lista de lecturas de M11 («Se leyeron las fuentes primarias que se pudieron abrir») no lo nombra expresamente. Sin URL. La integración no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "Arias, A. F. (2000). The Colombian Banking Crisis: Macroeconomic Consequences and What to Expect. Banco de la República, Borradores de Economía n.º 157, agosto de 2000. URL no consignada por M11.",
+    "catalogos": []
+  },
+  {
+    "id": "banrep-ref-2010-03",
+    "nombre": "Banco de la República: Reporte de Estabilidad Financiera, marzo de 2010",
+    "tipo": "documento",
+    "productor": "Banco de la República",
+    "url": null,
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2010,
+      "huecos": "M11 no consignó la URL. Lo usa para la prueba negativa de 2008-2009."
+    },
+    "unidad": "sistema financiero, nacional",
+    "variables": [
+      "solvencia",
+      "mora",
+      "margen de intermediación ex ante",
+      "tenencia de TES de la banca"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Solvencia del sistema, dic-2009",
+        "valor": 14.9,
+        "unidad": "%",
+        "contexto": "",
+        "donde": "texto del reporte"
+      },
+      {
+        "nombre": "Mora, dic-2009",
+        "valor": 4.6,
+        "unidad": "% de la cartera",
+        "contexto": "",
+        "donde": "texto del reporte"
+      },
+      {
+        "nombre": "Margen ex ante",
+        "valor": 5.8,
+        "unidad": "%",
+        "contexto": "",
+        "donde": "texto del reporte"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Patrón reservado 35 de M11 (resistencia de 2008-2009, prueba negativa: con el choque de la crisis global el motor debe dar 𝓑 = 0, costo neto menor que 0,1 % del PIB, solvencia sobre 13 % y mora entre 3 % y 7 %). También muestra que la banca subió su tenencia de TES en 2009.",
+    "verificado": {
+      "estado": "leido",
+      "como": "M11 (8-dic-2026): leído en el original, según el documento de M11; sin URL. La integración no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República (2010). Reporte de Estabilidad Financiera, marzo de 2010. ISSN 1692-4029. URL no consignada por M11.",
+    "catalogos": []
+  },
+  {
+    "id": "asobancaria-se-199-1999",
+    "nombre": "Asobancaria (1999): Semana Económica n.º 199, marzo de 1999 («Alivio a los deudores hipotecarios»)",
+    "tipo": "documento",
+    "productor": "Asobancaria (Asociación Bancaria y de Entidades Financieras de Colombia)",
+    "url": null,
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1994,
+      "hasta": 1999,
+      "huecos": "M11 no consignó la URL. Es la fuente de la fórmula de la corrección monetaria del UPAC (74 % de la DTF promedio de las últimas cuatro semanas, desde 1994)."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "corrección monetaria del UPAC",
+      "alivios a los deudores hipotecarios"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Corrección monetaria del UPAC",
+        "valor": 74,
+        "unidad": "% de la DTF promedio de las últimas cuatro semanas",
+        "contexto": "desde 1994",
+        "donde": "texto del documento"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Dato de regla de M1 (κ^U y ω^U, M11.5): la corrección monetaria era el 74 % de la DTF desde 1994 (Resoluciones Externas 26 de 1994 y 18 de 1995 de la Junta del Banco de la República); en marzo de 1999 la Junta redujo el rezago a 15 días.",
+    "verificado": {
+      "estado": "leido",
+      "como": "M11 (8-dic-2026): leído en el original, según el documento de M11; sin URL. La integración no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "Asobancaria (1999). Semana Económica n.º 199, marzo de 1999. URL no consignada por M11.",
+    "catalogos": []
+  },
+  {
+    "id": "corte-constitucional-c-383-1999",
+    "nombre": "Sentencia C-383 de 1999 de la Corte Constitucional (corrección monetaria del UPAC)",
+    "tipo": "documento",
+    "productor": "Corte Constitucional de Colombia",
+    "url": null,
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1999,
+      "hasta": 1999,
+      "huecos": "M11 no consignó la URL. Las sentencias C-700 y C-747 de 1999 solo se conocen por citas (la fecha de C-747, 6 de octubre, de memoria, no se verificó)."
+    },
+    "unidad": "evento",
+    "variables": [
+      "fórmula de la corrección monetaria del UPAC atada a la DTF"
+    ],
+    "modulos": [
+      "estado",
+      "economia"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Hecho legal para M1 y M11 (fórmula de la corrección monetaria, M11.5), junto con el evento propuesto ide-deudores-upac-c700-1999 (movimiento de deudores del UPAC, que M5 recoge como agravio de los deudores). No se afirma ninguna conducta de la Corte (pregunta 1 de M11).",
+    "verificado": {
+      "estado": "leido",
+      "como": "M11 (8-dic-2026): leída, según el documento de M11; sin URL. La integración no repitió la lectura.",
+      "fecha": "2026-12"
+    },
+    "cita": "Corte Constitucional de Colombia. Sentencia C-383 de 1999. URL no consignada por M11.",
+    "catalogos": []
+  },
+  {
+    "id": "ley-546-1999",
+    "nombre": "Ley 546 de 1999: vivienda, UVR y reliquidación de créditos hipotecarios",
+    "tipo": "documento",
+    "productor": "Congreso de la República de Colombia",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 1999,
+      "hasta": 2026,
+      "huecos": "M11 la cita (art. 41, numeral 2) pero no dice que haya abierto el texto: sin verificar. Sin URL."
+    },
+    "unidad": "norma",
+    "variables": [
+      "UVR con el IPC",
+      "reliquidación de los créditos hipotecarios (art. 41, numeral 2)",
+      "conversión de las CAV en bancos"
+    ],
+    "modulos": [
+      "estado",
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Dato de regla de M1 (M11.5): ϱ^relq = 1 en 1999-2000, con el Decreto 856 de 1999; el saldo sombra de la reliquidación parte de 1993. Una parte (ς^relq, el reparto del Estado) está «por leer en la ley y en el cuadro 17 de FOGAFIN».",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "M11 (8-dic-2026): citada, sin decir que se abrió. La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Congreso de la República de Colombia. Ley 546 de 1999. URL no consignada por M11.",
+    "catalogos": []
+  },
+  {
+    "id": "honohan-klingebiel-2000-costo-crisis-bancarias",
+    "nombre": "Honohan y Klingebiel (2000): costo fiscal de las crisis bancarias (citado vía FOGAFIN 2009)",
+    "tipo": "estudio",
+    "productor": "Honohan y Klingebiel",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "M11 lo cita solo a través de FOGAFIN (2009): no lo abrió ni da título, URL ni revista."
+    },
+    "unidad": "país-crisis",
+    "variables": [
+      "costo fiscal de crisis bancarias"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Colombia, crisis de 1982-1986: costo fiscal",
+        "valor": 5.0,
+        "unidad": "% del PIB",
+        "contexto": "con Laeven y Valencia 2008, vía FOGAFIN 2009",
+        "donde": "citado por M11, patrón 34"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Parte del patrón reservado 34 de M11 (costo de la crisis de 1982-1986: 5,0 % del PIB según Honohan y Klingebiel y Laeven y Valencia 2008).",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "M11 (8-dic-2026): citado vía FOGAFIN (2009), no abierto. La integración no lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Honohan, P. y Klingebiel, D. (2000). (Título, revista y URL no consignados por M11; citado vía FOGAFIN 2009.)",
+    "catalogos": []
+  },
+  {
+    "id": "laeven-valencia-2008-systemic-banking-crises",
+    "nombre": "Laeven y Valencia (2008): base de crisis bancarias sistémicas (citado vía FOGAFIN 2009)",
+    "tipo": "estudio",
+    "productor": "Laeven y Valencia; Fondo Monetario Internacional",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "M11 lo cita solo a través de FOGAFIN (2009): no lo abrió ni da título ni URL. La edición de 2018 sí se leyó (laeven-valencia-2018-banking-crises)."
+    },
+    "unidad": "país-crisis",
+    "variables": [
+      "costo fiscal de crisis bancarias"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Parte del patrón reservado 34 de M11 (5,0 % del PIB para 1982-1986 según Honohan y Klingebiel y Laeven y Valencia 2008). Edición anterior de laeven-valencia-2018-banking-crises: un estudio, un rol (reservado).",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "M11 (8-dic-2026): citado vía FOGAFIN (2009), no abierto. La integración no lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Laeven, L. y Valencia, F. (2008). (Título y URL no consignados por M11; citado vía FOGAFIN 2009.)",
+    "catalogos": []
+  },
+  {
+    "id": "carrasquilla-zarate-2002-cuna-regulatoria",
+    "nombre": "Carrasquilla y Zárate (2002): cuña regulatoria sobre el margen de intermediación (citado vía Villar, Salamanca y Murcia 2005)",
+    "tipo": "estudio",
+    "productor": "Carrasquilla y Zárate",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2002,
+      "hasta": 2002,
+      "huecos": "La fórmula exacta de la fuente está en una imagen que M11 no leyó; no consigna título ni URL. M11 usa «una forma propia con la misma lógica de costo de oportunidad»."
+    },
+    "unidad": "sistema bancario",
+    "variables": [
+      "cuña regulatoria (encaje, inversiones forzosas, impuesto a las transacciones, requisitos de capital)"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Forma de la cuña regulatoria de M11.3, que Villar, Salamanca y Murcia (2005, anexo A) simplifican a tres términos (el cuarto, el costo de los requisitos de capital, aporta poco, nota 7).",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "M11 (8-dic-2026): citado vía Villar, Salamanca y Murcia (2005), fórmula no leída. La integración no lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Carrasquilla, A. y Zárate, J. C. (2002). (Título y URL no consignados por M11; citado vía Villar, Salamanca y Murcia 2005.)",
+    "catalogos": []
+  },
+  {
+    "id": "delgado-panel-empresas-inversion-fondos-banrep",
+    "nombre": "Delgado: panel de empresas de 1991 a 2001, inversión y fondos disponibles (Banco de la República)",
+    "tipo": "estudio",
+    "productor": "Delgado; Banco de la República",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 1991,
+      "hasta": 2001,
+      "huecos": "M11 solo vio el resumen y no abrió el texto; no consigna nombre completo, año, título ni URL."
+    },
+    "unidad": "empresa",
+    "variables": [
+      "inversión de las empresas pequeñas y endeudadas frente a los fondos que consiguen y su costo"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Apoya la dirección (no la elasticidad) de ν_L en M11.17: la inversión sigue los fondos disponibles, no su costo. Ni siquiera hay una elasticidad colombiana de la inversión al crédito; ν_L entra de 0 a 1 por cota contable (peldaño 5).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M11 (8-dic-2026): leído solo el resumen, según el documento de M11. La integración no lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Delgado (año y título no consignados por M11). Panel de empresas de 1991-2001, Banco de la República.",
+    "catalogos": []
+  },
+  {
+    "id": "hernandez-romero-vera-cossio-hoffmann-pecha-2024-bid-cuentas-digitales",
+    "nombre": "Hernández Romero, Vera-Cossio, Hoffmann y Pecha (2024): cuentas de ahorro digitales tras el pago por cuenta (BID)",
+    "tipo": "estudio",
+    "productor": "Hernández Romero, Vera-Cossio, Hoffmann y Pecha; Banco Interamericano de Desarrollo",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2024,
+      "huecos": "M11 solo consigna autores, año y «BID»: sin título ni URL, y no dice que se haya abierto."
+    },
+    "unidad": "hogar",
+    "variables": [
+      "tenencia de cuentas de ahorro digitales frente al control"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tenencia de cuentas de ahorro digitales frente al control",
+        "valor": 28,
+        "unidad": "% más",
+        "contexto": "efecto del pago por cuenta digital",
+        "donde": "citado por M11"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Junto con Ingreso Solidario (+14 puntos de apertura de cuentas entre los elegibles; ya en el catálogo como ipa-ingreso-solidario-2022) fija el rango de β_dig (M11.20): «punto, ×0,5 y ×2», con el evento Ingreso Solidario como el episodio que fija y no valida. Muchos nuevos usuarios solo retiran en cajero.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "M11 (8-dic-2026): citado, sin decir que se abrió. La integración no lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Hernández Romero, Vera-Cossio, Hoffmann y Pecha (2024). Banco Interamericano de Desarrollo. (Título y URL no consignados por M11.)",
+    "catalogos": []
+  },
+  {
+    "id": "lozano-espitia-vargas-rodriguez-2017-gmf-margenes",
+    "nombre": "Lozano-Espitia, Vargas-Herrera y Rodríguez-Niño (2017): Gravamen a los movimientos financieros y márgenes bancarios: una nota empírica para Colombia",
+    "tipo": "estudio",
+    "productor": "I. Lozano-Espitia, H. Vargas-Herrera y N. Rodríguez-Niño; Ensayos sobre Política Económica 35(83)",
+    "url": "https://www.elsevier.es/es-revista-ensayos-sobre-politica-economica-387-articulo-financial-transaction-tax-banking-margins-S0120448317300337",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Solo se leyó el resumen. El panel de bancos y el periodo no los consigna la propuesta."
+    },
+    "unidad": "banco (panel)",
+    "variables": [
+      "gravamen a los movimientos financieros (GMF)",
+      "márgenes bancarios"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: sección 11 de docs/PROPUESTAS-PARA-EDWIN.md (medidas financieras, decisión D10); búsqueda web del 8-dic-2026 de quien redactó la propuesta. Peldaño honesto: ninguna sube sola a peldaño 2 sin leer el texto completo. Respalda la medida financiera del impuesto a los movimientos financieros (FIN-03, candidata): tiene un panel de bancos. Sin rol asignado: candidato a ancla cuando se lea el texto completo.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Propuestas (8-dic-2026): resumen leído. Integración (8-dic-2026): curl GET 200 text/html; no se leyó el texto completo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Lozano-Espitia, I., Vargas-Herrera, H. y Rodríguez-Niño, N. (2017). Gravamen a los movimientos financieros y márgenes bancarios: una nota empírica para Colombia. Ensayos sobre Política Económica 35(83). https://www.elsevier.es/es-revista-ensayos-sobre-politica-economica-387-articulo-financial-transaction-tax-banking-margins-S0120448317300337",
+    "catalogos": []
+  },
+  {
+    "id": "cadena-forero-becerra-munoz-2025-tasa-usura-fedesarrollo",
+    "nombre": "Cadena, Forero, Becerra y Muñoz (2025): Política de la tasa de usura en el mercado financiero en Colombia: implicaciones, efectos y recomendaciones",
+    "tipo": "estudio",
+    "productor": "X. Cadena, D. Forero, A. Becerra y S. Muñoz; Fedesarrollo, Informes de Investigación n.º 21059",
+    "url": "https://ideas.repec.org/p/col/000124/021059.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2023,
+      "hasta": 2025,
+      "huecos": "Solo se leyó el resumen (ficha de IDEAS)."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "tasa de usura",
+      "crédito formal"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: sección 11 de docs/PROPUESTAS-PARA-EDWIN.md (medidas financieras, decisión D10); búsqueda web del 8-dic-2026 de quien redactó la propuesta. Peldaño honesto: ninguna sube sola a peldaño 2 sin leer el texto completo. Respalda el techo de las tasas de interés (FIN-02, lista corta): el episodio de 2023-2024 valida el parámetro que fija el de 2007 (Cubillos-Rocha y Capera Romero); un estudio, un rol (D13). La propuesta cita un informe con 9 % menos de crédito formal entre septiembre de 2023 y noviembre de 2024, sin decir cuál.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Propuestas (8-dic-2026): resumen leído. Integración (8-dic-2026): curl GET 200 text/html; no se leyó el texto completo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Cadena, X., Forero, D., Becerra, A. y Muñoz, S. (2025). Política de la tasa de usura en el mercado financiero en Colombia: implicaciones, efectos y recomendaciones. Fedesarrollo, Informes de Investigación n.º 21059. https://ideas.repec.org/p/col/000124/021059.html",
+    "catalogos": []
+  },
+  {
+    "id": "cubillos-rocha-2018-interest-rate-caps-financial-inclusion",
+    "nombre": "Cubillos-Rocha y otros (2018): Effects of Interest Rate Caps on Financial Inclusion",
+    "tipo": "estudio",
+    "productor": "J. S. Cubillos-Rocha y otros; Banco de la República, Borradores de Economía n.º 1060",
+    "url": "https://investiga.banrep.gov.co/node/24754/pdf",
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2007,
+      "hasta": 2018,
+      "huecos": "Solo la ficha del buscador: el sitio del Banco pide verificación y no abrió. Autores completos por confirmar."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "techo de las tasas de interés",
+      "inclusión financiera"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: sección 11 de docs/PROPUESTAS-PARA-EDWIN.md (medidas financieras, decisión D10); búsqueda web del 8-dic-2026 de quien redactó la propuesta. Peldaño honesto: ninguna sube sola a peldaño 2 sin leer el texto completo. Candidato a ancla de FIN-02 (techo de las tasas): el episodio de 2007, que estudian Cubillos-Rocha y Capera Romero, fija el parámetro y el de 2023-2024 (Fedesarrollo) lo valida. Falta decidir cuál de los dos primeros es el ancla y cuál queda como contraste.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Propuestas (8-dic-2026): solo ficha del buscador; no abrió. Integración (8-dic-2026): curl GET 200 text/html de 15.236 bytes, que es la página «Radware Bot Manager Block», no el documento.",
+      "fecha": "2026-12"
+    },
+    "cita": "Cubillos-Rocha, J. S. y otros (2018). Effects of Interest Rate Caps on Financial Inclusion. Banco de la República, Borradores de Economía n.º 1060. doi:10.32468/be.1060. https://investiga.banrep.gov.co/node/24754/pdf",
+    "catalogos": []
+  },
+  {
+    "id": "capera-romero-2021-tinbergen-ti-2021-055",
+    "nombre": "Capera Romero (2021): Tinbergen Institute Discussion Paper TI 2021-055 (topes de tasa de interés)",
+    "tipo": "estudio",
+    "productor": "L. Capera Romero; Tinbergen Institute",
+    "url": "https://econpapers.repec.org/paper/tinwpaper/20210055.htm",
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2007,
+      "hasta": 2021,
+      "huecos": "Solo el resumen del buscador; la propuesta no consigna el título. Que trata de los topes de tasa se infiere de que la propuesta lo agrupa con Cubillos-Rocha como estudio del mismo episodio de 2007."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "techo de las tasas de interés"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: sección 11 de docs/PROPUESTAS-PARA-EDWIN.md (medidas financieras, decisión D10); búsqueda web del 8-dic-2026 de quien redactó la propuesta. Peldaño honesto: ninguna sube sola a peldaño 2 sin leer el texto completo. Estudia el mismo episodio de 2007 que Cubillos-Rocha: falta decidir cuál de los dos es el ancla de FIN-02 y cuál el contraste; hasta entonces, sin rol.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Propuestas (8-dic-2026): solo resumen del buscador. Integración (8-dic-2026): curl GET 200 text/html; no se leyó el contenido.",
+      "fecha": "2026-12"
+    },
+    "cita": "Capera Romero, L. (2021). Tinbergen Institute Discussion Paper TI 2021-055. https://econpapers.repec.org/paper/tinwpaper/20210055.htm",
+    "catalogos": []
+  },
+  {
+    "id": "leon-hoyos-2021-fogafin-capitalizations",
+    "nombre": "León Hoyos (2021): Colombia: FOGAFIN Capitalizations of 1999 and 2001",
+    "tipo": "estudio",
+    "productor": "M. León Hoyos; Journal of Financial Crises 3(3): 16-35",
+    "url": "https://ideas.repec.org/a/ysm/ypfsfc/3322.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1999,
+      "hasta": 2001,
+      "huecos": "Solo se leyó el resumen (ficha de IDEAS)."
+    },
+    "unidad": "caso (capitalizaciones de FOGAFIN)",
+    "variables": [
+      "capitalización de entidades financieras por FOGAFIN"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: sección 11 de docs/PROPUESTAS-PARA-EDWIN.md (medidas financieras, decisión D10); búsqueda web del 8-dic-2026 de quien redactó la propuesta. Peldaño honesto: ninguna sube sola a peldaño 2 sin leer el texto completo. Contexto del rescate de 1999 y 2001 (M11.15); sin rol de parámetro. La cifra oficial del costo es la de fogafin-2009-crisis-financiera-noventa.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Propuestas (8-dic-2026): resumen leído. Integración (8-dic-2026): curl GET 200 text/html; no se leyó el texto completo.",
+      "fecha": "2026-12"
+    },
+    "cita": "León Hoyos, M. (2021). Colombia: FOGAFIN Capitalizations of 1999 and 2001. Journal of Financial Crises 3(3): 16-35. https://ideas.repec.org/a/ysm/ypfsfc/3322.html",
+    "catalogos": []
+  },
+  {
+    "id": "banrep-seminario-490-memoria-buros-credito",
+    "nombre": "Banco de la República, Seminario 490: «Impact of a Decrease on Credit Bureaus' Memory on the Behavior of Borrowers and Lenders»",
+    "tipo": "estudio",
+    "productor": "Banco de la República (autores por confirmar)",
+    "url": "https://www.banrep.gov.co/es/node/45101",
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Solo el resumen del buscador; el sitio no abrió. Autores y hallazgos por confirmar."
+    },
+    "unidad": "deudores y prestamistas",
+    "variables": [
+      "memoria de los burós de crédito",
+      "conducta de deudores y prestamistas"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: sección 11 de docs/PROPUESTAS-PARA-EDWIN.md (medidas financieras, decisión D10); búsqueda web del 8-dic-2026 de quien redactó la propuesta. Peldaño honesto: ninguna sube sola a peldaño 2 sin leer el texto completo. Respalda la medida de la memoria del buró de crédito (Ley 2157 de 2021); sin rol hasta leerlo.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Propuestas (8-dic-2026): solo resumen del buscador; el sitio no abrió. Integración (8-dic-2026): curl GET 200 text/html de 15.938 bytes, que es la página «Radware Bot Manager Captcha», no el contenido.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. Seminario 490: «Impact of a Decrease on Credit Bureaus' Memory on the Behavior of Borrowers and Lenders». https://www.banrep.gov.co/es/node/45101",
+    "catalogos": []
+  },
+  {
+    "id": "larepublica-ley-2157-2021-datacredito-correccion",
+    "nombre": "La República: «Datacrédito Experian corrigió 2,5 millones de obligaciones con información negativa» (Ley 2157 de 2021)",
+    "tipo": "documento",
+    "productor": "La República (prensa)",
+    "url": "https://www.larepublica.co/finanzas/datacredito-experian-corrigio-cerca-de-2-5-millones-obligaciones-con-registros-negativos-3257793",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2021,
+      "hasta": null,
+      "huecos": "Prensa: la propuesta solo leyó el título. No se leyó el artículo."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "obligaciones corregidas en el buró de crédito por la Ley 2157 de 2021"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "baja",
+    "notas": "Agregado por la integración del 8-dic-2026: sección 11 de docs/PROPUESTAS-PARA-EDWIN.md (medidas financieras, decisión D10); búsqueda web del 8-dic-2026 de quien redactó la propuesta. Peldaño honesto: ninguna sube sola a peldaño 2 sin leer el texto completo. Fuente secundaria sobre el efecto de la Ley 2157 de 2021 (memoria del buró de crédito); sin segunda fuente en la propuesta. No usar como cifra de decisión.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Propuestas (8-dic-2026): solo el título. Integración (8-dic-2026): curl GET 200 text/html; el título de la página coincide («Datacrédito Experian corrigió 2,5 millones de obligaciones con información negativa»); no se leyó el artículo.",
+      "fecha": "2026-12"
+    },
+    "cita": "La República. Datacrédito Experian corrigió cerca de 2,5 millones de obligaciones con registros negativos (Ley 2157 de 2021). https://www.larepublica.co/finanzas/datacredito-experian-corrigio-cerca-de-2-5-millones-obligaciones-con-registros-negativos-3257793",
+    "catalogos": []
+  },
+  {
+    "id": "prensa-recaudo-gmf-sin-segunda-fuente",
+    "nombre": "Recaudo del gravamen a los movimientos financieros (GMF): cifra de prensa, sin segunda fuente",
+    "tipo": "documento",
+    "productor": "Prensa (resultados de búsqueda; medio no consignado)",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "La propuesta dice «prensa (resultados de búsqueda), sin segunda fuente»: ni medio, ni fecha, ni URL. Para el recaudo oficial véanse las series de la DIAN ya en el catálogo (f02-dian-recaudo-anual-por-impuesto-1970-2026)."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "recaudo del GMF"
+    ],
+    "modulos": [
+      "fiscal",
+      "economia"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "baja",
+    "notas": "Agregado por la integración del 8-dic-2026: sección 11 de docs/PROPUESTAS-PARA-EDWIN.md (medidas financieras, decisión D10); búsqueda web del 8-dic-2026 de quien redactó la propuesta. Peldaño honesto: ninguna sube sola a peldaño 2 sin leer el texto completo. Cifra del recaudo del GMF para la medida FIN-03 (candidata). No usar hasta tener una fuente oficial.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Propuestas (8-dic-2026): prensa en resultados de búsqueda, sin segunda fuente. La integración no la localizó.",
+      "fecha": "2026-12"
+    },
+    "cita": "Prensa. Recaudo del GMF (resultados de búsqueda del 8-dic-2026; medio no consignado).",
+    "catalogos": []
+  },
+  {
+    "id": "registraduria-resultados-2022-2026-senado-presidencia",
+    "nombre": "Registraduría Nacional: resultados de las elecciones de 2022 y 2026 (Senado, primera y segunda vueltas presidenciales)",
+    "tipo": "eventos",
+    "productor": "Registraduría Nacional del Estado Civil",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2022,
+      "hasta": 2026,
+      "huecos": "Por bajar: M5 no consigna la URL. El catálogo solo trae la portada de la Registraduría (registraduria-historico-resultados, solo_pagina) y resultados de 2018 (rel-registraduria-senado-2018-datosgov)."
+    },
+    "unidad": "elección (curules y votos por lista y por candidato)",
+    "variables": [
+      "curules del Senado por partido",
+      "votos de la primera y la segunda vuelta presidencial"
+    ],
+    "modulos": [
+      "politica"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M5 («Cambios del 8-dic», D11: todos los gobiernos). Alimenta la celda de favorabilidad de entrada de 2022-2026 y de 2026-2030 (M5.4 y M5.11); la celda de gobernabilidad de 2026-2030 queda «sin dato» y la de 2022-2026, provisional.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "M5 (8-dic-2026): «por bajar»; sin URL. La integración no lo localizó.",
+      "fecha": "2026-12"
+    },
+    "cita": "Registraduría Nacional del Estado Civil. Resultados de las elecciones de 2022 y 2026 (Senado y presidenciales). URL por definir.",
+    "catalogos": []
+  },
+  {
+    "id": "registraduria-consultas-plebiscitos-referendos-agenda",
+    "nombre": "Registraduría Nacional: consultas, plebiscitos y referendos nacionales con su agenda, fecha, quórum y escrutinio (incluida la consulta anticorrupción de 2018)",
+    "tipo": "eventos",
+    "productor": "Registraduría Nacional del Estado Civil",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2013,
+      "hasta": 2018,
+      "huecos": "Por bajar: el escrutinio oficial de la consulta anticorrupción del 26-ago-2018 (participación de 32,06 %) falta. El catálogo ya trae las consultas populares municipales de 1995-2018 (registraduria-historico-consultas-populares) y el plebiscito de 2016 por municipio (rel-registraduria-historico-plebiscito-2016, hdx-plebiscito-2016-municipal)."
+    },
+    "unidad": "evento electoral (departamento)",
+    "variables": [
+      "resultado Sí/No por departamento",
+      "participación",
+      "si valió (quórum)",
+      "agenda sobre la que se consulta"
+    ],
+    "modulos": [
+      "politica",
+      "opinion"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M5 (M5.17, agendas a votos; «Fuentes que el catálogo debe sumar: el registro de consultas con su agenda») y por M1 (que debe entregar el registro con agenda, fecha y quórum). Prueba del 2013-2018 de M5.17: plebiscito de 2016 (patrón reservado 30), consulta anticorrupción de 2018 y consultas mineras.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "M5 (8-dic-2026): escrutinio de 2018 «por bajar»; sin URL. La integración no lo localizó.",
+      "fecha": "2026-12"
+    },
+    "cita": "Registraduría Nacional del Estado Civil. Registro de consultas, plebiscitos y referendos con agenda, fecha y quórum. URL por definir.",
+    "catalogos": []
+  },
+  {
+    "id": "dane-igac-estructura-territorial-distancias-mgn",
+    "nombre": "DANE e IGAC: estructura territorial y distancias (Marco Geoestadístico Nacional: centroides y jerarquía municipio, subregión, departamento y nación)",
+    "tipo": "documento",
+    "productor": "DANE (Marco Geoestadístico Nacional) e IGAC",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Por cargar: M0 y M4 dicen «DANE e IGAC y los motores, por cargar»; M4 y M5 nombran el Marco Geoestadístico Nacional y la tabla de vecindad de la DIVIPOLA. Sin URL. Las distancias de red (vías, comercio, migración) y sociales (cohorte, grupo) no tienen fuente."
+    },
+    "unidad": "municipio y departamento (centroides y niveles del árbol)",
+    "variables": [
+      "distancia entre centroides municipales",
+      "jerarquía municipio ⊂ subregión ⊂ departamento ⊂ nación",
+      "tabla de vecindad"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M0 (variable m0.red: estructura territorial y distancias, d_ij, D_ℓ y d_0 de F1) y usado por M4, M5, M6, M7 y M8 en la red autosimilar de F1. Complementa dane-divipola-municipios (corte actual de municipios) y h4-geoboundaries-col-adm2 (límites). Dato fijo sin motor, de peldaño 1 cuando se cargue.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "M0, M4 y M5 (8-dic-2026): «por cargar»; sin URL. La integración no lo localizó.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Marco Geoestadístico Nacional (MGN) y IGAC. Estructura territorial y distancias para F1. URL por definir.",
+    "catalogos": []
+  },
+  {
+    "id": "clauset-shalizi-newman-2009-power-laws",
+    "nombre": "Clauset, Shalizi y Newman (2009): Power-Law Distributions in Empirical Data (SIAM Review 51(4): 661-703)",
+    "tipo": "estudio",
+    "productor": "A. Clauset, C. R. Shalizi y M. E. J. Newman; SIAM Review",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "exponente de la cola de una distribución de tamaños"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M0, M4, M5, M7, M8 y M10. Protocolo para ajustar y contrastar una cola de potencia (cola de al menos 100 observaciones; comparación con la lognormal) en las cascadas de F3: tamaños observados de protestas, olas de violencia, conversiones y retiros de depósitos. M4 lo aplicó a las víctimas del CNMH de 1993-2012 (τ̂ = 2,50 ± 0,05 en asesinatos selectivos y 3,69 ± 0,05 en masacres), donde la lognormal ajusta igual o mejor: es un contraste, no una prueba de potencia.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M0, M4, M5, M7, M8 y M10. La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Clauset, A., Shalizi, C. R. y Newman, M. E. J. (2009). Power-Law Distributions in Empirical Data. SIAM Review 51(4): 661-703.",
+    "catalogos": []
+  },
+  {
+    "id": "podlubny-1999-fractional-differential-equations",
+    "nombre": "Podlubny (1999): Fractional Differential Equations (Academic Press)",
+    "tipo": "documento",
+    "productor": "I. Podlubny; Academic Press",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "derivada fraccional"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M7 y M10. Derivada fraccional de Grünwald y Letnikov con paso de un año, truncada a K rezagos (F2, M10.F2; M7.27), y el principio de memoria corta.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M7 y M10. La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Podlubny, I. (1999). Fractional Differential Equations. Academic Press.",
+    "catalogos": []
+  },
+  {
+    "id": "granger-joyeux-1980-long-memory",
+    "nombre": "Granger y Joyeux (1980): An Introduction to Long-Memory Time Series Models and Fractional Differencing (Journal of Time Series Analysis 1(1): 15-29)",
+    "tipo": "estudio",
+    "productor": "C. W. J. Granger y R. Joyeux; Journal of Time Series Analysis",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "diferencia fraccional",
+      "memoria larga"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M7 y M10. Memoria larga por diferenciación fraccional (F2): con δ ≥ 0,5 el proceso pierde su varianza finita.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M7 y M10. La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Granger, C. W. J. y Joyeux, R. (1980). An Introduction to Long-Memory Time Series Models and Fractional Differencing. Journal of Time Series Analysis 1(1): 15-29.",
+    "catalogos": []
+  },
+  {
+    "id": "hosking-1981-fractional-differencing",
+    "nombre": "Hosking (1981): Fractional Differencing (Biometrika 68(1): 165-176)",
+    "tipo": "estudio",
+    "productor": "J. R. M. Hosking; Biometrika",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "diferencia fraccional",
+      "estacionariedad e invertibilidad"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M7 y M10. |δ| < 1/2 mantiene el proceso estacionario e invertible (F2, M10.F2; en el Bass, δ entre 0 y 1/2).",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M7 y M10. La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Hosking, J. R. M. (1981). Fractional Differencing. Biometrika 68(1): 165-176.",
+    "catalogos": []
+  },
+  {
+    "id": "stark-bainbridge-1980-conversion-redes",
+    "nombre": "Stark y Bainbridge (1980): conversión religiosa por vínculos personales (American Journal of Sociology 85(6): 1376-1395)",
+    "tipo": "estudio",
+    "productor": "R. Stark y W. Bainbridge; American Journal of Sociology",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "conversión religiosa por vínculos personales"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M7 (M7.28, conversión religiosa por redes). Tesis de la conversión por vínculos personales; sustenta el signo, no la magnitud, de β^red (sin estudio colombiano, peldaño 5).",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M7 (M7.28, conversión religiosa por redes). La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Stark, R. y Bainbridge, W. (1980). American Journal of Sociology 85(6): 1376-1395. (Título no consignado por M7.)",
+    "catalogos": []
+  },
+  {
+    "id": "mcpherson-smith-lovin-cook-2001-homofilia",
+    "nombre": "McPherson, Smith-Lovin y Cook (2001): homofilia en las redes sociales (Annual Review of Sociology 27: 415-444)",
+    "tipo": "estudio",
+    "productor": "M. McPherson, L. Smith-Lovin y J. Cook; Annual Review of Sociology",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "homofilia por edad"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M7 (M7.26, homofilia por cohorte). La homofilia por edad es un hecho general; no mide el exponente α^soc para Colombia.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M7 (M7.26, homofilia por cohorte). La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "McPherson, M., Smith-Lovin, L. y Cook, J. (2001). Annual Review of Sociology 27: 415-444. (Título no consignado por M7.)",
+    "catalogos": []
+  },
+  {
+    "id": "biggs-2005-strikes-forest-fires",
+    "nombre": "Biggs (2005): Strikes as Forest Fires: Chicago and Paris in the Late Nineteenth Century (American Journal of Sociology 110(6): 1684-1714)",
+    "tipo": "estudio",
+    "productor": "M. Biggs; American Journal of Sociology",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "tamaño de las huelgas"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M7 (M7.29, cascadas) y en su «Para la integración»: contexto, sin rol (no está en el catálogo). Las huelgas de Chicago (1881-1886) y de París (1890-1899) siguen una ley de potencia de dos a tres órdenes de magnitud; es el único apoyo extranjero del tamaño de los eventos para η.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "M7 (8-dic-2026): su existencia y su tesis se verificaron en la página de su autor (según el documento de M7); el artículo no se leyó. La integración no lo abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Biggs, M. (2005). Strikes as Forest Fires: Chicago and Paris in the Late Nineteenth Century. American Journal of Sociology 110(6): 1684-1714.",
+    "catalogos": []
+  },
+  {
+    "id": "diebold-inoue-2001-long-memory-regime-switching",
+    "nombre": "Diebold e Inoue (2001): Long Memory and Regime Switching (Journal of Econometrics 105(1): 131-159)",
+    "tipo": "estudio",
+    "productor": "F. X. Diebold y A. Inoue; Journal of Econometrics",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "memoria larga aparente por cambios de régimen"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M10 (M10.F2). Un cambio de régimen imita memoria larga: δ̂ se vuelve a estimar con quiebres en las fechas de los regímenes.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M10 (M10.F2). La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Diebold, F. X. e Inoue, A. (2001). Long Memory and Regime Switching. Journal of Econometrics 105(1): 131-159.",
+    "catalogos": []
+  },
+  {
+    "id": "geweke-porter-hudak-1983-long-memory-estimation",
+    "nombre": "Geweke y Porter-Hudak (1983): The Estimation and Application of Long Memory Time Series Models (Journal of Time Series Analysis 4(4): 221-238)",
+    "tipo": "estudio",
+    "productor": "J. Geweke y S. Porter-Hudak; Journal of Time Series Analysis",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "estimación del orden de memoria larga"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Listado en las fuentes de método de M10 (M10.F2); el texto de M10 no lo cita. Estimador del orden de memoria larga δ.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Listado en las fuentes de método de M10 (M10.F2); el texto de M10 no lo cita. La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Geweke, J. y Porter-Hudak, S. (1983). The Estimation and Application of Long Memory Time Series Models. Journal of Time Series Analysis 4(4): 221-238.",
+    "catalogos": []
+  },
+  {
+    "id": "harris-1963-theory-branching-processes",
+    "nombre": "Harris (1963): The Theory of Branching Processes (Springer)",
+    "tipo": "documento",
+    "productor": "T. E. Harris; Springer",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "razón de ramificación"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Listado en las fuentes de método de M10 (M10.F3); el texto de M10 no lo cita. Teoría de procesos de ramificación, referencia de la razón de ramificación ν de las cascadas de F3 (con ν < 1 la cascada se corta; ν = 1 es el caso crítico), que M10 verifica por simulación.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Listado en las fuentes de método de M10 (M10.F3); el texto de M10 no lo cita. La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Harris, T. E. (1963). The Theory of Branching Processes. Springer.",
+    "catalogos": []
+  },
+  {
+    "id": "kleinberg-2000-navigation-small-world",
+    "nombre": "Kleinberg (2000): Navigation in a Small World (Nature 406: 845)",
+    "tipo": "estudio",
+    "productor": "J. Kleinberg; Nature",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "exponente de la red autosimilar"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M10 (M10.F1). Coincide con la dimensión de la jerarquía como exponente de α (α_c = ln b / ln r).",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M10 (M10.F1). La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Kleinberg, J. (2000). Navigation in a Small World. Nature 406: 845.",
+    "catalogos": []
+  },
+  {
+    "id": "newman-2005-power-laws-pareto-zipf",
+    "nombre": "Newman (2005): Power Laws, Pareto Distributions and Zipf's Law (Contemporary Physics 46(5): 323-351)",
+    "tipo": "estudio",
+    "productor": "M. E. J. Newman; Contemporary Physics",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "exponente de tamaños de eventos"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M10 (M10.F3). En series de tamaños de eventos suele hallarse τ entre 2 y 3; no hay una medida colombiana.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M10 (M10.F3). La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Newman, M. E. J. (2005). Power Laws, Pareto Distributions and Zipf's Law. Contemporary Physics 46(5): 323-351.",
+    "catalogos": []
+  },
+  {
+    "id": "robinson-1995-gaussian-semiparametric-long-range",
+    "nombre": "Robinson (1995): Gaussian Semiparametric Estimation of Long Range Dependence (The Annals of Statistics 23(5): 1630-1661)",
+    "tipo": "estudio",
+    "productor": "P. M. Robinson; The Annals of Statistics",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "estimación del orden de memoria larga"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Listado en las fuentes de método de M10 (M10.F2); el texto de M10 no lo cita. Estimador semiparamétrico del orden de memoria larga δ.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Listado en las fuentes de método de M10 (M10.F2); el texto de M10 no lo cita. La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Robinson, P. M. (1995). Gaussian Semiparametric Estimation of Long Range Dependence. The Annals of Statistics 23(5): 1630-1661.",
+    "catalogos": []
+  },
+  {
+    "id": "clopper-pearson-1934-binomial-exacta",
+    "nombre": "Clopper y Pearson (1934): intervalo exacto para una proporción binomial (Biometrika 26(4): 404-413)",
+    "tipo": "estudio",
+    "productor": "Clopper y Pearson; Biometrika",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "cota superior exacta de una proporción"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M0 (M0.18, decisión 2 de Edwin del 8-dic). Cota superior de 95 % de la tasa de error de la auditoría con 30 cotejos al azar: 9,5 % sin errores, 14,9 % con uno y 19,5 % con dos; es la binomial exacta, algo más ancha que la hipergeométrica.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M0 (M0.18, decisión 2 de Edwin del 8-dic). La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Clopper, C. J. y Pearson, E. S. (1934). Biometrika 26(4): 404-413. (Título no consignado por M0.)",
+    "catalogos": []
+  },
+  {
+    "id": "sun-abraham-2021-event-study",
+    "nombre": "Sun y Abraham (2021): estimador de estudio de evento con tratamiento escalonado",
+    "tipo": "estudio",
+    "productor": "Sun y Abraham",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "efecto dinámico con tratamiento escalonado"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M4 (M4.35, cobertura celular y violencia, pregunta 14). Estimador del estudio de evento (rezagos y adelantos) con el que M4 midió la llegada del 4G a la cabecera con 2015-2020: homicidios +5,1 % (de −6,5 a +18,1) y asesinatos selectivos del CNMH −4,4 % (de −12,5 a +4,4).",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M4 (M4.35, cobertura celular y violencia, pregunta 14). La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Sun, L. y Abraham, S. (2021). (Título, revista y URL no consignados por M4.)",
+    "catalogos": []
+  },
+  {
+    "id": "callaway-santanna-2021-did",
+    "nombre": "Callaway y Sant'Anna (2021): diferencias en diferencias con múltiples periodos y tratamiento escalonado",
+    "tipo": "estudio",
+    "productor": "Callaway y Sant'Anna",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "efecto promedio por cohorte con tratamiento escalonado"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M4 (M4.35, cobertura celular y violencia, pregunta 14). Contraste de M4.35 con los todavía no tratados y 400 réplicas de bootstrap por departamento: homicidios +2,1 % (de −8,7 a +14,1) y asesinatos selectivos −3,3 % (de −9,5 a +3,4).",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M4 (M4.35, cobertura celular y violencia, pregunta 14). La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Callaway, B. y Sant'Anna, P. H. C. (2021). (Título, revista y URL no consignados por M4.)",
+    "catalogos": []
+  },
+  {
+    "id": "shapiro-weidmann-2015-cellphones-iraq",
+    "nombre": "Shapiro y Weidmann (2015): cobertura celular y violencia insurgente en Irak",
+    "tipo": "estudio",
+    "productor": "Shapiro y Weidmann",
+    "url": null,
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cita de método sin verificar: no se abrió ni se comprobó en esta sesión; sin URL ni DOI consignados."
+    },
+    "unidad": "no aplica (método)",
+    "variables": [
+      "violencia insurgente según la cobertura celular"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Agregado por la integración del 8-dic-2026: cita de método de los documentos de los motores («sin verificar»: no se abrió ni se comprobó en esta sesión). Contexto o método, no un dato: no fija ni valida ningún parámetro. Citado en M4 (pregunta 14): «citado de memoria: no está en el catálogo». Halla menos violencia donde la cobertura celular ayuda a denunciar (Irak), el signo contrario de pierskalla-hollenbach-2013 (África): con 2015-2020 M4 no confirma ninguno de los dos para Colombia. La ficha de Pierskalla y Hollenbach ya menciona este estudio.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Cita de método sin verificar, tomada de los documentos de los motores (8-dic-2026): Citado en M4 (pregunta 14): «citado de memoria: no está en el catálogo». La integración no la abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "Shapiro, J. N. y Weidmann, N. B. (2015). (Título, revista y URL no consignados por M4; «citado de memoria».)",
+    "catalogos": []
   }
 ]

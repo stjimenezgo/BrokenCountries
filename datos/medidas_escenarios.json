@@ -153,6 +153,29 @@
     "Favorabilidad con reglas únicas R1, R2 y R3 por gobierno; G de insumos y de salidas; análogos con R2 y R3; conteo legislativo; deriva de coalición; prior de M6.mu y canal moral (brecha 07).",
     "Hipótesis H01, H02, H03, H04, H05, H09, H11, H13 y H16 actualizadas."
    ]
+  },
+  "actualizado_8dic": "2026-12-08",
+  "que_cambio_8dic": "Aplica la sección «Para la integración» de docs/PROPUESTAS-PARA-EDWIN.md (decisión D10, «que Claude proponga», con las respuestas 5, 6 y 7 y la decisión D8): cada medida lleva `lista`, `orden_riqueza`, `orden_distribucion` y `estudio_que_falta`; se agregan FIN-01 a FIN-05 (IDs provisionales; FIN-01 es variante de MED-21). La propuesta de 23 de `propuesta_D10` queda como historia, superada por la lista corta de 14. MED-24 y MED-34 siguen sin partirse (pregunta 2 abierta).",
+  "campos_8dic": {
+   "lista": "`corta` (14; con puesto en al menos uno de los dos órdenes, salvo MED-31 y FIN-02), `reforma_sin_puesto` (6, siempre en la tabla y sin puesto), `candidata` (21, sin puesto hoy) o `variante` (FIN-01, de MED-21).",
+   "orden_riqueza_y_distribucion": "`con_puesto`: el documento le da puesto en ese orden; `sin_puesto`: está en la tabla y el documento nombra ese objetivo pero no le da puesto (sin estudio de efecto, sin canal hasta el objetivo o costo desconocido; respuesta 6); `no_aplica`: el documento no le asigna ese objetivo (MED-13 y MED-36, solo riqueza). Un puesto exige las tres condiciones de la respuesta 6: estudio con efecto medido (peldaño 2, o 3 con el rango duplicado), canal hasta PIB por habitante, pobreza o Gini que un motor ya tiene, y costo conocido o acotado.",
+   "estudio_que_falta": "texto de las secciones 5 a 9 del documento de propuestas: el estudio que le daría cifra o lo que le falta.",
+   "ids_provisionales": "FIN-01 a FIN-05 y sus palancas (`cuentaDigital`, `techoTasa`, `tarifaGMF`, `reglaResolucion`, `memoriaBuro`) son provisionales; los fija la integración con el documento de M11."
+  },
+  "conteo_8dic": {
+   "filas": 42,
+   "catalogo": 37,
+   "financieras": 5,
+   "lista_corta": 14,
+   "lista_reforma_sin_puesto": 6,
+   "lista_candidata": 21,
+   "lista_variante": 1,
+   "corta_del_catalogo": 13,
+   "candidatas_del_catalogo": 18,
+   "candidatas_financieras": 3,
+   "riqueza_con_puesto_en_la_lista_corta": 11,
+   "distribucion_con_puesto_en_la_lista_corta": 6,
+   "con_puesto_en_al_menos_un_orden": 12
   }
  },
  "ejes": {
@@ -1488,7 +1511,12 @@
    "clase_de_hipotesis": [
     "robusta_candidata"
    ],
-   "nombre_corto": "Fiscalización personalizada de la DIAN"
+   "nombre_corto": "Fiscalización personalizada de la DIAN",
+   "lista": "corta",
+   "orden_riqueza": "con_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "El efecto puede bajar si la visita se universaliza (lo advierten los autores) y solo alcanza la deuda declarada, no la evasión de lo no declarado (PROPUESTAS 5.1).",
+   "nota_orden": "Distribución solo si el recaudo se gasta en MED-21 (combinación H07); sin puesto propio en ese orden."
   },
   {
    "id": "MED-02",
@@ -1607,7 +1635,12 @@
    "clase_de_hipotesis": [
     "robusta_candidata"
    ],
-   "nombre_corto": "Factura y nómina electrónicas con cruces"
+   "nombre_corto": "Factura y nómina electrónicas con cruces",
+   "lista": "corta",
+   "orden_riqueza": "con_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Para subir a peldaño 2: una evaluación colombiana con diferencias en diferencias escalonadas por la fecha en que cada grupo de contribuyentes quedó obligado a facturar (Resolución DIAN 000042 de 2020), con las declaraciones de IVA (PROPUESTAS 5.2).",
+   "nota_orden": "Distribución solo si el recaudo se gasta en MED-21 (combinación H07); sin puesto propio en ese orden."
   },
   {
    "id": "MED-03",
@@ -1734,7 +1767,11 @@
    "nombre_corto": "Tributaria progresiva de la renta de las personas",
    "correcciones_brechas": [
     "brechas 01 y 02: evidencia de evasión y fiscalización; sesgo a la baja del recaudo retenido; incidencia por decil."
-   ]
+   ],
+   "lista": "reforma_sin_puesto",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "(1) Leer completo a Londoño-Vélez y Ávila-Mahecha y sacar la magnitud de la fiscalización sobre el recaudo. (2) Diferencias en diferencias con las declaraciones de renta de personas naturales por tramo de ingreso, con el cambio de tarifas de la reforma de 2022 frente a 2016-2019, para medir cuánta base se pierde por elusión. (3) Microsimulación de la incidencia por decil con la encuesta de hogares y los microdatos de renta (PROPUESTAS 7.1; estudio 1 de la sección 9)."
   },
   {
    "id": "MED-04",
@@ -1852,7 +1889,11 @@
     "solo_con_favorabilidad_alta",
     "ventana_de_primera_legislatura"
    ],
-   "nombre_corto": "Revisión de los gastos tributarios"
+   "nombre_corto": "Revisión de los gastos tributarios",
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Leer el informe de la Comisión de Expertos en Beneficios Tributarios (2021, que no se abrió); medir cuánta base se pierde al eliminar un beneficio con las declaraciones de renta de las reformas de 2016 y 2022 (PROPUESTAS 8)."
   },
   {
    "id": "MED-05",
@@ -1973,7 +2014,11 @@
    "nombre_corto": "Estabilidad de las reglas tributarias",
    "correcciones_brechas": [
     "brecha 08: segundo uso de policyVol; dirección colombiana sin magnitud."
-   ]
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Leer Delgado-Rojas y Rincón-Castro (2017, BE 1008); contrastar la inversión privada tras cada una de las 30 reformas de 1973-2026 (PROPUESTAS 8)."
   },
   {
    "id": "MED-06",
@@ -2096,7 +2141,11 @@
    "nombre_corto": "Ahorro de bonanzas con regla",
    "correcciones_brechas": [
     "brecha 08: ahorro observado de 2003-2006 y piezas del efecto."
-   ]
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Contrastar el fondo de ahorro de 1995 y el ahorro del SGR de 2012 con la caída de precios de 2014-2016: volatilidad del gasto con y sin fondo (PROPUESTAS 8)."
   },
   {
    "id": "MED-07",
@@ -2214,7 +2263,11 @@
    "clase_de_hipotesis": [
     "ventana_de_primera_legislatura"
    ],
-   "nombre_corto": "Regla fiscal con consejo vinculante y aforo realista"
+   "nombre_corto": "Regla fiscal con consejo vinculante y aforo realista",
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Estudio de eventos del efecto de cumplir o suspender la regla sobre el EMBI y la calificación (PROPUESTAS 8)."
   },
   {
    "id": "MED-08",
@@ -2335,7 +2388,11 @@
     "solo_con_favorabilidad_alta",
     "ventana_de_primera_legislatura"
    ],
-   "nombre_corto": "Flexibilizar la rigidez del gasto"
+   "nombre_corto": "Flexibilizar la rigidez del gasto",
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Contrastar el tope al SGP de 2001-2002 (la ficha da 1,2 a 1,4 puntos del PIB de espacio en 2005, sin contraste externo) con la ejecución posterior (PROPUESTAS 8)."
   },
   {
    "id": "MED-09",
@@ -2453,7 +2510,11 @@
     "solo_con_gobernabilidad_alta",
     "ventana_de_primera_legislatura"
    ],
-   "nombre_corto": "Atar el plan al presupuesto"
+   "nombre_corto": "Atar el plan al presupuesto",
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Armar el consolidado oficial de ejecución del plan, que no existe, y comparar el cumplimiento de metas con apropiación y sin ella (PROPUESTAS 8)."
   },
   {
    "id": "MED-10",
@@ -2570,7 +2631,11 @@
    "nombre_corto": "Ejecutor único con meta y caja",
    "correcciones_brechas": [
     "brecha 08: canal de capital y escala."
-   ]
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Comparación apareada de programas físicos con ejecutor único y con varios, con el Mapa de Inversiones del DNP (2008-2026) y control de complejidad (PROPUESTAS 8)."
   },
   {
    "id": "MED-11",
@@ -2691,7 +2756,11 @@
    "nombre_corto": "Estructuración previa de proyectos",
    "correcciones_brechas": [
     "brecha 08: canal de capital y escala."
-   ]
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "El costo de preinversión (DNP, ANI y FDN, no localizado) y la diferencia en adiciones entre obras con y sin gestión predial previa (33 % con adición en SECOP II 2019-2024) (PROPUESTAS 8)."
   },
   {
    "id": "MED-12",
@@ -2806,7 +2875,11 @@
    "clase_de_hipotesis": [
     "robusta_candidata"
    ],
-   "nombre_corto": "Contratación competitiva"
+   "nombre_corto": "Contratación competitiva",
+   "lista": "corta",
+   "orden_riqueza": "con_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "La fuga no se mide, así que el efecto en riqueza sale como cota; el documento no nombra un estudio que la mida (PROPUESTAS 5.3)."
   },
   {
    "id": "MED-13",
@@ -2933,7 +3006,11 @@
    "nombre_corto": "Auditorías aleatorias",
    "correcciones_brechas": [
     "brecha 02: costo fiscal con rango, cota o dato parcial."
-   ]
+   ],
+   "lista": "corta",
+   "orden_riqueza": "con_puesto",
+   "orden_distribucion": "no_aplica",
+   "estudio_que_falta": "Medir la fuga: una auditoría física al azar sobre una muestra de obras (por ejemplo, del Sistema General de Regalías) daría la cifra (PROPUESTAS 5.4)."
   },
   {
    "id": "MED-14",
@@ -3063,7 +3140,11 @@
    "nombre_corto": "Mérito en la dirección pública",
    "correcciones_brechas": [
     "brecha 02: costo fiscal con rango, cota o dato parcial."
-   ]
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Evaluar los concursos de la CNSC frente al libre nombramiento en Colombia (ejecución y estudiantes fantasma; Fergusson y otros 2023 ya miden el costo de las cuotas) (PROPUESTAS 8)."
   },
   {
    "id": "MED-15",
@@ -3183,7 +3264,11 @@
    "nombre_corto": "Capacidad estatal local",
    "correcciones_brechas": [
     "brecha 06: gradiente de capacidad plano en compromiso/apropiación."
-   ]
+   ],
+   "lista": "corta",
+   "orden_riqueza": "con_puesto",
+   "orden_distribucion": "con_puesto",
+   "estudio_que_falta": "El costo por agencia, que no se conoce (PROPUESTAS 5.5 y estudio 6 de la sección 9)."
   },
   {
    "id": "MED-16",
@@ -3304,7 +3389,11 @@
    "nombre_corto": "Catastro multipropósito y predial",
    "correcciones_brechas": [
     "brecha 02: costo fiscal con rango, cota o dato parcial."
-   ]
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Efecto de actualizar el catastro sobre el recaudo predial: municipios actualizados en 2022-2026 frente a los demás, con el CUIPO y el CHIP; leer completo a Martínez (2016) (PROPUESTAS 8)."
   },
   {
    "id": "MED-17",
@@ -3431,7 +3520,11 @@
    "nombre_corto": "Descentralización con competencias",
    "correcciones_brechas": [
     "brecha 02: costo fiscal con rango, cota o dato parcial."
-   ]
+   ],
+   "lista": "reforma_sin_puesto",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Diferencias en diferencias de las reformas anteriores con variación territorial (la del SGP de 2001 y 2007 y la del SGR de 2012), por categoría de municipio, sobre matrícula, servicios y necesidades básicas insatisfechas, con el CHIP de 2008-2020 y el CUIPO de 2023-2026; el Acto Legislativo 03 de 2024 todavía no tiene datos (PROPUESTAS 7.6)."
   },
   {
    "id": "MED-18",
@@ -3551,7 +3644,11 @@
     "solo_con_favorabilidad_alta",
     "ventana_de_primera_legislatura"
    ],
-   "nombre_corto": "Rebaja de aportes a la nómina"
+   "nombre_corto": "Rebaja de aportes a la nómina",
+   "lista": "corta",
+   "orden_riqueza": "con_puesto",
+   "orden_distribucion": "con_puesto",
+   "estudio_que_falta": "El costo: el concepto de impacto fiscal de la Ley 1607 y la compensación del CREE (PROPUESTAS 5.6 y estudio 6 de la sección 9)."
   },
   {
    "id": "MED-19",
@@ -3672,7 +3769,11 @@
    "nombre_corto": "Regla del salario mínimo",
    "correcciones_brechas": [
     "brecha 01: razón ILOSTAT y evidencia de 1984-2001."
-   ]
+   ],
+   "lista": "corta",
+   "orden_riqueza": "con_puesto",
+   "orden_distribucion": "con_puesto",
+   "estudio_que_falta": "Releer con la serie de 2023-2026 cuando tenga trimestres suficientes (PROPUESTAS 5.7)."
   },
   {
    "id": "MED-20",
@@ -3802,7 +3903,11 @@
    "nombre_corto": "Reforma laboral de protección",
    "correcciones_brechas": [
     "brecha 02: analogía de peldaño 3 con signo negativo; costo de 0,2-0,3 % del PIB (CARF)."
-   ]
+   ],
+   "lista": "reforma_sin_puesto",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Evaluar la Ley 2466 con la encuesta de hogares y la PILA de 2025-2027: diferencias en diferencias entre sectores y firmas con más y con menos horas nocturnas y dominicales; y leer completos a Kugler (1999) y a Núñez (2005), que hoy solo se conocen por resumen (PROPUESTAS 7.3; estudio 2 de la sección 9)."
   },
   {
    "id": "MED-21",
@@ -3923,7 +4028,12 @@
    "nombre_corto": "Transferencias focalizadas con pago digital",
    "correcciones_brechas": [
     "brecha 01: incidencia y conversión contable a pobreza y Gini."
-   ]
+   ],
+   "lista": "corta",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "con_puesto",
+   "estudio_que_falta": "Nada para la cifra de distribución; para riqueza, un estudio de consumo e inversión de los hogares receptores (PROPUESTAS 5.8).",
+   "nota_orden": "Distribución (principal) con puesto; riqueza solo por consumo, sin efecto agregado medido."
   },
   {
    "id": "MED-22",
@@ -4043,7 +4153,11 @@
    "nombre_corto": "Pensión no contributiva",
    "correcciones_brechas": [
     "brecha 02: costo del pilar solidario según el CARF, dentro del rango."
-   ]
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Regresión discontinua en el corte del puntaje del Sisbén sobre la pobreza de los mayores; intervalo de cero a su techo (respuesta 7) (PROPUESTAS 8)."
   },
   {
    "id": "MED-23",
@@ -4175,7 +4289,11 @@
    "nombre_corto": "Reforma pensional contributiva",
    "correcciones_brechas": [
     "brechas 01 y 02: reparto de las pensiones por universo; costo de 0,2-0,8 % del PIB (CARF)."
-   ]
+   ],
+   "lista": "reforma_sin_puesto",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "(1) Incidencia por decil con la historia de cotizaciones (PILA) y los registros de pensionados, para fijar el signo sobre el Gini. (2) Efecto de las alzas de cotización pensional de reformas anteriores (la Ley 797 de 2003 subió 2 puntos la cotización) sobre cotización e informalidad, con encuesta de hogares y PILA (PROPUESTAS 7.2; estudio 3 de la sección 9)."
   },
   {
    "id": "MED-24",
@@ -4322,7 +4440,12 @@
    "particion_estado": "propuesta de la brecha 02 §3.2; no aplicada en los conteos; decisión pendiente (D10)",
    "correcciones_brechas": [
     "brecha 02: evidencia parcial; partición propuesta en MED-24a y MED-24b; costo de 0,0-0,7 % del PIB (CARF)."
-   ]
+   ],
+   "lista": "reforma_sin_puesto",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Para (b): aprovechar los traslados de afiliados y las intervenciones de EPS como variación de quién administra el riesgo; diferencias en diferencias del uso de servicios y del gasto de bolsillo con RIPS y BDUA. Para (a): leer completo a Rocha y Soares y buscar un estudio de atención primaria en Colombia; el dato de Costa Rica sigue sin verificar (PROPUESTAS 7.4; estudio 5 de la sección 9).",
+   "nota_particion_8dic": "Sigue sin partirse: es la pregunta 2 de docs/PROPUESTAS-PARA-EDWIN.md, sección 10, abierta. La partición propuesta de arriba no entra a los conteos."
   },
   {
    "id": "MED-25",
@@ -4450,7 +4573,11 @@
    "nombre_corto": "Primera infancia integral",
    "correcciones_brechas": [
     "brecha 02: costo fiscal con rango, cota o dato parcial."
-   ]
+   ],
+   "lista": "corta",
+   "orden_riqueza": "con_puesto",
+   "orden_distribucion": "con_puesto",
+   "estudio_que_falta": "El costo adicional de una transición de calidad y una medición del eslabón siguiente (PROPUESTAS 5.9)."
   },
   {
    "id": "MED-26",
@@ -4579,7 +4706,11 @@
    "nombre_corto": "Jornada completa",
    "correcciones_brechas": [
     "brecha 02: costo fiscal con rango, cota o dato parcial."
-   ]
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Leer el estudio completo (Hincapié 2016, hoy solo resumen); con eso puede subir a la lista corta (PROPUESTAS 8)."
   },
   {
    "id": "MED-27",
@@ -4708,7 +4839,11 @@
    "nombre_corto": "Educación superior de calidad para estudiantes pobres",
    "correcciones_brechas": [
     "brecha 02: costo fiscal con rango, cota o dato parcial."
-   ]
+   ],
+   "lista": "corta",
+   "orden_riqueza": "con_puesto",
+   "orden_distribucion": "con_puesto",
+   "estudio_que_falta": "El documento no señala un estudio faltante para su cifra: tiene efecto medido sobre el ingreso (PROPUESTAS 5.10)."
   },
   {
    "id": "MED-28",
@@ -4838,7 +4973,11 @@
    "nombre_corto": "Reforma agraria y formalización",
    "correcciones_brechas": [
     "brecha 02: analogía de peldaño 3 con signo condicionado; costo de 0,05-0,27 % del PIB."
-   ]
+   ],
+   "lista": "reforma_sin_puesto",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Leer la corrección de 2022 de Faguet y otros (World Development 154: 105886) y la versión publicada; evaluar las compras de 2022-2026 con diferencias en diferencias por municipio, con la concentración inicial del Censo Agropecuario de 2014 y los datos de la UPRA; leer completo a Crowther y Klymak (PROPUESTAS 7.5; estudio 4 de la sección 9)."
   },
   {
    "id": "MED-29",
@@ -4968,7 +5107,11 @@
    "nombre_corto": "Llegada integral del Estado",
    "correcciones_brechas": [
     "brecha 02: costo fiscal con rango, cota o dato parcial."
-   ]
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "El ancla del efecto del conflicto en el PIB (brecha 03) y el costo propio de la medida (PROPUESTAS 8)."
   },
   {
    "id": "MED-30",
@@ -5088,7 +5231,11 @@
    "nombre_corto": "Desminado humanitario",
    "correcciones_brechas": [
     "brecha 02: costo fiscal con rango, cota o dato parcial."
-   ]
+   ],
+   "lista": "corta",
+   "orden_riqueza": "con_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "El costo agregado: es el dato más barato de conseguir de toda la lista (PROPUESTAS 5.11 y estudio 6 de la sección 9)."
   },
   {
    "id": "MED-31",
@@ -5204,7 +5351,12 @@
    "clase_de_hipotesis": [
     "robusta_candidata"
    ],
-   "nombre_corto": "Interdicción en vez de erradicación"
+   "nombre_corto": "Interdicción en vez de erradicación",
+   "lista": "corta",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "El ancla identificada del efecto del conflicto en el PIB (brecha 03); sin ella no tiene puesto (PROPUESTAS 5.12).",
+   "nota_orden": "Control de violencia y de rentas armadas; sin puesto en los dos órdenes hasta que el paso de violencia a PIB tenga ancla."
   },
   {
    "id": "MED-32",
@@ -5334,7 +5486,11 @@
    "nombre_corto": "Sustitución sin anuncio previo",
    "correcciones_brechas": [
     "brecha 02: costo fiscal con rango, cota o dato parcial."
-   ]
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Aclarar si «8,87 veces» es ×8,87 o ×9,87; el costo propio (PROPUESTAS 8)."
   },
   {
    "id": "MED-33",
@@ -5465,7 +5621,11 @@
    "nombre_corto": "Justicia y Estado de derecho",
    "correcciones_brechas": [
     "brecha 02: costo fiscal con rango, cota o dato parcial."
-   ]
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Efecto de la capacidad de sanción sobre el cumplimiento, con microdatos de la Fiscalía (PROPUESTAS 8)."
   },
   {
    "id": "MED-34",
@@ -5612,7 +5772,12 @@
    "particion_estado": "propuesta de la brecha 02 §4; decisión pendiente (D10)",
    "correcciones_brechas": [
     "brecha 02: debilitada por el experimento de Bogotá; clase «con condiciones»; partición propuesta."
-   ]
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Medir el efecto en riqueza local, y probar (a) urbanismo social con veda de armas y (b) patrullaje focalizado por separado (PROPUESTAS 8; partir la fila es la pregunta 2, abierta).",
+   "nota_particion_8dic": "Sigue sin partirse: es la pregunta 2 de docs/PROPUESTAS-PARA-EDWIN.md, sección 10, abierta. La partición propuesta de arriba no entra a los conteos."
   },
   {
    "id": "MED-35",
@@ -5730,7 +5895,11 @@
    "clase_de_hipotesis": [
     "robusta_en_adopcion_eficacia_sin_efecto_identificado"
    ],
-   "nombre_corto": "Competencia y menos trámites"
+   "nombre_corto": "Competencia y menos trámites",
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Evaluar la mejora de trámites con microdatos de plantas, por sector (PROPUESTAS 8)."
   },
   {
    "id": "MED-36",
@@ -5851,7 +6020,11 @@
    "nombre_corto": "Infraestructura estructurada",
    "correcciones_brechas": [
     "brecha 08: elasticidad por horizonte y rango 0,07 / 0,09 / 0,12; escala por canal."
-   ]
+   ],
+   "lista": "corta",
+   "orden_riqueza": "con_puesto",
+   "orden_distribucion": "no_aplica",
+   "estudio_que_falta": "Para subir a peldaño 2: una elasticidad con datos colombianos, por ejemplo un panel departamental de inversión en vías con el Mapa de Inversiones del DNP (PROPUESTAS 5.13)."
   },
   {
    "id": "MED-37",
@@ -5966,7 +6139,399 @@
    "clase_de_hipotesis": [
     "solo_con_confianza_alta"
    ],
-   "nombre_corto": "Cooperación local en recursos comunes"
+   "nombre_corto": "Cooperación local en recursos comunes",
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Probar a escala: la validez externa de grupos de ocho personas (PROPUESTAS 8)."
+  },
+  {
+   "id": "FIN-01",
+   "familia": "M11",
+   "nombre": "Pago digital con cada transferencia (variante de MED-21)",
+   "mecanismo": "Toda transferencia a hogares pobres llega a una cuenta o billetera, en vez de efectivo o giro. Se corre como variante de MED-21, con y sin cuenta.",
+   "cambios_modelo": {
+    "palancas": [
+     "cuentaDigital (provisional): acceso a cuenta con cada transferencia"
+    ],
+    "mecanismos": [],
+    "modulos": [
+     "M11",
+     "M3"
+    ],
+    "canal": "acceso a cuenta (M11) y cadena de pago más corta (M3)"
+   },
+   "evidencia": {
+    "calidad": "cuasiexperimental en Colombia (acceso a cuenta); sin efecto medido en lo demás",
+    "peldano": 2,
+    "peldano_resto": 5,
+    "etiqueta": "efecto (acceso a cuenta); sin cifra en riqueza ni distribución",
+    "sin_evidencia_de_impacto": false,
+    "magnitud": "Ser elegible a Ingreso Solidario subió 14 puntos (50 %) la probabilidad de abrir una cuenta (regresión discontinua con 3.563 hogares), sin efecto en el empleo. La cuenta de dinero móvil pasó de 4,7 % (2017) a 21,8 % (2021) y 39,2 % (2024). Peldaño 5 en lo demás: no hay estimación de cuánto baja la fuga ni evaluación del efecto en ahorro o crédito.",
+    "fuente": "Smith (IPA 2022); serie de cuentas de dinero móvil (F17). PROPUESTAS-PARA-EDWIN.md, 6.1.",
+    "rol_en_banco": "efecto medido en Colombia (acceso); el resto, sin efecto medido"
+   },
+   "costo_fiscal_pib": {
+    "bajo": 0.0,
+    "central": 0.0,
+    "alto": 0.0,
+    "unidad": "% del PIB por año; positivo = costo neto, negativo = ingreso neto",
+    "nota": "Sin costo propio; va dentro de MED-21 (de 0,24 a 1,8 % del PIB, central 0,5)."
+   },
+   "rezago_anios": {
+    "bajo": null,
+    "central": null,
+    "alto": null,
+    "nota": "sin dato en el documento de propuestas"
+   },
+   "factibilidad": {
+    "instrumento": "presupuesto",
+    "perdedores_organizados": false,
+    "quien_pierde": "contribuyentes (difusos)",
+    "costo_visible_mayoria": false,
+    "eficacia": {
+     "depende_de_G": "baja",
+     "depende_de_C": "baja",
+     "por_que": "un ejecutor (DPS), lista previa (Sisbén IV) y pago directo"
+    },
+    "adopcion_por_celda": {
+     "F-alta|G-alta|C-baja": "alta",
+     "F-alta|G-alta|C-alta": "alta",
+     "F-alta|G-media|C-baja": "media",
+     "F-alta|G-media|C-alta": "media",
+     "F-alta|G-baja|C-baja": "media",
+     "F-alta|G-baja|C-alta": "media",
+     "F-media|G-alta|C-baja": "media",
+     "F-media|G-alta|C-alta": "media",
+     "F-media|G-media|C-baja": "media",
+     "F-media|G-media|C-alta": "media",
+     "F-media|G-baja|C-baja": "media",
+     "F-media|G-baja|C-alta": "media",
+     "F-baja|G-alta|C-baja": "media",
+     "F-baja|G-alta|C-alta": "media",
+     "F-baja|G-media|C-baja": "media",
+     "F-baja|G-media|C-alta": "media",
+     "F-baja|G-baja|C-baja": "media",
+     "F-baja|G-baja|C-alta": "media"
+    },
+    "celdas_viables_de_18": 18,
+    "celdas_viables_primera_legislatura_de_18": 18,
+    "matriz_F_por_G_con_C_alta": {
+     "F-alta": {
+      "G-alta": "alta",
+      "G-media": "media",
+      "G-baja": "media"
+     },
+     "F-media": {
+      "G-alta": "media",
+      "G-media": "media",
+      "G-baja": "media"
+     },
+     "F-baja": {
+      "G-alta": "media",
+      "G-media": "media",
+      "G-baja": "media"
+     }
+    },
+    "matriz_F_por_G_con_C_baja": {
+     "F-alta": {
+      "G-alta": "alta",
+      "G-media": "media",
+      "G-baja": "media"
+     },
+     "F-media": {
+      "G-alta": "media",
+      "G-media": "media",
+      "G-baja": "media"
+     },
+     "F-baja": {
+      "G-alta": "media",
+      "G-media": "media",
+      "G-baja": "media"
+     }
+    },
+    "nota": "Presupuesto; viable en las 18 celdas, como MED-21 (copiada de su ficha: es una variante)."
+   },
+   "riesgos": "Sin dato en el documento de propuestas.",
+   "secuencia": {
+    "fase": 0,
+    "nota": "Con MED-21."
+   },
+   "clase_de_hipotesis": [],
+   "nombre_corto": "Pago digital con cada transferencia",
+   "variante_de": "MED-21",
+   "nota_id": "ID provisional (8-dic): lo fija la integración con el documento de M11. Palanca provisional.",
+   "lista": "variante",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "nota_orden": "Variante de MED-21: no tiene fila propia en los órdenes. Con puesto solo el efecto sobre el acceso, sin cifra en riqueza ni distribución.",
+   "estudio_que_falta": "No hay estimación de cuánto baja la fuga ni evaluación del efecto en ahorro o crédito; no se encontró el estudio de la estrategia de bancarización de Familias en Acción (PROPUESTAS 6.1)."
+  },
+  {
+   "id": "FIN-02",
+   "familia": "M11",
+   "nombre": "Techo de las tasas de interés (tasa de usura)",
+   "mecanismo": "Mover el techo de las tasas de interés, que hoy es 1,5 veces el interés bancario corriente, en los dos sentidos (subirlo y bajarlo), porque la evidencia colombiana es del efecto de moverlo.",
+   "cambios_modelo": {
+    "palancas": [
+     "techoTasa (provisional): el múltiplo del interés bancario corriente, por tipo de crédito"
+    ],
+    "mecanismos": [],
+    "modulos": [
+     "M11",
+     "M2",
+     "M6"
+    ],
+    "canal": "crédito formal por segmento (M11); inversión y consumo (M2); crédito informal (M6)"
+   },
+   "evidencia": {
+    "calidad": "cuasiexperimental en Colombia (experimento natural de 2007 y cambios de metodología de 2023-2024); solo se leyeron resúmenes",
+    "peldano": 2,
+    "etiqueta": "efecto sobre el crédito; sin cifra en PIB ni pobreza",
+    "sin_evidencia_de_impacto": false,
+    "magnitud": "Liberalización del techo del microcrédito a comienzos de 2007: según el resumen de Capera Romero, más excedente del consumidor, más crédito a prestatarios más riesgosos y más sucursales en zonas desatendidas. Cambios de 2023 y 2024 (Fedesarrollo 2025): las tasas bajaron unos 5 puntos en crédito de consumo y comercial; cada punto menos de tasa de usura se asocia con una cartera de consumo entre 1,9 % y 3,5 % menor; entre septiembre de 2023 y noviembre de 2024 la contracción fue de 9 % (cerca de COP 18 billones) y el crédito formal bajó entre 1,23 y 2,22 millones de operaciones; en el mercado informal las tasas pueden ser hasta nueve veces las formales. Límite: informe de un centro de estudios, sin revisión de pares; mide crédito, no PIB ni pobreza.",
+    "fuente": "Cubillos-Rocha y otros (2018), Banco de la República, BE 1060 (solo ficha del buscador); Capera Romero (2021), Tinbergen Institute TI 2021-055 (solo resumen); Cadena, Forero, Becerra y Muñoz (2025), Fedesarrollo n.º 21059 (resumen leído). PROPUESTAS-PARA-EDWIN.md, 6.1 y 11.",
+    "rol_en_banco": "el episodio de 2007 fija el parámetro y el de 2023-2024 lo valida (D13)"
+   },
+   "costo_fiscal_pib": {
+    "bajo": 0.0,
+    "central": 0.0,
+    "alto": null,
+    "unidad": "% del PIB por año; positivo = costo neto, negativo = ingreso neto",
+    "nota": "Cero directo; el efecto fiscal indirecto no tiene dato."
+   },
+   "rezago_anios": {
+    "bajo": null,
+    "central": null,
+    "alto": null,
+    "nota": "sin dato en el documento de propuestas"
+   },
+   "factibilidad": {
+    "instrumento": "por_clasificar",
+    "perdedores_organizados": "sin_dato",
+    "quien_pierde": "sin_dato",
+    "costo_visible_mayoria": "sin_dato",
+    "eficacia": {
+     "depende_de_G": "sin_dato",
+     "depende_de_C": "sin_dato",
+     "por_que": "el documento de propuestas no la fija"
+    },
+    "adopcion_por_celda": "sin_dato",
+    "celdas_viables_de_18": "sin_dato",
+    "celdas_viables_primera_legislatura_de_18": "sin_dato",
+    "nota": "Si el cambio es de metodología del cálculo, no pasa por el Congreso; si es del múltiplo de 1,5, es ley. Por clasificar."
+   },
+   "riesgos": "Sin dato en el documento de propuestas.",
+   "secuencia": {
+    "fase": null,
+    "nota": "Fase 0 o 1 (por clasificar)."
+   },
+   "clase_de_hipotesis": [],
+   "nombre_corto": "Techo de las tasas de interés",
+   "nota_id": "ID provisional (8-dic): lo fija la integración con el documento de M11. Palanca provisional.",
+   "lista": "corta",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Leer los tres estudios completos y estimar la elasticidad de la inversión al crédito formal, que es el eslabón que cierra la cadena; entra a los órdenes cuando M11 pase su bóveda (PROPUESTAS 6.1).",
+   "nota_orden": "Sin puesto hasta que M11 pase su bóveda y conecte crédito formal con inversión (M2) y con pobreza; mientras tanto se muestra su efecto sobre el crédito."
+  },
+  {
+   "id": "FIN-03",
+   "familia": "M11",
+   "nombre": "Reducir o eliminar el gravamen a los movimientos financieros (4 por mil)",
+   "mecanismo": "Bajar la tarifa o eliminar el impuesto que se paga por cada movimiento de plata en el sistema financiero.",
+   "cambios_modelo": {
+    "palancas": [
+     "tarifaGMF (provisional)"
+    ],
+    "mecanismos": [],
+    "modulos": [
+     "M11",
+     "M2"
+    ],
+    "canal": "márgenes de intermediación (M11) y recaudo (M2)"
+   },
+   "evidencia": {
+    "calidad": "observacional en Colombia (panel de 13 bancos, 1996-2014); sustento débil",
+    "peldano": 2,
+    "etiqueta": "efecto sobre márgenes; sin paso a inversión",
+    "sin_evidencia_de_impacto": false,
+    "magnitud": "Eliminar el impuesto bajaría los márgenes unos 60 puntos básicos (de cerca de 7,7 % a cerca de 7,1 %), sin diferencia clara por tamaño de banco. No se encontró un estudio causal del efecto en la bancarización o en la formalidad.",
+    "fuente": "Lozano-Espitia, Vargas-Herrera y Rodríguez-Niño (2017), Ensayos sobre Política Económica 35(83) (resumen leído). PROPUESTAS-PARA-EDWIN.md, 6.2 y 11.",
+    "rol_en_banco": "sin rol asignado; ancla propuesta de M11 solo si se lee el texto completo"
+   },
+   "costo_fiscal_pib": {
+    "bajo": 0.8,
+    "central": null,
+    "alto": 0.9,
+    "unidad": "% del PIB por año; positivo = costo neto, negativo = ingreso neto",
+    "nota": "Ingreso que se pierde, del orden de 0,8 a 0,9 % del PIB (15.000 a 16.700 mil millones de pesos de 2025). La cifra sale de prensa (más de COP 14 billones en 2023; COP 11,95 billones entre enero y octubre de 2024), sin segunda fuente; el dato exacto lo da la DIAN. Necesita una fuente de reemplazo."
+   },
+   "rezago_anios": {
+    "bajo": null,
+    "central": null,
+    "alto": null,
+    "nota": "sin dato en el documento de propuestas"
+   },
+   "factibilidad": {
+    "instrumento": "ley",
+    "perdedores_organizados": "sin_dato",
+    "quien_pierde": "sin_dato",
+    "costo_visible_mayoria": "sin_dato",
+    "eficacia": {
+     "depende_de_G": "sin_dato",
+     "depende_de_C": "sin_dato",
+     "por_que": "el documento de propuestas no la fija"
+    },
+    "adopcion_por_celda": "sin_dato",
+    "celdas_viables_de_18": "sin_dato",
+    "celdas_viables_primera_legislatura_de_18": "sin_dato",
+    "nota": "La viabilidad se calcula con la regla de la síntesis 04 (§3.2) cuando se fijen perdedores organizados y costo visible para la mayoría."
+   },
+   "riesgos": "Sin dato en el documento de propuestas; necesita una fuente de reemplazo del ingreso perdido.",
+   "secuencia": {
+    "fase": 1,
+    "nota": "Fase 1."
+   },
+   "clase_de_hipotesis": [],
+   "nombre_corto": "Gravamen a los movimientos financieros",
+   "nota_id": "ID provisional (8-dic): lo fija la integración con el documento de M11. Palanca provisional.",
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "La serie oficial del recaudo y la elasticidad crédito-margen de M11 (PROPUESTAS 6.2)."
+  },
+  {
+   "id": "FIN-04",
+   "familia": "M11",
+   "nombre": "Seguro de depósitos y resolución bancaria con capitalización oportuna (tipo Fogafín)",
+   "mecanismo": "Una regla para las crisis: cuándo y cómo el Estado capitaliza o liquida bancos que se hunden, y quién paga.",
+   "cambios_modelo": {
+    "palancas": [
+     "reglaResolucion (provisional)"
+    ],
+    "mecanismos": [],
+    "modulos": [
+     "M11",
+     "M9"
+    ],
+    "canal": "resolución bancaria (M11) y prueba de estrés (M9)"
+   },
+   "evidencia": {
+    "calidad": "datos; ningún efecto medido",
+    "peldano": 1,
+    "etiqueta": "datos; sin efecto medido",
+    "sin_evidencia_de_impacto": true,
+    "magnitud": "La cartera vencida pasó de 8 % (diciembre de 1997) a 16,1 % (noviembre de 1999), y la de vivienda de 6 % a 19,8 % (enero de 2000); el PIB cayó 4,2 % en 1999. La ficha del plan de 1998 trae que el saneamiento de la banca pública costó $5,7 billones frente a $3,6 estimados, sin repartir cuánto fue presión y cuánto decisión de política. La variación del crédito fue de −2,0 % en 1999 y −7,6 % en 2000. No hay una cifra del costo como porcentaje del PIB en lo que se revisó.",
+    "fuente": "León Hoyos (2021), Journal of Financial Crises 3(3) (resumen leído); Fogafín y Universidad Externado (2009) (solo tabla de contenido, no abierto); Resolución 006 de 1999. PROPUESTAS-PARA-EDWIN.md, 6.2 y 11.",
+    "rol_en_banco": "sin efecto medido; la crisis de 1999 es prueba de M11, no ancla"
+   },
+   "costo_fiscal_pib": {
+    "bajo": null,
+    "central": null,
+    "alto": null,
+    "unidad": "% del PIB por año; positivo = costo neto, negativo = ingreso neto",
+    "nota": "Sin cifra comparable."
+   },
+   "rezago_anios": {
+    "bajo": null,
+    "central": null,
+    "alto": null,
+    "nota": "sin dato en el documento de propuestas"
+   },
+   "factibilidad": {
+    "instrumento": "reglas_existentes",
+    "perdedores_organizados": "sin_dato",
+    "quien_pierde": "sin_dato",
+    "costo_visible_mayoria": "sin_dato",
+    "eficacia": {
+     "depende_de_G": "sin_dato",
+     "depende_de_C": "sin_dato",
+     "por_que": "el documento de propuestas no la fija"
+    },
+    "adopcion_por_celda": "sin_dato",
+    "celdas_viables_de_18": "sin_dato",
+    "celdas_viables_primera_legislatura_de_18": "sin_dato",
+    "nota": "No es medida de escenario: prueba de estrés de M9 y bóveda de M11."
+   },
+   "riesgos": "Sin dato en el documento de propuestas.",
+   "secuencia": {
+    "fase": null,
+    "nota": "Reglas existentes: se trata como prueba de estrés de M9 y como bóveda de M11 (la crisis de 1999), no como medida de escenario."
+   },
+   "clase_de_hipotesis": [],
+   "nombre_corto": "Seguro de depósitos y resolución bancaria",
+   "nota_id": "ID provisional (8-dic): lo fija la integración con el documento de M11. Palanca provisional.",
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Leer el capítulo del costo fiscal del libro de Fogafín y la Universidad Externado (2009); armar un panel de balances de bancos de 1990 a 2002 y comparar las entidades que recibieron la capitalización a tiempo con las que la recibieron tarde (PROPUESTAS 6.2)."
+  },
+  {
+   "id": "FIN-05",
+   "familia": "M11",
+   "nombre": "Memoria del buró de crédito (hábeas data financiero)",
+   "mecanismo": "Cuánto tiempo siguen visibles los reportes negativos de un deudor (Ley 1266 de 2008) y cuándo se borran (Ley 2157 de 2021, «borrón y cuenta nueva»).",
+   "cambios_modelo": {
+    "palancas": [
+     "memoriaBuro (provisional), en años"
+    ],
+    "mecanismos": [],
+    "modulos": [
+     "M11",
+     "M2"
+    ],
+    "canal": "acceso al crédito según el reporte negativo (M11 y M2)"
+   },
+   "evidencia": {
+    "calidad": "débil: solo resumen del buscador y prensa",
+    "peldano": "sin_dato",
+    "etiqueta": "débil",
+    "sin_evidencia_de_impacto": true,
+    "magnitud": "El Seminario 490 del Banco de la República estudia el efecto de acortar la memoria del buró; según el resumen del buscador (no se leyó el documento), la morosidad dura más, las empresas esperan para cambiar de banco, y los bancos suben la tasa y piden menos garantías. DataCrédito Experian corrigió cerca de 2,5 millones de obligaciones con registros negativos después de la Ley 2157 (prensa). No hay evaluación de la Ley 2157.",
+    "fuente": "Seminario 490, Banco de la República (solo resumen del buscador; autores y hallazgos por confirmar); La República sobre la Ley 2157 de 2021 (prensa, solo el título). PROPUESTAS-PARA-EDWIN.md, 6.2 y 11.",
+    "rol_en_banco": "sin efecto medido"
+   },
+   "costo_fiscal_pib": {
+    "bajo": 0.0,
+    "central": 0.0,
+    "alto": 0.0,
+    "unidad": "% del PIB por año; positivo = costo neto, negativo = ingreso neto",
+    "nota": "Cero directo."
+   },
+   "rezago_anios": {
+    "bajo": null,
+    "central": null,
+    "alto": null,
+    "nota": "sin dato en el documento de propuestas"
+   },
+   "factibilidad": {
+    "instrumento": "ley",
+    "perdedores_organizados": "sin_dato",
+    "quien_pierde": "sin_dato",
+    "costo_visible_mayoria": "sin_dato",
+    "eficacia": {
+     "depende_de_G": "sin_dato",
+     "depende_de_C": "sin_dato",
+     "por_que": "el documento de propuestas no la fija"
+    },
+    "adopcion_por_celda": "sin_dato",
+    "celdas_viables_de_18": "sin_dato",
+    "celdas_viables_primera_legislatura_de_18": "sin_dato",
+    "nota": "La viabilidad se calcula con la regla de la síntesis 04 (§3.2) cuando se fijen perdedores organizados y costo visible para la mayoría."
+   },
+   "riesgos": "El signo cambia según a quién se mire (deudores con reporte frente a deudores que pagan).",
+   "secuencia": {
+    "fase": 1,
+    "nota": "Fase 1."
+   },
+   "clase_de_hipotesis": [],
+   "nombre_corto": "Memoria del buró de crédito",
+   "nota_id": "ID provisional (8-dic): lo fija la integración con el documento de M11. Palanca provisional.",
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Leer el Seminario 490 del Banco de la República completo y evaluar la Ley 2157 con diferencias en diferencias del acceso al crédito entre deudores con registros viejos y con registros recientes, en la central de riesgo (PROPUESTAS 6.2)."
   }
  ],
  "hipotesis": [
@@ -5990,7 +6555,8 @@
    "prueba": "18 celdas × ensamble de 50 conjuntos × 5 semillas, con el criterio de robustez de ARQUITECTURA-MOTOR §3 (Q7).",
    "criterio_de_rechazo": "alguna falla en más de 20 % de los casos de las celdas con gobernabilidad baja, o sube la violencia o la protesta.",
    "insumo_mas_debil": "peldaño 3 en MED-02 y MED-13; la fuga de MED-13 es un rango de sensibilidad, así que su efecto sale como cota",
-   "nota": "el efecto macro de MED-01 es pequeño y el de MED-30 y MED-34 es local; MED-21 tiene costo permanente y su robustez depende de H09. Brecha 02: MED-34 queda «con condiciones» (solo urbanismo social y veda de armas), porque el patrullaje focalizado de Bogotá no redujo el delito total (cota de −2 %) y lo desplazó: candidatas plenas, 8. MED-27 cuesta 0,06-0,08 % del PIB y MED-13 a lo sumo 0,09: sus costos ya no dependen de una fuente."
+   "nota": "el efecto macro de MED-01 es pequeño y el de MED-30 y MED-34 es local; MED-21 tiene costo permanente y su robustez depende de H09. Brecha 02: MED-34 queda «con condiciones» (solo urbanismo social y veda de armas), porque el patrullaje focalizado de Bogotá no redujo el delito total (cota de −2 %) y lo desplazó: candidatas plenas, 8. MED-27 cuesta 0,06-0,08 % del PIB y MED-13 a lo sumo 0,09: sus costos ya no dependen de una fuente.",
+   "nota_8dic": "Con la regla de puesto de docs/PROPUESTAS-PARA-EDWIN.md (respuestas 5 y 6), MED-31 y MED-34 no tienen puesto en los órdenes: MED-31 se corre como control de violencia y MED-34 es candidata. Su lugar en esta hipótesis (robusta en adopción y eficacia) no cambia; el orden de Q7 no los usa."
   },
   {
    "id": "H02",

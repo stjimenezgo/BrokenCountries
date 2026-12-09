@@ -160,7 +160,7 @@
   {
    "simbolo": "a/A",
    "latex": "a_{k,d,c,t},\\ A_{k,d,t}",
-   "que": "Apoyo a la agenda $k$ (paz negociada, diversidad sexual, aborto, ambiente frente a extracción, anticorrupción, derechos de las mujeres, derecho a protestar), por cohorte y agregado",
+   "que": "Apoyo a la agenda $k$ (las ocho de la propuesta del 8-dic: paz negociada, ambiente frente a extracción, derechos de las mujeres y decisión reproductiva, diversidad sexual, anticorrupción, derecho a protestar, acogida de migrantes y autonomía territorial y étnica; hasta el 7-dic eran siete, con el aborto aparte), por cohorte y agregado",
    "unidad": "fracción de adultos",
    "rango": "0 a 1",
    "inicial": "Diversidad sexual 0,374 en 1998 («se justifica al menos algo», `wvs-colombia-olas-1998-2012`, sin ponderar); aborto 0,277 en 1998; protesta legal 0,53 (18-29 años) y 0,44 (30 o más) en 2023 (`lapop-colombia-2023-pulso-democracia`); por cohorte, con la edad de la WVS (por calcular); las demás, sin serie"
@@ -212,6 +212,46 @@
    "unidad": "la de la variable",
    "rango": "—",
    "inicial": "Residuo de la corrida base con los parámetros de esa corrida (M7.25); la serie suavizada que usa el modo neutro se guarda como dato (M7.15)"
+  },
+  {
+   "simbolo": "K_agendas",
+   "latex": "\\mathcal{K}",
+   "que": "Agendas que sigue el modelo, cada una con su contraagenda",
+   "unidad": "conjunto",
+   "rango": "8 agendas",
+   "inicial": "Propuesta del 8-dic (sección «Agendas y contraagendas»), pendiente de la aprobación de Edwin; antes eran siete"
+  },
+  {
+   "simbolo": "S_casc",
+   "latex": "S_{k,t}",
+   "que": "Tamaño de la cascada de movilización de la agenda $k$: unidades (municipios) que se suman por contagio y no por el empuje directo (F3, M7.29); por departamento, su fracción $S_{k,d,t}$",
+   "unidad": "conteo; fracción",
+   "rango": "0 a $N$ (unidades); 0 a 1",
+   "inicial": "Se calcula; solo en exploración. Sin dato hasta tener los microdatos del CINEP. Neutro: el punto fijo de campo medio $\\mathcal M^{\\ast}_{k,d,t}$ de M7.22"
+  },
+  {
+   "simbolo": "nu_ram",
+   "latex": "\\nu_{k,d,t}",
+   "que": "Razón de ramificación de la cascada: pendiente de $W^{\\eta}_{k,d,t}$ en su punto fijo (cuántas unidades activa, en promedio, una activa); no es un parámetro: se mide en la corrida",
+   "unidad": "razón",
+   "rango": "≥ 0; 1 es el caso crítico",
+   "inicial": "Se calcula"
+  },
+  {
+   "simbolo": "I_E",
+   "latex": "I^{E}_{d,c,t}",
+   "que": "Influencia de la red (la propia cohorte y los otros departamentos) sobre la conversión a evangélica (M7.28)",
+   "unidad": "fracción",
+   "rango": "0 a 1",
+   "inicial": "Se calcula con $\\hat r_{E}$ (sin la capa de choques); con $\\beta^{\\text{red}} = 0$ no actúa"
+  },
+  {
+   "simbolo": "omega_A1",
+   "latex": "\\omega_{e,t}",
+   "que": "Peso aleatorio del enlace de conducta $e$ que entra a M7 (A1, M7.30)",
+   "unidad": "razón",
+   "rango": "≥ 0; media 1",
+   "inicial": "1 (neutro: $\\sigma_{e} = 0$ y $\\pi_{e} = 0$)"
   }
  ],
  "ecuaciones": [
@@ -251,7 +291,7 @@
    "id": "M7.5",
    "nombre": "Adopción de cada tecnología (Bass por departamento)",
    "latex": "\\frac{dA^{\\text{tec}}_{k,d}}{dt} = \\mathbf{1}\\left[t \\ge \\tau_{k,d}\\right]  \\Gamma_{k}(t)\\left[p_{k} + q_{k}  \\min\\left\\lbrace 1,\\ \\sum_{j} w_{dj} \\frac{A^{\\text{tec}}_{k,j}}{m_{k,j}(t)}\\right\\rbrace\\right]\\left(m_{k,d}(t) - A^{\\text{tec}}_{k,d}\\right)^{+}",
-   "explicacion": "La adopción empieza el año en que la tecnología llega al departamento ($\\tau$, de M1) y crece por innovación ($p$) y por imitación de la parte de su potencial que ya usan los vecinos ($q$) hasta un techo $m$; si el techo queda por debajo de lo adoptado, la adopción se congela en vez de bajar. $p$, $q$ y $\\bar m$ se toman juntos, como un vector del mismo ajuste, y se integra con RK4 y 12 subpasos por año, porque el paso anual se atrasa (celular: 23,4 por 100 en 2005 frente a 45,4 de la curva y 51,9 observados; cálculo propio).",
+   "explicacion": "La adopción empieza el año en que la tecnología llega al departamento ($\\tau$, de M1) y crece por innovación ($p$) y por imitación de la parte de su potencial que ya usan los vecinos ($q$) hasta un techo $m$; si el techo queda por debajo de lo adoptado, la adopción se congela en vez de bajar. $p$, $q$ y $\\bar m$ se toman juntos, como un vector del mismo ajuste, y se integra con RK4 y 12 subpasos por año, porque el paso anual se atrasa (celular: 23,4 por 100 en 2005 frente a 45,4 de la curva y 51,9 observados; cálculo propio). Con los mecanismos del 8-dic (M7.26 y M7.27), los pesos $w_{dj}$ pasan a la red autosimilar y la derivada puede ser de orden fraccional; con $\\alpha = \\infty$ y $\\delta = 0$ es exactamente esta ecuación.",
    "tipo": "dinámica",
    "peldano": 4
   },
@@ -283,7 +323,7 @@
    "id": "M7.9",
    "nombre": "Cambio de afiliación dentro de la cohorte",
    "latex": "\\hat{\\mathbf{r}}_{d,c,t+1} = \\hat{\\mathbf{r}}_{d,c,t}\\left(\\mathbf{I} + \\mathbf{Q}\\right), \\qquad Q_{jl} = \\zeta_{j \\to l}\\ (j \\ne l), \\qquad Q_{jj} = -\\sum_{l \\ne j} \\zeta_{j \\to l}, \\qquad j, l \\in \\lbrace C, E, N\\rbrace",
-   "explicacion": "Cada año una parte de cada religión pasa a otra con tasas anuales derivadas de la matriz de Pew (religión de crianza frente a la de hoy); las tres religiones tienen sus dos salidas y ninguna es absorbente mientras sus tasas sean positivas. Con relevo de cohortes, salidas de los católicos de 0,5 % a 1 % al año y una cohorte que entra con 60 % de católicos dan de −0,8 a −1,0 puntos al año, frente a −1,07 en 1996-2024 (cálculo propio, ilustrativo: población estacionaria de 18 a 87 años).",
+   "explicacion": "Cada año una parte de cada religión pasa a otra con tasas anuales derivadas de la matriz de Pew (religión de crianza frente a la de hoy); las tres religiones tienen sus dos salidas y ninguna es absorbente mientras sus tasas sean positivas. Con relevo de cohortes, salidas de los católicos de 0,5 % a 1 % al año y una cohorte que entra con 60 % de católicos dan de −0,8 a −1,0 puntos al año, frente a −1,07 en 1996-2024 (cálculo propio, ilustrativo: población estacionaria de 18 a 87 años). Con M7.28 las tasas hacia la evangélica pueden depender de la red; con $\\beta^{\\text{red}} = 0$ son estas.",
    "tipo": "dinámica",
    "peldano": 4
   },
@@ -339,7 +379,7 @@
    "id": "M7.16",
    "nombre": "Difusión de una idea por cohorte (Bass con techo móvil)",
    "latex": "\\frac{da_{k,d,c}}{dt} = r_{k,d,t}\\left(M_{k,d,c,t} - a_{k,d,c}\\right), \\qquad r_{k,d,t} = \\max\\left\\lbrace 0,\\ p_{k,d,t} + q_{0}  \\min\\left\\lbrace 1,\\ \\frac{\\tilde A_{k,d,t}}{M_{k,d,t}}\\right\\rbrace\\right\\rbrace, \\qquad \\tilde A_{k,d,t} = (1-\\omega^{\\text{esp}})  A_{k,d,t} + \\omega^{\\text{esp}}\\sum_{j} w_{dj}  A_{k,j,t}",
-   "explicacion": "El apoyo a una agenda en cada cohorte se acerca a su techo a una tasa que suma la influencia externa ($p$) y la imitación ($q$) y nunca es negativa; si el techo baja, el apoyo baja hacia él a la misma tasa. Se integra como M7.5, en tiempo continuo con 12 subpasos, pero con el paso exponencial exacto $a \\leftarrow M - (M - a) e^{-r/12}$, que mantiene el apoyo entre su valor y el techo; ninguna idea colombiana tiene $p$ y $q$ estimados, así que es exploración.",
+   "explicacion": "El apoyo a una agenda en cada cohorte se acerca a su techo a una tasa que suma la influencia externa ($p$) y la imitación ($q$) y nunca es negativa; si el techo baja, el apoyo baja hacia él a la misma tasa. Se integra como M7.5, en tiempo continuo con 12 subpasos, pero con el paso exponencial exacto $a \\leftarrow M - (M - a) e^{-r/12}$, que mantiene el apoyo entre su valor y el techo; ninguna idea colombiana tiene $p$ y $q$ estimados, así que es exploración. Con M7.26 la imitación mira a la red (y a la propia cohorte, con $r_{k,d,c,t}$) y con M7.27 la derivada puede tener memoria larga; con $\\alpha = \\infty$, $\\alpha^{\\text{soc}} = 0$ y $\\delta = 0$ es exactamente esta ecuación.",
    "tipo": "dinámica",
    "peldano": 5
   },
@@ -379,7 +419,7 @@
    "id": "M7.21",
    "nombre": "Curva de disposición a movilizarse (umbrales y contagio complejo)",
    "latex": "W_{k,d,t}(\\mathcal{M}) = \\mathbf{1}[A_{k,d,t} > 0]\\ A_{k,d,t}  F^{\\text{umb}}\\left(h  \\min\\left\\lbrace 1,\\ \\frac{\\mathcal{M}}{A_{k,d,t}}\\right\\rbrace + (1-h)  \\mathcal{M} + \\varphi_{k}  G_{d,t} + e_{t}\\right), \\qquad F^{\\text{umb}}(z) = \\mathbf{1}[z \\ge 0]\\left(\\pi_{0} + (1 - \\pi_{0} - \\pi_{1/2})\\min\\lbrace 1, z\\rbrace + \\pi_{1/2}  \\mathbf{1}[z \\ge 1/2]\\right)",
-   "explicacion": "Quien apoya la agenda se suma cuando la fracción movilizada que ve, más el empuje del detonante ($e$), supera su umbral; los umbrales siguen la distribución medida en España (casi uniforme, con picos en 0 y 0,5) y nadie tiene umbral negativo. Vivir entre adoptantes ($h$) multiplica lo que se ve por $h/A + (1 - h)$, que depende de $A$; la percepción de corrupción baja los umbrales, sin coeficiente estimado. En el contrato, $W$ va a M5 como función del empuje $e$: M5 pone su empuje del mismo año (y quita el término del agravio, que ya lleva), así M7, que corre antes, no lee nada de M5 en el mismo año.",
+   "explicacion": "Quien apoya la agenda se suma cuando la fracción movilizada que ve, más el empuje del detonante ($e$), supera su umbral; los umbrales siguen la distribución medida en España (casi uniforme, con picos en 0 y 0,5) y nadie tiene umbral negativo. Vivir entre adoptantes ($h$) multiplica lo que se ve por $h/A + (1 - h)$, que depende de $A$; la percepción de corrupción baja los umbrales, sin coeficiente estimado. En el contrato, $W$ va a M5 como función del empuje $e$: M5 pone su empuje del mismo año (y quita el término del agravio, que ya lleva), así M7, que corre antes, no lee nada de M5 en el mismo año. M7.29 le pone la mezcla de umbrales $\\eta$ y la red; con $\\eta = 0$ y $\\omega^{\\text{red}} = 0$ es esta curva.",
    "tipo": "decisión",
    "peldano": 3
   },
@@ -387,7 +427,7 @@
    "id": "M7.22",
    "nombre": "Cascada (puente hacia M5, que hoy no la lee)",
    "latex": "\\mathcal{M}_{n+1} = W_{k,d,t}\\left(\\mathcal{M}_{n}\\right), \\qquad \\mathcal{M}_{0} = 0, \\qquad \\mathcal{M}^{\\ast}_{k,d,t} = \\lim_{n \\to \\infty} \\mathcal{M}_{n}",
-   "explicacion": "La cascada parte de cero con el empuje dentro de la curva y se detiene en el primer punto fijo, y siempre se reporta cuántos puntos fijos hay. Con $\\pi_0 = 0{,}005$, $\\pi_{1/2} = 0{,}1$ y un empuje de 0,002 (supuestos) la participación va de 0,17 % a 1,15 % de la población con $A$ de 0,2 a 0,6 y $h$ de 0 a 0,3, con elasticidad al empuje de 0,27; con $\\pi_{1/2} = 0$ hay un solo punto fijo, y con $\\pi_{1/2}$ de 0,1 o 0,2 aparecen tres desde $h = 0{,}9$, o desde $h$ de 0,3 a 0,6 si $A$ es de 0,6 a 0,8 (cálculo propio).",
+   "explicacion": "La cascada parte de cero con el empuje dentro de la curva y se detiene en el primer punto fijo, y siempre se reporta cuántos puntos fijos hay. Con $\\pi_0 = 0{,}005$, $\\pi_{1/2} = 0{,}1$ y un empuje de 0,002 (supuestos) la participación va de 0,17 % a 1,15 % de la población con $A$ de 0,2 a 0,6 y $h$ de 0 a 0,3, con elasticidad al empuje de 0,27; con $\\pi_{1/2} = 0$ hay un solo punto fijo, y con $\\pi_{1/2}$ de 0,1 o 0,2 aparecen tres desde $h = 0{,}9$, o desde $h$ de 0,3 a 0,6 si $A$ es de 0,6 a 0,8 (cálculo propio). M7.29 es su extensión con red y cola pesada; con $\\eta = 0$ y $\\omega^{\\text{red}} = 0$ es esta cascada.",
    "tipo": "regla",
    "peldano": 3
   },
@@ -413,6 +453,54 @@
    "latex": "x^{\\text{resp}}_{t} = x^{\\text{obs}}_{t} + \\left(x^{\\text{cf}}_{t} - x^{\\text{base}}_{t}\\right), \\qquad \\epsilon_{t} = x^{\\text{obs}}_{t} - \\hat x^{\\text{base}}_{t}(\\boldsymbol{\\vartheta})",
    "explicacion": "La respuesta es la historia observada más la diferencia entre la corrida contrafactual y la base, las dos con las mismas cuñas, que son el residuo de la corrida base con el vector de parámetros $\\vartheta$ de esa corrida. Si la cuña explica más de la mitad de la variación de una creencia, su diferencia baja de calidad (regla 1 de la arquitectura).",
    "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M7.26",
+   "nombre": "A quién se copia: red autosimilar (F1)",
+   "latex": "\\begin{gathered} w_{dj}(\\alpha)=\\left(1-\\zeta_{d}(\\alpha)\\right)\\bar W^{0}_{dj}+\\zeta_{d}(\\alpha)\\,q_{dj}(\\alpha),\\qquad q_{dj}(\\alpha)=\\frac{\\left(d_{dj}+d_{0}\\right)^{-\\alpha}\\mathbf 1\\lbrace j\\notin\\mathcal N_{d}\\rbrace}{\\sum_{k\\notin\\mathcal N_{d}\\cup\\lbrace d\\rbrace}\\left(d_{dk}+d_{0}\\right)^{-\\alpha}},\\qquad \\zeta_{d}(\\alpha)=\\frac{\\sum_{k\\notin\\mathcal N_{d}\\cup\\lbrace d\\rbrace}\\left(d_{dk}+d_{0}\\right)^{-\\alpha}}{\\sum_{k\\neq d}\\left(d_{dk}+d_{0}\\right)^{-\\alpha}},\\qquad d_{dj}=D_{1}\\,r^{\\ell(d,j)-1} \\\\ \\sum_{j}w^{\\text{div}}_{dj}\\frac{A^{\\text{tec}}_{k,j}}{m_{k,j}(t)}\\ \\longrightarrow\\ w^{\\text{div}}_{dd}\\frac{A^{\\text{tec}}_{k,d}}{m_{k,d}(t)}+\\left(1-w^{\\text{div}}_{dd}\\right)\\sum_{j\\neq d}w_{dj}(\\alpha_{\\text{tec}})\\frac{A^{\\text{tec}}_{k,j}}{m_{k,j}(t)} \\\\ \\tilde A_{k,d,c,t}=(1-\\omega^{\\text{esp}})\\sum_{c'}\\psi_{cc'}\\,a_{k,d,c',t}+\\omega^{\\text{esp}}\\sum_{j\\neq d}w_{dj}(\\alpha_{\\text{idea}})\\,A_{k,j,t},\\qquad \\psi_{cc'}=\\frac{n_{d,c'}\\left(\\lvert c-c'\\rvert+d_{0}\\right)^{-\\alpha^{\\text{soc}}}}{\\sum_{c''}n_{d,c''}\\left(\\lvert c-c''\\rvert+d_{0}\\right)^{-\\alpha^{\\text{soc}}}} \\end{gathered}",
+   "explicacion": "A quién se copia, con la forma de F1 que define M10 (`M10.F1`). Hoy cada departamento mira solo a los limítrofes de la tabla de la DIVIPOLA: $w^{\\text{div}}_{dj}$ es esa tabla, $\\bar W^{0}_{dj} = w^{\\text{div}}_{dj}/(1 - w^{\\text{div}}_{dd})$ la misma renormalizada sobre los otros departamentos, y $\\mathcal N_{d}$ los limítrofes ($w^{\\text{div}}_{dj} > 0$). Con la red autosimilar el peso se reparte entre un cercano, que conserva la tabla y pesa $1 - \\zeta_{d}$, y un lejano, que cae como una potencia de la distancia: $\\zeta_{d}(\\alpha)$ es la fracción de la masa $\\sum_{k}(d_{dk}+d_{0})^{-\\alpha}$ que cae fuera de los limítrofes. La distancia es de árbol, con la misma regla en cada nivel: $\\ell(d,j)$ vale 1 para los limítrofes, 2 para los de la misma región natural que no limitan y 3 para el resto de la nación, y $d_{dj} = D_{1} r^{\\ell - 1}$ con $D_{1} = d_{0} = 1$ y $r = 2$ (regla: la jerarquía de dos niveles sobre los departamentos, con los limítrofes como primer anillo). Con $\\alpha \\to \\infty$ la masa lejana se anula y $w = \\bar W^{0}$ exacto (en el código, el interruptor $\\alpha = \\infty$ usa la tabla y no calcula potencias); con $\\alpha = 0$ la parte lejana es uniforme (contagio nacional). Los pesos son no negativos, cada fila suma 1 y $w_{dd} = 0$, así que la influencia es un promedio y queda donde quedan sus insumos. En la tecnología (M7.5) solo se redistribuye la parte de la fila que hoy va a otros departamentos, $1 - w^{\\text{div}}_{dd}$; la parte propia no cambia. En las ideas (M7.16) la imitación propia pesa más a la propia cohorte si $\\alpha^{\\text{soc}} > 0$ (homofilia: la distancia social son los pasos entre cohortes, $n_{d,c'}$ los adultos de cada cohorte); su neutro es $\\alpha^{\\text{soc}} = 0$, no $\\infty$, porque hoy la imitación mira al promedio de todo el departamento ($A_{k,d,t}$), y con 0 es ese promedio; por eso $r_{k,d,t}$ de M7.16 pasa a $r_{k,d,c,t}$, con $\\tilde A_{k,d,c,t}$ en lugar de $\\tilde A_{k,d,t}$. Los pesos se calculan con logaritmos para no desbordar con $\\alpha$ grande. Las distancias de las variantes (kilómetros, carreteras, flujos de desplazamiento o de migración interna) reemplazan a la de árbol y no cambian la forma. Ningún exponente está medido en Colombia (peldaño 5): $\\alpha$ entra como rango de sensibilidad, y sin ese rango, con el neutro.",
+   "tipo": "regla",
+   "peldano": 5
+  },
+  {
+   "id": "M7.27",
+   "nombre": "Memoria larga de la adopción: Bass de orden fraccional (F2)",
+   "latex": "\\begin{gathered} x_{n}=\\sum_{k=1}^{K_{h}}\\tilde w_{k}(\\delta)\\,x_{n-k}+\\Delta t^{\\gamma}f\\left(x_{n-1},t_{n-1}\\right),\\qquad \\tilde w_{k}=\\frac{-\\pi_{k}(1-\\delta)}{\\sum_{j=1}^{K_{h}}\\left(-\\pi_{j}(1-\\delta)\\right)},\\qquad \\pi_{k}(1-\\delta)=\\frac{\\Gamma(k-1+\\delta)}{\\Gamma(k+1)\\,\\Gamma(-1+\\delta)},\\qquad \\gamma=1-\\delta,\\quad \\delta=H-\\tfrac{1}{2} \\\\ x^{(\\delta)}_{n}=\\operatorname{clip}\\left(x^{\\text{hoy}}_{n}+x^{\\text{GL},\\delta}_{n}-x^{\\text{GL},0}_{n}\\right),\\qquad \\delta=0\\ \\Rightarrow\\ \\tilde w_{1}=1,\\ \\tilde w_{k\\ge 2}=0\\ \\Rightarrow\\ x^{(0)}_{n}=x^{\\text{hoy}}_{n},\\qquad \\Delta t=\\tfrac{1}{12},\\quad K_{h}=12K \\end{gathered}",
+   "explicacion": "Memoria larga (F2, `M10.F2`): lo que se copia depende de toda la historia de la adopción, con pesos que caen como una potencia: $\\sum_{k}\\pi_{k}L^{k} = (1-L)^{1-\\delta}$ con $\\delta = H - 1/2$. Es el Bass de orden $1 - \\delta$: $x$ es la adopción $A^{\\text{tec}}_{k,d}$ con $f$ el lado derecho de M7.5, o el apoyo $a_{k,d,c}$ con $f = r_{k,d,c,t}(M_{k,d,c,t} - a_{k,d,c})$ de M7.16; los pesos de memoria $\\tilde w_{k}$ se renormalizan para que sumen 1 y el techo se conserve. Con $\\delta = 0$, $\\tilde w_{1} = 1$ y los demás 0: el término de memoria no existe y corre el RK4 de M7.5 y el paso exponencial de M7.16, exactos. Con $\\delta > 0$ la adopción se atrasa y se acerca al techo más despacio (relajación de ley de potencia): con el vector central del celular y $\\delta$ de 0,1 a 0,3 sin reestimar, la de 2005 baja de 45,4 a 41,0, 38,5 y 37,8 por 100 y el 90 % del techo tarda 20, 23 y 26 años en vez de 18 (cálculo de escritorio, no un ajuste). Dimensión: con $\\gamma < 1$, $p$ y $q$ se miden por año$^{\\gamma}$ y no por año; por eso se reestiman juntos con $\\delta$ y los $p_{0}$ y $q_{0}$ genéricos de las ideas se leen en esa unidad sin reajuste (supuesto). Cómputo: el esquema de memoria es un Euler de paso $\\Delta t$ (con $\\delta = 0$ se aparta de RK4 unos 2,7 por 100 con $\\Delta t = 1/12$), así que entra como corrección aditiva a lo de hoy, $x^{\\text{GL},\\delta} - x^{\\text{GL},0}$, y el error frente a una malla de 1/240 es de 0,9, 2,5 y 5,1 por 100 con $\\delta$ de 0,1, 0,2 y 0,3 a 12 subpasos por año, y de 0,2, 0,7 y 1,6 a 48 (se usan 48 si $\\delta > 0{,}2$; cálculo propio). El resultado se recorta a $[0, m]$ en tecnología y a $[0, 1]$ en ideas, y el paso es estable: $\\Delta t^{\\gamma} r \\le 0{,}24$ con $r \\le 0{,}82$ y $\\gamma \\ge 0{,}5$. Ningún $H$ está medido en Colombia (peldaño 5).",
+   "tipo": "dinámica",
+   "peldano": 5
+  },
+  {
+   "id": "M7.28",
+   "nombre": "Conversión religiosa por redes (F1)",
+   "latex": "\\begin{gathered} \\zeta_{o\\to E,d,c,t}=\\zeta_{o\\to E}\\,\\frac{\\upsilon_{d,c,t}}{\\bar\\upsilon^{\\,o}_{t}},\\qquad \\upsilon_{d,c,t}=\\operatorname{clip}_{[0,\\,\\upsilon_{\\max}]}\\left(1+\\beta^{\\text{red}}\\left(\\frac{I^{E}_{d,c,t}}{\\bar I^{E}_{t}}-1\\right)\\right),\\qquad o\\in\\lbrace C,N\\rbrace \\\\ I^{E}_{d,c,t}=(1-\\omega^{\\text{rel}})\\sum_{c'}\\psi^{\\text{rel}}_{cc'}\\,\\hat r_{E,d,c',t}+\\omega^{\\text{rel}}\\sum_{j\\neq d}w_{dj}(\\alpha_{\\text{rel}})\\,\\hat R_{E,j,t},\\qquad \\bar\\upsilon^{\\,o}_{t}=\\frac{\\sum_{d,c}N_{d,c,t}\\,\\hat r_{o,d,c,t}\\,\\upsilon_{d,c,t}}{\\sum_{d,c}N_{d,c,t}\\,\\hat r_{o,d,c,t}} \\end{gathered}",
+   "explicacion": "Hoy la tasa de paso a la evangélica es la misma en todo lugar y cohorte (M7.9). Con la red (F1) es mayor donde la fracción evangélica del entorno (la propia cohorte del departamento y los otros departamentos, con los pesos de M7.26 y $\\psi^{\\text{rel}}_{cc'}$ con $\\alpha^{\\text{soc}}_{\\text{rel}}$) supera la media nacional $\\bar I^{E}_{t}$, con la elasticidad $\\beta^{\\text{red}}$. El multiplicador se divide por su media ponderada por los que pueden convertirse ($o$: católicos o sin afiliación), así que la tasa nacional sigue siendo la de Pew. Las tasas hacia las otras religiones no cambian y $Q_{jj}$ se recalcula para que cada fila siga sumando 0. Se usa $\\hat r$ (la cadena sin la capa de choques de M7.10; $\\hat R_{E,j,t}$ es su agregado por departamento, como en M7.11) para que un choque no entre al estado por esta vía. Cota: $\\upsilon \\in [0, \\upsilon_{\\max}]$; si $\\bar\\upsilon^{\\,o}_{t} < 0{,}1$ se deja $\\upsilon = 1$ y se marca. Con $\\beta^{\\text{red}} = 0$: $\\upsilon = 1$, $\\bar\\upsilon = 1$ y las tasas son las de hoy. Lo que se sabe: 74 % de los protestantes colombianos fueron criados católicos (Pew 2014), y la conversión por vínculos personales es la tesis de Stark y Bainbridge (1980; cita de método, no verificada en esta sesión). Ningún estudio colombiano mide el canal: peldaño 5.",
+   "tipo": "dinámica",
+   "peldano": 5
+  },
+  {
+   "id": "M7.29",
+   "nombre": "Cascada de umbrales sobre la red, con cola pesada (F3)",
+   "latex": "\\begin{gathered} F^{\\text{umb}}_{\\eta}(z)=(1-\\eta)\\,F^{\\text{umb}}(z)+\\eta\\,\\mathbf 1[z\\ge 0]\\min\\lbrace 1,z\\rbrace,\\qquad \\mathcal M_{d,n+1}=W^{\\eta}_{k,d,t}\\left((1-\\omega^{\\text{red}})\\,\\mathcal M_{d,n}+\\omega^{\\text{red}}\\sum_{j\\neq d}w_{dj}(\\alpha_{\\text{casc}})\\,\\mathcal M_{j,n}\\right),\\qquad \\mathcal M_{d,0}=0 \\\\ a^{(r+1)}_{i}=\\max\\left\\lbrace a^{(r)}_{i},\\ \\mathbf 1\\left[e_{i,t}+\\sum_{j\\neq i}w_{ij}(\\alpha_{\\text{casc}})\\,a^{(r)}_{j}\\ge\\theta_{i}\\right]\\right\\rbrace,\\qquad \\theta_{i}\\sim F^{\\text{umb}}_{\\eta},\\qquad S_{t}=\\sum_{i}a^{(\\infty)}_{i}-\\sum_{i}a^{(0)}_{i},\\qquad \\Pr(S>s)\\propto s^{-(\\tau-1)},\\quad s_{\\min}\\le s\\le s_{\\max} \\end{gathered}",
+   "explicacion": "Cascada de cola pesada (F3, `M10.F3`): umbrales heterogéneos sobre la red de F1. $W^{\\eta}_{k,d,t}$ es la curva de M7.21 con $F^{\\text{umb}}_{\\eta}$ en lugar de $F^{\\text{umb}}$. El parámetro nuevo es $\\eta \\in [0, 1]$, la proporción de umbrales uniformes que se mezcla con los de hoy (casi uniformes con masas en 0 y en 1/2, de González-Bailón y otros 2011, peldaño 3): con $\\eta = 0$ son los de hoy exactos. Dos modos, el segundo solo en exploración. (a) Campo medio, que es lo que entrega M7.22: cada departamento ve su propia movilización y, con peso $\\omega^{\\text{red}}$, la de los demás con los pesos de F1 (M7.26); la cascada parte de 0 y se detiene en el primer punto fijo $\\mathcal M^{\\ast}$. Con $\\eta = 0$ y $\\omega^{\\text{red}} = 0$ cada departamento da el punto fijo de hoy (prueba de escritorio: diferencia de $2 \\times 10^{-14}$). Mezclar $\\eta$ no es «más cascada»: la mezcla uniforme quita los que arrancan solos y la masa de 0,5, y en el ejemplo la participación baja de 1,55 % con $\\eta = 0$ a 1,33 %, 1,09 % y 0,54 % con $\\eta$ de 0,25, 0,5 y 1; lo que acerca a 1 es la razón de ramificación $\\nu$ (la pendiente de $W^{\\eta}$ en el punto fijo; no es un parámetro: se mide en la corrida). (b) Cascada por unidades: cada unidad $i$ (el municipio, unos 1.100; la red de F1 es la municipal, anidada en subregión, departamento y nación) se activa, y nunca se desactiva dentro del año, cuando su empuje propio $e_{i,t}$ (el $e$ de M7.21 más $\\varphi_{k} G$) más la fracción ponderada de activas llega a su umbral $\\theta_{i}$; $S_{t}$ cuenta las unidades activadas por contagio y no por el empuje directo, y se agrega a departamento como $S_{k,d,t}$. El exponente $\\tau$ no se pone: sale de la corrida y se contrasta con los tamaños observados. La referencia de campo medio es la ramificación crítica ($\\nu = 1$): $P(S > s) \\propto s^{-1/2}$, o $\\tau = 3/2$. En la prueba de escritorio (1.000 unidades, red completa, 40.000 corridas) el estimador de Hill dio $\\hat\\tau$ de 1,46 a 1,48 con $\\eta$ de 0, 0,5 y 1, con la cola topada por el número de unidades (máximo 985 a 999): solo muestra que el simulador reproduce la referencia, no es una medida. Es lo que alimenta la protesta de M5, solo en exploración (pregunta 13): M5 lee $S_{k,d,t}$ donde hoy lee $\\Delta A^{\\text{mov}}$ (M5.13), y en lo publicado no lo lee. Con cola pesada la media no sirve: la banda es el intervalo entre los percentiles 5 y 95 de los tamaños pareados (M10.F3). Notación: $\\eta$ sin subíndices es la mezcla de F3; no es el efecto de casa $\\eta_{s,k}$ de M7.15 ni el factor común $\\eta_{i,t}$ de M7.30.",
+   "tipo": "decisión",
+   "peldano": 5
+  },
+  {
+   "id": "M7.30",
+   "nombre": "Peso aleatorio de los enlaces de conducta que entran a M7 (A1)",
+   "latex": "\\begin{gathered} h_{e}\\left(v^{\\text{rec}}_{e,t}\\right)=h_{e}\\left(v^{0}_{e,t}\\right)+\\omega_{e,t}\\left[h_{e}\\left(v_{e,t}\\right)-h_{e}\\left(v^{0}_{e,t}\\right)\\right],\\qquad \\omega_{e,t}=\\kappa_{e,t}\\,e^{\\sigma_{e}z_{e,t}-\\sigma_{e}^{2}/2},\\qquad \\kappa_{e,t}=\\frac{B_{e,t}}{1-\\pi_{e}},\\quad B_{e,t}\\sim\\text{Bernoulli}(1-\\pi_{e}) \\\\ z_{e,t}=\\varphi_{e}\\,z_{e,t-1}+\\sqrt{1-\\varphi_{e}^{2}}\\left(\\sqrt{\\rho_{c}}\\,\\eta_{i,t}+\\sqrt{1-\\rho_{c}}\\,\\varepsilon_{e,t}\\right),\\qquad \\sigma_{e}=0,\\ \\pi_{e}=0\\ \\Rightarrow\\ \\omega_{e,t}=1,\\ v^{\\text{rec}}_{e,t}\\equiv v_{e,t} \\end{gathered}",
+   "explicacion": "Cada enlace de conducta que entra a M7 (seis, en la tabla «Peso aleatorio de los enlaces de conducta» de la sección «Entradas y salidas») llega con el peso $\\omega_{e,t}$ de `M10.A1`: media 1, con memoria ($\\varphi_{e}$), con cortes de probabilidad $\\pi_{e}$ (si se corta un año, llega el neutro $v^{0}$; si pasa, pesa $1/(1-\\pi_{e})$) y con un factor común $\\eta_{i,t}$ para los enlaces que salen del mismo motor ($\\rho_{c}$). $h_{e}$ es la escala del tipo de variable (identidad, logaritmo, logit o log-razón): con ella $v^{\\text{rec}}$ no sale de su rango (sin ella, con $\\sigma = 0{,}5$ el desempleo de 8,6 % con neutro de 13,2 % salía negativo en 1 % de los años; con logaritmo no; cálculo propio). Una variable discreta no se pondera: se pondera el término de respuesta que produce. Quedan con $\\sigma = 0$ los enlaces contables (población, plata, cobertura de programas, desplazamiento) y los estados de choque de M1, que ya llevan su intervalo de M0 (un efecto, un canal). El emisor y sus cuentas no cambian: solo lo que M7 lee. Base y contrafactual comparten los sorteos (semillas pareadas): en la historia, las cuñas se calculan por semilla; en los escenarios, el resultado sale como bandas. Con $\\sigma_{e} = 0$ y $\\pi_{e} = 0$, $\\omega = 1$ y llega $v$ exacto (neutro). La letra $\\varphi_{e}$ (persistencia) lleva el subíndice del enlace y no es el $\\varphi_{k}$ de M7.21. Prueba de rechazo (V12): si la cobertura de las bandas fuera de muestra (bóveda 2013-2024) no mejora frente a $\\sigma = 0$, $\\sigma$ vuelve a 0.",
+   "tipo": "regla",
+   "peldano": 5
+  },
+  {
+   "id": "M7.31",
+   "nombre": "Agendas y contraagendas: un registro, las mismas ecuaciones",
+   "latex": "\\mathcal K=\\lbrace \\text{paz},\\ \\text{ambiente},\\ \\text{mujeres},\\ \\text{diversidad},\\ \\text{anticorrupción},\\ \\text{protesta},\\ \\text{migrantes},\\ \\text{autonomía}\\rbrace,\\qquad \\forall k\\in\\mathcal K:\\ \\left(a_{k,d,c},\\ o_{k,d,c}\\right)\\ \\text{siguen M7.16 a M7.20 y M7.26 con los mismos parámetros},\\qquad A_{k,d,t}+O_{k,d,t}\\le 1",
+   "explicacion": "Registro de las ocho agendas que propone el 8-dic (pregunta 12 de `docs/ECUACIONES-MOTORES.md`), cada una con su contraagenda. La regla es una sola: todas las agendas y todas las contraagendas usan las mismas ecuaciones y los mismos parámetros genéricos ($p_{0}$, $q_{0}$, $\\omega^{\\text{esp}}$, $\\alpha_{\\text{idea}}$, $\\delta_{\\text{idea}}$), se redactan como lo que cada lado apoya, sin nombrar partidos ni personas, y solo se distinguen por su serie, su nivel inicial y sus eventos con fecha. $A + O \\le 1$: lo que falta son los indiferentes. El peldaño es 1 en los niveles (series de encuesta y resultados electorales) y 5 en la dinámica. La lista, las series y su estado están en la sección «Agendas y contraagendas»; la lista es una decisión de valor y espera la aprobación de Edwin.",
+   "tipo": "regla",
    "peldano": 1
   }
  ],
@@ -3060,6 +3148,195 @@
    "fuente": "Sin estimar para Colombia (`hegselmann-krause-2002-confianza-acotada`)",
    "peldano": 5,
    "rol": "experimento"
+  },
+  {
+   "simbolo": "alpha_red",
+   "latex": "\\alpha_{k},\\ k \\in \\lbrace \\text{tec},\\ \\text{idea},\\ \\text{rel},\\ \\text{casc} \\rbrace",
+   "que": "Exponente de la caída del peso con la distancia de árbol en la red autosimilar (F1; M7.26 a M7.29): grande, solo los vecinos de hoy; pequeño, contagio nacional",
+   "neutro": null,
+   "neutro_modo": "∞ (la tabla de vecindad de hoy; interruptor)",
+   "bajo": 0.5,
+   "central": null,
+   "alto": 6,
+   "unidad": "adimensional",
+   "fuente": "Sin estudio colombiano: ningún estudio del catálogo mide a quién copia un departamento una tecnología, una idea o una conversión. Mismo rango que `M10.F1` (de 0,5 a 6; la dimensión de la jerarquía, $\\alpha_{c} = \\ln b / \\ln r$, es la referencia de estructura): es una regla y no un estimado; se estimaría con los paneles municipales de MinTIC, los microdatos del CINEP y la ENDR. Hasta entonces, sensibilidad",
+   "peldano": 5,
+   "rol": "sin evidencia (rango de sensibilidad)"
+  },
+  {
+   "simbolo": "alpha_soc",
+   "latex": "\\alpha^{\\text{soc}}_{k},\\ k \\in \\lbrace \\text{idea},\\ \\text{rel} \\rbrace",
+   "que": "Exponente de la homofilia por cohorte: peso de la propia cohorte frente a las demás dentro del departamento (M7.26 y M7.28)",
+   "neutro": 0,
+   "neutro_modo": "0 (hoy se copia del promedio del departamento: su caso)",
+   "bajo": 0,
+   "central": null,
+   "alto": 3,
+   "unidad": "adimensional",
+   "fuente": "Sin estudio colombiano: ningún estudio del catálogo mide el exponente. La homofilia por edad es un hecho general (McPherson, Smith-Lovin y Cook 2001, Annual Review of Sociology 27; cita de método, no verificada en esta sesión), no un parámetro medido para Colombia. Rango por regla; la distancia entre cohortes son pasos de uno",
+   "peldano": 5,
+   "rol": "sin evidencia (rango de sensibilidad)"
+  },
+  {
+   "simbolo": "d0_red",
+   "latex": "d_{0},\\ D_{1},\\ r",
+   "que": "Distancia de ablandamiento de la potencia, distancia del primer anillo y razón entre los anillos de la distancia de árbol (F1; M7.26)",
+   "neutro": null,
+   "neutro_modo": "no actúan con $\\alpha = \\infty$",
+   "bajo": null,
+   "central": 1,
+   "alto": null,
+   "unidad": "niveles de distancia ($d_{0} = D_{1} = 1$; $r = 2$)",
+   "fuente": "Regla de esta especificación: la distancia entre departamentos es de árbol (limítrofes, misma región, resto de la nación: 1, 2 y 4). `M10.F1` fija $d_{0}$ con la mediana de la distancia al vecino más cercano cuando la distancia es en kilómetros; aquí, con anillos, es $D_{1}$",
+   "peldano": 5,
+   "rol": "fijado por regla"
+  },
+  {
+   "simbolo": "omega_rel",
+   "latex": "\\omega^{\\text{rel}}",
+   "que": "Peso de los otros departamentos frente a la propia cohorte en la red de la conversión religiosa (M7.28)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 1,
+   "unidad": "fracción",
+   "fuente": "Sin estudio colombiano: ningún estudio del catálogo mide el peso. La Encuesta Nacional de Diversidad Religiosa de 2019 (11.034 casos; microdatos sin publicar, pedidos en la pregunta 1) daría la religión por región; el Latinobarómetro por departamento tiene de 12 a 300 entrevistas",
+   "peldano": 5,
+   "rol": "sin evidencia (rango de sensibilidad)"
+  },
+  {
+   "simbolo": "beta_red_E",
+   "latex": "\\beta^{\\text{red}}",
+   "que": "Elasticidad de la tasa de paso a la evangélica a la influencia de la red: cuánto más rápido se convierte quien tiene un entorno más evangélico que la media (M7.28)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 2,
+   "unidad": "razón de tasas por razón de influencia (adimensional)",
+   "fuente": "Sin estudio colombiano: ningún estudio del catálogo mide este canal en Colombia. Dato de contexto: 74 % de los protestantes fueron criados católicos (Pew 2014, `rel-pew-religion-latinoamerica-2014`), que no dice por qué canal. Tesis de la conversión por vínculos personales: Stark y Bainbridge (1980; cita de método, no verificada). Rango por regla: 2 duplica la tasa donde la influencia es el doble de la media",
+   "peldano": 5,
+   "rol": "sin evidencia (rango de sensibilidad)"
+  },
+  {
+   "simbolo": "ups_max",
+   "latex": "\\upsilon_{\\max}",
+   "que": "Tope del multiplicador de la tasa de conversión por la red (M7.28)",
+   "neutro": null,
+   "bajo": null,
+   "central": 3,
+   "alto": null,
+   "unidad": "razón",
+   "fuente": "Regla de cómputo: evita tasas que se disparan donde la influencia es muchas veces la media; una corrida que lo toca se marca",
+   "peldano": 5,
+   "rol": "fijado por regla"
+  },
+  {
+   "simbolo": "delta_mem",
+   "latex": "\\delta_{k},\\ k \\in \\lbrace \\text{tec},\\ \\text{idea} \\rbrace",
+   "que": "Orden de la memoria larga: $\\delta = H - 1/2$; el Bass es de orden $1 - \\delta$ (F2; M7.27)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 0.4,
+   "unidad": "adimensional",
+   "fuente": "Sin estudio colombiano: ningún estudio del catálogo mide $H$ ni $\\delta$ para la adopción de tecnologías o ideas. En el Bass, de 0 al techo 0,4 (la definición fija el signo: orden $1 - \\delta \\le 1$; mismo rango que `M10.F2`); con $\\delta \\ge 0{,}5$ el proceso fraccional pierde su varianza finita (Granger y Joyeux 1980; Hosking 1981: citas de método, no verificadas). Los vectores $(p, q, m)$ de F17 y F19 se ajustaron con $\\delta = 0$ y están por año: con $\\delta > 0$, $p$ y $q$ pasan a medirse por año$^{1-\\delta}$ y se reestiman juntos con $\\delta$",
+   "peldano": 5,
+   "rol": "sin evidencia (rango de sensibilidad)"
+  },
+  {
+   "simbolo": "K_mem",
+   "latex": "K",
+   "que": "Años de memoria que se guardan en la diferencia fraccional (F2; M7.27)",
+   "neutro": null,
+   "neutro_modo": "no actúa con $\\delta = 0$",
+   "bajo": 10,
+   "central": 20,
+   "alto": 30,
+   "unidad": "años",
+   "fuente": "Decisión de análisis (mismo rango que `M10.F2`, 20 por defecto): lo que pasa de la ventana es extrapolación. Con $K = 20$ el peso que queda fuera es de 0,07 % a 1,4 % con $\\delta$ de 0,1 a 0,4 (cálculo propio); la memoria corta es el principio de Podlubny (1999; cita de método, no verificada)",
+   "peldano": 5,
+   "rol": "fijado por regla"
+  },
+  {
+   "simbolo": "omega_red",
+   "latex": "\\omega^{\\text{red}}",
+   "que": "Peso de la movilización de los otros departamentos frente a la propia en la cascada de campo medio (M7.29)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 1,
+   "unidad": "fracción",
+   "fuente": "Sin estudio colombiano: ningún estudio del catálogo mide el contagio de la movilización entre departamentos; lo mediría el CINEP con fecha y municipio (unas 23.000 luchas). Con 0 cada departamento corre la cascada de hoy",
+   "peldano": 5,
+   "rol": "sin evidencia (rango de sensibilidad)"
+  },
+  {
+   "simbolo": "eta_umb",
+   "latex": "\\eta",
+   "que": "Proporción de umbrales uniformes que se mezcla con los umbrales de hoy (F3; M7.29)",
+   "neutro": 0,
+   "neutro_modo": "0 (los umbrales de hoy)",
+   "bajo": 0,
+   "central": null,
+   "alto": 1,
+   "unidad": "adimensional",
+   "fuente": "Sin estudio colombiano: ningún estudio del catálogo mide $\\eta$. Cota dura $0 \\le \\eta \\le 1$ y de 0 al techo porque la definición fija el signo (M0.6; mismo rango que `M10.F3`). El umbral uniforme es el caso crítico de ramificación ($\\nu = 1$). El único apoyo extranjero es la forma de los umbrales (González-Bailón y otros 2011, España) y, para el tamaño de los eventos, que las huelgas de Chicago (1881-1886) y de París (1890-1899) siguen una ley de potencia de dos a tres órdenes de magnitud (Biggs 2005, American Journal of Sociology 110(6): 1684-1714; el exponente no se verificó aquí)",
+   "peldano": 5,
+   "rol": "sin evidencia (rango de sensibilidad)"
+  },
+  {
+   "simbolo": "sigma_A1",
+   "latex": "\\sigma_{e}",
+   "que": "Dispersión del logaritmo del peso aleatorio de un enlace de conducta (A1, M7.30)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 0.5,
+   "unidad": "desviación estándar de $\\ln \\omega$ (adimensional)",
+   "fuente": "Sin dato: no hay episodios con la dispersión del efecto medida para estos seis enlaces; el rango es el de `M10.A1` (techo de exploración propuesto, sin evidencia) y el ancho lo fijará la regla «sin dato» de M0.22. Se calibraría con la dispersión del efecto entre episodios observados, con al menos 10 por clase de enlaces",
+   "peldano": 5,
+   "rol": "sin evidencia (rango de sensibilidad)"
+  },
+  {
+   "simbolo": "pi_A1",
+   "latex": "\\pi_{e}",
+   "que": "Probabilidad anual de que un enlace de conducta se corte (A1, M7.30)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 0.3,
+   "unidad": "probabilidad por año",
+   "fuente": "Sin dato; rango de `M10.A1` (el enlace que pasa pesa $1/(1-\\pi) = 1{,}43$ con 0,3)",
+   "peldano": 5,
+   "rol": "sin evidencia (rango de sensibilidad)"
+  },
+  {
+   "simbolo": "phi_A1",
+   "latex": "\\varphi_{e}",
+   "que": "Persistencia anual del peso aleatorio (A1, M7.30)",
+   "neutro": null,
+   "neutro_modo": "no actúa con $\\sigma_{e} = 0$",
+   "bajo": 0,
+   "central": null,
+   "alto": 0.9,
+   "unidad": "autocorrelación anual",
+   "fuente": "Sin dato; rango de `M10.A1` (cota dura de estacionariedad $\\varphi < 1$; con 0,7 la autocorrelación de $\\ln \\omega$ salió 0,70 en la prueba de escritorio)",
+   "peldano": 5,
+   "rol": "sin evidencia (rango de sensibilidad)"
+  },
+  {
+   "simbolo": "rho_c_A1",
+   "latex": "\\rho_{c}",
+   "que": "Parte de la varianza de $z$ que viene del factor común del motor emisor (A1, M7.30)",
+   "neutro": null,
+   "neutro_modo": "no actúa con $\\sigma_{e} = 0$",
+   "bajo": 0,
+   "central": null,
+   "alto": 0.5,
+   "unidad": "fracción",
+   "fuente": "Sin dato; rango de `M10.A1` (con 0,4 la correlación de $\\ln \\omega$ entre enlaces salió 0,41 en la prueba de escritorio)",
+   "peldano": 5,
+   "rol": "sin evidencia (rango de sensibilidad)"
   }
  ],
  "entradas": [
@@ -3293,7 +3570,7 @@
    "peldano": "1 en los niveles; 4 en la proyección"
   },
   {
-   "variable": "Tolerancia declarada a saltarse la ley $J$: la misma serie que $\\mathrm{Tol}^{\\text{obs}}$ de M6.21 (en escenarios, la proyección de M7)",
+   "variable": "Tolerancia declarada a saltarse la ley $J$: la misma serie que $\\mathrm{Tol}^{\\text{obs}}$ de M6.21 (en escenarios, la proyección de M7; decisión del 8-dic: M6 la lee y mueve el cumplimiento)",
    "unidad": "fracción",
    "a": [
     "M6"
@@ -3304,7 +3581,7 @@
    "peldano": "1 en los datos; 5 en la dinámica"
   },
   {
-   "variable": "Apoyo a la democracia, percepción de corrupción, polarización ciudadana y rechazo a los migrantes: salida de reporte, sin lector en las ecuaciones de otro motor (pregunta 3)",
+   "variable": "Apoyo a la democracia, percepción de corrupción, polarización ciudadana y rechazo a los migrantes: salida de reporte, sin lector en las ecuaciones de otro motor (pregunta 3; decisión del 8-dic: reporte hasta que pasen su validación)",
    "unidad": "fracción",
    "a": [
     "M10"
@@ -3337,6 +3614,29 @@
    "rango": "0 a 1",
    "neutro": "no se usa",
    "peldano": "3 en la forma; 5 en los tamaños"
+  },
+  {
+   "variable": "Tamaño de la cascada $S_{k,d,t}$ (F3, M7.29; exploración): M5 lo lee donde hoy lee $\\Delta A^{\\text{mov}}$ (M5.13) y en lo publicado no lo lee (pregunta 13)",
+   "unidad": "fracción de las unidades (municipios) del departamento",
+   "a": [
+    "M5",
+    "M10"
+   ],
+   "cuando": "mismo año",
+   "rango": "0 a 1",
+   "neutro": "$\\mathcal M^{\\ast}_{k,d,t}$ de campo medio de hoy ($\\eta = 0$)",
+   "peldano": "5"
+  },
+  {
+   "variable": "Razón de ramificación $\\nu_{k,d,t}$ y exponente $\\hat\\tau$ de la cola de los tamaños simulados (reporte de la corrida)",
+   "unidad": "razón; adimensional",
+   "a": [
+    "M10"
+   ],
+   "cuando": "mismo año",
+   "rango": "$\\nu \\ge 0$; $\\hat\\tau$ de 1,5 a 3,5",
+   "neutro": "sin $\\hat\\tau$",
+   "peldano": "5"
   },
   {
    "variable": "Densidad organizativa y recursos de cooperación; para M8, conteo sobre su máximo histórico (0 a 1)",
@@ -3586,9 +3886,21 @@
    "serie": "ECP y Latinobarómetro de 2027, LAPOP si hay ronda, y WDI 2027",
    "periodo": "2027-2028",
    "criterio": "Se registran con fecha y huella, antes de que salgan, la afiliación católica, el internet, el apoyo a la democracia, la percepción de corrupción y el efecto del sismo de Chocó de 2026. Cada cifra acierta si el dato cae dentro de su intervalo registrado (el del sismo: ±0,055 por 10 pp de damnificados en el apoyo a la democracia y ±0,05 en la afiliación evangélica de los departamentos golpeados frente a los demás) y falla si cae fuera; si la encuesta no trae esos departamentos, no se evalúa."
+  },
+  {
+   "patron": "V11 · Los fractales frente a la versión de hoy (prueba de rechazo, 8-dic)",
+   "serie": "`wdi-colombia-api` (internet y banda ancha), paneles de MinTIC 2015-2023, `latinobarometro-microdatos`, `lapop-americasbarometer-colombia` y `dane-ecp-microdatos` (afiliación) y, cuando lleguen, los microdatos del CINEP y de la ENDR",
+   "periodo": "2013-2024 (en el tiempo); departamentos dejados fuera (2015-2023)",
+   "criterio": "Cada mecanismo nuevo compite con su neutro, reestimado con la misma muestra de entrenamiento (con $\\delta > 0$, $(p, q, m)$ y $\\delta$ juntos; $\\alpha$ con el tramo de calibración y la prueba con la bóveda, sin circularidad): (i) tecnología (F1 y F2): el error de pronóstico fuera de muestra de internet y banda ancha en 2013-2024 y en los departamentos dejados fuera debe ser menor que el del neutro de V1 (prueba de Diebold y Mariano de M10.33), por fuera de la distribución del error del neutro sobre las ventanas de entrenamiento; (ii) religión (F1): la afiliación por departamento de 2013-2024 (V2) debe tener menos error con $\\beta^{\\text{red}} > 0$ que con tasas constantes; (iii) ideas (F1 y F2): sin prueba posible hasta tener los microdatos del CINEP y de la ENDR (no hay serie por cohorte ni por lugar que no calibre): queda en exploración y V8 solo juzga el signo; (iv) cascadas (F3): con los microdatos del CINEP, el protocolo de Clauset, Shalizi y Newman (2009) sobre cada serie de tamaños (cola de al menos 100 observaciones, $s_{\\min}$ por la mínima distancia de Kolmogorov y Smirnov, bondad de ajuste de 0,10 o más y razón de verosimilitud no favorable a la lognormal ni a la exponencial) y el $\\tau$ de la corrida dentro del intervalo del $\\hat\\tau$ observado; si la serie no pasa, no hay $\\tau$ observado y F3 queda como exploración. Si un mecanismo no le gana a su neutro, vuelve a su valor neutro y queda solo como prueba de sensibilidad."
+  },
+  {
+   "patron": "V12 · Peso aleatorio de los enlaces de conducta (A1, 8-dic)",
+   "serie": "Las salidas de M7 con bóveda: `wdi-colombia-api` (internet), `latinobarometro-microdatos` y `dane-ecp-microdatos` (afiliación), `lapop-americasbarometer-colombia` y `latinobarometro-microdatos` (apoyo a la democracia y tolerancia)",
+   "periodo": "2013-2024",
+   "criterio": "Como `M10.A1`: la cobertura de 90 % de las bandas con $\\hat\\sigma$ queda más cerca de 0,90 que con $\\sigma = 0$ y el puntaje de intervalo (M0.19, $\\alpha = 0{,}10$) baja, con la diferencia fuera de cero por bootstrap por bloques; si no, $\\sigma = 0$ por clase de enlaces. Con 12 años la potencia es baja (con la de V7, de 0,24 a 0,31, la prueba sobre las creencias no concluye): cuentan solo las salidas con series largas (internet y afiliación), y «no mejora» quiere decir que no demostró mejorar."
   }
  ],
- "neutro": "El neutro de M7 es el modo forzado de lo que exporta: población, ciudad, escuela, migrantes, adopción de las tecnologías, afiliación religiosa, creencias y apoyo a las agendas toman la serie observada congelada (para las creencias, la serie suavizada con el filtro de Kalman, calculada una vez con el modo histórico y guardada como dato, que no cambia con el vector de parámetros de cada corrida; antes de 1996, el valor latente marcado; donde no hay serie, el nivel inicial). Por eso la columna «Neutro» dice «forzado» en $p$, $q$ y $\\bar m$ de las tecnologías, en las tasas $\\zeta$, en $\\lambda$ y en $p_0$ y $q_0$: su neutro no es cero (con $A(0) = 0$, $p = q = 0$ dejaría la adopción en cero, y $\\zeta = 0$ dejaría la afiliación moverse solo por relevo). Los términos de choque ($\\beta$, $\\theta$, $\\gamma$) valen 0, las diferencias de desplazamiento, migración y muertes valen 0, y las cuñas son el residuo de la corrida base con los parámetros de esa corrida, así que M7.25 da la historia. Qué reproduce: **la historia observada**, y los lectores (M1 a M6, M8 y M10) reciben exactamente lo que recibirían en modo forzado; la prueba de neutralidad se hace contra la corrida forzada, no contra $p = q = 0$. El modelo de Steven no tiene ningún enganche con M7: el zoom (M9) no cambia y la huella de `tools/regresion.js` queda idéntica.",
+ "neutro": "El neutro de M7 es el modo forzado de lo que exporta: población, ciudad, escuela, migrantes, adopción de las tecnologías, afiliación religiosa, creencias y apoyo a las agendas toman la serie observada congelada (para las creencias, la serie suavizada con el filtro de Kalman, calculada una vez con el modo histórico y guardada como dato, que no cambia con el vector de parámetros de cada corrida; antes de 1996, el valor latente marcado; donde no hay serie, el nivel inicial). Por eso la columna «Neutro» dice «forzado» en $p$, $q$ y $\\bar m$ de las tecnologías, en las tasas $\\zeta$, en $\\lambda$ y en $p_0$ y $q_0$: su neutro no es cero (con $A(0) = 0$, $p = q = 0$ dejaría la adopción en cero, y $\\zeta = 0$ dejaría la afiliación moverse solo por relevo). Los términos de choque ($\\beta$, $\\theta$, $\\gamma$) valen 0, las diferencias de desplazamiento, migración y muertes valen 0, y las cuñas son el residuo de la corrida base con los parámetros de esa corrida, así que M7.25 da la historia. Qué reproduce: **la historia observada**, y los lectores (M1 a M6, M8 y M10) reciben exactamente lo que recibirían en modo forzado; la prueba de neutralidad se hace contra la corrida forzada, no contra $p = q = 0$. El modelo de Steven no tiene ningún enganche con M7: el zoom (M9) no cambia y la huella de `tools/regresion.js` queda idéntica. **Mecanismos del 8-dic.** Con $\\alpha_{k} = \\infty$, $\\alpha^{\\text{soc}}_{k} = 0$, $\\delta_{k} = 0$, $\\omega^{\\text{rel}} = 0$, $\\beta^{\\text{red}} = 0$, $\\omega^{\\text{red}} = 0$, $\\eta = 0$, $\\sigma_{e} = 0$ y $\\pi_{e} = 0$, M7 da exactamente lo de hoy: M7.26 devuelve la tabla de vecindad $w^{\\text{div}}$ y el agregado $A_{k,d,t}$; M7.27 deja pasar el RK4 de M7.5 y el paso exponencial de M7.16; M7.28 deja las tasas $\\zeta$ constantes; M7.29 da el punto fijo $\\mathcal M^{\\ast}$ de M7.22 y no corre la cascada por unidades; M7.30 deja pasar $v$ sin cambio y sin consumir sorteos. Comprobado en la prueba de escritorio del 8-dic (`pruebas_m7b.py`, carpeta de trabajo): con el interruptor $\\alpha = \\infty$ la diferencia con la tabla de hoy es 0 (con $\\alpha = 40$, $5 \\times 10^{-8}$) y las filas de F1 suman 1 con $\\alpha$ de 0 a 40; con $\\alpha^{\\text{soc}} = 0$ la homofilia da el $A_{k,d,t}$ de hoy; con $\\delta = 0$ los pesos son 1, −1, 0… y $\\tilde w_{1} = 1$; con $\\eta = 0$ y $\\omega^{\\text{red}} = 0$ la cascada difiere de la de hoy en $2 \\times 10^{-14}$; con $\\sigma = 0$, $\\omega = 1$. Lo que el neutro no es: $\\delta = 0$ en el esquema de memoria crudo (un Euler) no da RK4 (2,7 por 100 de diferencia); por eso la memoria entra como corrección aditiva y el neutro corre el RK4.",
  "artificios": [
   {
    "nombre": "Ajuste de Bass por mínimos cuadrados no lineales",
@@ -3644,6 +3956,26 @@
    "nombre": "Cribado de Morris sobre los parámetros de M7",
    "uso": "20 trayectorias sobre los 49 factores con rango de incertidumbre (los vectores de Bass cuentan como un factor por tecnología; se excluyen las reglas, las entradas y los pares que son dos casos y no incertidumbre, como $\\tau_{\\text{FA}}$, $s^{\\text{red}}$, $\\xi_{D,c}$, $\\bar U$ y $\\Delta^{\\max}$): unas 1.000 corridas de M7 solo",
    "costo": "Segundos. Una corrida completa de M7 (33 departamentos × 6 cohortes × unas 25 variables × 71 años) cuesta del orden de milisegundos: estimado, no medido; se mide en E0 con el prototipo"
+  },
+  {
+   "nombre": "Pesos de la red autosimilar (F1)",
+   "uso": "Matrices de 33 × 33 por exponente: $\\zeta_{d}$ y $q_{dj}$ con logaritmos para no desbordar con $\\alpha$ grande (con el interruptor $\\alpha = \\infty$ se usa la tabla de hoy y no se calculan potencias); se guardan una vez por valor de $\\alpha$ del ensamble. Para la cascada por unidades, la forma anidada cuesta $O(N L)$ por año con $N \\approx 1.100$ municipios y $L = 3$ niveles (M10.F1)",
+   "costo": "Microsegundos por corrida; la matriz se calcula una vez"
+  },
+  {
+   "nombre": "Diferencia fraccional de Grünwald-Letnikov con pesos renormalizados y corrección aditiva (F2)",
+   "uso": "Pesos $\\pi_{k}$ por la recursión $\\pi_{k} = \\pi_{k-1}(k - 1 - \\gamma)/k$ y memoria de $12K$ subpasos (48 por año si $\\delta > 0{,}2$); lo de hoy (RK4 o paso exponencial) más la diferencia entre el esquema con $\\delta$ y con 0. Solo se corre si $\\delta > 0$",
+   "costo": "Del orden de $3 \\times 10^{8}$ multiplicaciones por corrida completa a 12 subpasos (33 departamentos × 8 agendas × 6 cohortes × 684 subpasos × 240 de memoria) y 16 veces más a 48: segundos a minutos en JavaScript (estimado, no medido); una convolución por transformada rápida lo baja a $n \\log n$"
+  },
+  {
+   "nombre": "Cascada por unidades de campo medio y de red (F3)",
+   "uso": "Iteración monótona sobre unidades binarias hasta el punto fijo (a lo sumo $N$ pasadas; $R_{\\max} = 50$ cuenta las que no terminan, que debe ser 0) con umbrales sorteados una vez por semilla y unidad (`M10.F3`); estimador de Hill y ajuste de potencia de Clauset, Shalizi y Newman (2009) para $\\hat\\tau$. Con cola pesada se piden 100 semillas en un ensamble reducido de 10 juegos",
+   "costo": "Cada corrida cuesta hasta $R_{\\max}$ veces el barrido de F1 en los años de cascada; el ajuste de potencia, segundos con los microdatos del CINEP"
+  },
+  {
+   "nombre": "Pesos aleatorios de enlace (A1)",
+   "uso": "Un AR(1) por enlace con un factor común por motor emisor, sorteado por M10 con semillas pareadas entre base y contrafactual; 6 enlaces × 71 años. Con A1 prendido el ensamble pasa de 5 a 20 semillas por juego de parámetros (M10.A1)",
+   "costo": "Despreciable por corrida; cuatro veces el número de corridas del ensamble"
   }
  ],
  "debilidades": [
@@ -3664,7 +3996,12 @@
   "El largo plazo religioso lo fija la crianza, que no tiene ecuación. Con la matriz de 2024 y la crianza constante, la fracción católica de largo plazo va de 0,41 a 0,58 según la crianza que se suponga (cálculo propio, ilustrativo): sin transmisión entre generaciones, la proyección más allá de unos 15 años es exploración.",
   "Las agendas se pueden leer como toma de partido. Todas se tratan igual, cada una con su contraagenda, las mismas ecuaciones y sin nombres de partidos ni personas; aun así, la lista de agendas es una decisión de valor (pregunta 2).",
   "La dinámica de opinión tiene poca validación (Flache y otros 2017): queda como experimento sin cifras.",
-  "Las pruebas grandes son de un solo caso. El plebiscito y la consulta son un evento nacional cada uno; la geografía (33 departamentos) da algo de potencia, pero un acierto puede ser suerte."
+  "Las pruebas grandes son de un solo caso. El plebiscito y la consulta son un evento nacional cada uno; la geografía (33 departamentos) da algo de potencia, pero un acierto puede ser suerte.",
+  "Los fractales no tienen ningún parámetro medido en Colombia. $\\alpha$, $\\alpha^{\\text{soc}}$, $\\delta$, $\\eta$, $\\omega^{\\text{rel}}$, $\\omega^{\\text{red}}$ y $\\beta^{\\text{red}}$ son intervalos de peldaño 5: entran como sensibilidad, no como cifra. Si no le ganan al modelo de hoy fuera de muestra (V11), vuelven a su neutro. El único apoyo extranjero es de forma (huelgas de Chicago y París; umbrales de España).",
+  "El Bass fraccional estira la cola, y eso cambia qué se compara. Con el vector central del celular (0,0011; 0,456; 123,9), ajustado con $\\delta = 0$, y $\\delta$ de 0,1 a 0,3 sin reestimar, la adopción de 2005 baja de 45,4 a 41,0, 38,5 y 37,8 por 100 y el 90 % del techo tarda 20, 23 y 26 años en vez de 18; el celular real ya iba en 51,9 (cálculo de escritorio, no un ajuste). Con $\\delta > 0$ hay que reestimar $(p, q, m, \\delta)$ juntos y comparar fuera de muestra (V11); el vector de hoy con otro $\\delta$ es solo un ejemplo. Además, $\\delta$ y $q$ mueven la misma curva: una sola serie nacional no los separa.",
+  "La red usa anillos, no distancias medidas. Limítrofes, misma región y resto de la nación son una regla; los caminos reales de la copia (carreteras, comercio, migración interna, medios) pueden ser otros, y la región natural no anida a los limítrofes (un departamento limita con otra región). Las variantes con kilómetros, carreteras o flujos reemplazan el anillo; sin datos de cuál mide mejor, queda el anillo.",
+  "El $\\eta$ de F3 no es «más cascada». Mezclar umbrales uniformes quita a los que arrancan solos y la masa de 0,5: en el ejemplo la participación de campo medio baja de 1,55 % a 0,54 % con $\\eta$ de 0 a 1; lo que sube es la razón de ramificación. La cola de tamaños sale solo de la cascada por unidades, que es exploración y no tiene dato colombiano con qué contrastarse hasta los microdatos del CINEP.",
+  "La lista de ocho agendas es una decisión de valor y dos de sus contraagendas no tienen serie propia. La contraagenda de la anticorrupción se mide con $J$ y la de la acogida de migrantes, con $A^{\\text{mig}}$ (las mismas series de M7.12), y la autonomía territorial y étnica no tiene una serie de actitudes verificada: solo resultados de consultas populares. Las tres quedan en exploración."
  ],
  "preguntas_para_edwin": [
   {
@@ -4135,5 +4472,216 @@
    "Lectores que faltaban: M3, M6 y M8 leen la población; M8, los migrantes; M5, la capacidad de los medios."
   ],
   "detalle": "docs/ECUACIONES-MOTORES.md y datos/ecuaciones_motores.json"
+ },
+ "estatus_8dic": "**Estatus de la capa de creencias (decisión D12, 8-dic).** Edwin aceptó la capa de creencias como **experimental**, con su prueba de rechazo: si V7 tiene potencia de 0,8 o más y las creencias no le ganan a la persistencia en dos intentos, bajan a series exógenas con escenarios; si V7 no concluye, quedan en el peldaño 5. La dinámica de opinión (M7.23 y M7.24) va **sin cifras**, y los términos de choque cuya clase no tiene ningún efecto medido (pregunta 5 de este documento, 9 de `docs/ECUACIONES-MOTORES.md`) quedan **sin cifra**, como exploración. Dos reglas más del 8-dic (pregunta 13 de ese documento): la tolerancia a saltarse la ley $J$ mueve el cumplimiento (M6 la lee en escenarios), y lo demás de la capa (apoyo a la democracia, percepción de corrupción, polarización, rechazo a los migrantes y la curva de disposición) es reporte hasta que pase su validación. La copia de conductas (adopción de tecnología, difusión de ideas, conversión religiosa y umbrales de movilización) gana tres mecanismos fractales, con la forma que define M10 (red autosimilar F1, memoria larga F2 y cascadas de cola pesada F3; M7.26 a M7.29); los enlaces de conducta que entran a M7 llevan un peso aleatorio (A1, M7.30) y la lista de agendas pasa a ocho (M7.31). Todos tienen un valor neutro que devuelve las ecuaciones de hoy y su prueba de rechazo (V11 y V12; sección «Cambios del 8-dic»).",
+ "agendas": {
+  "intro": "Propuesta del 8-dic a la pregunta 12 de `docs/ECUACIONES-MOTORES.md` (Edwin: «las que se propongan», de 5 a 8, cada una con su contraagenda). Reglas: (1) todas las agendas y contraagendas usan las mismas ecuaciones (M7.16 a M7.20, M7.26 y M7.27) y los mismos parámetros genéricos; (2) cada una se redacta como lo que cada lado apoya, sin nombrar partidos ni personas y sin llamar «progreso» o «atraso» a ninguno; (3) $A$ y $O$ salen de los dos extremos de la misma pregunta y lo que queda en el medio son los indiferentes ($A + O \\le 1$); (4) el peldaño de la serie es el de su nivel (1: dato de encuesta o resultado electoral); la dinámica de cada agenda (p, q, escalones del techo) es peldaño 5 en todas, porque ninguna idea colombiana tiene p y q medidos; (5) «por verificar» quiere decir que no se descargó ni se leyó el cuestionario de la ronda en esta sesión: el ítem y la ronda de Colombia se confirman antes de calibrar. Las cifras entre paréntesis son las que ya están en el repositorio (WVS en frecuencias sin ponderar; LAPOP 2023 del informe).",
+  "lista": [
+   {
+    "n": 1,
+    "agenda": "Resolver el conflicto armado por la negociación",
+    "contraagenda": "Resolverlo por la fuerza",
+    "serie": "Apoyo a la salida negociada: ítems de LAPOP y del Observatorio de la Democracia (Uniandes), por calcular con los microdatos (`lapop-americasbarometer-colombia`, `observatorio-democracia-uniandes`); voto del plebiscito del 2-oct-2016 por municipio (Sí 49,8 %, No 50,2 %; `hdx-plebiscito-2016-municipal`); evento: Mandato por la Paz de 1997 (`ide-mandato-por-la-paz-1997`)",
+    "desde": "2004 (LAPOP); 2016 (voto)",
+    "peldano": "1 en los niveles (los ítems, por calcular); 5 en la dinámica",
+    "lee": "M5 (voto y adherentes de movimientos); M8 (marco compartido)"
+   },
+   {
+    "n": 2,
+    "agenda": "Priorizar la protección del ambiente frente a la actividad extractiva",
+    "contraagenda": "Priorizar la actividad extractiva frente a la protección del ambiente",
+    "serie": "WVS: prioridad entre proteger el ambiente y el crecimiento económico (ítem y olas de Colombia por verificar: 1998, 2005, 2012 y 2018); resultados de las consultas populares municipales sobre minería de 2013 a 2018 (`registraduria-historico-consultas-populares`, `dietz-2018-consultas-mineras`); motivos ambientales del CINEP (3,7 % → 7,1 % → 6,9 % de las luchas) solo para V8",
+    "desde": "1998 (WVS, por verificar); 2013 (consultas)",
+    "peldano": "1 en los resultados de las consultas; el ítem de WVS, por verificar; 5 en la dinámica",
+    "lee": "M5 (adherentes de movimientos); M8 (marco compartido)"
+   },
+   {
+    "n": 3,
+    "agenda": "Ampliar los derechos de las mujeres y la decisión reproductiva",
+    "contraagenda": "Mantener los papeles de género tradicionales y restringir el aborto",
+    "serie": "Dos indicadores de la misma agenda: igualdad (LAPOP 2023: derechos de las mujeres, 71 % de 18-29 años frente a 61 % de 30 o más, informe de 2023; otras rondas por verificar) y aborto (WVS: lo justifican al menos algo 27,7 % en 1998 y 26,2 % en 2012; 2005 y 2018 por verificar); eventos: C-355 de 2006 y C-055 de 2022 (`corte-c055-2022-causa-justa`)",
+    "desde": "1998 (WVS); 2023 (LAPOP)",
+    "peldano": "1 en los niveles (WVS en frecuencias sin ponderar); 5 en la dinámica",
+    "lee": "M5 (adherentes de movimientos); M8 (marco compartido)"
+   },
+   {
+    "n": 4,
+    "agenda": "Reconocimiento legal de las parejas y familias diversas",
+    "contraagenda": "Mantener el modelo tradicional de familia",
+    "serie": "WVS: la homosexualidad se justifica al menos algo (37,4 % en 1998, 54,4 % en 2005, 54,5 % en 2012; 2018 por verificar); LAPOP: aprobación del matrimonio entre personas del mismo sexo (rondas de Colombia por verificar); eventos: C-577 de 2011 y SU-214 de 2016 (`corte-su214-2016-matrimonio-igualitario`)",
+    "desde": "1998 (WVS)",
+    "peldano": "1 en los niveles; 5 en la dinámica",
+    "lee": "M5 (adherentes de movimientos); M8 (marco compartido)"
+   },
+   {
+    "n": 5,
+    "agenda": "Más sanción y transparencia frente a la corrupción",
+    "contraagenda": "Tolerar el incumplimiento de las reglas cuando trae resultados (se mide con $J$, M7.13: no hay segunda serie)",
+    "serie": "Consulta anticorrupción del 26-ago-2018 (participación 32,06 %; fuente secundaria, el escrutinio oficial está por bajar: `consulta-anticorrupcion-2018-resultados`); percepción de corrupción $G$ de la ECP 2017-2023 (`dane-ecp-microdatos`); la contraagenda con $J$: justificar pagar un soborno (LAPOP, 2008-2023) y evadir impuestos (Latinobarómetro, 0,264 en 2023)",
+    "desde": "2008 ($J$); 2017 ($G$); 2018 (consulta)",
+    "peldano": "1 en los niveles; 5 en la dinámica ($G$ no tiene dato antes de 2017: solo signos)",
+    "lee": "M6 ($A^{\\text{idea}}$ de M6.17 y $J$ para el cumplimiento); M5 (reporte); M8 (marco compartido)"
+   },
+   {
+    "n": 6,
+    "agenda": "Ampliar el derecho a la protesta",
+    "contraagenda": "Priorizar el orden público sobre la protesta",
+    "serie": "LAPOP: aprobación de la protesta legal (2023: 53 % de 18-29 años frente a 44 % de 30 o más, `lapop-colombia-2023-pulso-democracia`; el ítem de manifestaciones en las rondas 2004-2023, por verificar); $A$ y $O$ salen de los dos extremos de la escala",
+    "desde": "2023 (verificado); 2004 (por verificar)",
+    "peldano": "1 en los niveles; 5 en la dinámica",
+    "lee": "M5 (movilización: $\\Delta A^{\\text{mov}}$ de M5.13, exploración); M8 (ola de protesta)"
+   },
+   {
+    "n": 7,
+    "agenda": "Acoger a los migrantes",
+    "contraagenda": "Limitar su llegada y su permanencia (se mide con $A^{\\text{mig}}$, M7.12: no hay segunda serie)",
+    "serie": "LAPOP: le molesta mucho o algo tener un vecino venezolano = rechazo (0,148 en 2018, 0,246 en 2021, 0,210 en 2023, pregunta de media muestra); la acogida: «no le molesta nada» de la misma pregunta (categorías por verificar)",
+    "desde": "2018",
+    "peldano": "1 en los niveles (sin dato antes de 2018: solo signos); 5 en la dinámica",
+    "lee": "M8 (marco compartido); reporte (M5 no la lee, pregunta 13)"
+   },
+   {
+    "n": 8,
+    "agenda": "Más autonomía territorial y étnica",
+    "contraagenda": "Decisiones desde el nivel nacional",
+    "serie": "Resultados de las consultas populares municipales 1995-2018 (`registraduria-historico-consultas-populares`); registro de consultas previas desde 2019 (`mininterior-dancp-consulta-previa`) y de títulos colectivos (`ant-datos-abiertos-territorios-etnicos`); sin serie de actitudes verificada (un ítem de descentralización de LAPOP, por verificar)",
+    "desde": "1995 (consultas)",
+    "peldano": "1 en los resultados; sin serie de actitudes: la agenda solo se explora; 5 en la dinámica",
+    "lee": "M4 (autonomías étnicas, variable huérfana: se la entrega M1 como serie de contexto); M5; M8 (marco compartido)"
+   }
+  ],
+  "nota": "Qué cambia frente a las siete de hoy: el aborto se une a los derechos de las mujeres (dos indicadores de una agenda, como pide el ejemplo de Edwin), y entran la acogida de migrantes y la autonomía territorial y étnica. Las agendas 5 y 7 no agregan una serie: su contraagenda es una creencia que M7 ya lleva ($J$ y $A^{\\text{mig}}$), para no contar dos veces; la 8 no tiene serie de actitudes. Las series con «por verificar» se confirman en la ola 2c antes de calibrar; ninguna se descargó en esta sesión."
+ },
+ "a1_enlaces": {
+  "enlaces": [
+   {
+    "enlace": "e1",
+    "variable": "Ingreso por habitante por departamento ($\\tilde y_{d,t-1}$; techo de la tecnología, M7.6)",
+    "de": "M2",
+    "cuando": "año anterior",
+    "v0": "la serie observada: la trayectoria de la corrida base de la misma pareja de parámetros y semilla",
+    "escala": "logaritmo"
+   },
+   {
+    "enlace": "e2",
+    "variable": "Desempleo $U_{t-1}$ (E2 y las casillas de la tabla de creencias × familias)",
+    "de": "M2",
+    "cuando": "año anterior",
+    "v0": "la serie observada (la corrida base)",
+    "escala": "logaritmo"
+   },
+   {
+    "enlace": "e3",
+    "variable": "Violencia letal y victimización armada por departamento ($\\tilde z^{\\text{Vic}}$, M7.13)",
+    "de": "M4",
+    "cuando": "año anterior",
+    "v0": "la serie observada (la corrida base)",
+    "escala": "identidad (centrada en el año base)"
+   },
+   {
+    "enlace": "e4",
+    "variable": "Resultado electoral: continuidad o alternancia del gobierno (I2)",
+    "de": "M5",
+    "cuando": "año anterior",
+    "v0": "la serie observada (la corrida base)",
+    "escala": "no se pondera (discreta): se pondera el salto $\\Delta^{\\text{q}}_{D,\\text{alt}}$"
+   },
+   {
+    "enlace": "e5",
+    "variable": "Memoria de revelaciones de corrupción $R^{\\text{rev}}$ (R1 y las casillas de terceros)",
+    "de": "M6",
+    "cuando": "año anterior",
+    "v0": "la serie observada (la corrida base)",
+    "escala": "identidad (con neutro 0, $v^{\\text{rec}} = \\omega v \\ge 0$)"
+   },
+   {
+    "enlace": "e6",
+    "variable": "Sanción desigual DS ($\\tilde z^{\\text{SD}}$, M7.13)",
+    "de": "M6",
+    "cuando": "año anterior",
+    "v0": "la serie del banco en la historia (la corrida base)",
+    "escala": "identidad (centrada en el año base)"
+   }
+  ],
+  "excluidos": "Quedan con $\\sigma = 0$: la población, la llegada y la cobertura de las tecnologías, los migrantes, los damnificados, la pandemia, los precios, la ayuda, la libertad de expresión y la polarización de élites (M1: datos y estados de choque, que ya llevan el intervalo de M0, un efecto, una incertidumbre); la cobertura de programas con efecto medido (M3, palanca de política) y el desplazamiento y las muertes de un contrafactual (M4, contables); los datos de M0. Es la clasificación de `datos/acople_aleatorio.json` (seis enlaces de conducta que entran a M7: M2 → M7, M4 → M7, M5 → M7 y M6 → M7). Lo que M7 entrega (la tolerancia $J$, la adopción, $W$ y $S$, las agendas, la afiliación y la capacidad de los medios) lo pesan M5, M6 y M8 al recibirlo, no M7.",
+  "parametros": [
+   "sigma_A1",
+   "pi_A1",
+   "phi_A1",
+   "rho_c_A1"
+  ]
+ },
+ "rechazo_8dic": [
+  "Si un mecanismo de copia (F1, F2 o F3) no le gana a su neutro en V11, vuelve a su valor neutro ($\\alpha = \\infty$, $\\alpha^{\\text{soc}} = 0$, $\\delta = 0$, $\\beta^{\\text{red}} = 0$, $\\omega^{\\text{red}} = 0$, $\\eta = 0$) y corre solo como prueba de sensibilidad. Si la cobertura de las bandas no mejora con A1 (V12), $\\sigma_{e} = 0$.",
+  "Prueba de neutralidad ampliada (8-dic): con todos los mecanismos del 8-dic en su valor neutro, M7 da exactamente lo de hoy (sección «Modo neutro»)."
+ ],
+ "peldano_8dic": "Copia de conductas con red, memoria larga y cola pesada (8-dic): peldaño 5 (exploración) en $\\alpha$, $\\delta$, $\\eta$, $\\omega^{\\text{red}}$ y $\\beta^{\\text{red}}$, sin estudio colombiano de ninguno (con un estudio de otro país, peldaño 3 con el rango doble); la forma de los umbrales sigue en 3. El peso aleatorio de los enlaces (A1) es peldaño 5.",
+ "citas_metodo_8dic": "Citas de método nuevas del 8-dic, no verificadas en esta sesión: Podlubny, I. (1999), *Fractional Differential Equations*, Academic Press; Granger, C. y Joyeux, R. (1980), *Journal of Time Series Analysis* 1(1): 15-29; Hosking, J. (1981), *Biometrika* 68(1): 165-176; Clauset, A., Shalizi, C. y Newman, M. (2009), *SIAM Review* 51(4): 661-703; Stark, R. y Bainbridge, W. (1980), *American Journal of Sociology* 85(6): 1376-1395; McPherson, M., Smith-Lovin, L. y Cook, J. (2001), *Annual Review of Sociology* 27: 415-444. Biggs, M. (2005), «Strikes as Forest Fires: Chicago and Paris in the Late Nineteenth Century», *American Journal of Sociology* 110(6): 1684-1714: su existencia y su tesis (huelgas de Chicago y París en ley de potencia de dos a tres órdenes de magnitud) se verificaron en la página de su autor; no está en el catálogo y se cita como contexto, sin rol. No encontré en la búsqueda del 8-dic un estudio de adopción con un Bass de orden fraccional: la ecuación es una aplicación del método (derivada de Caputo con memoria; la forma de `M10.F2`), sin precedente de adopción que la respalde.",
+ "respuestas_8dic": [
+  {
+   "pregunta": "1 (microdatos del CINEP y la ENDR)",
+   "respuesta": "Pedirlos todos, a nombre de Edwin (pregunta 1 de `docs/ECUACIONES-MOTORES.md`)",
+   "como_se_aplica": "Sin cambio en las ecuaciones: son los datos que estimarían $\\alpha$, $\\delta$, $\\eta$ y $\\hat\\tau$ (V11)."
+  },
+  {
+   "pregunta": "2 (agendas)",
+   "respuesta": "«Las que se propongan», de 5 a 8, cada una con su contraagenda (pregunta 12)",
+   "como_se_aplica": "Propuesta de ocho en la sección «Agendas y contraagendas» (M7.31); espera la aprobación de Edwin."
+  },
+  {
+   "pregunta": "3 (creencias que mueven a otros motores)",
+   "respuesta": "Como se recomendó (pregunta 13): la tolerancia mueve el cumplimiento (M6 la lee); lo demás, reporte hasta validar",
+   "como_se_aplica": "$J$ va a M6 en escenarios; $W$, $S$, $G$, $D$, $P^{\\text{ciu}}$ y $A^{\\text{mig}}$ quedan como reporte o exploración."
+  },
+  {
+   "pregunta": "4 (dueño de la confianza)",
+   "respuesta": "Resuelta en la integración del 5-dic: M6",
+   "como_se_aplica": "Sin cambio."
+  },
+  {
+   "pregunta": "5 (términos sin efecto medido)",
+   "respuesta": "Sin cifra (pregunta 9): exploración",
+   "como_se_aplica": "Los 11 términos quedan en exploración; los mecanismos fractales nuevos también son intervalos de peldaño 5 sin valor central."
+  }
+ ],
+ "cambios_8dic": {
+  "fecha": "2026-12-08",
+  "que_cambio": [
+   "**D12.** La capa de creencias entra como experimental con su prueba de rechazo (V7); la dinámica de opinión (M7.23 y M7.24) va sin cifras. Párrafo de estatus al comienzo.",
+   "**Pregunta 9** (5 de este documento): los términos sin ningún efecto medido quedan sin cifra; los 11 de la lista siguen en exploración y los mecanismos fractales nuevos entran como intervalos de peldaño 5 sin valor central.",
+   "**Pregunta 13:** la tolerancia $J$ mueve el cumplimiento (M6 la lee en escenarios); el apoyo a la democracia, la percepción de corrupción, la polarización, el rechazo a los migrantes y la curva $W$ siguen como reporte o exploración hasta que pasen su validación. Se marcó en la tabla de salidas.",
+   "**Pregunta 12:** propuesta de ocho agendas con su contraagenda (M7.31 y sección «Agendas y contraagendas»); cada una con su serie, su año de inicio, su peldaño y quién la lee. Siete eran las de hoy: el aborto se une a mujeres y entran migrantes y autonomía.",
+   "**F1 (M7.26):** red autosimilar con la forma de `M10.F1` para la tecnología (M7.5), las ideas por cohorte (M7.16) y la conversión religiosa (M7.28): cercano que conserva la tabla de vecindad y lejano que cae como potencia de una distancia de árbol (limítrofes, región, nación), y homofilia por cohorte; el neutro es la tabla de hoy ($\\alpha = \\infty$).",
+   "**F2 (M7.27):** Bass de orden fraccional, con la forma de `M10.F2` en subpasos, para la adopción de celular, internet y banda ancha (M7.5 y M7.6) y para la difusión de ideas (M7.16); neutro $\\delta = 0$, que deja correr el RK4 y el paso exponencial de hoy. La memoria entra como corrección aditiva porque el esquema crudo no da RK4 con $\\delta = 0$.",
+   "**F3 (M7.29):** umbrales de M7.21 mezclados con uniformes ($\\eta$) sobre la red de F1, en campo medio (lo que entrega M7.22, neutro $\\eta = 0$) y como cascada por unidades (exploración, de donde sale $S$ y $\\hat\\tau$); entrega $S_{k,d,t}$ a M5, solo en exploración.",
+   "**Conversión religiosa por redes (M7.28):** las tasas hacia la evangélica dependen de la influencia del entorno, con la tasa nacional de Pew intacta; neutro $\\beta^{\\text{red}} = 0$.",
+   "**A1 (M7.30):** los seis enlaces de conducta que entran a M7 (ingreso y desempleo de M2, violencia de M4, resultado electoral de M5, revelaciones y sanción desigual de M6) llevan el peso aleatorio de `M10.A1`, con su escala $h_{e}$ y $\\kappa = 1/(1-\\pi)$; los contables y los estados de choque de M1 quedan con $\\sigma = 0$. Neutro: $\\sigma = 0$ y $\\pi = 0$.",
+   "**Pruebas de rechazo nuevas:** V11 (los fractales frente a su neutro, fuera de muestra, y el protocolo de Clauset y otros para la cola) y V12 (A1 frente a $\\sigma = 0$); si no ganan, vuelven a su neutro y quedan como sensibilidad.",
+   "**Textos que se actualizan:** la fila de estado de las agendas pasa de siete a ocho; las preguntas 1 a 5 de este documento llevan la respuesta de Edwin (sección «Preguntas para Edwin»)."
+  ],
+  "comprobaciones": [
+   "**Dimensiones:** $w_{dj}$, $\\psi_{cc'}$ y $\\tilde w_{k}$ son adimensionales y cada fila suma 1 (filas de 33 × 33: suma de 1,000000000000 con $\\alpha$ de 0 a 40); $\\upsilon$ y $\\omega$ son razones; $\\eta \\in [0, 1]$; con $\\gamma < 1$, $p$ y $q$ pasan de «por año» a «por año$^{\\gamma}$» (se reestiman); $S$ es un conteo de unidades o su fracción; $v^{\\text{rec}}$ conserva la unidad de $v$.",
+   "**Cotas:** la influencia de F1 es un promedio de números en [0, 1]; $\\upsilon \\in [0, 3]$; el paso de memoria es estable ($\\Delta t^{\\gamma} r \\le 0{,}24$) y la adopción no pasa del techo ni baja de 0 (corridas con $\\delta$ de 0,1 a 0,3: techo alcanzado en 31 años 122,7, 120,5 y 117,5 de 123,9); $S \\le N$; la escala $h_{e}$ mantiene $v^{\\text{rec}}$ en su rango (el desempleo con identidad salía negativo en 1 % de los años con $\\sigma = 0{,}5$; con logaritmo, nunca).",
+   "**Neutro = hoy:** el interruptor $\\alpha = \\infty$ da la tabla de hoy sin diferencia; $\\alpha^{\\text{soc}} = 0$ da el promedio de hoy ($0{,}478448760548$ en las dos); $\\delta = 0$ da los pesos 1, −1, 0… y $\\tilde w_{1} = 1$; $\\eta = 0$ y $\\omega^{\\text{red}} = 0$ dan el punto fijo de hoy ($2 \\times 10^{-14}$); $\\sigma = 0$ da $\\omega = 1$. Hallazgos de esta revisión: (1) el esquema de memoria crudo con $\\delta = 0$ se aparta de RK4 en 2,7 por 100, por eso la corrección aditiva; (2) con distancias de árbol por región, un limítrofe de otra región quedaba más lejos que un no limítrofe de la misma y $\\alpha \\to \\infty$ no devolvía la tabla de hoy: los limítrofes son el primer anillo.",
+   "**Otras pruebas de escritorio** (`pruebas_m7b.py`, carpeta de trabajo): con $\\kappa = 1/(1-\\pi)$ la media de $\\omega$ sale entre 0,997 y 1,004 con $\\pi$ de 0 a 0,3, la autocorrelación 0,70 y la correlación entre enlaces 0,41; la cascada por unidades (1.000 unidades, 40.000 corridas) da $\\hat\\tau$ de 1,46 a 1,48 con $\\eta$ de 0, 0,5 y 1, cerca de la referencia crítica de 3/2 y topada por el número de unidades; $\\Delta t^{\\gamma} r \\le 0{,}24$ en los rangos declarados.",
+   "**KaTeX, JSON y regresión:** las fórmulas nuevas compilan con KaTeX 0.16 (verificador `katex_check.cjs`); `datos/motores/M7.json` parsea y dice lo mismo que este documento; `node tools/regresion.js` sigue dando «Sin regresión» (no se tocó `src/`)."
+  ],
+  "para_la_integracion": [
+   "**Ecuaciones nuevas:** M7.26 a M7.31 (seis): M7 pasa de 25 a 31. **Parámetros nuevos:** 14 filas (21 símbolos): $\\alpha_{k}$ (4), $\\alpha^{\\text{soc}}_{k}$ (2), $d_{0}$, $D_{1}$ y $r$, $\\omega^{\\text{rel}}$, $\\beta^{\\text{red}}$, $\\upsilon_{\\max}$, $\\delta_{k}$ (2), $K$, $\\omega^{\\text{red}}$, $\\eta$ y los cuatro de A1; todos peldaño 5 (sin evidencia o regla), ninguno libre. M7 sigue sin libres. $\\hat\\tau$ no es un parámetro: sale de la corrida.",
+   "**Variables nuevas del contrato (dueño M7):** $S_{k,d,t}$ (fracción de las unidades del departamento; a M5, mismo año, solo exploración; neutro $\\mathcal M^{\\ast}$) y $\\nu_{k,d,t}$ con $\\hat\\tau$ (a M10, reporte). **Cambia:** el apoyo a las agendas $A_{k,d,t}$ y $O_{k,d,t}$ pasa de 7 a 8 agendas (a M5, M6 y M8; mismo año): M8 usa la lista en su término de ideas (ya actualizado en `docs/motores/M8-actores-y-alianzas.md`) y M5 en $\\Delta A^{\\text{mov}}$.",
+   "**Flechas:** ninguna entre motores es nueva. Con A1 pesan las que ya existen y entran a M7 (la clasificación de `datos/acople_aleatorio.json`): M2 → M7 (ingreso y desempleo), M4 → M7 (violencia), M5 → M7 (resultado electoral), M6 → M7 (revelaciones y sanción desigual), todas del año anterior. M7 → M5 ($S$, mismo año, solo exploración) y M7 → M6 ($J$, mismo año, en escenarios; decisión 13) ya existían.",
+   "**Lo que piden M5, M6, M8 y M10:** M5 puede leer $S_{k,d,t}$ donde hoy lee $\\Delta A^{\\text{mov}}$ (M5.13), solo en exploración; M5, M6 y M8 aplican A1 a lo que reciben de M7; M10 sortea los pesos $\\omega_{e,t}$, guarda las tablas de pesos de F1 (departamento por departamento, por valor de $\\alpha$), suma $\\alpha_{k}$, $\\delta_{k}$ y $\\eta$ al ensamble y los factores nuevos al cribado de Morris, y corre F3 con 100 semillas en el ensamble reducido de 10 juegos (`M10.F3`).",
+   "**Formas canónicas:** M7.26, M7.27, M7.29 y M7.30 usan las de `M10.F1`, `M10.F2`, `M10.F3` y `M10.A1` con sus letras ($\\varphi_{e}$, $\\kappa = 1/(1-\\pi)$, $h_{e}$, $\\tilde w_{k}$, $\\eta$). Dos precisiones para M10: (1) F1 supone que los vecinos de hoy son el anillo más cercano de la distancia de árbol; con regiones, un limítrofe de otra región debe contarse en el primer anillo (M7.26); (2) F2 con paso de 1/12 de año necesita la corrección aditiva del neutro (M7.27), porque el esquema crudo con $\\delta = 0$ es un Euler y no el RK4 de M7.5.",
+   "**Registro de procedencia (un estudio, un rol):** Biggs (2005) se cita como contexto, sin rol (no está en el catálogo); Stark y Bainbridge (1980), McPherson y otros (2001), Podlubny (1999), Granger y Joyeux (1980), Hosking (1981) y Clauset y otros (2009) son citas de método sin verificar. Los ítems de las agendas marcados «por verificar» (LAPOP, WVS olas 2005 y 2018, Latinobarómetro) van a la ola 2c.",
+   "**Cuentas de ECUACIONES-MOTORES.md:** la ficha de M7 (25 ecuaciones, 96 parámetros) pasa a 31 ecuaciones y 110 parámetros; «libres: ninguno» no cambia; la sección 4 (capa de creencias) debe decir «experimental» y citar V11 y V12; la sección 9, preguntas 9, 12 y 13, quedan respondidas (la 12 con la lista propuesta, pendiente de aprobación)."
+  ],
+  "preguntas_para_edwin": [
+   {
+    "pregunta": "¿Aprueba esta lista de ocho agendas, cada una con su contraagenda, y la forma de nombrarlas?",
+    "ejemplo": "La agenda 3 junta los derechos de las mujeres y la decisión reproductiva, y su contraagenda dice «mantener los papeles de género tradicionales y restringir el aborto». La 5 y la 7 no traen una segunda serie para su contraagenda: esa contraagenda es la tolerancia a saltarse la ley ($J$) y el rechazo a los migrantes ($A^{\\text{mig}}$), que M7 ya mide; la 8 (autonomía territorial y étnica) solo tiene resultados de consultas populares, no una encuesta de actitudes. Las series de las agendas 1, 2, 4 y 6 están en parte «por verificar» en las rondas de LAPOP y WVS.",
+    "opciones": "(a) Aprobar las ocho, con la 7 y la 8 marcadas como exploración. (b) Aprobar las seis primeras y dejar migrantes y autonomía para cuando haya datos. (c) Cambiar la lista o los nombres (por ejemplo, separar el aborto de los derechos de las mujeres, que son dos series distintas).",
+    "recomendacion": "(a): cada agenda lleva su contraagenda y las mismas ecuaciones, y la 7 y la 8 quedan en exploración sin cifra, como las demás de peldaño 5."
+   }
+  ]
  }
 }

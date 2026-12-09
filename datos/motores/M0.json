@@ -1,7 +1,7 @@
 {
  "id": "M0",
  "nombre": "Banco de evidencia",
- "que_resuelve": "M0 no simula: fija las reglas con que una cifra entra al modelo (con qué valor, qué ancho y qué peldaño) y lleva el registro de dónde salió cada una. Responde directo Q1: separa en cada cifra la contabilidad del efecto medido, etiqueta los 74 contrafactuales de las fichas de plan («contable», «efecto», «techo» o «sin magnitud») y usa las 160 causas solo como orden. Para Q1 de 1970-1997 entrega la evidencia documental de las fichas. Para Q7 da a cada medida el rango de su estudio o el intervalo «sin dato», y dice qué parte de cada orden depende de efectos de peldaño 3 o 5. En todas las preguntas pone a cada cifra su peldaño, sus tres partes y su procedencia, dice en cuál de los 84 cruces choque × motor hay un efecto, un ancho «sin dato» o solo exploración, y en E0 entrega el mapa de qué tiene evidencia causal y qué no.",
+ "que_resuelve": "M0 no simula: fija las reglas con que una cifra entra al modelo (con qué valor, qué ancho y qué peldaño) y lleva el registro de dónde salió cada una. Responde directo Q1: separa en cada cifra la contabilidad del efecto medido, etiqueta los 74 contrafactuales de las fichas de plan («contable», «efecto», «techo» o «sin magnitud») y usa las 160 causas solo como orden. Para Q1 de 1970-1997 entrega la evidencia documental de las fichas. Para Q7 da a cada medida el rango de su estudio o el intervalo «sin dato», y dice qué parte de cada orden depende de efectos de peldaño 3 o 5. En todas las preguntas pone a cada cifra su peldaño, sus tres partes y su procedencia, dice en cuál de los 84 cruces choque × motor hay un efecto, un ancho «sin dato» o solo exploración, y en E0 entrega el mapa de qué tiene evidencia causal y qué no. Desde el 8-dic también dice con qué peldaño y con qué ancho entran los parámetros del acople aleatorio y de la copia fractal (M0.22).",
  "escala": "No aplica: guarda evidencia de todas las escalas (nación, departamentos, municipios y las 6 regiones del zoom)",
  "paso": "Fuera del paso anual: una versión fija, con huella, por corrida",
  "estado": [
@@ -114,7 +114,19 @@
    "unidad": "SHA-256",
    "rango": null,
    "inicial": null,
-   "fuente_inicial": "ninguna: el sello espera la decisión D9"
+   "fuente_inicial": "ninguna: el sello lo guardará Edwin o Steven (decisión D9 del 8-dic), todavía sin sellar"
+  },
+  {
+   "simbolo": "Q",
+   "latex": "\\mathcal{Q}",
+   "que": "Clases de enlaces y de procesos con parámetros del acople aleatorio y de la copia fractal ($\\sigma$, $\\varphi$, $\\pi$, $\\alpha$, $\\delta$, $\\eta$, $\\tau$)",
+   "unidad": "clases",
+   "rango": [
+    0,
+    40
+   ],
+   "inicial": 0,
+   "fuente_inicial": "de las 40 aristas de conducta (`datos/acople_aleatorio.json`) ninguna clase tiene una dispersión entre episodios medida, y no hay panel municipal ni tamaños de cascada cargados (M0.22): ninguna está estimada y todas quedan en exploración"
   }
  ],
  "ecuaciones": [
@@ -122,7 +134,7 @@
    "id": "M0.1",
    "nombre": "Intervalo canónico y su muestreo",
    "latex": "L_e = c_e - z\\,s_e,\\qquad U_e = c_e + z\\,s_e,\\qquad s_e=\\frac{U^{(\\gamma')}_e-L^{(\\gamma')}_e}{2\\,z_{(1+\\gamma')/2}},\\qquad z=z_{0{,}975}=1{,}96\\qquad\\big(\\text{positivos: lo mismo con }\\ln c_e,\\ \\ln L_e,\\ \\ln U_e\\big)",
-   "explicacion": "Todo efecto se guarda con un intervalo de 95 %: si el estudio da el error estándar se usa directo, y si da un intervalo de otra cobertura $\\gamma'$ se convierte; un parámetro que solo puede ser positivo se trata en logaritmos. El banco distingue cuatro tipos de rango, cada uno con su forma de muestreo en el ensamble. El **estadístico** va como normal (normal partida si es asimétrico) y, si es positivo, como log-normal partida con mediana en el central. El **por regla** (M0.2), la **envolvente** (M0.4) y el **sin dato** (M0.6) son soportes que cubren el 100 %, no intervalos de 95 %: van como uniformes, log-uniformes si el parámetro es positivo y uniformes partidas (la mitad de la masa a cada lado del central) si el soporte es asimétrico, de modo que la mediana siempre es el central. La **variación entre años o casos** no es incertidumbre: entra como variantes, una corrida por caso, y nunca se muestrea.",
+   "explicacion": "Todo efecto se guarda con un intervalo de 95 %: si el estudio da el error estándar se usa directo, y si da un intervalo de otra cobertura $\\gamma'$ se convierte; un parámetro que solo puede ser positivo se trata en logaritmos. El banco distingue cuatro tipos de rango, cada uno con su forma de muestreo en el ensamble. El **estadístico** va como normal (normal partida si es asimétrico) y, si es positivo, como log-normal partida con mediana en el central. El **por regla** (M0.2), la **envolvente** (M0.4) y el **sin dato** (M0.6) son soportes que cubren el 100 %, no intervalos de 95 %: van como uniformes, log-uniformes si el parámetro es positivo y uniformes partidas (la mitad de la masa a cada lado del central) si el soporte es asimétrico, de modo que la mediana siempre es el central. La **variación entre años o casos** no es incertidumbre: entra como variantes, una corrida por caso, y nunca se muestrea. La excepción es el «sin dato» de cero al techo (M0.6): uniforme en todo el soporte, con la mediana en su punto medio y el 0 (el neutro) como extremo.",
    "tipo": "regla",
    "peldano": null,
    "peldano_nota": "peldaño: el del insumo"
@@ -170,8 +182,8 @@
   {
    "id": "M0.6",
    "nombre": "Sin dato",
-   "latex": "\\tilde\\beta_c\\sim\\mathcal{U}(-a_c,\\ a_c),\\qquad a_c=\\begin{cases}\\big\\lceil\\max_{j\\in J(c)}\\max\\{\\lvert L_j\\rvert,\\ \\lvert U_j\\rvert\\}\\big\\rceil & \\text{si hay estimaciones colombianas no identificadas del canal que no lo validan}\\\\ \\big\\lceil\\max_{e\\in\\mathcal{C}(c)}\\lvert c_e\\rvert\\big\\rceil & \\text{si no, el mayor efecto medido de su clase}\\\\ \\text{sin cifra: exploración} & \\text{si su clase no tiene ningún efecto medido}\\end{cases}",
-   "explicacion": "Un canal sin estudio no vale cero: entra como un intervalo simétrico alrededor de cero. El **canal** $c$ es la terna (tipo de choque, variable de resultado, unidad): dos estimaciones en unidades distintas, como los puntos de la escala 0-100 de LAPOP y los puntos porcentuales de «mucha o algo de confianza» del Latinobarómetro, no se maximizan juntas, y el banco publica un ancho por unidad. $J(c)$ son las estimaciones colombianas del canal sin identificación (un antes y después, una tendencia previa no paralela), con una excepción: **el evento que valida el canal no fija su ancho**, y entonces se pasa al segundo caso. La **clase** $\\mathcal{C}(c)$ reúne los efectos medidos sobre la misma variable de resultado por el mismo mecanismo (información, ingreso, redes), de cualquier tipo de choque; M0 escribe la clase de cada cruce y por qué, antes de calibrar, y un valor con una discrepancia de unidades abierta (Caruso y otros, −10 en el catálogo y −0,1 en la matriz) no puede ser el máximo de su clase. El ancho se redondea siempre hacia arriba, para cubrir el extremo. Si la clase no tiene ningún efecto medido, el canal no da cifra y queda como exploración, que la respuesta declara: **un cruce sin β nunca se lee como cero en el ensamble**. Lo «sin dato» no entra al Shapley, y el tablero lo muestra como supuesto. El valor neutro (cero) solo se usa para la huella y la prueba de neutralidad.",
+   "latex": "\\tilde\\beta_c\\sim\\mathcal{U}\\big(\\underline\\beta_c,\\ \\bar\\beta_c\\big),\\qquad [\\underline\\beta_c,\\ \\bar\\beta_c]=\\begin{cases}\\big[\\min\\{0,\\ s_c\\,a_c\\},\\ \\max\\{0,\\ s_c\\,a_c\\}\\big] & \\text{si la contabilidad o la definición fijan el signo}\\ s_c\\in\\{-1,+1\\}\\\\ \\big[-a_c,\\ a_c\\big] & \\text{si no}\\end{cases}\\qquad a_c=\\begin{cases}\\big\\lceil\\max_{j\\in J(c)}\\max\\{\\lvert L_j\\rvert,\\ \\lvert U_j\\rvert\\}\\big\\rceil & \\text{si hay estimaciones colombianas no identificadas del canal que no lo validan}\\\\ \\big\\lceil\\max_{e\\in\\mathcal{C}(c)}\\lvert c_e\\rvert\\big\\rceil & \\text{si no, el mayor efecto medido de su clase}\\\\ \\text{sin cifra: exploración} & \\text{si su clase no tiene ningún efecto medido}\\end{cases}",
+   "explicacion": "Un canal sin estudio no vale cero: entra como un intervalo alrededor de cero. Es simétrico, salvo cuando la contabilidad o la definición fijan el signo del efecto: entonces va de cero al techo $s_c\\,a_c$, con la misma marca «sin evidencia» (peldaño 5, calidad baja); es la decisión 7 de Edwin del 8-dic. El signo $s_c$ lo escribe M0 junto con la clase del canal, y cita la identidad o la definición que lo fija; un signo que sale de una teoría o de un juicio político (por ejemplo, que la plata que se reparte por cuota para sostener una coalición rinde menos) no cuenta, y ese canal queda simétrico. Ejemplos: el gasto fiscal por la atención de migrantes es un gasto y no puede ser negativo, así que va de 0 al techo de 0,5 % del PIB al año que recomendó el Comité de la Regla Fiscal (`ficha-plan-2014:6`; M2, $c_{mig}$); la plata de la cuota no tiene signo fijado por la contabilidad y va simétrica. Lo mismo vale para $\\sigma$, $\\pi$, $\\varphi$, $\\eta$ y el $\\delta$ del Bass de M10.A1 y M10.F1 a F3, cuyo signo lo fija la definición (M0.22). Con signo fijado el muestreo es uniforme en $[\\underline\\beta_c,\\bar\\beta_c]$ y su mediana es el punto medio; el 0 sigue siendo el neutro, que solo sirve para la huella. El **canal** $c$ es la terna (tipo de choque, variable de resultado, unidad): dos estimaciones en unidades distintas, como los puntos de la escala 0-100 de LAPOP y los puntos porcentuales de «mucha o algo de confianza» del Latinobarómetro, no se maximizan juntas, y el banco publica un ancho por unidad. $J(c)$ son las estimaciones colombianas del canal sin identificación (un antes y después, una tendencia previa no paralela), con una excepción: **el evento que valida el canal no fija su ancho**, y entonces se pasa al segundo caso. La **clase** $\\mathcal{C}(c)$ reúne los efectos medidos sobre la misma variable de resultado por el mismo mecanismo (información, ingreso, redes), de cualquier tipo de choque; M0 escribe la clase de cada cruce y por qué, antes de calibrar, y un valor con una discrepancia de unidades abierta (Caruso y otros, −10 en el catálogo y −0,1 en la matriz) no puede ser el máximo de su clase. El ancho se redondea siempre hacia arriba, para cubrir el extremo. Si la clase no tiene ningún efecto medido, el canal no da cifra y queda como exploración, que la respuesta declara: **un cruce sin β nunca se lee como cero en el ensamble**. Lo «sin dato» no entra al Shapley, y el tablero lo muestra como supuesto. El valor neutro (cero) solo se usa para la huella y la prueba de neutralidad.",
    "tipo": "regla",
    "peldano": 5,
    "peldano_nota": "peldaño de salida: 5, calidad baja, marca `sin_evidencia`"
@@ -286,8 +298,8 @@
   {
    "id": "M0.18",
    "nombre": "Auditoría por una persona",
-   "latex": "\\hat\\varepsilon=\\frac{x}{n},\\qquad D^{+}=\\max\\Big\\{D:\\ \\sum_{j=0}^{x}\\frac{\\binom{D}{j}\\binom{N-D}{n-j}}{\\binom{N}{n}}>0{,}05\\Big\\},\\qquad \\varepsilon^{+}=\\frac{D^{+}}{N},\\qquad n_{\\min}(\\varepsilon^{*},N)=\\min\\big\\{n:\\ \\varepsilon^{+}(n,\\,x=0)<\\varepsilon^{*}\\big\\}",
-   "explicacion": "Se publica la tasa de error de los cotejos con su cota superior de 95 %. Como se coteja una fracción grande de unos $N = 120$ efectos sin reponer, la cota es la hipergeométrica, algo más estrecha que la binomial de Clopper y Pearson. Con 12 cotejos sin error la cota es 20,8 % (22,1 % con la binomial): la auditoría del 10 % no puede pasar V1. Para decir «menos de 10 %» hacen falta 26 cotejos sin error (29 con la binomial); con 30, la cota es 7,5 %.",
+   "latex": "\\hat\\varepsilon=\\frac{x}{n},\\qquad \\varepsilon^{+}(x,n)=B^{-1}\\!\\left(1-\\alpha_{a};\\ x+1,\\ n-x\\right),\\qquad n_{\\min}(\\varepsilon^{*})=\\left\\lceil\\frac{\\ln\\alpha_{a}}{\\ln\\left(1-\\varepsilon^{*}\\right)}\\right\\rceil\\ \\ (x=0),\\qquad \\varepsilon^{+}(0,n)=1-\\alpha_{a}^{1/n}",
+   "explicacion": "Se publica la tasa de error de los cotejos con su cota superior de 95 % de una cola, la de Clopper y Pearson (1934): el cuantil $1-\\alpha_a$ de una beta con parámetros $x+1$ y $n-x$, con $\\alpha_a=0{,}05$; sin errores, $1-0{,}05^{1/n}$. Es la binomial exacta: algo más ancha que la hipergeométrica (sin reposición, con $N\\approx120$ efectos) y no necesita conocer $N$. Con 12 cotejos sin error la cota es 22,1 % (20,8 % con la hipergeométrica): la auditoría del 10 % no puede pasar V1. Para decir «menos de 10 %» hacen falta 29 cotejos sin error. Edwin decidió el 8-dic 30 cotejos al azar, hechos por cualquiera (pregunta 2): con 30 la cota es 9,5 % sin errores, 14,9 % con uno y 19,5 % con dos; por eso, con $\\varepsilon^{*}=0{,}10$, un solo error entre 30 deja el banco «sin verificar». Si el error real fuera de 1 %, la auditoría pasa 74 % de las veces; con 2 %, 55 %; con 5 %, 21 % (cálculo propio). La muestra sale al azar simple de todos los efectos y patrones, con una semilla que se guarda antes de mirar el banco, y se publica cuántos cayeron en cada peldaño; quien coteja anota su nombre y la fuente que consultó, y si es quien construye el modelo, se declara.",
    "tipo": "observación",
    "peldano": 1,
    "peldano_nota": "peldaño 1"
@@ -305,7 +317,7 @@
    "id": "M0.20",
    "nombre": "Huella de la versión",
    "latex": "H_v=\\mathrm{SHA256}\\Big(\\mathrm{SHA256}\\big(\\mathrm{canon}(\\text{patrones})\\big)\\,\\Vert\\,\\mathrm{SHA256}\\big(\\mathrm{canon}(\\text{efectos})\\big)\\,\\Vert\\,\\mathrm{SHA256}\\big(\\mathrm{canon}(\\text{procedencia})\\big)\\,\\Vert\\,\\mathrm{SHA256}(\\text{manifiesto de series})\\Big)",
-   "explicacion": "Cada versión del banco se identifica con la huella de sus tres archivos en forma canónica (claves ordenadas, UTF-8 sin BOM, saltos LF) y del manifiesto de las series observadas, que lista cada archivo de series con su propio SHA-256. Se encadenan las huellas de cada archivo, no los archivos, para que no se puedan correr bytes de uno a otro sin cambiar la huella. Un tercero la guarda antes de calibrar (decisión D9), y durante una corrida nadie cambia el banco.",
+   "explicacion": "Cada versión del banco se identifica con la huella de sus tres archivos en forma canónica (claves ordenadas, UTF-8 sin BOM, saltos LF) y del manifiesto de las series observadas, que lista cada archivo de series con su propio SHA-256. Se encadenan las huellas de cada archivo, no los archivos, para que no se puedan correr bytes de uno a otro sin cambiar la huella. La guarda antes de calibrar Edwin o Steven, siempre alguien que no construye el modelo (decisión D9), y durante una corrida nadie cambia el banco.",
    "tipo": "identidad",
    "peldano": null,
    "peldano_nota": "peldaño: no aplica"
@@ -318,6 +330,15 @@
    "tipo": "regla",
    "peldano": null,
    "peldano_nota": "peldaño de salida: 1 si es contable, el del efecto si es efecto, 5 si es sin magnitud"
+  },
+  {
+   "id": "M0.22",
+   "nombre": "Evidencia de los parámetros del acople aleatorio y de la copia fractal",
+   "latex": "\\hat\\sigma_c^{2}=\\ln\\!\\left(1+\\frac{\\hat\\tau_c^{2}}{\\hat\\mu_c^{2}}\\,\\frac{1}{g(\\varphi,L)}\\right),\\qquad [\\underline\\vartheta,\\ \\bar\\vartheta]=\\begin{cases}\\big[\\hat\\vartheta-c^{*}\\,\\widehat{\\text{se}},\\ \\hat\\vartheta+c^{*}\\,\\widehat{\\text{se}}\\big]\\cap\\Theta_{\\vartheta} & \\text{estimado con datos colombianos}\\ (n\\ge n^{\\min}):\\ \\text{peldaño 2}\\\\ \\big[\\hat\\vartheta-\\kappa_{\\text{lugar}}(\\hat\\vartheta-L),\\ \\hat\\vartheta+\\kappa_{\\text{lugar}}(U-\\hat\\vartheta)\\big]\\cap\\Theta_{\\vartheta} & \\text{estimado en otro país: peldaño 3}\\\\ \\big[\\vartheta^{0},\\ \\bar a_c\\big]\\ \\text{o}\\ \\big[-\\bar a_c,\\ \\bar a_c\\big] & \\text{con valor medido en su clase y sin estudio propio: sin evidencia, peldaño 5}\\\\ \\text{sin cifra: exploración} & \\text{si la clase no tiene ningún valor medido}\\end{cases}",
+   "explicacion": "Los parámetros de M10.A1 y M10.F1 a F3 ($\\sigma_e$, $\\varphi_e$, $\\pi_e$, $\\rho_c$, $\\alpha$, $\\delta$, $\\eta$ y $\\hat\\tau$) no son libres: M0 les da un valor según de dónde salgan, con la misma escalera de los efectos. $\\Theta_{\\vartheta}$ es el soporte duro de la definición ($\\sigma\\ge0$, $0\\le\\pi<1$, $0\\le\\varphi<1$, $0\\le\\rho_c\\le1$, $\\alpha>0$, $\\lvert\\delta\\rvert<1/2$, $0\\le\\eta\\le1$); $c^{*}$, $\\widehat{\\text{se}}$, $L$ y $U$ son los de M0.1 y M0.3. (1) *Estimados con datos colombianos* (peldaño 2): $\\sigma_c$ por clase de enlaces con la dispersión del efecto entre episodios; $\\alpha$, $\\delta$ y $\\tau$ con un panel municipal o con tamaños de eventos; y solo si se cumple el tamaño mínimo: $n^{\\min}_{\\text{ep}}=10$ episodios independientes por clase para $\\sigma$, 100 observaciones en la cola para $\\tau$, eventos en 3 franjas de distancia para $\\alpha$ y 33 departamentos por 30 años para $\\delta$. (2) *Estimados en otro país* (peldaño 3): el intervalo se abre con $\\kappa_{\\text{lugar}}=2$, como en M0.3. (3) *Sin estimación propia pero con un valor medido en su clase*: de su neutro al techo $\\bar a_c$ (el mayor valor medido de la clase), o simétrico si la definición no fija el signo; «sin evidencia», peldaño 5, y solo ensancha las bandas (M0.6 y regla 5.1). (4) *Su clase no tiene ningún valor medido*: sin cifra, exploración; el parámetro vale su neutro en las respuestas y solo corre en el mapa de exploración con los rangos de sensibilidad de M10. Hoy todos están en (4): ninguna clase tiene una dispersión entre episodios, un panel municipal ni tamaños de cascada cargados. **De la dispersión del banco a $\\sigma$.** Si el efecto de un enlace viene de un metaanálisis de efectos aleatorios (M0.5), el banco entrega el intervalo de la media (IC) y su heterogeneidad $\\hat\\tau_c$ pasa a $\\sigma_c$ con la fórmula de arriba; $g(\\varphi,L)$ es la varianza del promedio de $L$ años de $\\omega$ relativa a la de un año (1 con $L=1$, menor con memoria; depende de $\\sigma$ y se resuelve por iteración), y con cortes $\\sigma^{2}=\\ln\\big[(1-\\pi)(1+\\hat\\tau^{2}/\\hat\\mu^{2}g)\\big]$ (si sale negativo, $\\sigma=0$ y la dispersión la absorben los cortes). Si el enlace es contable ($\\sigma=0$), el banco entrega el intervalo de predicción como hasta hoy: así la dispersión entre contextos se cuenta una vez, en $\\sigma$ o en el intervalo, no en las dos. La dispersión entre estudios de otros países es peldaño 3, no una dispersión entre episodios colombianos.",
+   "tipo": "regla",
+   "peldano": null,
+   "peldano_nota": "peldaño de salida: 2 (datos colombianos), 3 (otro país), 5 (sin evidencia)"
   }
  ],
  "comprobacion": [
@@ -384,7 +405,17 @@
   {
    "regla": "M0.18",
    "caso": "Auditoría de unos 120 efectos",
-   "resultado": "12 cotejos sin errores: cota de 20,8 % (22,1 % con la binomial); 26: 9,2 %; 30: 7,5 % (9,5 %); un error en 30: 13,3 % (14,9 %)"
+   "resultado": "12 cotejos sin errores: cota de 22,1 % (20,8 % con la hipergeométrica); 29: 9,8 %; 30: 9,5 % (7,5 %); un error en 30: 14,9 % (13,3 %); dos: 19,5 %"
+  },
+  {
+   "regla": "M0.6",
+   "caso": "Gasto fiscal por la atención de migrantes (techo de 0,5 % del PIB al año del Comité de la Regla Fiscal) frente a la plata de cuota de una coalición",
+   "resultado": "El gasto, que no puede ser negativo, entra como $\\mathcal U(0;\\,0{,}5)$ % del PIB (mediana 0,25); la plata de cuota no tiene signo fijado por la contabilidad y entra simétrica, $\\mathcal U(-a,a)$"
+  },
+  {
+   "regla": "M0.22",
+   "caso": "Dispersión del efecto entre episodios: efecto medio de 1 y desviación entre episodios de 0,31",
+   "resultado": "$\\hat\\sigma=\\sqrt{\\ln(1+0{,}31^{2})}=0{,}30$ con $L=1$ y $\\pi=0$ (ida y vuelta: $\\sigma=0{,}3$ da una desviación de $\\sqrt{e^{0{,}09}-1}=0{,}31$); con 10 episodios y error relativo de 0,15 por episodio, $\\hat\\sigma$ queda entre 0,14 y 0,43"
   }
  ],
  "choques": [
@@ -3252,7 +3283,7 @@
    "central": 0.1,
    "alto": 0.2,
    "unidad": "fracción",
-   "fuente": "Propuesta de este documento",
+   "fuente": "Propuesta de este documento; se aplica con la cota de Clopper y Pearson (decisión 2 de Edwin, 8-dic)",
    "peldano": null,
    "rol": "regla (sin evidencia)",
    "valores_texto": {
@@ -3264,26 +3295,26 @@
    "latex": "n_{\\text{aud}}",
    "que": "Cotejos mínimos sin error para afirmar $\\varepsilon < \\varepsilon^{*}$ (M0.18)",
    "neutro": 0,
-   "bajo": 13,
-   "central": 26,
-   "alto": 47,
+   "bajo": 14,
+   "central": 30,
+   "alto": 59,
    "unidad": "cotejos",
-   "fuente": "$n_{\\min}(\\varepsilon^{*}, N)$ con la cota sin reposición y $N \\approx 120$ (cálculo propio): 13, 26 y 47 para $\\varepsilon^{*}$ de 0,20, 0,10 y 0,05; con la binomial de Clopper y Pearson (1934, Biometrika 26(4): 404-413), 14, 29 y 59",
+   "fuente": "$n_{\\min}(\\varepsilon^{*})=\\lceil\\ln0{,}05/\\ln(1-\\varepsilon^{*})\\rceil$ con la cota de Clopper y Pearson (1934, Biometrika 26(4): 404-413) sin errores: 14, 29 y 59 para $\\varepsilon^{*}$ de 0,20, 0,10 y 0,05 (cálculo propio); con la hipergeométrica de $N\\approx120$, 13, 26 y 47. El central es 30, la decisión de Edwin del 8-dic (pregunta 2)",
    "peldano": null,
-   "rol": "regla (propuesta)"
+   "rol": "regla (decisión de Edwin del 8-dic)"
   },
   {
    "simbolo": "f_aud",
    "latex": "f_{\\text{aud}}",
    "que": "Fracción de las cifras que coteja una persona",
    "neutro": 0,
-   "bajo": 0.11,
-   "central": 0.22,
-   "alto": 0.39,
+   "bajo": 0.12,
+   "central": 0.25,
+   "alto": 0.49,
    "unidad": "fracción",
-   "fuente": "$n_{\\text{aud}}/N$. El 10 % de ARQUITECTURA §2.3 son 12 cotejos, con una cota de 20,8 %: no alcanza para $\\varepsilon^{*} = 0{,}10$",
+   "fuente": "$n_{\\text{aud}}/N$ con $N\\approx120$. El 10 % de ARQUITECTURA §2.3 son 12 cotejos, con una cota de 22,1 %: no alcanza para $\\varepsilon^{*}=0{,}10$",
    "peldano": null,
-   "rol": "regla (propuesta)"
+   "rol": "regla (decisión de Edwin del 8-dic)"
   },
   {
    "simbolo": "C_min",
@@ -3332,6 +3363,38 @@
    "valores_texto": {
     "neutro": "no aplica"
    }
+  },
+  {
+   "simbolo": "n_ep_min",
+   "latex": "n^{\\min}_{\\text{ep}}",
+   "que": "Episodios independientes mínimos por clase de enlaces para estimar $\\sigma_c$ (M0.22)",
+   "neutro": null,
+   "bajo": 6,
+   "central": 10,
+   "alto": 20,
+   "unidad": "episodios",
+   "fuente": "Cálculo propio, simulación del 8-dic (error relativo de 0,15 por episodio, 4.000 réplicas): con $\\sigma=0{,}3$, $\\hat\\sigma$ queda entre 0,03 y 0,47 con 6 episodios, entre 0,14 y 0,43 con 10 y entre 0,19 y 0,40 con 20 (percentiles 5 y 95); con $\\sigma=0$ el percentil 95 de $\\hat\\sigma$ es 0,21 con 3 episodios y 0,12 con 20",
+   "peldano": null,
+   "rol": "regla (sin evidencia)",
+   "valores_texto": {
+    "neutro": "no aplica"
+   }
+  },
+  {
+   "simbolo": "n_cola_min",
+   "latex": "n^{\\min}_{\\text{cola}}",
+   "que": "Observaciones mínimas en la cola de una serie de tamaños para estimar $\\tau$ (M0.22)",
+   "neutro": null,
+   "bajo": 25,
+   "central": 100,
+   "alto": 225,
+   "unidad": "observaciones",
+   "fuente": "Error estándar del estimador de máxima verosimilitud de la cola, $(\\hat\\tau-1)/\\sqrt{n}$, igual a 0,10 con $n$ = 25, 100 y 225 para $\\tau$ de 1,5, 2 y 2,5 (cálculo propio; Clauset, Shalizi y Newman 2009)",
+   "peldano": null,
+   "rol": "regla (sin evidencia)",
+   "valores_texto": {
+    "neutro": "no aplica"
+   }
   }
  ],
  "entradas": [
@@ -3374,8 +3437,20 @@
   {
    "variable": "Cotejos de la auditoría",
    "unidad": "cotejos",
-   "de": "de la persona que audita, fuera del modelo",
+   "de": "de cualquier persona que coteje (decisión 2 del 8-dic), fuera del modelo",
    "cuando": "antes de cerrar E0"
+  },
+  {
+   "variable": "Episodios observados del efecto de cada enlace de conducta y tamaños observados de cascadas (protestas, olas de violencia, conversiones, retiros de depósitos)",
+   "unidad": "efecto por episodio; unidades activadas",
+   "de": "microdatos del CINEP, MinTIC, SIMCI, CNMH y HRDAG, y Superfinanciera, cuando lleguen; hoy ninguno está cargado",
+   "cuando": "fuera del paso, al crear cada versión"
+  },
+  {
+   "variable": "Estructura territorial y distancias: árbol municipio ⊂ subregión ⊂ departamento ⊂ nación, centroides y distancias de red y sociales",
+   "unidad": "km o saltos",
+   "de": "DANE e IGAC y los motores, por cargar",
+   "cuando": "fuera del paso, al crear cada versión"
   }
  ],
  "salidas": [
@@ -3523,10 +3598,41 @@
    "fuente": "M0.20",
    "a": [
     "M10",
-    "tercero que guarda el sello (D9)"
+    "tercero que guarda el sello (D9: Edwin o Steven)"
    ],
-   "a_texto": "al tercero que guarda el sello (D9) y a M10",
+   "a_texto": "al tercero que guarda el sello (D9: Edwin o Steven) y a M10",
    "cuando": "al cerrar cada versión"
+  },
+  {
+   "variable": "Parámetros de A1 y F1 a F3 por clase ($\\sigma$, $\\varphi$, $\\pi$, $\\rho_c$, $\\alpha$, $\\delta$, $\\eta$, $\\tau$): estimado con su intervalo, intervalo sin evidencia o exploración",
+   "unidad": "los de cada parámetro",
+   "rango": "de cero al techo o simétrico (M0.6); 0 en exploración",
+   "neutro": "$\\sigma=0$, $\\pi=0$, $\\alpha=\\infty$, $\\delta=0$, $\\eta=0$",
+   "peldano": "2, 3 o 5",
+   "fuente": "M0.22; `datos/efectos.json`, que no existe",
+   "a": [
+    "M10",
+    "M1 a M8 (los que usan A1 y F1 a F3)"
+   ],
+   "a_texto": "a M10 y a los motores que usan A1 y F1 a F3",
+   "cuando": "fuera del paso: la misma versión toda la corrida"
+  },
+  {
+   "variable": "Estructura territorial y distancias ($D_\\ell$, $d_{ij}$, $d_0$)",
+   "unidad": "km o saltos",
+   "rango": "el observado",
+   "neutro": "el observado",
+   "peldano": "1",
+   "fuente": "DANE e IGAC, por cargar",
+   "a": [
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8"
+   ],
+   "a_texto": "a M4, M5, M6, M7 y M8 (F1)",
+   "cuando": "fuera del paso"
   }
  ],
  "nota_zoom": "M0 solo le entrega la evidencia con su unidad. La curvatura del costo de la informalidad (`P.inf.theta`, hoy 0,35, en `src/config.js`) no es una elasticidad: en la condición de primer orden de `src/model.js`, $\\partial e^{*}/\\partial\\tau = \\lambda\\,mw/(lc_{\\text{ref}}\\,\\theta)$ da 0,89 en manufactura, y una semielasticidad del empleo formal de −1,3 a −1,6 por unidad de tasa, de 3 a 6 veces la de Kugler y Kugler (−0,27 [−0,16; −0,50]); para igualarla, ese margen pediría un $\\theta$ de 1,7 a 2,1 (cálculo del verificador). Pero M9 midió el zoom completo: −4,9 % de empleo formal por punto de aportes con $\\theta = 0{,}35$ y −2,7 % con 1,4, frente a −0,27 %, porque casi todo pasa por las importaciones: $\\theta$ solo no alcanza (M9, parámetro $\\theta$). El riesgo común (`commonZ` de `src/debt.js`) es el logit de la probabilidad anual de default con 8 coeficientes (contando la constante), más la reputación y la prenda, y el EMBIG mide un diferencial, cercano a la probabilidad por la pérdida en caso de default más una prima: con unas 28 observaciones anuales y regresores que se mueven juntos no se identifica; hay que fijar la mayoría de los coeficientes con un previo estrecho y convertir el diferencial con una pérdida en caso de default con fuente, que el catálogo no tiene. Y el gasto inflexible del zoom (`P.inflexibleSpending`, 0,023 del PIB tendencial) no es la rigidez del CARF (83 % a 90,6 % del gasto, según la definición): es otro concepto, y no lo calibra.",
@@ -3535,9 +3641,9 @@
  "validacion": [
   {
    "patron": "V1 · Auditoría por una persona (M0.18)",
-   "serie": "Muestra al azar de efectos y patrones, repartida por peldaño",
+   "serie": "Muestra al azar simple de efectos y patrones (semilla guardada antes de mirar el banco; se publica cuántos cayeron en cada peldaño), 30 cotejos hechos por cualquiera",
    "periodo": "E0, semanas 1 a 4",
-   "criterio": "Se publica $\\hat\\varepsilon$ con su cota de 95 % sin reposición. Pasa si la cota queda bajo $\\varepsilon^{*} = 0{,}10$, lo que exige al menos 26 cotejos sin error: con los 12 del 10 % no puede pasar. Si no pasa, se reverifica todo el banco antes de E1"
+   "criterio": "Se publica $\\hat\\varepsilon$ con su cota de 95 % de Clopper y Pearson (una cola). Pasa si la cota queda bajo $\\varepsilon^{*} = 0{,}10$, lo que exige al menos 29 cotejos sin error: con los 30 de Edwin, ningún error (cota de 9,5 %); con uno, la cota es 14,9 % y no pasa. Si no pasa, se reverifica todo el banco antes de E1"
   },
   {
    "patron": "V2 · Procedencia (M0.11 y M0.12)",
@@ -3568,10 +3674,16 @@
    "serie": "Patrones, efectos, procedencia y el manifiesto de las series",
    "periodo": "antes de calibrar cada módulo",
    "criterio": "La huella al abrir la bóveda es idéntica a la entregada al tercero"
+  },
+  {
+   "patron": "V7 · Recuperación de σ por clase (M0.22)",
+   "serie": "Episodios sintéticos con $\\sigma$ conocido (0; 0,2; 0,3; 0,5), error relativo de 0,15 por episodio y de 3 a 20 episodios",
+   "periodo": "8-dic, 4.000 réplicas por caso",
+   "criterio": "Con 10 episodios el $\\hat\\sigma$ de $\\sigma=0{,}3$ queda entre 0,14 y 0,43 (percentiles 5 y 95), y con $\\sigma=0$ el percentil 95 es 0,14. No se estima $\\sigma$ con menos de $n^{\\min}_{\\text{ep}}=10$ episodios por clase: queda sin evidencia. Hoy no hay episodios cargados: «pendiente»"
   }
  ],
- "rechazo": "Qué haría rechazar el motor. Una prueba de procedencia con $F > 0$ bloquea el commit. Con 10 pares independientes o más, una cobertura de 7 o menos, o un puntaje peor que el del nulo sin ensanchar, obliga a una sola revisión preregistrada de $h$, $\\varphi$ y $\\kappa$, que nunca usa un patrón reservado; mientras tanto, toda cifra que dependa de esas reglas baja a calidad baja. Y una auditoría con cota superior mayor que $\\varepsilon^{*}$ deja el banco «sin verificar»: E1 arranca solo con contabilidad (compuerta 0 de la arquitectura).",
- "neutro": "Valores que lo apagan: todo efecto en su valor neutro ($\\tilde\\beta = 0$ si es aditivo y 1 si es multiplicativo), $\\tilde\\delta = 0$, $a_c = 0$ y $m^{\\text{crit}} = 1$ (sin contagio). Con eso, cada término de choque vale exactamente cero. Las reglas de ancho tienen su propio neutro ($h = 0$, $\\varphi = 1$, $\\kappa = 1$), que cierra los intervalos en un punto pero deja cada β en su central: no apaga ningún choque. Qué reproduce: M0 no reproduce nada por sí mismo, porque no simula. Se comprueba con tres pruebas. (N1) «Ancho cero»: con $h = 0$, $\\varphi = \\kappa = 1$ y $a_c = 0$, el ensamble se reduce a un punto con cada β en su central. (N2) «β = 0»: con todos los efectos en su neutro, la salida de cada familia es idéntica a la de la corrida sin el término, y la corrida base de M1 a M8 reproduce la historia con sus cuñas. (N3) «Escenario igual a la referencia»: con $S^{\\text{esc}} = S^{\\text{ref}}$, todo término vale cero para cualquier β. M0 no toca `src/config.js`: que la huella de `tools/regresion.js` dé idéntica solo prueba que M0 no se metió con el zoom, no que sus términos sean neutros. Para qué sirve: solo para la huella y para la prueba de neutralidad (regla 5 de la arquitectura). Nunca va en una respuesta, porque sin estudio no es cero. La prueba de procedencia y la huella del banco siguen corriendo en neutro: no son mecanismos.",
+ "rechazo": "Qué haría rechazar el motor. Una prueba de procedencia con $F > 0$ bloquea el commit. Con 10 pares independientes o más, una cobertura de 7 o menos, o un puntaje peor que el del nulo sin ensanchar, obliga a una sola revisión preregistrada de $h$, $\\varphi$ y $\\kappa$, que nunca usa un patrón reservado; mientras tanto, toda cifra que dependa de esas reglas baja a calidad baja. Y una auditoría con cota superior mayor que $\\varepsilon^{*}$ deja el banco «sin verificar»: E1 arranca solo con contabilidad (compuerta 0 de la arquitectura). Un $\\sigma_c$ estimado con menos de $n^{\\min}_{\\text{ep}}$ episodios, o una $\\tau$ con menos de $n^{\\min}_{\\text{cola}}$ observaciones, no se publica como estimado: queda sin evidencia (M0.22).",
+ "neutro": "Valores que lo apagan: todo efecto en su valor neutro ($\\tilde\\beta = 0$ si es aditivo y 1 si es multiplicativo), $\\tilde\\delta = 0$, $a_c = 0$ y $m^{\\text{crit}} = 1$ (sin contagio). Con eso, cada término de choque vale exactamente cero. Las reglas de ancho tienen su propio neutro ($h = 0$, $\\varphi = 1$, $\\kappa = 1$), que cierra los intervalos en un punto pero deja cada β en su central: no apaga ningún choque. Qué reproduce: M0 no reproduce nada por sí mismo, porque no simula. Se comprueba con tres pruebas. (N1) «Ancho cero»: con $h = 0$, $\\varphi = \\kappa = 1$ y $a_c = 0$, el ensamble se reduce a un punto con cada β en su central. (N2) «β = 0»: con todos los efectos en su neutro, la salida de cada familia es idéntica a la de la corrida sin el término, y la corrida base de M1 a M8 reproduce la historia con sus cuñas. (N3) «Escenario igual a la referencia»: con $S^{\\text{esc}} = S^{\\text{ref}}$, todo término vale cero para cualquier β. M0 no toca `src/config.js`: que la huella de `tools/regresion.js` dé idéntica solo prueba que M0 no se metió con el zoom, no que sus términos sean neutros. Para qué sirve: solo para la huella y para la prueba de neutralidad (regla 5 de la arquitectura). Nunca va en una respuesta, porque sin estudio no es cero. La prueba de procedencia y la huella del banco siguen corriendo en neutro: no son mecanismos. Los parámetros de M0.22 tienen su neutro en $\\sigma=0$, $\\pi=0$, $\\alpha=\\infty$, $\\delta=0$ y $\\eta=0$ (M10): M0 no cambia con ellos, y el intervalo de cero al techo de M0.6 deja el 0 como extremo.",
  "artificios": [
   {
    "nombre": "Unión de conjuntos sobre ids, DOI, autores con año y título, y paquete con artículo",
@@ -3614,7 +3726,7 @@
    "costo": "O(n²) con n ≤ 30; la permutación, O(juegos × n)"
   },
   {
-   "nombre": "Cota hipergeométrica por búsqueda directa, con Clopper y Pearson como contraste",
+   "nombre": "Cota de Clopper y Pearson (cuantil de la beta, sin errores en forma cerrada); la hipergeométrica con $N\\approx120$ queda como contraste",
    "para_que": "M0.18",
    "costo": "trivial con N ≈ 120"
   },
@@ -3637,14 +3749,19 @@
    "nombre": "Empalme por tipo de serie y varianza agrupada entre fuentes",
    "para_que": "M0.13 y M0.14",
    "costo": "O(años × fuentes)"
+  },
+  {
+   "nombre": "Simulación de $\\sigma$ por clase y regla de la dispersión entre episodios",
+   "para_que": "M0.22 y V7",
+   "costo": "4.000 réplicas por caso: menos de 1 min en Python"
   }
  ],
  "debilidades": [
   "Las reglas de ancho son convenciones, y no se pueden calibrar con lo que hay. Nada calibra $\\kappa = 2$ ni $h = 1$. La literatura de validez externa encuentra mucha heterogeneidad entre contextos, y efectos menores cuando el programa lo ejecuta el gobierno y no una ONG o un equipo académico (Vivalt 2020, «How Much Can We Generalize from Impact Evaluations?», Journal of the European Economic Association 18(6): 3045-3089; resumen leído en [IDEAS](https://ideas.repec.org/a/oup/jeurec/v18y2020i6p3045-3089..html)), pero no da un factor. Con los 2 pares de hoy, y aun con 10, la cobertura no distingue $\\kappa = 2$ de $\\kappa = 3$: harían falta unos 31 pares independientes. *Alternativa:* barrido de sensibilidad en E0 con $\\kappa$ de 1, 2 y 3 y, si un día hay 31 pares, una sola revisión preregistrada.",
   "En el repositorio convivían tres convenciones, y los motores las aplican distinto. T08 pone [c/2, 2c] a un punto de otro país; CHOQUES §5.2 tomaba el ancho «sin dato» del mayor central de la clase, y hueco-choque-3 del extremo del intervalo de una estimación no identificada. M0.2, M0.3 y M0.6 las ordenan en una sola regla, con un solo ×2 (la lectura de T08). Aun así, M7 usa para el 3G el promedio mundial (−0,063) y M6 el término sin censura (−0,10), y M5 le da a Enikolopov y otros [0,23; 0,92], como a un parámetro positivo, y no [0; 0,92]. *Alternativa:* que los motores lean el intervalo final de la tabla de M0 y no lo recalculen.",
   "El ancho «sin dato» depende de cómo se defina la clase, y puede venir de un caso raro. La clase (mecanismo × variable de resultado) es un juicio que M0 escribe por cruce; si cambia, cambia el ancho. Además, la comparación de la versión anterior («Caruso y otros es 25 veces Peñaloza-Pacheco») no valía: Caruso mide el salario informal urbano, solo en el resumen y con la unidad por confirmar, y Peñaloza-Pacheco el salario por hora. *Alternativa:* usar un cuantil alto (el 90) en vez del máximo cuando la clase tenga 10 efectos o más, y publicar el ancho con la clase alternativa.",
-  "«Sin dato» no es neutral en un orden. Con intervalos simétricos alrededor de cero, una medida sin estudio nunca sale «robusta» (mejora en la mitad de los casos, y la arquitectura pide 80 %) y queda abajo por arrepentimiento máximo. Lo decide Edwin (pregunta 2).",
-  "Una auditoría del 10 % no alcanza para medir la tasa de error: 12 cotejos sin error dejan una cota de 20,8 %. *Alternativa:* 30 cotejos (pregunta 1).",
+  "«Sin dato» no es neutral en un orden. Con intervalos simétricos alrededor de cero, una medida sin estudio nunca sale «robusta» (mejora en la mitad de los casos, y la arquitectura pide 80 %) y queda abajo por arrepentimiento máximo. Lo decidió Edwin el 8-dic (pregunta 2): van en la misma tabla, sin puesto, con el estudio que haría falta.",
+  "Una auditoría del 10 % no alcanza para medir la tasa de error: 12 cotejos sin error dejan una cota de 20,8 %. *Decidido el 8-dic (pregunta 1):* 30 cotejos al azar, hechos por cualquiera, con la cota de Clopper y Pearson (M0.18).",
   "Un mismo estudio o evento puede tener varios papeles. Hay 3 estudios con dos ids. Los paquetes de réplica de dos patrones reservados (Prem, Vargas y Mejía 2023, patrón 23; Ch y otros 2018, patrón 26) figuran en la columna de M0 del diagrama con uso «parámetro» o «calibración»; allí también aparecen como «parámetro» los estudios de los patrones 11, 18 y 24, y en el catálogo Acemoglu, Robinson y Santos (2013) lista cuatro usos. 25 eventos tienen papeles distintos en cruces distintos, 9 de ellos con un motor receptor en común, y un contrafactual (ficha 2010, n.º 3) toma su magnitud del patrón reservado 11. Una prueba por id y por cruce no lo ve. *Alternativa:* M0.11, la prueba sobre clases unidas y los términos nuevos de M0.12.",
   "Hay rangos que no son incertidumbre. En la matriz, 59 parámetros usan «bajo» y «alto» para dos años o dos casos. Las fichas temáticas usan bajo-central-alto para años distintos (T03 §P11) o para «valores para barrer» (T08 §P8). Un muestreador que los tome como incertidumbre mezcla variación con desconocimiento. *Alternativa:* campo `tipo_rango` obligatorio en `efectos.json`, y la variación entre casos como variantes (M0.1).",
   "Unidades. El efecto de Caruso y otros figura como −10 puntos por punto en el catálogo y como −0,1 «puntos porcentuales por punto» en la matriz. Kugler y Kugler (2009) admite dos lecturas que difieren 1,7 veces (T05 §P6.1): M0 usa la A y publica la B. La confianza llega en tres unidades (fracción de Gallup, puntos de 0 a 100 de LAPOP y puntos porcentuales de «mucha o algo»), sin conversión documentada; y los anchos de Guriev y otros y de Costa y otros son por unidades de exposición que no son las del cruce. *Alternativa:* unidad canónica por canal, un ancho por unidad, y una prueba de unidades con casos conocidos.",
@@ -3654,9 +3771,10 @@
   "El peldaño estricto informa poco en las cifras acopladas. Con la dinámica o con M8 prendido, casi toda cifra acoplada queda en peldaño 4 o 5, y lo que de verdad informa es $\\pi_{3,5}$. *Alternativa:* el umbral de M0.8 y el piso $s_{\\min}$, fijados antes de calibrar.",
   "La evidencia llega tarde. La mediana de $d_{\\text{ev}}$ es de 10 años. Los choques de 2026 (El Niño de +2,73, el sismo del Chocó, Venezuela) no tendrán estimación colombiana en años: la prospectiva de 2027-2028 los recibirá en peldaño 3 o 5.",
   "La deuda tiene varias definiciones. Las series de `colombia_historico.json` ya las verificó D3-verif el 5-dic (76 series anuales año por año, 4 salvedades), sin auditoría por una persona. Pero las tres series de deuda del GNC (sin la compuesta) difieren hasta 8,9 puntos del PIB en desviación (2020; el rango llega a 17,7), frente a la tolerancia de ±8 puntos del patrón 5. Hay que fijar una definición antes de sellar.",
-  "El sello y la auditoría dependen de personas. Sin el tercero de D9 y sin quien coteje, la compuerta 0 no se cumple y el banco queda «sin auditar».",
+  "El sello y la auditoría dependen de personas. Sin quien guarde el sello (Edwin o Steven, D9) y sin quien coteje (cualquier persona), la compuerta 0 no se cumple y el banco queda «sin auditar».",
   "Casi dos tercios de los cruces no tienen magnitud. 51 de 84 siguen M0.6, y 42 de ellos quedan en exploración, sin número; 33 son provisionales porque su clase todavía no se fijó. Las tres familias que pidió Edwin (tecnología, terceros, e ideas y movimientos) suman 18 de esos 51. *Alternativa:* fijar la clase de los 33 al crear `efectos.json`, y leer primero los cinco estudios de CHOQUES §5.3.",
-  "Andrian y otros no se ha leído. Sus cifras llegan por CEPAL (2026), que las llama proyecciones: su peldaño 2 es provisional y su soporte sale de la definición del evento extremo, no de la ventana del estudio. *Alternativa:* abrir el original (el editor responde 403 a las descargas automáticas) antes de sellar."
+  "Andrian y otros no se ha leído. Sus cifras llegan por CEPAL (2026), que las llama proyecciones: su peldaño 2 es provisional y su soporte sale de la definición del evento extremo, no de la ventana del estudio. *Alternativa:* abrir el original (el editor responde 403 a las descargas automáticas) antes de sellar.",
+  "Los parámetros del acople aleatorio y de la copia fractal no tienen ninguna medida colombiana. Las 40 clases de enlaces de conducta, $\\alpha$, $\\delta$, $\\eta$ y $\\tau$ quedan en exploración, y M0.22 solo ordena cómo entrarán cuando haya episodios y microdatos. *Alternativa:* pedir primero los microdatos que más suben de peldaño (CINEP y SIMCI) y leer en el catálogo si algún estudio mide la heterogeneidad entre episodios de un mismo efecto; la dispersión entre países no es la de Colombia (peldaño 3)."
  ],
  "preguntas_para_edwin": [
   {
@@ -3667,7 +3785,8 @@
     "(b) 30 cotejos al azar, repartidos por peldaño",
     "(c) todas las anclas (hoy hay 49 en la matriz de choques)"
    ],
-   "recomendacion": "(b). Que los haga una persona que no construye el modelo: Steven, si también guarda el sello de D9, o Edwin."
+   "recomendacion": "(b). Que los haga una persona que no construye el modelo: Steven, si también guarda el sello de D9, o Edwin.",
+   "decision": "Decidida el 8-dic: (b), 30 cotejos al azar, hechos por cualquiera. Se aplica en M0.18 y V1, con la cota de Clopper y Pearson."
   },
   {
    "pregunta": "¿Las medidas sin estudio entran al orden de Q7, o van en la misma tabla sin puesto?",
@@ -3677,7 +3796,8 @@
     "(b) ponerlas en la misma tabla, sin puesto, con el estudio que haría falta para darles cifra",
     "(c) darles un previo de Edwin, marcado como juicio suyo, y ordenarlas con él"
    ],
-   "recomendacion": "(b). Es lo que piden a la vez la arquitectura (las medidas sin evidencia van en la misma tabla) y CHOQUES §5.1 (lo «sin evidencia» no entra al orden de medidas robustas)."
+   "recomendacion": "(b). Es lo que piden a la vez la arquitectura (las medidas sin evidencia van en la misma tabla) y CHOQUES §5.1 (lo «sin evidencia» no entra al orden de medidas robustas).",
+   "decision": "Decidida el 8-dic: (b), como se recomendó. Las medidas sin estudio van en la misma tabla, sin puesto, con el estudio que haría falta para darles cifra."
   }
  ],
  "verificacion": [
@@ -4075,7 +4195,7 @@
  "libres": 0,
  "fuente_md": "docs/motores/M0-banco-de-evidencia.md",
  "fecha": "2026-12-05",
- "corregido": "2026-12-05: tres verificaciones (matemática, evidencia, choques y acople); ver «verificacion»",
+ "corregido": "2026-12-05: tres verificaciones (matemática, evidencia, choques y acople); ver «verificacion»; 2026-12-08: decisiones de Edwin (2, 6, 7, D1, D9 y D13) y regla M0.22; ver «cambios_8dic»",
  "integracion": {
   "fecha": "2026-12-05",
   "quien": "integración de los motores (contrato, roles y conteo)",
@@ -4083,5 +4203,28 @@
    "Gewehr y otros (2019) es ancla de M7 y M10: sus pares no pueden validar la regla de anchos (V3). Kugler y Kugler no es objetivo de θ en M9."
   ],
   "detalle": "docs/ECUACIONES-MOTORES.md y datos/ecuaciones_motores.json"
- }
+ },
+ "cambios_8dic": {
+  "que_cambio": [
+   "**M0.6, de cero al techo (pregunta 7, decisión de Edwin).** Cuando la contabilidad o la definición fijan el signo del efecto, el intervalo «sin dato» va de cero al techo $s_c\\,a_c$ y no es simétrico, con la misma marca «sin evidencia» (peldaño 5). Un signo que sale de una teoría o de un juicio político no cuenta. Es el caso del gasto fiscal por la migración venezolana (0 a 0,5 % del PIB); no lo es la plata de cuota. La ecuación y el texto de M0.6 y una frase de M0.1 (el muestreo del caso) cambian.",
+   "**M0.18, 30 cotejos al azar con Clopper y Pearson (pregunta 2, decisión de Edwin).** La cota pasa de la hipergeométrica a la binomial exacta: con 30 cotejos, 9,5 % sin errores, 14,9 % con uno y 19,5 % con dos. Quien coteja puede ser cualquiera y lo declara; la muestra es al azar simple, no repartida por peldaño. Cambian $n_{\\text{aud}}$ (14, 30 y 59), $f_{\\text{aud}}$, V1, «Comprobación», «Artificios» y las debilidades 4, 5 y 15.",
+   "**M0.22, regla nueva para los parámetros de A1 y F1 a F3** (pedido del 8-dic): de dónde sale cada valor (datos colombianos, otro país, sin evidencia con techo, exploración), el mínimo de episodios y de observaciones, y cómo se evita contar dos veces la dispersión entre contextos (IC de la media con $\\sigma$, o IP con $\\sigma=0$). Hoy todos los parámetros están en exploración. Se agregan los parámetros $n^{\\min}_{\\text{ep}}$ y $n^{\\min}_{\\text{cola}}$, V7 y el estado $\\mathcal{Q}$.",
+   "**D9 confirmado (decisión de Edwin):** el sello de las huellas lo guarda Edwin o Steven, siempre alguien que no construye (M0.20, $H_v$, entradas y salidas, debilidad 15).",
+   "**D13 y D1 confirmados, sin cambio:** M0.12 ya exige un rol por estudio y que el evento que fija un parámetro no lo valide (D13); D1 (historia + Δ, y el motor actual como prueba de estrés) vive en M10.1 a M10.4 y M10.31, y M0 solo entrega la evidencia al zoom sin tocar `src/config.js`.",
+   "**Pregunta 6 (decisión de Edwin):** las medidas sin estudio van en la misma tabla, sin puesto (debilidad 4); el orden de Q7 lo cambia M10.30."
+  ],
+  "para_la_integracion": [
+   "**ECUACIONES-MOTORES.md y `datos/ecuaciones_motores.json`:** M0 pasa de 21 a 22 ecuaciones (M0.1 a M0.22) y de 22 a 24 parámetros; hay que reemplazar el LaTeX de M0.6 (sección 2, M0 «Ecuaciones centrales», y sección 3, «La capa de choques común», donde se repite) y copiar M0.18 y M0.22. La frase «intervalo simétrico alrededor de cero» de la sección 3 pasa a «simétrico, o de cero al techo cuando la contabilidad o la definición fijan el signo».",
+   "**Variables nuevas del contrato:** (1) `m0.parametros_a1_f`, parámetros de A1 y F1 a F3 por clase con su peldaño y estado, dueño M0 (M0.22), fuera del paso, antes de correr; lectores M10 y los motores que usan A1 y F1 a F3. (2) `m0.red`, estructura territorial y distancias, dueño M0 (propuesta compartida con M10), fuera del paso; lectores M4, M5, M6, M7 y M8. Flechas nuevas: M0 → M10 (`m0.parametros_a1_f`) y M0 → M4, M5, M6, M7 y M8 (`m0.red`), todas «fuera del paso»; no hay lecturas dentro del paso.",
+   "**Matriz de choques y CHOQUES-MOTOR.md (§5.1 y §5.2):** al fijar la clase de los 33 cruces provisionales, M0 escribe el signo $s_c$ de los que lo tengan fijado por la contabilidad (candidato: `migratorio.fiscal`, el gasto de M2, $c_{mig}$, de 0 a 0,5 % del PIB); la frase «intervalo simétrico» de §5.1 debe decir lo de M0.6. La regla de M0.22 cambia qué intervalo de un metaanálisis se entrega a un enlace: IC de la media si el enlace es de conducta, IP si es contable.",
+   "**ARQUITECTURA-MOTOR.md:** regla 5 («intervalo ancho y simétrico») con la excepción de M0.6; §2.3 y §4.4 (auditoría): «30 cotejos al azar» en vez del 10 %; regla 7 y D9: «Edwin o Steven».",
+   "**Otros motores:** M2 ya usa de 0 al techo en $c_{mig}$ y cita «opción (b) de la Pregunta 1», que cambia de nombre en el documento de decisiones; M6, M7, M8 y los demás que tengan un «sin dato» con signo fijado por la contabilidad deben escribir su $s_c$ y la identidad que lo fija.",
+   "**Contador de cruces:** de los 84 cruces, los que pasan a «de cero al techo» siguen siendo «sin evidencia» (9 con ancho, 9 en exploración y 33 provisionales): el cambio no mueve la cuenta, solo la forma del intervalo."
+  ],
+  "preguntas": "Ninguna. Las decisiones de Edwin (2, 6, 7, D1, D9 y D13) se aplicaron como las dio. La pregunta de alcance sobre A1 y los choques externos de M1 está en M10 («Preguntas para Edwin», 1).",
+  "revision_9dic": [
+   "**Cruces tras la integración.** La matriz suma los 7 cruces financieros de M11 (`<familia>.financiero`): con los 11 sin entrada son 91 cruces. Las cifras de este documento (84 cruces; 51 que dependen de M0.6) son las del 5-dic; los 7 financieros se clasifican en efecto, ancho «sin dato» o exploración cuando M11 pase sus tres lentes."
+  ]
+ },
+ "actualizado": "2026-12-08"
 }

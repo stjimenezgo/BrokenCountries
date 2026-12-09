@@ -335,6 +335,18 @@ Lo que M6 recibe como detección del año: en E1, los hallazgos observados, que 
 
 *Tipo:* observación · *Peldaño:* 5
 
+### F · Acople aleatorio de las entradas (8-dic)
+
+#### M3.30 · Peso aleatorio de las entradas de conducta (A1)
+
+$$
+h_e\!\left(v^{\text{rec}}_{e,t}\right) = h_e\!\left(v^{0}_{e,t}\right) + \omega_{e,t}\Big[h_e\!\left(v_{e,t}\right) - h_e\!\left(v^{0}_{e,t}\right)\Big],\qquad v \in \big\{\text{medios}^{\text{M7}}_{t},\ \Omega^{\text{M6}}_{t-1},\ \text{rev}^{\text{M6}}_{t-1},\ \zeta^{\text{arm}}_{g,t-1}\big\},\qquad \sigma_e = \pi_e = 0\ \Rightarrow\ v^{\text{rec}} \equiv v
+$$
+
+Las cuatro entradas de conducta de M3 (la capacidad de los medios de M7, el desvío Ω y la memoria de revelaciones de M6, y el dominio por grupo de M4, que entra en M3.6 como ζ^arm) llegan con el peso aleatorio de M10.A1: media 1, con memoria y con cortes ocasionales; las ecuaciones de M3 que las usan leen v^rec. La referencia v⁰ es la de la corrida base de la misma semilla, así que la base no cambia con ω y solo se pondera el cambio. Las demás entradas (la plata de M2, las reglas, el calendario y las series de M1, la configuración de M10) son contables o datos y pasan con σ = 0. Los parámetros σ_e, π_e, φ_e y ρ_c están en exploración (M0.22): en las respuestas valen 0 y solo corren en el mapa de exploración. Clasificación: `datos/acople_aleatorio.json` (aristas 13, 43 y 54).
+
+*Tipo:* regla · *Peldaño:* 5
+
 ## Reacción a los choques
 
 Cada choque entra por M1 y se suma como un término aditivo, con su rezago, en la variable de M3 que mueve: un tramo de ejecución (en logit), una adición o reducción de la apropiación (por componente: Ad^rec, Ad^seg, Ad^sal, Ad^des en M3.2), la asignación, la capacidad o la detección (forma general de `docs/CHOQUES-MOTOR.md`, 1.1):
@@ -348,7 +360,7 @@ S es el estado del choque k (con la forma que le da su proceso en M1), n_k su re
 ### Tecnología · `tecnologia.estado` (solidez media)
 
 $$
-\begin{aligned} \operatorname{logit} r^{o}_{N,\text{tr},t} &\mathrel{+}= \beta_{\text{dig}}\big(\text{cta}_{t} - \text{cta}_{2011}\big), \qquad \beta_{\text{dig}} \ge 0 \\ g_{t+1} &= \mathbf{1}\big[\text{programa que paga en cuenta en } t\big], \qquad \Delta\text{cta}_{t+1} = \beta_{\text{IS}}\,e^{\text{nue}}_{t}\,\big(1 - \text{cta}_{t}\big)\ \ \text{(lo suma M1)} \\ \text{Ad}^{\text{dron}}_{N,t+1} &= \kappa_{\text{dron}}\,\big(\text{ataques}_{t} - \text{ataques}_{t-1}\big)^{+}\,\frac{\text{TRM}_{t}}{\text{def}_{t}} \end{aligned}
+\begin{aligned} \operatorname{logit} r^{o}_{N,\text{tr},t} &\mathrel{+}= \beta_{\text{dig}}\big(\text{cta}_{t} - \text{cta}_{2011}\big), \qquad \beta_{\text{dig}} \ge 0 \\ \operatorname{logit} r^{o}_{g,f,t} &\mathrel{+}= \beta_{\text{gd}}\big(U_{\text{gd},g,t} - U_{\text{gd},g,2024}\big) + \beta_{\text{IA},E}\big(U_{\text{IA},g,t} - U_{\text{IA},g,2024}\big) \\ g_{t+1} &= \mathbf{1}\big[\text{programa que paga en cuenta en } t\big], \qquad \Delta\text{cta}_{t+1} = \beta_{\text{IS}}\,e^{\text{nue}}_{t}\,\big(1 - \text{cta}_{t}\big)\ \ \text{(lo suma M1)} \\ \text{Ad}^{\text{dron}}_{N,t+1} &= \kappa_{\text{dron}}\,\big(\text{ataques}_{t} - \text{ataques}_{t-1}\big)^{+}\,\frac{\text{TRM}_{t}}{\text{def}_{t}} \end{aligned}
 $$
 
 - **Canal:** pagar por cuenta digital acorta la cadena del decreto al hogar (una transferencia de emergencia se montó en menos de un mes en 2020) y deja rastro: puede subir la ejecución de las transferencias (tr: el tramo de obligación de inclusión social), con signo positivo por la evidencia de una clase vecina y sin magnitud. Al revés, un programa que paga en cuenta sube la adopción: M3 avisa a M1 con el pulso g y la fracción de hogares nuevos elegibles e^nue, y M1, dueño de la adopción de cuentas, suma el salto una sola vez por hogar nuevo (1 − cta le pone techo). Los drones de los armados obligan a reasignar gasto a seguridad: la respuesta escala con el aumento de los ataques, no con un indicador que se repite cada año.
@@ -359,10 +371,12 @@ $$
   - Hogares con pago digital de Ingreso Solidario (abril de 2021): **3.084.987** hogares. Fuente: ipa-ingreso-solidario-2022. Peldaño 1; entrada (numerador de e^nue en 2020-2021).
   - Adultos con cuenta financiera o billetera móvil (bajo = 2011; alto = 2024; el máximo fue 0,597 en 2021): **0,304 / — / 0,571** (bajo / central / alto), fracción de adultos. Fuente: worldbank-findex-colombia (la adopción es de M1). Peldaño 1; entrada (de M1).
   - Cuentas digitales → obligación de las transferencias: **sin cifra**. Sin evidencia de magnitud. Signo positivo por una clase vecina: la contratación electrónica mejoró la calidad de las vías en India y redujo los atrasos en Indonesia, sin efecto en precios (Lewis-Faupel y otros 2016; T10). Ningún efecto de pagos digitales sobre la ejecución o el desvío en el catálogo. Peldaño 5; exploración (sin cifra; signo +).
+  - Gobierno e identidad digital → obligación de todos los ejecutores (β_gd, por la adopción U_gd por departamento que entrega M1.38): **sin cifra**. Sin evidencia de magnitud ni de signo en el catálogo. Peldaño 5; exploración (sin cifra; intervalo simétrico cuando M0 le dé uno). Pregunta 10 de Edwin (8-dic).
+  - IA generativa en el Estado → obligación (β_IA,E, por la adopción U_IA por departamento de M1.38): **sin cifra**. Sin evidencia. Peldaño 5; exploración. La IA como eje de las tecnologías (pregunta 10 de Edwin); su canal principal sigue en M2 (productividad y empleo).
   - Gasto antidrones por cada ataque adicional con dron: **sin cifra**. Sin evidencia: ningún efecto de la clase; el escudo de 2026 solo da el orden de magnitud de una respuesta (validación). Peldaño 5; exploración (sin cifra).
   - Estimación del proyecto «Escudo Anti Drones» (marzo de 2026; licitación, no ejecutada): **1.690** millones de USD (una vez). Fuente: unmas-colombia-drones-2026 (invitación a 117 empresas de 27 países). Peldaño 1; evento de escenario y validación del orden de magnitud.
 - **Valida con:** `tec-drones-armados-2018-2025`, `tec-escudo-antidrones-2026`.
-- **Nota:** tec-ingreso-solidario-2020 fijó β_IS y no valida ese canal. β_IS es un efecto local (regresión discontinua en el umbral de elegibilidad) y por hogar; Findex mide adultos: la conversión es una aproximación y se extrapola fuera del umbral. El escudo antidrones (1.690 millones de USD) es la estimación de un proyecto con invitación a 117 empresas en marzo de 2026, no un gasto ejecutado ni anual: entra como evento de escenario, con calendario de desembolso sin evidencia, y valida el orden de magnitud de la respuesta; no fija κ_dron. tec-conpes-ia-2025 salió de la validación de M3: la IA no tiene mecanismo aquí (es de M2). Parámetro de la matriz que no usa M3: ninguno.
+- **Nota:** tec-ingreso-solidario-2020 fijó β_IS y no valida ese canal. β_IS es un efecto local (regresión discontinua en el umbral de elegibilidad) y por hogar; Findex mide adultos: la conversión es una aproximación y se extrapola fuera del umbral. El escudo antidrones (1.690 millones de USD) es la estimación de un proyecto con invitación a 117 empresas en marzo de 2026, no un gasto ejecutado ni anual: entra como evento de escenario, con calendario de desembolso sin evidencia, y valida el orden de magnitud de la respuesta; no fija κ_dron. tec-conpes-ia-2025 salió de la validación de M3: la IA no tenía mecanismo aquí (es de M2). Desde el 8-dic (pregunta 10 de Edwin) la IA y el gobierno digital de M1.38 llegan a M3 por β_IA,E y β_gd, en exploración: no dan cifra en las respuestas. Las cuentas digitales cta siguen siendo de M1 (pagos digitales e inmediatos de M1.38). Parámetro de la matriz que no usa M3: ninguno.
 
 ### Terceros · `terceros.estado` (solidez alta en la contabilidad de la ayuda; baja en la revelación)
 
@@ -547,6 +561,12 @@ $$
 | $k_{\text{prev}}$ | Cuánto se queda corta la previsión: registrados sobre previstos | 1 | 1 | — | 3,8 | razón | Supuesto entre la previsión exacta (1) y el error de 2001-2002 (3,8: 1.504.112 registrados frente a 400.000 previstos) | 5 | supuesto (un dato) |
 | $s^{\text{sub}}$ | Subregistro del desplazamiento según el municipio | — | 0,25 | — | 0,74 | fracción | cnmh-2016-tierras-y-conflictos-rurales, p. 328 (cita de la Corte, 2009, de segunda mano: la referencia exacta del auto no se verificó) | 1 | entrada (contexto: corrige el registro de M4) |
 | $\kappa^{\text{dep}}$ | Parte del plan 2014-2018 financiada fuera del presupuesto central (privados, SGP, territorios, regalías y descentralizado) | — | — | 0,63 | — | fracción | ficha-plan-2014:1 (63,3 % calculado; leerla como lo que el gobierno «no controla» es del investigador, sin autor citado) | 1 | dato de contexto (contabilidad del plan; no entra en ninguna ecuación) |
+| $\beta_{\text{gd}}$ | Efecto de la adopción del gobierno e identidad digital (U_gd, M1.38) en el logit de la obligación | 0 | — | — | — | logit por unidad de adopción | Sin evidencia: ningún efecto del gobierno digital en la ejecución en el catálogo. Exploración: sin cifra hasta que M0 le dé un intervalo (simétrico, M0.6). Pregunta 10 de Edwin (8-dic) | 5 | sin evidencia |
+| $\beta_{\text{IA},E}$ | Efecto de la adopción de IA generativa en el Estado (U_IA, M1.38) en el logit de la obligación | 0 | — | — | — | logit por unidad de adopción | Sin evidencia: el canal principal de la IA es M2. Exploración: sin cifra (simétrico cuando tenga intervalo, M0.6). Pregunta 10 de Edwin (8-dic) | 5 | sin evidencia |
+| $\sigma_e$ | Dispersión del peso aleatorio de cada entrada de conducta (A1) | 0 | 0 | — | 0,5 | adimensional | Sin evidencia: ninguna clase de enlaces tiene dispersión medida entre episodios (M0.22). Rango de sensibilidad 0 a 0,5, solo en el mapa de exploración | 5 | rango de sensibilidad |
+| $\pi_e$ | Probabilidad de que el enlace se corte un año (A1) | 0 | 0 | — | 0,3 | probabilidad anual | Sin evidencia. Rango 0 a 0,3, solo en el mapa de exploración | 5 | rango de sensibilidad |
+| $\varphi_e$ | Memoria anual del peso (A1) | 0 | 0 | — | 0,9 | adimensional | Sin evidencia: no se identifica con la dispersión entre episodios (M10.A1). Rango 0 a 0,9 | 5 | rango de sensibilidad |
+| $\rho_c$ | Parte común del peso entre las entradas que salen del mismo motor (A1) | 0 | 0 | — | 0,5 | adimensional | Sin evidencia. Rango 0 a 0,5 | 5 | rango de sensibilidad |
 
 ## Entradas y salidas
 
@@ -582,6 +602,8 @@ $$
 | Desplazamiento por grupo D^des | personas | M4 | año anterior |
 | Magnitudes, rangos, peldaño y procedencia | — | M0 | fuera del paso |
 | Contrato, modo (forzado, acoplado o neutro), escenario y experimento | — | M10 | fuera del paso |
+| Adopción de las tecnologías de M1.38 por departamento: gobierno e identidad digital U_gd, IA generativa U_IA y pagos digitales e inmediatos (con las cuentas cta) | fracción | M1 | mismo año |
+| Pesos aleatorios ω de las cuatro entradas de conducta (A1, sorteados antes de correr) | adimensional | M10 | fuera del paso |
 
 **Salidas**
 
@@ -805,3 +827,14 @@ Cambios de contrato que hizo la integración de los motores (detalle en `docs/EC
 - La caja va con la apropiación vigente y la lee M10.
 - Los hallazgos van con los recursos discrecionales y la fuga de base; los lee también M5.
 - El previo de ν ya no se justifica con el patrón reservado 14.
+
+## Cambios del 8-dic
+
+M3 no tuvo agente propio el 8-dic; estos cambios los hizo la revisión del 9-dic con las mismas reglas.
+
+- **A1 en las entradas de conducta (M3.30, nueva).** La capacidad de los medios de M7, el desvío Ω y la memoria de revelaciones de M6 y el dominio por grupo de M4 llegan con el peso aleatorio de M10.A1; el resto de las entradas es contable o dato y pasa con σ = 0 (aristas 13, 43 y 54 de `datos/acople_aleatorio.json`). Neutro: σ_e = π_e = 0.
+- **Tecnologías de M1.38 (pregunta 10 de Edwin, con la IA como eje).** El gobierno e identidad digital (β_gd) y la IA generativa en el Estado (β_IA,E) entran al logit del tramo de obligación de todos los ejecutores, con la adopción por departamento que entrega M1 frente a 2024. Los dos en exploración, sin cifra: no hay efecto medido en el catálogo. Las cuentas digitales (cta) siguen siendo de M1, ahora dentro de los pagos digitales e inmediatos de M1.38.
+- **Copia fractal (F1 a F3).** No aplica: M3 no tiene ecuaciones de imitación entre ejecutores. La difusión de la contratación electrónica entre municipios podría serlo, pero no hay serie para estimarla; queda anotada como pregunta abierta para la etapa E2.
+- **Conteos.** De 29 a 30 ecuaciones y de 75 a 81 parámetros (β_gd, β_IA,E y los cuatro de A1). Ninguno es libre.
+
+**Para la integración.** `m1.tec_adopcion` ya lista a M3 como lector del mismo año en el contrato; `m10.pesos` llega fuera del paso. Sin flechas nuevas.

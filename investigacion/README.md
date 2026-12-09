@@ -3,7 +3,7 @@
 > Índice de la fase de investigación · Rama `contrafactuales-pnd` · Corte: 5-dic-2026 · Lo escribió el integrador final, después de integrar las ocho notas de brecha en las síntesis y en `datos/`.
 
 
-> **Sobre `trabajo-local/`.** Varias fichas citan descargas y guiones en `trabajo-local/...`. Esa carpeta es la de trabajo de quien hizo la investigación y no está en el repositorio: las descargas no se redistribuyen (cada una tiene su URL original en `datos/catalogo_fuentes.json`) y los guiones de cálculo propio quedaron en una copia aparte, que se puede pedir para rehacer una cifra.
+> **Sobre `trabajo-local/`.** Varias fichas citan descargas y guiones en `trabajo-local/...`. Esa carpeta es la de trabajo de quien hizo la investigación y no está en el repositorio: las descargas no se redistribuyen (cada una tiene su URL original en `datos/catalogo_fuentes.json`), salvo los extractos de datos abiertos de `tools/q14/datos/`, que se incluyen porque su licencia (CC BY-SA 4.0) lo permite con atribución y los guiones de cálculo propio quedaron en una copia aparte, que se puede pedir para rehacer una cifra.
 
 ## Cómo leerlo
 
@@ -12,7 +12,7 @@
 - **No hay síntesis 02.** La de mecanismos se quitó del flujo: la hace el diseño de ecuaciones (`docs/motores/` y `datos/motores/`, fuera de esta fase).
 - **Qué manda cuando dos archivos no coinciden.** La brecha manda sobre la síntesis, y la síntesis sobre la ficha; dentro de una ficha, su sección «Verificación» manda sobre el cuerpo. Las síntesis y los JSON ya traen lo de las brechas, marcado con «brecha 0X» en el texto y con `correcciones_brechas`, `*_anterior` o `*_brecha0X` en los JSON. Las fichas de plan y de tema **no se tocaron**: lo que les falta corregir está en la sección 4.
 - **Convenciones.** Cada contrafactual o magnitud lleva etiqueta «efecto» (hay un estudio con efecto identificado) o «techo» (la magnitud es una brecha entre dos casos). Peldaño de evidencia: 1, dato o contabilidad; 2, efecto medido en Colombia; 3, efecto de otro país o de un modelo ajeno (rango duplicado); 4, dinámica calibrada; 5, sin efecto medido (intervalo ancho y simétrico). Los choques van en tres clases: exógenos, semiendógenos y propios; solo los exógenos cuentan como fuerza externa. «s. d.» es «sin dato», que no es cero. Las causas de los planes son juicio ordinal: no se suman.
-- **Personas y gobiernos.** Los planes se nombran por su periodo y su título. Las filas de 2022-2026 y 2026-2030 son del laboratorio local (decisión D11 de `docs/ARQUITECTURA-MOTOR.md`).
+- **Personas y gobiernos.** Los planes se nombran por su periodo y su título. Las filas de 2022-2026 y 2026-2030 son del laboratorio local (decisión D11 de `docs/ARQUITECTURA-MOTOR.md`). (8-dic: Edwin respondió D11 «todo»: todos los gobiernos son públicos, también 2022-2026 y 2026-2030; ya no son solo del laboratorio local. La capa pública llega a todos los gobiernos y sigue la regla de no afirmar un delito sin fallo o informe oficial; cada gobierno se cita por su periodo y no por su nombre; 2022-2026 va con «datos hasta» el último corte de cada serie y 2026-2030 solo con lo observado de 2026; de 2027 en adelante es escenario, con banda y sin valor central; y nada atribuye causalidad: lo observado y la cuña van aparte, y una atribución causal solo sale de un contrafactual con su intervalo y su peldaño. Los escándalos entran solo con fallo o informe oficial. Detalle en `docs/DECISIONES-EDWIN.md`, `docs/motores/M4-territorio.md` y `docs/motores/M5-politica.md`. El texto de arriba y de la sección 1.4 es el del 5-dic y se deja como historia.)
 - **Formato.** Todo en UTF-8 sin BOM y con saltos LF; todos los `.json` de `datos/` parsean (sección 7).
 
 ## 1. Índice de archivos
@@ -54,8 +54,8 @@
 - `pnd/2010-prosperidad-para-todos.md`: 2010-2014, «Prosperidad para Todos».
 - `pnd/2014-todos-por-un-nuevo-pais.md`: 2014-2018, «Todos por un Nuevo País».
 - `pnd/2018-pacto-por-colombia-pacto-por-la-equidad.md`: 2018-2022, «Pacto por Colombia, Pacto por la Equidad».
-- `pnd/2022-colombia-potencia-mundial-de-la-vida.md`: 2022-2026, «Colombia, Potencia Mundial de la Vida» (laboratorio local).
-- `pnd/2026-gobierno-2026-2030.md`: 2026-2030, plan en preparación con corte al 5-dic-2026 (laboratorio local; prospectivo).
+- `pnd/2022-colombia-potencia-mundial-de-la-vida.md`: 2022-2026, «Colombia, Potencia Mundial de la Vida» (laboratorio local; 8-dic: público por D11).
+- `pnd/2026-gobierno-2026-2030.md`: 2026-2030, plan en preparación con corte al 5-dic-2026 (laboratorio local; prospectivo; 8-dic: público por D11, con lo observado de 2026 y escenario desde 2027).
 
 Cada ficha sigue el formato del encargo: el plan en una página, lo heredado, metas prometidas frente a logradas, la plata, por dentro, fuerzas internas y externas, marco de juego, quién se saltó las reglas, causas jerarquizadas, contrafactuales, indicadores, fuentes y verificación.
 

@@ -3,8 +3,8 @@
     "id": "tecnologia.economia",
     "choque": "tecnologia",
     "motor": "economia",
-    "canal": "Cambio técnico agrícola como salto con meseta (semillas, mecanización) y su reverso biológico (la roya, mitigada por variedades resistentes); menos dispersión de precios con el celular; exposición del empleo a la automatización y la IA; precio de la energía renovable.",
-    "forma_funcional": "ln A_s,t = ln A_s,t−1 + g_s + Σ_k Δ_k·w_k(t), con el salto Δ_k repartido en la ventana de adopción w_k y meseta después; pérdida_café,t = ℓ·(1 − r_t)·1{epidemia_t}, con r_t la fracción del área con variedades resistentes; dispersión_precios,t = d_0·(1 − δ·cobertura_móvil,t); empleo_sustituido,t = σ·E_expuesto·F_IA(t), con F_IA una curva de Bass",
+    "canal": "Cambio técnico agrícola como salto con meseta (semillas, mecanización) y su reverso biológico (la roya, mitigada por variedades resistentes); menos dispersión de precios con el celular; exposición del empleo a la automatización y la IA; precio de la energía renovable. Actualización del 8-dic (decisión 10): la IA llega a M2 por tres ecuaciones (M2.3 desempleo, M2.4 productividad y M2.27 incidencia en los 20 grupos); las variedades adaptadas al clima (2030) entran por M1.21 y M2.11. F^IA llega de M1 en red entre departamentos y con memoria larga (M1.19, F1 y F2, con neutro: la ecuación de hoy); el desempleo que causa la IA se reparte según la exposición de cada grupo (3,9 % del empleo urbano y 0,8 % del rural con alto potencial de automatización; más alta con más ingreso).",
+    "forma_funcional": "ln A_s,t = ln A_s,t−1 + g_s + Σ_k Δ_k·w_k(t), con el salto Δ_k repartido en la ventana de adopción w_k y meseta después; pérdida_café,t = ℓ·(1 − r_t)·1{epidemia_t}, con r_t la fracción del área con variedades resistentes; dispersión_precios,t = d_0·(1 − δ·cobertura_móvil,t); empleo_sustituido,t = σ·E_expuesto·F_IA(t), con F_IA una curva de Bass; desempleo atribuido a la IA por grupo: λ^IA_{g,t} con gradiente por decil γ_dec (M2.27); F_IA(t) en red y con memoria larga (M1.19; con δ = 0 y ς = 0, el Bass de hoy)",
     "parametros": [
       {
         "nombre": "Δ ln del rendimiento del arroz, 1966-1974",
@@ -130,6 +130,52 @@
         "id_fuente": "upme-subasta-clpe-02-2019",
         "peldaño": 1,
         "rol": "entrada"
+      },
+      {
+        "nombre": "Empleo urbano con alto potencial de automatización por IA en Colombia",
+        "bajo": 0.0195,
+        "central": 0.039,
+        "alto": 0.078,
+        "unidad": "fracción del empleo urbano",
+        "fuente": "Banco Mundial y OIT (2024), WP 121, Colombia, Figura 12, p. 30: 3,9 %; punto sin rango, ×0,5 y ×2. La exposición se calculó con una correspondencia ocupacional de otro país; es más alta con más educación e ingreso",
+        "id_fuente": "ilo-wb-wp121-genai-latam",
+        "peldaño": 3,
+        "rol": "ancla"
+      },
+      {
+        "nombre": "Empleo rural con alto potencial de automatización por IA en Colombia",
+        "bajo": 0.004,
+        "central": 0.008,
+        "alto": 0.016,
+        "unidad": "fracción del empleo rural",
+        "fuente": "Banco Mundial y OIT (2024), WP 121, Colombia, Figura 12, p. 30: 0,8 %; punto sin rango, ×0,5 y ×2",
+        "id_fuente": "ilo-wb-wp121-genai-latam",
+        "peldaño": 3,
+        "rol": "ancla"
+      },
+      {
+        "nombre": "γ_dec: gradiente de la exposición a la IA por decil dentro de cada área (0 = sin gradiente)",
+        "bajo": 0,
+        "central": null,
+        "alto": 1,
+        "unidad": "fracción",
+        "fuente": "Sin evidencia (con techo): la fuente da la dirección (más exposición con más educación e ingreso) pero no la magnitud por decil; de 0 a 1 por cota de definición",
+        "id_fuente": "nota:M2",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Sin evidencia: cota contable (de cero al techo: la definición del término fija el signo y la contabilidad el techo, M0.6 del 8-dic)"
+      },
+      {
+        "nombre": "θ_IA: productividad por la adopción completa de IA",
+        "bajo": 0,
+        "central": null,
+        "alto": 0.074,
+        "unidad": "log de PTF",
+        "fuente": "Sin evidencia: intervalo de 0 al salto medido de su clase, Δ_k (arroz, 1966-1974)",
+        "id_fuente": "usda-ers-productividad-agricola",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Intervalo de cero a un techo; el signo no lo fija la contabilidad sino la teoría, así que va con la marca «sin evidencia» y no entra al orden de medidas."
       }
     ],
     "rezago": "Salto agrícola: 5-8 años de adopción y meseta (arroz 1966-1974). Roya: caída inmediata y recuperación en 6-7 años con la renovación (2008-2015). Móviles: con la cobertura. IA: exposición medida en 2024; el ritmo de sustitución no está medido.",
@@ -158,13 +204,13 @@
     ],
     "corte_calibracion": 2005,
     "pendiente": "Efecto de la cobertura móvil en los precios agrícolas con el panel de MinTIC (2015-2023); capacidad renovable instalada por año (XM, UPME); serie anual de variedades resistentes (FNC).",
-    "notas": "En M2 el salto del arroz entra por el sector agro con su peso, no por la PTF nacional."
+    "notas": "En M2 el salto del arroz entra por el sector agro con su peso, no por la PTF nacional. [8-dic, decisión 10] ε^exp (empleo expuesto) y σ_IA (sustitución total) llegan al motor con el rango duplicado por ser de otra región: de 20 % a 44 % y de 0,5 % a 6,5 %. Cartera 2027-2040 de M1.38: la IA generativa como eje y cuatro más (pagos inmediatos Bre-B, internet satelital, gobierno e identidad digital, biotecnología y variedades adaptadas); cada una con su dato, su unidad de adopción y su canal por dueño."
   },
   {
     "id": "tecnologia.fiscal",
     "choque": "tecnologia",
     "motor": "fiscal",
-    "canal": "La factura electrónica sube la base declarada del IVA y de la renta; los pagos digitales abaratan y aceleran las transferencias; las subastas de espectro dan ingresos de una vez.",
+    "canal": "La factura electrónica sube la base declarada del IVA y de la renta; los pagos digitales abaratan y aceleran las transferencias; las subastas de espectro dan ingresos de una vez. Actualización del 8-dic (decisión 10): los pagos inmediatos y el gobierno digital se declaran una sola vez, en M3 y M6.",
     "forma_funcional": "base_declarada_t = base_t·(1 + τ·F_t), con F_t la fracción de obligados (escalones de la DIAN) o una curva de Bass; IVA_t = tasa·base_declarada_t·κ, con κ < 1 (traslado incompleto, sin cifra); ingreso_espectro_t = pulso en el año de la subasta",
     "parametros": [
       {
@@ -226,7 +272,7 @@
     "id": "tecnologia.estado",
     "choque": "tecnologia",
     "motor": "estado",
-    "canal": "Los pagos digitales acortan la cadena entre el decreto y el hogar (menos tiempo, más cobertura y más rastro); los drones de los armados encarecen la protección del Estado.",
+    "canal": "Los pagos digitales acortan la cadena entre el decreto y el hogar (menos tiempo, más cobertura y más rastro); los drones de los armados encarecen la protección del Estado. Actualización del 8-dic (decisión 10): la IA y el gobierno digital van a la capacidad propia de M3 (sin cifra: exploración) y los pagos inmediatos al costo de entregar transferencias (el mismo efecto del pulso g, aplicado una vez).",
     "forma_funcional": "cobertura_transferencias_t = f(cuentas digitales_t); la fuga posible en la cadena de pago baja con el rastro digital (sin cifra); gasto_antidrones_t = pulso de inversión tras el salto de ataques",
     "parametros": [
       {
@@ -298,8 +344,8 @@
     "id": "tecnologia.territorio",
     "choque": "tecnologia",
     "motor": "territorio",
-    "canal": "Los drones cambian el costo y la letalidad del control armado; la cobertura celular puede subir o bajar la violencia según quién coordine mejor, el armado o el civil que denuncia.",
-    "forma_funcional": "letalidad_armada_{i,t} = l_0·(1 + λ_d·D_t), con D_t la adopción de drones por los armados (contagio entre grupos); violencia_{i,t} += β_cob·cobertura_{i,t}, con β_cob de signo desconocido (intervalo simétrico alrededor de cero)",
+    "canal": "Los drones cambian el costo y la letalidad del control armado; la cobertura celular puede subir o bajar la violencia según quién coordine mejor, el armado o el civil que denuncia. Actualización del 8-dic (pregunta 14, M4.35): con el panel municipal de MinTIC de 2015-2020 la llegada del 4G a la cabecera no cambia la violencia de forma distinguible de cero; el intervalo descarta efectos grandes en la cabecera y no fija un signo. La cobertura que lee M4 pasa a ser la efectiva, con el internet satelital (M1.39).",
+    "forma_funcional": "letalidad_armada_{i,t} = l_0·(1 + λ_d·D_t), con D_t la adopción de drones por los armados (contagio entre grupos); violencia_{i,t} += β_cob·cobertura_{i,t}, con β_cob medido en 2015-2020 entre −0,63 y +0,89 logit por cobertura completa de la cabecera (no se distingue de cero; M4.35, 8-dic)",
     "parametros": [
       {
         "nombre": "Ataques efectivos con drones armados, 2024 y 2025",
@@ -323,6 +369,42 @@
         "peldaño": 1,
         "rol": "entrada",
         "nota": "Correlación: no se lee como efecto del dron solo."
+      },
+      {
+        "nombre": "Efecto de la llegada del 4G a la cabecera en los homicidios municipales, 2015-2020 (Sun y Abraham)",
+        "bajo": -6.5,
+        "central": 5.1,
+        "alto": 18.1,
+        "unidad": "% del conteo municipal; intervalo de 95 %",
+        "fuente": "Panel de cobertura de MinTIC por centro poblado (4.º trimestre de 2015 a 3.º de 2023) y homicidios municipales de la Policía; 741 municipios y 4.446 observaciones; con efectos fijos +1,3 % (−3,5 a +6,5); adelantos −2 y −3: p = 0,59",
+        "id_fuente": "mintic-cobertura-movil-centro-poblado-2015-2023",
+        "peldaño": 2,
+        "rol": "estimado",
+        "nota": "Identificación débil: los municipios con más homicidios en 2013-2014 recibieron el 4G antes. Se estimó con 2015-2020 (esas series quedan «vistas» para M4); 2021-2024 sigue sellada (D9)."
+      },
+      {
+        "nombre": "Efecto de la llegada del 4G a la cabecera en los asesinatos selectivos (CNMH), 2015-2020 (Sun y Abraham)",
+        "bajo": -12.5,
+        "central": -4.4,
+        "alto": 4.4,
+        "unidad": "% del conteo municipal; intervalo de 95 %",
+        "fuente": "Tabla sysu-pezb del CNMH (2.447 casos en el panel); con efectos fijos −0,6 % (−4,3 a +3,2); los casos atribuidos a agentes del Estado no pasan la prueba de adelantos (p = 0,03)",
+        "id_fuente": "cnmh-sievcac-datos-gov-co-api",
+        "peldaño": 2,
+        "rol": "estimado",
+        "nota": "No es toda la violencia del conflicto: la tabla cae de 11.357 casos en 2003 a 337 en 2015."
+      },
+      {
+        "nombre": "β_cob: efecto de la cobertura de la cabecera en la violencia",
+        "bajo": -0.63,
+        "central": 0,
+        "alto": 0.89,
+        "unidad": "logit por cobertura completa de la cabecera",
+        "fuente": "M4.35: intervalo de la estimación de 2015-2020 por inversión de β_N (aproximación de escritorio); no se distingue de cero. Peldaño 2 con identificación débil; la validación sellada es 2021-2024",
+        "id_fuente": "mintic-cobertura-movil-centro-poblado-2015-2023",
+        "peldaño": 2,
+        "rol": "estimado",
+        "nota": "El canal no corre con cifra de decisión en los escenarios hacia 2040: entra con el intervalo de β_cob, centrado en 0."
       }
     ],
     "rezago": "Mismo año.",
@@ -339,14 +421,14 @@
       "M4"
     ],
     "corte_calibracion": 2012,
-    "pendiente": "Diferencia en diferencias con el panel de cobertura móvil de MinTIC por centro poblado (2015-2023) y la violencia municipal, con los rayos como instrumento; serie oficial de ataques con drones con definición constante.",
-    "notas": "Pierskalla y Hollenbach hallan más violencia con cobertura en África; en Irak el signo es el opuesto (sin verificar); Fergusson y Molina hallan que Facebook reduce el conflicto interno (sin magnitud). Hasta estimarlo, β_cob entra como intervalo simétrico (regla 5)."
+    "pendiente": "Validar con 2021-2024 (sello de un tercero, D9: Edwin o el autor del motor actual); población total municipal para tasas, fechas reales de despliegue de las antenas, un instrumento que no dependa de dónde instala el operador (las subastas de espectro de 2013 y 2019) y los efectos sobre vecinos. Serie oficial de ataques con drones con definición constante.",
+    "notas": "Pierskalla y Hollenbach hallan más violencia con cobertura en África; en Irak el signo es el opuesto (sin verificar); Fergusson y Molina hallan que Facebook reduce el conflicto interno (sin magnitud). Hasta estimarlo, β_cob entra como intervalo simétrico (regla 5). [8-dic] Pierskalla y Hollenbach (África, más violencia) y Shapiro y Weidmann (Irak, menos) ya no son el único respaldo: hay un intervalo colombiano de peldaño 2 con identificación débil, que acota pero no fija un signo. La solidez sigue «baja»."
   },
   {
     "id": "tecnologia.ilegal",
     "choque": "tecnologia",
     "motor": "ilegal",
-    "canal": "El rendimiento de la hoja de coca y de su conversión sube la producción potencial con la misma área; la minería mecanizada de aluvión expande el oro ilegal.",
+    "canal": "El rendimiento de la hoja de coca y de su conversión sube la producción potencial con la misma área; la minería mecanizada de aluvión expande el oro ilegal. Actualización del 8-dic (decisión 10): los drones llevan ι_d (efecto de la IA, sin evidencia, de −1,7 a +1,7 log de ataques por unidad de adopción) y la cobertura efectiva incluye el internet satelital.",
     "forma_funcional": "Q_coca,t = área_t·y_t·c_t (hoja por hectárea y conversión a cocaína); ln y_t = ln y_t−1 + g_y + Δ_y·1{salto_t}; área_oro_ilegal_t crece con la técnica y el precio del oro",
     "parametros": [
       {
@@ -524,7 +606,7 @@
     ],
     "corte_calibracion": 2014,
     "pendiente": "Estimarlo para Colombia con la cobertura municipal de MinTIC y los votos municipales (Registraduría, CEDE).",
-    "notas": "No hay evento colombiano limpio para validar este canal; el efecto de Facebook en la protesta va en tecnologia.sociedad."
+    "notas": "No hay evento colombiano limpio para validar este canal; el efecto de Facebook en la protesta va en tecnologia.sociedad. [8-dic, decisión 10] La IA (U_IA de M1.38) llega como entrada de desinformación y opinión a M5, M6 y M7: ningún estudio mide el efecto de la IA (los medidos son de las redes sociales, peldaño 3), así que el canal queda en exploración sin cifra (regla 5.1)."
   },
   {
     "id": "tecnologia.sociedad",
@@ -581,7 +663,7 @@
     "id": "tecnologia.medios",
     "choque": "tecnologia",
     "motor": "medios",
-    "canal": "Difusión del celular, internet y las redes, que mueve la audiencia de los medios tradicionales a las plataformas.",
+    "canal": "Difusión del celular, internet y las redes, que mueve la audiencia de los medios tradicionales a las plataformas. Actualización del 8-dic (decisión 10): el internet satelital suma a la cobertura efectiva (M1.39) y la IA es una entrada de desinformación y opinión de M5, M6 y M7, sin efecto medido (exploración).",
     "forma_funcional": "Bass con techo móvil: dA_k/dt = (p_k + q_k·A_k/m_k)·(m_k(t) − A_k), con m_k(t) = m_k·logit⁻¹(a + b·ln ingreso + c·urbano + d·cobertura); solución sin covariables F(t) = (1 − e^{−(p+q)t})/(1 + (q/p)·e^{−(p+q)t})",
     "parametros": [
       {
@@ -788,7 +870,7 @@
     ],
     "corte_calibracion": 2005,
     "pendiente": "Contraste colombiano con la cobertura de MinTIC y la confianza de LAPOP o Latinobarómetro por región.",
-    "notas": "La caída de la confianza de 2019-2023 mezcla el estallido y la pandemia: no valida este canal por sí sola."
+    "notas": "La caída de la confianza de 2019-2023 mezcla el estallido y la pandemia: no valida este canal por sí sola. [8-dic, decisión 10] La IA (U_IA de M1.38) llega como entrada de desinformación y opinión a M5, M6 y M7: ningún estudio mide el efecto de la IA (los medidos son de las redes sociales, peldaño 3), así que el canal queda en exploración sin cifra (regla 5.1). La cobertura que lee M6 pasa a ser la efectiva con el internet satelital (M1.39); el paso de cobertura móvil a satelital es un supuesto. Decisión 13: la tolerancia a saltarse la ley de M7 mueve el cumplimiento de M6 en escenarios; el apoyo a la democracia, la percepción de corrupción, la polarización y el rechazo a los migrantes siguen como reporte (decisión 12: la capa de creencias de M7 es experimental)."
   },
   {
     "id": "tecnologia.alianzas",
@@ -1746,7 +1828,7 @@
     ],
     "corte_calibracion": 2005,
     "pendiente": "Estudio econométrico del efecto de las consultas en la inversión minera: no se halló.",
-    "notas": "Complemento hueco-choque-4 (5-dic): paro camionero de 2024 como caso corto de validación del costo de los paros; el de 2016 sigue sin fuente."
+    "notas": "Complemento hueco-choque-4 (5-dic): paro camionero de 2024 como caso corto de validación del costo de los paros; el de 2016 sigue sin fuente. [8-dic] En el zoom (M9) lo que se mueve con las ideas es la norma que ven los pares (D^nor, M9.39 y M9.40, con F1 y F2 y sus neutros), no ρ_s, que queda fija en los 40 trimestres."
   },
   {
     "id": "ideas_movimientos.fiscal",
@@ -2054,7 +2136,7 @@
     "id": "ideas_movimientos.politica",
     "choque": "ideas_movimientos",
     "motor": "politica",
-    "canal": "Las ideas nuevas se vuelven votos, partidos, consultas y sentencias: los adherentes se convierten en votos con umbrales legales.",
+    "canal": "Las ideas nuevas se vuelven votos, partidos, consultas y sentencias: los adherentes se convierten en votos con umbrales legales. Con las ocho agendas de M7 (M5.17), el apoyo a cada una mueve el voto de los partidos nuevos y, en una consulta sobre esa agenda, el resultado directo.",
     "forma_funcional": "votos_{k,m} = adherentes_{k,m}·participación·eficiencia_k; umbral legal (2 % desde 2003, 3 % después) y umbral de participación de las consultas (un tercio del censo)",
     "parametros": [
       {
@@ -2126,7 +2208,7 @@
     "id": "ideas_movimientos.sociedad",
     "choque": "ideas_movimientos",
     "motor": "sociedad",
-    "canal": "Ciclos de protesta con memoria, umbrales y contagio complejo; las ideas cambian primero el motivo y el repertorio y luego el volumen.",
+    "canal": "Ciclos de protesta con memoria, umbrales y contagio complejo; las ideas cambian primero el motivo y el repertorio y luego el volumen. Con F2 la memoria puede ser larga (M5.14); con F1 y F3 el contagio entre departamentos usa una red autosimilar y una cascada de cola pesada (M5.16): todos con su neutro.",
     "forma_funcional": "I_t = ρ·I_t−1 + a·Oportunidad_t + b·Agravio_t − c·Represión_t + ε_t; participación por umbrales de Granovetter con contagio complejo (se necesita más de un contacto activo; Centola y Macy)",
     "parametros": [
       {
@@ -2683,7 +2765,7 @@
     "id": "ideas_movimientos.alianzas",
     "choque": "ideas_movimientos",
     "motor": "alianzas",
-    "canal": "Movimientos que se juntan con partidos, centrales e iglesias en coaliciones electorales y de calle.",
+    "canal": "Movimientos que se juntan con partidos, centrales e iglesias en coaliciones electorales y de calle. Actualización del 8-dic: el término de ideas usa las ocho agendas de M7 (propuesta del 8-dic, pendiente de la aprobación de Edwin; hasta el 7-dic eran siete) y el arrastre de M8.24 a M8.26 es exploración: no cambia el semáforo (D5).",
     "forma_funcional": "En M8 la distancia de objetivos entre movimiento y partido baja con un marco compartido; P(alianza movimiento-partido) sube en las olas de movilización (sin efecto medido; el «si» se valida con episodios)",
     "parametros": [
       {
@@ -2744,8 +2826,8 @@
     "id": "natural.economia",
     "choque": "natural",
     "motor": "economia",
-    "canal": "El Niño seca el agro y la hidroelectricidad y sube la inflación de alimentos; La Niña y los desastres súbitos destruyen capital y producción, y la reconstrucción compensa en parte.",
-    "forma_funcional": "Δg_t = β_fase(intensidad)·1{fase_t}; Δπ_alimentos,t+5…t+9 = +7,3 pp con El Niño fuerte (no lineal); K_t+1 = (1 − δ)·K_t + I_t − daño_t; ΔY_t por un desastre = −0,19 % del PIB por cada 2,2 % del PIB de daño (Eje Cafetero), con la reconstrucción como impulso de demanda",
+    "canal": "El Niño seca el agro y la hidroelectricidad y sube la inflación de alimentos; La Niña y los desastres súbitos destruyen capital y producción, y la reconstrucción compensa en parte. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026. Los coeficientes de M2 (β_N, β^π_N, β_D y ρ_R) se estimaron con el clima de 1970-2026 y con la senda se suponen constantes: sin adaptación ni cambio de vulnerabilidad; más El Niño extremo mueve el crecimiento por la categoría (−0,9 puntos).",
+    "forma_funcional": "Con la senda del 8-dic (M1.37): pérdida esperada_t = χ_t·pérdida esperada_{1970-2026}, con χ_t = 1 + (χ_T − 1)·𝒞_t y 𝒞_t = ((t − 2026)/(T_ref − 2026))^θ_c repartido en frecuencia (λ_D·ξ_t) y severidad (s_t) con la parte φ_f por frecuencia; pico de ENSO corrido ϖ_O por década desde 2026 (M1.8); con χ_T = 1 y ϖ_O = 0 es el proceso estacionario de hoy",
     "parametros": [
       {
         "nombre": "Δ crecimiento del PIB con El Niño moderado",
@@ -2872,6 +2954,65 @@
         "peldaño": 2,
         "rol": "rango",
         "nota": "Con la reversión de Beltran y otros (FMI 2023), la pérdida en el nivel de un plan de cuatro años es cercana a 0."
+      },
+      {
+        "nombre": "χ_T: multiplicador de la pérdida anual esperada por cambio climático al llegar al año de referencia (1 = proceso de 1970-2026)",
+        "bajo": 1.08,
+        "central": null,
+        "alto": 1.39,
+        "unidad": "razón",
+        "fuente": "Gobierno de Colombia (2021, estrategia E2050), citado por el Banco Mundial (2022, p. 6): de +8 % a +39 % en la pérdida anual promedio; la fuente no da central, horizonte ni reparto entre frecuencia y severidad. El CCDR de 2023 (misma estimación): USD 1.100 a 1.200 millones frente a USD 833 millones, de +32 % a +44 %",
+        "id_fuente": "bm-2022-nota-riesgo-desastres",
+        "peldaño": 4,
+        "rol": "supuesto",
+        "nota": "Decisión 11 de Edwin: más daño con el tiempo. M1 lo lleva a M1.37; neutro 1."
+      },
+      {
+        "nombre": "T_ref: año al que se refiere χ_T",
+        "bajo": 2040,
+        "central": null,
+        "alto": 2050,
+        "unidad": "año",
+        "fuente": "Sin evidencia: la nota del Banco Mundial no da horizonte; 2050 es el de la estrategia que cita la cifra (E2050) y el del CCDR de 2023; 2040 pone todo el aumento dentro del horizonte de los escenarios",
+        "id_fuente": "bm-2022-nota-riesgo-desastres",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Pregunta 1 de M1 (8-dic): con 2050 y aumento lineal, la pérdida esperada de 2040 es 5 % a 23 % mayor (central, 14 %); con 2040, 8 % a 39 %. Recomendación: mostrar las dos, lado a lado."
+      },
+      {
+        "nombre": "θ_c: forma de la senda climática (exponente del avance; 1 es lineal)",
+        "bajo": 0.5,
+        "central": null,
+        "alto": 1.5,
+        "unidad": "sin unidad",
+        "fuente": "Sin evidencia: de una senda adelantada (0,5) a una retrasada (1,5); lineal por convención",
+        "id_fuente": "nota:M1",
+        "peldaño": 5,
+        "rol": "supuesto"
+      },
+      {
+        "nombre": "φ_f: parte del aumento de la pérdida esperada que llega por frecuencia (el resto, por severidad)",
+        "bajo": 0,
+        "central": null,
+        "alto": 1,
+        "unidad": "fracción",
+        "fuente": "Sin evidencia: toda la escala, por definición; 0 es la versión anterior (solo severidad)",
+        "id_fuente": "nota:M1",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Sin evidencia: cota contable (de cero al techo: la definición del término fija el signo y la contabilidad el techo, M0.6 del 8-dic)"
+      },
+      {
+        "nombre": "ϖ_O: corrimiento del pico de ENSO por década desde 2026, en las dos fases",
+        "bajo": 0,
+        "central": null,
+        "alto": 0.3,
+        "unidad": "°C por década",
+        "fuente": "Sin evidencia: el techo es el límite superior del IC de 95 % de la pendiente de los picos de El Niño de 1970-2026, +0,087 °C por década (cálculo propio con ENSO_EPISODIOS); la historia no la distingue de cero. El IPCC (AR6) no halla consenso sobre un cambio de la amplitud de ENSO",
+        "id_fuente": "noaa-oni-enso",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Intervalo de cero a un techo que fija M1 por la dirección que espera el IPCC, no por una identidad contable: con el texto de M0.6 del 8-dic (un signo que sale de una teoría no cuenta) quedaría simétrico; se deja como M1 lo escribió y marcado «sin evidencia». Con el techo, la fracción de episodios extremos pasa de 12 % a 21 % (cálculo de M1)."
       }
     ],
     "rezago": "El Niño: crecimiento en el año del pico; alimentos de 5 a 9 meses después; PIB per cápita hasta 5 años (panel global). Desastre súbito: inmediato; la reconstrucción suma en 1-3 años.",
@@ -2902,13 +3043,13 @@
     ],
     "corte_calibracion": 2005,
     "pendiente": "Umbrales de Andrian y otros en el original (bloqueado por el editor); impactos de los episodios anteriores a 1997.",
-    "notas": "Dos estudios que miden lo mismo (Andrian y Martin, −0,76 pp) se combinan con metaanálisis en el banco. [Integración de brechas, 5-dic-2026] El Niño se cuenta por episodio y no por año (brecha 05): sumar el pico anual contaba dos veces seis episodios. «Extremo» = +2,25 °C en Niño 3.4 (CEPAL 2026, nota 2). Con series anuales de 1972-2025 el coeficiente de El Niño no es significativo."
+    "notas": "Dos estudios que miden lo mismo (Andrian y Martin, −0,76 pp) se combinan con metaanálisis en el banco. [Integración de brechas, 5-dic-2026] El Niño se cuenta por episodio y no por año (brecha 05): sumar el pico anual contaba dos veces seis episodios. «Extremo» = +2,25 °C en Niño 3.4 (CEPAL 2026, nota 2). Con series anuales de 1972-2025 el coeficiente de El Niño no es significativo. [8-dic, decisión 11] Los parámetros de la senda (M1.37 y M1.8) son comunes a todos los cruces natural.* y viven en esta fila. M1.7 queda igual: el IPCC no halla consenso sobre las frecuencias de las fases. M1 propone además «La Niña extrema» como prueba de estrés con fecha (pregunta 3 de M1, pendiente de Edwin)."
   },
   {
     "id": "natural.fiscal",
     "choque": "natural",
     "motor": "fiscal",
-    "canal": "El desastre abre gasto de emergencia y reconstrucción, financiado con reasignación, crédito externo e impuestos nuevos; El Niño encarece la energía y el subsidio a los combustibles.",
+    "canal": "El desastre abre gasto de emergencia y reconstrucción, financiado con reasignación, crédito externo e impuestos nuevos; El Niño encarece la energía y el subsidio a los combustibles. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
     "forma_funcional": "gasto_emergencia_t = ρ·daño_t; déficit_neto_t = (1 − s)·gasto_emergencia_t; financiación: 61 % presupuesto ordinario y 38 % crédito externo (FOREC); pasivo contingente del sismo de 2026 de 2,3-3,4 % del PIB",
     "parametros": [
       {
@@ -2999,7 +3140,7 @@
     "id": "natural.estado",
     "choque": "natural",
     "motor": "estado",
-    "canal": "Ventana institucional: casi todo desastre mayor deja una entidad, un fondo o un comité nuevo; la ejecución de la reconstrucción depende de la capacidad territorial y suele ser lenta.",
+    "canal": "Ventana institucional: casi todo desastre mayor deja una entidad, un fondo o un comité nuevo; la ejecución de la reconstrucción depende de la capacidad territorial y suele ser lenta. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
     "forma_funcional": "P(institución nueva | emergencia mayor) ≈ 1, creciente con la visibilidad urbana del daño; ejecución_reconstrucción_t = ρ_ejec(capacidad territorial)",
     "parametros": [
       {
@@ -3065,7 +3206,7 @@
     "id": "natural.territorio",
     "choque": "natural",
     "motor": "territorio",
-    "canal": "Cada fase de ENSO tiene su firma de eventos por municipio (La Niña: movimientos en masa e inundaciones; El Niño: incendios); donde el armado regula la vida civil, los hogares amortiguan el choque y migran menos.",
+    "canal": "Cada fase de ENSO tiene su firma de eventos por municipio (La Niña: movimientos en masa e inundaciones; El Niño: incendios); donde el armado regula la vida civil, los hogares amortiguan el choque y migran menos. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
     "forma_funcional": "eventos_{m,t} ~ Poisson(λ_m·g(ENSO_t)), con la composición por tipo según la fase; daño_m = exposición_m·vulnerabilidad_m·f(intensidad_m)",
     "parametros": [
       {
@@ -3145,7 +3286,7 @@
     "id": "natural.ilegal",
     "choque": "natural",
     "motor": "ilegal",
-    "canal": "La sequía abre rentas armadas (regular y cobrar la deforestación en la Amazonia); el clima cambia el rendimiento de la coca y la táctica rebelde.",
+    "canal": "La sequía abre rentas armadas (regular y cobrar la deforestación en la Amazonia); el clima cambia el rendimiento de la coca y la táctica rebelde. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
     "forma_funcional": "rentas_deforestación_{i,t} suben con El Niño en zonas de dominio armado; y_coca,t = f(lluvia_t, temperatura_t) (Wright 2017, sin coeficiente extraído)",
     "parametros": [
       {
@@ -3181,7 +3322,7 @@
     "id": "natural.tierra",
     "choque": "natural",
     "motor": "tierra",
-    "canal": "Inundaciones y sismos destruyen vivienda y capital productivo y pueden empujar el despojo donde no hay título.",
+    "canal": "Inundaciones y sismos destruyen vivienda y capital productivo y pueden empujar el despojo donde no hay título. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
     "forma_funcional": "despojo_{m,t} ∝ intensidad_inundación_{m,t}·(1 − título_m), análogo a la ecuación de despojo de F06; reubicación = viviendas destruidas",
     "parametros": [
       {
@@ -3230,7 +3371,7 @@
     "id": "natural.politica",
     "choque": "natural",
     "motor": "politica",
-    "canal": "Los desastres abren emergencias económicas y reformas; la reacción política depende de la visibilidad urbana del daño más que del número de muertos.",
+    "canal": "Los desastres abren emergencias económicas y reformas; la reacción política depende de la visibilidad urbana del daño más que del número de muertos. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
     "forma_funcional": "P(reforma o emergencia | desastre) = σ(α + β·visibilidad_urbana + γ·muertos), con β y γ sin estimar",
     "parametros": [],
     "rezago": "Días a meses.",
@@ -3258,7 +3399,7 @@
     "id": "natural.sociedad",
     "choque": "natural",
     "motor": "sociedad",
-    "canal": "Damnificados masivos y participación comunitaria en la reconstrucción.",
+    "canal": "Damnificados masivos y participación comunitaria en la reconstrucción. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
     "forma_funcional": "damnificados_t = Σ_m exposición_m·f(intensidad_m); las organizaciones que reconstruyen ganan recursos en M8",
     "parametros": [
       {
@@ -3319,7 +3460,7 @@
     "id": "natural.alianzas",
     "choque": "natural",
     "motor": "alianzas",
-    "canal": "Alianza Estado-ONG-comunidad para reconstruir; los armados se ofrecen como seguro en sus zonas (sin hechos con fallo).",
+    "canal": "Alianza Estado-ONG-comunidad para reconstruir; los armados se ofrecen como seguro en sus zonas (sin hechos con fallo). Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
     "forma_funcional": "En M8 la complementariedad Estado-ONG sube tras un desastre (un caso documentado)",
     "parametros": [],
     "rezago": "Meses.",
@@ -3854,7 +3995,16 @@
     ],
     "corte_calibracion": 2005,
     "pendiente": null,
-    "notas": null
+    "notas": "[8-dic] M2 (c_mig) lo usa de cero al techo, con la misma marca «sin evidencia» (peldaño 5) y calidad baja; no entra al orden de medidas. Es el único cruce de la matriz con signo fijado por la contabilidad escrito por su dueño.",
+    "intervalo": [
+      0,
+      0.5
+    ],
+    "unidad_intervalo": "% del PIB por año",
+    "ancho_de": "Espacio de déficit adicional recomendado por la migración (techo, `ficha-plan-2014:6`)",
+    "forma_intervalo": "de cero al techo",
+    "signo": "positivo",
+    "signo_fijado_por": "La contabilidad: un gasto fiscal no es negativo (M0.6, decisión 7 del 8-dic); el techo es el recomendado por el Comité de la Regla Fiscal, no un costo medido"
   },
   {
     "id": "migratorio.estado",
@@ -5015,7 +5165,7 @@
     "id": "natural.opinion",
     "choque": "natural",
     "motor": "opinion",
-    "canal": "La ola invernal de 2010-2011 (La Niña) mueve la confianza en el gobierno y las instituciones según qué tan golpeado quedó el departamento: la respuesta del Estado a los damnificados puede subir o bajar la confianza. Con LAPOP (rondas 2008-2014) y el reparto departamental del Registro Único de Damnificados no se distingue ningún efecto de cero; el Latinobarómetro da un efecto positivo que viene de una tendencia previa distinta.",
+    "canal": "La ola invernal de 2010-2011 (La Niña) mueve la confianza en el gobierno y las instituciones según qué tan golpeado quedó el departamento: la respuesta del Estado a los damnificados puede subir o bajar la confianza. Con LAPOP (rondas 2008-2014) y el reparto departamental del Registro Único de Damnificados no se distingue ningún efecto de cero; el Latinobarómetro da un efecto positivo que viene de una tendencia previa distinta. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
     "forma_funcional": "conf_{i,d,t} = α_d + γ_t + β·(damnificados_d / población_d)·1[t ≥ 2011] + X_i·δ + ε; β por cada 10 puntos de población damnificada. Sin evidencia de efecto: β entra como intervalo simétrico [-a, a] (regla 5.1)",
     "parametros": [
       {
@@ -5153,7 +5303,7 @@
     "id": "natural.religion",
     "choque": "natural",
     "motor": "religion",
-    "canal": "Las iglesias median la ayuda y ganan fieles después de un desastre. En la ola invernal de 2010-2011, la afiliación evangélica, la católica y la «ninguna» no cambian de forma distinguible de cero según el daño del departamento, y las dos encuestas dan signos contrarios en los evangélicos.",
+    "canal": "Las iglesias median la ayuda y ganan fieles después de un desastre. En la ola invernal de 2010-2011, la afiliación evangélica, la católica y la «ninguna» no cambian de forma distinguible de cero según el daño del departamento, y las dos encuestas dan signos contrarios en los evangélicos. Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
     "forma_funcional": "afiliación_{k,d,t} = α_d + γ_t + β_k·(damnificados_d / población_d)·1[t ≥ 2011] + ε; β_k en puntos porcentuales por cada 10 puntos de población damnificada. Sin evidencia: intervalo simétrico (regla 5.1)",
     "parametros": [
       {
@@ -5648,5 +5798,433 @@
     "calidad": "baja",
     "pendiente": "La ECP de 2015 y 2017 con microdatos (solo hay anexos) para medir la tendencia previa con la misma fuente, y la afiliación de los venezolanos en la ECP.",
     "notas": "La ECP 2021 y 2023 no incluye los Territorios Nacionales ni San Andrés (1,25 % de la población). LAPOP 2021 no preguntó religión. La ECP tiene 60.000 a 72.000 personas por año, pero sus errores aquí son por hogar."
+  },
+  {
+    "id": "tecnologia.financiero",
+    "choque": "tecnologia",
+    "motor": "financiero",
+    "canal": "Los pagos del Estado por cuenta digital abren cuentas: Ingreso Solidario subió 14 puntos la apertura de cuentas entre los elegibles (regresión discontinua, 3.563 hogares) y, según el BID, 28 % la tenencia de cuentas de ahorro digitales frente al control; pero abrir una cuenta no es usarla (muchos retiran en cajero). Eso entra por la bancarización (M11.19) y por ella a la profundidad del crédito y de los depósitos (M11.7 y M11.12). Los pagos inmediatos del Banco de la República (Bre-B, 2025: la fecha y la cifra de usuarios vienen de un resumen de búsqueda, sin verificar) no tienen término propio, y ni la fintech de crédito ni la IA en el scoring entran a la mora o al margen: no hay efecto medido en Colombia, así que quedan en exploración sin cifra (peldaño 5). M1 entrega el estado del choque (F^dig y, desde el 8-dic, U_IA y U_pag de M1.38); M11 solo lo lee.",
+    "forma_funcional": "Δa_t += β_dig·(1 − a_{t−1})·ΔF^dig_t (M11.19), con a la bancarización de los adultos y F^dig la adopción de cuentas de pago digital que da M1; con fintech de crédito o IA en el scoring no hay término en la mora m_{i,t} ni en el margen (exploración sin cifra)",
+    "parametros": [
+      {
+        "nombre": "β_dig: probabilidad de que un adulto sin cuenta abra una al recibir su pago por cuenta digital",
+        "bajo": 0.07,
+        "central": 0.14,
+        "alto": 0.28,
+        "unidad": "fracción",
+        "fuente": "Ingreso Solidario: +14 puntos de apertura de cuentas entre los elegibles (regresión discontinua, 3.563 hogares) y +28 % de cuentas de ahorro digitales frente al control (Hernández Romero, Vera-Cossio, Hoffmann y Pecha 2024, BID); punto, ×0,5 y ×2",
+        "id_fuente": "ipa-ingreso-solidario-2022",
+        "peldaño": 2,
+        "rol": "ancla",
+        "nota": "El evento fijó este parámetro: no lo valida (D13). El +28 % del BID no tiene id propio en el catálogo."
+      },
+      {
+        "nombre": "Efecto de la fintech de crédito y de la IA en el scoring sobre la mora y el margen",
+        "bajo": null,
+        "central": null,
+        "alto": null,
+        "unidad": "—",
+        "fuente": "Sin efecto medido en Colombia ni de su clase: sin cifra (regla 5.1)",
+        "id_fuente": "nota:M11",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Contexto, no efecto: mora de 49 % en libre inversión de corto plazo de las fintech de crédito digital frente a 14 % de la banca tradicional (La República, fuente secundaria, definiciones distintas); 346 modelos de IA o aprendizaje automático en 38 de 47 entidades, 139 de ellos en originación (blog divulgativo de la Superfinanciera, fuente secundaria)."
+      }
+    ],
+    "rezago": "Mismo año: Ingreso Solidario se montó en menos de un mes (abr-2020) y el efecto en cuentas es del primer año.",
+    "eventos_validacion": [],
+    "eventos_calibracion": [],
+    "eventos_anclaje": [
+      "tec-ingreso-solidario-2020"
+    ],
+    "solidez": "baja",
+    "clase": "exógeno",
+    "clase_detalle": "exógeno (la técnica); propio (la obligación de pagar por cuenta)",
+    "modulos": [
+      "M11"
+    ],
+    "corte_calibracion": 2005,
+    "pendiente": "Uso, y no solo apertura, de las cuentas digitales, y efecto de la fintech de crédito y de la IA en la mora y el margen en Colombia (panel de Banca de las Oportunidades y microdatos de la Superfinanciera).",
+    "notas": "Cruce nuevo del 8-dic (M11, decisión D8). Contexto que no lo prueba: tec-bre-b-2025, tec-automatizacion-ia-2024, tec-celular-despegue-2005 y tec-internet-generalizado-2012-2017. M1 entrega U_IA y U_pag a M11 (M1.38, decisión 10); su efecto en la mora o el margen es la exploración sin cifra de este cruce y no se suma otra vez en otro motor. Los dos pagos digitales (Ingreso Solidario y Bre-B) comparten el canal del pulso g de M1.19: se aplica una sola vez."
+  },
+  {
+    "id": "terceros.financiero",
+    "choque": "terceros",
+    "motor": "financiero",
+    "canal": "Tres canales. (a) Las calificadoras y el spread: una rebaja sube el spread sp (que en M11 llega de M1 y en un contrafactual queda igual al observado: su reacción es de M9), encarece el fondeo externo i^W = r* + sp/100 y baja el valor de los TES que tiene la banca, lo que le resta capital por la valoración a mercado (MTM, M11.11); Moody's bajó a Colombia a Ba2 el 11-ago-1999 y devolvió el grado de inversión (Baa3) el 31-may-2011. (b) Basilea: la Ley 45 de 1990 siguió las recomendaciones de los Acuerdos de Basilea y, desde esos años, los capitales mínimos vienen del registro de reglas de M1. (c) El FMI: el Servicio Ampliado de 1.957 millones de DEG (dic-1999) trajo condicionalidad de transferencias y pensiones y reformas financieras (la Ley 510 de ago-1999 dio herramientas de resolución), pero el rescate de la banca lo pagó el Estado con bonos y no el FMI, y no hay desembolso en la identidad; la condicionalidad entra como regla (registro ADICO de M1), no como flujo.",
+    "forma_funcional": "i^W_t = r*_t + sp_t/100; MTM_{i,t} = valoración a precios de mercado de los TES de la banca, con duración dur y parte a mercado ζ^mtm (M11.11); κ^min_{i,t} y κ^tgt_{i,t} de las reglas de M1 (Basilea); ω^IT_t (M11.1)",
+    "parametros": [
+      {
+        "nombre": "dur: duración de los TES en los balances",
+        "bajo": 0.5,
+        "central": null,
+        "alto": 4,
+        "unidad": "años",
+        "fuente": "Dato por bajar (Reporte de Estabilidad Financiera: la banca subió su tenencia de TES en 2009); intervalo supuesto de 0,5 a 4 años",
+        "id_fuente": "nota:M11",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Intervalo supuesto, sin evidencia; no es de cero al techo (una duración no es cero)."
+      },
+      {
+        "nombre": "ζ^mtm: parte de los TES a precios de mercado",
+        "bajo": 0,
+        "central": null,
+        "alto": 1,
+        "unidad": "fracción",
+        "fuente": "Sin evidencia: cota contable (de nada a todo)",
+        "id_fuente": "nota:M11",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Sin evidencia: cota contable (de cero al techo: la definición del término fija el signo y la contabilidad el techo, M0.6 del 8-dic)"
+      },
+      {
+        "nombre": "Servicio Ampliado del FMI, diciembre de 1999",
+        "bajo": null,
+        "central": 1957,
+        "alto": null,
+        "unidad": "millones de DEG",
+        "fuente": "FMI, acuerdo de dic-1999 (`ter-fmi-saf-1999`)",
+        "id_fuente": "fmi-acuerdos-colombia",
+        "peldaño": 1,
+        "rol": "entrada",
+        "nota": "El FMI no desembolsó para el rescate de la banca: lo pagó el Estado con bonos."
+      }
+    ],
+    "rezago": "Mismo año de la rebaja o del acuerdo; la valoración de los TES, el mismo año.",
+    "eventos_validacion": [
+      "ter-calificacion-perdida-2021",
+      "ter-calificacion-rebajas-2025-2026"
+    ],
+    "eventos_calibracion": [],
+    "eventos_anclaje": [
+      "ter-calificacion-perdida-1999",
+      "ter-fmi-saf-1999"
+    ],
+    "solidez": "media",
+    "clase": "semiendógeno",
+    "clase_detalle": null,
+    "modulos": [
+      "M11"
+    ],
+    "corte_calibracion": 2005,
+    "pendiente": "Duración y parte a precios de mercado de los TES por tipo de entidad (balances de la Superfinanciera); la reacción del spread a la calificación es de M9, no de M11.",
+    "notas": "Cruce nuevo del 8-dic (M11). Contexto que no lo prueba: ter-calificacion-recuperacion-2011, ter-lcf-fmi-2009-2025 y ter-fmi-monitoria-1984-1985. Por contrato, en un contrafactual el spread soberano no cambia: M11 subestima el alivio de la banca de una deuda más baja y la diferencia se reporta aparte con el zoom."
+  },
+  {
+    "id": "ideas_movimientos.financiero",
+    "choque": "ideas_movimientos",
+    "motor": "financiero",
+    "canal": "En M11 las ideas no entran como creencias (eso es de M7 y M6): entran como reglas que cambian por presión de un movimiento (la indexación del UPAC, la reliquidación), como norma de pago que lleva M6 y como agravio que lee M5; el caso es el de los deudores del UPAC y las sentencias de 1999. Tres efectos, cada uno por un solo canal. (1) La regla: la sentencia C-383 del 27-may-1999 declaró inexequible la expresión que ordenaba que el UPAC reflejara los movimientos de la tasa de interés; la C-700 del 16-sep-1999 declaró inexequible el sistema UPAC; la Ley 546 del 23-dic-1999 creó la UVR, atada al IPC, y mandó reliquidar cada préstamo con la UVR desde el 1-ene-1993 (art. 41). Es ω^U → 0 y ϱ^relq = 1: reglas que M1 trae de la historia y que un contrafactual puede mover. (2) La norma de pago: según Uribe y Vargas (2002) los fallos crearon un precedente por el que el incumplimiento podía ser protegido judicialmente; esa conducta es de M6 (x^pago) y el término β_N queda en exploración sin cifra. (3) El agravio: la mora de los hogares que lee M5 (G^deb). El costo de los alivios a los deudores hipotecarios fue de 5,3 billones de pesos de 1998-2008 en la contabilidad de FOGAFIN, una de las cinco partidas del rescate.",
+    "forma_funcional": "ω^U_t = 0 y ϱ^relq_t = 1 desde 1999 (reglas de M1, M11.5); β_N·(x^pago_t − x̄) en el log-momio de la mora (M11.10, sin cifra); G^deb_t hacia M5 (M11.20)",
+    "parametros": [
+      {
+        "nombre": "ϱ^relq: fracción del exceso de saldo que se reliquida",
+        "bajo": null,
+        "central": 1,
+        "alto": null,
+        "unidad": "fracción",
+        "fuente": "Ley 546 de 1999, art. 41, numeral 2 (reliquidación con la UVR de cada día entre el 1-ene-1993 y el 31-dic-1999; Decreto 856 de 1999)",
+        "id_fuente": "ley-546-1999",
+        "peldaño": 1,
+        "rol": "entrada"
+      },
+      {
+        "nombre": "ς^relq: parte de la reliquidación que paga el Estado",
+        "bajo": null,
+        "central": null,
+        "alto": null,
+        "unidad": "fracción",
+        "fuente": "Sin cifra: por leer en la Ley 546 y en la contabilidad de FOGAFIN (alivios y reliquidaciones de 5,3 billones de pesos de 1998-2008)",
+        "id_fuente": "fogafin-2009-crisis-financiera-noventa",
+        "peldaño": 1,
+        "rol": "entrada"
+      },
+      {
+        "nombre": "β_N: efecto de la norma de pago en el log-momio de la mora",
+        "bajo": null,
+        "central": null,
+        "alto": null,
+        "unidad": "log-momios por unidad",
+        "fuente": "Sin evidencia y sin efecto medido de su clase: exploración sin cifra (regla 5.1)",
+        "id_fuente": "nota:M11",
+        "peldaño": 5,
+        "rol": "supuesto"
+      }
+    ],
+    "rezago": "Las sentencias de mayo a octubre de 1999 y la ley de diciembre actúan sobre los saldos de 1999-2000; la mora hipotecaria baja desde 2001.",
+    "eventos_validacion": [],
+    "eventos_calibracion": [],
+    "eventos_anclaje": [
+      "eco-contagio-1998-1999"
+    ],
+    "solidez": "baja",
+    "clase": "semiendógeno",
+    "clase_detalle": "semiendógeno (la regla cambia por presión social y judicial); propio (la decisión del Gobierno de reliquidar)",
+    "modulos": [
+      "M11"
+    ],
+    "corte_calibracion": 2005,
+    "pendiente": "Evento `ide-deudores-upac-c700-1999` (propuesto a M1; falta en datos/choques_historicos.json), la norma de pago x^pago de M6 (variable propuesta, hoy sin productor) y la parte de la reliquidación que paga el Estado.",
+    "notas": "Cruce nuevo del 8-dic (M11). No se afirma nada sobre la conducta de las cortes: el modelo toma los fallos (C-383, C-700 y C-747 de 1999, esta última con fecha por confirmar) como reglas dadas; correr «sin C-700» como si la Corte hubiera fallado distinto sería modelar a la Corte y queda a decisión de Edwin (pregunta 1 de M11). Sin evento propio que lo valide."
+  },
+  {
+    "id": "natural.financiero",
+    "choque": "natural",
+    "motor": "financiero",
+    "canal": "Un desastre o un Niño fuerte destruye cosecha, bienes y empleo en las zonas afectadas y deteriora la cartera agropecuaria, de microcrédito y de vivienda de esas zonas. No se encontró estudio colombiano que mida ese efecto en la mora: queda en exploración sin cifra. Lo que sí está medido son los programas de alivio, que son reglas de M1: la Resolución 1 de 2011 de la Comisión Nacional de Crédito Agropecuario (alivio a los productores afectados por La Niña de 2010-2011), la normalización de los créditos de Finagro en la emergencia invernal, la línea especial de 2011-2012 con DTF efectiva menos un punto para pequeños productores y el subsidio de tasa para los deudores del terremoto del Eje Cafetero (120 millones de pesos corrientes, 0,00 % del PIB de 1999, en las cuentas de FOGAFIN). Esos costos entran como alivios del rescate (M11.15). Desde el 8-dic los daños y las categorías de El Niño que entrega M1 crecen con el tiempo (M1.37) y llegan a M11 por los mismos términos.",
+    "forma_funcional": "m_{i,t} += β^m_D·daño_t·s^ag_{i,t} + β^m_N·k_t (M11.10, sin cifra), con s^ag la parte agropecuaria del libro del tipo i; alivios Γ^al_t en el costo del rescate (M11.15)",
+    "parametros": [
+      {
+        "nombre": "β^m_D: mora por punto de daño de un desastre",
+        "bajo": null,
+        "central": null,
+        "alto": null,
+        "unidad": "log-momios",
+        "fuente": "Sin evidencia y sin efecto medido de su clase: exploración sin cifra (regla 5.1)",
+        "id_fuente": "nota:M11",
+        "peldaño": 5,
+        "rol": "supuesto"
+      },
+      {
+        "nombre": "β^m_N: mora por categoría de El Niño",
+        "bajo": null,
+        "central": null,
+        "alto": null,
+        "unidad": "log-momios",
+        "fuente": "Sin evidencia y sin efecto medido de su clase: exploración sin cifra (regla 5.1)",
+        "id_fuente": "nota:M11",
+        "peldaño": 5,
+        "rol": "supuesto"
+      },
+      {
+        "nombre": "Subsidio de tasa de interés para los deudores del terremoto del Eje Cafetero (1999)",
+        "bajo": null,
+        "central": 120,
+        "alto": null,
+        "unidad": "millones de pesos corrientes",
+        "fuente": "FOGAFIN (2009), cuadro 17, partida «otros» (0,00 % del PIB de 1999)",
+        "id_fuente": "fogafin-2009-crisis-financiera-noventa",
+        "peldaño": 1,
+        "rol": "entrada",
+        "nota": "La fila de la tabla extraída del PDF está desalineada con sus nombres: la lectura, por el orden y la fuente de financiación de cada fila, está por confirmar contra el cuadro original."
+      }
+    ],
+    "rezago": "Mismo año el daño; los alivios, el año de la emergencia y el siguiente.",
+    "eventos_validacion": [],
+    "eventos_calibracion": [],
+    "eventos_anclaje": [
+      "nat-sismo-eje-cafetero-1999"
+    ],
+    "solidez": "baja",
+    "clase": "exógeno",
+    "clase_detalle": null,
+    "modulos": [
+      "M11"
+    ],
+    "corte_calibracion": 2005,
+    "pendiente": "Efecto de los desastres y de El Niño en la mora agropecuaria y de microcrédito (cartera por municipio y fecha del daño) y costo fiscal de los alivios de 2010-2012 (no está en el catálogo).",
+    "notas": "Cruce nuevo del 8-dic (M11). Contexto que no lo prueba: nat-nina-2010-2011, nat-nino-2014-2016, nat-huracan-iota-2020 y nat-nino-2009-2010. Sin evento propio que lo valide. El efecto en la producción y el gasto de reconstrucción es de M2 y M3 (natural.economia y natural.fiscal)."
+  },
+  {
+    "id": "sanitario.financiero",
+    "choque": "sanitario",
+    "motor": "financiero",
+    "canal": "Las Circulares Externas 007 y 014 de 2020 de la Superfinanciera permitieron periodos de gracia y prórrogas de 120 días a los deudores con ingresos afectados, y la Circular 022 de 2020 creó el Programa de Acompañamiento a Deudores (PAD), prorrogado hasta el 30-jun-2021: a sep-2020 se habían redefinido 9,8 billones de pesos para 695.768 deudores (no son deudores únicos), con 33 entidades que representan 88 % de la cartera del sistema. Eso es una regla de M1: el alivio λ^al (fracción del portafolio con alivio) baja la mora reportada y la provisión mientras dura y devuelve la mora al terminar; χ^al es la fracción de esos deudores que de otro modo estarían en mora (sin evidencia, de 0 a 1). La caída del ingreso y el desempleo de 15,9 % de 2020 entran por M2 y se leen con un año de rezago. El costo fiscal de los alivios y de las garantías (Programa Especial de Garantías, FNG) no está en el catálogo y queda como exploración sin cifra. La prueba de este cruce es que el motor no produce crisis (𝓑 = 0) con el choque de producto más grande de la bóveda.",
+    "forma_funcional": "m^rep_{i,t} = m_{i,t}·(1 − χ^al·λ^al_{i,t}) (M11.10); alivios Γ^al_t en el costo del rescate (M11.15)",
+    "parametros": [
+      {
+        "nombre": "χ^al: parte de los deudores con alivio que estarían en mora sin él",
+        "bajo": 0,
+        "central": null,
+        "alto": 1,
+        "unidad": "fracción",
+        "fuente": "Sin evidencia: cota contable (de ninguno a todos)",
+        "id_fuente": "nota:M11",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Sin evidencia: cota contable (de cero al techo: la definición del término fija el signo y la contabilidad el techo, M0.6 del 8-dic)"
+      },
+      {
+        "nombre": "Créditos redefinidos en el Programa de Acompañamiento a Deudores, a sep-2020",
+        "bajo": null,
+        "central": 9.8,
+        "alto": null,
+        "unidad": "billones de pesos",
+        "fuente": "Superfinanciera, informe a 16-sep-2020 (33 entidades con 88 % de la cartera; 695.768 deudores no únicos)",
+        "id_fuente": "nota:M11",
+        "peldaño": 1,
+        "rol": "entrada"
+      }
+    ],
+    "rezago": "Mismo año de la medida (2020-2021); la mora se normaliza en 2021-2023.",
+    "eventos_validacion": [
+      "san-covid-19-2020-2022"
+    ],
+    "eventos_calibracion": [],
+    "eventos_anclaje": [],
+    "solidez": "media",
+    "clase": "exógeno",
+    "clase_detalle": "exógeno (la pandemia); propio (las medidas)",
+    "modulos": [
+      "M11"
+    ],
+    "corte_calibracion": 2005,
+    "pendiente": "Costo fiscal de los alivios y de las garantías del FNG (no está en el catálogo) y la fracción χ^al con la mora de las entidades sin alivio.",
+    "notas": "Cruce nuevo del 8-dic (M11). Contexto que no lo prueba: tec-ingreso-solidario-2020. El choque de ingreso y empleo de la pandemia es de M2 (sanitario.economia). Sobre el PAD solo hay un informe de la Superfinanciera de sep-2020."
+  },
+  {
+    "id": "migratorio.financiero",
+    "choque": "migratorio",
+    "motor": "financiero",
+    "canal": "Los migrantes llegaron con un acceso mucho menor al sistema que los adultos del país (cerca de 27 % con producto, frente a 94,6 % en 2023; 24 % de los que migraron perdió todos sus productos: fuentes secundarias) y la regularización les abre las cuentas: la Superfinanciera reconoció el PEP como identificación suficiente (el RAMV y el PEP de 2018) y el Estatuto Temporal de Protección (ETPV, 2021-2023) quitó la traba de la identificación. β_reg no tiene medición propia (de 0 a 1, cota contable) y los eventos de regularización validan solo la dirección. Las remesas que reciben los hogares colombianos aumentan los depósitos: sin cifra en el catálogo, exploración. El éxodo mismo fija el stock de migrantes entre los adultos (M1) y no valida este canal.",
+    "forma_funcional": "a^V_t = a^V_{t−1} + g_a·a^V_{t−1}·(1 − a^V_{t−1}) + β_reg·(1 − a^V_{t−1})·ΔReg_t;  a^tot_t = (1 − μ^V_t)·a_t + μ^V_t·a^V_t (M11.19)",
+    "parametros": [
+      {
+        "nombre": "β_reg: probabilidad de que un migrante sin cuenta abra una al regularizarse",
+        "bajo": 0,
+        "central": null,
+        "alto": 1,
+        "unidad": "fracción",
+        "fuente": "Sin evidencia: cota contable (de ninguno a todos los regularizados)",
+        "id_fuente": "nota:M11",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Sin evidencia: cota contable (de cero al techo: la definición del término fija el signo y la contabilidad el techo, M0.6 del 8-dic)"
+      },
+      {
+        "nombre": "a^V: migrantes con algún producto financiero",
+        "bajo": null,
+        "central": 0.27,
+        "alto": null,
+        "unidad": "fracción",
+        "fuente": "Asobancaria vía Portafolio (sin fecha; fuente secundaria: de cerca de 3 millones, unos 800.000 con producto)",
+        "id_fuente": "nota:M11",
+        "peldaño": 1,
+        "rol": "entrada",
+        "nota": "Fuente secundaria y sin fecha: orden de magnitud, no calibración."
+      }
+    ],
+    "rezago": "Mismo año de la regularización; el acceso crece en los dos años siguientes.",
+    "eventos_validacion": [
+      "mig-etpv-2021-2023",
+      "mig-ramv-pep-2018"
+    ],
+    "eventos_calibracion": [],
+    "eventos_anclaje": [
+      "mig-exodo-venezolano-2015-2024"
+    ],
+    "solidez": "baja",
+    "clase": "exógeno",
+    "clase_detalle": null,
+    "modulos": [
+      "M11"
+    ],
+    "corte_calibracion": 2005,
+    "pendiente": "Bancarización de los migrantes por año (Superfinanciera y Banca de las Oportunidades, por nacionalidad) y el efecto de las remesas en los depósitos.",
+    "notas": "Cruce nuevo del 8-dic (M11). Contexto que no lo prueba: mig-emigracion-colombiana-1990-2019. Los eventos de regularización validan solo la dirección: β_reg no tiene medición propia."
+  },
+  {
+    "id": "economico_externo.financiero",
+    "choque": "economico_externo",
+    "motor": "financiero",
+    "canal": "La subida de la tasa de la Reserva Federal (de 11 % en 1979 a 20 % en 1981) y la moratoria de México de 1982 cerraron el crédito externo y llegaron a un sistema con poco capital, pocas provisiones y regulación débil: FOGAFIN describe la crisis colombiana de 1982 como la unión de ese choque, la caída del café (60 % de las exportaciones), los «autopréstamos» de algunos conglomerados y la contracción de la liquidez. El auge de capitales de 1991-1994 y su reversión después de Asia y Rusia (1997-1998) mueven el endeudamiento externo privado y con él el crédito (Villar, Salamanca y Murcia 2005): es el canal de M11.6 y M11.7. La crisis global de 2008-2009 es la prueba negativa: el crecimiento cayó de 6,7 % a 1,1 % y el Reporte de Estabilidad Financiera concluyó que el impacto sobre el sistema fue moderado; a dic-2009 la solvencia era 14,9 % y la mora 4,6 %, y el motor no debe dar rescates (𝓑 = 0). Los términos de intercambio mueven el fondeo (ε_T) y, por el ingreso (M2), la mora. Los cuatro enlaces M1 → M11 de este cruce pasan con σ = 0 en A1: son datos externos y la variación de su efecto entre episodios ya está en el ancho del banco (M0.5 y M0.6).",
+    "forma_funcional": "Δln e^ext_t = −ε_r·Δr*_t − ε_G·G_t − ε_sp·Δsp_t/100 + ε_T·Δln TOT_t (M11.6); θ_F·(r*_t − r̄*) en la tasa neutral (M11.1); Δℓ_t en el crédito (M11.7)",
+    "parametros": [
+      {
+        "nombre": "ε_G: efecto de la crisis global en el fondeo externo",
+        "bajo": 0,
+        "central": null,
+        "alto": 1,
+        "unidad": "log por régimen",
+        "fuente": "Sin evidencia: cota contable (la salida no pasa de todo el saldo)",
+        "id_fuente": "nota:M11",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Sin evidencia: cota contable (de cero al techo: la definición del término fija el signo y la contabilidad el techo, M0.6 del 8-dic)"
+      },
+      {
+        "nombre": "ε_r: efecto de un punto más en la tasa de la Reserva Federal en el fondeo externo",
+        "bajo": 0,
+        "central": null,
+        "alto": 0.2,
+        "unidad": "log por punto",
+        "fuente": "Sin evidencia: cota contable (una subida de 5 puntos no saca más que todo el saldo)",
+        "id_fuente": "nota:M11",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Sin evidencia: cota contable (de cero al techo: la definición del término fija el signo y la contabilidad el techo, M0.6 del 8-dic)"
+      },
+      {
+        "nombre": "ε_sp: efecto de 100 pb más de spread soberano en el fondeo externo",
+        "bajo": 0,
+        "central": null,
+        "alto": 0.2,
+        "unidad": "log por punto",
+        "fuente": "Sin evidencia: cota contable (idem)",
+        "id_fuente": "nota:M11",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Sin evidencia: cota contable (de cero al techo: la definición del término fija el signo y la contabilidad el techo, M0.6 del 8-dic)"
+      },
+      {
+        "nombre": "ε_T: efecto de los términos de intercambio en el fondeo externo",
+        "bajo": 0,
+        "central": null,
+        "alto": 1,
+        "unidad": "log por log",
+        "fuente": "Sin evidencia: cota contable (elasticidad hasta 1)",
+        "id_fuente": "nota:M11",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Sin evidencia: cota contable (de cero al techo: la definición del término fija el signo y la contabilidad el techo, M0.6 del 8-dic)"
+      },
+      {
+        "nombre": "θ_F: traspaso de la tasa de la Reserva Federal a la tasa neutral doméstica",
+        "bajo": 0,
+        "central": null,
+        "alto": 1,
+        "unidad": "puntos por punto",
+        "fuente": "Sin evidencia: cota de traspaso completo (Uribe y Yue 2006 dan solo una cuota de varianza, de 20 %, de otros países)",
+        "id_fuente": "h7-uribe-yue-2006-country-spreads",
+        "peldaño": 5,
+        "rol": "supuesto",
+        "nota": "Sin evidencia: cota contable (de cero al techo: la definición del término fija el signo y la contabilidad el techo, M0.6 del 8-dic)"
+      },
+      {
+        "nombre": "Solvencia de los establecimientos de crédito a dic-2009 (mora de 4,6 %)",
+        "bajo": null,
+        "central": 0.149,
+        "alto": null,
+        "unidad": "fracción",
+        "fuente": "Banco de la República, Reporte de Estabilidad Financiera de marzo de 2010 (aumentó 30 pb en el semestre; mora de 4,6 % a dic-2009 y de 5,3 % a jun-2009)",
+        "id_fuente": "banrep-ref-2010-03",
+        "peldaño": 1,
+        "rol": "validacion",
+        "nota": "Es la prueba negativa de 2008-2009: el motor no debe producir crisis bancaria."
+      }
+    ],
+    "rezago": "Mismo año en el fondeo externo y en la tasa neutral; el crédito responde con un año de rezago (coeficiente de Δe^ext_{t−1} de 0,64 frente a 0,06 del mismo año).",
+    "eventos_validacion": [
+      "eco-crisis-financiera-global-2008-2009",
+      "eco-caida-petroleo-2014-2016",
+      "eco-inflacion-tasas-globales-2022-2023"
+    ],
+    "eventos_calibracion": [],
+    "eventos_anclaje": [
+      "eco-contagio-1998-1999",
+      "eco-crisis-deuda-1982",
+      "eco-entrada-capitales-1991-1994",
+      "eco-tasas-ee-uu-recesion-1979-1983"
+    ],
+    "solidez": "media",
+    "clase": "exógeno",
+    "clase_detalle": "exógeno (tasa de la Fed, crisis global, términos de intercambio); semiendógeno (EMBI)",
+    "modulos": [
+      "M11"
+    ],
+    "corte_calibracion": 2005,
+    "pendiente": "Elasticidades del fondeo externo de la banca a la tasa de la Fed, al spread y a los términos de intercambio con los balances por entidad (Superfinanciera); la serie de endeudamiento externo privado.",
+    "notas": "Cruce nuevo del 8-dic (M11). Contexto que no lo prueba: eco-bonanza-cafetera-1975-1977, eco-fin-bonanza-cafetera-1978-1982, eco-desaceleracion-global-2011-2012 y eco-apreciacion-peso-2025. Una sola incertidumbre por efecto: las flechas de M1 hacia M11 llevan σ = 0 en A1 (datos externos, `datos/acople_aleatorio.json`)."
   }
 ]
