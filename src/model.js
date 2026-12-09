@@ -4,6 +4,7 @@ import { REGIONS, SECTORS, SECTOR_KEYS, TAX_KEYS, SPEND_KEYS, DEFAULT_POLICY, NE
 import { makeRng } from './rng.js';
 import { solveCournot } from './cournot.js';
 import * as Debt from './debt.js';
+import { parametrosDelMundo, anclasDelMundo, regionAnclada, subsistenciaPara } from './anclas.js';
 
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const sigmoid = (x) => 1 / (1 + Math.exp(-x));
@@ -11,7 +12,7 @@ const sum = (a) => a.reduce((x, y) => x + y, 0);
 
 export const regionFactor = (r, sens = 1) => (r.infra ** -P.phiInfra * r.hc ** -P.phiHc * r.sec ** -P.phiSec * r.health ** -P.phiHealth) ** sens;
 export const marketWage = (r) => Math.sqrt(r.hc);
-const growthFactor = (w) => (1 + P.gM) ** w.t;
+const growthFactor = (w) => (1 + w.par.gM) ** w.t;
 
 // Dónde nacen las empresas de cada sector (peso por región).
 const LOCATION = {
@@ -98,20 +99,25 @@ function relocationProb(w, f) {
 
 // ---------------------------------------------------------------- creación y calibración
 
-export function createWorld({ seed = 1, policy = {} } = {}) {
+// `anclas` arranca el motor en un año real y `parametros` le da un juego de parámetros aparte (src/anclas.js).
+// INV: sin ninguno de los dos, w.par trae los valores de config.js, w.ancla es null y el mundo es el de siempre.
+// INV: ni las anclas ni los parámetros consumen sorteos de w.rng.
+export function createWorld({ seed = 1, policy = {}, anclas, parametros } = {}) {
   const rng = makeRng(seed);
-  const piT = P.inflTargetA / 4;
+  const par = parametrosDelMundo(parametros), a = anclasDelMundo(anclas);
+  const infA = a?.inflacion ?? P.inflTargetA, piT = infA / 4;
+  const petroleo0 = a?.indice_petroleo ?? 1;
   const w = {
-    seed, rng, t: 0, nextId: 1, nextLenderId: 1,
+    seed, rng, t: 0, nextId: 1, nextLenderId: 1, par, ancla: a,
     // El año base siempre se calibra con la política de referencia; la del jugador se aplica después.
     policy: { ...DEFAULT_POLICY },
-    regions: REGIONS.map((r, idx) => ({ ...r, idx, infra0: r.infra, hc0: r.hc, sec0: r.sec, health0: r.health, fire: 1, crimeBase: 1.3 - r.sec, crime: 1.3 - r.sec, sick: 0, d: 1, u: P.targetUnemployment, informality: 0, lf: r.pop, lfShare: r.pop, income: 1, income0: 1, rcap: 0.06, Mserv: 0, firms: 0 })),
+    regions: REGIONS.map((r) => regionAnclada(r, a)).map((r, idx) => ({ ...r, idx, infra0: r.infra, hc0: r.hc, sec0: r.sec, health0: r.health, fire: 1, crimeBase: 1.3 - r.sec, crime: 1.3 - r.sec, sick: 0, d: 1, u: P.targetUnemployment, informality: 0, lf: r.pop, lfShare: r.pop, income: 1, income0: 1, rcap: 0.06, Mserv: 0, firms: 0 })),
     firms: [], relocated: [], sectors: {}, markets: {},
     macro: {
-      cpi: 1, fx: 1, fxReal: 1, worldCpi: 1, commodityLog: 0, commodity: 1, prevCommodity: 1, rf: P.rf0,
-      inflQ: piT, inflA: P.inflTargetA, inflExpA: P.inflTargetA, inflHist: [piT, piT, piT, piT],
-      realWage: 1, approval: 0.45, gdpReal: 1, gdpTrendReal: 1, gdpHist: [], deficitGDP: 0.05,
-      policyVol: 0, taxShock: 0, creditCrunch: 0, fxShockNext: 0, lastDep: 0, prevSpread: 0.022, monetQ: 0,
+      cpi: 1, fx: 1, fxReal: 1, worldCpi: 1, commodityLog: Math.log(petroleo0), commodity: petroleo0, prevCommodity: petroleo0, rf: a?.tasa_mundial ?? par.rf0,
+      inflQ: piT, inflA: infA, inflExpA: infA, inflHist: [piT, piT, piT, piT],
+      realWage: 1, approval: a?.aprobacion ?? 0.45, gdpReal: 1, gdpTrendReal: 1, gdpHist: [], deficitGDP: a?.deficit_suavizado ?? 0.05,
+      policyVol: 0, taxShock: 0, creditCrunch: 0, fxShockNext: 0, lastDep: 0, prevSpread: a?.spread_previo ?? 0.022, monetQ: 0,
       lowStreak: 0, uNat: P.targetUnemployment, growthYoY: 0,
       strike: 0, strikeKind: null, grievance: 0,
     },
@@ -150,7 +156,7 @@ export function createWorld({ seed = 1, policy = {} } = {}) {
 
   // Calibración: precios, PIB, empleo y recaudo del año base
   w.exec = execSpending(w);
-  for (const r of w.regions) r.rcap = w.macro.rf + P.cap.spreadPass * 0.022 + P.cap.security * (1 - r.sec);
+  for (const r of w.regions) r.rcap = w.macro.rf + P.cap.spreadPass * w.macro.prevSpread + P.cap.security * (1 - r.sec);
   for (const f of w.firms) { f.e = chooseInformality(w, f, 0.08); f.c = firmCost(w, f); }
   for (const k of SECTOR_KEYS) w.calib.K0[k] = 10; // sin importaciones mientras se depura
   // Se descartan las empresas que no serían viables en el año base y se deja que la
@@ -179,12 +185,31 @@ export function createWorld({ seed = 1, policy = {} } = {}) {
   fl = accounting(w);
   w.macro.gdpReal = fl.gdpReal;
   w.macro.gdpHist = [fl.gdpReal, fl.gdpReal, fl.gdpReal, fl.gdpReal];
-  w.calib.laborScale = w.regions.map((r, i) => ((1 - r.u0 / (1 - P.subsistence)) * r.lf) / (fl.jobs[i] + fl.pubJobs[i]));
+  // Con informalidad de ancla, cada región despeja su fracción de subsistencia antes de calibrar el empleo.
+  if (a?.informalidad_por_region) {
+    w.regions.forEach((r, i) => {
+      const meta = a.informalidad_por_region[r.id];
+      if (meta !== undefined) r.subsistence = subsistenciaPara(r.u0, fl.jobs[i], fl.infJobs[i], fl.pubJobs[i], meta);
+    });
+  }
+  w.calib.laborScale = w.regions.map((r, i) => ((1 - r.u0 / (1 - (r.subsistence ?? P.subsistence))) * r.lf) / (fl.jobs[i] + fl.pubJobs[i]));
   w.calib.formal0 = 1 - fl.informality;  // informalidad dentro de las empresas
-  w.calib.otherRev = P.targetRevenue - fl.taxReal / fl.gdpReal;
+  // Recaudo de otras fuentes: el que lleva el recaudo a P.targetRevenue. Con balance primario de ancla, el recaudo meta es
+  // ese balance más el gasto primario del año base (en el año base el PIB es su tendencia), por dato y sin tocar P.
+  const ex = w.exec;
+  const gastoPrimario = ex.transfers + ex.infra + ex.education + ex.security + ex.health + ex.fire + ex.enforcement + ex.competition + P.inflexibleSpending;
+  const recaudoMeta = a?.balance_primario_pib !== undefined ? a.balance_primario_pib + gastoPrimario : P.targetRevenue;
+  w.calib.otherRev = recaudoMeta - fl.taxReal / fl.gdpReal;
+  w.calib.pb0 = recaudoMeta - gastoPrimario;  // balance primario del año base (fracción del PIB): lo lee el primer registro
   w.calib.display = P.displayGDP / (4 * fl.gdpReal);
   fl = accounting(w);
   updateRegions(w, fl, true);
+  // El desempleo nacional del primer registro es el ponderado de las regiones ancladas (sin ancla sigue siendo la meta de P).
+  if (a?.desempleo_por_region) w.macro.uNat = sum(w.regions.map((r) => r.u * r.lf)) / sum(w.regions.map((r) => r.lf));
+  if (a?.informalidad_por_region) {
+    const meta = a.informalidad_por_region;  // regiones cuya meta no se alcanzó (ver subsistenciaPara)
+    w.calib.informalidadFuera = w.regions.filter((r) => meta[r.id] !== undefined && Math.abs(r.informality - meta[r.id]) > 1e-6).map((r) => r.id);
+  }
   w.calib.informality0 = sum(w.regions.map((r) => r.informality * r.lf)) / sum(w.regions.map((r) => r.lf));
   w.macro.informality = w.calib.informality0;
   w.macro.poverty = P.poverty0;
@@ -275,7 +300,7 @@ function exogenous(w) {
   if (m.commodity / m.prevCommodity > 1.15) w.log('externo', `Bonanza: el precio del petróleo y los minerales sube ${Math.round((m.commodity / m.prevCommodity - 1) * 100)}%.`);
   if (m.commodity / m.prevCommodity < 0.87) w.log('externo', `Choque externo: el precio del petróleo y los minerales cae ${Math.round((1 - m.commodity / m.prevCommodity) * 100)}%.`);
   const rfPrev = m.rf;
-  m.rf = clamp(P.rf0 + 0.92 * (m.rf - P.rf0) + 0.0025 * rng.normal(), 0.005, 0.10);
+  m.rf = clamp(w.par.rf0 + 0.92 * (m.rf - w.par.rf0) + 0.0025 * rng.normal(), 0.005, 0.10);
   if (m.rf - rfPrev > 0.005) w.log('externo', 'La Reserva Federal sube tasas: el capital global se encarece.');
 }
 
@@ -515,7 +540,7 @@ function updateMacro(w, fl) {
   m.inflExpA = 0.7 * m.inflExpA + 0.3 * m.inflA;
   m.creditCrunch *= 0.85;
   m.gdpReal = fl.gdpReal;
-  m.gdpTrendReal = 0.7 * m.gdpTrendReal * (1 + P.gM) + 0.3 * fl.gdpReal;
+  m.gdpTrendReal = 0.7 * m.gdpTrendReal * (1 + w.par.gM) + 0.3 * fl.gdpReal;
   m.gdpHist.push(fl.gdpReal);
   if (m.gdpHist.length > 8) m.gdpHist.shift();
 }
@@ -528,15 +553,16 @@ function updateRegions(w, fl, calibrating = false) {
     // Quien no consigue empleo en una empresa o en el Estado: una parte se rebusca
     // (informalidad de subsistencia) y el resto queda desempleado.
     const jobs = (fl.jobs[i] + fl.pubJobs[i]) * w.calib.laborScale[i];
-    r.lf = r.lfShare * sum(w.regions.map((x) => x.pop)) * (1 + P.gLF) ** w.t;
+    r.lf = r.lfShare * sum(w.regions.map((x) => x.pop)) * (1 + w.par.gLF) ** w.t;
     const out = clamp(1 - jobs / r.lf, 0, 0.9);
-    r.u = clamp((1 - P.subsistence) * out, 0.02, 0.5);
+    const sub = r.subsistence ?? P.subsistence; // propia de la región solo con informalidad de ancla
+    r.u = clamp((1 - sub) * out, 0.02, 0.5);
     const firmJobs = fl.jobs[i] * w.calib.laborScale[i];
-    r.informality = (fl.infJobs[i] * w.calib.laborScale[i] + P.subsistence * out * r.lf) / Math.max(1e-9, firmJobs + P.subsistence * out * r.lf);
+    r.informality = (fl.infJobs[i] * w.calib.laborScale[i] + sub * out * r.lf) / Math.max(1e-9, firmJobs + sub * out * r.lf);
     r.income = income(r, i);
     if (calibrating) { r.income0 = r.income; r.yTrend = r.income; return; }
     // Demanda keynesiana transitoria: responde al ingreso frente a su tendencia, no al nivel.
-    r.yTrend = (1 - P.trendSpeed) * r.yTrend * (1 + P.gM) + P.trendSpeed * r.income;
+    r.yTrend = (1 - P.trendSpeed) * r.yTrend * (1 + w.par.gM) + P.trendSpeed * r.income;
     const ratio = 0.5 * (r.income / r.yTrend) + 0.5 * natRatio;
     r.d = clamp(0.8 * r.d + 0.2 * (1 + P.incomeElasticity * (ratio - 1)), 0.6, 1.4);
     // Los bienes públicos se acercan lentamente a lo que el gasto (y su reparto regional) puede sostener.
@@ -585,7 +611,7 @@ function firmDynamics(w) {
     const margin = f.sales > 0 ? f.profit / f.sales : 0;
     f.e += 0.5 * (chooseInformality(w, f, margin) - f.e);
     if (S.kind === 'commodity') f.cap *= 1 - P.depletion;
-    f.A *= Math.exp(P.growthHc * (r.hc - 0.85) + P.growthInfra * (r.infra - 0.8) + 0.006 * rng.normal());
+    f.A *= Math.exp(w.par.gA * P.growthHc * (r.hc - 0.85) + w.par.gA * P.growthInfra * (r.infra - 0.8) + 0.006 * rng.normal());
     if (f.lossStreak >= P.exitStreak || rng.next() < P.firmDeath) { sec.exits++; flow.exits++; continue; }
     // Incendios: sin bomberos suficientes, una empresa puede perderlo todo.
     if (rng.next() < Math.min(P.fireRisk.max, P.fireRisk.p0 / r.fire ** 2)) {
@@ -621,7 +647,7 @@ function entry(w) {
   const m = w.macro, pol = w.policy, rng = w.rng, g = growthFactor(w);
   for (const k of SECTOR_KEYS) {
     const S = SECTORS[k], sec = w.sectors[k];
-    const logA = w.calib.logA0[k] + P.frontierGrowth * w.t;
+    const logA = w.calib.logA0[k] + w.par.gA * P.frontierGrowth * w.t;
     const mult = 1 + 2 * pol.regulation + sec.barrier;
     const F = S.entryCost * sec.sTypical * g * mult;
     sec.entryBarrier = S.entryCost * mult;
@@ -765,6 +791,7 @@ function record(w, fl, initial = false) {
     spending: initial ? null : fl.spending / gdpN,
     interest: initial ? null : fl.interest / gdpN,
     deficit: initial ? null : fl.deficit / gdpN,
+    primaryBalance: initial ? w.calib.pb0 : (fl.revenue - fl.spending) / gdpN,
     monet: initial ? 0 : fl.monet / gdpN,
     approval: m.approval,
     firms: w.firms.length,
