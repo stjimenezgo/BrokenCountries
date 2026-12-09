@@ -20,17 +20,22 @@ export function totalDebt(w) {
   return marketValue(w) + d.multi * w.macro.fx + d.holdouts;
 }
 
+// Composición de la deuda: la del ancla (w.ancla.composicion_deuda) o la de config.js.
+const fxShare = (w) => w.ancla?.composicion_deuda?.fxShare ?? P.fxShare;
+
+// INV: sin anclas, todo `?? valor` de aquí abajo cae en el valor de siempre.
 export function initDebt(w) {
   const annual = annualGDPnom(w);
-  const total = P.initialDebtGDP * annual;
-  const multi = total * P.multiShare;
+  const a = w.ancla, tasas = a?.tasas_del_saldo;
+  const total = (a?.deuda_bruta_pib ?? P.initialDebtGDP) * annual;
+  const multi = total * (a?.composicion_deuda?.multiShare ?? P.multiShare);
   const mkt = total - multi;
   w.debt = {
-    dom: mkt * (1 - P.fxShare), fx: mkt * P.fxShare, multi,
-    iDom: 0.075, iFx: 0.055, iMulti: 0.045,
-    spread: 0.022, status: 'normal', defaultSince: null, offers: 0, lastOffer: null,
+    dom: mkt * (1 - fxShare(w)), fx: mkt * fxShare(w), multi,
+    iDom: tasas?.iDom ?? 0.075, iFx: tasas?.iFx ?? 0.055, iMulti: tasas?.iMulti ?? 0.045,
+    spread: a?.spread_previo ?? 0.022, status: 'normal', defaultSince: null, offers: 0, lastOffer: null,
     holdouts: 0, holdoutSince: null, reputation: 0, pledged: false,
-    rating: 'BB+', pConsensus: 0.013,
+    rating: a?.nota ?? 'BB+', pConsensus: 0.013,
     cushion: null, cushionDown: null, bridge: 0, bridgeQ: 0,
     vulture: { cost: 0, face: 0, paid: 0 },
   };
@@ -50,19 +55,29 @@ function addLender(w, type) {
   return L;
 }
 
+// Corrección del arranque del riesgo (z^anc, M9.26): fija el spread observado en el primer trimestre y decae 0,95 por
+// trimestre, como la reputación. INV: sin ancla (o con z_anc = 0) vale 0 y commonZ queda como era.
+function zAncla(w) {
+  const z = w.ancla?.z_anc;
+  return z ? z * 0.95 ** Math.max(0, w.t - 1) : 0;
+}
+
 // Componente común del riesgo percibido (logit de la probabilidad anual de default).
+// Los coeficientes son los de w.par (por defecto, los de P.risk, que eran los escritos aquí). El término de la tasa se
+// centra en la del ancla (o en rf0 sin ancla): cambiar la media de la tasa no mueve el nivel del riesgo en el arranque.
 export function commonZ(w) {
-  const m = w.macro, d = w.debt;
+  const m = w.macro, d = w.debt, c = w.par;
   const debtGDP = totalDebt(w) / annualGDPnom(w);
-  return -4.3
-    + 3.5 * (debtGDP - 0.6)
-    + 12 * (m.deficitGDP - 0.04)
-    + 6 * m.policyVol
-    + 3 * Math.max(0, 0.4 - m.approval)
-    - 0.8 * (m.commodity - 1)
-    + 8 * Math.max(0, m.inflA - 0.06)
-    + 10 * (m.rf - P.rf0)
+  return c.c0
+    + c.cb * (debtGDP - 0.6)
+    + c.cd * (m.deficitGDP - 0.04)
+    + c.cv * m.policyVol
+    + c.ca * Math.max(0, 0.4 - m.approval)
+    - c.cP * (m.commodity - 1)
+    + c.cPi * Math.max(0, m.inflA - 0.06)
+    + c.cr * (m.rf - (w.ancla?.tasa_mundial ?? c.rf0))
     + d.reputation
+    + zAncla(w)
     - (d.pledged ? 0.6 : 0);
 }
 
@@ -107,7 +122,7 @@ export function quote(w, netNeed) {
   if (d.status === 'default') {
     d.rating = 'D';
     d.cushion = d.cushionDown = null;
-    return { s: P.maxSpread, shortfall: Math.max(0, netNeed), z };
+    return { s: w.par.maxSpread, shortfall: Math.max(0, netNeed), z };
   }
   d.rating = ratingFromP(d.pConsensus);
   d.cushion = d.cushionDown = null;
@@ -120,7 +135,7 @@ export function quote(w, netNeed) {
   }
   const target = MV + netNeed;
   const demand = (s) => w.lenders.reduce((a, L) => a + desiredHolding(w, L, s, z), 0);
-  const cap = demand(P.maxSpread);
+  const cap = demand(w.par.maxSpread);
   // Colchón: cuánto de lo que hay que financiar compraría el mercado aunque pague el spread máximo.
   // Con una nota menos, los mandatos obligan a vender: ahí está el precipicio de las crisis de rollover.
   const down = RATINGS.findIndex(([, r]) => r === d.rating) + 1;
@@ -128,18 +143,18 @@ export function quote(w, netNeed) {
   if (down > 0 && down < RATINGS.length) {
     const r0 = d.rating;
     d.rating = RATINGS[down][1];
-    d.cushionDown = demand(P.maxSpread) / Math.max(1e-9, target);
+    d.cushionDown = demand(w.par.maxSpread) / Math.max(1e-9, target);
     d.rating = r0;
   } else d.cushionDown = d.cushion;
   if (cap >= target) {
-    let lo = 0, hi = P.maxSpread;
+    let lo = 0, hi = w.par.maxSpread;
     for (let it = 0; it < 40; it++) {
       const mid = 0.5 * (lo + hi);
       if (demand(mid) >= target) hi = mid; else lo = mid;
     }
     return { s: hi, shortfall: 0, z, rollover };
   }
-  return { s: P.maxSpread, shortfall: Math.max(0, target - Math.max(cap, Nold)), z, rollover };
+  return { s: w.par.maxSpread, shortfall: Math.max(0, target - Math.max(cap, Nold)), z, rollover };
 }
 
 // Paso 2: emitir la deuda y repartirla entre prestamistas.
@@ -150,10 +165,10 @@ export function issue(w, netNeed, q) {
   const mat = P.maturityQ;
   const F = q.rollover + (q.blocked ? Math.min(0, netNeed) : netNeed);
   const domOld = d.dom * (1 - 1 / mat), fxOld = d.fx * (1 - 1 / mat);
-  const iNewDom = m.rf + q.s + Math.max(0, m.inflExpA - P.inflTargetA) + 0.01;
+  const iNewDom = m.rf + q.s + Math.max(0, m.inflExpA - P.inflTargetA) + w.par.primaPesos;
   const iNewFx = m.rf + q.s;
   if (F >= 0) {
-    const domNew = F * (1 - P.fxShare), fxNew = (F * P.fxShare) / fx;
+    const domNew = F * (1 - fxShare(w)), fxNew = (F * fxShare(w)) / fx;
     d.iDom = (d.iDom * domOld + iNewDom * domNew) / Math.max(1e-9, domOld + domNew);
     d.iFx = (d.iFx * fxOld + iNewFx * fxNew) / Math.max(1e-9, fxOld + fxNew);
     d.dom = domOld + domNew;

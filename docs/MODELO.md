@@ -355,6 +355,78 @@ Momentos que **resultan** (no se imponen): informalidad ≈ 53%, márgenes de Le
 
 Lo que es **supuesto**: casi todo lo demás. Las elasticidades más influyentes son la respuesta de la informalidad al costo laboral ($\theta$), la sensibilidad del riesgo percibido a la deuda y al déficit, y la capacidad de los prestamistas.
 
+### 14.1 Arranque en un año real (anclas) y juego de parámetros
+
+`createWorld({ seed, policy, anclas, parametros })` puede arrancar el motor en un año real (2010, 2014 o 2026) en lugar del año base estilizado, y darle a ese mundo un juego de parámetros aparte. Las dos opciones son **por mundo**: se guardan en `w.ancla` y `w.par`, no tocan `P` ni `REGIONS`, y dos mundos con opciones distintas conviven en el mismo proceso. El código está en `src/anclas.js` (validación) y en los puntos de `createWorld`, `initDebt` y `commonZ` que cada campo toca.
+
+**Neutro.** Sin `anclas` ni `parametros` (o con `{}`) el mundo es el de siempre, al último decimal (`node tools/regresion.js`), y ninguna de las dos opciones consume sorteos de `w.rng`. Una clave desconocida, en cualquier nivel, lanza un error con su nombre: un error de dedo no pasa en silencio. Todos los campos son opcionales; el que falta queda en su valor neutro.
+
+**`anclas`.** Fracciones, no puntos porcentuales (0,386 = 38,6 %); el spread en fracción anual (0,0172 = 172 pb).
+
+| Campo | Unidad | Neutro | Qué hace |
+|---|---|---|---|
+| `anio` | año entero | — | Solo etiqueta (2010, 2014 o 2026). |
+| `deuda_bruta_pib` | fracción del PIB anual | 0,55 | Saldo inicial de la deuda (`initDebt`). |
+| `balance_primario_pib` | fracción del PIB (superávit > 0) | +0,65 % (el recaudo de `P.targetRevenue`) | El recaudo de otras fuentes (`w.calib.otherRev`) se despeja para que recaudo menos gasto primario del año base dé este balance; `P.targetRevenue` no se toca. |
+| `composicion_deuda` `{ fxShare, multiShare }` | fracción del mercado en dólares; fracción multilateral | 0,35; 0,12 | Composición inicial y de la deuda que se emite después. |
+| `tasas_del_saldo` `{ iDom, iFx, iMulti }` | anual | 0,075; 0,055; 0,045 | Tasas medias del saldo inicial. |
+| `spread_previo` | anual | 0,022 | `w.debt.spread`, `w.macro.prevSpread` y el costo de capital con que se calibra el año base. |
+| `z_anc` | logit | 0 | Término nuevo de `commonZ` (abajo). |
+| `nota` | escala del motor (`A-` … `CC`) | `BB+` | `w.debt.rating` inicial. |
+| `tasa_mundial` | anual | 0,04 | `w.macro.rf` inicial y centro del término de la tasa en `commonZ`. |
+| `inflacion` | anual | 0,03 | Inflación anual y esperada; la trimestral es la anual entre 4, como la meta. |
+| `deficit_suavizado` | fracción del PIB | 0,05 | `w.macro.deficitGDP`. |
+| `aprobacion` | fracción | 0,45 | `w.macro.approval`. |
+| `indice_petroleo` | índice (1 en el ancla) | 1 | `w.macro.commodity`. |
+| `desempleo_por_region` `{ id: u }` | fracción de la fuerza laboral | `u0` de `REGIONS` | Se fija antes de calibrar el empleo; el primer registro trae el desempleo nacional ponderado. |
+| `informalidad_por_region` `{ id: i }` | fracción del empleo | la que resulta (≈ 53 % nacional) | Cada región despeja su fracción de subsistencia (el 0,5 de la sección 7) para reproducirla. |
+| `seguridad_por_region` `{ id: S }` | índice (Andina = 1) | `sec` de `REGIONS` | Seguridad inicial `S_r0` (de M4); el crimen inicial queda en 1,3 − `S_r0`. |
+
+Los `id` de región son `caribe`, `antioquia`, `andina`, `santanderes`, `pacifico` y `llanos`; las regiones que no se nombran quedan como en el año base.
+
+- **Balance primario.** El primer registro (`w.hist[0].primaryBalance`, clave nueva) trae el dato. En el primer trimestre simulado el balance se mueve: el modelo neutro sube ≈ 0,1 puntos en ese trimestre (el mercado crece y el gasto sigue a la tendencia) y cada semilla trae sus choques (desviación ≈ 0,4 puntos, 0,6 en 2026). No se compensan por semilla a propósito: eso confundiría el ruido con la estructura.
+- **Informalidad.** Sale de las empresas que le tocaron a la región, así que en las pequeñas cambia mucho con la semilla. Si la meta no está al alcance, se usa el borde y la región queda anotada en `w.calib.informalidadFuera` (vacío si todas se alcanzaron).
+- **`z_anc`.** Es la corrección del arranque del riesgo (M9.26): se despeja por ancla, desde fuera, para que el spread medio del primer trimestre sea el EMBIG del año. Entra entero en el primer trimestre y cada trimestre vale 0,95 del anterior (el decaimiento de la reputación); 0 es neutro.
+- **Aún sin hacer.** El diseño pide más estado del ancla que viene de otros motores (infraestructura y capital humano por región de M3, aprobación con su propia ecuación de M5, el VIX, series observadas de tasa y petróleo en lugar del AR(1), la regla fiscal). Aquí no están. `P.targetUnemployment` (referencia de la pobreza y la aprobación) tampoco se mueve con el ancla.
+
+**`parametros`.** El juego aparte: números, uno por clave, con los valores de `config.js` por defecto. Se leen de `w.par`, no de `P`.
+
+| Clave | Qué es | Neutro |
+|---|---|---|
+| `gM`, `gLF` | Crecimiento trimestral del mercado (y de la tendencia del ingreso) y de la fuerza laboral | 0,0065; 0,0065 |
+| `gA` | Escala de la deriva de productividad (`frontierGrowth`, `growthHc`, `growthInfra`), como múltiplo de `config.js` | 1 (`P.gA`, nuevo) |
+| `maxSpread` | Tope del spread | 0,40 |
+| `rf0` | Media a la que vuelve la tasa mundial | 0,04 |
+| `primaPesos` | Prima de la deuda nueva en pesos sobre la tasa mundial más el spread | 0,01 (`P.domPremium`, nuevo) |
+| `c0`, `cb`, `cd`, `cv`, `ca`, `cP`, `cPi`, `cr` | Coeficientes de `commonZ` | −4,3; 3,5; 12; 6; 3; 0,8; 8; 10 (`P.risk`, nuevo) |
+
+El riesgo común de la sección 9.1 queda así, con las referencias de Steven fijas (deuda 0,6, déficit 0,04, aprobación 0,4, inflación 0,06):
+
+$$z_t = c_0 + c_b(b_t - 0.6) + c_d(\text{déf}_t - 0.04) + c_v\,\sigma^{pol}_t + c_a\max(0,\ 0.4 - \text{aprob}_t) - c_P(P^s_t - 1) + c_\pi\max(0,\ \pi_t - 0.06) + c_r(r^*_t - r^*_{0}) + \text{rep}_t + z^{anc}\,0.95^{\,t-1} - 0.6\cdot\mathbb 1[\text{pignorado}]$$
+
+donde $r^*_0$ es `tasa_mundial` si hay ancla y `rf0` si no (así cambiar `rf0` no mueve el nivel del riesgo en el arranque).
+
+**Ejemplo.** Arranque en 2014, con la deriva de crecimiento corregida:
+
+```js
+import { createWorld, step } from './src/model.js';
+
+const w = createWorld({
+  seed: 7,
+  anclas: {
+    anio: 2014, deuda_bruta_pib: 0.402, balance_primario_pib: -0.0018,
+    spread_previo: 0.0196, z_anc: 0.84, nota: 'BBB', tasa_mundial: 0.0164,
+    inflacion: 0.0366, aprobacion: 0.435,
+    desempleo_por_region: { caribe: 0.1005, antioquia: 0.0822, andina: 0.0868, santanderes: 0.0822, pacifico: 0.1188, llanos: 0.1096 },
+  },
+  parametros: { gM: 0.0075, gLF: 0.003, maxSpread: 0.12 },
+});
+for (let i = 0; i < 40; i++) step(w);
+console.log(w.hist[0].debtGDP, w.hist[0].u, w.hist.at(-1).debtGDP, w.outcome.default);
+```
+
+Se prueba con `node tools/anclas.js` (neutro idéntico, valores anclados, mutantes de cada coeficiente y de `z_anc`, claves desconocidas y mundos intercalados); sale con código 1 si algo falla. `node tools/regresion.js` sigue comparando el neutro con la huella del modelo original.
+
 ## 15. Resultados preliminares: tasa de países quebrados
 
 Son 200 partidas de 8 años por paquete, con los mismos choques para todos los paquetes. Las tasas cuentan si el evento ocurrió al menos una vez.
