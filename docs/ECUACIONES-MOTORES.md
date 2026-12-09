@@ -2,7 +2,7 @@
 
 > 5-dic-2026, puesto al día el 8-dic-2026 · Rama `contrafactuales-pnd` · Para Edwin. Responde «qué ecuaciones o artificios hacen funcionar a cada motor» y cómo reacciona cada uno a los choques externos: avances tecnológicos, influencias de terceros y movimientos que cambian lo que piensa la sociedad, además de los choques naturales, sanitarios, migratorios y económicos. Junta las doce especificaciones de `docs/motores/` (las once del 5-dic, cada una verificada por tres lentes y corregida, y M11, el motor financiero del 8-dic, que todavía no ha pasado esa verificación), el contrato entre motores, el rol de cada estudio y el conteo de parámetros libres. El 8-dic se aplicaron las decisiones de Edwin (`docs/DECISIONES-EDWIN.md`) y sus dos pedidos nuevos: el acople con peso aleatorio y la copia de conductas con modelos fractales (sección 10). Los datos completos están en `datos/ecuaciones_motores.json`, y la clasificación de las aristas en `datos/acople_aleatorio.json`. No cambia código: `src/` no se tocó.
 
-**En cifras (8-dic, con la revisión del 9-dic):** 12 motores, 370 ecuaciones y 958 parámetros, cada uno con su valor neutro, su rango, su fuente, su peldaño y su rol (el 5-dic eran 11 motores, 313 ecuaciones y 748 parámetros). El contrato tiene 164 variables compartidas, cada una con un solo dueño (32 son del 8-dic: las de M11, las de los operadores A1 y F1 a F3, las de la senda climática, la IA y las agendas, y tres que salieron de partir entradas mixtas); quedan 20 que alguien lee y nadie produce (17 del 5-dic y 3 nuevas). Con los dobles dueños hay 20 casos: 11 corregidos, 5 abiertos y el resto ya estaba bien; ningún lazo dentro del mismo año (el único que había quedó roto, y M11 se acomodó entre M4 y M2 sin crear otro). Las 106 aristas del contrato (92 del 5-dic y 14 de M11) quedaron clasificadas: 45 de conducta, que llevan el peso aleatorio, y 61 contables, que no. Libres declarados: 18 en la cadena anual y 5 en el juego aparte del zoom (23 en total); la regla de la sección 4.5 admite unos 16.
+**En cifras (8-dic, con la revisión y las respuestas del 9-dic):** 12 motores, 371 ecuaciones y 960 parámetros, cada uno con su valor neutro, su rango, su fuente, su peldaño y su rol (el 5-dic eran 11 motores, 313 ecuaciones y 748 parámetros). El contrato tiene 164 variables compartidas, cada una con un solo dueño (32 son del 8-dic: las de M11, las de los operadores A1 y F1 a F3, las de la senda climática, la IA y las agendas, y tres que salieron de partir entradas mixtas); quedan 20 que alguien lee y nadie produce (17 del 5-dic y 3 nuevas). Con los dobles dueños hay 20 casos: 11 corregidos, 5 abiertos y el resto ya estaba bien; ningún lazo dentro del mismo año (el único que había quedó roto, y M11 se acomodó entre M4 y M2 sin crear otro). Las 106 aristas del contrato (92 del 5-dic y 14 de M11) quedaron clasificadas: 55 de conducta, que llevan el peso aleatorio, y 51 contables, que no (tras la respuesta 18 de Edwin, 9-dic; el 8-dic eran 45 y 61). Libres declarados: 18 en la cadena anual y 5 en el juego aparte del zoom (23 en total); la regla de la sección 4.5 admite unos 16.
 
 ## 1. El conjunto en una página
 
@@ -1862,10 +1862,12 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 *Recomendación:* (b): da lo que usted pidió sin publicar un ranking de dónde conviene ser armado.
 
-### Parte B. Lo que queda para Edwin (21 preguntas, en orden de urgencia)
+### Parte B. Las 21 preguntas de la integración del 8-dic (respondidas por Edwin el 9-dic)
 
 **1. ¿Se piden ya los balances por entidad de la Superfinanciera y de FOGAFIN, a nombre de Edwin, para medir cómo se contagian las corridas?**
 
+
+*Respuesta de Edwin (9-dic):* **No.** No se piden los balances por entidad. El contagio entre entidades de M11 (F1 y F3) queda en exploración, sin cifra.
 *De:* M11, pregunta 2.
 
 *Ejemplo.* Hoy el motor financiero corre con el promedio de cada tipo de entidad y deja el contagio entre entidades en un intervalo «sin evidencia» (el exponente de la red y el de las cascadas no se han medido en Colombia). Con los balances mensuales por entidad de 1995 a hoy y la lista de liquidaciones se estiman los dos y se prueba si el contagio explica mejor que el promedio las 28 quiebras de 82 entidades de 1998-2001 y los seis bancos que perdieron más de la mitad de sus depósitos en 1998. Como los pedidos de la decisión 1, este va a su nombre.
@@ -1878,6 +1880,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **2. ¿Aprueba la lista corta de 14 medidas para comparar en Q7?**
 
+
+*Respuesta de Edwin (9-dic):* **Sí.** La lista corta de 14 medidas queda aprobada para Q7.
 *De:* docs/PROPUESTAS-PARA-EDWIN.md, pregunta 1.
 
 *Ejemplo.* Quedan fuera de los órdenes la reforma pensional, la laboral, la tributaria, la de salud, la de tierras y la descentralización, porque ninguna tiene un estudio de su efecto: aparecen en la tabla con costo e intervalo y con el estudio que haría falta. Entran cinco medidas que no estaban en la propuesta de 23 (MED-02, 25, 30, 31 y 36); MED-31 solo como control de violencia, sin puesto.
@@ -1890,6 +1894,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **3. ¿Se parten MED-24 (salud) y MED-34 (seguridad urbana) en dos filas cada una?**
 
+
+*Respuesta de Edwin (9-dic):* **Sí.** MED-24 pasa a MED-24a (atención primaria) y MED-24b (aseguramiento); MED-34 pasa a MED-34a (urbanismo social y veda de armas) y MED-34b (patrullaje focalizado con servicios).
 *De:* docs/PROPUESTAS-PARA-EDWIN.md, pregunta 2.
 
 *Ejemplo.* MED-34 junta el urbanismo social con veda de armas (efecto medido y local) y el patrullaje focalizado (sin efecto agregado y con desplazamiento). Sin partirla, la fila entera parece tan sólida como su mitad mejor.
@@ -1901,6 +1907,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **4. ¿Qué hacemos con las medidas financieras, de las que solo el techo de las tasas de interés tiene varios estudios colombianos y todos de resumen?**
 
+
+*Respuesta de Edwin (9-dic):* **Como se recomendó.** FIN-02 (techo de las tasas) entra a la lista corta, y a los órdenes solo cuando M11 pase su bóveda; FIN-03 a FIN-05 quedan como candidatas.
 *De:* docs/PROPUESTAS-PARA-EDWIN.md, pregunta 3.
 
 *Ejemplo.* La evidencia dice que un techo que aprieta reduce el crédito formal (9 % menos entre septiembre de 2023 y noviembre de 2024, según un informe), pero no mide cuánto sube o baja la inversión.
@@ -1913,6 +1921,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **5. Las medidas sin costo conocido (MED-15, MED-18 y MED-30), ¿entran a la lista corta o esperan el dato?**
 
+
+*Respuesta de Edwin (9-dic):* **Sí.** MED-15, MED-18 y MED-30 entran con su costo como intervalo de cero al techo, marcado; no pueden salir robustas hasta tener el dato.
 *De:* docs/PROPUESTAS-PARA-EDWIN.md, pregunta 4.
 
 *Ejemplo.* La capacidad local tiene el mejor estudio colombiano de territorio, pero no se conoce cuánto cuesta cada agencia. Con el costo en blanco, la prueba de estrés no puede decir si sube el default.
@@ -1924,6 +1934,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **6. ¿La IA generativa arranca de cero en 2024 o del uso que ya mide el DANE?**
 
+
+*Respuesta de Edwin (9-dic):* **Desde cero.** La adopción de la IA generativa arranca de cero en 2024 (M1.38).
 *De:* M1, pregunta 2 y docs/PROPUESTAS-PARA-EDWIN.md (tecnologías, pregunta 2).
 
 *Ejemplo.* El DANE midió en 2024 que el 18,0 % de los usuarios de internet de 5 años y más usó herramientas de IA (20,4 % en cabeceras y 8,1 % en el rural), pero eso es de personas y de cualquier herramienta, no de empleos expuestos. Con los ocho pares (p, q) de Colombia, arrancando de 0 la adopción en los empleos expuestos va de 1,5 % a 9 % en 2030 y de 37 % a 96 % en 2040; arrancando de 0,18, de 50 % a 93 % en 2030 y de 92 % a 100 % en 2040. El resultado de M2 sobre empleo cambia por un factor de varios según la elección.
@@ -1936,6 +1948,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **7. ¿Aprueba la cartera de cinco tecnologías para 2027-2040, con la IA generativa como eje?**
 
+
+*Respuesta de Edwin (9-dic):* **Sí.** Las cinco tecnologías de M1.38, con la IA como eje, quedan aprobadas.
 *De:* docs/PROPUESTAS-PARA-EDWIN.md (tecnologías, pregunta 1).
 
 *Ejemplo.* Los pagos inmediatos (Bre-B) ya existen y tienen cifras de uso; el internet satelital apenas empieza y no tiene una sola cifra de suscriptores. Las dos entran con el mismo trato: adopción sin medir y efectos como intervalo «sin evidencia». Las cinco: IA generativa, pagos inmediatos, internet satelital, gobierno e identidad digital, y biotecnología y variedades adaptadas.
@@ -1948,6 +1962,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **8. ¿Cómo leemos el horizonte del aumento de +8 % a +39 % en la pérdida esperada por el clima?**
 
+
+*Respuesta de Edwin (9-dic):* **Como se recomendó.** El aumento de +8 % a +39 % de la pérdida se lee a 2050 en línea recta (principal) y a 2040 como banda alta (M1.37).
 *De:* M1, pregunta 1.
 
 *Ejemplo.* La nota del Banco Mundial no dice a qué año se refiere; la estrategia que la origina (E2050) y el CCDR de 2023 miran a 2050. Si es a 2050 y el aumento crece en línea recta desde 2026, la pérdida esperada de 2040 es 5 % a 23 % mayor (central, 14 %); si todo el aumento ya cayera en 2040, sería 8 % a 39 % mayor. En el ejemplo de los desastres grandes de 2027-2040, el daño directo acumulado esperado pasa de 1,61 % del PIB (sin clima) a 1,64 % (bajo), 1,73 % (central) o 2,05 % (alto).
@@ -1960,6 +1976,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **9. ¿Aprueba esta lista de ocho agendas, cada una con su contraagenda, y la forma de nombrarlas?**
 
+
+*Respuesta de Edwin (9-dic):* **Sí.** Las ocho agendas de M7.31 quedan aprobadas, con la 7 (migrantes) y la 8 (autonomía) en exploración.
 *De:* M7, pregunta 1 y docs/PROPUESTAS-PARA-EDWIN.md (agendas, pregunta 1).
 
 *Ejemplo.* La agenda 3 junta los derechos de las mujeres y la decisión reproductiva, y su contraagenda dice «mantener los papeles de género tradicionales y restringir el aborto». La 5 y la 7 no traen una segunda serie para su contraagenda: esa contraagenda es la tolerancia a saltarse la ley (J) y el rechazo a los migrantes (A^mig), que M7 ya mide; la 8 (autonomía territorial y étnica) solo tiene resultados de consultas populares, no una encuesta de actitudes. Las series de las agendas 1, 2, 4 y 6 están en parte «por verificar» en las rondas de LAPOP y WVS.
@@ -1972,6 +1990,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **10. Cuando las fuentes dan costos distintos de una crisis, ¿cuál cifra se muestra primero: la neta de FOGAFIN o un rango entre todas?**
 
+
+*Respuesta de Edwin (9-dic):* **Sí.** Va primero la cifra neta de FOGAFIN; las otras, como variantes marcadas.
 *De:* M11, pregunta 3.
 
 *Ejemplo.* Para 1998-2008, FOGAFIN (2009) reconstruyó 15,4 % del PIB de 1999 desembolsado, 11,3 % recuperado y 4,1 % neto; Junguito habla de cerca de 6 %; Carranza y Estrada, de más de 10 %. Para 1982, 5,0 % o 13,2 % según la edición de Laeven y Valencia. Una sola cifra puede parecer más precisa de lo que es; un rango sin explicar puede confundir. El informe de FOGAFIN es oficial (regla de «informe oficial» de la decisión D11) y dice cómo calculó cada número.
@@ -1984,6 +2004,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **11. ¿Cómo entra M11 a M2: con un solo índice de crédito, o con ese índice y el costo fiscal de un rescate financiero?**
 
+
+*Respuesta de Edwin (9-dic):* **Los dos.** M11 entra a M2 con el crédito (puentes M11.17 y M11.18) y con el costo neto de los rescates (a^resc en M2.20).
 *De:* M2, pregunta 1 (con el contrato de M11).
 
 *Ejemplo.* Hoy la identidad de la deuda (M2.20) deja un ajuste de flujos de +1,5 puntos del PIB al año en 1976-2005 (44 puntos acumulados, frente a 31,6 de aumento de la deuda), en buena parte por la crisis de 1999, y esa parte la absorbe la cuña. Un índice de crédito mueve la inversión y la productividad, pero no explica que una crisis de bancos le cueste plata al Estado: eso es contabilidad (σ = 0 en A1), no conducta.
@@ -1996,6 +2018,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **12. Para el contrafactual de la crisis de 1999, ¿corremos «el UPAC atado al IPC desde 1994» (una regla distinta) o también «la Corte no hubiera fallado» (otra conducta de la Corte)?**
 
+
+*Respuesta de Edwin (9-dic):* **Ambas.** El contrafactual de 1999 se corre en dos variantes: (a) el UPAC atado al IPC desde 1994 (regla); (b) además, sin la decisión de la Corte de 1999 sobre el sistema (evento apagado en M1, con M1.28 para lo semiendógeno).
 *De:* M11, pregunta 1.
 
 *Ejemplo.* La sentencia C-700 del 16 de septiembre de 1999 declaró inexequible el sistema UPAC y la Ley 546 de ese año mandó reliquidar cada préstamo con la UVR desde enero de 1993. La primera versión cambia solo la regla: con la corrección monetaria igual a la inflación desde 1994, los saldos no habrían crecido más que los precios y no habría reliquidación que pagar. La segunda versión supone que la Corte decide distinto: obliga al modelo a decir cómo habría fallado una corte, algo para lo que no hay datos, y toca la regla de neutralidad (los actores son funciones, no personas ni cortes con voluntad).
@@ -2008,6 +2032,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **13. ¿Cómo se llama el mapa público del índice armado?**
 
+
+*Respuesta de Edwin (9-dic):* **Sí.** El mapa se llama «Condiciones favorables al control armado».
 *De:* M4, pregunta 1.
 
 *Ejemplo.* «Favorabilidad de los armados» es lo que usted pidió, pero en un mapa por municipio puede leerse como «dónde le conviene a un armado» y marcar a sus habitantes.
@@ -2020,6 +2046,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **14. ¿Qué se muestra en el mapa municipal donde la calidad del índice es baja?**
 
+
+*Respuesta de Edwin (9-dic):* **Gris.** Donde la calidad del índice es baja, el municipio va en gris y «sin cifra».
 *De:* M4, pregunta 2.
 
 *Ejemplo.* De unos 1.100 municipios, algunos tienen casi todos sus componentes sin dato en 1993-2000 (la coca municipal parte de 2001) y su clase más probable no pasa de 50 %.
@@ -2032,6 +2060,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **15. Antes de publicar los mapas por municipio y los gobiernos de 2022-2026 y 2026-2030, ¿se mantiene la revisión jurídica y la de Steven que pedía la opción (a) de la arquitectura?**
 
+
+*Respuesta de Edwin (9-dic):* **No.** No se agrega la revisión jurídica ni la de Steven antes de publicar los mapas municipales y los gobiernos de 2022-2030. Sigue la regla de no afirmar delitos sin fallo o informe oficial.
 *De:* integración del 8-dic (decisiones D7 y D11 con la opción (a) de la arquitectura).
 
 *Ejemplo.* Usted decidió que todo es público y por municipio, pero el texto de D11 que usted vio traía la revisión jurídica y la de Steven antes de publicar como parte de la opción más cauta, y la decisión no dice si se conserva. La ficha T06 le pone «favorabilidad baja» a un gobierno de cuatro meses por 0,96 puntos de margen en la segunda vuelta; en una página, eso se lee como afirmación política con nombre.
@@ -2044,6 +2074,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **16. La prueba ciega de 2027-2028, ¿se registra por municipio o por subregión?**
 
+
+*Respuesta de Edwin (9-dic):* **Sí.** La prueba ciega de 2027-2028 se registra por subregión; por municipio, solo si E3 pasa su compuerta.
 *De:* integración del 8-dic (ARQUITECTURA-MOTOR.md §4.2, punto 6, frente a D7).
 
 *Ejemplo.* La arquitectura del 5-dic decía «nada se publica por municipio» y registraba la prospectiva por subregión; usted decidió mapas por municipio (D7). Registrar por municipio da más puntos de prueba y un mapa más fino, pero obliga a publicar con fecha y huella un índice por municipio antes de saber si el motor municipal pasa su compuerta.
@@ -2056,6 +2088,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **17. ¿Agregamos «La Niña extrema» a las pruebas de estrés con fecha?**
 
+
+*Respuesta de Edwin (9-dic):* **Sí.** «La Niña extrema» entra a las pruebas de estrés con fecha.
 *De:* M1, pregunta 3.
 
 *Ejemplo.* La Niña de 2010-2011 dejó daños y pérdidas por 11,2 billones de pesos, cerca de 2 % del PIB, la mayor de las pérdidas hidrometeorológicas que lista el Banco Mundial; como fue una temporada de lluvias y no un evento súbito, el generador de M1 (desastres súbitos de 250 muertos o más) no la produce y la senda climática no la alcanzaría: en los escenarios solo habría pérdidas de fondo de 0,10 a 0,18 % del PIB por año.
@@ -2068,6 +2102,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **18. ¿Los choques externos de M1 (precios, clima, pandemia, migración, ayuda) también llevan el peso aleatorio de A1, o solo la conducta de los motores?**
 
+
+*Respuesta de Edwin (9-dic):* **Sí, llevan peso.** Los choques externos de M1 también llevan A1 (10 flechas de M1 pasan a conducta). Lo que el receptor suma como plata, población o regla, lo que va al zoom y las lecturas de M10 siguen con σ = 0. El banco entrega en esos enlaces el intervalo de la media del efecto (M0.22).
 *De:* M10, pregunta 1.
 
 *Ejemplo.* Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,026 por cada log de términos de intercambio, con rango de 0 a 0,062 (Hernández 2013, vía M0). Una caída de 20 % resta 0,58 % del PIB. Con peso aleatorio de σ = 0,3, el mismo choque restaría de 0,34 % a 0,91 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.
@@ -2080,6 +2116,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **19. ¿El arrastre entra al semáforo de alianzas que se publica o solo a un mapa aparte «con y sin arrastre»?**
 
+
+*Respuesta de Edwin (9-dic):* **Aparte.** El arrastre de M8 va en un mapa aparte «con y sin arrastre», marcado; el semáforo publicado no lo incluye.
 *De:* M8, pregunta 1.
 
 *Ejemplo.* Hoy dos actores salen «aliados con frecuencia alta» según el ensamble sin arrastre. Con el arrastre prendido, alguna celda podría pasar de «media» a «alta» porque los aliados de sus aliados ya están con el otro; nadie ha medido cuánto pesa eso en Colombia. Con 19 entradas de partidos al gabinete en 2013-2025, la prueba no tiene potencia para decidirlo.
@@ -2092,6 +2130,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **20. ¿Adónde van los votos de quien se opone a una agenda?**
 
+
+*Respuesta de Edwin (9-dic):* **Al predominante que no gobierna.** Los adherentes de la contraagenda mueven el voto del partido o coalición con más curules que no está en el gobierno (M5.17, eficiencia e_opo).
 *De:* M5, pregunta 1.
 
 *Ejemplo.* Quien apoya la agenda de derechos de las mujeres puede votar por un partido nuevo (eso ya está, con la eficiencia de 0 a 0,33 del voto confesional), pero quien se opone podría votar por la continuidad, por la oposición o por un partido confesional, y ningún estudio colombiano lo dice: el voto cristiano de 2014 no predijo el No del plebiscito de 2016.
@@ -2104,6 +2144,8 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 
 **21. ¿Debe la tolerancia a saltarse la ley mover el cumplimiento también cuando los tipos de persona están apagados, que es la configuración base?**
 
+
+*Respuesta de Edwin (9-dic):* **Sí.** La tolerancia de M7 mueve el cumplimiento también con los tipos apagados (M6.28, β_J de cero al techo por definición).
 *De:* M6, pregunta nueva.
 
 *Ejemplo.* Con los tipos apagados M6 trata a todos como un solo tipo y la tolerancia no entra a ninguna decisión: aunque en un escenario la tolerancia a evadir impuestos suba de 26 % (Latinobarómetro 2023) a 35 %, el cumplimiento no se mueve. Con los tipos prendidos sí (M6.27), pero esa capa no tiene frecuencias de tipos medidas.
@@ -2198,7 +2240,7 @@ $$
 
 ### 10.6 Las aristas
 
-De las 106 aristas del contrato, 45 son de conducta y llevan A1 y 61 son contables (sección 5.6). La clasificación está en `datos/acople_aleatorio.json`, que dice de cada una el tipo, el rango de σ, φ y π, qué variables llevan A1 y por qué. Las 11 flechas de M1 quedan con σ = 0 mientras Edwin no responda la pregunta 18; hacia el zoom, A1 solo corre en el mapa de exploración.
+De las 106 aristas del contrato, 45 son de conducta y llevan A1 y 61 son contables (sección 5.6). La clasificación está en `datos/acople_aleatorio.json`, que dice de cada una el tipo, el rango de σ, φ y π, qué variables llevan A1 y por qué. Las flechas de choque de M1 llevan A1 desde la respuesta 18 de Edwin (9-dic); hacia el zoom, A1 solo corre en el mapa de exploración.
 
 ### 10.7 Qué cuesta y qué falta
 
@@ -2233,3 +2275,4 @@ Revisión hecha a mano sobre lo integrado el 8-dic, con estos resultados:
 - **Eventos.** `eco-crisis-bancaria-1998-2000` entró a `datos/choques_historicos.json`. Los otros tres que propuso M11 quedan pendientes de verificar (las fuentes no coinciden en lo que declaró la C-700; el atado a la DTF lo tumbó la C-383 de 1999).
 - **Datos de `tools/q14`.** Los extractos con licencia CC BY-SA 4.0 se quedan en el repositorio; los datos sellados de validación (2021-2024) quedan fuera por `.gitignore`.
 - **Comprobado por programa:** cada variable del contrato tiene un solo registro; ninguna lectura del mismo año va contra el orden del paso (las siete aparentes son el cierre y el registro del zoom); las 106 aristas coinciden entre los dos archivos; las 370 ecuaciones tienen su lugar en el paso; los motores embebidos coinciden con `datos/motores/`.
+- **Respuesta 18 de Edwin (9-dic): los choques externos de M1 también llevan A1.** Diez flechas de M1 pasan a conducta: el estado de cada choque (precios, tasas, términos de intercambio, clima, desastres, pandemia, migración, ayuda, certificación, tecnología, drones, eventos) llega con el peso aleatorio al término de respuesta del receptor. Siguen con σ = 0 lo que el receptor suma como plata, población o regla (reglas, calendario, contexto, producción, remesas, desembolsos y la ayuda que M3 contabiliza), lo que va al zoom y las lecturas de M10. Para no contar dos veces la dispersión, en esos enlaces el banco entrega el intervalo de la media del efecto (M0.22) y la variación año a año la pone ω; σ sigue en exploración hasta tener 10 episodios por clase. Cuentas nuevas: 55 aristas de conducta y 51 contables; 161 de 401 pares (arista, variable) llevan A1.

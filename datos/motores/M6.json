@@ -475,6 +475,15 @@
    "tipo": "regla",
    "peldano": 5,
    "etiqueta": "regla; peldaño 5, exploración; solo con los tipos prendidos"
+  },
+  {
+   "id": "M6.28",
+   "nombre": "La tolerancia en la configuración base (respuesta 21)",
+   "latex": "z^{\\text{base}}_{d,r,t}\\ \\mathrel{+}=\\ \\beta_J\\,\\Big(\\operatorname{logit}J^{\\text{rec}}_{t}-\\operatorname{logit}J^{\\text{base}}_{t}\\Big),\\qquad 0\\le\\beta_J\\le1,\\qquad \\beta_J=0\\ \\Longrightarrow\\ \\text{M6.1 de hoy}",
+   "explicacion": "Con los tipos apagados, que es la configuración base, M6 trata a todos como un solo tipo. Por la respuesta 21 de Edwin (9-dic), la tolerancia de M7 también entra ahí: el índice de incumplir del tipo único sube con la tolerancia que llega de M7 (con el peso de A1 de M6.26) frente a la de la corrida base de la misma semilla, así que en la historia el término vale 0 y solo actúa en contrafactuales y escenarios. β_J no tiene estudio. Va de cero al techo porque la definición fija el signo: por M6.21 los que no tienen freno moral no pueden pasar de la tolerancia, así que más tolerancia solo puede permitir más incumplimiento; el techo 1 es uno a uno en logit. Peldaño 5, sin evidencia: ensancha las bandas y no decide el orden de las medidas (regla 5.1). Con los tipos prendidos manda M6.27 y este término vale 0.",
+   "tipo": "regla",
+   "peldano": 5,
+   "etiqueta": "sin evidencia; solo con los tipos apagados"
   }
  ],
  "trampas": [
@@ -2007,6 +2016,19 @@
    "fuente": "El valor observado, o el latente, del año de referencia: 2012 para el cumplimiento, 2014 para la confianza, 2019 para normalizar la factura y el año de arranque en el zoom",
    "peldano": 1,
    "rol": "derivado"
+  },
+  {
+   "simbolo": "β_J",
+   "latex": "\\beta_J",
+   "que": "Efecto de la tolerancia de M7 en el índice de incumplir del tipo único (configuración base, M6.28)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 1,
+   "unidad": "logit del índice por logit de la tolerancia",
+   "fuente": "Sin estudio. De cero al techo por definición (M6.21): más tolerancia solo permite más incumplimiento; el techo es uno a uno en logit. Respuesta 21 de Edwin (9-dic)",
+   "peldano": 5,
+   "rol": "sin evidencia"
   }
  ],
  "interruptores": [
@@ -3368,6 +3390,9 @@
   ],
   "preguntas_para_edwin": [
    "Una pregunta nueva, la de la tolerancia (ver «Preguntas para Edwin» arriba): ¿debe mover el cumplimiento también con los tipos apagados? Recomendación (a): solo con los tipos prendidos (M6.27), exploración. La pregunta 8 (trampas) quedó decidida: mapa, sin cifras."
+  ],
+  "revision_9dic": [
+   "Respuesta 21 de Edwin: nueva M6.28, la tolerancia mueve el cumplimiento también con los tipos apagados (β_J de cero al techo por definición, sin estudio)."
   ]
  }
 }

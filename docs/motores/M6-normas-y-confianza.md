@@ -211,6 +211,12 @@ $$\begin{gathered}s^{A}_{t}=w_{V,r,t}+w_{A,r,t},\qquad s^{B}_{t}=w_{V,r,t}+w_{R,
 
 La decisión 13 de Edwin dice que la tolerancia mueve el cumplimiento. M6.21 ya trae las dos desigualdades que ata la tolerancia a los tipos ($w_{V}+w_{A}\le J\le w_{V}+w_{R}+w_{A}$) y en la historia solo las usa para acotar. En escenarios M6 lee $J_{t}$ de M7 (la misma serie EXC18, con el peso de A1 de M6.26) y, después de la imitación y la conversión de M6.17, mueve los tipos lo mínimo para cumplir las dos desigualdades: si los que no tienen freno moral ($V$ y $A$) pasan de la tolerancia, el exceso pasa a cumplidores; si $V$, $R$ y $A$ juntos quedan por debajo, se pasan cumplidores a $V$ y $A$ en proporción a lo que tienen (por igual si ambos son 0). Las dos violaciones no pueden darse a la vez ($s^{A}_{t}\le s^{B}_{t}$). **Alcance.** Solo cuando los tipos están prendidos (exploración, peldaño 5): con los tipos apagados, la configuración base, M6 trata a todos como un solo tipo y la tolerancia no entra a ninguna decisión; qué hacer entonces es la pregunta de la sección «Preguntas para Edwin». Con la tolerancia a la baja el cumplimiento sube y con la tolerancia al alza baja; la magnitud depende de las frecuencias de los tipos, que no están medidas. **Neutro.** Con los tipos apagados nada cambia; con los tipos prendidos y $J^{\text{rec}}_{t}=\mathrm{Tol}^{\text{obs}}_{t}$ en la historia, la proyección ya es parte de M6.21.
 
+**M6.28 · La tolerancia en la configuración base (respuesta 21)** (regla; peldaño 5, sin evidencia; solo con los tipos apagados)
+
+$$z^{\text{base}}_{d,r,t}\ \mathrel{+}=\ \beta_J\,\Big(\operatorname{logit}J^{\text{rec}}_{t}-\operatorname{logit}J^{\text{base}}_{t}\Big),\qquad 0\le\beta_J\le1,\qquad \beta_J=0\ \Longrightarrow\ \text{M6.1 de hoy}$$
+
+Con los tipos apagados, que es la configuración base, M6 trata a todos como un solo tipo. Por la respuesta 21 de Edwin (9-dic), la tolerancia de M7 también entra ahí: el índice de incumplir del tipo único sube con la tolerancia que llega de M7 (con el peso de A1 de M6.26) frente a la de la corrida base de la misma semilla, así que en la historia el término vale 0 y solo actúa en contrafactuales y escenarios. β_J no tiene estudio. Va de cero al techo porque la definición fija el signo: por M6.21 los que no tienen freno moral no pueden pasar de la tolerancia, así que más tolerancia solo puede permitir más incumplimiento; el techo 1 es uno a uno en logit. Peldaño 5, sin evidencia: ensancha las bandas y no decide el orden de las medidas (regla 5.1). Con los tipos prendidos manda M6.27 y este término vale 0.
+
 ### Equilibrios múltiples: cuándo habría trampas de baja confianza (revisado el 8-dic)
 
 Hay dos lazos que se refuerzan. Con el reproche de los pares, cuando más gente incumple, incumplir se vuelve más fácil. Con el intercambio fiscal, la evasión baja el recaudo, el recaudo baja el bien público, el bien público baja la legitimidad, y la legitimidad más baja sube la evasión. Si los lazos son fuertes aparece un segundo equilibrio, malo, del que no se sale solo. Cálculo propio con la evasión del IVA de 2019 (0,232), la reciprocidad medida ($\rho_{\mathrm{rec}}$ = 0,371) y la legitimidad recortada en [0, 1], repetido con tres referencias de $L$ (0,354, 0,45 y 0,517):
@@ -533,6 +539,7 @@ Rol: **libre** (se ajusta a los patrones de calibración), **anclado** (valor y 
 | $\pi^{\omega}_{e}$ | Probabilidad anual de que un enlace de conducta se corte (A1) | 0 | 0 | sin cifra | 0,3 | probabilidad por año | Sin evidencia: se estima por conteo de episodios sin efecto (con 0 en $n$, $\pi\le3/n$); rango de M10.A1 | 5 | rango de sensibilidad |
 | $\rho^{\omega}_{c}$ | Correlación entre los pesos de los enlaces que salen del mismo motor (factor común, A1) | no aplica con $\sigma_{e}=0$ | 0 | sin cifra | 0,5 | fracción de la varianza de $z$ | Sin evidencia: pide los residuos de varios enlaces del mismo emisor; rango de M10.A1 | 5 | rango de sensibilidad |
 | Valores «0» | Referencias: $\pi_{d,0}$, $c_{d,0}$, $q_{d,0}$, $\tau^{w}_{0}$, $\mathrm{DS}_{0}$, $A_{r,0}$, $U_{0}$, $\pi^{\text{inf}}_{0}$, $\mathrm{Gini}_{0}$, $A^{\text{idea}}_{0}$, $p^{\mathrm{aud}}_{0}$, $\mathrm{PD}_{0}$, $D_{r,0}$ | no aplica | sin cifra | sin cifra | sin cifra | la de cada variable | El valor observado, o el latente, del año de referencia: 2012 para el cumplimiento, 2014 para la confianza, 2019 para normalizar la factura y el año de arranque en el zoom | 1 | derivado |
+| $\beta_J$ | Efecto de la tolerancia de M7 en el índice de incumplir del tipo único (configuración base, M6.28) | 0 | 0 | — | 1 | logit del índice por logit de la tolerancia | Sin estudio. De cero al techo por definición (M6.21): más tolerancia solo permite más incumplimiento; el techo es uno a uno en logit. Respuesta 21 de Edwin (9-dic) | 5 | sin evidencia |
 
 Interruptores de los tipos (estructura, peldaño 5):
 
@@ -847,3 +854,7 @@ Cambios de contrato que hizo la integración de los motores (detalle en `docs/EC
 ### Preguntas para Edwin
 
 - Una pregunta nueva, la de la tolerancia (ver «Preguntas para Edwin» arriba): ¿debe mover el cumplimiento también con los tipos apagados? Recomendación (a): solo con los tipos prendidos (M6.27), exploración. La pregunta 8 (trampas) quedó decidida: mapa, sin cifras.
+
+### Revisión del 9-dic
+
+- **Respuesta 21 de Edwin.** Nueva M6.28: con los tipos apagados (configuración base) la tolerancia de M7 también mueve el índice de incumplir, con β_J de cero al techo por definición (sin estudio). Una ecuación y un parámetro más.

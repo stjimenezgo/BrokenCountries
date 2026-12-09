@@ -60,12 +60,12 @@
  },
  "conteo": {
   "aristas": 106,
-  "de_conducta": 45,
-  "contables": 61,
+  "de_conducta": 55,
+  "contables": 51,
   "pares_variable_arista": 401,
-  "pares_de_conducta": 82,
+  "pares_de_conducta": 161,
   "contables_por_subtipo": {
-   "m1": 112,
+   "m1": 33,
    "zoom": 34,
    "lectura": 56,
    "poblacion": 19,
@@ -78,6 +78,7 @@
    "config": 20
   },
   "aristas_de_conducta_por_emisor": {
+   "M1": 10,
    "M7": 7,
    "M5": 5,
    "M8": 2,
@@ -157,22 +158,38 @@
    "a": "M2",
    "cuando": "mismo año",
    "variable": "precios reales de las materias primas; precio interno del café; términos de intercambio TI y 18 más",
-   "tipo": "contable",
+   "tipo": "conducta",
    "sigma": {
     "neutro": 0,
     "rango": [
      0,
-     0
+     0.5
     ],
-    "fuente": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)",
-    "peldano": 1
+    "fuente": "Respuesta 18 de Edwin (9-dic): los choques externos también llevan A1. Para no contar dos veces la dispersión, en estos enlaces el banco (M0.22) entrega el intervalo de la MEDIA del efecto y la variación año a año la pone ω. Sin dispersión medida por clase (hacen falta 10 episodios), σ queda en exploración: 0 en las respuestas y su intervalo solo en el mapa de exploración, como los demás enlaces de conducta",
+    "peldano": 5
    },
-   "phi": null,
-   "pi": null,
-   "estado": "σ = 0 siempre",
-   "por_que": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»).",
-   "variables_con_a1": [],
-   "variables_sigma_cero": [
+   "phi": {
+    "neutro": null,
+    "nota_neutro": "no aplica con σ = 0",
+    "rango": [
+     0,
+     0.9
+    ],
+    "fuente": "Sin evidencia: cota dura 0 ≤ φ < 1 (estacionariedad); 0,9 es el tope de exploración. No se identifica con la dispersión entre episodios: pide la serie anual del efecto",
+    "peldano": 5
+   },
+   "pi": {
+    "neutro": 0,
+    "rango": [
+     0,
+     0.3
+    ],
+    "fuente": "Sin evidencia: cota 0 ≤ π < 1; 0,3 es el tope de exploración (el enlace que pasa pesa 1/(1 − π) = 1,43). Se estimaría con la fracción de episodios en que el efecto no aparece (con 0 de n, π ≤ 3/n)",
+    "peldano": 5
+   },
+   "estado": "exploración (sin evidencia)",
+   "por_que": "Lleva A1 en los estados de choque externo (respuesta 18 de Edwin, 9-dic): m1.precios, m1.cafe_interno, m1.ti, m1.tasas_ext, m1.crisis_global, m1.mercado_deuda_obs, m1.enso, m1.desastres, m1.pandemia, m1.migracion_nac, m1.venezuela, m1.tec_adopcion, m1.saltos. Pasan con σ = 0 (reglas, calendario, contexto, plata o lectura): m1.multilateral, m1.desembolsos, m1.reglas, m1.ier, m1.produccion, m1.remesas, m1.regularizacion, m1.decisiones.",
+   "variables_con_a1": [
     "m1.precios",
     "m1.cafe_interno",
     "m1.ti",
@@ -184,10 +201,12 @@
     "m1.pandemia",
     "m1.migracion_nac",
     "m1.venezuela",
+    "m1.tec_adopcion",
+    "m1.saltos"
+   ],
+   "variables_sigma_cero": [
     "m1.multilateral",
     "m1.desembolsos",
-    "m1.tec_adopcion",
-    "m1.saltos",
     "m1.reglas",
     "m1.ier",
     "m1.produccion",
@@ -200,89 +219,89 @@
      "id": "m1.precios",
      "variable": "Precios reales de las materias primas, ln P (café, petróleo, carbón, oro)",
      "corto": "precios reales de las materias primas",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.cafe_interno",
      "variable": "Precio interno del café",
      "corto": "precio interno del café",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.ti",
      "variable": "Términos de intercambio TI",
      "corto": "términos de intercambio TI",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.tasas_ext",
      "variable": "Tasa de la Reserva Federal, Tesoro a 5 y 10 años, inflación de EE. UU. y MUV",
      "corto": "tasa de la Reserva Federal",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.crisis_global",
      "variable": "Régimen de crisis global G",
      "corto": "régimen de crisis global G",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.mercado_deuda_obs",
      "variable": "EMBI (spread), calificaciones, VIX y tasas de los TES observados",
      "corto": "mercado de deuda observado",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.enso",
      "variable": "Fase, pico y categoría de El Niño y La Niña",
      "corto": "fase de El Niño y La Niña",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.desastres",
      "variable": "Desastres N, daño Δ y pérdidas de fondo",
      "corto": "desastres N",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.pandemia",
      "variable": "Pandemia Q, rigor de las medidas y tasa de ataque",
      "corto": "pandemia Q",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.migracion_nac",
      "variable": "Flujo y stock nacionales de migrantes venezolanos",
      "corto": "flujo y stock nacionales de migrantes venezolanos",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.venezuela",
      "variable": "Exportaciones al socio que se cierra X^V y cierre K",
      "corto": "exportaciones al socio que se cierra X^V y cierre K",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.multilateral",
@@ -304,17 +323,17 @@
      "id": "m1.tec_adopcion",
      "variable": "Adopción de las tecnologías de M1: U_{k,t} y U_{k,i,t} de la IA generativa, los pagos digitales e inmediatos (Bre-B), el internet satelital y el gobierno digital; variedades resistentes y adaptadas r_t y w_{k,t}; y, propuesta, la fintech de crédito F^fin",
      "corto": "adopción de las tecnologías de M1",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.saltos",
      "variable": "Avance de los saltos técnicos w_k y epidemia de roya",
      "corto": "avance de los saltos técnicos w_k y epidemia de roya",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.reglas",
@@ -364,7 +383,9 @@
      "subtipo": "m1",
      "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
     }
-   ]
+   ],
+   "clase": "M1→M2",
+   "factor_comun": "η_M1: comparte el sorteo común con los demás enlaces de choque que salen de M1"
   },
   {
    "n": 1,
@@ -372,24 +393,42 @@
    "a": "M3",
    "cuando": "año anterior",
    "variable": "precios reales de las materias primas; emergencias por municipio; ayuda de EE. UU. A y 2 más",
-   "tipo": "contable",
+   "tipo": "conducta",
    "sigma": {
     "neutro": 0,
     "rango": [
      0,
-     0
+     0.5
     ],
-    "fuente": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)",
-    "peldano": 1
+    "fuente": "Respuesta 18 de Edwin (9-dic): los choques externos también llevan A1. Para no contar dos veces la dispersión, en estos enlaces el banco (M0.22) entrega el intervalo de la MEDIA del efecto y la variación año a año la pone ω. Sin dispersión medida por clase (hacen falta 10 episodios), σ queda en exploración: 0 en las respuestas y su intervalo solo en el mapa de exploración, como los demás enlaces de conducta",
+    "peldano": 5
    },
-   "phi": null,
-   "pi": null,
-   "estado": "σ = 0 siempre",
-   "por_que": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»).",
-   "variables_con_a1": [],
-   "variables_sigma_cero": [
+   "phi": {
+    "neutro": null,
+    "nota_neutro": "no aplica con σ = 0",
+    "rango": [
+     0,
+     0.9
+    ],
+    "fuente": "Sin evidencia: cota dura 0 ≤ φ < 1 (estacionariedad); 0,9 es el tope de exploración. No se identifica con la dispersión entre episodios: pide la serie anual del efecto",
+    "peldano": 5
+   },
+   "pi": {
+    "neutro": 0,
+    "rango": [
+     0,
+     0.3
+    ],
+    "fuente": "Sin evidencia: cota 0 ≤ π < 1; 0,3 es el tope de exploración (el enlace que pasa pesa 1/(1 − π) = 1,43). Se estimaría con la fracción de episodios en que el efecto no aparece (con 0 de n, π ≤ 3/n)",
+    "peldano": 5
+   },
+   "estado": "exploración (sin evidencia)",
+   "por_que": "Lleva A1 en los estados de choque externo (respuesta 18 de Edwin, 9-dic): m1.precios, m1.emergencias_mun. Pasan con σ = 0 (reglas, calendario, contexto, plata o lectura): m1.ayuda, m1.aod, m1.produccion.",
+   "variables_con_a1": [
     "m1.precios",
-    "m1.emergencias_mun",
+    "m1.emergencias_mun"
+   ],
+   "variables_sigma_cero": [
     "m1.ayuda",
     "m1.aod",
     "m1.produccion"
@@ -399,17 +438,17 @@
      "id": "m1.precios",
      "variable": "Precios reales de las materias primas, ln P (café, petróleo, carbón, oro)",
      "corto": "precios reales de las materias primas",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.emergencias_mun",
      "variable": "Emergencias por municipio",
      "corto": "emergencias por municipio",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.ayuda",
@@ -435,7 +474,9 @@
      "subtipo": "m1",
      "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
     }
-   ]
+   ],
+   "clase": "M1→M3",
+   "factor_comun": "η_M1: comparte el sorteo común con los demás enlaces de choque que salen de M1"
   },
   {
    "n": 2,
@@ -443,25 +484,40 @@
    "a": "M4",
    "cuando": "mismo año",
    "variable": "precios reales de las materias primas; precio interno del café; exposiciones fijas por municipio E y precio por exposición x y 16 más",
-   "tipo": "contable",
+   "tipo": "conducta",
    "sigma": {
     "neutro": 0,
     "rango": [
      0,
-     0
+     0.5
     ],
-    "fuente": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)",
-    "peldano": 1
+    "fuente": "Respuesta 18 de Edwin (9-dic): los choques externos también llevan A1. Para no contar dos veces la dispersión, en estos enlaces el banco (M0.22) entrega el intervalo de la MEDIA del efecto y la variación año a año la pone ω. Sin dispersión medida por clase (hacen falta 10 episodios), σ queda en exploración: 0 en las respuestas y su intervalo solo en el mapa de exploración, como los demás enlaces de conducta",
+    "peldano": 5
    },
-   "phi": null,
-   "pi": null,
-   "estado": "σ = 0 siempre",
-   "por_que": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»).",
-   "variables_con_a1": [],
-   "variables_sigma_cero": [
+   "phi": {
+    "neutro": null,
+    "nota_neutro": "no aplica con σ = 0",
+    "rango": [
+     0,
+     0.9
+    ],
+    "fuente": "Sin evidencia: cota dura 0 ≤ φ < 1 (estacionariedad); 0,9 es el tope de exploración. No se identifica con la dispersión entre episodios: pide la serie anual del efecto",
+    "peldano": 5
+   },
+   "pi": {
+    "neutro": 0,
+    "rango": [
+     0,
+     0.3
+    ],
+    "fuente": "Sin evidencia: cota 0 ≤ π < 1; 0,3 es el tope de exploración (el enlace que pasa pesa 1/(1 − π) = 1,43). Se estimaría con la fracción de episodios en que el efecto no aparece (con 0 de n, π ≤ 3/n)",
+    "peldano": 5
+   },
+   "estado": "exploración (sin evidencia)",
+   "por_que": "Lleva A1 en los estados de choque externo (respuesta 18 de Edwin, 9-dic): m1.precios, m1.cafe_interno, m1.enso, m1.desastres, m1.emergencias_mun, m1.pandemia, m1.migracion_enclave, m1.ayuda, m1.certificacion, m1.venezuela, m1.tec_cobertura, m1.drones, m1.coca_rendimiento, m1.eventos, m1.precios_coca_obs. Pasan con σ = 0 (reglas, calendario, contexto, plata o lectura): m1.exposicion, m1.reglas, m1.calendario, m1.decisiones.",
+   "variables_con_a1": [
     "m1.precios",
     "m1.cafe_interno",
-    "m1.exposicion",
     "m1.enso",
     "m1.desastres",
     "m1.emergencias_mun",
@@ -473,10 +529,13 @@
     "m1.tec_cobertura",
     "m1.drones",
     "m1.coca_rendimiento",
+    "m1.eventos",
+    "m1.precios_coca_obs"
+   ],
+   "variables_sigma_cero": [
+    "m1.exposicion",
     "m1.reglas",
     "m1.calendario",
-    "m1.eventos",
-    "m1.precios_coca_obs",
     "m1.decisiones"
    ],
    "variables": [
@@ -484,17 +543,17 @@
      "id": "m1.precios",
      "variable": "Precios reales de las materias primas, ln P (café, petróleo, carbón, oro)",
      "corto": "precios reales de las materias primas",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.cafe_interno",
      "variable": "Precio interno del café",
      "corto": "precio interno del café",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.exposicion",
@@ -508,89 +567,89 @@
      "id": "m1.enso",
      "variable": "Fase, pico y categoría de El Niño y La Niña",
      "corto": "fase de El Niño y La Niña",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.desastres",
      "variable": "Desastres N, daño Δ y pérdidas de fondo",
      "corto": "desastres N",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.emergencias_mun",
      "variable": "Emergencias por municipio",
      "corto": "emergencias por municipio",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.pandemia",
      "variable": "Pandemia Q, rigor de las medidas y tasa de ataque",
      "corto": "pandemia Q",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.migracion_enclave",
      "variable": "Exposición fija por enclave s^V_m (participación de cada municipio)",
      "corto": "exposición fija por enclave s^V_m",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.ayuda",
      "variable": "Ayuda de EE. UU. A",
      "corto": "ayuda de EE. UU. A",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.certificacion",
      "variable": "Certificación D y exención W",
      "corto": "certificación D y exención W",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.venezuela",
      "variable": "Exportaciones al socio que se cierra X^V y cierre K",
      "corto": "exportaciones al socio que se cierra X^V y cierre K",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.tec_cobertura",
      "variable": "Llegada τ_k y cobertura municipal de cada tecnología, con la cobertura efectiva cob^ef_{m,t} (terrestre más internet satelital)",
      "corto": "llegada τ_k y cobertura municipal de cada tecnología",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.drones",
      "variable": "Ataques con drones armados",
      "corto": "ataques con drones armados",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.coca_rendimiento",
      "variable": "Rendimiento de la hoja de coca",
      "corto": "rendimiento de la hoja de coca",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.reglas",
@@ -612,17 +671,17 @@
      "id": "m1.eventos",
      "variable": "Eventos con fecha: acuerdos y procesos de paz, desmovilización, anuncio de 2014, apoyo externo y garantes, revelaciones, escándalos, emergencias declaradas",
      "corto": "eventos con fecha",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.precios_coca_obs",
      "variable": "Precios de la coca en finca y de la cocaína (solo modo histórico)",
      "corto": "precios de la coca en finca y de la cocaína",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.decisiones",
@@ -632,7 +691,9 @@
      "subtipo": "m1",
      "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
     }
-   ]
+   ],
+   "clase": "M1→M4",
+   "factor_comun": "η_M1: comparte el sorteo común con los demás enlaces de choque que salen de M1"
   },
   {
    "n": 3,
@@ -640,34 +701,53 @@
    "a": "M5",
    "cuando": "año anterior",
    "variable": "precios reales de las materias primas",
-   "tipo": "contable",
+   "tipo": "conducta",
    "sigma": {
     "neutro": 0,
     "rango": [
      0,
-     0
+     0.5
     ],
-    "fuente": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)",
-    "peldano": 1
+    "fuente": "Respuesta 18 de Edwin (9-dic): los choques externos también llevan A1. Para no contar dos veces la dispersión, en estos enlaces el banco (M0.22) entrega el intervalo de la MEDIA del efecto y la variación año a año la pone ω. Sin dispersión medida por clase (hacen falta 10 episodios), σ queda en exploración: 0 en las respuestas y su intervalo solo en el mapa de exploración, como los demás enlaces de conducta",
+    "peldano": 5
    },
-   "phi": null,
-   "pi": null,
-   "estado": "σ = 0 siempre",
-   "por_que": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»).",
-   "variables_con_a1": [],
-   "variables_sigma_cero": [
+   "phi": {
+    "neutro": null,
+    "nota_neutro": "no aplica con σ = 0",
+    "rango": [
+     0,
+     0.9
+    ],
+    "fuente": "Sin evidencia: cota dura 0 ≤ φ < 1 (estacionariedad); 0,9 es el tope de exploración. No se identifica con la dispersión entre episodios: pide la serie anual del efecto",
+    "peldano": 5
+   },
+   "pi": {
+    "neutro": 0,
+    "rango": [
+     0,
+     0.3
+    ],
+    "fuente": "Sin evidencia: cota 0 ≤ π < 1; 0,3 es el tope de exploración (el enlace que pasa pesa 1/(1 − π) = 1,43). Se estimaría con la fracción de episodios en que el efecto no aparece (con 0 de n, π ≤ 3/n)",
+    "peldano": 5
+   },
+   "estado": "exploración (sin evidencia)",
+   "por_que": "Lleva A1 en los estados de choque externo (respuesta 18 de Edwin, 9-dic): m1.precios.",
+   "variables_con_a1": [
     "m1.precios"
    ],
+   "variables_sigma_cero": [],
    "variables": [
     {
      "id": "m1.precios",
      "variable": "Precios reales de las materias primas, ln P (café, petróleo, carbón, oro)",
      "corto": "precios reales de las materias primas",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     }
-   ]
+   ],
+   "clase": "M1→M5",
+   "factor_comun": "η_M1: comparte el sorteo común con los demás enlaces de choque que salen de M1"
   },
   {
    "n": 4,
@@ -675,80 +755,98 @@
    "a": "M8",
    "cuando": "mismo año",
    "variable": "precios reales de las materias primas; desastres N; pandemia Q y 6 más",
-   "tipo": "contable",
+   "tipo": "conducta",
    "sigma": {
     "neutro": 0,
     "rango": [
      0,
-     0
+     0.5
     ],
-    "fuente": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)",
-    "peldano": 1
+    "fuente": "Respuesta 18 de Edwin (9-dic): los choques externos también llevan A1. Para no contar dos veces la dispersión, en estos enlaces el banco (M0.22) entrega el intervalo de la MEDIA del efecto y la variación año a año la pone ω. Sin dispersión medida por clase (hacen falta 10 episodios), σ queda en exploración: 0 en las respuestas y su intervalo solo en el mapa de exploración, como los demás enlaces de conducta",
+    "peldano": 5
    },
-   "phi": null,
-   "pi": null,
-   "estado": "σ = 0 siempre",
-   "por_que": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»).",
-   "variables_con_a1": [],
-   "variables_sigma_cero": [
+   "phi": {
+    "neutro": null,
+    "nota_neutro": "no aplica con σ = 0",
+    "rango": [
+     0,
+     0.9
+    ],
+    "fuente": "Sin evidencia: cota dura 0 ≤ φ < 1 (estacionariedad); 0,9 es el tope de exploración. No se identifica con la dispersión entre episodios: pide la serie anual del efecto",
+    "peldano": 5
+   },
+   "pi": {
+    "neutro": 0,
+    "rango": [
+     0,
+     0.3
+    ],
+    "fuente": "Sin evidencia: cota 0 ≤ π < 1; 0,3 es el tope de exploración (el enlace que pasa pesa 1/(1 − π) = 1,43). Se estimaría con la fracción de episodios en que el efecto no aparece (con 0 de n, π ≤ 3/n)",
+    "peldano": 5
+   },
+   "estado": "exploración (sin evidencia)",
+   "por_que": "Lleva A1 en los estados de choque externo (respuesta 18 de Edwin, 9-dic): m1.precios, m1.desastres, m1.pandemia, m1.ayuda, m1.tec_adopcion, m1.drones, m1.eventos, m1.damnificados. Pasan con σ = 0 (reglas, calendario, contexto, plata o lectura): m1.reglas.",
+   "variables_con_a1": [
     "m1.precios",
     "m1.desastres",
     "m1.pandemia",
     "m1.ayuda",
     "m1.tec_adopcion",
     "m1.drones",
-    "m1.reglas",
     "m1.eventos",
     "m1.damnificados"
+   ],
+   "variables_sigma_cero": [
+    "m1.reglas"
    ],
    "variables": [
     {
      "id": "m1.precios",
      "variable": "Precios reales de las materias primas, ln P (café, petróleo, carbón, oro)",
      "corto": "precios reales de las materias primas",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.desastres",
      "variable": "Desastres N, daño Δ y pérdidas de fondo",
      "corto": "desastres N",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.pandemia",
      "variable": "Pandemia Q, rigor de las medidas y tasa de ataque",
      "corto": "pandemia Q",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.ayuda",
      "variable": "Ayuda de EE. UU. A",
      "corto": "ayuda de EE. UU. A",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.tec_adopcion",
      "variable": "Adopción de las tecnologías de M1: U_{k,t} y U_{k,i,t} de la IA generativa, los pagos digitales e inmediatos (Bre-B), el internet satelital y el gobierno digital; variedades resistentes y adaptadas r_t y w_{k,t}; y, propuesta, la fintech de crédito F^fin",
      "corto": "adopción de las tecnologías de M1",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.drones",
      "variable": "Ataques con drones armados",
      "corto": "ataques con drones armados",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.reglas",
@@ -762,19 +860,21 @@
      "id": "m1.eventos",
      "variable": "Eventos con fecha: acuerdos y procesos de paz, desmovilización, anuncio de 2014, apoyo externo y garantes, revelaciones, escándalos, emergencias declaradas",
      "corto": "eventos con fecha",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.damnificados",
      "variable": "Damnificados por departamento",
      "corto": "damnificados por departamento",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     }
-   ]
+   ],
+   "clase": "M1→M8",
+   "factor_comun": "η_M1: comparte el sorteo común con los demás enlaces de choque que salen de M1"
   },
   {
    "n": 5,
@@ -889,32 +989,50 @@
    "a": "M5",
    "cuando": "mismo año",
    "variable": "precio interno del café; exposiciones fijas por municipio E y precio por exposición x; pandemia Q y 8 más",
-   "tipo": "contable",
+   "tipo": "conducta",
    "sigma": {
     "neutro": 0,
     "rango": [
      0,
-     0
+     0.5
     ],
-    "fuente": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)",
-    "peldano": 1
+    "fuente": "Respuesta 18 de Edwin (9-dic): los choques externos también llevan A1. Para no contar dos veces la dispersión, en estos enlaces el banco (M0.22) entrega el intervalo de la MEDIA del efecto y la variación año a año la pone ω. Sin dispersión medida por clase (hacen falta 10 episodios), σ queda en exploración: 0 en las respuestas y su intervalo solo en el mapa de exploración, como los demás enlaces de conducta",
+    "peldano": 5
    },
-   "phi": null,
-   "pi": null,
-   "estado": "σ = 0 siempre",
-   "por_que": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»).",
-   "variables_con_a1": [],
-   "variables_sigma_cero": [
+   "phi": {
+    "neutro": null,
+    "nota_neutro": "no aplica con σ = 0",
+    "rango": [
+     0,
+     0.9
+    ],
+    "fuente": "Sin evidencia: cota dura 0 ≤ φ < 1 (estacionariedad); 0,9 es el tope de exploración. No se identifica con la dispersión entre episodios: pide la serie anual del efecto",
+    "peldano": 5
+   },
+   "pi": {
+    "neutro": 0,
+    "rango": [
+     0,
+     0.3
+    ],
+    "fuente": "Sin evidencia: cota 0 ≤ π < 1; 0,3 es el tope de exploración (el enlace que pasa pesa 1/(1 − π) = 1,43). Se estimaría con la fracción de episodios en que el efecto no aparece (con 0 de n, π ≤ 3/n)",
+    "peldano": 5
+   },
+   "estado": "exploración (sin evidencia)",
+   "por_que": "Lleva A1 en los estados de choque externo (respuesta 18 de Edwin, 9-dic): m1.cafe_interno, m1.pandemia, m1.certificacion, m1.tec_adopcion, m1.eventos, m1.damnificados, m1.agenda. Pasan con σ = 0 (reglas, calendario, contexto, plata o lectura): m1.exposicion, m1.reglas, m1.calendario, m1.contexto.",
+   "variables_con_a1": [
     "m1.cafe_interno",
-    "m1.exposicion",
     "m1.pandemia",
     "m1.certificacion",
     "m1.tec_adopcion",
-    "m1.reglas",
-    "m1.calendario",
     "m1.eventos",
     "m1.damnificados",
-    "m1.agenda",
+    "m1.agenda"
+   ],
+   "variables_sigma_cero": [
+    "m1.exposicion",
+    "m1.reglas",
+    "m1.calendario",
     "m1.contexto"
    ],
    "variables": [
@@ -922,9 +1040,9 @@
      "id": "m1.cafe_interno",
      "variable": "Precio interno del café",
      "corto": "precio interno del café",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.exposicion",
@@ -938,25 +1056,25 @@
      "id": "m1.pandemia",
      "variable": "Pandemia Q, rigor de las medidas y tasa de ataque",
      "corto": "pandemia Q",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.certificacion",
      "variable": "Certificación D y exención W",
      "corto": "certificación D y exención W",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.tec_adopcion",
      "variable": "Adopción de las tecnologías de M1: U_{k,t} y U_{k,i,t} de la IA generativa, los pagos digitales e inmediatos (Bre-B), el internet satelital y el gobierno digital; variedades resistentes y adaptadas r_t y w_{k,t}; y, propuesta, la fintech de crédito F^fin",
      "corto": "adopción de las tecnologías de M1",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.reglas",
@@ -978,25 +1096,25 @@
      "id": "m1.eventos",
      "variable": "Eventos con fecha: acuerdos y procesos de paz, desmovilización, anuncio de 2014, apoyo externo y garantes, revelaciones, escándalos, emergencias declaradas",
      "corto": "eventos con fecha",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.damnificados",
      "variable": "Damnificados por departamento",
      "corto": "damnificados por departamento",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.agenda",
      "variable": "Agenda de reformas observada (tipo, recaudo pedido y fecha)",
      "corto": "agenda de reformas observada",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.contexto",
@@ -1006,7 +1124,9 @@
      "subtipo": "m1",
      "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
     }
-   ]
+   ],
+   "clase": "M1→M5",
+   "factor_comun": "η_M1: comparte el sorteo común con los demás enlaces de choque que salen de M1"
   },
   {
    "n": 7,
@@ -1014,23 +1134,38 @@
    "a": "M3",
    "cuando": "mismo año",
    "variable": "exposiciones fijas por municipio E y precio por exposición x; fase de El Niño y La Niña; desastres N y 11 más",
-   "tipo": "contable",
+   "tipo": "conducta",
    "sigma": {
     "neutro": 0,
     "rango": [
      0,
-     0
+     0.5
     ],
-    "fuente": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)",
-    "peldano": 1
+    "fuente": "Respuesta 18 de Edwin (9-dic): los choques externos también llevan A1. Para no contar dos veces la dispersión, en estos enlaces el banco (M0.22) entrega el intervalo de la MEDIA del efecto y la variación año a año la pone ω. Sin dispersión medida por clase (hacen falta 10 episodios), σ queda en exploración: 0 en las respuestas y su intervalo solo en el mapa de exploración, como los demás enlaces de conducta",
+    "peldano": 5
    },
-   "phi": null,
-   "pi": null,
-   "estado": "σ = 0 siempre",
-   "por_que": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»).",
-   "variables_con_a1": [],
-   "variables_sigma_cero": [
-    "m1.exposicion",
+   "phi": {
+    "neutro": null,
+    "nota_neutro": "no aplica con σ = 0",
+    "rango": [
+     0,
+     0.9
+    ],
+    "fuente": "Sin evidencia: cota dura 0 ≤ φ < 1 (estacionariedad); 0,9 es el tope de exploración. No se identifica con la dispersión entre episodios: pide la serie anual del efecto",
+    "peldano": 5
+   },
+   "pi": {
+    "neutro": 0,
+    "rango": [
+     0,
+     0.3
+    ],
+    "fuente": "Sin evidencia: cota 0 ≤ π < 1; 0,3 es el tope de exploración (el enlace que pasa pesa 1/(1 − π) = 1,43). Se estimaría con la fracción de episodios en que el efecto no aparece (con 0 de n, π ≤ 3/n)",
+    "peldano": 5
+   },
+   "estado": "exploración (sin evidencia)",
+   "por_que": "Lleva A1 en los estados de choque externo (respuesta 18 de Edwin, 9-dic): m1.enso, m1.desastres, m1.pandemia, m1.dengue, m1.migracion_nac, m1.certificacion, m1.tec_adopcion, m1.drones, m1.eventos. Pasan con σ = 0 (reglas, calendario, contexto, plata o lectura): m1.exposicion, m1.reglas, m1.calendario, m1.regularizacion, m1.contexto.",
+   "variables_con_a1": [
     "m1.enso",
     "m1.desastres",
     "m1.pandemia",
@@ -1039,9 +1174,12 @@
     "m1.certificacion",
     "m1.tec_adopcion",
     "m1.drones",
+    "m1.eventos"
+   ],
+   "variables_sigma_cero": [
+    "m1.exposicion",
     "m1.reglas",
     "m1.calendario",
-    "m1.eventos",
     "m1.regularizacion",
     "m1.contexto"
    ],
@@ -1058,65 +1196,65 @@
      "id": "m1.enso",
      "variable": "Fase, pico y categoría de El Niño y La Niña",
      "corto": "fase de El Niño y La Niña",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.desastres",
      "variable": "Desastres N, daño Δ y pérdidas de fondo",
      "corto": "desastres N",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.pandemia",
      "variable": "Pandemia Q, rigor de las medidas y tasa de ataque",
      "corto": "pandemia Q",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.dengue",
      "variable": "Dengue",
      "corto": "dengue",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.migracion_nac",
      "variable": "Flujo y stock nacionales de migrantes venezolanos",
      "corto": "flujo y stock nacionales de migrantes venezolanos",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.certificacion",
      "variable": "Certificación D y exención W",
      "corto": "certificación D y exención W",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.tec_adopcion",
      "variable": "Adopción de las tecnologías de M1: U_{k,t} y U_{k,i,t} de la IA generativa, los pagos digitales e inmediatos (Bre-B), el internet satelital y el gobierno digital; variedades resistentes y adaptadas r_t y w_{k,t}; y, propuesta, la fintech de crédito F^fin",
      "corto": "adopción de las tecnologías de M1",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.drones",
      "variable": "Ataques con drones armados",
      "corto": "ataques con drones armados",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.reglas",
@@ -1138,9 +1276,9 @@
      "id": "m1.eventos",
      "variable": "Eventos con fecha: acuerdos y procesos de paz, desmovilización, anuncio de 2014, apoyo externo y garantes, revelaciones, escándalos, emergencias declaradas",
      "corto": "eventos con fecha",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.regularizacion",
@@ -1158,7 +1296,9 @@
      "subtipo": "m1",
      "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
     }
-   ]
+   ],
+   "clase": "M1→M3",
+   "factor_comun": "η_M1: comparte el sorteo común con los demás enlaces de choque que salen de M1"
   },
   {
    "n": 8,
@@ -1166,23 +1306,38 @@
    "a": "M7",
    "cuando": "mismo año",
    "variable": "exposiciones fijas por municipio E y precio por exposición x; desastres N; pandemia Q y 8 más",
-   "tipo": "contable",
+   "tipo": "conducta",
    "sigma": {
     "neutro": 0,
     "rango": [
      0,
-     0
+     0.5
     ],
-    "fuente": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)",
-    "peldano": 1
+    "fuente": "Respuesta 18 de Edwin (9-dic): los choques externos también llevan A1. Para no contar dos veces la dispersión, en estos enlaces el banco (M0.22) entrega el intervalo de la MEDIA del efecto y la variación año a año la pone ω. Sin dispersión medida por clase (hacen falta 10 episodios), σ queda en exploración: 0 en las respuestas y su intervalo solo en el mapa de exploración, como los demás enlaces de conducta",
+    "peldano": 5
    },
-   "phi": null,
-   "pi": null,
-   "estado": "σ = 0 siempre",
-   "por_que": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»).",
-   "variables_con_a1": [],
-   "variables_sigma_cero": [
-    "m1.exposicion",
+   "phi": {
+    "neutro": null,
+    "nota_neutro": "no aplica con σ = 0",
+    "rango": [
+     0,
+     0.9
+    ],
+    "fuente": "Sin evidencia: cota dura 0 ≤ φ < 1 (estacionariedad); 0,9 es el tope de exploración. No se identifica con la dispersión entre episodios: pide la serie anual del efecto",
+    "peldano": 5
+   },
+   "pi": {
+    "neutro": 0,
+    "rango": [
+     0,
+     0.3
+    ],
+    "fuente": "Sin evidencia: cota 0 ≤ π < 1; 0,3 es el tope de exploración (el enlace que pasa pesa 1/(1 − π) = 1,43). Se estimaría con la fracción de episodios en que el efecto no aparece (con 0 de n, π ≤ 3/n)",
+    "peldano": 5
+   },
+   "estado": "exploración (sin evidencia)",
+   "por_que": "Lleva A1 en los estados de choque externo (respuesta 18 de Edwin, 9-dic): m1.desastres, m1.pandemia, m1.migracion_nac, m1.aod, m1.tec_cobertura, m1.tec_adopcion, m1.eventos, m1.eventos_ideas, m1.damnificados. Pasan con σ = 0 (reglas, calendario, contexto, plata o lectura): m1.exposicion, m1.contexto.",
+   "variables_con_a1": [
     "m1.desastres",
     "m1.pandemia",
     "m1.migracion_nac",
@@ -1191,7 +1346,10 @@
     "m1.tec_adopcion",
     "m1.eventos",
     "m1.eventos_ideas",
-    "m1.damnificados",
+    "m1.damnificados"
+   ],
+   "variables_sigma_cero": [
+    "m1.exposicion",
     "m1.contexto"
    ],
    "variables": [
@@ -1207,73 +1365,73 @@
      "id": "m1.desastres",
      "variable": "Desastres N, daño Δ y pérdidas de fondo",
      "corto": "desastres N",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.pandemia",
      "variable": "Pandemia Q, rigor de las medidas y tasa de ataque",
      "corto": "pandemia Q",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.migracion_nac",
      "variable": "Flujo y stock nacionales de migrantes venezolanos",
      "corto": "flujo y stock nacionales de migrantes venezolanos",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.aod",
      "variable": "Ayuda oficial al desarrollo y cooperación",
      "corto": "ayuda oficial al desarrollo y cooperación",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.tec_cobertura",
      "variable": "Llegada τ_k y cobertura municipal de cada tecnología, con la cobertura efectiva cob^ef_{m,t} (terrestre más internet satelital)",
      "corto": "llegada τ_k y cobertura municipal de cada tecnología",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.tec_adopcion",
      "variable": "Adopción de las tecnologías de M1: U_{k,t} y U_{k,i,t} de la IA generativa, los pagos digitales e inmediatos (Bre-B), el internet satelital y el gobierno digital; variedades resistentes y adaptadas r_t y w_{k,t}; y, propuesta, la fintech de crédito F^fin",
      "corto": "adopción de las tecnologías de M1",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.eventos",
      "variable": "Eventos con fecha: acuerdos y procesos de paz, desmovilización, anuncio de 2014, apoyo externo y garantes, revelaciones, escándalos, emergencias declaradas",
      "corto": "eventos con fecha",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.eventos_ideas",
      "variable": "Eventos de ideas y normas por agenda",
      "corto": "eventos de ideas y normas por agenda",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.damnificados",
      "variable": "Damnificados por departamento",
      "corto": "damnificados por departamento",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.contexto",
@@ -1283,7 +1441,9 @@
      "subtipo": "m1",
      "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
     }
-   ]
+   ],
+   "clase": "M1→M7",
+   "factor_comun": "η_M1: comparte el sorteo común con los demás enlaces de choque que salen de M1"
   },
   {
    "n": 9,
@@ -1291,28 +1451,46 @@
    "a": "M6",
    "cuando": "mismo año",
    "variable": "pandemia Q; certificación D y exención W; adopción de las tecnologías de M1 y 6 más",
-   "tipo": "contable",
+   "tipo": "conducta",
    "sigma": {
     "neutro": 0,
     "rango": [
      0,
-     0
+     0.5
     ],
-    "fuente": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)",
-    "peldano": 1
+    "fuente": "Respuesta 18 de Edwin (9-dic): los choques externos también llevan A1. Para no contar dos veces la dispersión, en estos enlaces el banco (M0.22) entrega el intervalo de la MEDIA del efecto y la variación año a año la pone ω. Sin dispersión medida por clase (hacen falta 10 episodios), σ queda en exploración: 0 en las respuestas y su intervalo solo en el mapa de exploración, como los demás enlaces de conducta",
+    "peldano": 5
    },
-   "phi": null,
-   "pi": null,
-   "estado": "σ = 0 siempre",
-   "por_que": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»).",
-   "variables_con_a1": [],
-   "variables_sigma_cero": [
+   "phi": {
+    "neutro": null,
+    "nota_neutro": "no aplica con σ = 0",
+    "rango": [
+     0,
+     0.9
+    ],
+    "fuente": "Sin evidencia: cota dura 0 ≤ φ < 1 (estacionariedad); 0,9 es el tope de exploración. No se identifica con la dispersión entre episodios: pide la serie anual del efecto",
+    "peldano": 5
+   },
+   "pi": {
+    "neutro": 0,
+    "rango": [
+     0,
+     0.3
+    ],
+    "fuente": "Sin evidencia: cota 0 ≤ π < 1; 0,3 es el tope de exploración (el enlace que pasa pesa 1/(1 − π) = 1,43). Se estimaría con la fracción de episodios en que el efecto no aparece (con 0 de n, π ≤ 3/n)",
+    "peldano": 5
+   },
+   "estado": "exploración (sin evidencia)",
+   "por_que": "Lleva A1 en los estados de choque externo (respuesta 18 de Edwin, 9-dic): m1.pandemia, m1.certificacion, m1.tec_adopcion, m1.eventos, m1.damnificados. Pasan con σ = 0 (reglas, calendario, contexto, plata o lectura): m1.reglas, m1.regularizacion, m1.decisiones, m1.contexto.",
+   "variables_con_a1": [
     "m1.pandemia",
     "m1.certificacion",
     "m1.tec_adopcion",
-    "m1.reglas",
     "m1.eventos",
-    "m1.damnificados",
+    "m1.damnificados"
+   ],
+   "variables_sigma_cero": [
+    "m1.reglas",
     "m1.regularizacion",
     "m1.decisiones",
     "m1.contexto"
@@ -1322,25 +1500,25 @@
      "id": "m1.pandemia",
      "variable": "Pandemia Q, rigor de las medidas y tasa de ataque",
      "corto": "pandemia Q",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.certificacion",
      "variable": "Certificación D y exención W",
      "corto": "certificación D y exención W",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.tec_adopcion",
      "variable": "Adopción de las tecnologías de M1: U_{k,t} y U_{k,i,t} de la IA generativa, los pagos digitales e inmediatos (Bre-B), el internet satelital y el gobierno digital; variedades resistentes y adaptadas r_t y w_{k,t}; y, propuesta, la fintech de crédito F^fin",
      "corto": "adopción de las tecnologías de M1",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.reglas",
@@ -1354,17 +1532,17 @@
      "id": "m1.eventos",
      "variable": "Eventos con fecha: acuerdos y procesos de paz, desmovilización, anuncio de 2014, apoyo externo y garantes, revelaciones, escándalos, emergencias declaradas",
      "corto": "eventos con fecha",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.damnificados",
      "variable": "Damnificados por departamento",
      "corto": "damnificados por departamento",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.regularizacion",
@@ -1390,7 +1568,9 @@
      "subtipo": "m1",
      "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
     }
-   ]
+   ],
+   "clase": "M1→M6",
+   "factor_comun": "η_M1: comparte el sorteo común con los demás enlaces de choque que salen de M1"
   },
   {
    "n": 10,
@@ -6471,22 +6651,38 @@
    "a": "M11",
    "cuando": "mismo año",
    "variable": "términos de intercambio TI; tasa de la Reserva Federal; régimen de crisis global G y 9 más",
-   "tipo": "contable",
+   "tipo": "conducta",
    "sigma": {
     "neutro": 0,
     "rango": [
      0,
-     0
+     0.5
     ],
-    "fuente": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)",
-    "peldano": 1
+    "fuente": "Respuesta 18 de Edwin (9-dic): los choques externos también llevan A1. Para no contar dos veces la dispersión, en estos enlaces el banco (M0.22) entrega el intervalo de la MEDIA del efecto y la variación año a año la pone ω. Sin dispersión medida por clase (hacen falta 10 episodios), σ queda en exploración: 0 en las respuestas y su intervalo solo en el mapa de exploración, como los demás enlaces de conducta",
+    "peldano": 5
    },
-   "phi": null,
-   "pi": null,
-   "estado": "σ = 0 siempre",
-   "por_que": "σ = 0 siempre: dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»).",
-   "variables_con_a1": [],
-   "variables_sigma_cero": [
+   "phi": {
+    "neutro": null,
+    "nota_neutro": "no aplica con σ = 0",
+    "rango": [
+     0,
+     0.9
+    ],
+    "fuente": "Sin evidencia: cota dura 0 ≤ φ < 1 (estacionariedad); 0,9 es el tope de exploración. No se identifica con la dispersión entre episodios: pide la serie anual del efecto",
+    "peldano": 5
+   },
+   "pi": {
+    "neutro": 0,
+    "rango": [
+     0,
+     0.3
+    ],
+    "fuente": "Sin evidencia: cota 0 ≤ π < 1; 0,3 es el tope de exploración (el enlace que pasa pesa 1/(1 − π) = 1,43). Se estimaría con la fracción de episodios en que el efecto no aparece (con 0 de n, π ≤ 3/n)",
+    "peldano": 5
+   },
+   "estado": "exploración (sin evidencia)",
+   "por_que": "Lleva A1 en los estados de choque externo (respuesta 18 de Edwin, 9-dic): m1.ti, m1.tasas_ext, m1.crisis_global, m1.mercado_deuda_obs, m1.enso, m1.desastres, m1.pandemia, m1.migracion_nac, m1.tec_adopcion, m1.eventos. Pasan con σ = 0 (reglas, calendario, contexto, plata o lectura): m1.reglas, m1.regularizacion.",
+   "variables_con_a1": [
     "m1.ti",
     "m1.tasas_ext",
     "m1.crisis_global",
@@ -6496,8 +6692,10 @@
     "m1.pandemia",
     "m1.migracion_nac",
     "m1.tec_adopcion",
+    "m1.eventos"
+   ],
+   "variables_sigma_cero": [
     "m1.reglas",
-    "m1.eventos",
     "m1.regularizacion"
    ],
    "variables": [
@@ -6505,73 +6703,73 @@
      "id": "m1.ti",
      "variable": "Términos de intercambio TI",
      "corto": "términos de intercambio TI",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.tasas_ext",
      "variable": "Tasa de la Reserva Federal, Tesoro a 5 y 10 años, inflación de EE. UU. y MUV",
      "corto": "tasa de la Reserva Federal",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.crisis_global",
      "variable": "Régimen de crisis global G",
      "corto": "régimen de crisis global G",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.mercado_deuda_obs",
      "variable": "EMBI (spread), calificaciones, VIX y tasas de los TES observados",
      "corto": "mercado de deuda observado",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.enso",
      "variable": "Fase, pico y categoría de El Niño y La Niña",
      "corto": "fase de El Niño y La Niña",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.desastres",
      "variable": "Desastres N, daño Δ y pérdidas de fondo",
      "corto": "desastres N",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.pandemia",
      "variable": "Pandemia Q, rigor de las medidas y tasa de ataque",
      "corto": "pandemia Q",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.migracion_nac",
      "variable": "Flujo y stock nacionales de migrantes venezolanos",
      "corto": "flujo y stock nacionales de migrantes venezolanos",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.tec_adopcion",
      "variable": "Adopción de las tecnologías de M1: U_{k,t} y U_{k,i,t} de la IA generativa, los pagos digitales e inmediatos (Bre-B), el internet satelital y el gobierno digital; variedades resistentes y adaptadas r_t y w_{k,t}; y, propuesta, la fintech de crédito F^fin",
      "corto": "adopción de las tecnologías de M1",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "adopción de pagos digitales y fintech de M1: dato externo (σ = 0 mientras no se conteste la pregunta 1 de M10)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.reglas",
@@ -6585,9 +6783,9 @@
      "id": "m1.eventos",
      "variable": "Eventos con fecha: acuerdos y procesos de paz, desmovilización, anuncio de 2014, apoyo externo y garantes, revelaciones, escándalos, emergencias declaradas",
      "corto": "eventos con fecha",
-     "tipo": "contable",
+     "tipo": "conducta",
      "subtipo": "m1",
-     "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
+     "razon": "Estado de un choque externo: el receptor responde con su término β·Γ(S), que llega con A1 (respuesta 18 de Edwin)"
     },
     {
      "id": "m1.regularizacion",
@@ -6597,7 +6795,9 @@
      "subtipo": "m1",
      "razon": "Dato externo, regla o evento con fecha de M1: su efecto de primera ronda y su variación entre episodios ya están en el ancho del banco (M0), y un efecto lleva una sola incertidumbre (ver pregunta 1 de «Cambios del 8-dic»)"
     }
-   ]
+   ],
+   "clase": "M1→M11",
+   "factor_comun": "η_M1: comparte el sorteo común con los demás enlaces de choque que salen de M1"
   },
   {
    "n": 93,
@@ -7412,5 +7612,8 @@
     }
    ]
   }
+ ],
+ "decisiones_de_edwin": [
+  "9-dic, respuesta 18: los choques externos de M1 también llevan A1 (antes σ = 0 en las 11 flechas de M1). Se exceptúan lo que el receptor suma como plata, población o regla, las flechas al zoom y las lecturas de M10."
  ]
 }

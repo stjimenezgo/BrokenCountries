@@ -4901,7 +4901,8 @@
   ],
   "revision_9dic": [
    "**Conteo de aristas tras la integración.** Con las 14 de M11 son 106 aristas: 45 de conducta y 61 contables (82 de 401 pares arista-variable llevan A1). La tabla de la sección H cubre las 92 del 5-dic; las 14 de M11 están clasificadas en `datos/acople_aleatorio.json` con el mismo criterio.",
-   "**Zoom.** Hacia M9, σ = 0 en todas las respuestas y en la compuerta 4; A1 corre solo en el mapa de exploración, en los seis enlaces de `zoom_exploracion` (regla de la integración)."
+   "**Zoom.** Hacia M9, σ = 0 en todas las respuestas y en la compuerta 4; A1 corre solo en el mapa de exploración, en los seis enlaces de `zoom_exploracion` (regla de la integración).",
+   "Respuesta 18 de Edwin (9-dic): los choques externos de M1 también llevan A1. Diez flechas de M1 pasan a conducta: el estado de cada choque (precios, tasas, términos de intercambio, clima, desastres, pandemia, migración, ayuda, certificación, tecnología, drones, eventos) llega con el peso aleatorio al término de respuesta del receptor. Siguen con σ = 0 lo que el receptor suma como plata, población o regla (reglas, calendario, contexto, producción, remesas, desembolsos y la ayuda que M3 contabiliza), lo que va al zoom y las lecturas de M10. Para no contar dos veces la dispersión, en esos enlaces el banco entrega el intervalo de la media del efecto (M0.22) y la variación año a año la pone ω; σ sigue en exploración hasta tener 10 episodios por clase. Cuentas nuevas: 55 aristas de conducta y 51 contables; 161 de 401 pares (arista, variable) llevan A1."
   ]
  },
  "actualizado": "2026-12-08"

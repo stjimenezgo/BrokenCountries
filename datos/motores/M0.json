@@ -4223,7 +4223,8 @@
   ],
   "preguntas": "Ninguna. Las decisiones de Edwin (2, 6, 7, D1, D9 y D13) se aplicaron como las dio. La pregunta de alcance sobre A1 y los choques externos de M1 está en M10 («Preguntas para Edwin», 1).",
   "revision_9dic": [
-   "**Cruces tras la integración.** La matriz suma los 7 cruces financieros de M11 (`<familia>.financiero`): con los 11 sin entrada son 91 cruces. Las cifras de este documento (84 cruces; 51 que dependen de M0.6) son las del 5-dic; los 7 financieros se clasifican en efecto, ancho «sin dato» o exploración cuando M11 pase sus tres lentes."
+   "**Cruces tras la integración.** La matriz suma los 7 cruces financieros de M11 (`<familia>.financiero`): con los 11 sin entrada son 91 cruces. Las cifras de este documento (84 cruces; 51 que dependen de M0.6) son las del 5-dic; los 7 financieros se clasifican en efecto, ancho «sin dato» o exploración cuando M11 pase sus tres lentes.",
+   "Respuesta 18 de Edwin (9-dic): los choques externos de M1 también llevan A1. Diez flechas de M1 pasan a conducta: el estado de cada choque (precios, tasas, términos de intercambio, clima, desastres, pandemia, migración, ayuda, certificación, tecnología, drones, eventos) llega con el peso aleatorio al término de respuesta del receptor. Siguen con σ = 0 lo que el receptor suma como plata, población o regla (reglas, calendario, contexto, producción, remesas, desembolsos y la ayuda que M3 contabiliza), lo que va al zoom y las lecturas de M10. Para no contar dos veces la dispersión, en esos enlaces el banco entrega el intervalo de la media del efecto (M0.22) y la variación año a año la pone ω; σ sigue en exploración hasta tener 10 episodios por clase. Cuentas nuevas: 55 aristas de conducta y 51 contables; 161 de 401 pares (arista, variable) llevan A1."
   ]
  },
  "actualizado": "2026-12-08"

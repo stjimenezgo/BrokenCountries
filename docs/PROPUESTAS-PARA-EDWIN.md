@@ -293,7 +293,7 @@ Ninguna tiene un estudio que mida el efecto de la reforma misma, así que no se 
 - **Estudio que haría falta.** Evaluar la Ley 2466 con la encuesta de hogares y la PILA de 2025-2027: diferencias en diferencias entre sectores y firmas con más y con menos horas nocturnas y dominicales. Y leer completos a Kugler (1999) y a Núñez (2005), que hoy solo se conocen por resumen.
 - **Escenario y secuencia.** Ley; viable en 4 de 18 (6 en la primera legislatura); rinde con gobernabilidad media y confianza baja. Fase 3, a probar con MED-18, que mueve el mismo costo en sentido contrario (H11).
 
-#### 7.4 MED-24 · Reforma a la salud (se propone partirla en dos filas)
+#### 7.4 MED-24 · Reforma a la salud (partida en MED-24a y MED-24b: respuesta 3 de Edwin, 9-dic)
 
 - **Qué es.** Dos piezas: (a) más atención primaria y prevención; (b) cambiar quién administra el riesgo y los pagos.
 - **Motor y palanca.** M2 y M3. Palanca `health` (% del PIB); mecanismos de capacidad territorial, rigidez (el aseguramiento en salud pesa $46,5 billones del Presupuesto de 2026) y ejecución territorial.
@@ -344,7 +344,7 @@ Ninguna tiene un estudio que mida el efecto de la reforma misma, así que no se 
 | MED-29 | Llegada integral del Estado | 2 en deforestación (Prem, Saavedra y Vargas 2019: +0,12 puntos donde se retiró un grupo armado, menos donde había capacidad estatal); referencia de 0,34 a 0,94 % (6.300 a 17.400) | El efecto medido no es en riqueza ni distribución; el costo es el del Acuerdo, no el de la medida | El ancla del efecto del conflicto en el PIB (brecha 03) y el costo propio | Presupuesto; 18 de 18; rinde con gobernabilidad alta; fase 1 |
 | MED-32 | Sustitución sin anuncio previo | 2 (evaluación del PNIS; con signo contrario si se anuncia sin entregar); 0,08 a 0,10 % (1.500 a 1.900) | El signo cambia con gobernabilidad y confianza: se corre como mapa de exploración | Aclarar si «8,87 veces» es ×8,87 o ×9,87; el costo propio | Presupuesto; 18 de 18; solo con gobernabilidad y confianza altas; fase 2, después de MED-29 |
 | MED-33 | Justicia y Estado de derecho | 3 como cota (Rodrik, Subramanian y Trebbi 2004: de 0,38 a 0,70 log-puntos por desviación estándar; el 2,0 por variables instrumentales no es usable); gasto base de 0,957 % (17.700); cada +10 % real cuesta 0,10 % | Sin estudio en Colombia; rezago de 20 años | Efecto de la capacidad de sanción sobre el cumplimiento, con microdatos de la Fiscalía | Presupuesto; 18 de 18; rinde con gobernabilidad alta; fase 2-3 |
-| MED-34 | Seguridad urbana focalizada (se propone partirla) | 2, local. (a) Urbanismo social y veda de armas: la caída de homicidios fue 66 % mayor en los barrios intervenidos de Medellín (razón de tasas 0,33); veda 0,87 en Bogotá y 0,86 en Cali. (b) Patrullaje focalizado: −57 % de delito reportado donde coinciden patrullaje y servicios (Blattman y otros 2021), con desplazamiento y una cota de menos de 2 % de reducción total; costo ≈ 0 | Control de violencia, no de riqueza; (a) y (b) tienen evidencia opuesta | Medir el efecto en riqueza local, y probar (a) y (b) por separado | Presupuesto; 18 de 18; fase 0, en ciudades |
+| MED-34 | Seguridad urbana focalizada (partida en MED-34a y MED-34b: respuesta 3 de Edwin, 9-dic) | 2, local. (a) Urbanismo social y veda de armas: la caída de homicidios fue 66 % mayor en los barrios intervenidos de Medellín (razón de tasas 0,33); veda 0,87 en Bogotá y 0,86 en Cali. (b) Patrullaje focalizado: −57 % de delito reportado donde coinciden patrullaje y servicios (Blattman y otros 2021), con desplazamiento y una cota de menos de 2 % de reducción total; costo ≈ 0 | Control de violencia, no de riqueza; (a) y (b) tienen evidencia opuesta | Medir el efecto en riqueza local, y probar (a) y (b) por separado | Presupuesto; 18 de 18; fase 0, en ciudades |
 | MED-35 | Competencia y menos trámites | 3 («techo»: bajar la dispersión de la productividad de 0,70 a 0,60 da +20 % de PTF; la apertura de los noventa dio +3,3 log-puntos por selección); 0 | Efecto con supuestos | Evaluar la mejora de trámites con microdatos de plantas, por sector | Decreto; 12 de 18; fase 1-2; rezago de 10 años |
 | MED-37 | Cooperación local en recursos comunes | 2, de laboratorio (Cárdenas 2009; Cárdenas y Ostrom 2004: 1.095 participantes en diez veredas; una regla externa sube de 14 % a 40-50 % las decisiones óptimas); 0 | Sin eslabón medido a riqueza o distribución; es el ancla de la reciprocidad de M6 | Probar a escala: la validez externa de grupos de ocho personas | Gestión; 18 de 18; rinde con confianza alta; fase 0, junto a MED-16, 28 y 32 |
 | FIN-03 | Reducir el gravamen a los movimientos financieros (4 por mil) | 2 (panel de bancos); ingreso perdido de 0,8 a 0,9 % (15.000 a 16.700) | El margen no está conectado a inversión | Ver sección 6.2 | Ley; fase 1 |
@@ -583,3 +583,12 @@ Las de M7 (8-dic); ninguna se descargó en esta sesión. Ids del catálogo propu
 Las cuatro de la sección 10: la lista corta de 14, partir MED-24 y MED-34, el trato de las medidas financieras y las medidas sin costo.
 
 **Nota de la integración (8-dic).** Las secciones «Tecnologías (pregunta 10)» (de M1.38 y M1.39) y «Agendas (pregunta 12)» (de M7.31) quedaron llenas con lo que propusieron M1 y M7, sin cambiar las de medidas. Cada una trae su pregunta para Edwin (la cartera de cinco y el arranque de la IA; las ocho agendas); no hay ecuaciones nuevas aquí y no se tocó `src/`.
+
+### Respuestas de Edwin (9-dic)
+
+- Lista corta de 14: aprobada (respuesta 2).
+- MED-24 y MED-34: partidas en dos filas cada una (respuesta 3); el detalle de cada parte está en `datos/medidas_escenarios.json`.
+- Medidas financieras: FIN-02 en la lista corta, a los órdenes solo cuando M11 pase su bóveda; FIN-03 a FIN-05, candidatas (respuesta 4).
+- MED-15, MED-18 y MED-30: entran con su costo de cero al techo, marcado (respuesta 5).
+- Tecnologías: las cinco, con la IA como eje, que arranca de cero en 2024 (respuestas 6 y 7).
+- Agendas: las ocho, con la 7 y la 8 en exploración (respuesta 9).

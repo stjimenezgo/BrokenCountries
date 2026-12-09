@@ -3803,7 +3803,7 @@
    "**El rescate aparte en la deuda.** M2.20 suma a^resc_t, el costo neto de los rescates de M11 (contable, σ = 0), separado de los otros ajustes a_t. Con M11 apagado, a^resc = 0 y el rescate sigue en la cuña, como hoy (pregunta 11 de la lista de la integración, opción b).",
    "**Nombre.** El puente hipotecario se llamaba ν_V en M11 y chocaba con ν_V de M2.9 (la respuesta a la violencia): en los dos motores pasa a ν_N.",
    "**Neutro.** Con ν_L = ν_N = ν_c = ν_H = 0 y a^resc = 0, M2.4, M2.6, M2.9 y M2.20 son las del 5-dic.",
-   "**Clasificación de los enlaces.** Donde la tabla de «Entradas» de M2 difiere de `datos/acople_aleatorio.json`, manda el JSON: los enlaces que vienen de M1 (e01 a e15) pasan con σ = 0 mientras Edwin no conteste si los choques externos también llevan peso aleatorio (pregunta 18 de la lista consolidada), y la inversión efectiva de M3 (e16) es contable, porque M2 la suma al capital público en pesos.",
+   "**Clasificación de los enlaces.** Donde la tabla de «Entradas» de M2 difiere de `datos/acople_aleatorio.json`, manda el JSON: los enlaces de choque que vienen de M1 (e01 a e15) llevan A1 desde la respuesta 18 de Edwin (9-dic), salvo lo que M2 suma como plata (desembolsos, remesas, producción y financiamiento multilateral), que pasa con σ = 0, y la inversión efectiva de M3 (e16) es contable, porque M2 la suma al capital público en pesos.",
    "**Adopción digital de M7.** M2 lee `m7.digital` (adopción de celular, internet y banda ancha) del mismo año, como dice el contrato; la tabla de «Entradas» no la listaba."
   ]
  }

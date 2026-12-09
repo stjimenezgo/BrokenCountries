@@ -4296,10 +4296,10 @@
    "estudio_que_falta": "(1) Incidencia por decil con la historia de cotizaciones (PILA) y los registros de pensionados, para fijar el signo sobre el Gini. (2) Efecto de las alzas de cotización pensional de reformas anteriores (la Ley 797 de 2003 subió 2 puntos la cotización) sobre cotización e informalidad, con encuesta de hogares y PILA (PROPUESTAS 7.2; estudio 3 de la sección 9)."
   },
   {
-   "id": "MED-24",
+   "id": "MED-24a",
    "familia": "E",
-   "nombre": "Reforma a la salud (atención primaria territorial y cambio del aseguramiento)",
-   "mecanismo": "Más atención primaria y prevención; cambia quién administra el riesgo y los pagos.",
+   "nombre": "Reforma a la salud (a): atención primaria territorial y prevención",
+   "mecanismo": "Más atención primaria y prevención en el territorio.",
    "cambios_modelo": {
     "palancas": [
      "health (% del PIB)"
@@ -4318,9 +4318,9 @@
    "evidencia": {
     "calidad": "evidencia parcial: cuasiexperimental en Colombia para el aseguramiento subsidiado (regresión discontinua); Brasil para la atención primaria; la reorganización del aseguramiento, sin evidencia",
     "peldano": 3,
-    "etiqueta": "asimétrico en la atención primaria; ancho y simétrico en la reorganización",
+    "etiqueta": "asimétrico (analogía con Brasil; peldaño 2 solo para el aseguramiento subsidiado actual)",
     "sin_evidencia_de_impacto": false,
-    "magnitud": "Sin evaluación en Colombia. Costa Rica: los equipos básicos de atención primaria bajaron la mortalidad infantil 8 % (resumen; no verificado). La reforma se archivó en la Comisión Séptima del Senado en abril de 2024 y, según una fuente no verificada, de nuevo en diciembre de 2025. Brecha 02: Miller, Pinto y Vera-Hernández (2013; regresión discontinua sobre el puntaje del Sisbén, umbral municipal de 45,03-45,83, ancho de ±2): el régimen subsidiado sube la visita preventiva +0,29 (EE 0,11; +75 %) y los controles de crecimiento +1,50 por año, y baja el gasto hospitalario de bolsillo −58.870 COP y su variabilidad −67.499; sin efecto en el peso al nacer. Evalúa el aseguramiento de la Ley 100 que la reforma reorganiza, no la reorganización. Rocha y Soares (2010, Brasil; solo resumen): la salud familiar bajó la mortalidad, sobre todo de los menores. Camacho y Conover (2011): manipulación del puntaje del Sisbén.",
+    "magnitud": "Brasil: el programa de salud de la familia bajó la mortalidad, sobre todo la de menores (Rocha y Soares 2010; resumen). Colombia: el régimen subsidiado sube la visita preventiva +0,29 (+75 %) y los controles de crecimiento +1,50 por año, y baja el gasto hospitalario de bolsillo (Miller, Pinto y Vera-Hernández 2013, regresión discontinua): evalúa el sistema que la reforma cambia, no la reforma.",
     "fuente": "Rosero-Bixby (2004), resumen. Fichas T10 P7, T06 P5 y P8, ficha 2022 §4. Miller, Pinto y Vera-Hernández (2013), AEJ: Applied 5(4); Rocha y Soares (2010), Health Economics 19(S1); Camacho y Conover (2011). Brecha 02 §3.2.",
     "rol_en_banco": "efecto medido del aseguramiento subsidiado (peldaño 2) y analogía de atención primaria (peldaño 3); sin efecto de la reorganización"
    },
@@ -4445,7 +4445,163 @@
    "orden_riqueza": "sin_puesto",
    "orden_distribucion": "sin_puesto",
    "estudio_que_falta": "Para (b): aprovechar los traslados de afiliados y las intervenciones de EPS como variación de quién administra el riesgo; diferencias en diferencias del uso de servicios y del gasto de bolsillo con RIPS y BDUA. Para (a): leer completo a Rocha y Soares y buscar un estudio de atención primaria en Colombia; el dato de Costa Rica sigue sin verificar (PROPUESTAS 7.4; estudio 5 de la sección 9).",
-   "nota_particion_8dic": "Sigue sin partirse: es la pregunta 2 de docs/PROPUESTAS-PARA-EDWIN.md, sección 10, abierta. La partición propuesta de arriba no entra a los conteos."
+   "nota_particion_8dic": "Sigue sin partirse: es la pregunta 2 de docs/PROPUESTAS-PARA-EDWIN.md, sección 10, abierta. La partición propuesta de arriba no entra a los conteos.",
+   "parte_de": "MED-24",
+   "partida_el": "9-dic-2026, respuesta 3 de Edwin"
+  },
+  {
+   "id": "MED-24b",
+   "familia": "E",
+   "nombre": "Reforma a la salud (b): cambio de quién administra el riesgo y los pagos",
+   "mecanismo": "Cambia quién administra el riesgo y los pagos del aseguramiento.",
+   "cambios_modelo": {
+    "palancas": [
+     "health (% del PIB)"
+    ],
+    "mecanismos": [
+     "capacidadTerritorial",
+     "rigidez (el aseguramiento en salud es inflexible: $46,5 billones en el PGN de 2026)",
+     "ejecucion territorial"
+    ],
+    "modulos": [
+     "M2",
+     "M3"
+    ],
+    "canal": "salud y gasto"
+   },
+   "evidencia": {
+    "calidad": "evidencia parcial: cuasiexperimental en Colombia para el aseguramiento subsidiado (regresión discontinua); Brasil para la atención primaria; la reorganización del aseguramiento, sin evidencia",
+    "peldano": 5,
+    "etiqueta": "ancho y simétrico (sin evidencia)",
+    "sin_evidencia_de_impacto": false,
+    "magnitud": "Sin evidencia de impacto (peldaño 5). Estudio que haría falta: traslados de afiliados e intervenciones de EPS como variación de quién administra el riesgo, con RIPS y BDUA (diferencias en diferencias del uso de servicios y del gasto de bolsillo).",
+    "fuente": "Rosero-Bixby (2004), resumen. Fichas T10 P7, T06 P5 y P8, ficha 2022 §4. Miller, Pinto y Vera-Hernández (2013), AEJ: Applied 5(4); Rocha y Soares (2010), Health Economics 19(S1); Camacho y Conover (2011). Brecha 02 §3.2.",
+    "rol_en_banco": "efecto medido del aseguramiento subsidiado (peldaño 2) y analogía de atención primaria (peldaño 3); sin efecto de la reorganización"
+   },
+   "costo_fiscal_pib": {
+    "bajo": 0.0,
+    "central": 0.6,
+    "alto": 0.7,
+    "unidad": "% del PIB por año; positivo = costo neto, negativo = ingreso neto",
+    "nota": "CARF (septiembre de 2025, pp. 8 y 57-58): +0,6 % del PIB por año frente al esquema vigente y 0,7 frente al escenario oficial, en 2026-2036. En disputa: el aval fiscal de MinHacienda da un superávit medio de 0,2 % del PIB con los impuestos saludables (bajo = 0).",
+    "anterior": {
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "nota": "Sin dato."
+    },
+    "fuente_brecha": "brecha 02 §5 (CARF; MinHacienda, datos.gov.co 5phs-yqfw y xjxk-qhsc; CONPES 3831 y 3932; NBER WP 31737)"
+   },
+   "rezago_anios": {
+    "bajo": 3,
+    "central": 5,
+    "alto": 10,
+    "nota": ""
+   },
+   "factibilidad": {
+    "instrumento": "ley",
+    "perdedores_organizados": true,
+    "quien_pierde": "aseguradoras, prestadores, gremios médicos y algunos territorios",
+    "costo_visible_mayoria": true,
+    "eficacia": {
+     "depende_de_G": "alta",
+     "depende_de_C": "alta",
+     "por_que": "la parte territorial depende de la capacidad municipal; la transición, de la confianza de usuarios y prestadores"
+    },
+    "adopcion_por_celda": {
+     "F-alta|G-alta|C-baja": "media",
+     "F-alta|G-alta|C-alta": "alta",
+     "F-alta|G-media|C-baja": "baja",
+     "F-alta|G-media|C-alta": "media",
+     "F-alta|G-baja|C-baja": "baja",
+     "F-alta|G-baja|C-alta": "baja",
+     "F-media|G-alta|C-baja": "baja",
+     "F-media|G-alta|C-alta": "baja",
+     "F-media|G-media|C-baja": "baja",
+     "F-media|G-media|C-alta": "baja",
+     "F-media|G-baja|C-baja": "baja",
+     "F-media|G-baja|C-alta": "baja",
+     "F-baja|G-alta|C-baja": "baja",
+     "F-baja|G-alta|C-alta": "baja",
+     "F-baja|G-media|C-baja": "baja",
+     "F-baja|G-media|C-alta": "baja",
+     "F-baja|G-baja|C-baja": "baja",
+     "F-baja|G-baja|C-alta": "baja"
+    },
+    "celdas_viables_de_18": 3,
+    "celdas_viables_primera_legislatura_de_18": 6,
+    "matriz_F_por_G_con_C_alta": {
+     "F-alta": {
+      "G-alta": "alta",
+      "G-media": "media",
+      "G-baja": "baja"
+     },
+     "F-media": {
+      "G-alta": "baja",
+      "G-media": "baja",
+      "G-baja": "baja"
+     },
+     "F-baja": {
+      "G-alta": "baja",
+      "G-media": "baja",
+      "G-baja": "baja"
+     }
+    },
+    "matriz_F_por_G_con_C_baja": {
+     "F-alta": {
+      "G-alta": "media",
+      "G-media": "baja",
+      "G-baja": "baja"
+     },
+     "F-media": {
+      "G-alta": "baja",
+      "G-media": "baja",
+      "G-baja": "baja"
+     },
+     "F-baja": {
+      "G-alta": "baja",
+      "G-media": "baja",
+      "G-baja": "baja"
+     }
+    }
+   },
+   "riesgos": "Interrupción del servicio en la transición; liquidez del sistema; captura territorial; ejecución territorial débil.",
+   "secuencia": {
+    "fase": 3,
+    "nota": "Después de MED-15, para la parte territorial."
+   },
+   "clase_de_hipotesis": [
+    "solo_con_gobernabilidad_alta",
+    "solo_con_confianza_alta",
+    "solo_con_favorabilidad_alta",
+    "ventana_de_primera_legislatura"
+   ],
+   "nombre_corto": "Reforma a la salud",
+   "particion_propuesta": [
+    {
+     "id": "MED-24a",
+     "nombre": "Atención primaria territorial y aseguramiento subsidiado de los pobres",
+     "peldano": 3,
+     "etiqueta": "intervalo asimétrico (Miller y otros 2013 en Colombia; Rocha y Soares 2010 en Brasil)"
+    },
+    {
+     "id": "MED-24b",
+     "nombre": "Reorganización del aseguramiento (gestoras, redes integradas, pagos)",
+     "peldano": 5,
+     "etiqueta": "intervalo ancho y simétrico; sin evidencia"
+    }
+   ],
+   "particion_estado": "propuesta de la brecha 02 §3.2; no aplicada en los conteos; decisión pendiente (D10)",
+   "correcciones_brechas": [
+    "brecha 02: evidencia parcial; partición propuesta en MED-24a y MED-24b; costo de 0,0-0,7 % del PIB (CARF)."
+   ],
+   "lista": "reforma_sin_puesto",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Para (b): aprovechar los traslados de afiliados y las intervenciones de EPS como variación de quién administra el riesgo; diferencias en diferencias del uso de servicios y del gasto de bolsillo con RIPS y BDUA. Para (a): leer completo a Rocha y Soares y buscar un estudio de atención primaria en Colombia; el dato de Costa Rica sigue sin verificar (PROPUESTAS 7.4; estudio 5 de la sección 9).",
+   "nota_particion_8dic": "Sigue sin partirse: es la pregunta 2 de docs/PROPUESTAS-PARA-EDWIN.md, sección 10, abierta. La partición propuesta de arriba no entra a los conteos.",
+   "parte_de": "MED-24",
+   "partida_el": "9-dic-2026, respuesta 3 de Edwin"
   },
   {
    "id": "MED-25",
@@ -5628,10 +5784,10 @@
    "estudio_que_falta": "Efecto de la capacidad de sanción sobre el cumplimiento, con microdatos de la Fiscalía (PROPUESTAS 8)."
   },
   {
-   "id": "MED-34",
+   "id": "MED-34a",
    "familia": "G",
-   "nombre": "Seguridad urbana focalizada (urbanismo social con transporte y veda intermitente del porte de armas)",
-   "mecanismo": "Obras de barrio con transporte y restricción del porte de armas en días de riesgo bajan los homicidios locales.",
+   "nombre": "Seguridad urbana (a): urbanismo social con transporte y veda intermitente del porte de armas",
+   "mecanismo": "Obras de barrio con transporte y restricción del porte de armas en días de riesgo.",
    "cambios_modelo": {
     "palancas": [
      "security (local)",
@@ -5651,7 +5807,7 @@
     "peldano": 2,
     "etiqueta": "efecto (local)",
     "sin_evidencia_de_impacto": false,
-    "magnitud": "Medellín: la caída de homicidios fue 66 % mayor en los barrios intervenidos (razón de tasas 0,33; IC 95 % 0,18-0,61). Veda al porte de armas: razón de tasas 0,87 (0,77-0,98) en Bogotá y 0,86 (0,76-0,97) en Cali. La policía comunitaria no mostró efecto en seis experimentos de otros países. Brecha 02: el experimento de Bogotá (Blattman, Green, Ortega y Tobón 2021, JEEA; 1.919 calles asignadas al azar en 2016) muestra que el patrullaje duplicado y los servicios municipales, solos, no reducen el delito con significancia; donde coinciden, el delito reportado cae 57 %, con desplazamiento a calles a menos de 250 m (propiedad +1.384, 5 %; violentos −369, 3 %; homicidios y delitos sexuales −86, 7 %, no significativo) y una cota de menos de 2 % de reducción total.",
+    "magnitud": "Medellín: la caída de homicidios fue 66 % mayor en los barrios intervenidos (razón de tasas 0,33; IC 95 % 0,18-0,61). Veda al porte de armas: razón de tasas 0,87 en Bogotá y 0,86 en Cali.",
     "fuente": "Cerdá y otros (2012), Am J Epidemiol 175(10); Villaveces y otros (2000). Fichas T10 P3, T09 P5 y P10. Blattman, Green, Ortega y Tobón (2021), JEEA 19(4); NBER WP 23941. Brecha 02 §4.",
     "rol_en_banco": "efecto medido en Colombia, local"
    },
@@ -5777,7 +5933,163 @@
    "orden_riqueza": "sin_puesto",
    "orden_distribucion": "sin_puesto",
    "estudio_que_falta": "Medir el efecto en riqueza local, y probar (a) urbanismo social con veda de armas y (b) patrullaje focalizado por separado (PROPUESTAS 8; partir la fila es la pregunta 2, abierta).",
-   "nota_particion_8dic": "Sigue sin partirse: es la pregunta 2 de docs/PROPUESTAS-PARA-EDWIN.md, sección 10, abierta. La partición propuesta de arriba no entra a los conteos."
+   "nota_particion_8dic": "Sigue sin partirse: es la pregunta 2 de docs/PROPUESTAS-PARA-EDWIN.md, sección 10, abierta. La partición propuesta de arriba no entra a los conteos.",
+   "parte_de": "MED-34",
+   "partida_el": "9-dic-2026, respuesta 3 de Edwin"
+  },
+  {
+   "id": "MED-34b",
+   "familia": "G",
+   "nombre": "Seguridad urbana (b): patrullaje focalizado con servicios municipales",
+   "mecanismo": "Patrullaje duplicado y servicios municipales en calles de alto delito.",
+   "cambios_modelo": {
+    "palancas": [
+     "security (local)",
+     "infra (local)"
+    ],
+    "mecanismos": [
+     "conflicto urbano en M4 (municipal)",
+     "confianza local"
+    ],
+    "modulos": [
+     "M4"
+    ],
+    "canal": "violencia urbana"
+   },
+   "evidencia": {
+    "calidad": "cuasiexperimental en Colombia (local)",
+    "peldano": 2,
+    "etiqueta": "efecto local con desplazamiento (efecto total incierto)",
+    "sin_evidencia_de_impacto": false,
+    "magnitud": "Bogotá (Blattman, Green, Ortega y Tobón 2021; 1.919 calles al azar): solos no reducen el delito con significancia; donde coinciden, el delito reportado cae 57 %, con desplazamiento a calles cercanas y una cota de menos de 2 % de reducción total.",
+    "fuente": "Cerdá y otros (2012), Am J Epidemiol 175(10); Villaveces y otros (2000). Fichas T10 P3, T09 P5 y P10. Blattman, Green, Ortega y Tobón (2021), JEEA 19(4); NBER WP 23941. Brecha 02 §4.",
+    "rol_en_banco": "efecto medido en Colombia, local"
+   },
+   "costo_fiscal_pib": {
+    "bajo": 0.0,
+    "central": null,
+    "alto": null,
+    "unidad": "% del PIB por año; positivo = costo neto, negativo = ingreso neto",
+    "nota": "Bogotá reasignó recursos sin aumentar presupuesto ni personal (Blattman y otros 2021); costos de coordinación no medidos. Urbanismo social: Cerdá y otros no reportan el costo.",
+    "anterior": {
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "nota": "Sin dato."
+    },
+    "tipo": "dato parcial",
+    "fuente_brecha": "brecha 02 §5 (CARF; MinHacienda, datos.gov.co 5phs-yqfw y xjxk-qhsc; CONPES 3831 y 3932; NBER WP 31737)"
+   },
+   "rezago_anios": {
+    "bajo": 1,
+    "central": 2,
+    "alto": 4,
+    "nota": ""
+   },
+   "factibilidad": {
+    "instrumento": "presupuesto",
+    "perdedores_organizados": false,
+    "quien_pierde": "nadie en concreto",
+    "costo_visible_mayoria": false,
+    "eficacia": {
+     "depende_de_G": "media",
+     "depende_de_C": "media",
+     "por_que": "lo ejecutan las alcaldías; validez externa por probar"
+    },
+    "adopcion_por_celda": {
+     "F-alta|G-alta|C-baja": "alta",
+     "F-alta|G-alta|C-alta": "alta",
+     "F-alta|G-media|C-baja": "media",
+     "F-alta|G-media|C-alta": "media",
+     "F-alta|G-baja|C-baja": "media",
+     "F-alta|G-baja|C-alta": "media",
+     "F-media|G-alta|C-baja": "media",
+     "F-media|G-alta|C-alta": "media",
+     "F-media|G-media|C-baja": "media",
+     "F-media|G-media|C-alta": "media",
+     "F-media|G-baja|C-baja": "media",
+     "F-media|G-baja|C-alta": "media",
+     "F-baja|G-alta|C-baja": "media",
+     "F-baja|G-alta|C-alta": "media",
+     "F-baja|G-media|C-baja": "media",
+     "F-baja|G-media|C-alta": "media",
+     "F-baja|G-baja|C-baja": "media",
+     "F-baja|G-baja|C-alta": "media"
+    },
+    "celdas_viables_de_18": 18,
+    "celdas_viables_primera_legislatura_de_18": 18,
+    "matriz_F_por_G_con_C_alta": {
+     "F-alta": {
+      "G-alta": "alta",
+      "G-media": "media",
+      "G-baja": "media"
+     },
+     "F-media": {
+      "G-alta": "media",
+      "G-media": "media",
+      "G-baja": "media"
+     },
+     "F-baja": {
+      "G-alta": "media",
+      "G-media": "media",
+      "G-baja": "media"
+     }
+    },
+    "matriz_F_por_G_con_C_baja": {
+     "F-alta": {
+      "G-alta": "alta",
+      "G-media": "media",
+      "G-baja": "media"
+     },
+     "F-media": {
+      "G-alta": "media",
+      "G-media": "media",
+      "G-baja": "media"
+     },
+     "F-baja": {
+      "G-alta": "media",
+      "G-media": "media",
+      "G-baja": "media"
+     }
+    }
+   },
+   "riesgos": "Desplazamiento del delito; validez externa (una ciudad y 48 barrios).",
+   "secuencia": {
+    "fase": 0,
+    "nota": "En ciudades (fases 0-1)."
+   },
+   "clase_de_hipotesis": [
+    "robusta_candidata_con_condiciones"
+   ],
+   "nombre_corto": "Seguridad urbana focalizada",
+   "clase_de_hipotesis_anterior": [
+    "robusta_candidata"
+   ],
+   "particion_propuesta": [
+    {
+     "id": "MED-34a",
+     "nombre": "Urbanismo social con transporte y veda intermitente del porte de armas",
+     "evidencia": "cuasiexperimental local (Medellín; Bogotá y Cali)",
+     "clase": "robusta (candidata)"
+    },
+    {
+     "id": "MED-34b",
+     "nombre": "Patrullaje focalizado en puntos calientes, con o sin servicios",
+     "evidencia": "experimental (Bogotá): efecto agregado nulo, con desplazamiento",
+     "clase": "sin efecto agregado"
+    }
+   ],
+   "particion_estado": "propuesta de la brecha 02 §4; decisión pendiente (D10)",
+   "correcciones_brechas": [
+    "brecha 02: debilitada por el experimento de Bogotá; clase «con condiciones»; partición propuesta."
+   ],
+   "lista": "candidata",
+   "orden_riqueza": "sin_puesto",
+   "orden_distribucion": "sin_puesto",
+   "estudio_que_falta": "Medir el efecto en riqueza local, y probar (a) urbanismo social con veda de armas y (b) patrullaje focalizado por separado (PROPUESTAS 8; partir la fila es la pregunta 2, abierta).",
+   "nota_particion_8dic": "Sigue sin partirse: es la pregunta 2 de docs/PROPUESTAS-PARA-EDWIN.md, sección 10, abierta. La partición propuesta de arriba no entra a los conteos.",
+   "parte_de": "MED-34",
+   "partida_el": "9-dic-2026, respuesta 3 de Edwin"
   },
   {
    "id": "MED-35",
