@@ -106,6 +106,12 @@ export const P = {
   initialDebtGDP: 0.55, multiShare: 0.12, fxShare: 0.35, maturityQ: 24,
   rf0: 0.04, inflTargetA: 0.03, worldInflQ: 0.005,
   maxSpread: 0.40,
+  // Riesgo común percibido (logit anual de default, commonZ en debt.js). Antes escritos a mano; se leen del mundo
+  // (w.par) para poder darle a cada mundo un juego de parámetros aparte. Referencias fijas: deuda 0,6, déficit 0,04,
+  // aprobación 0,4 e inflación 0,06 (ver docs/MODELO.md, «Arranque en un año real (anclas) y juego de parámetros»).
+  risk: { c0: -4.3, cb: 3.5, cd: 12, cv: 6, ca: 3, cP: 0.8, cPi: 8, cr: 10 },
+  domPremium: 0.01,      // prima de la deuda nueva en pesos sobre la tasa mundial más el spread (anual)
+  gA: 1,                 // escala de la deriva de productividad (frontierGrowth, growthHc, growthInfra); 1 = los valores de arriba
   bridge: { quarters: 2, max: 0.04, regen: 0.125 },  // línea de crédito flexible del multilateral (puente antes del default)
   // política
   electionEvery: 16,
