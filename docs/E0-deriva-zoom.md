@@ -188,7 +188,7 @@ Con el límite superior del intervalo de 95 % y 1.000 semillas:
 
 ## Pendientes
 
-1. Repetir con la corrección del juego aparte (`parametros`: g_M, g_A, c_0, c_V, c_r y el tope del spread): la compuerta se juzga con esa deriva, no con esta.
+1. ~~Repetir con la corrección del juego aparte~~: hecho el 9-dic en `docs/E0-deriva-corregida.md` (`tools/juego_aparte.js`). La compuerta sigue sin pasar: 2010, 33,2 %; 2014, 3,5 %, solo con un g_M que hunde el desempleo; 2026, 99,8 %. El bloque de deuda calibrado no valida en 2015-2025.
 2. Aprobación de Steven de los enganches 2 (series observadas) y 7 (regla fiscal) para la lectura completa; con el 2, repetir desde 2010 y 2014 con las series observadas de tasa y petróleo, y con A1 prendido como sensibilidad.
 3. Bajar a `datos/` la composición de la deuda por año (moneda extranjera y multilateral), el desempleo regional de la GEIH y la nota histórica (f02), y repetir con esos valores en lugar de los neutros.
 4. Aclarar con Steven la diferencia de 2026 con la copia del 8-dic (mediana 11 frente a 7).

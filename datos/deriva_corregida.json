@@ -1,0 +1,2316 @@
+{
+ "generado": "node tools/juego_aparte.js",
+ "fecha": "2026-12-09",
+ "semillas": 1000,
+ "trimestres": 40,
+ "semilla0": 1000,
+ "juego_aparte": {
+  "valores": {
+   "gLF": 0.003,
+   "maxSpread": 0.1076,
+   "rf0": 0.0377,
+   "c0": -2.3170007576292058,
+   "cr": -8.464440126721374,
+   "gM": 0.009227539062500002
+  },
+  "papel": {
+   "gLF": "paso 1, ancla por dato (población, 1,20 % al año en 2011-2024)",
+   "maxSpread": "paso 1, máximo del EMBIG diario de 1998-2014",
+   "rf0": "paso 1, media del Tesoro a 5 años de 1990-2026",
+   "c0": "paso 2, libre, bloque forzado contra el EMBIG de 1998-2014",
+   "cr": "paso 2, libre, ídem",
+   "gM": "paso 3, libre, PIB constante de 2.85 % al año antes del default (centro de la banda de M2 que cita M9), con 2010 y 2014",
+   "gA": "no se libera: 1 (medido: a 2,5 veces mueve el PIB constante unas décimas)",
+   "cV": "sin término en commonZ (enganche 2)"
+  }
+ },
+ "paso2": {
+  "c0": -2.3170007576292058,
+  "cr": -8.464440126721374,
+  "rmse_pb": 103.25708196733237,
+  "mejor_de_la_malla": {
+   "c0": -2.25,
+   "cr": -10,
+   "rmse_pb": 106.80869005145644
+  },
+  "perfil_cr": {
+   "0": {
+    "c0": -2.5,
+    "rmse_pb": 111.28579615772632
+   },
+   "5": {
+    "c0": -2.25,
+    "rmse_pb": 118.57747789047167
+   },
+   "10": {
+    "c0": -2.25,
+    "rmse_pb": 129.05805470759063
+   },
+   "20": {
+    "c0": -2.5,
+    "rmse_pb": 152.48362372810692
+   },
+   "-30": {
+    "c0": -2.25,
+    "rmse_pb": 145.71514339438951
+   },
+   "-20": {
+    "c0": -2.5,
+    "rmse_pb": 120.33749725067486
+   },
+   "-10": {
+    "c0": -2.25,
+    "rmse_pb": 106.80869005145644
+   },
+   "-5": {
+    "c0": -2.25,
+    "rmse_pb": 108.49776098925554
+   }
+  },
+  "semillas": 40,
+  "bloque": {
+   "calibrado": {
+    "rmse_pb": 103.43651220255131,
+    "rmse_validacion_pb": 480.1156133318756,
+    "sin_cubrir": 0.07084821428571429,
+    "calibracion": [
+     {
+      "desde": "1998T1",
+      "hasta": "1999T2",
+      "trimestres": 6,
+      "modelo_pb": 627.8381258421263,
+      "embig_pb": 515.4
+     },
+     {
+      "desde": "2000T2",
+      "hasta": "2011T1",
+      "trimestres": 44,
+      "modelo_pb": 373.09009786645686,
+      "embig_pb": 390.00909090909107
+     },
+     {
+      "desde": "2011T3",
+      "hasta": "2014T4",
+      "trimestres": 14,
+      "modelo_pb": 136.23114614592592,
+      "embig_pb": 161.6642857142857
+     }
+    ],
+    "validacion": [
+     {
+      "desde": "2015T1",
+      "hasta": "2021T1",
+      "trimestres": 25,
+      "modelo_pb": 599.3243876893524,
+      "embig_pb": 225.0079999999999
+     },
+     {
+      "desde": "2021T3",
+      "hasta": "2025T4",
+      "trimestres": 18,
+      "modelo_pb": 817.1903555448844,
+      "embig_pb": 338.34444444444443
+     }
+    ],
+    "notas_del_modelo": {
+     "2000T2-2011T1 (real: BB+)": {
+      "CCC": 0.4090909090909092,
+      "B": 0.3863636363636365,
+      "BB-": 0.20454545454545467
+     },
+     "2011T3-2014T4 (real: BBB)": {
+      "BB-": 1.0000000000000004
+     },
+     "2015T1-2021T1 (real: BBB)": {
+      "B": 0.24000000000000019,
+      "CCC": 0.5600000000000002,
+      "CC": 0.20000000000000015
+     },
+     "2021T3-2025T4 (real: BB+ y BB)": {
+      "CC": 0.8888888888888893,
+      "CCC": 0.11111111111111119
+     }
+    },
+    "serie": [
+     {
+      "t": "1998T1",
+      "modelo_pb": 559.5,
+      "embig_pb": 292.8
+     },
+     {
+      "t": "1998T2",
+      "modelo_pb": 566.5,
+      "embig_pb": 325.4
+     },
+     {
+      "t": "1998T3",
+      "modelo_pb": 600.6,
+      "embig_pb": 593.8
+     },
+     {
+      "t": "1998T4",
+      "modelo_pb": 647.7,
+      "embig_pb": 715.1
+     },
+     {
+      "t": "1999T1",
+      "modelo_pb": 741,
+      "embig_pb": 605.6
+     },
+     {
+      "t": "1999T2",
+      "modelo_pb": 651.8,
+      "embig_pb": 559.7
+     },
+     {
+      "t": "1999T3",
+      "modelo_pb": 601,
+      "embig_pb": 675.6
+     },
+     {
+      "t": "1999T4",
+      "modelo_pb": 555.7,
+      "embig_pb": 523.6
+     },
+     {
+      "t": "2000T1",
+      "modelo_pb": 427.7,
+      "embig_pb": 478.4
+     },
+     {
+      "t": "2000T2",
+      "modelo_pb": 496.4,
+      "embig_pb": 725.3
+     },
+     {
+      "t": "2000T3",
+      "modelo_pb": 547.7,
+      "embig_pb": 701.7
+     },
+     {
+      "t": "2000T4",
+      "modelo_pb": 605.6,
+      "embig_pb": 772.2
+     },
+     {
+      "t": "2001T1",
+      "modelo_pb": 704,
+      "embig_pb": 668
+     },
+     {
+      "t": "2001T2",
+      "modelo_pb": 696.1,
+      "embig_pb": 599.7
+     },
+     {
+      "t": "2001T3",
+      "modelo_pb": 720.1,
+      "embig_pb": 557.6
+     },
+     {
+      "t": "2001T4",
+      "modelo_pb": 746.8,
+      "embig_pb": 555
+     },
+     {
+      "t": "2002T1",
+      "modelo_pb": 593.7,
+      "embig_pb": 552.5
+     },
+     {
+      "t": "2002T2",
+      "modelo_pb": 622.3,
+      "embig_pb": 553.2
+     },
+     {
+      "t": "2002T3",
+      "modelo_pb": 710.2,
+      "embig_pb": 842.6
+     },
+     {
+      "t": "2002T4",
+      "modelo_pb": 751.9,
+      "embig_pb": 783.3
+     },
+     {
+      "t": "2003T1",
+      "modelo_pb": 625.3,
+      "embig_pb": 646.4
+     },
+     {
+      "t": "2003T2",
+      "modelo_pb": 624.2,
+      "embig_pb": 485.9
+     },
+     {
+      "t": "2003T3",
+      "modelo_pb": 578.6,
+      "embig_pb": 447.8
+     },
+     {
+      "t": "2003T4",
+      "modelo_pb": 561.3,
+      "embig_pb": 450
+     },
+     {
+      "t": "2004T1",
+      "modelo_pb": 486.4,
+      "embig_pb": 407.5
+     },
+     {
+      "t": "2004T2",
+      "modelo_pb": 429.9,
+      "embig_pb": 463.8
+     },
+     {
+      "t": "2004T3",
+      "modelo_pb": 419.9,
+      "embig_pb": 425.8
+     },
+     {
+      "t": "2004T4",
+      "modelo_pb": 391.2,
+      "embig_pb": 367.9
+     },
+     {
+      "t": "2005T1",
+      "modelo_pb": 288.3,
+      "embig_pb": 363.8
+     },
+     {
+      "t": "2005T2",
+      "modelo_pb": 287.8,
+      "embig_pb": 374
+     },
+     {
+      "t": "2005T3",
+      "modelo_pb": 283.2,
+      "embig_pb": 296.3
+     },
+     {
+      "t": "2005T4",
+      "modelo_pb": 274.2,
+      "embig_pb": 256.8
+     },
+     {
+      "t": "2006T1",
+      "modelo_pb": 216.9,
+      "embig_pb": 185.4
+     },
+     {
+      "t": "2006T2",
+      "modelo_pb": 203.9,
+      "embig_pb": 198.5
+     },
+     {
+      "t": "2006T3",
+      "modelo_pb": 201.4,
+      "embig_pb": 209.9
+     },
+     {
+      "t": "2006T4",
+      "modelo_pb": 200.6,
+      "embig_pb": 183.9
+     },
+     {
+      "t": "2007T1",
+      "modelo_pb": 161.6,
+      "embig_pb": 166.4
+     },
+     {
+      "t": "2007T2",
+      "modelo_pb": 153.3,
+      "embig_pb": 127
+     },
+     {
+      "t": "2007T3",
+      "modelo_pb": 150,
+      "embig_pb": 167.4
+     },
+     {
+      "t": "2007T4",
+      "modelo_pb": 152.6,
+      "embig_pb": 181.3
+     },
+     {
+      "t": "2008T1",
+      "modelo_pb": 120.7,
+      "embig_pb": 250.6
+     },
+     {
+      "t": "2008T2",
+      "modelo_pb": 120.6,
+      "embig_pb": 192
+     },
+     {
+      "t": "2008T3",
+      "modelo_pb": 125.2,
+      "embig_pb": 236.6
+     },
+     {
+      "t": "2008T4",
+      "modelo_pb": 140,
+      "embig_pb": 539.6
+     },
+     {
+      "t": "2009T1",
+      "modelo_pb": 262.8,
+      "embig_pb": 488.4
+     },
+     {
+      "t": "2009T2",
+      "modelo_pb": 253.1,
+      "embig_pb": 346.2
+     },
+     {
+      "t": "2009T3",
+      "modelo_pb": 253.8,
+      "embig_pb": 270.2
+     },
+     {
+      "t": "2009T4",
+      "modelo_pb": 263.2,
+      "embig_pb": 213.2
+     },
+     {
+      "t": "2010T1",
+      "modelo_pb": 205.1,
+      "embig_pb": 210.2
+     },
+     {
+      "t": "2010T2",
+      "modelo_pb": 209.2,
+      "embig_pb": 208.6
+     },
+     {
+      "t": "2010T3",
+      "modelo_pb": 223.3,
+      "embig_pb": 180.2
+     },
+     {
+      "t": "2010T4",
+      "modelo_pb": 225.8,
+      "embig_pb": 156.9
+     },
+     {
+      "t": "2011T1",
+      "modelo_pb": 128.1,
+      "embig_pb": 150.8
+     },
+     {
+      "t": "2011T2",
+      "modelo_pb": 127.7,
+      "embig_pb": 147.9
+     },
+     {
+      "t": "2011T3",
+      "modelo_pb": 132.3,
+      "embig_pb": 175.9
+     },
+     {
+      "t": "2011T4",
+      "modelo_pb": 131.3,
+      "embig_pb": 196.9
+     },
+     {
+      "t": "2012T1",
+      "modelo_pb": 123,
+      "embig_pb": 173.9
+     },
+     {
+      "t": "2012T2",
+      "modelo_pb": 121.2,
+      "embig_pb": 165.1
+     },
+     {
+      "t": "2012T3",
+      "modelo_pb": 119.6,
+      "embig_pb": 135.6
+     },
+     {
+      "t": "2012T4",
+      "modelo_pb": 116.4,
+      "embig_pb": 116.5
+     },
+     {
+      "t": "2013T1",
+      "modelo_pb": 125.7,
+      "embig_pb": 128
+     },
+     {
+      "t": "2013T2",
+      "modelo_pb": 128.6,
+      "embig_pb": 148
+     },
+     {
+      "t": "2013T3",
+      "modelo_pb": 126.2,
+      "embig_pb": 177.8
+     },
+     {
+      "t": "2013T4",
+      "modelo_pb": 130.8,
+      "embig_pb": 177
+     },
+     {
+      "t": "2014T1",
+      "modelo_pb": 154.8,
+      "embig_pb": 182.3
+     },
+     {
+      "t": "2014T2",
+      "modelo_pb": 159.8,
+      "embig_pb": 153.4
+     },
+     {
+      "t": "2014T3",
+      "modelo_pb": 165.1,
+      "embig_pb": 150.2
+     },
+     {
+      "t": "2014T4",
+      "modelo_pb": 172.6,
+      "embig_pb": 182.7
+     }
+    ],
+    "serie_validacion": [
+     {
+      "t": "2015T1",
+      "modelo_pb": 355.3,
+      "embig_pb": 220.1
+     },
+     {
+      "t": "2015T2",
+      "modelo_pb": 373.9,
+      "embig_pb": 216.6
+     },
+     {
+      "t": "2015T3",
+      "modelo_pb": 394.9,
+      "embig_pb": 269
+     },
+     {
+      "t": "2015T4",
+      "modelo_pb": 467.9,
+      "embig_pb": 292.7
+     },
+     {
+      "t": "2016T1",
+      "modelo_pb": 698.3,
+      "embig_pb": 355.2
+     },
+     {
+      "t": "2016T2",
+      "modelo_pb": 683.4,
+      "embig_pb": 286.3
+     },
+     {
+      "t": "2016T3",
+      "modelo_pb": 668.8,
+      "embig_pb": 238.2
+     },
+     {
+      "t": "2016T4",
+      "modelo_pb": 640.9,
+      "embig_pb": 236.3
+     },
+     {
+      "t": "2017T1",
+      "modelo_pb": 568.5,
+      "embig_pb": 201.8
+     },
+     {
+      "t": "2017T2",
+      "modelo_pb": 560.8,
+      "embig_pb": 195.8
+     },
+     {
+      "t": "2017T3",
+      "modelo_pb": 549.7,
+      "embig_pb": 196.8
+     },
+     {
+      "t": "2017T4",
+      "modelo_pb": 526.3,
+      "embig_pb": 181.7
+     },
+     {
+      "t": "2018T1",
+      "modelo_pb": 350.2,
+      "embig_pb": 170.3
+     },
+     {
+      "t": "2018T2",
+      "modelo_pb": 358,
+      "embig_pb": 187.7
+     },
+     {
+      "t": "2018T3",
+      "modelo_pb": 371.8,
+      "embig_pb": 180.2
+     },
+     {
+      "t": "2018T4",
+      "modelo_pb": 398.2,
+      "embig_pb": 197.1
+     },
+     {
+      "t": "2019T1",
+      "modelo_pb": 396,
+      "embig_pb": 193.8
+     },
+     {
+      "t": "2019T2",
+      "modelo_pb": 405.8,
+      "embig_pb": 185.7
+     },
+     {
+      "t": "2019T3",
+      "modelo_pb": 420.3,
+      "embig_pb": 178.5
+     },
+     {
+      "t": "2019T4",
+      "modelo_pb": 417.8,
+      "embig_pb": 177.1
+     },
+     {
+      "t": "2020T1",
+      "modelo_pb": 1072.6,
+      "embig_pb": 230.2
+     },
+     {
+      "t": "2020T2",
+      "modelo_pb": 1076,
+      "embig_pb": 337.2
+     },
+     {
+      "t": "2020T3",
+      "modelo_pb": 1076,
+      "embig_pb": 256.2
+     },
+     {
+      "t": "2020T4",
+      "modelo_pb": 1076,
+      "embig_pb": 222.6
+     },
+     {
+      "t": "2021T1",
+      "modelo_pb": 1076,
+      "embig_pb": 218.1
+     },
+     {
+      "t": "2021T2",
+      "modelo_pb": 1075.5,
+      "embig_pb": 233.5
+     },
+     {
+      "t": "2021T3",
+      "modelo_pb": 1075,
+      "embig_pb": 275.5
+     },
+     {
+      "t": "2021T4",
+      "modelo_pb": 1072.2,
+      "embig_pb": 319.3
+     },
+     {
+      "t": "2022T1",
+      "modelo_pb": 823.9,
+      "embig_pb": 363.6
+     },
+     {
+      "t": "2022T2",
+      "modelo_pb": 828.9,
+      "embig_pb": 372.5
+     },
+     {
+      "t": "2022T3",
+      "modelo_pb": 894.6,
+      "embig_pb": 420.1
+     },
+     {
+      "t": "2022T4",
+      "modelo_pb": 924.1,
+      "embig_pb": 422.4
+     },
+     {
+      "t": "2023T1",
+      "modelo_pb": 859.3,
+      "embig_pb": 389.2
+     },
+     {
+      "t": "2023T2",
+      "modelo_pb": 745.4,
+      "embig_pb": 393.9
+     },
+     {
+      "t": "2023T3",
+      "modelo_pb": 617.5,
+      "embig_pb": 331
+     },
+     {
+      "t": "2023T4",
+      "modelo_pb": 537.4,
+      "embig_pb": 316.3
+     },
+     {
+      "t": "2024T1",
+      "modelo_pb": 752.5,
+      "embig_pb": 302.5
+     },
+     {
+      "t": "2024T2",
+      "modelo_pb": 709.4,
+      "embig_pb": 300.2
+     },
+     {
+      "t": "2024T3",
+      "modelo_pb": 727.8,
+      "embig_pb": 317.9
+     },
+     {
+      "t": "2024T4",
+      "modelo_pb": 732.8,
+      "embig_pb": 319.5
+     },
+     {
+      "t": "2025T1",
+      "modelo_pb": 806.8,
+      "embig_pb": 327.8
+     },
+     {
+      "t": "2025T2",
+      "modelo_pb": 843.3,
+      "embig_pb": 363.2
+     },
+     {
+      "t": "2025T3",
+      "modelo_pb": 867.7,
+      "embig_pb": 291.3
+     },
+     {
+      "t": "2025T4",
+      "modelo_pb": 890.9,
+      "embig_pb": 264
+     }
+    ]
+   },
+   "steven": {
+    "rmse_pb": 316.492073180925,
+    "rmse_validacion_pb": 112.86607228528358,
+    "sin_cubrir": 0.00004464285714285714,
+    "calibracion": [
+     {
+      "desde": "1998T1",
+      "hasta": "1999T2",
+      "trimestres": 6,
+      "modelo_pb": 151.1451649139091,
+      "embig_pb": 515.4
+     },
+     {
+      "desde": "2000T2",
+      "hasta": "2011T1",
+      "trimestres": 44,
+      "modelo_pb": 89.60248545042555,
+      "embig_pb": 390.00909090909107
+     },
+     {
+      "desde": "2011T3",
+      "hasta": "2014T4",
+      "trimestres": 14,
+      "modelo_pb": 19.72538370755852,
+      "embig_pb": 161.6642857142857
+     }
+    ],
+    "validacion": [
+     {
+      "desde": "2015T1",
+      "hasta": "2021T1",
+      "trimestres": 25,
+      "modelo_pb": 113.92734433517461,
+      "embig_pb": 225.0079999999999
+     },
+     {
+      "desde": "2021T3",
+      "hasta": "2025T4",
+      "trimestres": 18,
+      "modelo_pb": 308.8390257927119,
+      "embig_pb": 338.34444444444443
+     }
+    ],
+    "notas_del_modelo": {
+     "2000T2-2011T1 (real: BB+)": {
+      "BB+": 0.431818181818182,
+      "BBB": 0.4545454545454547,
+      "A-": 0.11363636363636372
+     },
+     "2011T3-2014T4 (real: BBB)": {
+      "A-": 1.0000000000000004
+     },
+     "2015T1-2021T1 (real: BBB)": {
+      "BBB": 0.4800000000000002,
+      "BB+": 0.3600000000000002,
+      "BB-": 0.16000000000000011
+     },
+     "2021T3-2025T4 (real: BB+ y BB)": {
+      "BB-": 1.0000000000000004
+     }
+    },
+    "serie": [
+     {
+      "t": "1998T1",
+      "modelo_pb": 138.6,
+      "embig_pb": 292.8
+     },
+     {
+      "t": "1998T2",
+      "modelo_pb": 144.2,
+      "embig_pb": 325.4
+     },
+     {
+      "t": "1998T3",
+      "modelo_pb": 142.2,
+      "embig_pb": 593.8
+     },
+     {
+      "t": "1998T4",
+      "modelo_pb": 132.4,
+      "embig_pb": 715.1
+     },
+     {
+      "t": "1999T1",
+      "modelo_pb": 173.4,
+      "embig_pb": 605.6
+     },
+     {
+      "t": "1999T2",
+      "modelo_pb": 176.1,
+      "embig_pb": 559.7
+     },
+     {
+      "t": "1999T3",
+      "modelo_pb": 174.4,
+      "embig_pb": 675.6
+     },
+     {
+      "t": "1999T4",
+      "modelo_pb": 172.3,
+      "embig_pb": 523.6
+     },
+     {
+      "t": "2000T1",
+      "modelo_pb": 149.4,
+      "embig_pb": 478.4
+     },
+     {
+      "t": "2000T2",
+      "modelo_pb": 157.9,
+      "embig_pb": 725.3
+     },
+     {
+      "t": "2000T3",
+      "modelo_pb": 163.8,
+      "embig_pb": 701.7
+     },
+     {
+      "t": "2000T4",
+      "modelo_pb": 167.6,
+      "embig_pb": 772.2
+     },
+     {
+      "t": "2001T1",
+      "modelo_pb": 173.5,
+      "embig_pb": 668
+     },
+     {
+      "t": "2001T2",
+      "modelo_pb": 179.2,
+      "embig_pb": 599.7
+     },
+     {
+      "t": "2001T3",
+      "modelo_pb": 178.5,
+      "embig_pb": 557.6
+     },
+     {
+      "t": "2001T4",
+      "modelo_pb": 177.1,
+      "embig_pb": 555
+     },
+     {
+      "t": "2002T1",
+      "modelo_pb": 154.6,
+      "embig_pb": 552.5
+     },
+     {
+      "t": "2002T2",
+      "modelo_pb": 163.3,
+      "embig_pb": 553.2
+     },
+     {
+      "t": "2002T3",
+      "modelo_pb": 155.1,
+      "embig_pb": 842.6
+     },
+     {
+      "t": "2002T4",
+      "modelo_pb": 159,
+      "embig_pb": 783.3
+     },
+     {
+      "t": "2003T1",
+      "modelo_pb": 133.2,
+      "embig_pb": 646.4
+     },
+     {
+      "t": "2003T2",
+      "modelo_pb": 127.1,
+      "embig_pb": 485.9
+     },
+     {
+      "t": "2003T3",
+      "modelo_pb": 132.6,
+      "embig_pb": 447.8
+     },
+     {
+      "t": "2003T4",
+      "modelo_pb": 131.9,
+      "embig_pb": 450
+     },
+     {
+      "t": "2004T1",
+      "modelo_pb": 109.3,
+      "embig_pb": 407.5
+     },
+     {
+      "t": "2004T2",
+      "modelo_pb": 110.4,
+      "embig_pb": 463.8
+     },
+     {
+      "t": "2004T3",
+      "modelo_pb": 103.5,
+      "embig_pb": 425.8
+     },
+     {
+      "t": "2004T4",
+      "modelo_pb": 99,
+      "embig_pb": 367.9
+     },
+     {
+      "t": "2005T1",
+      "modelo_pb": 74.1,
+      "embig_pb": 363.8
+     },
+     {
+      "t": "2005T2",
+      "modelo_pb": 73.6,
+      "embig_pb": 374
+     },
+     {
+      "t": "2005T3",
+      "modelo_pb": 74.4,
+      "embig_pb": 296.3
+     },
+     {
+      "t": "2005T4",
+      "modelo_pb": 76.6,
+      "embig_pb": 256.8
+     },
+     {
+      "t": "2006T1",
+      "modelo_pb": 62.1,
+      "embig_pb": 185.4
+     },
+     {
+      "t": "2006T2",
+      "modelo_pb": 63,
+      "embig_pb": 198.5
+     },
+     {
+      "t": "2006T3",
+      "modelo_pb": 60.2,
+      "embig_pb": 209.9
+     },
+     {
+      "t": "2006T4",
+      "modelo_pb": 57.2,
+      "embig_pb": 183.9
+     },
+     {
+      "t": "2007T1",
+      "modelo_pb": 46.7,
+      "embig_pb": 166.4
+     },
+     {
+      "t": "2007T2",
+      "modelo_pb": 45,
+      "embig_pb": 127
+     },
+     {
+      "t": "2007T3",
+      "modelo_pb": 41.9,
+      "embig_pb": 167.4
+     },
+     {
+      "t": "2007T4",
+      "modelo_pb": 37.2,
+      "embig_pb": 181.3
+     },
+     {
+      "t": "2008T1",
+      "modelo_pb": 24.2,
+      "embig_pb": 250.6
+     },
+     {
+      "t": "2008T2",
+      "modelo_pb": 26,
+      "embig_pb": 192
+     },
+     {
+      "t": "2008T3",
+      "modelo_pb": 26.7,
+      "embig_pb": 236.6
+     },
+     {
+      "t": "2008T4",
+      "modelo_pb": 25.2,
+      "embig_pb": 539.6
+     },
+     {
+      "t": "2009T1",
+      "modelo_pb": 43.5,
+      "embig_pb": 488.4
+     },
+     {
+      "t": "2009T2",
+      "modelo_pb": 45.5,
+      "embig_pb": 346.2
+     },
+     {
+      "t": "2009T3",
+      "modelo_pb": 47.5,
+      "embig_pb": 270.2
+     },
+     {
+      "t": "2009T4",
+      "modelo_pb": 47.6,
+      "embig_pb": 213.2
+     },
+     {
+      "t": "2010T1",
+      "modelo_pb": 37.8,
+      "embig_pb": 210.2
+     },
+     {
+      "t": "2010T2",
+      "modelo_pb": 37.4,
+      "embig_pb": 208.6
+     },
+     {
+      "t": "2010T3",
+      "modelo_pb": 35,
+      "embig_pb": 180.2
+     },
+     {
+      "t": "2010T4",
+      "modelo_pb": 34.8,
+      "embig_pb": 156.9
+     },
+     {
+      "t": "2011T1",
+      "modelo_pb": 22.3,
+      "embig_pb": 150.8
+     },
+     {
+      "t": "2011T2",
+      "modelo_pb": 21.2,
+      "embig_pb": 147.9
+     },
+     {
+      "t": "2011T3",
+      "modelo_pb": 19.2,
+      "embig_pb": 175.9
+     },
+     {
+      "t": "2011T4",
+      "modelo_pb": 18.3,
+      "embig_pb": 196.9
+     },
+     {
+      "t": "2012T1",
+      "modelo_pb": 16.9,
+      "embig_pb": 173.9
+     },
+     {
+      "t": "2012T2",
+      "modelo_pb": 16.3,
+      "embig_pb": 165.1
+     },
+     {
+      "t": "2012T3",
+      "modelo_pb": 15.7,
+      "embig_pb": 135.6
+     },
+     {
+      "t": "2012T4",
+      "modelo_pb": 15.3,
+      "embig_pb": 116.5
+     },
+     {
+      "t": "2013T1",
+      "modelo_pb": 16.9,
+      "embig_pb": 128
+     },
+     {
+      "t": "2013T2",
+      "modelo_pb": 17.6,
+      "embig_pb": 148
+     },
+     {
+      "t": "2013T3",
+      "modelo_pb": 19.2,
+      "embig_pb": 177.8
+     },
+     {
+      "t": "2013T4",
+      "modelo_pb": 19.6,
+      "embig_pb": 177
+     },
+     {
+      "t": "2014T1",
+      "modelo_pb": 23.9,
+      "embig_pb": 182.3
+     },
+     {
+      "t": "2014T2",
+      "modelo_pb": 24.9,
+      "embig_pb": 153.4
+     },
+     {
+      "t": "2014T3",
+      "modelo_pb": 25.8,
+      "embig_pb": 150.2
+     },
+     {
+      "t": "2014T4",
+      "modelo_pb": 26.5,
+      "embig_pb": 182.7
+     }
+    ],
+    "serie_validacion": [
+     {
+      "t": "2015T1",
+      "modelo_pb": 52.2,
+      "embig_pb": 220.1
+     },
+     {
+      "t": "2015T2",
+      "modelo_pb": 55.5,
+      "embig_pb": 216.6
+     },
+     {
+      "t": "2015T3",
+      "modelo_pb": 58.8,
+      "embig_pb": 269
+     },
+     {
+      "t": "2015T4",
+      "modelo_pb": 66.2,
+      "embig_pb": 292.7
+     },
+     {
+      "t": "2016T1",
+      "modelo_pb": 100.3,
+      "embig_pb": 355.2
+     },
+     {
+      "t": "2016T2",
+      "modelo_pb": 98,
+      "embig_pb": 286.3
+     },
+     {
+      "t": "2016T3",
+      "modelo_pb": 95.7,
+      "embig_pb": 238.2
+     },
+     {
+      "t": "2016T4",
+      "modelo_pb": 101.3,
+      "embig_pb": 236.3
+     },
+     {
+      "t": "2017T1",
+      "modelo_pb": 96.7,
+      "embig_pb": 201.8
+     },
+     {
+      "t": "2017T2",
+      "modelo_pb": 93.8,
+      "embig_pb": 195.8
+     },
+     {
+      "t": "2017T3",
+      "modelo_pb": 92.2,
+      "embig_pb": 196.8
+     },
+     {
+      "t": "2017T4",
+      "modelo_pb": 93.1,
+      "embig_pb": 181.7
+     },
+     {
+      "t": "2018T1",
+      "modelo_pb": 67.1,
+      "embig_pb": 170.3
+     },
+     {
+      "t": "2018T2",
+      "modelo_pb": 71.4,
+      "embig_pb": 187.7
+     },
+     {
+      "t": "2018T3",
+      "modelo_pb": 74.7,
+      "embig_pb": 180.2
+     },
+     {
+      "t": "2018T4",
+      "modelo_pb": 78.3,
+      "embig_pb": 197.1
+     },
+     {
+      "t": "2019T1",
+      "modelo_pb": 72.3,
+      "embig_pb": 193.8
+     },
+     {
+      "t": "2019T2",
+      "modelo_pb": 69.4,
+      "embig_pb": 185.7
+     },
+     {
+      "t": "2019T3",
+      "modelo_pb": 65.9,
+      "embig_pb": 178.5
+     },
+     {
+      "t": "2019T4",
+      "modelo_pb": 65.5,
+      "embig_pb": 177.1
+     },
+     {
+      "t": "2020T1",
+      "modelo_pb": 177.7,
+      "embig_pb": 230.2
+     },
+     {
+      "t": "2020T2",
+      "modelo_pb": 217.2,
+      "embig_pb": 337.2
+     },
+     {
+      "t": "2020T3",
+      "modelo_pb": 264,
+      "embig_pb": 256.2
+     },
+     {
+      "t": "2020T4",
+      "modelo_pb": 329.6,
+      "embig_pb": 222.6
+     },
+     {
+      "t": "2021T1",
+      "modelo_pb": 291.3,
+      "embig_pb": 218.1
+     },
+     {
+      "t": "2021T2",
+      "modelo_pb": 288.9,
+      "embig_pb": 233.5
+     },
+     {
+      "t": "2021T3",
+      "modelo_pb": 278.8,
+      "embig_pb": 275.5
+     },
+     {
+      "t": "2021T4",
+      "modelo_pb": 280.6,
+      "embig_pb": 319.3
+     },
+     {
+      "t": "2022T1",
+      "modelo_pb": 211.8,
+      "embig_pb": 363.6
+     },
+     {
+      "t": "2022T2",
+      "modelo_pb": 267,
+      "embig_pb": 372.5
+     },
+     {
+      "t": "2022T3",
+      "modelo_pb": 308.3,
+      "embig_pb": 420.1
+     },
+     {
+      "t": "2022T4",
+      "modelo_pb": 373.6,
+      "embig_pb": 422.4
+     },
+     {
+      "t": "2023T1",
+      "modelo_pb": 338.3,
+      "embig_pb": 389.2
+     },
+     {
+      "t": "2023T2",
+      "modelo_pb": 291.8,
+      "embig_pb": 393.9
+     },
+     {
+      "t": "2023T3",
+      "modelo_pb": 270.7,
+      "embig_pb": 331
+     },
+     {
+      "t": "2023T4",
+      "modelo_pb": 239,
+      "embig_pb": 316.3
+     },
+     {
+      "t": "2024T1",
+      "modelo_pb": 318.6,
+      "embig_pb": 302.5
+     },
+     {
+      "t": "2024T2",
+      "modelo_pb": 322.2,
+      "embig_pb": 300.2
+     },
+     {
+      "t": "2024T3",
+      "modelo_pb": 293.9,
+      "embig_pb": 317.9
+     },
+     {
+      "t": "2024T4",
+      "modelo_pb": 316.5,
+      "embig_pb": 319.5
+     },
+     {
+      "t": "2025T1",
+      "modelo_pb": 357.6,
+      "embig_pb": 327.8
+     },
+     {
+      "t": "2025T2",
+      "modelo_pb": 357.6,
+      "embig_pb": 363.2
+     },
+     {
+      "t": "2025T3",
+      "modelo_pb": 362.8,
+      "embig_pb": 291.3
+     },
+     {
+      "t": "2025T4",
+      "modelo_pb": 369.8,
+      "embig_pb": 264
+     }
+    ]
+   }
+  },
+  "sensibilidad": [
+   {
+    "nombre": "c_b 1.75, c_d 12",
+    "cb": 1.75,
+    "cd": 12,
+    "cV": 0,
+    "c0": -2.557445882504826,
+    "cr": -11.725541509507805,
+    "rmse_pb": 111.95942840729228,
+    "rmse_validacion_pb": 420.1663408461917,
+    "calibracion": [
+     {
+      "desde": "1998T1",
+      "hasta": "1999T2",
+      "trimestres": 6,
+      "modelo_pb": 711.2331372443324,
+      "embig_pb": 515.4
+     },
+     {
+      "desde": "2000T2",
+      "hasta": "2011T1",
+      "trimestres": 44,
+      "modelo_pb": 360.0023254917192,
+      "embig_pb": 390.00909090909107
+     },
+     {
+      "desde": "2011T3",
+      "hasta": "2014T4",
+      "trimestres": 14,
+      "modelo_pb": 157.62186708752628,
+      "embig_pb": 161.6642857142857
+     }
+    ],
+    "validacion": [
+     {
+      "desde": "2015T1",
+      "hasta": "2021T1",
+      "trimestres": 25,
+      "modelo_pb": 593.8118496959977,
+      "embig_pb": 225.0079999999999
+     },
+     {
+      "desde": "2021T3",
+      "hasta": "2025T4",
+      "trimestres": 18,
+      "modelo_pb": 660.7982531985607,
+      "embig_pb": 338.34444444444443
+     }
+    ]
+   },
+   {
+    "nombre": "c_b 3.5, c_d 6",
+    "cb": 3.5,
+    "cd": 6,
+    "cV": 0,
+    "c0": -2.3460861608386026,
+    "cr": -6.341509148477995,
+    "rmse_pb": 99.97724798575166,
+    "rmse_validacion_pb": 450.76970194952463,
+    "calibracion": [
+     {
+      "desde": "1998T1",
+      "hasta": "1999T2",
+      "trimestres": 6,
+      "modelo_pb": 596.1666572329618,
+      "embig_pb": 515.4
+     },
+     {
+      "desde": "2000T2",
+      "hasta": "2011T1",
+      "trimestres": 44,
+      "modelo_pb": 368.6854859693701,
+      "embig_pb": 390.00909090909107
+     },
+     {
+      "desde": "2011T3",
+      "hasta": "2014T4",
+      "trimestres": 14,
+      "modelo_pb": 142.09640294511604,
+      "embig_pb": 161.6642857142857
+     }
+    ],
+    "validacion": [
+     {
+      "desde": "2015T1",
+      "hasta": "2021T1",
+      "trimestres": 25,
+      "modelo_pb": 593.2818374522018,
+      "embig_pb": 225.0079999999999
+     },
+     {
+      "desde": "2021T3",
+      "hasta": "2025T4",
+      "trimestres": 18,
+      "modelo_pb": 767.4414633817231,
+      "embig_pb": 338.34444444444443
+     }
+    ]
+   },
+   {
+    "nombre": "c_b 1.75, c_d 6",
+    "cb": 1.75,
+    "cd": 6,
+    "cV": 0,
+    "c0": -2.5698997620180064,
+    "cr": -9.067421393266201,
+    "rmse_pb": 107.72525532789574,
+    "rmse_validacion_pb": 374.8407037528517,
+    "calibracion": [
+     {
+      "desde": "1998T1",
+      "hasta": "1999T2",
+      "trimestres": 6,
+      "modelo_pb": 681.3984631124438,
+      "embig_pb": 515.4
+     },
+     {
+      "desde": "2000T2",
+      "hasta": "2011T1",
+      "trimestres": 44,
+      "modelo_pb": 359.70111933261484,
+      "embig_pb": 390.00909090909107
+     },
+     {
+      "desde": "2011T3",
+      "hasta": "2014T4",
+      "trimestres": 14,
+      "modelo_pb": 164.08541560814317,
+      "embig_pb": 161.6642857142857
+     }
+    ],
+    "validacion": [
+     {
+      "desde": "2015T1",
+      "hasta": "2021T1",
+      "trimestres": 25,
+      "modelo_pb": 575.1279565200356,
+      "embig_pb": 225.0079999999999
+     },
+     {
+      "desde": "2021T3",
+      "hasta": "2025T4",
+      "trimestres": 18,
+      "modelo_pb": 627.230040533004,
+      "embig_pb": 338.34444444444443
+     }
+    ]
+   },
+   {
+    "nombre": "VIX emulado, c_V 0.02",
+    "cV": 0.02,
+    "c0": -2.4155425400461583,
+    "cr": -4.757667302355397,
+    "rmse_pb": 98.47845857758429,
+    "rmse_validacion_pb": 434.38463534595974,
+    "calibracion": [
+     {
+      "desde": "1998T1",
+      "hasta": "1999T2",
+      "trimestres": 6,
+      "modelo_pb": 658.613485699296,
+      "embig_pb": 515.4
+     },
+     {
+      "desde": "2000T2",
+      "hasta": "2011T1",
+      "trimestres": 44,
+      "modelo_pb": 346.7382071045526,
+      "embig_pb": 390.00909090909107
+     },
+     {
+      "desde": "2011T3",
+      "hasta": "2014T4",
+      "trimestres": 14,
+      "modelo_pb": 104.09785451937113,
+      "embig_pb": 161.6642857142857
+     }
+    ],
+    "validacion": [
+     {
+      "desde": "2015T1",
+      "hasta": "2021T1",
+      "trimestres": 25,
+      "modelo_pb": 510.5473915713804,
+      "embig_pb": 225.0079999999999
+     },
+     {
+      "desde": "2021T3",
+      "hasta": "2025T4",
+      "trimestres": 18,
+      "modelo_pb": 762.1403613347137,
+      "embig_pb": 338.34444444444443
+     }
+    ]
+   },
+   {
+    "nombre": "VIX emulado, c_V 0.04",
+    "cV": 0.04,
+    "c0": -2.4779685332176706,
+    "cr": -2.1061759830614593,
+    "rmse_pb": 111.08703376381038,
+    "rmse_validacion_pb": 391.0139250522815,
+    "calibracion": [
+     {
+      "desde": "1998T1",
+      "hasta": "1999T2",
+      "trimestres": 6,
+      "modelo_pb": 696.2748876591311,
+      "embig_pb": 515.4
+     },
+     {
+      "desde": "2000T2",
+      "hasta": "2011T1",
+      "trimestres": 44,
+      "modelo_pb": 334.63567077556337,
+      "embig_pb": 390.00909090909107
+     },
+     {
+      "desde": "2011T3",
+      "hasta": "2014T4",
+      "trimestres": 14,
+      "modelo_pb": 82.34726286277723,
+      "embig_pb": 161.6642857142857
+     }
+    ],
+    "validacion": [
+     {
+      "desde": "2015T1",
+      "hasta": "2021T1",
+      "trimestres": 25,
+      "modelo_pb": 443.96744337092736,
+      "embig_pb": 225.0079999999999
+     },
+     {
+      "desde": "2021T3",
+      "hasta": "2025T4",
+      "trimestres": 18,
+      "modelo_pb": 689.9667945356867,
+      "embig_pb": 338.34444444444443
+     }
+    ]
+   },
+   {
+    "nombre": "VIX emulado, c_V 0.06",
+    "cV": 0.06,
+    "c0": -2.7193012501447655,
+    "cr": 5.930510669413994,
+    "rmse_pb": 140.51892453026196,
+    "rmse_validacion_pb": 330.28948789791946,
+    "calibracion": [
+     {
+      "desde": "1998T1",
+      "hasta": "1999T2",
+      "trimestres": 6,
+      "modelo_pb": 706.520380056326,
+      "embig_pb": 515.4
+     },
+     {
+      "desde": "2000T2",
+      "hasta": "2011T1",
+      "trimestres": 44,
+      "modelo_pb": 300.8516790772015,
+      "embig_pb": 390.00909090909107
+     },
+     {
+      "desde": "2011T3",
+      "hasta": "2014T4",
+      "trimestres": 14,
+      "modelo_pb": 52.121294874816925,
+      "embig_pb": 161.6642857142857
+     }
+    ],
+    "validacion": [
+     {
+      "desde": "2015T1",
+      "hasta": "2021T1",
+      "trimestres": 25,
+      "modelo_pb": 345.61203941755605,
+      "embig_pb": 225.0079999999999
+     },
+     {
+      "desde": "2021T3",
+      "hasta": "2025T4",
+      "trimestres": 18,
+      "modelo_pb": 593.2639977674274,
+      "embig_pb": 338.34444444444443
+     }
+    ]
+   },
+   {
+    "nombre": "VIX emulado, c_V 0.08",
+    "cV": 0.08,
+    "c0": -2.9584771388283424,
+    "cr": 16.201393702118015,
+    "rmse_pb": 175.14122821261554,
+    "rmse_validacion_pb": 259.7747486503151,
+    "calibracion": [
+     {
+      "desde": "1998T1",
+      "hasta": "1999T2",
+      "trimestres": 6,
+      "modelo_pb": 712.9303763948695,
+      "embig_pb": 515.4
+     },
+     {
+      "desde": "2000T2",
+      "hasta": "2011T1",
+      "trimestres": 44,
+      "modelo_pb": 270.85873923161785,
+      "embig_pb": 390.00909090909107
+     },
+     {
+      "desde": "2011T3",
+      "hasta": "2014T4",
+      "trimestres": 14,
+      "modelo_pb": 30.06281019585183,
+      "embig_pb": 161.6642857142857
+     }
+    ],
+    "validacion": [
+     {
+      "desde": "2015T1",
+      "hasta": "2021T1",
+      "trimestres": 25,
+      "modelo_pb": 244.13338926239356,
+      "embig_pb": 225.0079999999999
+     },
+     {
+      "desde": "2021T3",
+      "hasta": "2025T4",
+      "trimestres": 18,
+      "modelo_pb": 496.0618999317579,
+      "embig_pb": 338.34444444444443
+     }
+    ]
+   },
+   {
+    "nombre": "VIX emulado, c_V 0.105",
+    "cV": 0.105,
+    "c0": -3.023545640971822,
+    "cr": 21.59099532794716,
+    "rmse_pb": 200.32310591209483,
+    "rmse_validacion_pb": 254.04859168446504,
+    "calibracion": [
+     {
+      "desde": "1998T1",
+      "hasta": "1999T2",
+      "trimestres": 6,
+      "modelo_pb": 770.4835863296479,
+      "embig_pb": 515.4
+     },
+     {
+      "desde": "2000T2",
+      "hasta": "2011T1",
+      "trimestres": 44,
+      "modelo_pb": 270.75586167269114,
+      "embig_pb": 390.00909090909107
+     },
+     {
+      "desde": "2011T3",
+      "hasta": "2014T4",
+      "trimestres": 14,
+      "modelo_pb": 22.622925259880653,
+      "embig_pb": 161.6642857142857
+     }
+    ],
+    "validacion": [
+     {
+      "desde": "2015T1",
+      "hasta": "2021T1",
+      "trimestres": 25,
+      "modelo_pb": 208.0475348170036,
+      "embig_pb": 225.0079999999999
+     },
+     {
+      "desde": "2021T3",
+      "hasta": "2025T4",
+      "trimestres": 18,
+      "modelo_pb": 446.9111470829136,
+      "embig_pb": 338.34444444444443
+     }
+    ]
+   }
+  ],
+  "vix_media_1998_2014": 21.410882352941172
+ },
+ "paso3": {
+  "gM": 0.009227539062500002,
+  "meta": 0.0285,
+  "pasos": [
+   {
+    "gM": 0.0072499999999999995,
+    "por_ancla": {
+     "2010": 0.013808111895502684,
+     "2014": 0.02190491953391205
+    },
+    "media": 0.017856515714707366
+   },
+   {
+    "gM": 0.008375,
+    "por_ancla": {
+     "2010": 0.020190782161773058,
+     "2014": 0.027008456949703996
+    },
+    "media": 0.023599619555738527
+   },
+   {
+    "gM": 0.008937500000000001,
+    "por_ancla": {
+     "2010": 0.024429658340484828,
+     "2014": 0.029392983787568605
+    },
+    "media": 0.026911321064026716
+   },
+   {
+    "gM": 0.009218750000000001,
+    "por_ancla": {
+     "2010": 0.025630476837630534,
+     "2014": 0.0312580244471119
+    },
+    "media": 0.028444250642371216
+   },
+   {
+    "gM": 0.009359375,
+    "por_ancla": {
+     "2010": 0.02674392017996663,
+     "2014": 0.03188568901750366
+    },
+    "media": 0.029314804598735145
+   },
+   {
+    "gM": 0.0092890625,
+    "por_ancla": {
+     "2010": 0.026574553536771406,
+     "2014": 0.03144556458083314
+    },
+    "media": 0.029010059058802273
+   },
+   {
+    "gM": 0.00925390625,
+    "por_ancla": {
+     "2010": 0.02620524580325334,
+     "2014": 0.03133300917579285
+    },
+    "media": 0.028769127489523094
+   },
+   {
+    "gM": 0.009236328125000002,
+    "por_ancla": {
+     "2010": 0.025703452714464614,
+     "2014": 0.03132643762288101
+    },
+    "media": 0.02851494516867281
+   }
+  ],
+  "semillas": 200
+ },
+ "compuerta": {
+  "historia": {
+   "2010": {
+    "z_anc": -0.34937477111816406,
+    "spread_logrado_pb": 171.99977722480008,
+    "N": 1000,
+    "k": 332,
+    "phat": 0.332,
+    "wald": {
+     "lo": 0.302811394661615,
+     "hi": 0.36118860533838504
+    },
+    "wilson": {
+     "lo": 0.3035031247681872,
+     "hi": 0.3617827131568402
+    },
+    "clopper_pearson": {
+     "lo": 0.30284274519019483,
+     "hi": 0.36215020168528655
+    },
+    "compuerta4": {
+     "lim_sup_wald": 0.36118860533838504,
+     "pasa_wald": false,
+     "lim_sup_wilson": 0.3617827131568402,
+     "pasa_wilson": false,
+     "lim_sup_cp": 0.36215020168528655,
+     "pasa_cp": false,
+     "pasaria_con_valor_medido": false
+    },
+    "primer_default": {
+     "p10": 33,
+     "p25": 38,
+     "mediana": 41,
+     "p75": 41,
+     "p90": 41,
+     "min": 19,
+     "max": 41,
+     "media": 38.831,
+     "ee": 0.1251083174336989,
+     "sin_default": 668
+    },
+    "crecimiento_pib_constante": 0.02542805606636178,
+    "semillas_con_crecimiento": 1000,
+    "cambio_desempleo": -0.034820926123614884
+   },
+   "2014": {
+    "z_anc": -0.2837810516357422,
+    "spread_logrado_pb": 196.00008522642847,
+    "N": 1000,
+    "k": 35,
+    "phat": 0.035,
+    "wald": {
+     "lo": 0.023609212494300494,
+     "hi": 0.04639078750569951
+    },
+    "wilson": {
+     "lo": 0.025272112485012703,
+     "hi": 0.0482869032003305
+    },
+    "clopper_pearson": {
+     "lo": 0.024497527894756815,
+     "hi": 0.04834238161422516
+    },
+    "compuerta4": {
+     "lim_sup_wald": 0.04639078750569951,
+     "pasa_wald": true,
+     "lim_sup_wilson": 0.0482869032003305,
+     "pasa_wilson": true,
+     "lim_sup_cp": 0.04834238161422516,
+     "pasa_cp": true,
+     "pasaria_con_valor_medido": true
+    },
+    "primer_default": {
+     "p10": 41,
+     "p25": 41,
+     "mediana": 41,
+     "p75": 41,
+     "p90": 41,
+     "min": 32,
+     "max": 41,
+     "media": 40.866,
+     "ee": 0.025975348288689734,
+     "sin_default": 965
+    },
+    "crecimiento_pib_constante": 0.031613742161247904,
+    "semillas_con_crecimiento": 1000,
+    "cambio_desempleo": -0.046611563159660356
+   },
+   "2026": {
+    "z_anc": -0.7839603424072266,
+    "spread_logrado_pb": 198.0000422182246,
+    "N": 1000,
+    "k": 998,
+    "phat": 0.998,
+    "wald": {
+     "lo": 0.995230914663648,
+     "hi": 1
+    },
+    "wilson": {
+     "lo": 0.9927370411104123,
+     "hi": 0.9994513678975429
+    },
+    "clopper_pearson": {
+     "lo": 0.992794161088542,
+     "hi": 0.9997576988831229
+    },
+    "compuerta4": {
+     "lim_sup_wald": 1,
+     "pasa_wald": false,
+     "lim_sup_wilson": 0.9994513678975429,
+     "pasa_wilson": false,
+     "lim_sup_cp": 0.9997576988831229,
+     "pasa_cp": false,
+     "pasaria_con_valor_medido": false
+    },
+    "primer_default": {
+     "p10": 11,
+     "p25": 13,
+     "mediana": 15,
+     "p75": 16,
+     "p90": 19,
+     "min": 8,
+     "max": 41,
+     "media": 14.919,
+     "ee": 0.10221000873635551,
+     "sin_default": 2
+    },
+    "crecimiento_pib_constante": 0.014754460257499158,
+    "semillas_con_crecimiento": 997,
+    "cambio_desempleo": -0.0003265122856651176
+   }
+  },
+  "inicial": {
+   "2010": {
+    "z_anc": -1.109872817993164,
+    "spread_logrado_pb": 171.99972791994824,
+    "N": 1000,
+    "k": 740,
+    "phat": 0.74,
+    "wald": {
+     "lo": 0.7128131678932612,
+     "hi": 0.7671868321067388
+    },
+    "wilson": {
+     "lo": 0.7119312432576527,
+     "hi": 0.76623184542088
+    },
+    "clopper_pearson": {
+     "lo": 0.7116323400836304,
+     "hi": 0.766946893382767
+    },
+    "compuerta4": {
+     "lim_sup_wald": 0.7671868321067388,
+     "pasa_wald": false,
+     "lim_sup_wilson": 0.76623184542088,
+     "pasa_wilson": false,
+     "lim_sup_cp": 0.766946893382767,
+     "pasa_cp": false,
+     "pasaria_con_valor_medido": false
+    },
+    "primer_default": {
+     "p10": 20,
+     "p25": 24,
+     "mediana": 31,
+     "p75": 41,
+     "p90": 41,
+     "min": 13,
+     "max": 41,
+     "media": 31.158,
+     "ee": 0.2559033460557377,
+     "sin_default": 260
+    },
+    "crecimiento_pib_constante": 0.019957793527035417,
+    "semillas_con_crecimiento": 1000,
+    "cambio_desempleo": -0.014331849435652994
+   },
+   "2014": {
+    "z_anc": -1.0853862762451172,
+    "spread_logrado_pb": 195.99979783333217,
+    "N": 1000,
+    "k": 272,
+    "phat": 0.272,
+    "wald": {
+     "lo": 0.24441924102567156,
+     "hi": 0.29958075897432845
+    },
+    "wilson": {
+     "lo": 0.24533077432626527,
+     "hi": 0.3004142914291289
+    },
+    "clopper_pearson": {
+     "lo": 0.24462450126902224,
+     "hi": 0.30072477793639896
+    },
+    "compuerta4": {
+     "lim_sup_wald": 0.29958075897432845,
+     "pasa_wald": false,
+     "lim_sup_wilson": 0.3004142914291289,
+     "pasa_wilson": false,
+     "lim_sup_cp": 0.30072477793639896,
+     "pasa_cp": false,
+     "pasaria_con_valor_medido": false
+    },
+    "primer_default": {
+     "p10": 31,
+     "p25": 39,
+     "mediana": 41,
+     "p75": 41,
+     "p90": 41,
+     "min": 18,
+     "max": 41,
+     "media": 38.672,
+     "ee": 0.14683997404650317,
+     "sin_default": 728
+    },
+    "crecimiento_pib_constante": 0.02705071135581294,
+    "semillas_con_crecimiento": 1000,
+    "cambio_desempleo": -0.03595869592915428
+   },
+   "2026": {
+    "z_anc": -2.345560073852539,
+    "spread_logrado_pb": 197.99966083788928,
+    "N": 1000,
+    "k": 1000,
+    "phat": 1,
+    "wald": {
+     "lo": 1,
+     "hi": 1
+    },
+    "wilson": {
+     "lo": 0.9961731014136095,
+     "hi": 1
+    },
+    "clopper_pearson": {
+     "lo": 0.9963179161031344,
+     "hi": 1
+    },
+    "compuerta4": {
+     "lim_sup_wald": 1,
+     "pasa_wald": false,
+     "lim_sup_wilson": 1,
+     "pasa_wilson": false,
+     "lim_sup_cp": 1,
+     "pasa_cp": false,
+     "pasaria_con_valor_medido": false
+    },
+    "primer_default": {
+     "p10": 7,
+     "p25": 7,
+     "mediana": 8,
+     "p75": 9,
+     "p90": 12,
+     "min": 4,
+     "max": 19,
+     "media": 8.652,
+     "ee": 0.07288489698290168,
+     "sin_default": 0
+    },
+    "crecimiento_pib_constante": 0.00041628048645869775,
+    "semillas_con_crecimiento": 391,
+    "cambio_desempleo": 0.007355888329672974
+   }
+  }
+ },
+ "arranque_por_defecto": {
+  "N": 1000,
+  "k": 632,
+  "phat": 0.632,
+  "wald": {
+   "lo": 0.602109132471606,
+   "hi": 0.661890867528394
+  },
+  "wilson": {
+   "lo": 0.6016569549774633,
+   "hi": 0.6613327437957297
+  },
+  "clopper_pearson": {
+   "lo": 0.6012559400774524,
+   "hi": 0.6619642863850637
+  },
+  "compuerta4": {
+   "lim_sup_wald": 0.661890867528394,
+   "pasa_wald": false,
+   "lim_sup_wilson": 0.6613327437957297,
+   "pasa_wilson": false,
+   "lim_sup_cp": 0.6619642863850637,
+   "pasa_cp": false,
+   "pasaria_con_valor_medido": false
+  },
+  "primer_default": {
+   "p10": 3,
+   "p25": 5,
+   "mediana": 11,
+   "p75": 41,
+   "p90": 41,
+   "min": 2,
+   "max": 41,
+   "media": 20.891,
+   "ee": 0.5412393731603974,
+   "sin_default": 368
+  }
+ },
+ "segundos": 659.77,
+ "escalera": [
+  {
+   "nombre": "A. Steven (sin juego aparte)",
+   "parametros": {},
+   "mercado": "inicial",
+   "semillas": 400,
+   "anclas": {
+    "2010": {
+     "z_anc": 0.8408641815185547,
+     "phat": 0.5925,
+     "lim_sup_wald": 0.6406541875126142,
+     "pasa": false,
+     "tau_mediana": 37,
+     "tau_p10": 23,
+     "tau_p90": 41,
+     "crecimiento_pib_constante": 0.006769881088783958,
+     "cambio_desempleo": 0.04869115573951985
+    },
+    "2014": {
+     "z_anc": 0.8584842681884766,
+     "phat": 0.18,
+     "lim_sup_wald": 0.21765037051610514,
+     "pasa": false,
+     "tau_mediana": 41,
+     "tau_p10": 36,
+     "tau_p90": 41,
+     "crecimiento_pib_constante": 0.018977696133065214,
+     "cambio_desempleo": 0.033548037658533106
+    },
+    "2026": {
+     "z_anc": -0.35379600524902344,
+     "phat": 1,
+     "lim_sup_wald": 1,
+     "pasa": false,
+     "tau_mediana": 10,
+     "tau_p10": 6,
+     "tau_p90": 15,
+     "crecimiento_pib_constante": 0.0003912810525656951,
+     "cambio_desempleo": 0.017932298878402586
+    }
+   }
+  },
+  {
+   "nombre": "B. + paso 1 (g_LF, tope del spread, media de la tasa)",
+   "parametros": {
+    "gLF": 0.003,
+    "maxSpread": 0.1076,
+    "rf0": 0.0377
+   },
+   "mercado": "inicial",
+   "semillas": 400,
+   "anclas": {
+    "2010": {
+     "z_anc": 0.8427143096923828,
+     "phat": 0.325,
+     "lim_sup_wald": 0.37090073528822826,
+     "pasa": false,
+     "tau_mediana": 41,
+     "tau_p10": 31,
+     "tau_p90": 41,
+     "crecimiento_pib_constante": 0.01919554383004285,
+     "cambio_desempleo": -0.012835245692972272
+    },
+    "2014": {
+     "z_anc": 0.8603343963623047,
+     "phat": 0.0325,
+     "lim_sup_wald": 0.049877737913779224,
+     "pasa": true,
+     "tau_mediana": 41,
+     "tau_p10": 41,
+     "tau_p90": 41,
+     "crecimiento_pib_constante": 0.02331888002635929,
+     "cambio_desempleo": -0.023210399287378933
+    },
+    "2026": {
+     "z_anc": -0.3519420623779297,
+     "phat": 0.9975,
+     "lim_sup_wald": 1,
+     "pasa": false,
+     "tau_mediana": 13,
+     "tau_p10": 9,
+     "tau_p90": 18,
+     "crecimiento_pib_constante": -0.0027517633506485284,
+     "cambio_desempleo": 0.011333567640614398
+    }
+   }
+  },
+  {
+   "nombre": "C. + paso 2 (c_0 y c_r), mercado de initDebt",
+   "parametros": {
+    "gLF": 0.003,
+    "maxSpread": 0.1076,
+    "rf0": 0.0377,
+    "c0": -2.3170007576292058,
+    "cr": -8.464440126721374
+   },
+   "mercado": "inicial",
+   "semillas": 400,
+   "anclas": {
+    "2010": {
+     "z_anc": -1.1099605560302734,
+     "phat": 0.89,
+     "lim_sup_wald": 0.9206631961804376,
+     "pasa": false,
+     "tau_mediana": 24,
+     "tau_p10": 17,
+     "tau_p90": 41,
+     "crecimiento_pib_constante": 0.003576471347209731,
+     "cambio_desempleo": 0.015169661103569404
+    },
+    "2014": {
+     "z_anc": -1.0856189727783203,
+     "phat": 0.5325,
+     "lim_sup_wald": 0.5813963779333398,
+     "pasa": false,
+     "tau_mediana": 39,
+     "tau_p10": 25,
+     "tau_p90": 41,
+     "crecimiento_pib_constante": 0.013339368244820404,
+     "cambio_desempleo": 0.005294418752059132
+    },
+    "2026": {
+     "z_anc": -2.345785140991211,
+     "phat": 1,
+     "lim_sup_wald": 1,
+     "pasa": false,
+     "tau_mediana": 7,
+     "tau_p10": 6,
+     "tau_p90": 11,
+     "crecimiento_pib_constante": -0.010750855813498217,
+     "cambio_desempleo": 0.013550809675776626
+    }
+   }
+  },
+  {
+   "nombre": "D. + paso 2, mercado de la historia",
+   "parametros": {
+    "gLF": 0.003,
+    "maxSpread": 0.1076,
+    "rf0": 0.0377,
+    "c0": -2.3170007576292058,
+    "cr": -8.464440126721374
+   },
+   "mercado": "historia",
+   "semillas": 400,
+   "anclas": {
+    "2010": {
+     "z_anc": -0.34952354431152344,
+     "phat": 0.7275,
+     "lim_sup_wald": 0.7711340804303242,
+     "pasa": false,
+     "tau_mediana": 34,
+     "tau_p10": 25,
+     "tau_p90": 41,
+     "crecimiento_pib_constante": 0.010000720452483458,
+     "cambio_desempleo": 0.011072869043650152
+    },
+    "2014": {
+     "z_anc": -0.2839374542236328,
+     "phat": 0.1525,
+     "lim_sup_wald": 0.1877314770482306,
+     "pasa": true,
+     "tau_mediana": 41,
+     "tau_p10": 37,
+     "tau_p90": 41,
+     "crecimiento_pib_constante": 0.018113377342017012,
+     "cambio_desempleo": -0.01027913894982145
+    },
+    "2026": {
+     "z_anc": -0.7840633392333984,
+     "phat": 1,
+     "lim_sup_wald": 1,
+     "pasa": false,
+     "tau_mediana": 13,
+     "tau_p10": 11,
+     "tau_p90": 17,
+     "crecimiento_pib_constante": 0.0015074870384399475,
+     "cambio_desempleo": 0.009757193943918469
+    }
+   }
+  },
+  {
+   "nombre": "E. + paso 3 (g_M): el juego completo",
+   "parametros": {
+    "gLF": 0.003,
+    "maxSpread": 0.1076,
+    "rf0": 0.0377,
+    "c0": -2.3170007576292058,
+    "cr": -8.464440126721374,
+    "gM": 0.009227539062500002
+   },
+   "mercado": "historia",
+   "semillas": 400,
+   "anclas": {
+    "2010": {
+     "z_anc": -0.34937477111816406,
+     "phat": 0.34,
+     "lim_sup_wald": 0.3864234595867219,
+     "pasa": false,
+     "tau_mediana": 41,
+     "tau_p10": 33,
+     "tau_p90": 41,
+     "crecimiento_pib_constante": 0.02555797688340311,
+     "cambio_desempleo": -0.03404909789338409
+    },
+    "2014": {
+     "z_anc": -0.2837810516357422,
+     "phat": 0.035,
+     "lim_sup_wald": 0.05301041643049933,
+     "pasa": true,
+     "tau_mediana": 41,
+     "tau_p10": 41,
+     "tau_p90": 41,
+     "crecimiento_pib_constante": 0.03136096779112685,
+     "cambio_desempleo": -0.04666662901414863
+    },
+    "2026": {
+     "z_anc": -0.7839603424072266,
+     "phat": 1,
+     "lim_sup_wald": 1,
+     "pasa": false,
+     "tau_mediana": 14,
+     "tau_p10": 11,
+     "tau_p90": 18,
+     "crecimiento_pib_constante": 0.014155450770704237,
+     "cambio_desempleo": 0.0009386861129121182
+    }
+   }
+  }
+ ]
+}
