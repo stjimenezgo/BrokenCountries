@@ -1,5 +1,8 @@
 # Arquitectura del motor: modelos acoplados sobre una escalera de evidencia
 
+
+> **Cifras vigentes (9-dic-2026).** Tras las respuestas de Edwin del 9-dic, el diseño tiene 12 motores, 371 ecuaciones y 960 parámetros (`datos/ecuaciones_motores.json`, campo `conteo`); donde este documento diga 369 y 950, son las del 8-dic.
+
 > 5-dic-2026 · Rama `contrafactuales-pnd`. Lo escribe el arquitecto jefe a partir de cuatro propuestas (A refinar, B rehacer como multiactor, C modelos acoplados, D evidencia primero) y tres juicios (validez, utilidad para Edwin, factibilidad). **Versión corregida tras la revisión del equipo rojo:** 26 problemas, 24 de ellos de gravedad 3 o más. La sección final dice cómo quedó cada uno y qué sigue abierto. Antecedente: `docs/DIAGNOSTICO-MOTOR.md`. Este documento no cambia código ni toca `main`.
 
 > **Actualizado el 8-dic-2026.** Edwin respondió las decisiones D1 a D11, D12 y D13 y las preguntas de ecuaciones que tocan este documento (`docs/DECISIONES-EDWIN.md`; aquí «pregunta N» es la pregunta N de la sección 9 de `docs/ECUACIONES-MOTORES.md`). Pidió además dos cosas nuevas: el acople con peso aleatorio entre motores (A1) y la copia de conductas con modelos fractales (F1 a F3). Entra un motor nuevo, M11 (sistema financiero, decisión D8): el conjunto pasa de 11 a 12 motores, de 313 a 369 ecuaciones y de 748 a 950 parámetros, y el paso anual de 10 a 11 pasos. Cada cambio de este documento lleva la marca «8-dic» y la historia del 5-dic se conserva; el resumen está en la última sección, «Cambios del 8-dic». Las ecuaciones y el contrato completos están en `docs/ECUACIONES-MOTORES.md` y en `datos/ecuaciones_motores.json`.

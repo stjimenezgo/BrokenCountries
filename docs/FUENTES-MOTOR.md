@@ -1,5 +1,8 @@
 # Fuentes que alimentan los motores: catálogo unido, semáforo y plan de ingesta
 
+
+> **Cifras vigentes (9-dic-2026).** El catálogo creció después de este documento: hoy tiene las fuentes que dice `datos/catalogo_fuentes.json` (936 el 9-dic, con las 63 que agregó la integración del 8-dic). Las cifras de este documento (872 fuentes y 2.116 valores) son las del 5-dic; los 284 efectos de 107 estudios no incluyen las fuentes nuevas.
+
 > 5-dic-2026 · Rama `contrafactuales-pnd`. Síntesis de la fase de fuentes del encargo `investigacion/fuentes/ENCARGO-FUENTES.md`: los 21 catálogos verificados (F01 a F20, con F12 en dos partes, A y B), los 8 de la ronda de huecos (H1 a H8, integrados el mismo día) y las dos bases de alianzas. Contexto: `docs/DIAGNOSTICO-MOTOR.md` y `docs/ARQUITECTURA-MOTOR.md` (versión en revisión), cuyos motores M0 a M10 se citan entre paréntesis. Este documento no toca código.
 
 **Qué se entrega:**

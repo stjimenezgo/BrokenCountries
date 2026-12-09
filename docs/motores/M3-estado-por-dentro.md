@@ -716,6 +716,7 @@ Con la bandera «ejecución = 1» (r^c = r^o = r^p = 1 y π^res = π^cxp = 1 fij
 - **Ejemplo:** supongamos que una cuarta parte de la inversión flexible (que pesa cerca de 0,9 % del PIB) se reparte por cuota: unos 0,2 puntos del PIB. Con la regla de «sin evidencia» (intervalo simétrico de ±1,02 en logit, el ancho del mayor efecto medido de su clase), la fuga de esa plata iría de 2,3 % a 15,0 % en vez del 6 % central: entre −0,007 y +0,018 puntos del PIB al año. Con el supuesto que trae la arquitectura («menor eficiencia») iría de 6 % a 15,0 %, y el costo de la gobernabilidad en Q6 saldría siempre positivo.
 - **Opciones:** (a) intervalo simétrico (regla 5): el mecanismo existe, sin signo hasta tener evidencia; (b) supuesto de pérdida: solo el lado de arriba; (c) apagarlo hasta medirlo.
 - **Recomendación: (a).** Ningún estudio mide la eficiencia de la plata de cuota. Suponer el signo es una afirmación política que, aunque se aplique a todos los gobiernos, pesa más en los de coaliciones grandes, y el único efecto medido cercano (la alineación partidista entre alcalde y gobernador sube los «estudiantes fantasma») mide otra cosa.
+- **Ya resuelta (respuesta 7 de Edwin, 5-dic):** «de cero al techo» solo cuando la contabilidad o la definición fijan el signo; la plata de cuota no lo tiene, así que va con el intervalo simétrico, opción (a).
 
 ## Verificación
 

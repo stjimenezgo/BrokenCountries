@@ -12,7 +12,7 @@ M2 lleva la contabilidad y la dinámica de la nación, año por año desde 1970.
 
 **Escala:** Nacional. Dentro de la nación: 4 sectores (agro, manufactura, servicios, y minería e hidrocarburos como enclave) y 20 grupos de hogares (decil × urbano o rural). Fisco del Gobierno Nacional Central (GNC).
 
-**Paso:** Anual: 1970-2026 en modo histórico y hasta 2040 en escenarios. Es el octavo en el orden del paso anual (después de M1, M7, M5, M8, M3, M6 y M4) y deja su estado para el año siguiente y para el zoom M9.
+**Paso:** Anual: 1970-2026 en modo histórico y hasta 2040 en escenarios. Es el noveno en el orden del paso anual (después de M1, M7, M5, M8, M3, M6, M4 y M11; era el octavo antes de M11) y deja su estado para el año siguiente y para el zoom M9.
 
 ## Estado
 
@@ -46,7 +46,7 @@ Notación: t es el año; las razones van en % del PIB salvo que se diga otra cos
 
 **Unidades.** Las tasas (i, π, π*, r*, r̄, r^dom y u) van en %, y el spread sp en puntos básicos, como en sus tablas; donde entran a un factor de crecimiento o a un logaritmo se dividen por 100, y el spread se divide por 100 para pasar a puntos cuando se suma a una tasa; así está escrito en cada ecuación. γ, el crecimiento del PIB nominal, es fracción. Los parámetros medidos en puntos porcentuales (β_N, m_C, m_F, β_D y β_AG) se dividen por 100 donde entran a una variable en log o en fracción. Los montos en pesos (subasta, acuerdos, gasto de emergencia, Ingreso Solidario, FEPC, renta petrolera) se pasan a % del PIB con el PIB nominal del año, P_tY_t. M2 calcula la producción y el capital en unidades de la PWT (US$ de 2021) y reporta el PIB en pesos constantes de 2015 con un factor de puente fijo de M0; la inversión pública de M3 entra en proporción a su valor observado, sin convertir unidades.
 
-**Orden dentro del año.** M2 corre octavo, con lo que M1, M7, M5, M8, M3, M6 y M4 ya decidieron ese año: (1) lee entradas; (2) PTF estructural y ciclo (M2.4-M2.6); (3) producción y desempleo (M2.1-M2.3: una ecuación en u, monótona); (4) acumulación y sectores (M2.7-M2.11); (5) inflación y deflactor (M2.22), que el sector externo y el fisco necesitan para pasar a nominal; (6) sector externo (M2.12-M2.14); (7) fisco: recaudo, renta petrolera, gasto, regla, fondo, deuda e intereses (M2.15-M2.21), con 2 o 3 vueltas al paso (2) si el impulso fiscal (m_F) está prendido; (8) distribución (M2.23-M2.25); (9) observación y cuñas (M2.26, M2.0); (10) salidas para M9 en el mismo año y para M1, M3, M4, M5, M6, M7 y M8 el año siguiente.
+**Orden dentro del año.** M2 corre noveno, con lo que M1, M7, M5, M8, M3, M6, M4 y M11 ya decidieron ese año: (1) lee entradas; (2) PTF estructural y ciclo (M2.4-M2.6); (3) producción y desempleo (M2.1-M2.3: una ecuación en u, monótona); (4) acumulación y sectores (M2.7-M2.11); (5) inflación y deflactor (M2.22), que el sector externo y el fisco necesitan para pasar a nominal; (6) sector externo (M2.12-M2.14); (7) fisco: recaudo, renta petrolera, gasto, regla, fondo, deuda e intereses (M2.15-M2.21), con 2 o 3 vueltas al paso (2) si el impulso fiscal (m_F) está prendido; (8) distribución (M2.23-M2.25); (9) observación y cuñas (M2.26, M2.0); (10) salidas para M9 en el mismo año y para M1, M3, M4, M5, M6, M7 y M8 el año siguiente.
 
 ### Regla general
 
