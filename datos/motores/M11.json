@@ -222,10 +222,10 @@
    "id": "M11.7",
    "nombre": "Crédito al sector privado sobre el PIB",
    "latex": "\\begin{aligned}\\Delta\\ell_t&=-\\kappa_\\ell\\left(\\ell_{t-1}-\\ell^*_{t-1}\\right)+\\varphi_0\\,\\Delta e^{ext}_t+\\varphi_1\\,\\Delta e^{ext}_{t-1}-\\varphi_2\\,\\Delta\\rho^{rep}_t-\\varphi_3\\,\\Delta\\rho^{rep}_{t-1}-\\psi_K\\,\\ell_{t-1}\\,\\Xi_{t-1}+\\beta_a\\,\\Delta a_t+w^\\ell_t\\\\ \\ell^*_t&=\\ell_0+a_1\\,e^{ext}_t-a_2\\,\\rho^{rep}_t,\\qquad \\Xi_{t-1}=\\sum_i\\frac{A_{i,t-1}}{\\sum_jA_{j,t-1}}\\,\\frac{\\left(\\kappa^{tgt}_{i,t}-\\kappa_{i,t-1}\\right)^+}{\\kappa^{tgt}_{i,t}}\\end{aligned}",
-   "explicacion": "Es la corrección de errores estimada por Villar, Salamanca y Murcia (2005, ecuaciones 3 y 4, 29 observaciones de 1974 a 2003): a largo plazo el crédito en pesos sobre el PIB sube 0,35 por cada punto de endeudamiento externo privado y baja 2,27 por cada punto de cuña de represión; a corto plazo corrige 0,23 de su desvío por año, responde al rezago del endeudamiento externo (0,64) y a la cuña (−0,82 en el año y −0,23 con rezago; los coeficientes de $\\Delta e^{ext}_t$, 0,06, y de $\\Delta\\rho^{rep}_{t-1}$ no son significativos). Los estadísticos t publicados son 1,88 y −2,09 (largo plazo) y −1,82, 0,18, 2,18, −2,52 y −0,72 (corto plazo): son anclas con el rango ×0,5 y ×2 de la regla de M0, no estimaciones identificadas. Como el estudio es de 1974-2003, su muestra incluye la crisis: por la regla de un estudio, un rol, el crédito sobre el PIB de 1974-2003 no es patrón de M11 y la validación de esta ecuación es 2004-2026. Dos términos agregan lo que la ecuación no trae y se declaran sin evidencia: la restricción de capital $\\psi_K\\,\\ell\\,\\Xi$ (si el patrimonio queda por debajo del objetivo $\\kappa^{tgt}$, una fracción $\\psi_K$ del faltante se cierra encogiendo el activo y no recapitalizando: entre 0 y 1, cota contable; es el canal por el que una crisis bancaria se vuelve restricción de crédito, y Gómez-González y Kiefer reportan que tras la crisis las entidades prestaron menos y acumularon más títulos para sostener su capital) y la bancarización $\\beta_a\\Delta a$ (techo: crédito por adulto bancarizado igual al promedio). El crédito sobre el PIB del sistema bajó de 35,5 % en 1997 a 22,3 % en 2003 (a PPA): es la caída que esta ecuación debe reproducir sin que ninguna cuña lleve más de la mitad (prueba de estructura).",
+   "explicacion": "Es la corrección de errores estimada por Villar, Salamanca y Murcia (2005, ecuaciones 3 y 4; anexo C: la corrección de errores va de 1976 a 2003, con 28 observaciones, y la etapa de niveles de 1974 a 2003, con 30): a largo plazo el crédito en pesos sobre el PIB sube 0,35 por cada punto de endeudamiento externo privado y baja 2,27 por cada punto de cuña de represión; a corto plazo corrige 0,23 de su desvío por año, responde al rezago del endeudamiento externo (0,64) y a la cuña (−0,82 en el año y −0,23 con rezago; los coeficientes de $\\Delta e^{ext}_t$, 0,06, y de $\\Delta\\rho^{rep}_{t-1}$ no son significativos). Los estadísticos t publicados son 1,88 y −2,09 (largo plazo) y −1,82, 0,18, 2,18, −2,52 y −0,72 (corto plazo): son anclas de peldaño 3 (serie de tiempo solo correlacional, M0.3) con el rango ×0,5 y ×2 de la regla de M0, no estimaciones identificadas. Como el estudio es de 1974-2003, su muestra incluye la crisis: por la regla de un estudio, un rol, el crédito sobre el PIB de 1974-2003 no es patrón de M11 y la validación de esta ecuación es 2004-2026. Dos términos agregan lo que la ecuación no trae y se declaran sin evidencia: la restricción de capital $\\psi_K\\,\\ell\\,\\Xi$ (si el patrimonio queda por debajo del objetivo $\\kappa^{tgt}$, una fracción $\\psi_K$ del faltante se cierra encogiendo el activo y no recapitalizando: entre 0 y 1, cota contable; es el canal por el que una crisis bancaria se vuelve restricción de crédito, y Gómez-González y Kiefer reportan que tras la crisis las entidades prestaron menos y acumularon más títulos para sostener su capital) y la bancarización $\\beta_a\\Delta a$ (techo: crédito por adulto bancarizado igual al promedio). El crédito sobre el PIB del sistema bajó de 35,5 % en 1997 a 22,3 % en 2003 (a PPA): es la caída que esta ecuación debe reproducir sin que ninguna cuña lleve más de la mitad (prueba de estructura).",
    "tipo": "dinámica",
-   "peldano": 2,
-   "peldano_terminos": "2: los seis coeficientes de Villar y otros; 5: ψ_K y β_a (con cota contable)"
+   "peldano": 3,
+   "peldano_terminos": "3: los ocho coeficientes de Villar y otros, serie de tiempo solo correlacional (M0.3); 5: ψ_K y β_a (con cota contable)"
   },
   {
    "id": "M11.8",
@@ -1013,8 +1013,8 @@
    "central": 0.23,
    "alto": 0.46,
    "unidad": "fracción por año",
-   "fuente": "Villar, Salamanca y Murcia (2005), ecuación 4: −0,23 (t = −1,82; 29 observaciones de 1974-2003; Engle y Yoo); ×0,5 y ×2 (`villar-salamanca-murcia-2005-credito-represion`)",
-   "peldano": 2,
+   "fuente": "Villar, Salamanca y Murcia (2005), ecuación 4 (anexo C: MCE 1976-2003, 28 observaciones; t corregido de Engle y Yoo): −0,23 (t = −1,82); ×0,5 y ×2 (`villar-salamanca-murcia-2005-credito-represion`)",
+   "peldano": 3,
    "rol": "ancla"
   },
   {
@@ -1027,7 +1027,7 @@
    "alto": 0.6,
    "unidad": "fracción del PIB (PPA)",
    "fuente": "Villar, Salamanca y Murcia (2005), ecuación 3: 0,3 (t = 10,0); ×0,5 y ×2",
-   "peldano": 2,
+   "peldano": 3,
    "rol": "ancla"
   },
   {
@@ -1040,7 +1040,7 @@
    "alto": 0.7,
    "unidad": "adimensional",
    "fuente": "Ecuación 3: 0,35 (t = 1,88); ×0,5 y ×2",
-   "peldano": 2,
+   "peldano": 3,
    "rol": "ancla"
   },
   {
@@ -1053,7 +1053,7 @@
    "alto": 4.54,
    "unidad": "adimensional",
    "fuente": "Ecuación 3: −2,27 (t = −2,09); ×0,5 y ×2",
-   "peldano": 2,
+   "peldano": 3,
    "rol": "ancla"
   },
   {
@@ -1066,7 +1066,7 @@
    "alto": 0.12,
    "unidad": "adimensional",
    "fuente": "Ecuación 4: 0,06 (t = 0,18, no significativo); de 0 a ×2",
-   "peldano": 2,
+   "peldano": 3,
    "rol": "ancla"
   },
   {
@@ -1079,7 +1079,7 @@
    "alto": 1.28,
    "unidad": "adimensional",
    "fuente": "Ecuación 4: 0,64 (t = 2,18); ×0,5 y ×2",
-   "peldano": 2,
+   "peldano": 3,
    "rol": "ancla"
   },
   {
@@ -1092,7 +1092,7 @@
    "alto": 1.64,
    "unidad": "adimensional",
    "fuente": "Ecuación 4: −0,82 (t = −2,52); ×0,5 y ×2",
-   "peldano": 2,
+   "peldano": 3,
    "rol": "ancla"
   },
   {
@@ -1105,7 +1105,7 @@
    "alto": 0.46,
    "unidad": "adimensional",
    "fuente": "Ecuación 4: −0,23 (t = −0,72, no significativo); de 0 a ×2",
-   "peldano": 2,
+   "peldano": 3,
    "rol": "ancla"
   },
   {
@@ -2511,6 +2511,9 @@
   ],
   "revision_9dic": [
    "Respuesta 12 de Edwin (9-dic): ambas. El contrafactual de 1999 se corre en dos variantes: (a) solo la regla, el UPAC atado al IPC desde 1994 (palanca de M11.5); (b) además, sin la decisión de la Corte de 1999 sobre el sistema (el evento de los deudores y la sentencia se apaga en M1 y lo semiendógeno sigue M1.28). Ojo: la inexequibilidad del atado a la DTF es de la C-383 (27-may-1999) y las fuentes no coinciden en lo que declaró la C-700; la variante (b) se fecha con la sentencia que resulte al verificar. Respuesta 1: no se piden los balances por entidad: F1 y F3 de M11 quedan en exploración. Respuesta 10: va primero la cifra neta de FOGAFIN."
+  ],
+  "integracion_banco_9dic": [
+   "Villar, Salamanca y Murcia (2005), `villar-2005-corto-plazo-kappa` (κ_ℓ, M11#22): el −0,23 (t = −1,82) es de la ecuación 4, estimada en el anexo C con una corrección de errores de 1976-2003 (28 observaciones; t corregido de Engle y Yoo); las «29 observaciones de 1974-2003» eran del cuadro 4 del artículo (MCO en primeras diferencias). Cifra y rango (×0,5 y ×2) no cambian. Peldaño: los ocho coeficientes de Villar de M11.7 (κ_ℓ, ℓ_0, a_1, a_2 y φ_0 a φ_3) pasan a peldaño 3 el 9-dic, igual que los tres del banco de efectos (κ_ℓ, φ_1 y a_2; serie de tiempo solo correlacional, M0.3): los otros cinco salen de las mismas ecuaciones, del mismo estudio y del mismo diseño, y el banco de efectos no los trae (recoge tres de los ocho). El rango de M11 (×0,5 y ×2, de criterio) no cambia; el del banco para κ_ℓ, a_2 y φ_1 (±1,96 errores estándar implícitos del t publicado, con κ = 2) es más ancho y para κ_ℓ cruza el cero, que una velocidad de corrección no puede tener."
   ]
  }
 }

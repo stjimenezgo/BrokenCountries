@@ -525,7 +525,7 @@
     "gamma_3G",
     "cens"
    ],
-   "cifra": "0,76 relativo a la base (0 a 1,52), peldaño 3",
+   "cifra": "0,44 relativo a la base (−0,15 a 1,03), peldaño 3",
    "solidez": "media",
    "valida_con": [],
    "contraste": [
@@ -1172,12 +1172,12 @@
    "latex": "\\gamma^{\\text{rel}}_{3G}",
    "que": "Voto del bloque de partidos nuevos por unidad de cobertura 3G, relativo a su base",
    "neutro": 0,
-   "bajo": 0,
-   "central": 0.76,
-   "alto": 1.52,
-   "tipo_rango": "[0, 2c]: peldaño 3 sin intervalo del estudio",
+   "bajo": -0.146,
+   "central": 0.442,
+   "alto": 1.03,
+   "tipo_rango": "IC del estudio (±1,96 e.e. de la columna 4) con κ = 2 por lugar, dividido por la media de 0,260: rango del banco de efectos",
    "unidad": "fracción de la base del bloque por unidad de cobertura (0 a 1)",
-   "fuente": "`guriev-melnikov-zhuravskaya-3g`, Tabla IX (versión de oct-2020): 8,6 + 6,7 = 15,3 puntos de voto populista por unidad de cobertura sobre medias de 13,6 % + 6,5 % = 20,1 % (0,153/0,201). Mide voto populista en Europa: que «partidos nuevos» se comporten como populistas es un supuesto de puente; los populistas no clasificados dan −3,8 (no significativo). Variante: efecto absoluto de 0,153 (0 a 0,306) por unidad de cobertura",
+   "fuente": "`guriev-melnikov-zhuravskaya-3g`, Tabla IX (versión de oct-2020), columna 4 «todos los populistas»: 0,115 (e.e. 0,039) de voto por unidad de cobertura sobre una media de 0,260; relativo a la base, 0,115/0,260 = 0,442. El artículo dice que los resultados no dependen de la clasificación (derecha 0,086, izquierda 0,067, otros −0,038, no significativo). Mide voto populista en Europa: que «partidos nuevos» se comporten como populistas es un supuesto de puente. Variante: efecto absoluto de 0,115 (rango del banco de −0,038 a 0,268) por unidad de cobertura. Hasta el 8-dic: 8,6 + 6,7 = 15,3 puntos sobre 20,1 % (0,76), sin los populistas no clasificados",
    "peldano": 3,
    "rol": "ancla (transferencia entre países)"
   },
@@ -1776,12 +1776,12 @@
    "latex": "\\psi",
    "que": "Penetración digital relativa y protesta entre departamentos",
    "neutro": 0,
-   "bajo": 0,
-   "central": 0.46,
-   "alto": 0.92,
-   "tipo_rango": "[0, 2c]: peldaño 3 sin intervalo del estudio",
-   "unidad": "elasticidad",
-   "fuente": "`enikolopov-2020-vk-protesta` (resumen): +10 % de penetración da +4,6 % en la probabilidad de que haya una protesta en una ciudad rusa (2011); M5 la usa para el número de luchas de un departamento, un supuesto de transferencia (la elasticidad del número de manifestantes es 1,9). Solo reparte entre departamentos: su media nacional es 0. T07 P11 usaba de 0,23 a 0,92",
+   "bajo": -0.106,
+   "central": 0.466,
+   "alto": 3.07,
+   "tipo_rango": "IC 95 % del estudio con κ = 2 por lugar (Rusia): rango del banco de efectos",
+   "unidad": "semielasticidad (probabilidad por unidad de log de usuarios)",
+   "fuente": "`enikolopov-2020-vk-protesta`: Enikolopov, Makarin y Petrova (2020), Econometrica 88(4): 1479-1514, Tabla II, panel A, columna 1: 0,466 (e.e. 0,189; IC 95 % robusto de 0,18 a 1,77). Es una semielasticidad: +10 % de usuarios de VK da +4,6 puntos porcentuales (no +4,6 %) en la probabilidad de que haya una protesta en una ciudad rusa (2011; media de 0,134); M5 la usa para el número de luchas de un departamento, un supuesto de transferencia que no tiene la misma unidad (la elasticidad del número de manifestantes es 1,9). Solo reparte entre departamentos: su media nacional es 0. Rango del banco con κ = 2 por lugar (Rusia): [−0,106; 3,07]. El corrigendum de 2023 (Tabla VIII) da 0,430 (e.e. 0,167); anotado, sin usar. T07 P11 usaba de 0,23 a 0,92",
    "peldano": 3,
    "rol": "ancla (supuesto de transferencia)"
   },
@@ -2831,7 +2831,7 @@
   "Cortes con pocos fallos y sin sentido del fallo: la base abierta de la Corte no dice si una norma cayó (salvo los decretos de 2020); los conteos por tipo van de 2 a 13 casos, sus intervalos son anchos y la clasificación de las emergencias es una regla escrita aquí.",
   "Protesta nacional y con dos paros en la ventana: lo público del CINEP son tableros por quinquenio y la serie anual llega a 2016; la persistencia es la del agregado y está sesgada por la tendencia (0,82 sin ella frente a 0,61 con ella); el paro de 1977 no tiene sorpresa de luchas alta (residuo −0,10) y 2007, el año de mayor sorpresa (+0,57), no tuvo paro: el modelo solo ve 1977 si el agravio de 1976-1977 es alto. La versión departamental no se calibra sin microdatos. Alternativa: un proceso de Hawkes si llegan los microdatos.",
   "Lazo que puede ser biestable: con persistencia alta, agravio con mucho peso y un costo grande del paro en la aprobación, el lazo aprobación-agravio-paro tiene dos equilibrios (calma y estallido); esas combinaciones salen del ensamble y se publican aparte.",
-  "Lo digital fuera de soporte: la elasticidad de Enikolopov es de un corte transversal de ciudades rusas y mide la probabilidad de que haya protesta: solo reparte entre departamentos; en el tiempo, lo digital solo amplifica el agravio, con magnitud sin evidencia.",
+  "Lo digital fuera de soporte: la semielasticidad de Enikolopov es de un corte transversal de ciudades rusas y mide la probabilidad de que haya protesta: solo reparte entre departamentos; en el tiempo, lo digital solo amplifica el agravio, con magnitud sin evidencia.",
   "Choques casi sin cifra colombiana: el voto por cobertura 3G es de Europa; la protesta por redes, de Rusia; el efecto de agrupación, la migración en el voto, el respaldo externo y el costo de señal de la descertificación no tienen magnitud. La COVID (2020) y la migración (desde 2015) caen en la bóveda: sus canales no se pueden calibrar con Colombia.",
   "Escándalos y sesgo de detección: solo entran los que tienen fallo o informe oficial; lo que no llegó a juicio no entra, y eso favorece a quien no fue investigado. Se publica la sensibilidad a esa lista, que se fija por regla en `patrones.json` y se anonimiza por rol y periodo.",
   "Paso anual: la luna de miel dura menos de un año, el efecto de agrupación meses y un paro días o semanas: el año los aplana. La prueba del paso trimestral lo mide.",
@@ -2966,7 +2966,7 @@
    "hallazgo": "Efecto absoluto del 3G sobre un bloque de otra base; $\\Delta c$ y censura sin definir",
    "lente": "matemática",
    "gravedad": "media",
-   "que_se_hizo": "Aplicado: semielasticidad relativa de 0,76 (0 a 1,52) sobre la base del bloque, con el absoluto como variante; $\\Delta c$ entre elecciones; censura como entrada; transferencia entre países marcada."
+   "que_se_hizo": "Aplicado: semielasticidad relativa de 0,76 (0 a 1,52; el 9-dic pasa a 0,44, de −0,15 a 1,03, con la columna 4 de la Tabla IX) sobre la base del bloque, con el absoluto como variante; $\\Delta c$ entre elecciones; censura como entrada; transferencia entre países marcada."
   },
   {
    "hallazgo": "El intervalo del efecto sanitario es menor que el salto que se valida; el paso anual",
@@ -3566,6 +3566,10 @@
   ],
   "revision_9dic": [
    "Respuesta 20 de Edwin: M5.17 suma la puerta de la oposición (e_opo, sin evidencia, de 0 a 0,33) hacia el partido o coalición con más curules que no gobierna."
+  ],
+  "integracion_banco_9dic": [
+   "Enikolopov, Makarin y Petrova (2020), `enikolopov-2020-vk-protesta` (ψ, M5#59): es una semielasticidad de la probabilidad de protesta (+10 % de usuarios = +4,6 puntos porcentuales), no una elasticidad; central 0,466 (antes 0,46) y rango [−0,106; 3,07] (el IC del estudio, 0,18 a 1,77, con κ = 2 por lugar; antes [0; 0,92] por [0, 2c]). El corrigendum de 2023 da 0,430 (e.e. 0,167) y queda anotado. El ancho de χ (0 a 0,46) sale de este valor redondeado y no se tocó.",
+   "Guriev, Melnikov y Zhuravskaya (2021), `guriev-2021-3g-voto-populista` (γ_3G, M5#18), opción (a): columna 4, todos los populistas, 0,115 (e.e. 0,039) sobre una media de 0,260, es decir 0,442 relativo a la base, con rango [−0,146; 1,03] (antes 0,76 con [0; 1,52], de sumar derecha e izquierda sin los no clasificados). La variante absoluta pasa de 0,153 a 0,115."
   ]
  }
 }

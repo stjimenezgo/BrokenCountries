@@ -883,10 +883,10 @@
     {
      "simbolo": "κ_ol",
      "bajo": null,
-     "central": 0.349,
+     "central": 0.225,
      "alto": null,
      "unidad": "razón (cien mil barriles diarios por cien km)",
-     "estado": "cálculo propio con Dube y Vargas, Tabla IV A (0,281 / 0,805)"
+     "estado": "cálculo propio con Dube y Vargas (2013), Apéndice en línea, Tabla A.IV (0,150 / 0,668)"
     },
     {
      "simbolo": "δ_k,oro",
@@ -935,7 +935,7 @@
    "central": null,
    "alto": 0.25,
    "unidad": "logit por (log del precio × mil ha de café)",
-   "fuente": "Objetivo, con la misma regresión de efectos fijos sobre el panel simulado: Dube y Vargas (2013; cifras del borrador de 2008, marcadas «borrador» hasta cotejar la versión de revista; `f13-dube-vargas-2013-commodities-conflicto`). Con el panel de 1988-2005 (contexto con D6, que parte de 1993; el objetivo es el de 1994-2005), Tabla IV B (con VI): −0,198 (e.e. 0,073) ataques guerrilleros, −0,057 (0,022) paramilitares, −0,285 (0,086) choques y −0,868 (0,364) muertes por municipio-año por (mil ha × log del precio); con un panel de 1994-2005, Tabla II: −0,141 (0,077), −0,048 (0,021), −0,261 (0,070) y −0,918 (0,309); no se mezclan. La columna de muertes cuenta solo si es significativa en la versión de revista (en la Tabla III del borrador, con VI, no lo es). +4 % a +9 % en el municipio cafetero medio con la caída de 0,68 log de 1997-2003. Rango previo por regla: de 0 al doble del mayor valor piloto del modelo de juguete (0,125, con β⁺ = 1)",
+   "fuente": "Objetivo, con la misma regresión de efectos fijos sobre el panel simulado: Dube y Vargas (2013, Review of Economic Studies 80(4), versión publicada; `f13-dube-vargas-2013-commodities-conflicto`). Con el panel de 1988-2005 (978 unidades municipales × 18 años = 17.604 observaciones; contexto con D6, que parte de 1993; el objetivo es el de 1994-2005), Tabla 2 (con VI, con tendencias lineales por región y por municipios con coca en 1994): −0,611 (e.e. 0,249) ataques guerrilleros, −0,160 (0,061) paramilitares, −0,712 (0,246) choques y −1,828 (0,987) muertes por municipio-año por (mil ha × log del precio); la columna de muertes es significativa solo al 10 %. En el municipio cafetero medio, con la caída de 0,68 log de 1997-2003: +18 % de ataques guerrilleros (0,09 más al año), +31 % de paramilitares, +22 % de choques y +14 % de muertes, según el artículo. Banco de efectos: `dube-vargas-2013-cafe-ataques`. Rango previo por regla: de 0 al doble del mayor valor piloto del modelo de juguete (0,125, con β⁺ = 1), calculado con los porcentajes del borrador de 2008 (+4 % a +9 %): por repetir con los de la versión publicada",
    "peldano": 4,
    "rol": "libre · patrón de calibración 18"
   },
@@ -948,7 +948,7 @@
    "central": null,
    "alto": 0.84,
    "unidad": "logit por (log del precio × cien mil barriles diarios)",
-   "fuente": "Objetivo: Dube y Vargas, Tabla IV A (panel de 1988-2005, que D6 no reconstruye: se reestima su regresión con el panel observado de 1994-2005 antes de calibrar): producción (cien mil barriles diarios) × log del precio 0,805 (e.e. 0,139) y oleoducto (cientos de km) × log del precio 0,281 (0,113); +13 % (municipio productor medio) y +27 % (con oleoducto) de ataques paramilitares con el alza de 1,37 log de 1998-2005. Con κ_ol fijado con su cociente, el petróleo deja un solo criterio: β_p sigue libre solo si el patrón 18 llega a tres criterios independientes por libre (con la misma regresión sobre los datos observados de 2006-2012); si no, pasa a rango de sensibilidad de 0 a 0,84. Rango previo por regla: hasta el doble del mayor valor piloto (0,418)",
+   "fuente": "Objetivo: Dube y Vargas (2013, versión publicada), Tabla 2 (panel de 1988-2005, que D6 no reconstruye: se reestima su regresión con el panel observado de 1994-2005 antes de calibrar): producción (cien mil barriles diarios) × log del precio 0,726 (e.e. 0,156) sobre los ataques paramilitares; +14 % (municipio productor medio) con el alza de 1,37 log de 1998-2005 (0,08 ataques más en los ocho años, 0,01 al año). El oleoducto (cientos de km) solo está en el Apéndice en línea, Tabla A.IV: 0,668 (0,114) para la producción y 0,150 (0,079; significativo solo al 10 %) para el oleoducto; el texto principal no trae un porcentaje para el oleoducto. Banco de efectos: `dube-vargas-2013-petroleo-paramilitares`. Con κ_ol fijado con su cociente, el petróleo deja un solo criterio: β_p sigue libre solo si el patrón 18 llega a tres criterios independientes por libre (con la misma regresión sobre los datos observados de 2006-2012); si no, pasa a rango de sensibilidad de 0 a 0,84. Rango previo por regla: hasta el doble del mayor valor piloto (0,418), calculado con los porcentajes del borrador de 2008 (+13 % y +27 %): por repetir con el +14 % de la versión publicada",
    "peldano": 4,
    "rol": "libre · patrón de calibración 18 (condicionado: ver la cuenta)"
   },
@@ -997,10 +997,10 @@
    "que": "Peso del oleoducto frente a la producción en la exposición petrolera compuesta",
    "neutro": null,
    "bajo": null,
-   "central": 0.349,
+   "central": 0.225,
    "alto": null,
    "unidad": "razón (cien mil barriles diarios por cien km)",
-   "fuente": "Cálculo propio: 0,281 / 0,805 (Dube y Vargas, Tabla IV A); vale con la producción en cien mil barriles diarios y el oleoducto en cientos de km (con km el oleoducto pesaría 100 veces más). Al fijarlo con el cociente de los dos coeficientes que el patrón quiere reproducir, el petróleo deja un solo criterio",
+   "fuente": "Cálculo propio: 0,150 / 0,668 = 0,225 (Dube y Vargas 2013, Apéndice en línea, Tabla A.IV: oleoducto 0,150, e.e. 0,079, significativo solo al 10 %, y producción 0,668, e.e. 0,114, en la regresión que incluye los dos); vale con la producción en cien mil barriles diarios y el oleoducto en cientos de km (con km el oleoducto pesaría 100 veces más). Al fijarlo con el cociente de los dos coeficientes que el patrón quiere reproducir, el petróleo deja un solo criterio",
    "peldano": 2,
    "rol": "parte del patrón 18 (mismo estudio, mismo rol)"
   },
@@ -1416,7 +1416,7 @@
    "central": -0.007,
    "alto": -0.001,
    "unidad": "% de cocaína por % del gasto de EE. UU. (erradicación)",
-   "fuente": "Mejía y Restrepo, Tablas 3 y 6 de la versión CEDE de 2009 (0,007; 0,011 ± 0,008 entre 238 comprobaciones: el bajo es la media más una desviación): la fuente la da por 1 % más de ayuda de EE. UU. (unos 4,6 millones de USD al año); con la cofinanciación fija del estudio (Colombia paga 0,586 de la erradicación), es lo mismo que 1 % más de gasto total. La versión de revista (JEBO 2016) cambia el costo por kilo de 163.000 a 940.000 USD; el alto (−0,001) sale de esa razón de costos (cálculo propio, que supone igual línea base). Peldaño 4 (modelo calibrado, como en T12); la matriz dice 2",
+   "fuente": "Mejía y Restrepo, Documentos CEDE 2008-19 (costo por kilo de 163.000 USD), Tablas 3 y 6: 0,007 % menos de cocaína por 1 % más de la asistencia de EE. UU. (unos 4,6 millones de USD al año) y 0,011 ± 0,008 entre 238 comprobaciones (el ± es una desviación estándar entre comprobaciones, no un intervalo: el bajo es la media más una desviación). Con la cofinanciación fija del estudio (Colombia paga 0,586 de la erradicación), 1 % más de asistencia es lo mismo que 1 % más de gasto total. Aparte, el resumen de la versión de revista (JEBO 2016; solo resumen, el texto de pago no se abrió) da un costo por kilo de 940.000 USD: sus elasticidades no se verificaron y no pueden ser las de CEDE, porque la razón de costos pasa de 44 a 5,4 veces. El alto (−0,001) sale de esa razón de costos de las dos versiones (cálculo propio del motor, que supone igual línea base; no es una cifra del estudio). Peldaño 4 (modelo calibrado, como en T12); la matriz dice 2",
    "peldano": 4,
    "rol": "ancla"
   },
@@ -1429,7 +1429,7 @@
    "central": -0.296,
    "alto": -0.006,
    "unidad": "% de cocaína por % del gasto de EE. UU. (interdicción)",
-   "fuente": "Mejía y Restrepo, Tablas 3 y 6 de la versión CEDE de 2009 (0,296; 0,25 ± 0,17 entre 238 comprobaciones: el bajo es la media más una desviación), por 1 % más de ayuda de EE. UU. (Colombia paga 0,329 de la interdicción). La versión de revista cambia el costo por kilo de 3.700 a 175.000 USD; el alto (−0,006) sale de esa razón de costos (cálculo propio). Peldaño 4 (como en T12); la matriz dice 2",
+   "fuente": "Mejía y Restrepo, Documentos CEDE 2008-19 (costo por kilo de 3.700 USD), Tablas 3 y 6: 0,296 % menos de cocaína por 1 % más de la asistencia de EE. UU. (unos 4,6 millones de USD al año) y 0,25 ± 0,17 entre 238 comprobaciones (el ± es una desviación estándar entre comprobaciones, no un intervalo: el bajo es la media más una desviación); Colombia paga 0,329 de la interdicción, con cofinanciación fija. La misma versión da una ganancia de eficiencia de 14,4 % en el ejercicio base y 11,6 % (d.e. 8,6) entre las comprobaciones; M4 no la usa. Aparte, el resumen de la versión de revista (JEBO 2016; solo resumen) da un costo por kilo de 175.000 USD: sus elasticidades no se verificaron y no pueden ser las de CEDE, porque la razón de costos pasa de 44 a 5,4 veces. El alto (−0,006) sale de esa razón de costos de las dos versiones (cálculo propio del motor; no es una cifra del estudio). Peldaño 4 (como en T12); la matriz dice 2",
    "peldano": 4,
    "rol": "ancla"
   },
@@ -2521,7 +2521,7 @@
  ],
  "como_se_estima": [
   "**Se estima** la cadena oculta (M4.6 a M4.15) por EM con 1993-2012, solo con los observables de inferencia que cubren esa ventana: acciones bélicas y combates del CNMH, reportes de presencia de las bases y, si se consiguen, las anomalías electorales de la MOE de 2010-2012. Las alertas de la Defensoría empiezan en 2017: solo sirven para propagar y validar. Los de prueba (asesinatos selectivos y masacres, homicidios, desplazamiento, predial y formalización, coca) nunca entran a la estimación.",
-  "**Se calibran** los cinco libres, cada uno con su patrón y sus datos hasta 2012 (el corte de M4). Un criterio con fecha posterior al corte es de validación aunque su patrón sea de calibración. Las cifras que vienen de borradores (Dube y Vargas, Dube y Naidu, Prem y otros) llevan la marca «borrador» hasta cotejar la versión de revista.",
+  "**Se calibran** los cinco libres, cada uno con su patrón y sus datos hasta 2012 (el corte de M4). Un criterio con fecha posterior al corte es de validación aunque su patrón sea de calibración. Las cifras que vienen de borradores (Dube y Naidu, Prem y otros) llevan la marca «borrador» hasta cotejar la versión de revista; las de Dube y Vargas ya son las de la versión publicada (9-dic, Tabla 2).",
   "**Se reservan** los patrones 17, 22, 23, 24, 26 y 28, la bóveda de 2013-2024 y la prospectiva de 2027-2028. Los previos de las tasas de registro, de la atribución y de los pesos de las fuentes, y los nulos, se fijan en `patrones.json`, y su huella la guarda un tercero antes de estimar (regla 7). Los arranques y las exposiciones que hoy tocan la bóveda (α_ED, ι, r̄_doc, exENSO) se recalculan con datos hasta 2012 antes de sellar."
  ],
  "calibracion": [
@@ -2532,7 +2532,7 @@
   },
   {
    "patron": "Patrón 18 (β_c, β_p)",
-   "serie": "Dube y Vargas (2013; borrador de 2008, marcado hasta cotejar la versión de revista; `f13-dube-vargas-2013-commodities-conflicto`): Tabla IV (A, petróleo; B, café con VI) con la misma regresión de efectos fijos sobre el panel simulado, que con D6 es el de 1994-2005 (la cadena parte de 1993): el café se compara con la Tabla II (1994-2005) y el petróleo, cuya Tabla IV A es de 1988-2005, con la misma regresión sobre el panel observado de 1994-2005 (por correr con el paquete de Osorio; la Tabla IV queda como contexto). Criterios independientes que se agregan antes de sellar: la misma regresión sobre los datos observados de 2006-2012 (petróleo y café); el de 1988-1993 (ruptura del pacto cafetero de 1989) sale por D6",
+   "serie": "Dube y Vargas (2013; Review of Economic Studies 80(4), versión publicada; `f13-dube-vargas-2013-commodities-conflicto`): Tabla 2 (café y petróleo con VI, panel de 1988-2005 con 17.604 observaciones) con la misma regresión de efectos fijos sobre el panel simulado, que con D6 es el de 1994-2005 (la cadena parte de 1993): café y petróleo se comparan con la Tabla 2 publicada, que es de 1988-2005 y no trae una muestra de 1994-2005 (la Tabla II del borrador de 2008 ya no se usa), con la misma regresión sobre el panel observado de 1994-2005 (por correr con el paquete de Osorio; la Tabla 2 queda como contexto). Criterios independientes que se agregan antes de sellar: la misma regresión sobre los datos observados de 2006-2012 (petróleo y café); el de 1988-1993 (ruptura del pacto cafetero de 1989) sale por D6",
    "periodo": "1993-2012"
   },
   {
@@ -2698,7 +2698,7 @@
   "Estabilidad del campo medio antes de cada contrafactual: se itera desde «todo Estado» y desde «todo armado»; si llegan a equilibrios distintos, la salida se marca «sujeta a histéresis» y se publica el ρ crítico de la corrida. Con los arranques corregidos y W̄ centrado hay dos equilibrios desde ρ⁺ = ρ⁻ = 2 (1,5 con la entrada baja); sin centrar, la entrada baja da dos equilibrios desde 3 y la central lleva la disputa o el dominio armado a 0,94 con 2 (cálculo propio, `recalculo.py`).",
   "Arranques múltiples y nombres de los estados anclados por el orden de las emisiones (presencia E < D < A; combates máximos en D). Se publica cuánto cambian los mapas entre arranques y con otro etiquetado.",
   "Incertidumbre con la matriz de información de Louis (1982) y, para las conclusiones finales, 50 réplicas de bootstrap paramétrico.",
-  "Inferencia indirecta para β_c y β_p: se simula el panel de 1994-2005 (D6), se corre la regresión de efectos fijos de Dube y Vargas sobre lo simulado y se minimiza la distancia a sus coeficientes (Tabla IV), ponderada por sus errores estándar (Nelder-Mead en dos dimensiones; unas 200 evaluaciones × 20 semillas; minutos). Con β⁺ fijo en 1, la escala con que se calibran es la misma con que se usan.",
+  "Inferencia indirecta para β_c y β_p: se simula el panel de 1994-2005 (D6), se corre la regresión de efectos fijos de Dube y Vargas sobre lo simulado y se minimiza la distancia a sus coeficientes (Tabla 2 de la versión publicada), ponderada por sus errores estándar (Nelder-Mead en dos dimensiones; unas 200 evaluaciones × 20 semillas; minutos). Con β⁺ fijo en 1, la escala con que se calibran es la misma con que se usan.",
   "Calibración de ψ_V (con ι), ψ_D y φ_q por mínimos cuadrados contra las series nacionales (búsqueda en una dimensión cada uno; segundos).",
   "Contienda de la coca en forma cerrada, con z dado (M4.22). Prueba de coherencia, no de validación: la respuesta simulada de la cocaína al consumidor a 1 % más de gasto de EE. UU. debe caer en el intervalo de ε_er y ε_in. Con z fijo, el área responde al gasto con elasticidad −(1 − q), de −0,68 a −0,84: si la prueba falla, z pasa a ser la mejor respuesta de los productores de Mejía y Restrepo (2016) al portar su forma exacta.",
   "Lazo coca–control: con la renta potencial en la favorabilidad, el lazo queda abierto en la estimación y en la simulación. La variante con la renta realizada se estima con el área predicha y publica la ganancia del lazo (radio espectral del jacobiano) en cada corrida.",
@@ -2706,7 +2706,7 @@
   "Binomial negativa (Poisson-gamma) para las fuentes de conteo, la violencia y el desplazamiento, que tienen sobredispersión.",
   "Pruebas: puntaje de Brier, AUC, validación cruzada espacial en 5 pliegues, umbral binomial de los reservados (con 6 reservados hacen falta los 6).",
   "Variantes de estructura, todas publicadas: 2 o 5 estados (zonas de Kalyvas), logit anidado frente a plano, sin reemplazo entre armados, contagio por tipo, renta realizada en la favorabilidad, Tullock frente a Hirshleifer en la contienda, cuña aditiva o proporcional.",
-  "Simulación de juguete (scripts `sim_m4.py`, `sim_m4b.py` y `sim_m4c.py` de la especificación, y `recalculo.py` de la corrección, en la carpeta de trabajo): con los arranques corregidos de la cadena de 7 estados (α_ED = −2,76; α_DE = α_DA = −0,48 con α_rep = −3; α_AD = −0,94) la fracción estacionaria en disputa o dominio armado es 0,54, la misma de la cadena de 3 estados con que se hicieron las primeras cuentas (0,27 y 0,64 con los extremos de la entrada); la memoria de la condición inicial cae a 5 % en unos 23 años (|λ₂| = 0,88); +4 % a +9 % de violencia en el municipio cafetero medio piden β_c de 0,035 a 0,125, y +13 % a +27 % en el petrolero piden β_p de 0,11 a 0,42, según la presencia de base (0,54 o 0,19); con la entrada de 0,16 repartida en tres tipos, β_V = ln 2,94 da una razón de entrada de 2,66 por año; para mover ±0,24 log la violencia de la unidad más expuesta el primer año, la favorabilidad neta tiene que moverse de −1,13 a +1,28 logit (de −0,20 a +0,28 en el equilibrio), y por ese canal la violencia no puede subir más de 0,8 log; con θ_L = 3,36, USD 26 millones por productor y n_p ≈ 2,3 la contienda reproduce las dos fotos de Mejía y Restrepo (un chequeo de coherencia, no una prueba: es la misma calibración); duplicar la violencia multiplica el desplazamiento por 1,55.",
+  "Simulación de juguete (scripts `sim_m4.py`, `sim_m4b.py` y `sim_m4c.py` de la especificación, y `recalculo.py` de la corrección, en la carpeta de trabajo): con los arranques corregidos de la cadena de 7 estados (α_ED = −2,76; α_DE = α_DA = −0,48 con α_rep = −3; α_AD = −0,94) la fracción estacionaria en disputa o dominio armado es 0,54, la misma de la cadena de 3 estados con que se hicieron las primeras cuentas (0,27 y 0,64 con los extremos de la entrada); la memoria de la condición inicial cae a 5 % en unos 23 años (|λ₂| = 0,88); con los porcentajes del borrador de 2008, que ya no se usan (hay que repetir la cuenta con los de la versión publicada: +14 % a +31 % en el cafetero y +14 % en el petrolero), +4 % a +9 % de violencia en el municipio cafetero medio piden β_c de 0,035 a 0,125, y +13 % a +27 % en el petrolero piden β_p de 0,11 a 0,42, según la presencia de base (0,54 o 0,19); con la entrada de 0,16 repartida en tres tipos, β_V = ln 2,94 da una razón de entrada de 2,66 por año; para mover ±0,24 log la violencia de la unidad más expuesta el primer año, la favorabilidad neta tiene que moverse de −1,13 a +1,28 logit (de −0,20 a +0,28 en el equilibrio), y por ese canal la violencia no puede subir más de 0,8 log; con θ_L = 3,36, USD 26 millones por productor y n_p ≈ 2,3 la contienda reproduce las dos fotos de Mejía y Restrepo (un chequeo de coherencia, no una prueba: es la misma calibración); duplicar la violencia multiplica el desplazamiento por 1,55.",
   "Red autosimilar (F1): con unos 1.100 municipios, la matriz w(α) tiene 1,2 millones de pares y se calcula exacta una vez por cada α de la malla (7 valores) y se guarda; el EM recorre la malla como un perfil, con ρ± reestimados en cada punto (7 veces el costo del paso M). La variante anidada cuesta O(N · 3) por año. Los pesos se calculan con logaritmos para no desbordar con α grande.",
   "Olas (F3): muestreo por año con la regla de M4.33 (a lo sumo R_max = 50 rondas; en la práctica el número de rondas es el diámetro de la cascada), 100 semillas por juego de parámetros. Es la única parte de M4 que no corre por probabilidades.",
   "Peso aleatorio (A1): un AR(1) por enlace y un factor común por emisor, con el generador de M10.16 (semilla por enlace y año); el costo es de un normal por enlace y año.",
@@ -3099,7 +3099,7 @@
    "hallazgo": "Criterios de borradores (Dube y Vargas, Dube y Naidu, Prem y otros)",
    "lente": "evidencia",
    "gravedad": "media",
-   "que_se_hizo": "Aplicado: marca «borrador»; panel de 1988-2005 con la Tabla IV o de 1994-2005 con la II, sin mezclar; la columna de muertes solo si es significativa en la versión de revista."
+   "que_se_hizo": "Aplicado: marca «borrador»; panel de 1988-2005 con la Tabla IV o de 1994-2005 con la II, sin mezclar; la columna de muertes solo si es significativa en la versión de revista. Actualizado el 9-dic: Dube y Vargas pasó a la versión publicada (Tabla 2, 17.604 observaciones, muertes significativas al 10 %); ya no hay Tabla IV ni Tabla II ni marca «borrador»."
   },
   {
    "hallazgo": "κ_asp deja fuera la versión de trabajo; central sin respaldo",
@@ -3676,6 +3676,11 @@
      "**¿Qué se muestra donde la calidad del índice es baja?** Ejemplo: De unos 1.100 municipios, algunos tienen casi todos sus componentes sin dato en 1993-2000 (la coca municipal parte de 2001) y su clase más probable no pasa de 50 %. Opciones: (a) gris y «sin cifra»; (b) la clase más probable, rayada; (c) el valor con su intervalo ancho. Recomendación: (a): un número, aunque lleve intervalo, tiende a leerse como un hecho; lo rayado ya cubre a los de calidad media con la clase poco clara."
     ]
    }
+  ],
+  "integracion_banco_9dic": [
+   "Dube y Vargas (2013), `dube-vargas-2013-cafe-ataques` (β_c, M4#0): versión publicada (Review of Economic Studies 80(4), Tabla 2): −0,611 (e.e. 0,249) en ataques guerrilleros; paramilitares −0,160, choques −0,712 y muertes −1,828, cada uno con su e.e.; se quita la palabra «borrador».",
+   "Dube y Vargas (2013), `dube-vargas-2013-petroleo-paramilitares` (β_p, M4#1 y κ_ol, M4#5): β_p = 0,726 (e.e. 0,156) y texto «+14 %» (se quita el «+27 %» del oleoducto, que era del borrador); κ_ol = 0,150/0,668 = 0,225 (antes 0,349). La simulación de juguete de las debilidades sigue con los porcentajes del borrador de 2008 y está por repetir. `datos/patrones.json` (patrón 18) conserva las cifras del borrador porque está sellado.",
+   "Mejía y Restrepo (2016), `mejia-restrepo-2016-interdiccion` (ε_er y ε_in, M4#38): se separan las dos versiones. Documentos CEDE 2008-19 (costos por kilo de 3.700 y 163.000 USD): 0,296 y 0,007 % menos de cocaína por 1 % más de asistencia de EE. UU., ganancia de eficiencia de 14,4 % y 11,6 ± 8,6 % (desviación estándar entre 238 comprobaciones). JEBO 2016, solo resumen (175.000 y 940.000 USD por kilo): sin elasticidades verificadas. El alto de cada una es un cálculo propio que mezcla las dos versiones y se rotula así."
   ]
  }
 }

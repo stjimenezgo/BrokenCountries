@@ -36,7 +36,7 @@ Para evaluar la tabla ya llena: `python tools/auditoria30.py --evaluar`.
 
 Algoritmo: de los 56 efectos con cita literal (ordenados por id), cada id recibe la llave SHA-256 de la cadena `20261209:<id>`; se ordenan por llave ascendente y se toman los primeros 30. No usa generador de números aleatorios: se repite igual en cualquier lenguaje. La semilla por defecto, 20261209, es la fecha de construcción y la fijó quien armó el banco **después** de armarlo; M0.18 pide que la semilla se guarde antes de mirar el banco, así que, para que la auditoría sea independiente, Edwin o Steven (quien guarda el sello, D9) pueden fijar la suya con `--semilla` antes de abrir la muestra y volver a escribir este archivo.
 
-Cómo cayó: 22 de peldaño 2 (de 41) y 8 de peldaño 3 (de 15); por rol: 25 ancla, 1 calibracion, 4 sin rol en el registro. La muestra es al azar simple, no repartida por peldaño.
+Cómo cayó: 20 de peldaño 2 (de 36) y 10 de peldaño 3 (de 20); por rol: 29 ancla, 1 calibracion. La muestra es al azar simple, no repartida por peldaño.
 
 Esta muestra cubre solo `datos/efectos.json`. M0.18 habla de efectos **y patrones**: si se quiere una sola muestra de 30 sobre ambos, hay que ampliar la población con `datos/patrones.json` antes de sortear.
 
@@ -125,7 +125,7 @@ Esta muestra cubre solo `datos/efectos.json`. M0.18 habla de efectos **y patrone
 - **Qué mide:** Cambio en los delitos reportados a la policía en las 75 calles de Bogotá que recibieron a la vez patrullaje intensivo (el doble) y servicios municipales, frente a calles de control, en un experimento de 1.919 calles asignadas al azar.
 - **Valor:** -0,57
 - **Unidad:** cambio relativo en delitos reportados por calle (fracción): suma de tres coeficientes = -0,423 delitos sobre la media de control 0,743 (-0,423/0,743 = -0,57)
-- **Lugar y periodo:** Colombia (Bogotá), 2016 (patrullaje intensivo de febrero a octubre de 2016, 8 meses). Peldaño 2; rol: sin rol en el registro.
+- **Lugar y periodo:** Colombia (Bogotá), 2016 (patrullaje intensivo de febrero a octubre de 2016, 8 meses). Peldaño 2; rol: ancla.
 - **Documento:** Blattman, Green, Ortega y Tobón (2021), Place-Based Interventions at Scale: The Direct and Spillover Effects of Policing and City Services on Crime, Journal of the European Economic Association 19(4): 2022-2051 (NBER w23941; SSRN 3050823); texto abierto: BFI Working Paper 2019-40 (enero de 2019)
 - **Enlace:** https://bfi.uchicago.edu/wp-content/uploads/2019/03/BFI-WP-2019-40.pdf
 - **Nota del enlace:** (NBER w23941 dio 502; el resumen publicado vino de https://econpapers.repec.org/RePEc:oup:jeurec:v:19:y:2021:i:4:p:2022-2051.)
@@ -248,7 +248,7 @@ Esta muestra cubre solo `datos/efectos.json`. M0.18 habla de efectos **y patrone
 - **Qué mide:** Efecto de corto plazo del cambio del endeudamiento externo privado del año anterior sobre el cambio del crédito en pesos sobre el PIB (modelo de corrección de errores), Colombia 1976-2003.
 - **Valor:** 0,64 (t = 2,18)
 - **Unidad:** puntos de PIB de cambio del crédito por punto de PIB de cambio del endeudamiento externo del año anterior
-- **Lugar y periodo:** Colombia, 1974-2003 (relación de largo plazo); el modelo de corrección de errores se estima sobre 1976-2003 (28 observaciones, anexo C). Peldaño 2; rol: ancla.
+- **Lugar y periodo:** Colombia, 1974-2003 (relación de largo plazo); el modelo de corrección de errores se estima sobre 1976-2003 (28 observaciones, anexo C). Peldaño 3; rol: ancla.
 - **Documento:** Villar, Salamanca y Murcia (2005), Crédito, represión financiera y flujos de capitales en Colombia: 1974-2003, Desarrollo y Sociedad n.º 55, primer semestre de 2005, pp. 167-209 (CEDE, Universidad de los Andes; copia de Redalyc)
 - **Enlace:** https://www.redalyc.org/pdf/1691/169114664004.pdf
 - **Dónde:** p. 196 impresa (p. 31 del PDF), ecuación (4), tercer término (ΔEndExt_{t−1}) y t = (2,18) debajo; anexo C, pp. 208-209 impresas (PDF 43-44)
@@ -293,7 +293,7 @@ Esta muestra cubre solo `datos/efectos.json`. M0.18 habla de efectos **y patrone
 - **Qué mide:** Efecto del Estado de derecho (índice RULE, por desviación estándar) sobre el nivel del ingreso per cápita (log PIB per cápita 1995) en una sección cruzada de países; especificación preferida con variables instrumentales (mortalidad de colonos).
 - **Valor:** 2,0 (t = 3,55)
 - **Unidad:** log-puntos de ingreso per cápita por desviación estándar de Estado de derecho
-- **Lugar y periodo:** muestra entre países (80 países con mortalidad de colonos en la especificación preferida; 64 y 140 en las otras), PIB per cápita de 1995 (PPP), sección cruzada. Peldaño 3; rol: sin rol en el registro.
+- **Lugar y periodo:** muestra entre países (80 países con mortalidad de colonos en la especificación preferida; 64 y 140 en las otras), PIB per cápita de 1995 (PPP), sección cruzada. Peldaño 3; rol: ancla.
 - **Documento:** Rodrik, Subramanian y Trebbi (2004), Institutions Rule: The Primacy of Institutions over Geography and Integration in Economic Development, Journal of Economic Growth 9(2): 131-165 (versión consultada: NBER Working Paper 9305, octubre de 2002)
 - **Enlace:** http://web.archive.org/web/20261119141921id_/https://www.nber.org/system/files/working_papers/w9305/w9305.pdf
 - **Original (si el anterior es una copia archivada):** https://www.nber.org/system/files/working_papers/w9305/w9305.pdf
@@ -433,7 +433,7 @@ Esta muestra cubre solo `datos/efectos.json`. M0.18 habla de efectos **y patrone
 - **Qué mide:** Velocidad de corrección del crédito en pesos sobre el PIB hacia su equilibrio de largo plazo (coeficiente del residuo de cointegración rezagado en el modelo de corrección de errores), Colombia 1974-2003.
 - **Valor:** -0,23 (t = -1,82)
 - **Unidad:** fracción de la desviación que se corrige por año (coeficiente impreso con signo negativo; el parámetro del motor es su magnitud 0,23, positivo)
-- **Lugar y periodo:** Colombia, 1974-2003 (relación de largo plazo); el modelo de corrección de errores se estima sobre 1976-2003 (28 observaciones, anexo C). Peldaño 2; rol: ancla.
+- **Lugar y periodo:** Colombia, 1974-2003 (relación de largo plazo); el modelo de corrección de errores se estima sobre 1976-2003 (28 observaciones, anexo C). Peldaño 3; rol: ancla.
 - **Documento:** Villar, Salamanca y Murcia (2005), Crédito, represión financiera y flujos de capitales en Colombia: 1974-2003, Desarrollo y Sociedad n.º 55, primer semestre de 2005, pp. 167-209 (CEDE, Universidad de los Andes; copia de Redalyc)
 - **Enlace:** https://www.redalyc.org/pdf/1691/169114664004.pdf
 - **Dónde:** p. 196 impresa (p. 31 del PDF), ecuación (4), coeficiente de ε_{t−1} y t = (−1,82) debajo; detalle de las tres etapas en el anexo C, pp. 207-209 impresas (PDF 42-44)
@@ -464,7 +464,7 @@ Esta muestra cubre solo `datos/efectos.json`. M0.18 habla de efectos **y patrone
 - **Qué mide:** El régimen subsidiado de salud (inscripción) aumenta la probabilidad de una visita médica preventiva en el último año (+29 puntos, +75 % sobre la media de los no inscritos) y las visitas de control de crecimiento (+1,50 por año).
 - **Valor:** 0,29 (error estándar 0,11)
 - **Unidad:** probabilidad (fracción; 0.29 = 29 puntos porcentuales), no visitas por persona-año
-- **Lugar y periodo:** Colombia, ECV 2003 (visita preventiva) y DHS 2005 (controles de crecimiento). Peldaño 2; rol: sin rol en el registro.
+- **Lugar y periodo:** Colombia, ECV 2003 (visita preventiva) y DHS 2005 (controles de crecimiento). Peldaño 2; rol: ancla.
 - **Documento:** Miller, Pinto y Vera-Hernández (2013), Risk Protection, Service Use, and Health Outcomes under Colombia's Health Insurance Program for the Poor, American Economic Journal: Applied Economics 5(4): 61-91 (versión: manuscrito aceptado en formato AEJ, UCL Discovery)
 - **Enlace:** https://discovery.ucl.ac.uk/id/eprint/1389216/1/RiskProtectionServiceUse_preview.pdf
 - **Dónde:** Tabla 4 «Use of Preventive Medical Care and Health Status», fila «2SLS Estimate, Subsidized Regime Enrollment», columna 1 «Preventive Physician Visit» (0.29***, e.e. 0.11) y columna 2 «Number of Growth Dev. Checks Last Year» (1.50**, e.e. 0.69); p. 47 del PDF del manuscrito aceptado en formato AEJ (UCL Discovery, sin paginación impresa; el texto que la comenta está en la p. 24 del PDF); el artículo publicado es AEJ: Applied Economics 5(4): 61-91
@@ -494,7 +494,7 @@ Esta muestra cubre solo `datos/efectos.json`. M0.18 habla de efectos **y patrone
 - **Qué mide:** Efecto inmediato (2013) de la expansión de cupos de atención integral de De Cero a Siempre sobre el lenguaje receptivo (TVIP) de niños de cohortes completamente expuestas: +0,25 desviaciones estándar (ITT); sin efecto significativo en 2016.
 - **Valor:** 0,25 (error estándar 0,11)
 - **Unidad:** desviaciones estándar del puntaje estandarizado de TVIP
-- **Lugar y periodo:** Colombia, 2011-2013 (efecto inmediato, ELCA 2013) y 2016 (mediano plazo). Peldaño 2; rol: sin rol en el registro.
+- **Lugar y periodo:** Colombia, 2011-2013 (efecto inmediato, ELCA 2013) y 2016 (mediano plazo). Peldaño 2; rol: ancla.
 - **Documento:** Bernal, Ramírez y Arias (2017), Impactos de la estrategia «De Cero a Siempre» sobre el desarrollo integral de los niños y niñas en primera infancia, Universidad de los Andes e ICBF, 13 de diciembre de 2017
 - **Enlace:** https://www.icbf.gov.co/system/files/evaluacion_de_impacto_de_cero_a_siempre_-_elca_uniandes_2017_1.pdf
 - **Dónde:** p. 33 impresa (p. 33 del PDF), texto bajo el Cuadro 5 «Resultados principales», Panel A (2013), fila «Lenguaje receptivo (puntaje estandarizado)», columna ITT sin controles: 0,25** con e.e. (0.11); N=2.356; media de controles 0,05. Panel B (2016): 0,06 y 0,12, sin asteriscos. Las conclusiones están en las pp. 41-43 (el párrafo «Los resultados indican un efecto positivo y significativo sobre lenguaje receptivo en 2013» está en la p. 42 del PDF)

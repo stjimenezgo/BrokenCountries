@@ -95,7 +95,7 @@ x_j,t = f_j(estado_t−1, palancas_t) + Σ_k Σ_c β_j,k,c · g_c(S_k,t−ℓ, e
 
 | Cruce | Canal y cifra | Fuente (rol) |
 |---|---|---|
-| económico externo × territorio | Caída del café de 68 % (1997-2003): ataques guerrilleros +4 %, paramilitares +6-7 %, combates +7-8 %, muertes +6 % en el municipio cafetero medio; petróleo +137 %: ataques paramilitares +13 % (productor) y +27 % (oleoducto) | Dube y Vargas 2013, borrador de 2008 (patrón de calibración 18) |
+| económico externo × territorio | Caída del café de 68 % (1997-2003): ataques guerrilleros +18 %, paramilitares +31 %, combates +22 %, muertes +14 % en el municipio cafetero medio; petróleo +137 %: ataques paramilitares +14 % (productor medio; la versión publicada no da cifra para el oleoducto, cuyo coeficiente solo está en el Apéndice en línea y es significativo al 10 %) | Dube y Vargas 2013, versión publicada (Tabla 2). El patrón de calibración 18 conserva las cifras del borrador de 2008 (+4 %, +6-7 %, +7-8 % y +6 %; +13 % y +27 %) porque `datos/patrones.json` está sellado |
 | económico externo × fiscal | Renta petrolera de 6,9 % del PIB (2011) a 2,6 % (2015); dividendos de Ecopetrol de 10,8 a 2,4 billones; FEPC: 0,42 billones por dólar del Brent | Fichas de plan 2010-2022 (validación y ancla contable) |
 | económico externo × economía | +20 % en el crudo → +0,2-0,3 % del PIB; caída de 1999: −4,2 %; volatilidad anual del café 0,27 y del petróleo 0,33 | FMI 2006 (ancla); WDI; Pink Sheet (cálculo propio) |
 | natural × economía | El Niño: −0,5, −0,6 y −0,9 pp de crecimiento (moderado, fuerte, extremo) y +1,7, +2,3 y +3,3 pp de inflación; alimentos +7,3 pp a 5-9 meses; Eje Cafetero: daño de 2,2 % del PIB y pérdida de producción de 0,19 % | Andrian y otros 2024 vía CEPAL 2026; Abril-Salcedo 2020; CEPAL 1999 (anclas). Validan Melo León y otros (El Niño de 2015) y CEPAL-BID (La Niña de 2010-11) |
@@ -248,7 +248,7 @@ Con uno a tres casos en 57 años no hay frecuencia útil. Esos choques van como 
 | Choque raro | Casos 1970-2026 | Tasa (IC 95 %) | Cómo usarlo |
 |---|---|---|---|
 | Pandemia | 1 (COVID) | 0,018 (0,0004-0,098) | Repetir el perfil de 2020 (rigor de 87 durante 5 meses) en un año elegido, con y sin recesión mundial |
-| El Niño extremo (pico ≥ +2,25 °C) | 3 (1997-98, 2015-16 y 2026) | 0,053 (0,011-0,154) | La cola ya superó la muestra: +2,73 en 2026. Probar 2 años seguidos de El Niño extremo |
+| El Niño extremo (pico ≥ +2,5 °C) | 2 (2015-16 y 2026) | 0,035 (0,004-0,127) | La cola ya superó la muestra: +2,73 en 2026. El corte es el escenario extraordinario de Andrian y otros (nota 20, p. 16), el que usan M1 y M10; con el de la CEPAL (+2,25 °C) eran 3, con 1997-98, y 0,053 (0,011-0,154). Probar 2 años seguidos de El Niño extremo |
 | Sismo de magnitud 7 o más | 5 | 0,09 (0,03-0,21) | Ubicarlo cerca de una capital: Popayán, con M 5,5, mostró que la exposición pesa más que la magnitud |
 | Desastre con 1.000 o más muertos | 3 (Armero, Páez, Eje Cafetero) | 0,053 (0,011-0,154) | Daño de 0,7-2,2 % del PIB, como los observados (Armero y Eje Cafetero; 2026: 2,3-3,4 %) |
 | Éxodo masivo | 1 (Venezuela) | 0,018 (0,0004-0,098) | Pulso de unos 3 millones en una década (como 2015-2024), con pico y decaimiento, entrando o saliendo |

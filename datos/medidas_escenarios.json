@@ -4320,7 +4320,7 @@
     "peldano": 3,
     "etiqueta": "asimétrico (analogía con Brasil; peldaño 2 solo para el aseguramiento subsidiado actual)",
     "sin_evidencia_de_impacto": false,
-    "magnitud": "Brasil: el programa de salud de la familia bajó la mortalidad, sobre todo la de menores (Rocha y Soares 2010; resumen). Colombia: el régimen subsidiado sube la visita preventiva +0,29 (+75 %) y los controles de crecimiento +1,50 por año, y baja el gasto hospitalario de bolsillo (Miller, Pinto y Vera-Hernández 2013, regresión discontinua): evalúa el sistema que la reforma cambia, no la reforma.",
+    "magnitud": "Brasil: el programa de salud de la familia bajó la mortalidad, sobre todo la de menores (Rocha y Soares 2010; resumen). Colombia: el régimen subsidiado sube en +0,29 la probabilidad anual de al menos una visita preventiva (+75 % sobre 0,39) y en +1,50 los controles de crecimiento al año, y baja el gasto hospitalario de bolsillo (Miller, Pinto y Vera-Hernández 2013, regresión discontinua): evalúa el sistema que la reforma cambia, no la reforma.",
     "fuente": "Rosero-Bixby (2004), resumen. Fichas T10 P7, T06 P5 y P8, ficha 2022 §4. Miller, Pinto y Vera-Hernández (2013), AEJ: Applied 5(4); Rocha y Soares (2010), Health Economics 19(S1); Camacho y Conover (2011). Brecha 02 §3.2.",
     "rol_en_banco": "efecto medido del aseguramiento subsidiado (peldaño 2) y analogía de atención primaria (peldaño 3); sin efecto de la reorganización"
    },
@@ -5673,8 +5673,8 @@
     "peldano": 3,
     "etiqueta": "efecto de otro país, como cota (rango duplicado)",
     "sin_evidencia_de_impacto": true,
-    "magnitud": "En Colombia, 5,1 % de los homicidios que entraron al sistema acusatorio en 2005-2011 terminó en condena, y 0,6 % de los delitos contra la administración pública. Entre países: 0,38 a 0,70 log-puntos de ingreso por desviación estándar de Estado de derecho (el 2,0 por variables instrumentales es una cota no usable); cerrar un tercio de la brecha con Chile en 25-30 años daría +18 % a +36 % del PIB por habitante.",
-    "fuente": "Fiscalía, vía T05 [10] (pp. 70-72); Rodrik, Subramanian y Trebbi (2004), Tabla 2; cálculo de T08 (A7). Fichas T05 P4, T08 P6.1 y P7.",
+    "magnitud": "En Colombia, 5,1 % de los homicidios que entraron al sistema acusatorio en 2005-2011 terminó en condena, y 0,6 % de los delitos contra la administración pública. Entre países: 2,0 log-puntos de ingreso por desviación estándar de Estado de derecho con variables instrumentales (mortalidad de colonos; t = 3,55), la especificación preferida de Rodrik, Subramanian y Trebbi (2004, Tabla 2, panel B); rango del banco de efectos de −0,208 a 4,21 (κ = 2 por lugar). Los MCO (0,69 a 0,80) son asociación, no efecto. Es un efecto de nivel entre países: aplicarlo a Colombia es un supuesto del motor (validez externa). El cálculo de T08 de cerrar un tercio de la brecha con Chile en 25-30 años (+18 % a +36 % del PIB por habitante) se rehízo el 9-dic con la lectura del banco: exp(β × 0,437), con 0,437 desviaciones estándar = un tercio de la brecha de 1,31 con Chile, da +35 % a +42 % con los MCO (β = 0,69 a 0,80, asociación) y +140 % con el 2,0 de variables instrumentales (el preferido del artículo; con el rango del banco de −0,208 a 4,21 iría de −9 % a +529 %); el 0,38 de T08 era un cálculo propio (regresión de 18 países), no de Rodrik, Subramanian y Trebbi, y ya no se usa.",
+    "fuente": "Fiscalía, vía T05 [10] (pp. 70-72); Rodrik, Subramanian y Trebbi (2004), Tabla 2, panel B (banco de efectos `rodrik-2004-estado-de-derecho`); cálculo de T08 (A7). Fichas T05 P4, T08 P6.1 y P7.",
     "rol_en_banco": "efecto de otro país"
    },
    "costo_fiscal_pib": {

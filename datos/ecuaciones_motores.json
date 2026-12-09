@@ -197,7 +197,7 @@
      "id": "M0.7",
      "nombre": "Fuera de soporte",
      "latex": "\\begin{gathered}\\Gamma_e(S)=\\tilde\\beta_e\\,g_c(S)+\\tilde\\delta_c\\,\\big[g_c(S)-\\Pi_e\\big(g_c(S)\\big)\\big],\\qquad \\Pi_e(y)=\\min\\big\\{\\max\\{y,\\ g_c(\\underline S_e)\\},\\ g_c(\\bar S_e)\\big\\},\\qquad \\tilde\\delta_c\\sim\\mathcal{U}(-a_c,\\ a_c)\\qquad\\text{(choque continuo)} \\\\ [L_e(S),\\,U_e(S)]=\\big[c_e-\\omega(S)\\,(c_e-L_e),\\ c_e+\\omega(S)\\,(U_e-c_e)\\big],\\qquad \\omega(S)=1+(\\kappa_{\\text{soporte}}-1)\\min\\Big\\{1,\\ \\frac{d_e(S)}{\\lvert\\bar S_e\\rvert}\\Big\\},\\qquad d_e(S)=\\max\\{S-\\bar S_e,\\ \\underline S_e-S,\\ 0\\}\\qquad\\text{(por categorías)}\\end{gathered}",
-     "explicacion": "Un efecto vale dentro del rango de choques que vio su estudio, $[\\underline S_e,\\ \\bar S_e]$: el mayor choque de la ventana del estudio, leído en él o calculado con la serie del repositorio en esa ventana; si la ventana no se conoce, el tamaño del choque para el que el estudio da la cifra. Fuera de ese rango, en un choque continuo la pendiente sigue centrada en la del estudio y se le suma una perturbación $\\tilde\\delta_c$ con el ancho «sin dato» del canal, así que el efecto no salta en el borde; en un choque por categorías el ancho crece con la distancia al borde y llega a $\\kappa_{\\text{soporte}}$ veces al doble del soporte. Si toda la evidencia del canal tiene el mismo signo, el intervalo se recorta en cero. Ejemplo: Andrian y otros dan −0,9 puntos de crecimiento para un El Niño extremo de +2,25 °C en el Niño 3.4 (CEPAL 2026, nota 2 del Cuadro 2); el de 2015-2016 (ONI de 2,59) entra con [−1,94; 0] y el de 2026 (2,73) con [−1,99; 0].",
+     "explicacion": "Un efecto vale dentro del rango de choques que vio su estudio, $[\\underline S_e,\\ \\bar S_e]$: el mayor choque de la ventana del estudio, leído en él o calculado con la serie del repositorio en esa ventana; si la ventana no se conoce, el tamaño del choque para el que el estudio da la cifra. Fuera de ese rango, en un choque continuo la pendiente sigue centrada en la del estudio y se le suma una perturbación $\\tilde\\delta_c$ con el ancho «sin dato» del canal, así que el efecto no salta en el borde; en un choque por categorías el ancho crece con la distancia al borde y llega a $\\kappa_{\\text{soporte}}$ veces al doble del soporte. Si toda la evidencia del canal tiene el mismo signo, el intervalo se recorta en cero. Ejemplo: Andrian y otros dan −0,9 puntos de crecimiento para un El Niño extraordinario de +2,5 °C en el Niño 3.4 (nota 20, p. 16 del original; la CEPAL define «extremo» como +2,25 °C, que no es el soporte del motor); el de 2015-2016 (ONI de 2,59) entra con [−1,83; 0] y el de 2026 (2,73) con [−1,88; 0].",
      "tipo": "regla",
      "peldano": 5,
      "peldano_nota": "peldaño de la parte de afuera: 5",
@@ -355,12 +355,12 @@
     {
      "regla": "M0.2",
      "caso": "Andrian y otros (2024): El Niño extremo, −0,9 puntos de crecimiento, sin rango",
-     "resultado": "Entra como [−1,8; 0]; con el ONI de 2026 (2,73), fuera del soporte de +2,25, como [−1,99; 0]"
+     "resultado": "Entra como [−1,8; 0]; con el ONI de 2026 (2,73), fuera del soporte de +2,5, como [−1,88; 0]"
     },
     {
      "regla": "M0.2",
      "caso": "Enikolopov y otros (2020): elasticidad de 0,46 en Rusia, sin rango",
-     "resultado": "Entra como [0; 0,92]: el rango por regla ya es el «rango duplicado» de otro país"
+     "resultado": "Entra como [0; 0,92]: el rango por regla ya es el «rango duplicado» de otro país (el 9-dic, con el IC del estudio, el banco le da [−0,106; 3,07])"
     },
     {
      "regla": "M0.3",
@@ -504,14 +504,14 @@
        "simbolo": "psi",
        "latex": "\\psi",
        "neutro": 0,
-       "bajo": 0,
-       "central": 0.46,
-       "alto": 0.92,
-       "unidad": "elasticidad; uniforme",
-       "fuente": "`enikolopov-2020-vk-protesta` (Rusia, resumen; sin error): M0.2",
+       "bajo": -0.106,
+       "central": 0.466,
+       "alto": 3.07,
+       "unidad": "semielasticidad (probabilidad por unidad de log de usuarios); normal partida",
+       "fuente": "`enikolopov-2020-vk-protesta`: Enikolopov, Makarin y Petrova (2020), Econometrica 88(4): 1479-1514, Tabla II, panel A, columna 1 (variables instrumentales): 0,466 (e.e. 0,189; IC 95 % robusto a instrumento débil de 0,18 a 1,77). Es una semielasticidad: +10 % de usuarios de VK = +0,0466 en la probabilidad de que haya una protesta (+4,6 puntos porcentuales, sobre una media de 0,134). Rango del banco con κ = 2 por lugar (Rusia): [−0,106; 3,07]. El corrigendum de 2023 (Tabla VIII) da 0,430 (e.e. 0,167); anotado, sin usar",
        "peldano": 3,
        "rol": "ancla (el término es de M5)",
-       "nombre": "Elasticidad de la probabilidad de protesta a la penetración de redes sociales"
+       "nombre": "Semielasticidad de la probabilidad de protesta a la penetración de redes sociales"
       },
       {
        "simbolo": "u_Bass",
@@ -682,7 +682,7 @@
       "Ninguno todavía: primer par posible, Fergusson y Molina (2021) frente a [0; 0,92] de Enikolopov y otros",
       "ide-paro-nacional-2021 fija el costo de los paros y el ancho de satisfacción: sus validaciones con motor común cuentan solo si procedencia.json dice que miden otra variable"
      ],
-     "valida_con_texto": "ningún par todavía. El primero posible es la magnitud de Fergusson y Molina (2021), cuando se lea, frente al intervalo [0; 0,92] que el banco le da a Enikolopov y otros. El paro nacional de 2021 (`ide-paro-nacional-2021`) fija el costo de los paros (ancla de `ideas_movimientos.economia`) y el ancho de satisfacción de este cruce, y la matriz lo usa como validación de otros 7 cruces (fiscal, sociedad, medios y alianzas de esta familia, `tecnologia.sociedad`, `sanitario.sociedad` y `migratorio.medios`): M0.12 lo marca donde hay un motor receptor en común, y esas validaciones cuentan solo si `procedencia.json` escribe que miden otra variable."
+     "valida_con_texto": "ningún par todavía. El primero posible es la magnitud de Fergusson y Molina (2021), cuando se lea, frente al intervalo [−0,106; 3,07] que el banco le da a Enikolopov y otros (con el IC del estudio, desde el 9-dic). El paro nacional de 2021 (`ide-paro-nacional-2021`) fija el costo de los paros (ancla de `ideas_movimientos.economia`) y el ancho de satisfacción de este cruce, y la matriz lo usa como validación de otros 7 cruces (fiscal, sociedad, medios y alianzas de esta familia, `tecnologia.sociedad`, `sanitario.sociedad` y `migratorio.medios`): M0.12 lo marca donde hay un motor receptor en común, y esas validaciones cuentan solo si `procedencia.json` escribe que miden otra variable."
     },
     {
      "familia": "natural",
@@ -701,8 +701,8 @@
       "opinion": "I",
       "alianzas": "P"
      },
-     "termino_latex": "\\Delta g_t=\\tilde\\beta_{\\text{fase}}(S)\\,\\mathbf{1}\\{t=t_{\\text{pico}}\\},\\qquad \\tilde\\beta_{\\text{extremo}}\\sim\\mathcal{U}\\big(-0{,}9-0{,}9\\,\\omega(S);\\ \\min\\{0,\\ -0{,}9+0{,}9\\,\\omega(S)\\}\\big),\\qquad \\omega(S)=1+\\min\\Big\\{1,\\ \\frac{(S-2{,}25)^{+}}{2{,}25}\\Big\\}",
-     "termino_nota": "$\\Delta g_t$ es la diferencia de crecimiento del PIB, en puntos porcentuales, entre el escenario y la referencia, una sola vez por episodio, en el año del pico (la matriz: «crecimiento en el año del pico»). Se suma al crecimiento, así que queda en el nivel del PIB. $S$ es la anomalía del Niño 3.4 en el pico; el ONI, su media móvil de tres meses, sirve como aproximación. Andrian y otros (2024, vía CEPAL 2026, Cuadro 2) dan −0,5, −0,6 y −0,9 puntos para un El Niño moderado, fuerte y extremo, sin rango: por M0.2 van a [−1,0; 0], [−1,2; 0] y [−1,8; 0]. El extremo es un aumento de +2,25 °C en el Niño 3.4 (nota 2 del Cuadro 2), y ese es el soporte $\\bar S$, porque no se conoce la ventana del estudio. Por encima, el ancho crece con la distancia y llega al doble a +4,5 °C (M0.7), y como toda la evidencia es negativa el intervalo se recorta en cero: El Niño de 2015-2016 (ONI de 2,59) entra con [−1,94; 0] y el de 2026 (2,73) con [−1,99; 0]. Martin (2016, vía CEPAL 2026), −0,76 para un El Niño histórico sin intensidad declarada ([−1,52; 0] por M0.2), se combina por M0.4 como envolvente y no cambia el intervalo del extremo. El efecto acumulado del panel global de Callahan y Mankin (2023: −0,97, −2,18 y −2,92 puntos de PIB per cápita a 1, 3 y 5 años) va como variante de persistencia y no se suma al anual.",
+     "termino_latex": "\\Delta g_t=\\tilde\\beta_{\\text{fase}}(S)\\,\\mathbf{1}\\{t=t_{\\text{pico}}\\},\\qquad \\tilde\\beta_{\\text{extremo}}\\sim\\mathcal{U}\\big(-0{,}9-0{,}9\\,\\omega(S);\\ \\min\\{0,\\ -0{,}9+0{,}9\\,\\omega(S)\\}\\big),\\qquad \\omega(S)=1+\\min\\Big\\{1,\\ \\frac{(S-2{,}5)^{+}}{2{,}5}\\Big\\}",
+     "termino_nota": "$\\Delta g_t$ es la diferencia de crecimiento del PIB, en puntos porcentuales, entre el escenario y la referencia, una sola vez por episodio, en el año del pico (la matriz: «crecimiento en el año del pico»). Se suma al crecimiento, así que queda en el nivel del PIB. $S$ es la anomalía del Niño 3.4 en el pico; el ONI, su media móvil de tres meses, sirve como aproximación. Andrian y otros (2024, vía CEPAL 2026, Cuadro 2) dan −0,5, −0,6 y −0,9 puntos para un El Niño moderado, fuerte y extremo, sin rango: por M0.2 van a [−1,0; 0], [−1,2; 0] y [−1,8; 0]. El extremo es el escenario «extraordinario» de Andrian y otros, un aumento de +2,5 °C en el Niño 3.4 (nota 20, p. 16 del original; los otros dos escenarios son 1,25 y 1,7), y ese es el soporte $\\bar S$: el tamaño del choque para el que el estudio da la cifra (M0.7). La CEPAL (2026, nota 2 del Cuadro 2) define «extremo» como +2,25 °C; el motor ya no usa ese valor (M1 usa 2,5 en $O^{\\text{ext}}$). La ventana de estimación del estudio (1T2001-4T2019) contiene el pico de 2015-2016 (ONI de 2,59), que por la primera regla de M0.7 daría un soporte de 2,59; se usa 2,5 por decisión del 9-dic. Por encima, el ancho crece con la distancia y llega al doble a +5,0 °C (M0.7), y como toda la evidencia es negativa el intervalo se recorta en cero: El Niño de 2015-2016 (ONI de 2,59) entra con [−1,83; 0] y el de 2026 (2,73) con [−1,88; 0]. Martin (2016, vía CEPAL 2026), −0,76 para un El Niño histórico sin intensidad declarada ([−1,52; 0] por M0.2), se combina por M0.4 como envolvente y no cambia el intervalo del extremo. El efecto acumulado del panel global de Callahan y Mankin (2023: −0,97, −2,18 y −2,92 puntos de PIB per cápita a 1, 3 y 5 años) va como variante de persistencia y no se suma al anual.",
      "termino_general_latex": "x^{\\text{esc}}_{j,t}=f_j\\big(\\text{estado}^{\\text{esc}}_{t-1},\\ \\text{palancas}^{\\text{esc}}_{t}\\big)+\\text{cuña}_{j,t}+\\sum_{k,c}\\Big[\\Gamma_c\\big(S^{\\text{esc}}_{k,t-\\ell_c}\\big)-\\Gamma_c\\big(S^{\\text{ref}}_{k,t-\\ell_c}\\big)\\Big],\\qquad \\tilde\\beta_c\\sim\\mathcal{D}_{M0}(c)",
      "canal": "β con ancla en 2 cruces (economía y fiscal, hacia M1, M2 y M3); sin β por construcción en 1 (estado: 5 de 5 emergencias mayores dejaron entidad o fondo, IC exacto [0,48; 1]); ancho «sin dato» en 2 (opinión y religión); exploración provisional en 6 (territorio, ilegal, tierra, política, sociedad y alianzas; política y alianzas no traen ningún parámetro). Medios no tiene entrada y queda en exploración. Llega a M1, M2, M3, M4, M5, M6, M7 y M8.",
      "clase": "exógena en los 11 cruces; la respuesta del Estado es propia.",
@@ -768,12 +768,12 @@
        "latex": "\\bar S_{\\text{Niño}}",
        "neutro": null,
        "bajo": null,
-       "central": 2.25,
+       "central": 2.5,
        "alto": null,
        "unidad": "°C de anomalía en el Niño 3.4 (el ONI como aproximación)",
-       "fuente": "CEPAL (2026), nota 2 del Cuadro 2",
+       "fuente": "Andrian y otros (2024), `andrian-2024-bid-el-nino-andes`, nota 20, p. 16: el escenario «extraordinario» de +2,5 °C es aquel para el que dan el −0,9 (M0.7: el tamaño del choque para el que el estudio da la cifra). La CEPAL (2026, nota 2 del Cuadro 2) define «extremo» como +2,25 °C: ese era el valor hasta el 9-dic y no es de Andrian",
        "peldano": null,
-       "rol": "supuesto (ventana del estudio sin leer)",
+       "rol": "regla (M0.7: el choque con que el estudio da la cifra)",
        "valores_texto": {
         "neutro": "no aplica"
        },
@@ -1107,8 +1107,8 @@
       "opinion": "I",
       "alianzas": "P"
      },
-     "termino_latex": "\\Delta c_t=\\tilde\\beta_T\\big(\\ln TOT^{\\text{esc}}_t-\\ln TOT^{\\text{ref}}_t\\big),\\qquad \\tilde\\beta_T\\in[0;\\ 0{,}062],\\ \\ \\text{central }0{,}026\\ \\ \\text{(uniforme partida)}",
-     "termino_nota": "$c_t$ es el ciclo del PIB en logaritmos (M2) y $TOT$ el índice de términos de intercambio que entrega M1; el término se suma al nivel del ciclo. Un efecto, un canal: el banco tiene un solo efecto de los precios de exportación en el producto, el de Hernández (2013, Revista CEPAL 110, pp. 123-124, vía T07): +1 % en el crecimiento de los términos de intercambio sube 0,0212 puntos el crecimiento trimestral del PIB, y cerca de 0,031 con la persistencia. Por M0.2 en cada lectura y M0.4 entre las dos sale [0; 0,062], con central 0,026. Es una regresión de series de tiempo (1994-2011), un diseño solo correlacional: peldaño 3 (M2 lo lista como 2), y su soporte es el mayor cambio de los términos de intercambio en esa ventana, por calcular con la serie del estudio. Hernández (2013) no está en el catálogo, y hay que agregarlo antes de sellar. El efecto del crudo que las autoridades citan al FMI (2006: +20 % del precio suma de 0,2 a 0,3 % del PIB a un año; ficha 2002, peldaño 4) queda como contraste y no se suma: por log-punto del precio es de 0,011 a 0,0165 (ln 1,2 = 0,182), y su soporte es ese +20 %, el único punto de la fuente. La exposición fija de cada municipio (café, petróleo) entra en los términos de M3 y M4, no en el PIB nacional.",
+     "termino_latex": "\\Delta c_t=\\tilde\\beta_T\\big(\\ln TOT^{\\text{esc}}_t-\\ln TOT^{\\text{ref}}_t\\big),\\qquad \\tilde\\beta_T\\in[0{,}0108;\\ 0{,}0636],\\ \\ \\text{central }0{,}0267\\ \\ \\text{(uniforme partida)}",
+     "termino_nota": "$c_t$ es el ciclo del PIB en logaritmos (M2) y $TOT$ el índice de términos de intercambio que entrega M1; el término se suma al nivel del ciclo. Un efecto, un canal: el banco tiene un solo efecto de los precios de exportación en el producto, el de Hernández (2013, Revista CEPAL 110, Cuadro 2, columna 3, p. 123): +1 % en el crecimiento de los términos de intercambio sube 0,0215 puntos el crecimiento trimestral del PIB (t = 4,08), y 0,0318 con la persistencia (impreso en la misma columna). El central es el punto medio, 0,0267, y el rango es [0,0108; 0,0636] (la mitad de la primera lectura y el doble de la segunda; el banco de efectos, que le da κ = 2 al intervalo del estudio, trae [0,0008; 0,042] para el 0,0215 solo). Es una regresión de series de tiempo (1994-2011), un diseño solo correlacional: peldaño 3 (M2 lo lista también como 3 desde el 9-dic), y su soporte es el mayor cambio de los términos de intercambio en esa ventana, por calcular con la serie del estudio. Hernández (2013) entra al catálogo el 9-dic como `hernandez-2013-terminos-de-intercambio-produccion`. El efecto del crudo que las autoridades citan al FMI (2006: +20 % del precio suma de 0,2 a 0,3 % del PIB a un año; ficha 2002, peldaño 4) queda como contraste y no se suma: por log-punto del precio es de 0,011 a 0,0165 (ln 1,2 = 0,182), y su soporte es ese +20 %, el único punto de la fuente. La exposición fija de cada municipio (café, petróleo) entra en los términos de M3 y M4, no en el PIB nacional.",
      "termino_general_latex": "x^{\\text{esc}}_{j,t}=f_j\\big(\\text{estado}^{\\text{esc}}_{t-1},\\ \\text{palancas}^{\\text{esc}}_{t}\\big)+\\text{cuña}_{j,t}+\\sum_{k,c}\\Big[\\Gamma_c\\big(S^{\\text{esc}}_{k,t-\\ell_c}\\big)-\\Gamma_c\\big(S^{\\text{ref}}_{k,t-\\ell_c}\\big)\\Big],\\qquad \\tilde\\beta_c\\sim\\mathcal{D}_{M0}(c)",
      "canal": "β con ancla en 4 cruces (economía, fiscal, política y religión, hacia M1, M2, M5, M7 y M9); calibrado o estimado por su motor en 3 (estado y territorio: Dube y Vargas, patrón de calibración 18; ilegal: el submódulo de Mejía y Restrepo con el precio mayorista como entrada, y solo el signo para el oro); ancho «sin dato» en 1 (opinión: ±3,9 puntos de confianza en el gobierno por punto de desempleo); exploración provisional en 2 (sociedad y alianzas, sin parámetros). Tierra y medios no tienen entrada y quedan en exploración. Llega a M1, M2, M3, M4, M5, M6, M7, M8 y M9.",
      "clase": "exógena en 9 cruces (precios y tasa de la Reserva Federal) y semiendógena en 1 (la cocaína, dentro de `economico_externo.ilegal`); el EMBI y el tipo de cambio son semiendógenos.",
@@ -1118,11 +1118,11 @@
        "simbolo": "beta_T",
        "latex": "\\tilde\\beta_T",
        "neutro": 0,
-       "bajo": 0,
-       "central": 0.026,
-       "alto": 0.062,
+       "bajo": 0.0108,
+       "central": 0.0267,
+       "alto": 0.0636,
        "unidad": "log del PIB por log de TOT; uniforme partida",
-       "fuente": "Hernández (2013), Revista CEPAL 110: 113-131, pp. 123-124, vía T07: 0,0212 al impacto y ≈ 0,031 con la persistencia; M0.2 en cada lectura y M0.4 entre las dos; no está en el catálogo",
+       "fuente": "`hernandez-2013-terminos-de-intercambio-produccion` (banco de efectos `hernandez-2013-tot-pib`): Hernández (2013), Revista CEPAL 110: 113-131, Cuadro 2, columna 3, p. 123: 0,0215 (t = 4,08) al impacto y 0,0318 con la persistencia; central = punto medio (0,0267); rango = 0,0215/2 y 2 × 0,0318",
        "peldano": 3,
        "rol": "ancla",
        "nombre": "Ciclo del PIB por log de términos de intercambio"
@@ -1154,7 +1154,7 @@
        "nombre": "Confianza en el gobierno por punto de desempleo"
       }
      ],
-     "parametros_texto": "33 (15 de peldaño 1, 7 de peldaño 2, 2 de peldaño 3, 1 de peldaño 4 y 8 de peldaño 5). Hay 4 anclas, 3 sin rango. Por procedencia, Dube y Vargas es el patrón de calibración 18 y no puede ser ancla de ningún canal. Sus cifras del catálogo vienen del borrador de 2008, no de la versión de revista.",
+     "parametros_texto": "33 (15 de peldaño 1, 7 de peldaño 2, 2 de peldaño 3, 1 de peldaño 4 y 8 de peldaño 5). Hay 4 anclas, 3 sin rango. Por procedencia, Dube y Vargas es el patrón de calibración 18 y no puede ser ancla de ningún canal. Sus cifras del catálogo vienen del borrador de 2008, no de la versión de revista; las de la versión publicada están en el banco de efectos (`dube-vargas-2013-cafe-ataques` y `dube-vargas-2013-petroleo-paramilitares`, 9-dic) y el patrón conserva las del borrador.",
      "solidez": "Cruces con evidencia: 3 alta, 4 media, 2 baja, más 1 sin evidencia con intervalo; 33 parámetros (15 de peldaño 1, 7 de peldaño 2, 2 de peldaño 3, 1 de peldaño 4, 8 de peldaño 5); 4 anclas, 3 sin rango. Estado de los 12 cruces: A 4, C 3, I 1, P 2, X 2",
      "valida_con": [
       "Ningún par para la regla de M0 todavía",
@@ -3834,7 +3834,7 @@
      "hallazgo": "M0.7: la pendiente cambiaba de signo, había un salto en el umbral y el soporte no era el del estudio",
      "lente": "matematica",
      "gravedad": "media",
-     "que_se_hizo": "Aplicado: pendiente compartida $\\tilde\\beta + \\tilde\\delta$, continua en el borde y recortada en cero si la evidencia tiene un solo signo; ancho por categorías que crece con la distancia; $\\bar S_e$ por efecto con su fuente (Andrian 2,25; crudo 20 %; rigor 90,74)"
+     "que_se_hizo": "Aplicado: pendiente compartida $\\tilde\\beta + \\tilde\\delta$, continua en el borde y recortada en cero si la evidencia tiene un solo signo; ancho por categorías que crece con la distancia; $\\bar S_e$ por efecto con su fuente (Andrian 2,25, desde el 9-dic 2,5; crudo 20 %; rigor 90,74)"
     },
     {
      "hallazgo": "Sanitario: κ sin fila y con choque de nombres, transmisión negativa, dos regímenes sin declarar, mediana de la log-normal",
@@ -3990,7 +3990,7 @@
      "hallazgo": "El soporte 2,59 no es del estudio; Andrian sin leer; el 87 de la pandemia es una media; el soporte del crudo",
      "lente": "evidencia",
      "gravedad": "media",
-     "que_se_hizo": "Aplicado: $\\bar S$ = 2,25 (nota 2 de CEPAL), peldaño 2 provisional para Andrian, rigor de 90,74 (máximo diario) y +20 % para el crudo"
+     "que_se_hizo": "Aplicado: $\\bar S$ = 2,25 (nota 2 de CEPAL; desde el 9-dic, 2,5 de Andrian), peldaño 2 provisional para Andrian, rigor de 90,74 (máximo diario) y +20 % para el crudo"
     },
     {
      "hallazgo": "Natural × economía: Martin y Callahan y Mankin sin combinar; horizonte",
@@ -4230,6 +4230,11 @@
     "revision_9dic": [
      "**Cruces tras la integración.** La matriz suma los 7 cruces financieros de M11 (`<familia>.financiero`): con los 11 sin entrada son 91 cruces. Las cifras de este documento (84 cruces; 51 que dependen de M0.6) son las del 5-dic; los 7 financieros se clasifican en efecto, ancho «sin dato» o exploración cuando M11 pase sus tres lentes.",
      "Respuesta 18 de Edwin (9-dic): los choques externos de M1 también llevan A1. Diez flechas de M1 pasan a conducta: el estado de cada choque (precios, tasas, términos de intercambio, clima, desastres, pandemia, migración, ayuda, certificación, tecnología, drones, eventos) llega con el peso aleatorio al término de respuesta del receptor. Siguen con σ = 0 lo que el receptor suma como plata, población o regla (reglas, calendario, contexto, producción, remesas, desembolsos y la ayuda que M3 contabiliza), lo que va al zoom y las lecturas de M10. Para no contar dos veces la dispersión, en esos enlaces el banco entrega el intervalo de la media del efecto (M0.22) y la variación año a año la pone ω; σ sigue en exploración hasta tener 10 episodios por clase. Cuentas nuevas: 55 aristas de conducta y 51 contables; 161 de 401 pares (arista, variable) llevan A1."
+    ],
+    "integracion_banco_9dic": [
+     "Hernández (2013), `hernandez-2013-tot-pib` (β̃_T): 0,0215 (t = 4,08) y 0,0318 con la persistencia (antes 0,0212 y ≈ 0,031); central 0,0267 (antes 0,026) y rango [0,0108; 0,0636] (antes [0; 0,062]); peldaño 3 por ser una serie de tiempo solo correlacional (M0.3). Pasa al catálogo como `hernandez-2013-terminos-de-intercambio-produccion`.",
+     "Enikolopov, Makarin y Petrova (2020), `enikolopov-2020-vk-protesta` (ψ): es una semielasticidad (probabilidad por unidad de log de usuarios), no una elasticidad; 0,466 con e.e. 0,189 e IC 95 % de 0,18 a 1,77; el rango sale del IC del estudio con κ = 2 por lugar, [−0,106; 3,07], y se quita el [0, 2c] (antes [0; 0,92], central 0,46). El corrigendum de 2023 (Tabla VIII) da 0,430 (e.e. 0,167); queda anotado. El texto de las debilidades que le da a M5 [0,23; 0,92] es historia y no se tocó.",
+     "Andrian y otros (2024): el soporte S̄_Niño pasa de 2,25 a 2,5 °C (nota 20, p. 16: el escenario «extraordinario» es el que da el −0,9; la CEPAL, nota 2, define «extremo» como 2,25). Con 2,5, El Niño de 2015-2016 (ONI de 2,59) entra con [−1,83; 0] (antes [−1,94; 0]) y el de 2026 (2,73) con [−1,88; 0] (antes [−1,99; 0]); el ancho llega al doble a +5,0 °C (antes +4,5). La ventana de estimación del VARX (1T2001-4T2019) contiene el pico de 2,59 de 2015-2016, que por la primera regla de M0.7 daría 2,59: no se usó. Segunda vuelta del 9-dic: alinea M1, M2, M10, CHOQUES-MOTOR §4.3, la matriz de choques y los contrafactuales."
     ]
    },
    "actualizado": "2026-12-08"
@@ -4711,8 +4716,8 @@
     {
      "id": "M1.8",
      "nombre": "Intensidad y categoría",
-     "latex": "O_t = \\begin{cases} O_{t-1} & F_t = F_{t-1} \\neq \\text{neutral} \\\\ \\text{un pico de } \\hat{\\mathcal{O}}_{F_t} + \\operatorname{sgn}(F_t)\\,\\varpi_O\\,\\frac{\\max\\{t-2026,\\,0\\}}{10} & F_t \\neq F_{t-1},\\ F_t \\neq \\text{neutral} \\\\ 0 & F_t = \\text{neutral} \\end{cases}, \\qquad \\text{cat}_t = \\begin{cases} \\text{extremo} & \\lvert O_t \\rvert \\ge 2{,}25 \\\\ \\text{fuerte} & 1{,}5 \\le \\lvert O_t \\rvert < 2{,}25 \\\\ \\text{moderado} & 1{,}0 \\le \\lvert O_t \\rvert < 1{,}5 \\\\ \\text{débil} & 0{,}5 \\le \\lvert O_t \\rvert < 1{,}0 \\\\ \\text{neutral} & \\lvert O_t \\rvert < 0{,}5 \\end{cases}",
-     "explicacion": "El pico es el del episodio activo en octubre-diciembre, así que fase, pico y efecto usan la misma variable y un año neutral vale 0 (antes se mezclaban la fase de octubre-diciembre y el máximo del año calendario, y 26 de los 29 años neutrales tenían un pico de 0,5 o más). Cuando empieza un episodio, su pico se sortea entre los picos observados de los episodios de esa fase (16 de El Niño y 17 de La Niña en 1970-2024), y se conserva mientras la fase siga (dos años seguidos de la misma fase se tratan como un episodio). Desde 2027 el pico sorteado se corre $\\varpi_O$ °C por década, hacia El Niño y La Niña más intensos por igual (el IPCC espera más variabilidad de la lluvia de ENSO, no solo de El Niño); con $\\varpi_O = 0$ (neutro) es el sorteo de 1970-2026. El intervalo no tiene evidencia directa: la pendiente de los picos de El Niño de 1970-2026 es +0,087 °C por década con error estándar de 0,099 (17 episodios; sin el de 2026, +0,017 con 0,100 y 16), así que la historia no la distingue de cero, y el techo de 0,30 es el límite superior de su intervalo de 95 % (cálculo de este trabajo con `ENSO_EPISODIOS`). Con ese techo, la fracción de episodios de El Niño extremos ($\\lvert O \\rvert \\ge 2{,}25$) pasa de 12 % a 21 %, y los años de El Niño extremo, de 5,9 % a 8,5 % por año en 2027-2040; con 0,15 (punto medio, por convención), a 16 % y 6,9 % (cálculo de este trabajo, con la cadena de M1.7 y los 16 picos de 1970-2024). Como M2 lee la categoría, más picos extremos mueven su efecto en el crecimiento (−0,9 puntos con El Niño extremo) sin ningún término nuevo en M2. La categoría de El Niño es la que M2 usa para su efecto: −0,5, −0,6 o −0,9 puntos de crecimiento con El Niño moderado, fuerte o extremo, que son proyecciones condicionales de Andrian y otros leídas en CEPAL; el débil no tiene efecto medido. La Niña lleva su categoría con los mismos cortes, sin ese efecto. Los cortes de 0,5, 1,0 y 1,5 son los de `ENSO_EPISODIOS` (débil, moderado y fuerte); el de 2,25 es el umbral de extremo de Andrian y otros en el índice Niño 3.4, que aquí se asimila al ONI, así que el «muy fuerte» de `ENSO_EPISODIOS` (2,0 o más) queda repartido entre fuerte y extremo. Se prefiere el remuestreo a la normal $\\mathcal{N}(1{,}42;\\ 0{,}61^2)$ porque la normal da la mitad de los años extremos que se observaron (0,029 por año frente a 3 en 57 años).",
+     "latex": "O_t = \\begin{cases} O_{t-1} & F_t = F_{t-1} \\neq \\text{neutral} \\\\ \\text{un pico de } \\hat{\\mathcal{O}}_{F_t} + \\operatorname{sgn}(F_t)\\,\\varpi_O\\,\\frac{\\max\\{t-2026,\\,0\\}}{10} & F_t \\neq F_{t-1},\\ F_t \\neq \\text{neutral} \\\\ 0 & F_t = \\text{neutral} \\end{cases}, \\qquad \\text{cat}_t = \\begin{cases} \\text{extremo} & \\lvert O_t \\rvert \\ge 2{,}5 \\\\ \\text{fuerte} & 1{,}5 \\le \\lvert O_t \\rvert < 2{,}5 \\\\ \\text{moderado} & 1{,}0 \\le \\lvert O_t \\rvert < 1{,}5 \\\\ \\text{débil} & 0{,}5 \\le \\lvert O_t \\rvert < 1{,}0 \\\\ \\text{neutral} & \\lvert O_t \\rvert < 0{,}5 \\end{cases}",
+     "explicacion": "El pico es el del episodio activo en octubre-diciembre, así que fase, pico y efecto usan la misma variable y un año neutral vale 0 (antes se mezclaban la fase de octubre-diciembre y el máximo del año calendario, y 26 de los 29 años neutrales tenían un pico de 0,5 o más). Cuando empieza un episodio, su pico se sortea entre los picos observados de los episodios de esa fase (16 de El Niño y 17 de La Niña en 1970-2024), y se conserva mientras la fase siga (dos años seguidos de la misma fase se tratan como un episodio). Desde 2027 el pico sorteado se corre $\\varpi_O$ °C por década, hacia El Niño y La Niña más intensos por igual (el IPCC espera más variabilidad de la lluvia de ENSO, no solo de El Niño); con $\\varpi_O = 0$ (neutro) es el sorteo de 1970-2026. El intervalo no tiene evidencia directa: la pendiente de los picos de El Niño de 1970-2026 es +0,087 °C por década con error estándar de 0,099 (17 episodios; sin el de 2026, +0,017 con 0,100 y 16), así que la historia no la distingue de cero, y el techo de 0,30 es el límite superior de su intervalo de 95 % (cálculo de este trabajo con `ENSO_EPISODIOS`). Con ese techo, la fracción de episodios de El Niño extremos ($\\lvert O \\rvert \\ge 2{,}5$) pasa de 6 % a 12 %, y los años de El Niño extremo, de 3,9 % a 5,8 % por año en 2027-2040; con 0,15 (punto medio, por convención), a 9 % y 4,8 % (cálculo de este trabajo, repetido el 9-dic con la cadena de M1.7 y los 16 picos de 1970-2024; con el umbral anterior de 2,25 eran 12 % a 21 %, 5,9 % a 8,5 % y 16 % y 6,9 %). Como M2 lee la categoría, más picos extremos mueven su efecto en el crecimiento (−0,9 puntos con El Niño extremo) sin ningún término nuevo en M2. La categoría de El Niño es la que M2 usa para su efecto: −0,5, −0,6 o −0,9 puntos de crecimiento con El Niño moderado, fuerte o extremo, que son proyecciones condicionales de Andrian y otros leídas en CEPAL; el débil no tiene efecto medido. La Niña lleva su categoría con los mismos cortes, sin ese efecto. Los cortes de 0,5, 1,0 y 1,5 son los de `ENSO_EPISODIOS` (débil, moderado y fuerte); el de 2,5 es el escenario «extraordinario» de Andrian y otros en el índice Niño 3.4 (nota 20, p. 16; la CEPAL define «extremo» como +2,25 °C, que era el corte del motor hasta el 8-dic), que aquí se asimila al ONI, así que el «muy fuerte» de `ENSO_EPISODIOS` (2,0 o más) queda repartido entre fuerte y extremo. Se prefiere el remuestreo a la normal $\\mathcal{N}(1{,}42;\\ 0{,}61^2)$ porque la normal da poco más de un tercio de los años extremos que se observaron (0,013 por año frente a 2 en 57 años; con el corte de 2,25 era la mitad: 0,029 frente a 3).",
      "tipo": "dinámica",
      "peldano": 1,
      "tipo_detalle": "dinámica con regla de clasificación",
@@ -5031,7 +5036,7 @@
       "tecnologia.politica"
      ],
      "termino_latex": "S^{\\text{tec}}_{k,m,t} = \\big(\\tau_k,\\ \\text{cob}_{k,m,t}\\big)",
-     "canal": "La llegada y la cobertura del celular, el internet y la banda ancha van a M7, que calcula su adopción (M7.5) y se la pasa a M5 (umbrales de protesta: +4,6 % de probabilidad por +10 % de penetración de redes, Rusia; peldaño 3, con el rango duplicado que fija M0) y a M6 (confianza: −6,3 puntos por cobertura 3G plena, IC de −10,4 a −2,2, otros países; peldaño 3, con rango duplicado de −14,5 a +1,9); la cobertura va también a M4 y M6. Actualización del 8-dic (decisión 10): el internet satelital suma a la cobertura efectiva (M1.39) y la IA es una entrada de desinformación y opinión de M5, M6 y M7, sin efecto medido (exploración).",
+     "canal": "La llegada y la cobertura del celular, el internet y la banda ancha van a M7, que calcula su adopción (M7.5) y se la pasa a M5 (umbrales de protesta: +4,6 puntos porcentuales de probabilidad por +10 % de penetración de redes, Rusia; peldaño 3, con el rango duplicado que fija M0) y a M6 (confianza: −6,3 puntos por cobertura 3G plena, IC de −10,4 a −2,2, otros países; peldaño 3, con rango duplicado de −14,5 a +1,9); la cobertura va también a M4 y M6. Actualización del 8-dic (decisión 10): el internet satelital suma a la cobertura efectiva (M1.39) y la IA es una entrada de desinformación y opinión de M5, M6 y M7, sin efecto medido (exploración).",
      "clase": "exógeno (llegada); semiendógeno (cobertura: depende de la inversión y de las subastas)",
      "rezago": "Mismo año.",
      "parametros": [
@@ -5510,7 +5515,7 @@
       "natural.economia",
       "natural.territorio"
      ],
-     "termino_latex": "\\Pr\\big(F_t = j \\mid F_{t-1} = i\\big) = \\Pi_{ij}, \\qquad i, j \\in \\{\\text{Niña},\\ \\text{neutral},\\ \\text{Niño}\\}, \\qquad O_t = \\begin{cases} O_{t-1} & F_t = F_{t-1} \\neq \\text{neutral} \\\\ \\text{un pico de } \\hat{\\mathcal{O}}_{F_t} & F_t \\neq F_{t-1},\\ F_t \\neq \\text{neutral} \\\\ 0 & F_t = \\text{neutral} \\end{cases}, \\qquad \\text{cat}_t = \\begin{cases} \\text{extremo} & \\lvert O_t \\rvert \\ge 2{,}25 \\\\ \\text{fuerte} & 1{,}5 \\le \\lvert O_t \\rvert < 2{,}25 \\\\ \\text{moderado} & 1{,}0 \\le \\lvert O_t \\rvert < 1{,}5 \\\\ \\text{débil} & 0{,}5 \\le \\lvert O_t \\rvert < 1{,}0 \\\\ \\text{neutral} & \\lvert O_t \\rvert < 0{,}5 \\end{cases}",
+     "termino_latex": "\\Pr\\big(F_t = j \\mid F_{t-1} = i\\big) = \\Pi_{ij}, \\qquad i, j \\in \\{\\text{Niña},\\ \\text{neutral},\\ \\text{Niño}\\}, \\qquad O_t = \\begin{cases} O_{t-1} & F_t = F_{t-1} \\neq \\text{neutral} \\\\ \\text{un pico de } \\hat{\\mathcal{O}}_{F_t} & F_t \\neq F_{t-1},\\ F_t \\neq \\text{neutral} \\\\ 0 & F_t = \\text{neutral} \\end{cases}, \\qquad \\text{cat}_t = \\begin{cases} \\text{extremo} & \\lvert O_t \\rvert \\ge 2{,}5 \\\\ \\text{fuerte} & 1{,}5 \\le \\lvert O_t \\rvert < 2{,}5 \\\\ \\text{moderado} & 1{,}0 \\le \\lvert O_t \\rvert < 1{,}5 \\\\ \\text{débil} & 0{,}5 \\le \\lvert O_t \\rvert < 1{,}0 \\\\ \\text{neutral} & \\lvert O_t \\rvert < 0{,}5 \\end{cases}",
      "canal": "M2: −0,5, −0,6 o −0,9 puntos de crecimiento con El Niño moderado, fuerte o extremo (proyecciones condicionales de Andrian y otros) e inflación de alimentos +7,3 puntos de 5 a 9 meses después de uno fuerte (M2 lee la categoría del año anterior); M4: firma por municipio (M1.10). Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
      "clase": "exógeno",
      "rezago": "Crecimiento en el año del pico; alimentos de 5 a 9 meses.",
@@ -5539,7 +5544,7 @@
       },
       {
        "simbolo": "O^ext",
-       "central": 2.25
+       "central": 2.5
       },
       {
        "simbolo": "O^mod",
@@ -5691,13 +5696,13 @@
       },
       {
        "simbolo": "nu",
-       "central": 0.196,
+       "central": 0.182,
        "bajo": 0.172,
        "alto": 0.222
       },
       {
        "simbolo": "1/gamma",
-       "central": 2.4,
+       "central": 2.0,
        "bajo": 1,
        "alto": 14.5
       },
@@ -5705,12 +5710,12 @@
        "simbolo": "R_ef",
        "central": 1.45,
        "bajo": 1.32,
-       "alto": 1.62
+       "alto": 1.61
       },
       {
        "simbolo": "kappa_rig",
        "central": 0.39,
-       "bajo": 0.3,
+       "bajo": 0.31,
        "alto": 0.46
       },
       {
@@ -6786,9 +6791,9 @@
     },
     {
      "choque": "El Niño extremo dos años seguidos",
-     "casos": "3 años extremos (1997-98, 2015-16 y 2026)",
-     "tasa": "0,053 (0,011 a 0,154)",
-     "como_se_usa": "Dos años seguidos con $O_t \\ge 2{,}25$",
+     "casos": "2 episodios extremos (2015-16 y 2026; con el corte de 2,25 eran 3, con 1997-98)",
+     "tasa": "0,035 (0,004 a 0,127)",
+     "como_se_usa": "Dos años seguidos con $O_t \\ge 2{,}5$",
      "llega_a": "M2, M3, M4"
     },
     {
@@ -7421,10 +7426,10 @@
      "que": "Umbral de El Niño extremo",
      "neutro": null,
      "bajo": null,
-     "central": 2.25,
+     "central": 2.5,
      "alto": null,
      "unidad": "°C",
-     "fuente": "`andrian-2024-bid-el-nino-andes` vía `cepal-2026-informe-especial-3-nino` (Cuadro 2, nota 2): umbral del índice Niño 3.4 que aquí se asimila al ONI; los efectos de Andrian y otros son proyecciones condicionales",
+     "fuente": "`andrian-2024-bid-el-nino-andes` (Andrian y otros 2024; efectos `andrian-2024-nino-crecimiento` y `andrian-2024-nino-inflacion` del banco), nota 20, p. 16: escenario «extraordinario» de +2,5 °C en el índice Niño 3.4 (moderado 1,25; fuerte 1,7), que aquí se asimila al ONI; los efectos de Andrian y otros son proyecciones condicionales a ese escenario. La CEPAL (2026, Cuadro 2, nota 2) define «extremo» como +2,25 °C: ese era el valor del motor hasta el 8-dic y no es de Andrian",
      "peldano": 2,
      "rol": "ancla",
      "sin_evidencia": false
@@ -7438,7 +7443,7 @@
      "central": 1.5,
      "alto": null,
      "unidad": "°C",
-     "fuente": "Convención de `ENSO_EPISODIOS` y de `noaa-oni-enso` («7 de 16 con pico ≥ 1,5»); los umbrales de Andrian y otros no se leyeron (original bloqueado)",
+     "fuente": "Convención de `ENSO_EPISODIOS` y de `noaa-oni-enso` («7 de 16 con pico ≥ 1,5»); los escenarios de Andrian y otros son de +1,25 (moderado), +1,7 (fuerte) y +2,5 °C (extraordinario), nota 20, p. 16: son niveles de escenario y no cortes de categoría, y el motor conserva la convención de `ENSO_EPISODIOS`",
      "peldano": 1,
      "rol": "supuesto",
      "sin_evidencia": false
@@ -7608,10 +7613,10 @@
      "que": "Inverso del periodo de incubación",
      "neutro": null,
      "bajo": 0.172,
-     "central": 0.196,
+     "central": 0.182,
      "alto": 0.222,
      "unidad": "por día",
-     "fuente": "`lauer-2020-incubacion-covid` (mediana de 5,1 días; IC 95 %: 4,5 a 5,8)",
+     "fuente": "`lauer-2020-incubacion-covid`: media de 5,5 días de la misma log-normal que da la mediana de 5,1; como la salida del compartimento de expuestos es exponencial, ν = 1/media = 1/5,5 = 0,182 por día (no 1/mediana = 0,196). Bajo y alto son 1/5,8 y 1/4,5, del IC 95 % de la mediana (4,5 a 5,8), porque la media no trae intervalo impreso",
      "peldano": 3,
      "rol": "ancla",
      "sin_evidencia": false
@@ -7650,10 +7655,10 @@
      "que": "Duración infecciosa, $T_g - 1/\\nu$",
      "neutro": null,
      "bajo": 1,
-     "central": 2.4,
+     "central": 2.0,
      "alto": 14.5,
      "unidad": "días",
-     "fuente": "Derivado aquí: el mínimo de 1 día es por construcción, sin fuente (evita duraciones nulas o negativas); el máximo sale de 19 − 4,5",
+     "fuente": "Derivado aquí: el mínimo de 1 día es por construcción, sin fuente (evita duraciones nulas o negativas); el máximo sale de 19 − 4,5 y el central, de 7,5 − 5,5 (el 9-dic; antes 7,5 − 5,1, con la mediana de la incubación)",
      "peldano": 4,
      "rol": "supuesto",
      "sin_evidencia": false
@@ -7665,9 +7670,9 @@
      "neutro": null,
      "bajo": 1.32,
      "central": 1.45,
-     "alto": 1.62,
+     "alto": 1.61,
      "unidad": "razón",
-     "fuente": "Cálculo de este trabajo con `ins-covid-casos-positivos`: el crecimiento diario de 0,0549 (10-abr a 10-may-2020) y de 0,0738 (16-mar a 5-abr) dan 1,45 y 1,62 con la estructura del SEIR; con la generación gamma del catálogo, 1,32",
+     "fuente": "Cálculo de este trabajo con `ins-covid-casos-positivos`: el crecimiento diario de 0,0549 (10-abr a 10-may-2020) y de 0,0738 (16-mar a 5-abr) dan 1,45 y 1,61 con la estructura del SEIR (con 1/ν = 5,5 y 1/γ = 2,0; con la mediana de 5,1 eran 1,45 y 1,62); con la generación gamma del catálogo (media 5,2 días y desviación 1,72, supuesto), 1,32 = (1 + 0,0549 × 0,569)^9,14 con 0,569 = 1,72² / 5,2 y 9,14 = (5,2 / 1,72)²; esa cuenta no usa 1/ν ni 1/γ y por eso no cambió el 9-dic (con 0,0738 daría 1,46, la cifra del catálogo)",
      "peldano": 1,
      "rol": "estimado",
      "sin_evidencia": false
@@ -7677,11 +7682,11 @@
      "latex": "\\kappa_{\\text{rig}}",
      "que": "Eficacia del rigor en el contagio",
      "neutro": 0,
-     "bajo": 0.3,
+     "bajo": 0.31,
      "central": 0.39,
      "alto": 0.46,
      "unidad": "sin unidad",
-     "fuente": "Derivado en cada sorteo: $(1 - R_{\\text{ef}}/R_0)/0{,}872$, con rigor de 87,2. Con $R_0 = 2{,}2$ da 0,39, y 0,30 o 0,46 con los otros $R_{\\text{ef}}$; al recorrer $R_0$ de 1,45 a 3,9 va de 0 a 0,76. Salió de 2020: 2020 no lo prueba",
+     "fuente": "Derivado en cada sorteo: $(1 - R_{\\text{ef}}/R_0)/0{,}872$, con rigor de 87,2. Con $R_0 = 2{,}2$ da 0,39, y 0,31 o 0,46 con los otros $R_{\\text{ef}}$; al recorrer $R_0$ de 1,45 a 3,9 va de 0 a 0,76. Salió de 2020: 2020 no lo prueba",
      "peldano": 4,
      "rol": "supuesto",
      "sin_evidencia": false
@@ -9554,8 +9559,8 @@
      "patron": "Años de El Niño extremo",
      "serie": "`noaa-oni-enso`",
      "periodo": "1970-2025",
-     "criterio": "Se rechaza si la frecuencia simulada cae fuera del IC de 2 en 56 (0,004 a 0,129)",
-     "resultado_previo": "Con la normal: 0,029; con el remuestreo de picos, cerca de 0,05: los dos dentro"
+     "criterio": "Se rechaza si la frecuencia simulada cae fuera del IC de 1 en 56 (0,0005 a 0,099; con el corte de 2,25 era 2 en 56, 0,004 a 0,129)",
+     "resultado_previo": "Con la normal: 0,013; con el remuestreo de picos, cerca de 0,02: los dos dentro (con el corte de 2,25: 0,029 y cerca de 0,05)"
     },
     {
      "patron": "Conteo de desastres",
@@ -9733,7 +9738,7 @@
     "La clasificación de ENSO cambia la cadena. Con la fase de octubre a diciembre (la del catálogo), neutral sigue a neutral 27 % de las veces; con la regla de «6 de 12 trimestres en un episodio» (`ENSO_FASE_ANUAL` de `datos/choques_exogenos.json`), 64 %. Ahora fase, pico y efecto usan la misma variable (el episodio activo en octubre-diciembre, M1.8), pero el efecto de Andrian y otros es por episodio y M2 lo aplica por año: hay que fijar en `datos/patrones.json` qué año recibe el efecto de un episodio que cruza dos años.",
     "Tendencia climática sin horizonte ni reparto. El Niño de 2026 (+2,73 °C) ya superó todo lo observado desde 1950, y la única cifra de cambio climático del catálogo (+8 % a +39 % en la pérdida anual esperada) no dice su horizonte ni si cambia la frecuencia o la severidad. Desde el 8-dic (decisión 11) los escenarios llevan una senda creciente (M1.37) y la versión estacionaria de 1970-2026 queda como neutro y como sensibilidad; pero la magnitud de 2027-2040 depende de una lectura del horizonte (pregunta 1 de «Cambios del 8-dic») y la señal física de aquí a 2040 es pequeña frente a la de 2050 (M1.37).",
     "El daño no tiene función. La magnitud no predice el daño, y el daño sale de remuestrear los cuatro eventos de la clase con cifra; DesInventar, la base municipal, dio error al descargarla. Alternativa: pedirla a la UNGRD, a OSSO o a UNDRR y estimar la vulnerabilidad por municipio.",
-    "El SEIR nacional homogéneo está mal identificado. El mes del pico depende de los infectados iniciales y de $R_0$ (de abril a noviembre de 2020, y sin epidemia con $R_0 = 1{,}4$); $\\kappa_{\\text{rig}}$ ya no es un parámetro aparte, sino que se deduce de 2020 en cada sorteo de $R_0$, así que 2020 no prueba nada; y la duración infecciosa sale de restar dos intervalos (2,4 días, con un mínimo de 1 por construcción). Como los canales económicos solo usan el rigor, el SEIR sirve para la carga sanitaria y las pruebas de estrés; en el modo histórico se usa la curva observada. Alternativa: un SEIR por departamento, acoplado por movilidad.",
+    "El SEIR nacional homogéneo está mal identificado. El mes del pico depende de los infectados iniciales y de $R_0$ (de abril a noviembre de 2020, y sin epidemia con $R_0 = 1{,}4$); $\\kappa_{\\text{rig}}$ ya no es un parámetro aparte, sino que se deduce de 2020 en cada sorteo de $R_0$, así que 2020 no prueba nada; y la duración infecciosa sale de restar dos intervalos (2,0 días, con un mínimo de 1 por construcción). Como los canales económicos solo usan el rigor, el SEIR sirve para la carga sanitaria y las pruebas de estrés; en el modo histórico se usa la curva observada. Alternativa: un SEIR por departamento, acoplado por movilidad.",
     "El dengue no sigue un ciclo fijo. El ciclo de tres años explicaba 2010-2019 y fallaba en 2022; ahora va por renovación, con 4 de 6 años en riesgo. El vínculo con El Niño depende de qué ventana del ONI se use (r = 0,62 con septiembre a enero; coeficiente negativo con el promedio anual) y no se separa de la epidemia: queda sin evidencia y exploratorio.",
     "Semiendógenos sin función de respuesta. Ni la certificación frente a la coca, ni la ayuda frente a la certificación, ni la calificación frente a la deuda tienen una estimación colombiana. Ya no quedan en cero: en los contrafactuales se recorren sus intervalos marcados y el rango se publica como «sin evidencia» (M1.28). Así la atribución no exculpa ni condena por construcción, pero el canal no da cifra para decidir.",
     "Exposición fija. Fijar el café en 1997 o el petróleo en 1988 evita que la violencia mueva la exposición, pero deja fuera las regiones nuevas (campos petroleros de los noventa, oro de aluvión de 2010 en adelante). Alternativa: exposiciones fijas por periodo, con su propia prueba de sensibilidad. La ubicación de las bases militares va en la tabla de exposiciones, pero hay que tomarla de una fuente distinta del estudio de Dube y Naidu, que es el patrón reservado 24.",
@@ -9997,7 +10002,7 @@
      "hallazgo": "$\\kappa$ del SEIR con otra generación y validado con el mismo 2020",
      "lente": "evidencia",
      "gravedad": "media",
-     "que_se_hizo": "Aplicado: $R_{\\text{ef}}$ con la estructura del SEIR (1,45; 1,32 a 1,62) y $\\kappa_{\\text{rig}}$ de 0,30 a 0,46; la validación queda con Abbott 2021; $R_0$ y $T_g$ marcados como de Wuhan, revisados a la baja"
+     "que_se_hizo": "Aplicado: $R_{\\text{ef}}$ con la estructura del SEIR (1,45; 1,32 a 1,61) y $\\kappa_{\\text{rig}}$ de 0,31 a 0,46 (recalculados el 9-dic con 1/ν = 5,5 y 1/γ = 2,0); la validación queda con Abbott 2021; $R_0$ y $T_g$ marcados como de Wuhan, revisados a la baja"
     },
     {
      "hallazgo": "«68 %» y «137 %» son log puntos",
@@ -10278,7 +10283,7 @@
      "por_que_entra": "Cierra la brecha de conexión donde la red terrestre no llega; M1 ya entrega la cobertura a M4, M6 y M7.",
      "datos": "Starlink inició servicio en Colombia en febrero de 2023 con permisos de MinTIC; en 2026 MinTIC tramita el primer «sandbox» regulatorio sectorial para soluciones satelitales (entre los proponentes, Starlink, Hughes y Comcel; `mintic-satelital-2026`). Hogares con internet en 2024: 72,5 % en cabeceras y 41,9 % en centros poblados y rural disperso (ECV 2024, `dane-ecv-2024`); 56,9 % en el rural en 2025 según MinTIC, que cita el comunicado de la ECV 2025 (no verificado en el original). No hay cifra de suscriptores satelitales.",
      "adopcion_en_m1": "Fracción de los hogares sin banda ancha fija que se suscriben; $t_0$ = 2023, $U_0 = 0$, $\\bar m$ sin evidencia; entra a la cobertura efectiva (M1.39).",
-     "canal": "M7 (adopción); M5 (+4,6 % de probabilidad de protesta por +10 % de penetración de redes, Rusia); M6 (−6,3 puntos de confianza por cobertura 3G plena, otros países); M4 (efecto de la cobertura celular en la violencia, pregunta 14 de Edwin: se estima con 2015-2020 y se valida con 2021-2024). Pasar de cobertura móvil a internet satelital es un supuesto.",
+     "canal": "M7 (adopción); M5 (+4,6 puntos porcentuales de probabilidad de protesta por +10 % de penetración de redes, Rusia); M6 (−6,3 puntos de confianza por cobertura 3G plena, otros países); M4 (efecto de la cobertura celular en la violencia, pregunta 14 de Edwin: se estima con 2015-2020 y se valida con 2021-2024). Pasar de cobertura móvil a internet satelital es un supuesto.",
      "peldano_del_canal": "3 (M5, M6, con rango duplicado); 2 (M4, cuando se estime); 5 (el paso de móvil a satelital)"
     },
     {
@@ -10362,6 +10367,12 @@
     ],
     "revision_9dic": [
      "Respuesta 18 de Edwin (9-dic): los choques externos de M1 también llevan A1. Diez flechas de M1 pasan a conducta: el estado de cada choque (precios, tasas, términos de intercambio, clima, desastres, pandemia, migración, ayuda, certificación, tecnología, drones, eventos) llega con el peso aleatorio al término de respuesta del receptor. Siguen con σ = 0 lo que el receptor suma como plata, población o regla (reglas, calendario, contexto, producción, remesas, desembolsos y la ayuda que M3 contabiliza), lo que va al zoom y las lecturas de M10. Para no contar dos veces la dispersión, en esos enlaces el banco entrega el intervalo de la media del efecto (M0.22) y la variación año a año la pone ω; σ sigue en exploración hasta tener 10 episodios por clase. Cuentas nuevas: 55 aristas de conducta y 51 contables; 161 de 401 pares (arista, variable) llevan A1."
+    ],
+    "integracion_banco_9dic": [
+     "Lauer y otros (2020), `lauer-2020-incubacion`: ν = 1/media = 1/5,5 = 0,182 por día (antes 1/mediana = 0,196), porque la salida del compartimento de expuestos del SEIR (M1.12) es exponencial; bajo y alto (0,172 y 0,222) quedan, del IC de la mediana. Consecuencias aritméticas: 1/γ = 7,5 − 5,5 = 2,0 días (antes 2,4); R_ef de 0,0738 = 1,61 (antes 1,62) y κ_rig de 0,31 a 0,46 (antes 0,30 a 0,46); R_ef central (1,45) y κ_rig central (0,39) no cambian al redondear.",
+     "Andrian y otros (2024), `andrian-2024-nino-crecimiento` y `andrian-2024-nino-inflacion`: O^ext = 2,5 °C (antes 2,25, que es la definición de la CEPAL). Se rehicieron los cálculos que dependen del corte y se pueden repetir con lo que M1 tiene a mano: episodios extremos de 1970-2026 (2 y no 3), tasa 0,035 (0,004 a 0,127), fracción de picos extremos con la deriva (6 %, 9 % y 12 % en 2027-2040) y años extremos por año (3,9 %, 4,8 % y 5,8 %). Alineados en una segunda vuelta del 9-dic con 2,5: las pruebas de estrés de M10, `docs/CHOQUES-MOTOR.md` §4.3, `datos/matriz_choques.json`, `datos/contrafactuales_pnd.json` y el soporte de M0 (S̄ = 2,5).",
+     "Dube y Vargas (2013), `dube-vargas-2013-petroleo-paramilitares`: en «Económico externo», +14 % de ataques paramilitares en el municipio productor medio (antes 13 % y 27 % con el oleoducto, del borrador). El patrón de calibración 18 conserva las cifras del borrador (`datos/patrones.json` está sellado).",
+     "Li y otros (2020), `li-2020-intervalo-serial` (T_g): sin cambios; pendiente de mirar. El banco da el rango [3,7; 48,1] días (IC 95 % de 5,3 a 19 con κ = 2) y la muestra es de 6 pares de casos."
     ]
    }
   },
@@ -10599,7 +10610,7 @@
      "explicacion": "El ciclo de la productividad medida suma los choques de corto plazo. Los términos de intercambio cuentan sobre su tendencia (la media de los diez años anteriores, que solo usa el pasado), con el efecto escalado por la apertura del año frente a la media de la muestra del estudio (1994-2011, por calcular). El Niño cuenta según la categoría del pico del ONI que da M1 (moderado, fuerte o extremo), escalado por el peso del agro frente al del periodo del estudio (por fijar: el original no se leyó), con su memoria ρ_N; La Niña no tiene término propio: entra por el daño de sus inundaciones. En un desastre el capital destruido ya falta en la producción del año (M2.7), y el término α ln(K/(K − D^s)) devuelve la parte del desastre súbito para que el primer año dé la pérdida medida, −β_D·daño (las pérdidas de fondo de los eventos menores actúan como más depreciación, sin compensación); desde el segundo año pesan el capital que falta y la reconstrucción. Siguen el rigor del aislamiento, los paros nacionales, la caída de las exportaciones a un socio que se cierra frente a su promedio de los tres años anteriores, en dólares sobre el PIB nominal en dólares (el efecto se apaga cuando el promedio alcanza el nuevo nivel) y el impulso del balance primario Δpb con el multiplicador m_F (sin estudio en el catálogo). Los parámetros medidos en puntos se dividen por 100 para pasar a log. El impulso del mismo año cierra un lazo con el fisco (pb depende de ŷ y del recaudo): el punto fijo es una contracción si m_F·max(ρ_y, ηR/100) < 1, es decir, m_F < 2,8 con los extremos de este documento, y esa cota se exige en el muestreo. En historia + Δ solo importan las diferencias de cada término.",
      "tipo": "dinámica",
      "peldano": 4,
-     "peldano_terminos": "β_T y β_N: 2; β_D y c_P: 1; m_C: 4; 5, fuera de las cifras: m_F, ζ_X, ρ_N y las referencias de exposición"
+     "peldano_terminos": "β_N: 2; β_T: 3; β_D y c_P: 1; m_C: 4; 5, fuera de las cifras: m_F, ζ_X, ρ_N y las referencias de exposición"
     },
     {
      "id": "M2.7",
@@ -11174,7 +11185,7 @@
      "termino_latex": "c^N_t = \\rho_N\\,c^N_{t-1} + \\frac{\\beta_N(k^{\\text{rec}}_t)}{100}\\,\\frac{s^{\\text{agro}}_t}{s^{\\text{agro}}_{\\text{ref}}}\\ \\text{(M2.6)};\\qquad \\pi_t \\mathrel{+}= \\beta^\\pi_N(k^{\\text{rec}}_{t-1})\\ \\text{(M2.22)};\\qquad D_t = D^s_t + \\frac{\\Delta^{\\text{men}}_t}{100}\\,Y_t,\\ \\ D^s_t = \\frac{\\text{daño}_t}{100}\\,Y_t\\ \\text{(M2.7)},\\quad c^D_t = -\\frac{\\beta_D}{100}\\,\\text{daño}^{\\text{rec}}_t + \\alpha_t\\ln\\frac{K_t}{K_t-D^s_t}\\ \\text{(M2.6)}",
      "canal": "El Niño seca el agro y la hidroelectricidad: baja el crecimiento del año del pico según su categoría (moderado, fuerte o extremo por el pico del ONI, con los umbrales de M1), escalado por el peso del agro, y sube la inflación del año siguiente (alimentos de 5 a 9 meses después de la fase de octubre a diciembre). La Niña no tiene término propio: entra por el daño de sus inundaciones. Un desastre súbito destruye capital dentro del año (la producción ya usa K − D) y el término de compensación hace que el primer año dé la pérdida medida, −β_D·daño; desde el segundo año pesan el capital que falta y la reconstrucción (inversión pública de M3 y, si se explora, el impulso fiscal con m_F). Las pérdidas de los eventos menores de M1 (Δ^men, de 0,06 a 0,15 % del PIB por año) son un fondo de destrucción de capital, sin compensación: actúan como más depreciación. Prueba unitaria: con un daño de 2,2 % del PIB, el primer año da −0,19 % y el segundo no repite esa pérdida. Todos son términos de las ecuaciones citadas. Desde el 8-dic (decisión 11), los daños, las emergencias y la categoría de El Niño que llegan de M1 crecen con el tiempo (senda climática de M1.37): M2 no cambia de ecuaciones, pero β_N, β^π_N, β_D y ρ_R se estimaron con el clima de 1970-2026 y con la senda se suponen constantes (sin adaptación ni cambio de vulnerabilidad); más El Niño extremo mueve el crecimiento por la categoría (−0,9 puntos).",
      "clase": "exógeno",
-     "rezago": "El Niño: crecimiento en el año del pico (fase de octubre a diciembre de M1; el fechado del original no se pudo confirmar); inflación el año siguiente; persistencia en el nivel según ρ_N. Desastre súbito: pérdida medida el mismo año; capital y reconstrucción desde el siguiente (el gasto se reparte en tres años, cruce fiscal).",
+     "rezago": "El Niño: crecimiento en el año del pico (fase de octubre a diciembre de M1; el fechado del original no se pudo confirmar); inflación el año siguiente (supuesto del motor; el estudio da el mismo año calendario); persistencia en el nivel según ρ_N. Desastre súbito: pérdida medida el mismo año; capital y reconstrucción desde el siguiente (el gasto se reparte en tres años, cruce fiscal).",
      "parametros": [
       {
        "simbolo": "β_N",
@@ -11183,7 +11194,7 @@
        "central": -0.6,
        "alto": -0.3,
        "unidad": "puntos porcentuales",
-       "fuente": "Andrian y otros 2024 vía CEPAL 2026, Cuadro 2: proyección de segunda mano; ×0,5 y ×2 por categoría",
+       "fuente": "Andrian y otros 2024 vía CEPAL 2026, Cuadro 2: proyección verificada en el original (9-dic); ×0,5 y ×2 por categoría",
        "sin_evidencia": false
       },
       {
@@ -11193,7 +11204,7 @@
        "central": 2.3,
        "alto": 4.6,
        "unidad": "puntos porcentuales",
-       "fuente": "Ídem; cubre el 1,2 de Martin (2016)",
+       "fuente": "Ídem; cubre el 1,2 de Martin (2016). El año siguiente es un supuesto del motor; el estudio da el mismo año calendario que el crecimiento",
        "sin_evidencia": false
       },
       {
@@ -11500,11 +11511,11 @@
       {
        "simbolo": "β_T",
        "que": "Elasticidad del ciclo a los TOT",
-       "bajo": 0.011,
-       "central": 0.026,
-       "alto": 0.062,
+       "bajo": 0.0108,
+       "central": 0.0267,
+       "alto": 0.0636,
        "unidad": "log por log",
-       "fuente": "Hernández 2013, Revista CEPAL 110, pp. 123-124 (vía T07)",
+       "fuente": "Hernández 2013, Revista CEPAL 110, Cuadro 2, p. 123 (0,0215 y 0,0318 con la persistencia; peldaño 3)",
        "sin_evidencia": false
       },
       {
@@ -11584,7 +11595,7 @@
        "central": 1.44,
        "alto": 2.88,
        "unidad": "elasticidad",
-       "fuente": "Rincón, Berthel y Gómez 2003, p. 18 y salida 3.8 (1991-2002, T = 12, p < 0,10, sin separar la cantidad); ×0,5 y ×2",
+       "fuente": "Rincón, Berthel y Gómez 2003, p. 18 y salida 3.8 (1991-2002, T = 12, p < 0,10, sin separar la cantidad; F y R² no cuadran, la cifra se mantiene); ×0,5 y ×2",
        "sin_evidencia": false
       },
       {
@@ -11705,11 +11716,11 @@
      "latex": "\\beta_\\tau",
      "que": "Ganancia de PTF de la manufactura por la selección de empresas tras bajar los aranceles (de los de 1984 a los de 1992-1998)",
      "neutro": 0,
-     "bajo": 0.013,
-     "central": 0.033,
-     "alto": 0.052,
+     "bajo": 0.00183,
+     "central": 0.0207,
+     "alto": 0.0396,
      "unidad": "log de PTF manufacturera (entra pesada por s^M)",
-     "fuente": "Eslava, Haltiwanger, Kugler y Kugler (2013), Tabla 7 (p. 47 del PDF): 0,0326 con t = 3,27 en 1992-1998. Rango ±1,96 e.e. (cálculo propio con el t publicado). La misma tabla da 0,0462 para los incumbentes de 1985. `eslava-et-al-2013-market-selection`",
+     "fuente": "Eslava, Haltiwanger, Kugler y Kugler (2013), Review of Economic Dynamics 16(1): 135-158, versión publicada, Tabla 6 (p. 151; p. 17 del PDF), fila 1992-1998, columna (3) «Difference» (todas las plantas): 0,0207 con t = 2,15 (e.e. implícito ≈ 0,0096; el texto dice «2,1 puntos log, significativo al 5 %»); los incumbentes de 1985 dan 0,0256 (t = 2,05). Rango ±1,96 e.e. (cálculo propio con el t publicado). El 0,0326 (t = 3,27) y el 0,0462 de los incumbentes son del documento de trabajo NBER w14935, Tabla 7 (p. 47 del PDF), y quedan como nota del documento de trabajo, no como cifra del motor. Banco de efectos: `eslava-2013-apertura-ptf`. `eslava-et-al-2013-market-selection`",
      "peldano": 2,
      "rol": "ancla"
     },
@@ -11745,10 +11756,10 @@
      "que": "Años para completar el efecto institucional",
      "neutro": null,
      "bajo": 25,
-     "central": 30,
+     "central": 25,
      "alto": 30,
      "unidad": "años",
-     "fuente": "Acemoglu, Naidu, Restrepo y Robinson (2019), NBER 20004: «unos 30 años» (democratización); T02 P8.2 da 25 a 30 y aquí se usa el extremo alto",
+     "fuente": "Acemoglu, Naidu, Restrepo y Robinson (2019), «Democracy Does Cause Growth», Journal of Political Economy 127(1): 47-100 (NBER 20004), p. 59 impresa (p. 13 del PDF): la mayor parte de las ganancias de largo plazo se realiza «25–30 años» después de una transición (el artículo no dice «unos 30 años»); el titular usa 25 años (efecto a 25 años: 16,9 %, e.e. 5,3; de largo plazo: 21,2 %, e.e. 7,2). Central = 25; rango [25; 30] (variación entre casos; el horizonte no trae e.e.). Banco de efectos: `acemoglu-2019-democracia-crecimiento`; catálogo: `acemoglu-naidu-restrepo-robinson-2019-democracy-growth`",
      "peldano": 3,
      "rol": "ancla"
     },
@@ -11757,11 +11768,11 @@
      "latex": "c_C",
      "que": "Crecimiento anual adicional por punto de confianza interpersonal",
      "neutro": 0,
-     "bajo": 0.0375,
-     "central": 0.075,
-     "alto": 0.15,
+     "bajo": 0.0416,
+     "central": 0.0833,
+     "alto": 0.167,
      "unidad": "puntos porcentuales por año por punto (0-100)",
-     "fuente": "Knack (2002), MPRA 24893, p. 16, que resume Knack y Keefer (1997: 12 puntos ≈ 1 punto de crecimiento, 0,083) y Zak y Knack (2001: 15 puntos ≈ 1, 0,067); de segunda mano: el valor no se extrajo de los originales. Central = promedio de los dos; rango ×0,5 y ×2 (T08 P8). `f13-knack-keefer-1997-capital-social`. Algan y Cahuc (2010, Tabla VI col. 5), mejor identificado, queda como variante hasta que M0 pase su unidad (dólares de 1990 frente a Suecia) a Colombia",
+     "fuente": "Knack (2002), MPRA 24893, p. 16 (p. 17 del PDF), que resume Knack y Keefer (1997): 12 puntos de confianza ≈ 1 punto de crecimiento anual, es decir 1/12 = 0,0833 (valor derivado; de segunda mano: el original no se leyó). El 0,067 de Zak y Knack (2001; «15 puntos ≈ 1») no está en el capítulo, que solo dice que añaden 12 países y que el efecto es menos sensible a la especificación: queda anotado como no verificado y fuera del cálculo. Central = 0,0833; rango [c/2, 2c] (M0.2; en peldaño 3 ese rango ya es el duplicado). Banco de efectos: `knack-2002-confianza-crecimiento`; catálogo: `knack-2002-social-capital-growth-poverty`. `f13-knack-keefer-1997-capital-social`. Algan y Cahuc (2010, Tabla VI col. 5), mejor identificado, queda como variante hasta que M0 pase su unidad (dólares de 1990 frente a Suecia) a Colombia",
      "peldano": 3,
      "rol": "ancla"
     },
@@ -11978,12 +11989,12 @@
      "latex": "\\beta_T",
      "que": "Elasticidad del producto (ciclo) a los términos de intercambio",
      "neutro": 0,
-     "bajo": 0.011,
-     "central": 0.026,
-     "alto": 0.062,
+     "bajo": 0.0108,
+     "central": 0.0267,
+     "alto": 0.0636,
      "unidad": "log del PIB por log de TOT (a la apertura de la muestra del estudio)",
-     "fuente": "Hernández, G. (2013), «Colombia: términos de intercambio y fluctuaciones de la producción», Revista CEPAL 110: 113-131, pp. 123-124: +1 % en el crecimiento de los TOT sube 0,0212 puntos el crecimiento trimestral del PIB; con la persistencia, el efecto en desviaciones típicas pasa de 0,23 a 0,34, así que 0,0212 × 0,34/0,23 ≈ 0,031 (T07 P11). Central = punto medio de 0,0212 y 0,031; rango ×0,5 y ×2 por ser observacional. Su muestra (1994-2011) incluye las crisis de 2008-2009 y 2011-2012, que por eso no validan este canal. Contraste: Oviedo y Sierra (2019) atribuyen ≈ 5 % de la variación de la actividad a los TOT (2001-2016), frente a ≈ 12 % que se deriva de Hernández (0,34²). No está en el catálogo (cita de T07)",
-     "peldano": 2,
+     "fuente": "Hernández, G. (2013), «Colombia: términos de intercambio y fluctuaciones de la producción», Revista CEPAL 110: 113-131, Cuadro 2, columna (3) (p. 123): +1 % en el crecimiento de los TOT sube 0,0215 puntos el crecimiento trimestral del PIB (t = 4,08), y el efecto total con la persistencia, impreso en la misma columna, es 0,0318; en desviaciones típicas pasa de 0,23 a 0,34 (0,2315 y 0,3418; T07 P11). Central = punto medio de 0,0215 y 0,0318 (0,0267); rango ×0,5 y ×2 de cada lectura (bajo = 0,0215/2, alto = 2 × 0,0318). Es una regresión de series de tiempo, un diseño solo correlacional: peldaño 3 (M0.3; el banco de efectos le da κ = 2 al intervalo del estudio: [0,0008; 0,042]). Su muestra (1994-2011) incluye las crisis de 2008-2009 y 2011-2012, que por eso no validan este canal. Contraste: Oviedo y Sierra (2019) atribuyen ≈ 5 % de la variación de la actividad a los TOT (2001-2016), frente a ≈ 12 % que se deriva de Hernández (0,34²). Banco de efectos: `hernandez-2013-tot-pib`; catálogo: `hernandez-2013-terminos-de-intercambio-produccion`",
+     "peldano": 3,
      "rol": "ancla"
     },
     {
@@ -12002,13 +12013,13 @@
     {
      "simbolo": "η",
      "latex": "\\eta",
-     "que": "Elasticidad del recaudo tributario al PIB nominal en el ciclo (en el largo plazo la base guarda su razón con el PIB)",
+     "que": "Elasticidad del recaudo tributario al PIB real en el ciclo (en el largo plazo la base guarda su razón con el PIB)",
      "neutro": 1,
      "bajo": 0.8,
-     "central": 1.0,
+     "central": 0.96,
      "alto": 1.77,
      "unidad": "elasticidad",
-     "fuente": "Rincón, Berthel y Gómez (2003), Gráfica 4 (p. 17): ≈ 0,8 a mediados de los ochenta y más de 1 a finales de los noventa, en estimación recursiva; el 1,77 es la elasticidad del Box-Cox no restringido evaluada en las medias (Anexo 3, p. 30), y el modelo doble logarítmico restringido no se rechaza al 1 %. `f02-rincon-berthel-gomez-2003-balance-fiscal-estructural`. Variante: CARF (2026), cuadro 1, p. 4: 1,157 a 1,185 (`h1-carf-documento-tecnico-elasticidades-recaudo-2026`), que usa datos hasta 2025: con ella el recaudo de la bóveda deja de ser prueba",
+     "fuente": "Rincón, Berthel y Gómez (2003), Borradores de Economía 246, Anexo 3, salida 3.6 (p. 32 del PDF): modelo doble logarítmico estimado por MCO con T = 33 (1970-2002) sobre el PIB real (pesos de 1994): elasticidad constante ε̂ = 0,96, que los autores adoptan (la elasticidad unitaria no se rechaza); en el artículo el símbolo es ε, y η es otra elasticidad (la de las ventas de Ecopetrol, 1,91). La Gráfica 4 (p. 17) da ≈ 0,8 a mediados de los ochenta y más de 1 a finales de los noventa, en estimación recursiva; el 1,77 es la elasticidad del Box-Cox no restringido evaluada en las medias (Anexo 3, p. 30), un modelo que los autores no adoptan: extremo alto del rango. Rango = envolvente [0,8; 1,77] (M0.4). Banco de efectos: `rincon-2003-elasticidad-recaudo`. `f02-rincon-berthel-gomez-2003-balance-fiscal-estructural`. Variante: CARF (2026), cuadro 1, p. 4: 1,157 a 1,185 (`h1-carf-documento-tecnico-elasticidades-recaudo-2026`), que usa datos hasta 2025: con ella el recaudo de la bóveda deja de ser prueba",
      "peldano": 2,
      "rol": "ancla"
     },
@@ -12028,13 +12039,13 @@
     {
      "simbolo": "θ_p",
      "latex": "\\theta_p",
-     "que": "Elasticidad de la renta petrolera del GNC (componente exportador de los dividendos de Ecopetrol) al precio de exportación del año anterior",
+     "que": "Elasticidad del componente de exportaciones de los excedentes financieros de Ecopetrol que pasan al GNC (no toda la renta petrolera) al precio de exportación del año anterior",
      "neutro": 0,
      "bajo": 0.72,
      "central": 1.44,
      "alto": 2.88,
      "unidad": "elasticidad",
-     "fuente": "Rincón, Berthel y Gómez (2003), pp. 17-18 y Anexo 3, salida 3.8: ln(CE_t) = α + θ ln(PX_{t−1}), con CE el componente exportador de los excedentes que Ecopetrol transfiere al GNC (dividendos) y PX el precio implícito de exportación del crudo (dólares por barril); MCO, T = 12 (1991-2002), R² ajustado 0,75, F = 4,5, significativo solo al 10 %; la nota 5 dice que no se separó el efecto cantidad. Punto colombiano correlacional: ×0,5 y ×2. `f02-rincon-berthel-gomez-2003-balance-fiscal-estructural`",
+     "fuente": "Rincón, Berthel y Gómez (2003), pp. 17-18 y Anexo 3, salida 3.8: ln(CE_t) = α + θ ln(PX_{t−1}), con CE el componente exportador de los excedentes que Ecopetrol transfiere al GNC (dividendos) y PX el precio implícito de exportación del crudo (dólares por barril); MCO, T = 12 (1991-2002), R² ajustado 0,75, F = 4,5, significativo solo al 10 %; la nota 5 dice que no se separó el efecto cantidad. El R² ajustado de 0,75 con F = 4,5 y T = 12 no cuadran para un regresor (se esperaría F ≈ 33): error de impresión del anexo o regresores no mostrados (la sección 5.1 añade una dummy); la cifra 1,44 se mantiene. Sin e.e. ni t. Punto colombiano correlacional: ×0,5 y ×2. Banco de efectos: `rincon-2003-renta-petrolera`. `f02-rincon-berthel-gomez-2003-balance-fiscal-estructural`",
      "peldano": 2,
      "rol": "ancla"
     },
@@ -12396,9 +12407,9 @@
      "neutro": 0,
      "bajo": 2.9,
      "central": 11.2,
-     "alto": 12.9,
+     "alto": 14.2,
      "unidad": "puntos porcentuales de población fuera de pobreza (mediana municipal; en M2.25 se dividen por 100)",
-     "fuente": "Acemoglu, García-Jimeno y Robinson (2015), NBER WP 19813, Tabla 5 (p. 46 del PDF): 57,1 → 60,0 (parcial, lineal), 68,3 (general, lineal) y 70,0 (general, no lineal); vía T02 P6.1. `f13-agjr-2015-capacidad-estatal-red`",
+     "fuente": "Acemoglu, García-Jimeno y Robinson (2015), American Economic Review 105(8): 2364-2409, Tabla 5 (p. 2389 impresa; p. 26 del PDF), Panel I (modelo lineal): 57,1 → 60,0 (parcial) y 68,3 (general); el modelo no lineal, estimado por SMM, da 71,3 (general) y 61,8 (parcial). Bajo = 60,0 − 57,1 = 2,9; central = 68,3 − 57,1 = 11,2; alto = 71,3 − 57,1 = 14,2 (envolvente de cifras sin e.e., M0.4); vía T02 P6.1. El 70,0 y el 12,9 eran del documento de trabajo NBER w19813 (estimación no lineal por MLE). Banco de efectos: `agjr-2015-capacidad-estatal-red`. `f13-agjr-2015-capacidad-estatal-red`",
      "peldano": 2,
      "rol": "ancla"
     },
@@ -12476,7 +12487,7 @@
      "central": -0.6,
      "alto": -0.3,
      "unidad": "puntos de crecimiento (en M2.6 se dividen por 100)",
-     "fuente": "Andrian y otros (2024, BID) vía CEPAL (2026), Cuadro 2 (`andrian-2024-bid-el-nino-andes`; `cepal-2026-informe-especial-3-nino`): proyección condicional, de segunda mano; el original no se abrió y los valores por intensidad no son incertidumbre. Rango ×0,5 y ×2 de cada categoría; las categorías van por el pico del ONI con los umbrales de M1. Se combina en M0 por metaanálisis con Martin (2016): −0,76",
+     "fuente": "Andrian y otros (2024, BID; p. 18 del PDF y Gráfico 6, pp. 16-17) y CEPAL (2026), Cuadro 2 (`andrian-2024-bid-el-nino-andes`; `cepal-2026-informe-especial-3-nino`): proyección condicional, cifras verificadas en el original por el banco de efectos (`andrian-2024-nino-crecimiento`, 9-dic); sin error estándar ni intervalo: los valores por intensidad no son incertidumbre. El escenario extraordinario del estudio es de +2,5 °C en el Niño 3.4 (moderado 1,25; fuerte 1,7; nota 20, p. 16), no los 2,25 °C, que son la definición de la CEPAL. Rango ×0,5 y ×2 de cada categoría; las categorías van por el pico del ONI con los umbrales de M1. Se combina en M0 por metaanálisis con Martin (2016): −0,76",
      "peldano": 2,
      "rol": "ancla provisional"
     },
@@ -12496,13 +12507,13 @@
     {
      "simbolo": "β^π_N",
      "latex": "\\beta^\\pi_N",
-     "que": "Efecto de El Niño fuerte en la inflación del año siguiente (moderado 1,7 y extremo 3,3, cada uno con ×0,5 y ×2)",
+     "que": "Efecto de El Niño fuerte en la inflación del año siguiente (supuesto del motor; el estudio da el mismo año calendario) (moderado 1,7 y extremo 3,3, cada uno con ×0,5 y ×2)",
      "neutro": 0,
      "bajo": 1.15,
      "central": 2.3,
      "alto": 4.6,
      "unidad": "puntos de inflación",
-     "fuente": "Andrian y otros (2024) vía CEPAL (2026), Cuadro 2: proyección de segunda mano, original sin abrir. Rango ×0,5 y ×2, que cubre el 1,2 de Martin (2016). Alimentos: +7,3 puntos entre los meses 5 y 9 con El Niño fuerte (Abril-Salcedo y otros 2020; `abril-salcedo-2020-nino-alimentos`)",
+     "fuente": "Andrian y otros (2024; p. 6 del PDF y Gráfico 7) y CEPAL (2026), Cuadro 2: proyección, cifras verificadas en el original por el banco de efectos (`andrian-2024-nino-inflacion`, 9-dic), sin e.e. ni intervalo. El estudio da el crecimiento y la inflación del mismo año calendario: poner la inflación en el año siguiente es un supuesto del motor. Escenario extraordinario de +2,5 °C. Rango ×0,5 y ×2, que cubre el 1,2 de Martin (2016). Alimentos: +7,3 puntos entre los meses 5 y 9 con El Niño fuerte (Abril-Salcedo y otros 2020; `abril-salcedo-2020-nino-alimentos`)",
      "peldano": 2,
      "rol": "ancla provisional"
     },
@@ -13731,7 +13742,7 @@
      "hallazgo": "c_C y la regla de rangos; δ_móvil y T_k",
      "lente": "evidencia",
      "gravedad": "baja",
-     "que_se_hizo": "Aplicado: c_C central 0,075 (promedio) y de segunda mano; la cabecera agrega «punto sin rango: ×0,5 y ×2»; δ_móvil sale de los parámetros (no tiene ecuación); T_k sin el 5 sin fuente (8, con ×0,5 y ×2)."
+     "que_se_hizo": "Aplicado: c_C central 0,075 (promedio) y de segunda mano (el 9-dic pasa a 0,0833 = 1/12, de Knack y Keefer, sin el 0,067 de Zak y Knack, no verificado); la cabecera agrega «punto sin rango: ×0,5 y ×2»; δ_móvil sale de los parámetros (no tiene ecuación); T_k sin el 5 sin fuente (8, con ×0,5 y ×2)."
     },
     {
      "hallazgo": "κ_K: el alto de 0,28 supone 2,5 puntos",
@@ -13773,7 +13784,7 @@
      "hallazgo": "β_T: su muestra incluye eventos de validación; aritmética confusa",
      "lente": "evidencia",
      "gravedad": "baja",
-     "que_se_hizo": "Aplicado: 2008-2009 y 2011-2012 pasan a «Anclan»; aritmética explicada (0,0212 × 0,34/0,23)."
+     "que_se_hizo": "Aplicado: 2008-2009 y 2011-2012 pasan a «Anclan»; aritmética explicada (0,0212 × 0,34/0,23). Actualizado el 9-dic con el banco de efectos: 0,0215 (no 0,0212) y 0,0318 impreso (no 0,031); peldaño 3."
     },
     {
      "hallazgo": "d_t: n = 2 mezcla un año con regla y otro con escape",
@@ -14172,6 +14183,16 @@
      "**Neutro.** Con ν_L = ν_N = ν_c = ν_H = 0 y a^resc = 0, M2.4, M2.6, M2.9 y M2.20 son las del 5-dic.",
      "**Clasificación de los enlaces.** Donde la tabla de «Entradas» de M2 difiere de `datos/acople_aleatorio.json`, manda el JSON: los enlaces de choque que vienen de M1 (e01 a e15) llevan A1 desde la respuesta 18 de Edwin (9-dic), salvo lo que M2 suma como plata (desembolsos, remesas, producción y financiamiento multilateral), que pasa con σ = 0, y la inversión efectiva de M3 (e16) es contable, porque M2 la suma al capital público en pesos.",
      "**Adopción digital de M7.** M2 lee `m7.digital` (adopción de celular, internet y banda ancha) del mismo año, como dice el contrato; la tabla de «Entradas» no la listaba."
+    ],
+    "integracion_banco_9dic": [
+     "Eslava, Haltiwanger, Kugler y Kugler (2013), `eslava-2013-apertura-ptf` (β_τ, M2#6): versión publicada (Review of Economic Dynamics 16(1), Tabla 6): 0,0207 con t = 2,15 (antes 0,033 del documento de trabajo); rango [0,00183; 0,0396] (antes [0,013; 0,052]). El 0,0326 del documento de trabajo queda como nota.",
+     "Acemoglu, García-Jimeno y Robinson (2015), `agjr-2015-capacidad-estatal-red` (β_AG, M2#59): cifras de la versión publicada (American Economic Review 105(8)); el alto pasa de 12,9 a 14,2 (rango [2,9; 14,2]); el central (11,2) y el bajo no cambian.",
+     "Hernández (2013), `hernandez-2013-tot-pib` (β_T, M2#27): 0,0215 (t = 4,08) y 0,0318 con la persistencia (antes 0,0212 y 0,031); central = punto medio, 0,0267 (antes 0,026); rango [0,0108; 0,0636]; peldaño 3 (antes 2) por ser una serie de tiempo solo correlacional (M0.3).",
+     "Knack (2002), `knack-2002-confianza-crecimiento` (c_C, M2#10): central 1/12 = 0,0833 (antes 0,075, promedio con el 0,067 de Zak y Knack); rango [0,0416; 0,167]. El 0,067 queda anotado como no verificado.",
+     "Rincón, Berthel y Gómez (2003), `rincon-2003-elasticidad-recaudo` (η, M2#29): central 0,96 (antes 1,0), sobre el PIB real; rango [0,8; 1,77].",
+     "Rincón, Berthel y Gómez (2003), `rincon-2003-renta-petrolera` (θ_p, M2#31): se rotula el componente que mide (exportaciones de los excedentes financieros de Ecopetrol que pasan al GNC, no toda la renta petrolera) y se anota que el F y el R² del anexo no cuadran; el 1,44 se mantiene.",
+     "Acemoglu, Naidu, Restrepo y Robinson (2019), `acemoglu-2019-democracia-crecimiento` (H_S, M2#9): «25–30 años»; central 25 (antes 30), rango [25; 30].",
+     "Andrian y otros (2024), `andrian-2024-nino-crecimiento` y `andrian-2024-nino-inflacion` (β_N, M2#65; β^π_N, M2#67): el escenario extraordinario es +2,5 °C en el Niño 3.4 (antes 2,25, que es la definición de la CEPAL); −0,9 y +3,3 no cambian. La inflación «del año siguiente» es un supuesto del motor: el estudio da crecimiento e inflación para el mismo año (2024). M1 (O^ext) ya usa 2,5."
     ]
    }
   },
@@ -17994,10 +18015,10 @@
       {
        "simbolo": "κ_ol",
        "bajo": null,
-       "central": 0.349,
+       "central": 0.225,
        "alto": null,
        "unidad": "razón (cien mil barriles diarios por cien km)",
-       "estado": "cálculo propio con Dube y Vargas, Tabla IV A (0,281 / 0,805)"
+       "estado": "cálculo propio con Dube y Vargas (2013), Apéndice en línea, Tabla A.IV (0,150 / 0,668)"
       },
       {
        "simbolo": "δ_k,oro",
@@ -18046,7 +18067,7 @@
      "central": null,
      "alto": 0.25,
      "unidad": "logit por (log del precio × mil ha de café)",
-     "fuente": "Objetivo, con la misma regresión de efectos fijos sobre el panel simulado: Dube y Vargas (2013; cifras del borrador de 2008, marcadas «borrador» hasta cotejar la versión de revista; `f13-dube-vargas-2013-commodities-conflicto`). Con el panel de 1988-2005 (contexto con D6, que parte de 1993; el objetivo es el de 1994-2005), Tabla IV B (con VI): −0,198 (e.e. 0,073) ataques guerrilleros, −0,057 (0,022) paramilitares, −0,285 (0,086) choques y −0,868 (0,364) muertes por municipio-año por (mil ha × log del precio); con un panel de 1994-2005, Tabla II: −0,141 (0,077), −0,048 (0,021), −0,261 (0,070) y −0,918 (0,309); no se mezclan. La columna de muertes cuenta solo si es significativa en la versión de revista (en la Tabla III del borrador, con VI, no lo es). +4 % a +9 % en el municipio cafetero medio con la caída de 0,68 log de 1997-2003. Rango previo por regla: de 0 al doble del mayor valor piloto del modelo de juguete (0,125, con β⁺ = 1)",
+     "fuente": "Objetivo, con la misma regresión de efectos fijos sobre el panel simulado: Dube y Vargas (2013, Review of Economic Studies 80(4), versión publicada; `f13-dube-vargas-2013-commodities-conflicto`). Con el panel de 1988-2005 (978 unidades municipales × 18 años = 17.604 observaciones; contexto con D6, que parte de 1993; el objetivo es el de 1994-2005), Tabla 2 (con VI, con tendencias lineales por región y por municipios con coca en 1994): −0,611 (e.e. 0,249) ataques guerrilleros, −0,160 (0,061) paramilitares, −0,712 (0,246) choques y −1,828 (0,987) muertes por municipio-año por (mil ha × log del precio); la columna de muertes es significativa solo al 10 %. En el municipio cafetero medio, con la caída de 0,68 log de 1997-2003: +18 % de ataques guerrilleros (0,09 más al año), +31 % de paramilitares, +22 % de choques y +14 % de muertes, según el artículo. Banco de efectos: `dube-vargas-2013-cafe-ataques`. Rango previo por regla: de 0 al doble del mayor valor piloto del modelo de juguete (0,125, con β⁺ = 1), calculado con los porcentajes del borrador de 2008 (+4 % a +9 %): por repetir con los de la versión publicada",
      "peldano": 4,
      "rol": "libre · patrón de calibración 18"
     },
@@ -18059,7 +18080,7 @@
      "central": null,
      "alto": 0.84,
      "unidad": "logit por (log del precio × cien mil barriles diarios)",
-     "fuente": "Objetivo: Dube y Vargas, Tabla IV A (panel de 1988-2005, que D6 no reconstruye: se reestima su regresión con el panel observado de 1994-2005 antes de calibrar): producción (cien mil barriles diarios) × log del precio 0,805 (e.e. 0,139) y oleoducto (cientos de km) × log del precio 0,281 (0,113); +13 % (municipio productor medio) y +27 % (con oleoducto) de ataques paramilitares con el alza de 1,37 log de 1998-2005. Con κ_ol fijado con su cociente, el petróleo deja un solo criterio: β_p sigue libre solo si el patrón 18 llega a tres criterios independientes por libre (con la misma regresión sobre los datos observados de 2006-2012); si no, pasa a rango de sensibilidad de 0 a 0,84. Rango previo por regla: hasta el doble del mayor valor piloto (0,418)",
+     "fuente": "Objetivo: Dube y Vargas (2013, versión publicada), Tabla 2 (panel de 1988-2005, que D6 no reconstruye: se reestima su regresión con el panel observado de 1994-2005 antes de calibrar): producción (cien mil barriles diarios) × log del precio 0,726 (e.e. 0,156) sobre los ataques paramilitares; +14 % (municipio productor medio) con el alza de 1,37 log de 1998-2005 (0,08 ataques más en los ocho años, 0,01 al año). El oleoducto (cientos de km) solo está en el Apéndice en línea, Tabla A.IV: 0,668 (0,114) para la producción y 0,150 (0,079; significativo solo al 10 %) para el oleoducto; el texto principal no trae un porcentaje para el oleoducto. Banco de efectos: `dube-vargas-2013-petroleo-paramilitares`. Con κ_ol fijado con su cociente, el petróleo deja un solo criterio: β_p sigue libre solo si el patrón 18 llega a tres criterios independientes por libre (con la misma regresión sobre los datos observados de 2006-2012); si no, pasa a rango de sensibilidad de 0 a 0,84. Rango previo por regla: hasta el doble del mayor valor piloto (0,418), calculado con los porcentajes del borrador de 2008 (+13 % y +27 %): por repetir con el +14 % de la versión publicada",
      "peldano": 4,
      "rol": "libre · patrón de calibración 18 (condicionado: ver la cuenta)"
     },
@@ -18108,10 +18129,10 @@
      "que": "Peso del oleoducto frente a la producción en la exposición petrolera compuesta",
      "neutro": null,
      "bajo": null,
-     "central": 0.349,
+     "central": 0.225,
      "alto": null,
      "unidad": "razón (cien mil barriles diarios por cien km)",
-     "fuente": "Cálculo propio: 0,281 / 0,805 (Dube y Vargas, Tabla IV A); vale con la producción en cien mil barriles diarios y el oleoducto en cientos de km (con km el oleoducto pesaría 100 veces más). Al fijarlo con el cociente de los dos coeficientes que el patrón quiere reproducir, el petróleo deja un solo criterio",
+     "fuente": "Cálculo propio: 0,150 / 0,668 = 0,225 (Dube y Vargas 2013, Apéndice en línea, Tabla A.IV: oleoducto 0,150, e.e. 0,079, significativo solo al 10 %, y producción 0,668, e.e. 0,114, en la regresión que incluye los dos); vale con la producción en cien mil barriles diarios y el oleoducto en cientos de km (con km el oleoducto pesaría 100 veces más). Al fijarlo con el cociente de los dos coeficientes que el patrón quiere reproducir, el petróleo deja un solo criterio",
      "peldano": 2,
      "rol": "parte del patrón 18 (mismo estudio, mismo rol)"
     },
@@ -18527,7 +18548,7 @@
      "central": -0.007,
      "alto": -0.001,
      "unidad": "% de cocaína por % del gasto de EE. UU. (erradicación)",
-     "fuente": "Mejía y Restrepo, Tablas 3 y 6 de la versión CEDE de 2009 (0,007; 0,011 ± 0,008 entre 238 comprobaciones: el bajo es la media más una desviación): la fuente la da por 1 % más de ayuda de EE. UU. (unos 4,6 millones de USD al año); con la cofinanciación fija del estudio (Colombia paga 0,586 de la erradicación), es lo mismo que 1 % más de gasto total. La versión de revista (JEBO 2016) cambia el costo por kilo de 163.000 a 940.000 USD; el alto (−0,001) sale de esa razón de costos (cálculo propio, que supone igual línea base). Peldaño 4 (modelo calibrado, como en T12); la matriz dice 2",
+     "fuente": "Mejía y Restrepo, Documentos CEDE 2008-19 (costo por kilo de 163.000 USD), Tablas 3 y 6: 0,007 % menos de cocaína por 1 % más de la asistencia de EE. UU. (unos 4,6 millones de USD al año) y 0,011 ± 0,008 entre 238 comprobaciones (el ± es una desviación estándar entre comprobaciones, no un intervalo: el bajo es la media más una desviación). Con la cofinanciación fija del estudio (Colombia paga 0,586 de la erradicación), 1 % más de asistencia es lo mismo que 1 % más de gasto total. Aparte, el resumen de la versión de revista (JEBO 2016; solo resumen, el texto de pago no se abrió) da un costo por kilo de 940.000 USD: sus elasticidades no se verificaron y no pueden ser las de CEDE, porque la razón de costos pasa de 44 a 5,4 veces. El alto (−0,001) sale de esa razón de costos de las dos versiones (cálculo propio del motor, que supone igual línea base; no es una cifra del estudio). Peldaño 4 (modelo calibrado, como en T12); la matriz dice 2",
      "peldano": 4,
      "rol": "ancla"
     },
@@ -18540,7 +18561,7 @@
      "central": -0.296,
      "alto": -0.006,
      "unidad": "% de cocaína por % del gasto de EE. UU. (interdicción)",
-     "fuente": "Mejía y Restrepo, Tablas 3 y 6 de la versión CEDE de 2009 (0,296; 0,25 ± 0,17 entre 238 comprobaciones: el bajo es la media más una desviación), por 1 % más de ayuda de EE. UU. (Colombia paga 0,329 de la interdicción). La versión de revista cambia el costo por kilo de 3.700 a 175.000 USD; el alto (−0,006) sale de esa razón de costos (cálculo propio). Peldaño 4 (como en T12); la matriz dice 2",
+     "fuente": "Mejía y Restrepo, Documentos CEDE 2008-19 (costo por kilo de 3.700 USD), Tablas 3 y 6: 0,296 % menos de cocaína por 1 % más de la asistencia de EE. UU. (unos 4,6 millones de USD al año) y 0,25 ± 0,17 entre 238 comprobaciones (el ± es una desviación estándar entre comprobaciones, no un intervalo: el bajo es la media más una desviación); Colombia paga 0,329 de la interdicción, con cofinanciación fija. La misma versión da una ganancia de eficiencia de 14,4 % en el ejercicio base y 11,6 % (d.e. 8,6) entre las comprobaciones; M4 no la usa. Aparte, el resumen de la versión de revista (JEBO 2016; solo resumen) da un costo por kilo de 175.000 USD: sus elasticidades no se verificaron y no pueden ser las de CEDE, porque la razón de costos pasa de 44 a 5,4 veces. El alto (−0,006) sale de esa razón de costos de las dos versiones (cálculo propio del motor; no es una cifra del estudio). Peldaño 4 (como en T12); la matriz dice 2",
      "peldano": 4,
      "rol": "ancla"
     },
@@ -19632,7 +19653,7 @@
    ],
    "como_se_estima": [
     "**Se estima** la cadena oculta (M4.6 a M4.15) por EM con 1993-2012, solo con los observables de inferencia que cubren esa ventana: acciones bélicas y combates del CNMH, reportes de presencia de las bases y, si se consiguen, las anomalías electorales de la MOE de 2010-2012. Las alertas de la Defensoría empiezan en 2017: solo sirven para propagar y validar. Los de prueba (asesinatos selectivos y masacres, homicidios, desplazamiento, predial y formalización, coca) nunca entran a la estimación.",
-    "**Se calibran** los cinco libres, cada uno con su patrón y sus datos hasta 2012 (el corte de M4). Un criterio con fecha posterior al corte es de validación aunque su patrón sea de calibración. Las cifras que vienen de borradores (Dube y Vargas, Dube y Naidu, Prem y otros) llevan la marca «borrador» hasta cotejar la versión de revista.",
+    "**Se calibran** los cinco libres, cada uno con su patrón y sus datos hasta 2012 (el corte de M4). Un criterio con fecha posterior al corte es de validación aunque su patrón sea de calibración. Las cifras que vienen de borradores (Dube y Naidu, Prem y otros) llevan la marca «borrador» hasta cotejar la versión de revista; las de Dube y Vargas ya son las de la versión publicada (9-dic, Tabla 2).",
     "**Se reservan** los patrones 17, 22, 23, 24, 26 y 28, la bóveda de 2013-2024 y la prospectiva de 2027-2028. Los previos de las tasas de registro, de la atribución y de los pesos de las fuentes, y los nulos, se fijan en `patrones.json`, y su huella la guarda un tercero antes de estimar (regla 7). Los arranques y las exposiciones que hoy tocan la bóveda (α_ED, ι, r̄_doc, exENSO) se recalculan con datos hasta 2012 antes de sellar."
    ],
    "calibracion": [
@@ -19643,7 +19664,7 @@
     },
     {
      "patron": "Patrón 18 (β_c, β_p)",
-     "serie": "Dube y Vargas (2013; borrador de 2008, marcado hasta cotejar la versión de revista; `f13-dube-vargas-2013-commodities-conflicto`): Tabla IV (A, petróleo; B, café con VI) con la misma regresión de efectos fijos sobre el panel simulado, que con D6 es el de 1994-2005 (la cadena parte de 1993): el café se compara con la Tabla II (1994-2005) y el petróleo, cuya Tabla IV A es de 1988-2005, con la misma regresión sobre el panel observado de 1994-2005 (por correr con el paquete de Osorio; la Tabla IV queda como contexto). Criterios independientes que se agregan antes de sellar: la misma regresión sobre los datos observados de 2006-2012 (petróleo y café); el de 1988-1993 (ruptura del pacto cafetero de 1989) sale por D6",
+     "serie": "Dube y Vargas (2013; Review of Economic Studies 80(4), versión publicada; `f13-dube-vargas-2013-commodities-conflicto`): Tabla 2 (café y petróleo con VI, panel de 1988-2005 con 17.604 observaciones) con la misma regresión de efectos fijos sobre el panel simulado, que con D6 es el de 1994-2005 (la cadena parte de 1993): café y petróleo se comparan con la Tabla 2 publicada, que es de 1988-2005 y no trae una muestra de 1994-2005 (la Tabla II del borrador de 2008 ya no se usa), con la misma regresión sobre el panel observado de 1994-2005 (por correr con el paquete de Osorio; la Tabla 2 queda como contexto). Criterios independientes que se agregan antes de sellar: la misma regresión sobre los datos observados de 2006-2012 (petróleo y café); el de 1988-1993 (ruptura del pacto cafetero de 1989) sale por D6",
      "periodo": "1993-2012"
     },
     {
@@ -19809,7 +19830,7 @@
     "Estabilidad del campo medio antes de cada contrafactual: se itera desde «todo Estado» y desde «todo armado»; si llegan a equilibrios distintos, la salida se marca «sujeta a histéresis» y se publica el ρ crítico de la corrida. Con los arranques corregidos y W̄ centrado hay dos equilibrios desde ρ⁺ = ρ⁻ = 2 (1,5 con la entrada baja); sin centrar, la entrada baja da dos equilibrios desde 3 y la central lleva la disputa o el dominio armado a 0,94 con 2 (cálculo propio, `recalculo.py`).",
     "Arranques múltiples y nombres de los estados anclados por el orden de las emisiones (presencia E < D < A; combates máximos en D). Se publica cuánto cambian los mapas entre arranques y con otro etiquetado.",
     "Incertidumbre con la matriz de información de Louis (1982) y, para las conclusiones finales, 50 réplicas de bootstrap paramétrico.",
-    "Inferencia indirecta para β_c y β_p: se simula el panel de 1994-2005 (D6), se corre la regresión de efectos fijos de Dube y Vargas sobre lo simulado y se minimiza la distancia a sus coeficientes (Tabla IV), ponderada por sus errores estándar (Nelder-Mead en dos dimensiones; unas 200 evaluaciones × 20 semillas; minutos). Con β⁺ fijo en 1, la escala con que se calibran es la misma con que se usan.",
+    "Inferencia indirecta para β_c y β_p: se simula el panel de 1994-2005 (D6), se corre la regresión de efectos fijos de Dube y Vargas sobre lo simulado y se minimiza la distancia a sus coeficientes (Tabla 2 de la versión publicada), ponderada por sus errores estándar (Nelder-Mead en dos dimensiones; unas 200 evaluaciones × 20 semillas; minutos). Con β⁺ fijo en 1, la escala con que se calibran es la misma con que se usan.",
     "Calibración de ψ_V (con ι), ψ_D y φ_q por mínimos cuadrados contra las series nacionales (búsqueda en una dimensión cada uno; segundos).",
     "Contienda de la coca en forma cerrada, con z dado (M4.22). Prueba de coherencia, no de validación: la respuesta simulada de la cocaína al consumidor a 1 % más de gasto de EE. UU. debe caer en el intervalo de ε_er y ε_in. Con z fijo, el área responde al gasto con elasticidad −(1 − q), de −0,68 a −0,84: si la prueba falla, z pasa a ser la mejor respuesta de los productores de Mejía y Restrepo (2016) al portar su forma exacta.",
     "Lazo coca–control: con la renta potencial en la favorabilidad, el lazo queda abierto en la estimación y en la simulación. La variante con la renta realizada se estima con el área predicha y publica la ganancia del lazo (radio espectral del jacobiano) en cada corrida.",
@@ -19817,7 +19838,7 @@
     "Binomial negativa (Poisson-gamma) para las fuentes de conteo, la violencia y el desplazamiento, que tienen sobredispersión.",
     "Pruebas: puntaje de Brier, AUC, validación cruzada espacial en 5 pliegues, umbral binomial de los reservados (con 6 reservados hacen falta los 6).",
     "Variantes de estructura, todas publicadas: 2 o 5 estados (zonas de Kalyvas), logit anidado frente a plano, sin reemplazo entre armados, contagio por tipo, renta realizada en la favorabilidad, Tullock frente a Hirshleifer en la contienda, cuña aditiva o proporcional.",
-    "Simulación de juguete (scripts `sim_m4.py`, `sim_m4b.py` y `sim_m4c.py` de la especificación, y `recalculo.py` de la corrección, en la carpeta de trabajo): con los arranques corregidos de la cadena de 7 estados (α_ED = −2,76; α_DE = α_DA = −0,48 con α_rep = −3; α_AD = −0,94) la fracción estacionaria en disputa o dominio armado es 0,54, la misma de la cadena de 3 estados con que se hicieron las primeras cuentas (0,27 y 0,64 con los extremos de la entrada); la memoria de la condición inicial cae a 5 % en unos 23 años (|λ₂| = 0,88); +4 % a +9 % de violencia en el municipio cafetero medio piden β_c de 0,035 a 0,125, y +13 % a +27 % en el petrolero piden β_p de 0,11 a 0,42, según la presencia de base (0,54 o 0,19); con la entrada de 0,16 repartida en tres tipos, β_V = ln 2,94 da una razón de entrada de 2,66 por año; para mover ±0,24 log la violencia de la unidad más expuesta el primer año, la favorabilidad neta tiene que moverse de −1,13 a +1,28 logit (de −0,20 a +0,28 en el equilibrio), y por ese canal la violencia no puede subir más de 0,8 log; con θ_L = 3,36, USD 26 millones por productor y n_p ≈ 2,3 la contienda reproduce las dos fotos de Mejía y Restrepo (un chequeo de coherencia, no una prueba: es la misma calibración); duplicar la violencia multiplica el desplazamiento por 1,55.",
+    "Simulación de juguete (scripts `sim_m4.py`, `sim_m4b.py` y `sim_m4c.py` de la especificación, y `recalculo.py` de la corrección, en la carpeta de trabajo): con los arranques corregidos de la cadena de 7 estados (α_ED = −2,76; α_DE = α_DA = −0,48 con α_rep = −3; α_AD = −0,94) la fracción estacionaria en disputa o dominio armado es 0,54, la misma de la cadena de 3 estados con que se hicieron las primeras cuentas (0,27 y 0,64 con los extremos de la entrada); la memoria de la condición inicial cae a 5 % en unos 23 años (|λ₂| = 0,88); con los porcentajes del borrador de 2008, que ya no se usan (hay que repetir la cuenta con los de la versión publicada: +14 % a +31 % en el cafetero y +14 % en el petrolero), +4 % a +9 % de violencia en el municipio cafetero medio piden β_c de 0,035 a 0,125, y +13 % a +27 % en el petrolero piden β_p de 0,11 a 0,42, según la presencia de base (0,54 o 0,19); con la entrada de 0,16 repartida en tres tipos, β_V = ln 2,94 da una razón de entrada de 2,66 por año; para mover ±0,24 log la violencia de la unidad más expuesta el primer año, la favorabilidad neta tiene que moverse de −1,13 a +1,28 logit (de −0,20 a +0,28 en el equilibrio), y por ese canal la violencia no puede subir más de 0,8 log; con θ_L = 3,36, USD 26 millones por productor y n_p ≈ 2,3 la contienda reproduce las dos fotos de Mejía y Restrepo (un chequeo de coherencia, no una prueba: es la misma calibración); duplicar la violencia multiplica el desplazamiento por 1,55.",
     "Red autosimilar (F1): con unos 1.100 municipios, la matriz w(α) tiene 1,2 millones de pares y se calcula exacta una vez por cada α de la malla (7 valores) y se guarda; el EM recorre la malla como un perfil, con ρ± reestimados en cada punto (7 veces el costo del paso M). La variante anidada cuesta O(N · 3) por año. Los pesos se calculan con logaritmos para no desbordar con α grande.",
     "Olas (F3): muestreo por año con la regla de M4.33 (a lo sumo R_max = 50 rondas; en la práctica el número de rondas es el diámetro de la cascada), 100 semillas por juego de parámetros. Es la única parte de M4 que no corre por probabilidades.",
     "Peso aleatorio (A1): un AR(1) por enlace y un factor común por emisor, con el generador de M10.16 (semilla por enlace y año); el costo es de un normal por enlace y año.",
@@ -20210,7 +20231,7 @@
      "hallazgo": "Criterios de borradores (Dube y Vargas, Dube y Naidu, Prem y otros)",
      "lente": "evidencia",
      "gravedad": "media",
-     "que_se_hizo": "Aplicado: marca «borrador»; panel de 1988-2005 con la Tabla IV o de 1994-2005 con la II, sin mezclar; la columna de muertes solo si es significativa en la versión de revista."
+     "que_se_hizo": "Aplicado: marca «borrador»; panel de 1988-2005 con la Tabla IV o de 1994-2005 con la II, sin mezclar; la columna de muertes solo si es significativa en la versión de revista. Actualizado el 9-dic: Dube y Vargas pasó a la versión publicada (Tabla 2, 17.604 observaciones, muertes significativas al 10 %); ya no hay Tabla IV ni Tabla II ni marca «borrador»."
     },
     {
      "hallazgo": "κ_asp deja fuera la versión de trabajo; central sin respaldo",
@@ -20787,6 +20808,11 @@
        "**¿Qué se muestra donde la calidad del índice es baja?** Ejemplo: De unos 1.100 municipios, algunos tienen casi todos sus componentes sin dato en 1993-2000 (la coca municipal parte de 2001) y su clase más probable no pasa de 50 %. Opciones: (a) gris y «sin cifra»; (b) la clase más probable, rayada; (c) el valor con su intervalo ancho. Recomendación: (a): un número, aunque lleve intervalo, tiende a leerse como un hecho; lo rayado ya cubre a los de calidad media con la clase poco clara."
       ]
      }
+    ],
+    "integracion_banco_9dic": [
+     "Dube y Vargas (2013), `dube-vargas-2013-cafe-ataques` (β_c, M4#0): versión publicada (Review of Economic Studies 80(4), Tabla 2): −0,611 (e.e. 0,249) en ataques guerrilleros; paramilitares −0,160, choques −0,712 y muertes −1,828, cada uno con su e.e.; se quita la palabra «borrador».",
+     "Dube y Vargas (2013), `dube-vargas-2013-petroleo-paramilitares` (β_p, M4#1 y κ_ol, M4#5): β_p = 0,726 (e.e. 0,156) y texto «+14 %» (se quita el «+27 %» del oleoducto, que era del borrador); κ_ol = 0,150/0,668 = 0,225 (antes 0,349). La simulación de juguete de las debilidades sigue con los porcentajes del borrador de 2008 y está por repetir. `datos/patrones.json` (patrón 18) conserva las cifras del borrador porque está sellado.",
+     "Mejía y Restrepo (2016), `mejia-restrepo-2016-interdiccion` (ε_er y ε_in, M4#38): se separan las dos versiones. Documentos CEDE 2008-19 (costos por kilo de 3.700 y 163.000 USD): 0,296 y 0,007 % menos de cocaína por 1 % más de asistencia de EE. UU., ganancia de eficiencia de 14,4 % y 11,6 ± 8,6 % (desviación estándar entre 238 comprobaciones). JEBO 2016, solo resumen (175.000 y 940.000 USD por kilo): sin elasticidades verificadas. El alto de cada una es un cálculo propio que mezcla las dos versiones y se rotula así."
     ]
    }
   },
@@ -21317,7 +21343,7 @@
       "gamma_3G",
       "cens"
      ],
-     "cifra": "0,76 relativo a la base (0 a 1,52), peldaño 3",
+     "cifra": "0,44 relativo a la base (−0,15 a 1,03), peldaño 3",
      "solidez": "media",
      "valida_con": [],
      "contraste": [
@@ -21964,12 +21990,12 @@
      "latex": "\\gamma^{\\text{rel}}_{3G}",
      "que": "Voto del bloque de partidos nuevos por unidad de cobertura 3G, relativo a su base",
      "neutro": 0,
-     "bajo": 0,
-     "central": 0.76,
-     "alto": 1.52,
-     "tipo_rango": "[0, 2c]: peldaño 3 sin intervalo del estudio",
+     "bajo": -0.146,
+     "central": 0.442,
+     "alto": 1.03,
+     "tipo_rango": "IC del estudio (±1,96 e.e. de la columna 4) con κ = 2 por lugar, dividido por la media de 0,260: rango del banco de efectos",
      "unidad": "fracción de la base del bloque por unidad de cobertura (0 a 1)",
-     "fuente": "`guriev-melnikov-zhuravskaya-3g`, Tabla IX (versión de oct-2020): 8,6 + 6,7 = 15,3 puntos de voto populista por unidad de cobertura sobre medias de 13,6 % + 6,5 % = 20,1 % (0,153/0,201). Mide voto populista en Europa: que «partidos nuevos» se comporten como populistas es un supuesto de puente; los populistas no clasificados dan −3,8 (no significativo). Variante: efecto absoluto de 0,153 (0 a 0,306) por unidad de cobertura",
+     "fuente": "`guriev-melnikov-zhuravskaya-3g`, Tabla IX (versión de oct-2020), columna 4 «todos los populistas»: 0,115 (e.e. 0,039) de voto por unidad de cobertura sobre una media de 0,260; relativo a la base, 0,115/0,260 = 0,442. El artículo dice que los resultados no dependen de la clasificación (derecha 0,086, izquierda 0,067, otros −0,038, no significativo). Mide voto populista en Europa: que «partidos nuevos» se comporten como populistas es un supuesto de puente. Variante: efecto absoluto de 0,115 (rango del banco de −0,038 a 0,268) por unidad de cobertura. Hasta el 8-dic: 8,6 + 6,7 = 15,3 puntos sobre 20,1 % (0,76), sin los populistas no clasificados",
      "peldano": 3,
      "rol": "ancla (transferencia entre países)"
     },
@@ -22568,12 +22594,12 @@
      "latex": "\\psi",
      "que": "Penetración digital relativa y protesta entre departamentos",
      "neutro": 0,
-     "bajo": 0,
-     "central": 0.46,
-     "alto": 0.92,
-     "tipo_rango": "[0, 2c]: peldaño 3 sin intervalo del estudio",
-     "unidad": "elasticidad",
-     "fuente": "`enikolopov-2020-vk-protesta` (resumen): +10 % de penetración da +4,6 % en la probabilidad de que haya una protesta en una ciudad rusa (2011); M5 la usa para el número de luchas de un departamento, un supuesto de transferencia (la elasticidad del número de manifestantes es 1,9). Solo reparte entre departamentos: su media nacional es 0. T07 P11 usaba de 0,23 a 0,92",
+     "bajo": -0.106,
+     "central": 0.466,
+     "alto": 3.07,
+     "tipo_rango": "IC 95 % del estudio con κ = 2 por lugar (Rusia): rango del banco de efectos",
+     "unidad": "semielasticidad (probabilidad por unidad de log de usuarios)",
+     "fuente": "`enikolopov-2020-vk-protesta`: Enikolopov, Makarin y Petrova (2020), Econometrica 88(4): 1479-1514, Tabla II, panel A, columna 1: 0,466 (e.e. 0,189; IC 95 % robusto de 0,18 a 1,77). Es una semielasticidad: +10 % de usuarios de VK da +4,6 puntos porcentuales (no +4,6 %) en la probabilidad de que haya una protesta en una ciudad rusa (2011; media de 0,134); M5 la usa para el número de luchas de un departamento, un supuesto de transferencia que no tiene la misma unidad (la elasticidad del número de manifestantes es 1,9). Solo reparte entre departamentos: su media nacional es 0. Rango del banco con κ = 2 por lugar (Rusia): [−0,106; 3,07]. El corrigendum de 2023 (Tabla VIII) da 0,430 (e.e. 0,167); anotado, sin usar. T07 P11 usaba de 0,23 a 0,92",
      "peldano": 3,
      "rol": "ancla (supuesto de transferencia)"
     },
@@ -23623,7 +23649,7 @@
     "Cortes con pocos fallos y sin sentido del fallo: la base abierta de la Corte no dice si una norma cayó (salvo los decretos de 2020); los conteos por tipo van de 2 a 13 casos, sus intervalos son anchos y la clasificación de las emergencias es una regla escrita aquí.",
     "Protesta nacional y con dos paros en la ventana: lo público del CINEP son tableros por quinquenio y la serie anual llega a 2016; la persistencia es la del agregado y está sesgada por la tendencia (0,82 sin ella frente a 0,61 con ella); el paro de 1977 no tiene sorpresa de luchas alta (residuo −0,10) y 2007, el año de mayor sorpresa (+0,57), no tuvo paro: el modelo solo ve 1977 si el agravio de 1976-1977 es alto. La versión departamental no se calibra sin microdatos. Alternativa: un proceso de Hawkes si llegan los microdatos.",
     "Lazo que puede ser biestable: con persistencia alta, agravio con mucho peso y un costo grande del paro en la aprobación, el lazo aprobación-agravio-paro tiene dos equilibrios (calma y estallido); esas combinaciones salen del ensamble y se publican aparte.",
-    "Lo digital fuera de soporte: la elasticidad de Enikolopov es de un corte transversal de ciudades rusas y mide la probabilidad de que haya protesta: solo reparte entre departamentos; en el tiempo, lo digital solo amplifica el agravio, con magnitud sin evidencia.",
+    "Lo digital fuera de soporte: la semielasticidad de Enikolopov es de un corte transversal de ciudades rusas y mide la probabilidad de que haya protesta: solo reparte entre departamentos; en el tiempo, lo digital solo amplifica el agravio, con magnitud sin evidencia.",
     "Choques casi sin cifra colombiana: el voto por cobertura 3G es de Europa; la protesta por redes, de Rusia; el efecto de agrupación, la migración en el voto, el respaldo externo y el costo de señal de la descertificación no tienen magnitud. La COVID (2020) y la migración (desde 2015) caen en la bóveda: sus canales no se pueden calibrar con Colombia.",
     "Escándalos y sesgo de detección: solo entran los que tienen fallo o informe oficial; lo que no llegó a juicio no entra, y eso favorece a quien no fue investigado. Se publica la sensibilidad a esa lista, que se fija por regla en `patrones.json` y se anonimiza por rol y periodo.",
     "Paso anual: la luna de miel dura menos de un año, el efecto de agrupación meses y un paro días o semanas: el año los aplana. La prueba del paso trimestral lo mide.",
@@ -23758,7 +23784,7 @@
      "hallazgo": "Efecto absoluto del 3G sobre un bloque de otra base; $\\Delta c$ y censura sin definir",
      "lente": "matemática",
      "gravedad": "media",
-     "que_se_hizo": "Aplicado: semielasticidad relativa de 0,76 (0 a 1,52) sobre la base del bloque, con el absoluto como variante; $\\Delta c$ entre elecciones; censura como entrada; transferencia entre países marcada."
+     "que_se_hizo": "Aplicado: semielasticidad relativa de 0,76 (0 a 1,52; el 9-dic pasa a 0,44, de −0,15 a 1,03, con la columna 4 de la Tabla IX) sobre la base del bloque, con el absoluto como variante; $\\Delta c$ entre elecciones; censura como entrada; transferencia entre países marcada."
     },
     {
      "hallazgo": "El intervalo del efecto sanitario es menor que el salto que se valida; el paso anual",
@@ -24358,6 +24384,10 @@
     ],
     "revision_9dic": [
      "Respuesta 20 de Edwin: M5.17 suma la puerta de la oposición (e_opo, sin evidencia, de 0 a 0,33) hacia el partido o coalición con más curules que no gobierna."
+    ],
+    "integracion_banco_9dic": [
+     "Enikolopov, Makarin y Petrova (2020), `enikolopov-2020-vk-protesta` (ψ, M5#59): es una semielasticidad de la probabilidad de protesta (+10 % de usuarios = +4,6 puntos porcentuales), no una elasticidad; central 0,466 (antes 0,46) y rango [−0,106; 3,07] (el IC del estudio, 0,18 a 1,77, con κ = 2 por lugar; antes [0; 0,92] por [0, 2c]). El corrigendum de 2023 da 0,430 (e.e. 0,167) y queda anotado. El ancho de χ (0 a 0,46) sale de este valor redondeado y no se tocó.",
+     "Guriev, Melnikov y Zhuravskaya (2021), `guriev-2021-3g-voto-populista` (γ_3G, M5#18), opción (a): columna 4, todos los populistas, 0,115 (e.e. 0,039) sobre una media de 0,260, es decir 0,442 relativo a la base, con rango [−0,146; 1,03] (antes 0,76 con [0; 1,52], de sumar derecha e izquierda sin los no clasificados). La variante absoluta pasa de 0,153 a 0,115."
     ]
    }
   },
@@ -40135,7 +40165,7 @@
        "fuente": "CHOQUES-MOTOR §3.3; M5",
        "peldano": 5,
        "rol": "exploración (dueño: M5)",
-       "valor": "son de M5 y de CHOQUES-MOTOR §3.3: con dos retiros no hay estimación; el digital tiene un ancho de otro país (+4,6 % de probabilidad de protesta por +10 % de penetración de redes, Rusia) y el resto queda en exploración"
+       "valor": "son de M5 y de CHOQUES-MOTOR §3.3: con dos retiros no hay estimación; el digital tiene un ancho de otro país (+4,6 puntos porcentuales de probabilidad de protesta por +10 % de penetración de redes, Rusia) y el resto queda en exploración"
       }
      ],
      "solidez": "media en sociedad, política, opinión, religión, economía y alianzas; baja en el resto",
@@ -40255,7 +40285,7 @@
      ],
      "termino_latex": "\\hat f_{\\text{ENSO}}=f\\!\\left(\\text{ONI}^{\\text{obs}}\\right)-f\\!\\left(\\text{ONI}\\equiv0\\right),\\qquad \\hat f_{\\text{des}}=f\\!\\left(\\text{daño}^{\\text{obs}}\\right)-f\\!\\left(\\text{daño}\\equiv0\\right)",
      "que_le_llega": "El Niño y La Niña (fase e intensidad), y los sismos, avalanchas e inundaciones con su daño.",
-     "en_palabras": "ENSO y desastres son dos grupos exógenos de la separación: el contrafactual es un clima neutral todos los años y ningún desastre. Los extremos raros (El Niño de más de +2,25 °C, desastre con 1.000 o más muertos) van como pruebas de estrés, no como promedio; los sismos de magnitud 7 o más (cinco en 57 años) no son raros con el umbral central y M1 los genera como proceso.",
+     "en_palabras": "ENSO y desastres son dos grupos exógenos de la separación: el contrafactual es un clima neutral todos los años y ningún desastre. Los extremos raros (El Niño de +2,5 °C o más, desastre con 1.000 o más muertos) van como pruebas de estrés, no como promedio (el +2,5 °C es el escenario extraordinario de Andrian y otros, el que usa M1; la CEPAL define «extremo» como +2,25 °C); los sismos de magnitud 7 o más (cinco en 57 años) no son raros con el umbral central y M1 los genera como proceso.",
      "canal": "Crecimiento, inflación de alimentos y capital destruido (M2); reconstrucción y gasto (M2 y M3); ventana institucional (M3); eventos por fase de ENSO (M4).",
      "clase": "exógeno",
      "rezago": "Crecimiento en el año del pico; alimentos de 5 a 9 meses después; PIB por habitante hasta 5 años (panel global); reconstrucción en 1 a 3 años (FOREC: 2,5).",
@@ -40266,7 +40296,7 @@
        "central": -0.5,
        "alto": null,
        "unidad": "puntos porcentuales de crecimiento; el estudio no trae intervalo: lo pone M0 por regla",
-       "fuente": "andrian-2024-bid-el-nino-andes vía CEPAL (2026), Cuadro 2 (natural.economia). El original no se ha leído (el catálogo lo marca pendiente) ni se conocen sus umbrales de intensidad. M0 lo combina por metaanálisis con Andrian y Martin (−0,76)",
+       "fuente": "andrian-2024-bid-el-nino-andes vía CEPAL (2026), Cuadro 2 (natural.economia). El original lo leyó el banco de efectos el 9-dic (p. 18 del PDF y Gráfico 6): el escenario moderado es de +1,25 °C en el Niño 3.4 (nota 20, p. 16) y la cifra es una proyección condicional a él. M0 lo combina por metaanálisis con Andrian y Martin (−0,76)",
        "peldano": 2,
        "rol": "ancla provisional (la fija M0)"
       },
@@ -40276,17 +40306,17 @@
        "central": -0.6,
        "alto": null,
        "unidad": "puntos porcentuales de crecimiento (sin intervalo del estudio)",
-       "fuente": "andrian-2024-bid-el-nino-andes vía CEPAL (2026), Cuadro 2; original sin leer",
+       "fuente": "andrian-2024-bid-el-nino-andes (cifra verificada en el original por el banco de efectos el 9-dic: p. 18 del PDF y Gráfico 6; escenarios de nota 20, p. 16: 1,25, 1,7 y 2,5 °C); antes, vía CEPAL (2026), Cuadro 2",
        "peldano": 2,
        "rol": "ancla provisional (la fija M0)"
       },
       {
-       "nombre": "Δ del crecimiento con El Niño extremo (+2,25 °C en Niño 3.4)",
+       "nombre": "Δ del crecimiento con El Niño extremo (+2,5 °C en Niño 3.4)",
        "bajo": null,
        "central": -0.9,
        "alto": null,
        "unidad": "puntos porcentuales de crecimiento (sin intervalo del estudio; el pico de 2026, +2,73 °C, supera lo que vio el estudio)",
-       "fuente": "andrian-2024-bid-el-nino-andes vía CEPAL (2026), Cuadro 2; original sin leer",
+       "fuente": "andrian-2024-bid-el-nino-andes (cifra verificada en el original por el banco de efectos el 9-dic: p. 18 del PDF y Gráfico 6; escenarios de nota 20, p. 16: 1,25, 1,7 y 2,5 °C); antes, vía CEPAL (2026), Cuadro 2",
        "peldano": 2,
        "rol": "ancla provisional (la fija M0)"
       },
@@ -40312,11 +40342,11 @@
        "valor": "0,38; 0,27; 0,35 frente a frecuencias observadas de 0,39; 0,27; 0,34"
       },
       {
-       "nombre": "El Niño extremo (pico ≥ +2,25 °C)",
-       "bajo": 0.011,
-       "central": 0.053,
-       "alto": 0.154,
-       "unidad": "por año (IC 95 %; 3 casos en 57 años: 1997-98, 2015-16 y 2026)",
+       "nombre": "El Niño extremo (pico ≥ +2,5 °C)",
+       "bajo": 0.004,
+       "central": 0.035,
+       "alto": 0.127,
+       "unidad": "por año (IC 95 %; 2 casos en 57 años: 2015-16 y 2026; con el corte de 2,25 de la CEPAL eran 3, con 1997-98, y 0,053, de 0,011 a 0,154)",
        "fuente": "CHOQUES-MOTOR §4.3",
        "peldano": 1,
        "rol": "estimado"
@@ -42175,7 +42205,7 @@
    "preguntas_para_edwin": [
     {
      "pregunta": "¿Los choques externos de M1 (precios, clima, pandemia, migración, ayuda) también llevan el peso aleatorio de A1, o solo la conducta de los motores?",
-     "ejemplo": "Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,026 por cada log de términos de intercambio, con rango de 0 a 0,062 (Hernández 2013, vía M0). Una caída de 20 % (ln 0,8 = −0,223) resta 0,58 % del PIB. Con peso aleatorio de $\\sigma=0{,}3$, el mismo choque restaría de 0,34 % a 0,91 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es justamente lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.",
+     "ejemplo": "Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,0267 por cada log de términos de intercambio, con rango de 0,0108 a 0,0636 (Hernández 2013, vía M0). Una caída de 20 % (ln 0,8 = −0,223) resta 0,60 % del PIB. Con peso aleatorio de $\\sigma=0{,}3$, el mismo choque restaría de 0,35 % a 0,93 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es justamente lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.",
      "opciones": [
       "(a) No por ahora: las 11 flechas de M1 pasan con σ = 0 y su variación entre episodios queda en el ancho del banco (M0.5 y M0.6). A1 corre solo en las 40 aristas de conducta.",
       "(b) Sí, desde ya: el banco entrega el intervalo de la media (no el de predicción) y σ sale de la heterogeneidad entre episodios (M0.22), en las 11 flechas de M1.",
@@ -43671,7 +43701,7 @@
     "preguntas_detalle": [
      {
       "pregunta": "¿Los choques externos de M1 (precios, clima, pandemia, migración, ayuda) también llevan el peso aleatorio de A1, o solo la conducta de los motores?",
-      "ejemplo": "Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,026 por cada log de términos de intercambio, con rango de 0 a 0,062 (Hernández 2013, vía M0). Una caída de 20 % (ln 0,8 = −0,223) resta 0,58 % del PIB. Con peso aleatorio de $\\sigma=0{,}3$, el mismo choque restaría de 0,34 % a 0,91 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es justamente lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.",
+      "ejemplo": "Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,0267 por cada log de términos de intercambio, con rango de 0,0108 a 0,0636 (Hernández 2013, vía M0). Una caída de 20 % (ln 0,8 = −0,223) resta 0,60 % del PIB. Con peso aleatorio de $\\sigma=0{,}3$, el mismo choque restaría de 0,35 % a 0,93 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es justamente lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.",
       "opciones": [
        "(a) No por ahora: las 11 flechas de M1 pasan con σ = 0 y su variación entre episodios queda en el ancho del banco (M0.5 y M0.6). A1 corre solo en las 40 aristas de conducta.",
        "(b) Sí, desde ya: el banco entrega el intervalo de la media (no el de predicción) y σ sale de la heterogeneidad entre episodios (M0.22), en las 11 flechas de M1.",
@@ -43684,6 +43714,10 @@
      "**Conteo de aristas tras la integración.** Con las 14 de M11 son 106 aristas: 45 de conducta y 61 contables (82 de 401 pares arista-variable llevan A1). La tabla de la sección H cubre las 92 del 5-dic; las 14 de M11 están clasificadas en `datos/acople_aleatorio.json` con el mismo criterio.",
      "**Zoom.** Hacia M9, σ = 0 en todas las respuestas y en la compuerta 4; A1 corre solo en el mapa de exploración, en los seis enlaces de `zoom_exploracion` (regla de la integración).",
      "Respuesta 18 de Edwin (9-dic): los choques externos de M1 también llevan A1. Diez flechas de M1 pasan a conducta: el estado de cada choque (precios, tasas, términos de intercambio, clima, desastres, pandemia, migración, ayuda, certificación, tecnología, drones, eventos) llega con el peso aleatorio al término de respuesta del receptor. Siguen con σ = 0 lo que el receptor suma como plata, población o regla (reglas, calendario, contexto, producción, remesas, desembolsos y la ayuda que M3 contabiliza), lo que va al zoom y las lecturas de M10. Para no contar dos veces la dispersión, en esos enlaces el banco entrega el intervalo de la media del efecto (M0.22) y la variación año a año la pone ω; σ sigue en exploración hasta tener 10 episodios por clase. Cuentas nuevas: 55 aristas de conducta y 51 contables; 161 de 401 pares (arista, variable) llevan A1."
+    ],
+    "integracion_banco_9dic": [
+     "Hernández (2013), `hernandez-2013-tot-pib`: el ejemplo del efecto de los términos de intercambio (A1) usa ahora 0,0267 por log de TOT, con rango de 0,0108 a 0,0636 (antes 0,026 y [0; 0,062]); una caída de 20 % resta 0,60 % del PIB (antes 0,58 %) y con σ = 0,3, de 0,35 % a 0,93 % (antes 0,34 % a 0,91 %).",
+     "Andrian y otros (2024): las pruebas de estrés de este motor pasan a +2,5 °C, el escenario extraordinario que usa M1: El Niño extremo de +2,5 °C (−0,9 puntos) y tasa del pico ≥ +2,5 °C de 0,035 (0,004 a 0,127) con 2 casos en 57 años (2015-16 y 2026), igual que M1 y que `docs/CHOQUES-MOTOR.md` §4.3; con el corte de 2,25 de la CEPAL eran 3 casos (con 1997-98) y 0,053 (0,011 a 0,154). Las tres cifras de Andrian citan ahora el original, que el banco de efectos verificó el 9-dic. (Segunda vuelta del 9-dic.)"
     ]
    },
    "actualizado": "2026-12-08"
@@ -43912,10 +43946,10 @@
      "id": "M11.7",
      "nombre": "Crédito al sector privado sobre el PIB",
      "latex": "\\begin{aligned}\\Delta\\ell_t&=-\\kappa_\\ell\\left(\\ell_{t-1}-\\ell^*_{t-1}\\right)+\\varphi_0\\,\\Delta e^{ext}_t+\\varphi_1\\,\\Delta e^{ext}_{t-1}-\\varphi_2\\,\\Delta\\rho^{rep}_t-\\varphi_3\\,\\Delta\\rho^{rep}_{t-1}-\\psi_K\\,\\ell_{t-1}\\,\\Xi_{t-1}+\\beta_a\\,\\Delta a_t+w^\\ell_t\\\\ \\ell^*_t&=\\ell_0+a_1\\,e^{ext}_t-a_2\\,\\rho^{rep}_t,\\qquad \\Xi_{t-1}=\\sum_i\\frac{A_{i,t-1}}{\\sum_jA_{j,t-1}}\\,\\frac{\\left(\\kappa^{tgt}_{i,t}-\\kappa_{i,t-1}\\right)^+}{\\kappa^{tgt}_{i,t}}\\end{aligned}",
-     "explicacion": "Es la corrección de errores estimada por Villar, Salamanca y Murcia (2005, ecuaciones 3 y 4, 29 observaciones de 1974 a 2003): a largo plazo el crédito en pesos sobre el PIB sube 0,35 por cada punto de endeudamiento externo privado y baja 2,27 por cada punto de cuña de represión; a corto plazo corrige 0,23 de su desvío por año, responde al rezago del endeudamiento externo (0,64) y a la cuña (−0,82 en el año y −0,23 con rezago; los coeficientes de $\\Delta e^{ext}_t$, 0,06, y de $\\Delta\\rho^{rep}_{t-1}$ no son significativos). Los estadísticos t publicados son 1,88 y −2,09 (largo plazo) y −1,82, 0,18, 2,18, −2,52 y −0,72 (corto plazo): son anclas con el rango ×0,5 y ×2 de la regla de M0, no estimaciones identificadas. Como el estudio es de 1974-2003, su muestra incluye la crisis: por la regla de un estudio, un rol, el crédito sobre el PIB de 1974-2003 no es patrón de M11 y la validación de esta ecuación es 2004-2026. Dos términos agregan lo que la ecuación no trae y se declaran sin evidencia: la restricción de capital $\\psi_K\\,\\ell\\,\\Xi$ (si el patrimonio queda por debajo del objetivo $\\kappa^{tgt}$, una fracción $\\psi_K$ del faltante se cierra encogiendo el activo y no recapitalizando: entre 0 y 1, cota contable; es el canal por el que una crisis bancaria se vuelve restricción de crédito, y Gómez-González y Kiefer reportan que tras la crisis las entidades prestaron menos y acumularon más títulos para sostener su capital) y la bancarización $\\beta_a\\Delta a$ (techo: crédito por adulto bancarizado igual al promedio). El crédito sobre el PIB del sistema bajó de 35,5 % en 1997 a 22,3 % en 2003 (a PPA): es la caída que esta ecuación debe reproducir sin que ninguna cuña lleve más de la mitad (prueba de estructura).",
+     "explicacion": "Es la corrección de errores estimada por Villar, Salamanca y Murcia (2005, ecuaciones 3 y 4; anexo C: la corrección de errores va de 1976 a 2003, con 28 observaciones, y la etapa de niveles de 1974 a 2003, con 30): a largo plazo el crédito en pesos sobre el PIB sube 0,35 por cada punto de endeudamiento externo privado y baja 2,27 por cada punto de cuña de represión; a corto plazo corrige 0,23 de su desvío por año, responde al rezago del endeudamiento externo (0,64) y a la cuña (−0,82 en el año y −0,23 con rezago; los coeficientes de $\\Delta e^{ext}_t$, 0,06, y de $\\Delta\\rho^{rep}_{t-1}$ no son significativos). Los estadísticos t publicados son 1,88 y −2,09 (largo plazo) y −1,82, 0,18, 2,18, −2,52 y −0,72 (corto plazo): son anclas de peldaño 3 (serie de tiempo solo correlacional, M0.3) con el rango ×0,5 y ×2 de la regla de M0, no estimaciones identificadas. Como el estudio es de 1974-2003, su muestra incluye la crisis: por la regla de un estudio, un rol, el crédito sobre el PIB de 1974-2003 no es patrón de M11 y la validación de esta ecuación es 2004-2026. Dos términos agregan lo que la ecuación no trae y se declaran sin evidencia: la restricción de capital $\\psi_K\\,\\ell\\,\\Xi$ (si el patrimonio queda por debajo del objetivo $\\kappa^{tgt}$, una fracción $\\psi_K$ del faltante se cierra encogiendo el activo y no recapitalizando: entre 0 y 1, cota contable; es el canal por el que una crisis bancaria se vuelve restricción de crédito, y Gómez-González y Kiefer reportan que tras la crisis las entidades prestaron menos y acumularon más títulos para sostener su capital) y la bancarización $\\beta_a\\Delta a$ (techo: crédito por adulto bancarizado igual al promedio). El crédito sobre el PIB del sistema bajó de 35,5 % en 1997 a 22,3 % en 2003 (a PPA): es la caída que esta ecuación debe reproducir sin que ninguna cuña lleve más de la mitad (prueba de estructura).",
      "tipo": "dinámica",
-     "peldano": 2,
-     "peldano_terminos": "2: los seis coeficientes de Villar y otros; 5: ψ_K y β_a (con cota contable)"
+     "peldano": 3,
+     "peldano_terminos": "3: los ocho coeficientes de Villar y otros, serie de tiempo solo correlacional (M0.3); 5: ψ_K y β_a (con cota contable)"
     },
     {
      "id": "M11.8",
@@ -44703,8 +44737,8 @@
      "central": 0.23,
      "alto": 0.46,
      "unidad": "fracción por año",
-     "fuente": "Villar, Salamanca y Murcia (2005), ecuación 4: −0,23 (t = −1,82; 29 observaciones de 1974-2003; Engle y Yoo); ×0,5 y ×2 (`villar-salamanca-murcia-2005-credito-represion`)",
-     "peldano": 2,
+     "fuente": "Villar, Salamanca y Murcia (2005), ecuación 4 (anexo C: MCE 1976-2003, 28 observaciones; t corregido de Engle y Yoo): −0,23 (t = −1,82); ×0,5 y ×2 (`villar-salamanca-murcia-2005-credito-represion`)",
+     "peldano": 3,
      "rol": "ancla"
     },
     {
@@ -44717,7 +44751,7 @@
      "alto": 0.6,
      "unidad": "fracción del PIB (PPA)",
      "fuente": "Villar, Salamanca y Murcia (2005), ecuación 3: 0,3 (t = 10,0); ×0,5 y ×2",
-     "peldano": 2,
+     "peldano": 3,
      "rol": "ancla"
     },
     {
@@ -44730,7 +44764,7 @@
      "alto": 0.7,
      "unidad": "adimensional",
      "fuente": "Ecuación 3: 0,35 (t = 1,88); ×0,5 y ×2",
-     "peldano": 2,
+     "peldano": 3,
      "rol": "ancla"
     },
     {
@@ -44743,7 +44777,7 @@
      "alto": 4.54,
      "unidad": "adimensional",
      "fuente": "Ecuación 3: −2,27 (t = −2,09); ×0,5 y ×2",
-     "peldano": 2,
+     "peldano": 3,
      "rol": "ancla"
     },
     {
@@ -44756,7 +44790,7 @@
      "alto": 0.12,
      "unidad": "adimensional",
      "fuente": "Ecuación 4: 0,06 (t = 0,18, no significativo); de 0 a ×2",
-     "peldano": 2,
+     "peldano": 3,
      "rol": "ancla"
     },
     {
@@ -44769,7 +44803,7 @@
      "alto": 1.28,
      "unidad": "adimensional",
      "fuente": "Ecuación 4: 0,64 (t = 2,18); ×0,5 y ×2",
-     "peldano": 2,
+     "peldano": 3,
      "rol": "ancla"
     },
     {
@@ -44782,7 +44816,7 @@
      "alto": 1.64,
      "unidad": "adimensional",
      "fuente": "Ecuación 4: −0,82 (t = −2,52); ×0,5 y ×2",
-     "peldano": 2,
+     "peldano": 3,
      "rol": "ancla"
     },
     {
@@ -44795,7 +44829,7 @@
      "alto": 0.46,
      "unidad": "adimensional",
      "fuente": "Ecuación 4: −0,23 (t = −0,72, no significativo); de 0 a ×2",
-     "peldano": 2,
+     "peldano": 3,
      "rol": "ancla"
     },
     {
@@ -46201,6 +46235,9 @@
     ],
     "revision_9dic": [
      "Respuesta 12 de Edwin (9-dic): ambas. El contrafactual de 1999 se corre en dos variantes: (a) solo la regla, el UPAC atado al IPC desde 1994 (palanca de M11.5); (b) además, sin la decisión de la Corte de 1999 sobre el sistema (el evento de los deudores y la sentencia se apaga en M1 y lo semiendógeno sigue M1.28). Ojo: la inexequibilidad del atado a la DTF es de la C-383 (27-may-1999) y las fuentes no coinciden en lo que declaró la C-700; la variante (b) se fecha con la sentencia que resulte al verificar. Respuesta 1: no se piden los balances por entidad: F1 y F3 de M11 quedan en exploración. Respuesta 10: va primero la cifra neta de FOGAFIN."
+    ],
+    "integracion_banco_9dic": [
+     "Villar, Salamanca y Murcia (2005), `villar-2005-corto-plazo-kappa` (κ_ℓ, M11#22): el −0,23 (t = −1,82) es de la ecuación 4, estimada en el anexo C con una corrección de errores de 1976-2003 (28 observaciones; t corregido de Engle y Yoo); las «29 observaciones de 1974-2003» eran del cuadro 4 del artículo (MCO en primeras diferencias). Cifra y rango (×0,5 y ×2) no cambian. Peldaño: los ocho coeficientes de Villar de M11.7 (κ_ℓ, ℓ_0, a_1, a_2 y φ_0 a φ_3) pasan a peldaño 3 el 9-dic, igual que los tres del banco de efectos (κ_ℓ, φ_1 y a_2; serie de tiempo solo correlacional, M0.3): los otros cinco salen de las mismas ecuaciones, del mismo estudio y del mismo diseño, y el banco de efectos no los trae (recoge tres de los ocho). El rango de M11 (×0,5 y ×2, de criterio) no cambia; el del banco para κ_ℓ, a_2 y φ_1 (±1,96 errores estándar implícitos del t publicado, con κ = 2) es más ancho y para κ_ℓ cruza el cero, que una velocidad de corrección no puede tener."
     ]
    }
   }
@@ -58313,6 +58350,141 @@
    "motor": "M11",
    "donde": "patrón 34 (R): costo de la crisis de 1982-1986",
    "periodo": "1982-1986"
+  },
+  {
+   "estudio": "blattman-green-ortega-tobon-2021-place-based-interventions",
+   "nombre": "Blattman, Green, Ortega y Tobón (2021), Place-Based Interventions at Scale: The Direct and Spillover Effects of Policing and City Services on Crime, Journal of the European Economic Association 19(4): 2022-2051 (NBER w23941; SSRN 3050823); texto abierto: BFI Working Paper 2019-40 (enero de 2019)",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M10",
+   "donde": "medida MED-34b (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "cerda-et-al-2012-reducing-violence-medellin",
+   "nombre": "Cerdá, Morenoff, Hansen, Tessari Hicks, Duque, Restrepo y Díez-Roux (2012), Reducing violence by transforming neighborhoods: a natural experiment in Medellín, Colombia, American Journal of Epidemiology 175(10): 1045-1053, doi:10.1093/aje/kwr428",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M10",
+   "donde": "medida MED-34a (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "fergusson-harker-molina-yamin-2023-ghost-students",
+   "nombre": "Fergusson, Harker, Molina y Yamín (2023), Political Incentives and Corruption: Evidence from Ghost Students, documento de trabajo (Documento CEDE 2023-10, Universidad de los Andes; copia en el sitio del Departamento de Economía del MIT, 67 págs.)",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M10",
+   "donde": "medida MED-13/14 (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "f14-londono-velez-rodriguez-sanchez-2020-ser-pilo-paga",
+   "nombre": "Upstream and Downstream Impacts of College Merit-Based Financial Aid for Low-Income Students: Ser Pilo Paga",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M10",
+   "donde": "medida MED-27 (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "f14-miller-pinto-vera-hernandez-2013-regimen-subsidiado-de-salud",
+   "nombre": "Risk Protection, Service Use, and Health Outcomes under Colombia's Health Insurance Program for the Poor",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M10",
+   "donde": "medida MED-24a (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "f13-prem-purroy-vargas-minas-desminado",
+   "nombre": "Landmines: the Local Effects of Demining",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M10",
+   "donde": "medida MED-30 (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "f13-prem-saavedra-vargas-deforestacion-paz",
+   "nombre": "End-of-conflict deforestation: Evidence from Colombia's peace agreement",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M10",
+   "donde": "medida MED-29 (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "rodrik-subramanian-trebbi-2004-institutions-rule",
+   "nombre": "Rodrik, Subramanian y Trebbi (2004), Institutions Rule: The Primacy of Institutions over Geography and Integration in Economic Development, Journal of Economic Growth 9(2): 131-165 (versión consultada: NBER Working Paper 9305, octubre de 2002)",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M10",
+   "donde": "medida MED-33 (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "bernal-ramirez-arias-2017-de-cero-a-siempre",
+   "nombre": "Bernal, Ramírez y Arias (2017), Impactos de la estrategia «De Cero a Siempre» sobre el desarrollo integral de los niños y niñas en primera infancia, Universidad de los Andes e ICBF, 13 de diciembre de 2017",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M10",
+   "donde": "medida MED-25 (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "hernandez-romero-vera-cossio-hoffmann-pecha-2024-bid-cuentas-digitales",
+   "nombre": "Hernández Romero, Vera-Cossio, Hoffmann y Pecha (2024): cuentas de ahorro digitales tras el pago por cuenta (BID)",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M11",
+   "donde": "parámetro β_dig (M11#75) (el banco de efectos lo trae sin fila en la procedencia; se agrega el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "acemoglu-naidu-restrepo-robinson-2019-democracy-growth",
+   "nombre": "Acemoglu, Naidu, Restrepo y Robinson (2019), Democracy Does Cause Growth, Journal of Political Economy 127(1): 47-100",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M2",
+   "donde": "parámetro H_S (M2#9) (ancla; el banco de efectos lo trae sin fila en la procedencia; se agrega el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "cardenas-ostrom-2004-what-do-people-bring-into-the-game",
+   "nombre": "Cárdenas y Ostrom (2004), What Do People Bring Into the Game? Experiments in the Field About Cooperation in the Commons, CAPRi Working Paper 32, IFPRI (junio de 2004); publicado luego en Agricultural Systems 82: 307-326",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M6",
+   "donde": "parámetro rho_rec (M6#25) (anclado; M9 lo usa como ρ_s, con el mismo valor y sin otro registro; el banco de efectos lo trae sin fila en la procedencia; se agrega el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "hernandez-2013-terminos-de-intercambio-produccion",
+   "nombre": "Hernández, G. (2013), Colombia: términos de intercambio y fluctuaciones de la producción, Revista CEPAL 110: 113-131",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M2",
+   "donde": "parámetro β_T (M2#27) (ancla; el banco de efectos lo trae sin fila en la procedencia; se agrega el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "knack-2002-social-capital-growth-poverty",
+   "nombre": "Knack (2002), Social Capital, Growth, and Poverty: A Survey of Cross-Country Evidence, cap. 11 de Grootaert y van Bastelaer (eds.), The Role of Social Capital in Development, Cambridge University Press; MPRA Paper 24893",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M2",
+   "donde": "parámetro c_C (M2#10) (ancla de segunda mano: el capítulo resume a Knack y Keefer (1997), `f13-knack-keefer-1997-capital-social`, que tiene su propia fila con el mismo rol; el banco de efectos lo trae sin fila en la procedencia; se agrega el 9-dic)",
+   "periodo": ""
+  },
+  {
+   "estudio": "ortega-scartascini-2015-dont-blame-the-messenger",
+   "nombre": "Ortega, D. y Scartascini, C. (2015), Don't Blame the Messenger: A Field Experiment on Delivery Methods for Increasing Tax Compliance, IDB Working Paper Series IDB-WP-627 (octubre de 2015); versión de 2020 en Journal of Economic Behavior & Organization 170: 286-300",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "motor": "M6",
+   "donde": "parámetros delta_carta (M6#13), delta_correo (M6#14) y delta_visita (M6#15) (anclados; un estudio, un rol; el banco de efectos lo trae sin fila en la procedencia; se agrega el 9-dic)",
+   "periodo": ""
   }
  ],
  "dobles_roles": [
@@ -59587,7 +59759,7 @@
    "n": 18,
    "origen": "M10, pregunta 1",
    "pregunta": "¿Los choques externos de M1 (precios, clima, pandemia, migración, ayuda) también llevan el peso aleatorio de A1, o solo la conducta de los motores?",
-   "ejemplo": "Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,026 por cada log de términos de intercambio, con rango de 0 a 0,062 (Hernández 2013, vía M0). Una caída de 20 % resta 0,58 % del PIB. Con peso aleatorio de σ = 0,3, el mismo choque restaría de 0,34 % a 0,91 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.",
+   "ejemplo": "Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,0267 por cada log de términos de intercambio, con rango de 0,0108 a 0,0636 (Hernández 2013, vía M0). Una caída de 20 % resta 0,60 % del PIB. Con peso aleatorio de σ = 0,3, el mismo choque restaría de 0,35 % a 0,93 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.",
    "opciones": [
     "(a) No por ahora: las 11 flechas de M1 pasan con σ = 0 y su variación entre episodios queda en el ancho del banco (M0.5 y M0.6). A1 corre solo en las aristas de conducta de los demás motores.",
     "(b) Sí, desde ya: el banco entrega el intervalo de la media (no el de predicción) y σ sale de la heterogeneidad entre episodios (M0.22), en las 11 flechas de M1.",

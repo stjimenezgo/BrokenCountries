@@ -1354,7 +1354,7 @@
      "fuente": "CHOQUES-MOTOR §3.3; M5",
      "peldano": 5,
      "rol": "exploración (dueño: M5)",
-     "valor": "son de M5 y de CHOQUES-MOTOR §3.3: con dos retiros no hay estimación; el digital tiene un ancho de otro país (+4,6 % de probabilidad de protesta por +10 % de penetración de redes, Rusia) y el resto queda en exploración"
+     "valor": "son de M5 y de CHOQUES-MOTOR §3.3: con dos retiros no hay estimación; el digital tiene un ancho de otro país (+4,6 puntos porcentuales de probabilidad de protesta por +10 % de penetración de redes, Rusia) y el resto queda en exploración"
     }
    ],
    "solidez": "media en sociedad, política, opinión, religión, economía y alianzas; baja en el resto",
@@ -1474,7 +1474,7 @@
    ],
    "termino_latex": "\\hat f_{\\text{ENSO}}=f\\!\\left(\\text{ONI}^{\\text{obs}}\\right)-f\\!\\left(\\text{ONI}\\equiv0\\right),\\qquad \\hat f_{\\text{des}}=f\\!\\left(\\text{daño}^{\\text{obs}}\\right)-f\\!\\left(\\text{daño}\\equiv0\\right)",
    "que_le_llega": "El Niño y La Niña (fase e intensidad), y los sismos, avalanchas e inundaciones con su daño.",
-   "en_palabras": "ENSO y desastres son dos grupos exógenos de la separación: el contrafactual es un clima neutral todos los años y ningún desastre. Los extremos raros (El Niño de más de +2,25 °C, desastre con 1.000 o más muertos) van como pruebas de estrés, no como promedio; los sismos de magnitud 7 o más (cinco en 57 años) no son raros con el umbral central y M1 los genera como proceso.",
+   "en_palabras": "ENSO y desastres son dos grupos exógenos de la separación: el contrafactual es un clima neutral todos los años y ningún desastre. Los extremos raros (El Niño de +2,5 °C o más, desastre con 1.000 o más muertos) van como pruebas de estrés, no como promedio (el +2,5 °C es el escenario extraordinario de Andrian y otros, el que usa M1; la CEPAL define «extremo» como +2,25 °C); los sismos de magnitud 7 o más (cinco en 57 años) no son raros con el umbral central y M1 los genera como proceso.",
    "canal": "Crecimiento, inflación de alimentos y capital destruido (M2); reconstrucción y gasto (M2 y M3); ventana institucional (M3); eventos por fase de ENSO (M4).",
    "clase": "exógeno",
    "rezago": "Crecimiento en el año del pico; alimentos de 5 a 9 meses después; PIB por habitante hasta 5 años (panel global); reconstrucción en 1 a 3 años (FOREC: 2,5).",
@@ -1485,7 +1485,7 @@
      "central": -0.5,
      "alto": null,
      "unidad": "puntos porcentuales de crecimiento; el estudio no trae intervalo: lo pone M0 por regla",
-     "fuente": "andrian-2024-bid-el-nino-andes vía CEPAL (2026), Cuadro 2 (natural.economia). El original no se ha leído (el catálogo lo marca pendiente) ni se conocen sus umbrales de intensidad. M0 lo combina por metaanálisis con Andrian y Martin (−0,76)",
+     "fuente": "andrian-2024-bid-el-nino-andes vía CEPAL (2026), Cuadro 2 (natural.economia). El original lo leyó el banco de efectos el 9-dic (p. 18 del PDF y Gráfico 6): el escenario moderado es de +1,25 °C en el Niño 3.4 (nota 20, p. 16) y la cifra es una proyección condicional a él. M0 lo combina por metaanálisis con Andrian y Martin (−0,76)",
      "peldano": 2,
      "rol": "ancla provisional (la fija M0)"
     },
@@ -1495,17 +1495,17 @@
      "central": -0.6,
      "alto": null,
      "unidad": "puntos porcentuales de crecimiento (sin intervalo del estudio)",
-     "fuente": "andrian-2024-bid-el-nino-andes vía CEPAL (2026), Cuadro 2; original sin leer",
+     "fuente": "andrian-2024-bid-el-nino-andes (cifra verificada en el original por el banco de efectos el 9-dic: p. 18 del PDF y Gráfico 6; escenarios de nota 20, p. 16: 1,25, 1,7 y 2,5 °C); antes, vía CEPAL (2026), Cuadro 2",
      "peldano": 2,
      "rol": "ancla provisional (la fija M0)"
     },
     {
-     "nombre": "Δ del crecimiento con El Niño extremo (+2,25 °C en Niño 3.4)",
+     "nombre": "Δ del crecimiento con El Niño extremo (+2,5 °C en Niño 3.4)",
      "bajo": null,
      "central": -0.9,
      "alto": null,
      "unidad": "puntos porcentuales de crecimiento (sin intervalo del estudio; el pico de 2026, +2,73 °C, supera lo que vio el estudio)",
-     "fuente": "andrian-2024-bid-el-nino-andes vía CEPAL (2026), Cuadro 2; original sin leer",
+     "fuente": "andrian-2024-bid-el-nino-andes (cifra verificada en el original por el banco de efectos el 9-dic: p. 18 del PDF y Gráfico 6; escenarios de nota 20, p. 16: 1,25, 1,7 y 2,5 °C); antes, vía CEPAL (2026), Cuadro 2",
      "peldano": 2,
      "rol": "ancla provisional (la fija M0)"
     },
@@ -1531,11 +1531,11 @@
      "valor": "0,38; 0,27; 0,35 frente a frecuencias observadas de 0,39; 0,27; 0,34"
     },
     {
-     "nombre": "El Niño extremo (pico ≥ +2,25 °C)",
-     "bajo": 0.011,
-     "central": 0.053,
-     "alto": 0.154,
-     "unidad": "por año (IC 95 %; 3 casos en 57 años: 1997-98, 2015-16 y 2026)",
+     "nombre": "El Niño extremo (pico ≥ +2,5 °C)",
+     "bajo": 0.004,
+     "central": 0.035,
+     "alto": 0.127,
+     "unidad": "por año (IC 95 %; 2 casos en 57 años: 2015-16 y 2026; con el corte de 2,25 de la CEPAL eran 3, con 1997-98, y 0,053, de 0,011 a 0,154)",
      "fuente": "CHOQUES-MOTOR §4.3",
      "peldano": 1,
      "rol": "estimado"
@@ -3394,7 +3394,7 @@
  "preguntas_para_edwin": [
   {
    "pregunta": "¿Los choques externos de M1 (precios, clima, pandemia, migración, ayuda) también llevan el peso aleatorio de A1, o solo la conducta de los motores?",
-   "ejemplo": "Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,026 por cada log de términos de intercambio, con rango de 0 a 0,062 (Hernández 2013, vía M0). Una caída de 20 % (ln 0,8 = −0,223) resta 0,58 % del PIB. Con peso aleatorio de $\\sigma=0{,}3$, el mismo choque restaría de 0,34 % a 0,91 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es justamente lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.",
+   "ejemplo": "Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,0267 por cada log de términos de intercambio, con rango de 0,0108 a 0,0636 (Hernández 2013, vía M0). Una caída de 20 % (ln 0,8 = −0,223) resta 0,60 % del PIB. Con peso aleatorio de $\\sigma=0{,}3$, el mismo choque restaría de 0,35 % a 0,93 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es justamente lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.",
    "opciones": [
     "(a) No por ahora: las 11 flechas de M1 pasan con σ = 0 y su variación entre episodios queda en el ancho del banco (M0.5 y M0.6). A1 corre solo en las 40 aristas de conducta.",
     "(b) Sí, desde ya: el banco entrega el intervalo de la media (no el de predicción) y σ sale de la heterogeneidad entre episodios (M0.22), en las 11 flechas de M1.",
@@ -4890,7 +4890,7 @@
   "preguntas_detalle": [
    {
     "pregunta": "¿Los choques externos de M1 (precios, clima, pandemia, migración, ayuda) también llevan el peso aleatorio de A1, o solo la conducta de los motores?",
-    "ejemplo": "Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,026 por cada log de términos de intercambio, con rango de 0 a 0,062 (Hernández 2013, vía M0). Una caída de 20 % (ln 0,8 = −0,223) resta 0,58 % del PIB. Con peso aleatorio de $\\sigma=0{,}3$, el mismo choque restaría de 0,34 % a 0,91 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es justamente lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.",
+    "ejemplo": "Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,0267 por cada log de términos de intercambio, con rango de 0,0108 a 0,0636 (Hernández 2013, vía M0). Una caída de 20 % (ln 0,8 = −0,223) resta 0,60 % del PIB. Con peso aleatorio de $\\sigma=0{,}3$, el mismo choque restaría de 0,35 % a 0,93 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es justamente lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.",
     "opciones": [
      "(a) No por ahora: las 11 flechas de M1 pasan con σ = 0 y su variación entre episodios queda en el ancho del banco (M0.5 y M0.6). A1 corre solo en las 40 aristas de conducta.",
      "(b) Sí, desde ya: el banco entrega el intervalo de la media (no el de predicción) y σ sale de la heterogeneidad entre episodios (M0.22), en las 11 flechas de M1.",
@@ -4903,6 +4903,10 @@
    "**Conteo de aristas tras la integración.** Con las 14 de M11 son 106 aristas: 45 de conducta y 61 contables (82 de 401 pares arista-variable llevan A1). La tabla de la sección H cubre las 92 del 5-dic; las 14 de M11 están clasificadas en `datos/acople_aleatorio.json` con el mismo criterio.",
    "**Zoom.** Hacia M9, σ = 0 en todas las respuestas y en la compuerta 4; A1 corre solo en el mapa de exploración, en los seis enlaces de `zoom_exploracion` (regla de la integración).",
    "Respuesta 18 de Edwin (9-dic): los choques externos de M1 también llevan A1. Diez flechas de M1 pasan a conducta: el estado de cada choque (precios, tasas, términos de intercambio, clima, desastres, pandemia, migración, ayuda, certificación, tecnología, drones, eventos) llega con el peso aleatorio al término de respuesta del receptor. Siguen con σ = 0 lo que el receptor suma como plata, población o regla (reglas, calendario, contexto, producción, remesas, desembolsos y la ayuda que M3 contabiliza), lo que va al zoom y las lecturas de M10. Para no contar dos veces la dispersión, en esos enlaces el banco entrega el intervalo de la media del efecto (M0.22) y la variación año a año la pone ω; σ sigue en exploración hasta tener 10 episodios por clase. Cuentas nuevas: 55 aristas de conducta y 51 contables; 161 de 401 pares (arista, variable) llevan A1."
+  ],
+  "integracion_banco_9dic": [
+   "Hernández (2013), `hernandez-2013-tot-pib`: el ejemplo del efecto de los términos de intercambio (A1) usa ahora 0,0267 por log de TOT, con rango de 0,0108 a 0,0636 (antes 0,026 y [0; 0,062]); una caída de 20 % resta 0,60 % del PIB (antes 0,58 %) y con σ = 0,3, de 0,35 % a 0,93 % (antes 0,34 % a 0,91 %).",
+   "Andrian y otros (2024): las pruebas de estrés de este motor pasan a +2,5 °C, el escenario extraordinario que usa M1: El Niño extremo de +2,5 °C (−0,9 puntos) y tasa del pico ≥ +2,5 °C de 0,035 (0,004 a 0,127) con 2 casos en 57 años (2015-16 y 2026), igual que M1 y que `docs/CHOQUES-MOTOR.md` §4.3; con el corte de 2,25 de la CEPAL eran 3 casos (con 1997-98) y 0,053 (0,011 a 0,154). Las tres cifras de Andrian citan ahora el original, que el banco de efectos verificó el 9-dic. (Segunda vuelta del 9-dic.)"
   ]
  },
  "actualizado": "2026-12-08"

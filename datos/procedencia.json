@@ -41,6 +41,21 @@
    ]
   },
   {
+   "clave": "acemoglu-naidu-restrepo-robinson-2019-democracy-growth",
+   "id": "acemoglu-naidu-restrepo-robinson-2019-democracy-growth",
+   "nombre": "Acemoglu, Naidu, Restrepo y Robinson (2019), Democracy Does Cause Growth, Journal of Political Economy 127(1): 47-100",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M2",
+     "donde": "parámetro H_S (M2#9) (ancla; el banco de efectos lo trae sin fila en la procedencia; se agrega el 9-dic)"
+    }
+   ]
+  },
+  {
    "clave": "acemoglu-robinson-santos-2013-replicacion",
    "id": "acemoglu-robinson-santos-2013-replicacion",
    "nombre": "Acemoglu, Robinson y Santos (2013), «The Monopoly of Violence: Evidence from Colombia»: artículo y paquete de replicación",
@@ -277,6 +292,36 @@
    ]
   },
   {
+   "clave": "bernal-ramirez-arias-2017-de-cero-a-siempre",
+   "id": "bernal-ramirez-arias-2017-de-cero-a-siempre",
+   "nombre": "Bernal, Ramírez y Arias (2017), Impactos de la estrategia «De Cero a Siempre» sobre el desarrollo integral de los niños y niñas en primera infancia, Universidad de los Andes e ICBF, 13 de diciembre de 2017",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M10",
+     "donde": "medida MED-25 (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)"
+    }
+   ]
+  },
+  {
+   "clave": "blattman-green-ortega-tobon-2021-place-based-interventions",
+   "id": "blattman-green-ortega-tobon-2021-place-based-interventions",
+   "nombre": "Blattman, Green, Ortega y Tobón (2021), Place-Based Interventions at Scale: The Direct and Spillover Effects of Policing and City Services on Crime, Journal of the European Economic Association 19(4): 2022-2051 (NBER w23941; SSRN 3050823); texto abierto: BFI Working Paper 2019-40 (enero de 2019)",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M10",
+     "donde": "medida MED-34b (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)"
+    }
+   ]
+  },
+  {
    "clave": "bm-2022-nota-riesgo-desastres",
    "id": "bm-2022-nota-riesgo-desastres",
    "nombre": "Hacia una Colombia resiliente: la gestión del riesgo de desastres y la adaptación al cambio climático",
@@ -333,6 +378,21 @@
      "rol_original": "ancla",
      "motor": "M2",
      "donde": "parámetro α (dato)"
+    }
+   ]
+  },
+  {
+   "clave": "cardenas-ostrom-2004-what-do-people-bring-into-the-game",
+   "id": "cardenas-ostrom-2004-what-do-people-bring-into-the-game",
+   "nombre": "Cárdenas y Ostrom (2004), What Do People Bring Into the Game? Experiments in the Field About Cooperation in the Commons, CAPRi Working Paper 32, IFPRI (junio de 2004); publicado luego en Agricultural Systems 82: 307-326",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M6",
+     "donde": "parámetro rho_rec (M6#25) (anclado; M9 lo usa como ρ_s, con el mismo valor y sin otro registro; el banco de efectos lo trae sin fila en la procedencia; se agrega el 9-dic)"
     }
    ]
   },
@@ -458,6 +518,21 @@
      "rol_original": "ancla",
      "motor": "M2",
      "donde": "parámetro β_N (ancla provisional)"
+    }
+   ]
+  },
+  {
+   "clave": "cerda-et-al-2012-reducing-violence-medellin",
+   "id": "cerda-et-al-2012-reducing-violence-medellin",
+   "nombre": "Cerdá, Morenoff, Hansen, Tessari Hicks, Duque, Restrepo y Díez-Roux (2012), Reducing violence by transforming neighborhoods: a natural experiment in Medellín, Colombia, American Journal of Epidemiology 175(10): 1045-1053, doi:10.1093/aje/kwr428",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M10",
+     "donde": "medida MED-34a (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)"
     }
    ]
   },
@@ -1920,6 +1995,36 @@
    ]
   },
   {
+   "clave": "f13-prem-purroy-vargas-minas-desminado",
+   "id": "f13-prem-purroy-vargas-minas-desminado",
+   "nombre": "Landmines: the Local Effects of Demining",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M10",
+     "donde": "medida MED-30 (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)"
+    }
+   ]
+  },
+  {
+   "clave": "f13-prem-saavedra-vargas-deforestacion-paz",
+   "id": "f13-prem-saavedra-vargas-deforestacion-paz",
+   "nombre": "End-of-conflict deforestation: Evidence from Colombia's peace agreement",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M10",
+     "donde": "medida MED-29 (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)"
+    }
+   ]
+  },
+  {
    "clave": "f13-riascos-vargas-2011-violencia-crecimiento",
    "id": "f13-riascos-vargas-2011-violencia-crecimiento",
    "nombre": "Violence and growth in Colombia: A review of the quantitative literature",
@@ -1969,6 +2074,36 @@
      "motor": "M6",
      "donde": "validacion: Coerción armada (cadena M4 + M6, solo si se prende)",
      "periodo": "1988-2013"
+    }
+   ]
+  },
+  {
+   "clave": "f14-londono-velez-rodriguez-sanchez-2020-ser-pilo-paga",
+   "id": "f14-londono-velez-rodriguez-sanchez-2020-ser-pilo-paga",
+   "nombre": "Upstream and Downstream Impacts of College Merit-Based Financial Aid for Low-Income Students: Ser Pilo Paga",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M10",
+     "donde": "medida MED-27 (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)"
+    }
+   ]
+  },
+  {
+   "clave": "f14-miller-pinto-vera-hernandez-2013-regimen-subsidiado-de-salud",
+   "id": "f14-miller-pinto-vera-hernandez-2013-regimen-subsidiado-de-salud",
+   "nombre": "Risk Protection, Service Use, and Health Outcomes under Colombia's Health Insurance Program for the Poor",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M10",
+     "donde": "medida MED-24a (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)"
     }
    ]
   },
@@ -2203,6 +2338,21 @@
      "motor": "M4",
      "donde": "validacion: Patrón 17 (reservado)",
      "periodo": "1993-2002 (el estudio cubre 1974-2002; con D6 la ventana sim"
+    }
+   ]
+  },
+  {
+   "clave": "fergusson-harker-molina-yamin-2023-ghost-students",
+   "id": "fergusson-harker-molina-yamin-2023-ghost-students",
+   "nombre": "Fergusson, Harker, Molina y Yamín (2023), Political Incentives and Corruption: Evidence from Ghost Students, documento de trabajo (Documento CEDE 2023-10, Universidad de los Andes; copia en el sitio del Departamento de Economía del MIT, 67 págs.)",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M10",
+     "donde": "medida MED-13/14 (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)"
     }
    ]
   },
@@ -2964,6 +3114,36 @@
    ]
   },
   {
+   "clave": "hernandez-2013-terminos-de-intercambio-produccion",
+   "id": "hernandez-2013-terminos-de-intercambio-produccion",
+   "nombre": "Hernández, G. (2013), Colombia: términos de intercambio y fluctuaciones de la producción, Revista CEPAL 110: 113-131",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M2",
+     "donde": "parámetro β_T (M2#27) (ancla; el banco de efectos lo trae sin fila en la procedencia; se agrega el 9-dic)"
+    }
+   ]
+  },
+  {
+   "clave": "hernandez-romero-vera-cossio-hoffmann-pecha-2024-bid-cuentas-digitales",
+   "id": "hernandez-romero-vera-cossio-hoffmann-pecha-2024-bid-cuentas-digitales",
+   "nombre": "Hernández Romero, Vera-Cossio, Hoffmann y Pecha (2024): cuentas de ahorro digitales tras el pago por cuenta (BID)",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M11",
+     "donde": "parámetro β_dig (M11#75) (el banco de efectos lo trae sin fila en la procedencia; se agrega el 9-dic)"
+    }
+   ]
+  },
+  {
    "clave": "hrdag-jep-cev-subregistro-1985-2018",
    "id": "hrdag-jep-cev-subregistro-1985-2018",
    "nombre": "JEP-CEV-HRDAG: estimación del subregistro de homicidios, desapariciones, secuestros y reclutamiento (1985-2018)",
@@ -3211,6 +3391,21 @@
      "rol_original": "ancla",
      "motor": "M1",
      "donde": "parámetro alpha_k (supuesto)"
+    }
+   ]
+  },
+  {
+   "clave": "knack-2002-social-capital-growth-poverty",
+   "id": "knack-2002-social-capital-growth-poverty",
+   "nombre": "Knack (2002), Social Capital, Growth, and Poverty: A Survey of Cross-Country Evidence, cap. 11 de Grootaert y van Bastelaer (eds.), The Role of Social Capital in Development, Cambridge University Press; MPRA Paper 24893",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M2",
+     "donde": "parámetro c_C (M2#10) (ancla de segunda mano: el capítulo resume a Knack y Keefer (1997), `f13-knack-keefer-1997-capital-social`, que tiene su propia fila con el mismo rol; el banco de efectos lo trae sin fila en la procedencia; se agrega el 9-dic)"
     }
    ]
   },
@@ -3939,6 +4134,21 @@
      "motor": "M3",
      "donde": "validacion: Respuesta del desvío al monitoreo (E2)",
      "periodo": "—"
+    }
+   ]
+  },
+  {
+   "clave": "ortega-scartascini-2015-dont-blame-the-messenger",
+   "id": "ortega-scartascini-2015-dont-blame-the-messenger",
+   "nombre": "Ortega, D. y Scartascini, C. (2015), Don't Blame the Messenger: A Field Experiment on Delivery Methods for Increasing Tax Compliance, IDB Working Paper Series IDB-WP-627 (octubre de 2015); versión de 2020 en Journal of Economic Behavior & Organization 170: 286-300",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M6",
+     "donde": "parámetros delta_carta (M6#13), delta_correo (M6#14) y delta_visita (M6#15) (anclados; un estudio, un rol; el banco de efectos lo trae sin fila en la procedencia; se agrega el 9-dic)"
     }
    ]
   },
@@ -4881,6 +5091,21 @@
      "rol_original": "dato",
      "motor": "M7",
      "donde": "parámetro s_red (entrada)"
+    }
+   ]
+  },
+  {
+   "clave": "rodrik-subramanian-trebbi-2004-institutions-rule",
+   "id": "rodrik-subramanian-trebbi-2004-institutions-rule",
+   "nombre": "Rodrik, Subramanian y Trebbi (2004), Institutions Rule: The Primacy of Institutions over Geography and Integration in Economic Development, Journal of Economic Growth 9(2): 131-165 (versión consultada: NBER Working Paper 9305, octubre de 2002)",
+   "tipo": "estudio",
+   "rol": "ancla",
+   "usos": [
+    {
+     "clase": "ancla",
+     "rol_original": "ancla",
+     "motor": "M10",
+     "donde": "medida MED-33 (sin parámetro todavía; la medida es el ancla de su escenario, propuesta del banco de efectos y aceptada el 9-dic)"
     }
    ]
   },

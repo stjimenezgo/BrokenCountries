@@ -232,7 +232,7 @@
    "explicacion": "El ciclo de la productividad medida suma los choques de corto plazo. Los términos de intercambio cuentan sobre su tendencia (la media de los diez años anteriores, que solo usa el pasado), con el efecto escalado por la apertura del año frente a la media de la muestra del estudio (1994-2011, por calcular). El Niño cuenta según la categoría del pico del ONI que da M1 (moderado, fuerte o extremo), escalado por el peso del agro frente al del periodo del estudio (por fijar: el original no se leyó), con su memoria ρ_N; La Niña no tiene término propio: entra por el daño de sus inundaciones. En un desastre el capital destruido ya falta en la producción del año (M2.7), y el término α ln(K/(K − D^s)) devuelve la parte del desastre súbito para que el primer año dé la pérdida medida, −β_D·daño (las pérdidas de fondo de los eventos menores actúan como más depreciación, sin compensación); desde el segundo año pesan el capital que falta y la reconstrucción. Siguen el rigor del aislamiento, los paros nacionales, la caída de las exportaciones a un socio que se cierra frente a su promedio de los tres años anteriores, en dólares sobre el PIB nominal en dólares (el efecto se apaga cuando el promedio alcanza el nuevo nivel) y el impulso del balance primario Δpb con el multiplicador m_F (sin estudio en el catálogo). Los parámetros medidos en puntos se dividen por 100 para pasar a log. El impulso del mismo año cierra un lazo con el fisco (pb depende de ŷ y del recaudo): el punto fijo es una contracción si m_F·max(ρ_y, ηR/100) < 1, es decir, m_F < 2,8 con los extremos de este documento, y esa cota se exige en el muestreo. En historia + Δ solo importan las diferencias de cada término.",
    "tipo": "dinámica",
    "peldano": 4,
-   "peldano_terminos": "β_T y β_N: 2; β_D y c_P: 1; m_C: 4; 5, fuera de las cifras: m_F, ζ_X, ρ_N y las referencias de exposición"
+   "peldano_terminos": "β_N: 2; β_T: 3; β_D y c_P: 1; m_C: 4; 5, fuera de las cifras: m_F, ζ_X, ρ_N y las referencias de exposición"
   },
   {
    "id": "M2.7",
@@ -807,7 +807,7 @@
    "termino_latex": "c^N_t = \\rho_N\\,c^N_{t-1} + \\frac{\\beta_N(k^{\\text{rec}}_t)}{100}\\,\\frac{s^{\\text{agro}}_t}{s^{\\text{agro}}_{\\text{ref}}}\\ \\text{(M2.6)};\\qquad \\pi_t \\mathrel{+}= \\beta^\\pi_N(k^{\\text{rec}}_{t-1})\\ \\text{(M2.22)};\\qquad D_t = D^s_t + \\frac{\\Delta^{\\text{men}}_t}{100}\\,Y_t,\\ \\ D^s_t = \\frac{\\text{daño}_t}{100}\\,Y_t\\ \\text{(M2.7)},\\quad c^D_t = -\\frac{\\beta_D}{100}\\,\\text{daño}^{\\text{rec}}_t + \\alpha_t\\ln\\frac{K_t}{K_t-D^s_t}\\ \\text{(M2.6)}",
    "canal": "El Niño seca el agro y la hidroelectricidad: baja el crecimiento del año del pico según su categoría (moderado, fuerte o extremo por el pico del ONI, con los umbrales de M1), escalado por el peso del agro, y sube la inflación del año siguiente (alimentos de 5 a 9 meses después de la fase de octubre a diciembre). La Niña no tiene término propio: entra por el daño de sus inundaciones. Un desastre súbito destruye capital dentro del año (la producción ya usa K − D) y el término de compensación hace que el primer año dé la pérdida medida, −β_D·daño; desde el segundo año pesan el capital que falta y la reconstrucción (inversión pública de M3 y, si se explora, el impulso fiscal con m_F). Las pérdidas de los eventos menores de M1 (Δ^men, de 0,06 a 0,15 % del PIB por año) son un fondo de destrucción de capital, sin compensación: actúan como más depreciación. Prueba unitaria: con un daño de 2,2 % del PIB, el primer año da −0,19 % y el segundo no repite esa pérdida. Todos son términos de las ecuaciones citadas. Desde el 8-dic (decisión 11), los daños, las emergencias y la categoría de El Niño que llegan de M1 crecen con el tiempo (senda climática de M1.37): M2 no cambia de ecuaciones, pero β_N, β^π_N, β_D y ρ_R se estimaron con el clima de 1970-2026 y con la senda se suponen constantes (sin adaptación ni cambio de vulnerabilidad); más El Niño extremo mueve el crecimiento por la categoría (−0,9 puntos).",
    "clase": "exógeno",
-   "rezago": "El Niño: crecimiento en el año del pico (fase de octubre a diciembre de M1; el fechado del original no se pudo confirmar); inflación el año siguiente; persistencia en el nivel según ρ_N. Desastre súbito: pérdida medida el mismo año; capital y reconstrucción desde el siguiente (el gasto se reparte en tres años, cruce fiscal).",
+   "rezago": "El Niño: crecimiento en el año del pico (fase de octubre a diciembre de M1; el fechado del original no se pudo confirmar); inflación el año siguiente (supuesto del motor; el estudio da el mismo año calendario); persistencia en el nivel según ρ_N. Desastre súbito: pérdida medida el mismo año; capital y reconstrucción desde el siguiente (el gasto se reparte en tres años, cruce fiscal).",
    "parametros": [
     {
      "simbolo": "β_N",
@@ -816,7 +816,7 @@
      "central": -0.6,
      "alto": -0.3,
      "unidad": "puntos porcentuales",
-     "fuente": "Andrian y otros 2024 vía CEPAL 2026, Cuadro 2: proyección de segunda mano; ×0,5 y ×2 por categoría",
+     "fuente": "Andrian y otros 2024 vía CEPAL 2026, Cuadro 2: proyección verificada en el original (9-dic); ×0,5 y ×2 por categoría",
      "sin_evidencia": false
     },
     {
@@ -826,7 +826,7 @@
      "central": 2.3,
      "alto": 4.6,
      "unidad": "puntos porcentuales",
-     "fuente": "Ídem; cubre el 1,2 de Martin (2016)",
+     "fuente": "Ídem; cubre el 1,2 de Martin (2016). El año siguiente es un supuesto del motor; el estudio da el mismo año calendario que el crecimiento",
      "sin_evidencia": false
     },
     {
@@ -1133,11 +1133,11 @@
     {
      "simbolo": "β_T",
      "que": "Elasticidad del ciclo a los TOT",
-     "bajo": 0.011,
-     "central": 0.026,
-     "alto": 0.062,
+     "bajo": 0.0108,
+     "central": 0.0267,
+     "alto": 0.0636,
      "unidad": "log por log",
-     "fuente": "Hernández 2013, Revista CEPAL 110, pp. 123-124 (vía T07)",
+     "fuente": "Hernández 2013, Revista CEPAL 110, Cuadro 2, p. 123 (0,0215 y 0,0318 con la persistencia; peldaño 3)",
      "sin_evidencia": false
     },
     {
@@ -1217,7 +1217,7 @@
      "central": 1.44,
      "alto": 2.88,
      "unidad": "elasticidad",
-     "fuente": "Rincón, Berthel y Gómez 2003, p. 18 y salida 3.8 (1991-2002, T = 12, p < 0,10, sin separar la cantidad); ×0,5 y ×2",
+     "fuente": "Rincón, Berthel y Gómez 2003, p. 18 y salida 3.8 (1991-2002, T = 12, p < 0,10, sin separar la cantidad; F y R² no cuadran, la cifra se mantiene); ×0,5 y ×2",
      "sin_evidencia": false
     },
     {
@@ -1338,11 +1338,11 @@
    "latex": "\\beta_\\tau",
    "que": "Ganancia de PTF de la manufactura por la selección de empresas tras bajar los aranceles (de los de 1984 a los de 1992-1998)",
    "neutro": 0,
-   "bajo": 0.013,
-   "central": 0.033,
-   "alto": 0.052,
+   "bajo": 0.00183,
+   "central": 0.0207,
+   "alto": 0.0396,
    "unidad": "log de PTF manufacturera (entra pesada por s^M)",
-   "fuente": "Eslava, Haltiwanger, Kugler y Kugler (2013), Tabla 7 (p. 47 del PDF): 0,0326 con t = 3,27 en 1992-1998. Rango ±1,96 e.e. (cálculo propio con el t publicado). La misma tabla da 0,0462 para los incumbentes de 1985. `eslava-et-al-2013-market-selection`",
+   "fuente": "Eslava, Haltiwanger, Kugler y Kugler (2013), Review of Economic Dynamics 16(1): 135-158, versión publicada, Tabla 6 (p. 151; p. 17 del PDF), fila 1992-1998, columna (3) «Difference» (todas las plantas): 0,0207 con t = 2,15 (e.e. implícito ≈ 0,0096; el texto dice «2,1 puntos log, significativo al 5 %»); los incumbentes de 1985 dan 0,0256 (t = 2,05). Rango ±1,96 e.e. (cálculo propio con el t publicado). El 0,0326 (t = 3,27) y el 0,0462 de los incumbentes son del documento de trabajo NBER w14935, Tabla 7 (p. 47 del PDF), y quedan como nota del documento de trabajo, no como cifra del motor. Banco de efectos: `eslava-2013-apertura-ptf`. `eslava-et-al-2013-market-selection`",
    "peldano": 2,
    "rol": "ancla"
   },
@@ -1378,10 +1378,10 @@
    "que": "Años para completar el efecto institucional",
    "neutro": null,
    "bajo": 25,
-   "central": 30,
+   "central": 25,
    "alto": 30,
    "unidad": "años",
-   "fuente": "Acemoglu, Naidu, Restrepo y Robinson (2019), NBER 20004: «unos 30 años» (democratización); T02 P8.2 da 25 a 30 y aquí se usa el extremo alto",
+   "fuente": "Acemoglu, Naidu, Restrepo y Robinson (2019), «Democracy Does Cause Growth», Journal of Political Economy 127(1): 47-100 (NBER 20004), p. 59 impresa (p. 13 del PDF): la mayor parte de las ganancias de largo plazo se realiza «25–30 años» después de una transición (el artículo no dice «unos 30 años»); el titular usa 25 años (efecto a 25 años: 16,9 %, e.e. 5,3; de largo plazo: 21,2 %, e.e. 7,2). Central = 25; rango [25; 30] (variación entre casos; el horizonte no trae e.e.). Banco de efectos: `acemoglu-2019-democracia-crecimiento`; catálogo: `acemoglu-naidu-restrepo-robinson-2019-democracy-growth`",
    "peldano": 3,
    "rol": "ancla"
   },
@@ -1390,11 +1390,11 @@
    "latex": "c_C",
    "que": "Crecimiento anual adicional por punto de confianza interpersonal",
    "neutro": 0,
-   "bajo": 0.0375,
-   "central": 0.075,
-   "alto": 0.15,
+   "bajo": 0.0416,
+   "central": 0.0833,
+   "alto": 0.167,
    "unidad": "puntos porcentuales por año por punto (0-100)",
-   "fuente": "Knack (2002), MPRA 24893, p. 16, que resume Knack y Keefer (1997: 12 puntos ≈ 1 punto de crecimiento, 0,083) y Zak y Knack (2001: 15 puntos ≈ 1, 0,067); de segunda mano: el valor no se extrajo de los originales. Central = promedio de los dos; rango ×0,5 y ×2 (T08 P8). `f13-knack-keefer-1997-capital-social`. Algan y Cahuc (2010, Tabla VI col. 5), mejor identificado, queda como variante hasta que M0 pase su unidad (dólares de 1990 frente a Suecia) a Colombia",
+   "fuente": "Knack (2002), MPRA 24893, p. 16 (p. 17 del PDF), que resume Knack y Keefer (1997): 12 puntos de confianza ≈ 1 punto de crecimiento anual, es decir 1/12 = 0,0833 (valor derivado; de segunda mano: el original no se leyó). El 0,067 de Zak y Knack (2001; «15 puntos ≈ 1») no está en el capítulo, que solo dice que añaden 12 países y que el efecto es menos sensible a la especificación: queda anotado como no verificado y fuera del cálculo. Central = 0,0833; rango [c/2, 2c] (M0.2; en peldaño 3 ese rango ya es el duplicado). Banco de efectos: `knack-2002-confianza-crecimiento`; catálogo: `knack-2002-social-capital-growth-poverty`. `f13-knack-keefer-1997-capital-social`. Algan y Cahuc (2010, Tabla VI col. 5), mejor identificado, queda como variante hasta que M0 pase su unidad (dólares de 1990 frente a Suecia) a Colombia",
    "peldano": 3,
    "rol": "ancla"
   },
@@ -1611,12 +1611,12 @@
    "latex": "\\beta_T",
    "que": "Elasticidad del producto (ciclo) a los términos de intercambio",
    "neutro": 0,
-   "bajo": 0.011,
-   "central": 0.026,
-   "alto": 0.062,
+   "bajo": 0.0108,
+   "central": 0.0267,
+   "alto": 0.0636,
    "unidad": "log del PIB por log de TOT (a la apertura de la muestra del estudio)",
-   "fuente": "Hernández, G. (2013), «Colombia: términos de intercambio y fluctuaciones de la producción», Revista CEPAL 110: 113-131, pp. 123-124: +1 % en el crecimiento de los TOT sube 0,0212 puntos el crecimiento trimestral del PIB; con la persistencia, el efecto en desviaciones típicas pasa de 0,23 a 0,34, así que 0,0212 × 0,34/0,23 ≈ 0,031 (T07 P11). Central = punto medio de 0,0212 y 0,031; rango ×0,5 y ×2 por ser observacional. Su muestra (1994-2011) incluye las crisis de 2008-2009 y 2011-2012, que por eso no validan este canal. Contraste: Oviedo y Sierra (2019) atribuyen ≈ 5 % de la variación de la actividad a los TOT (2001-2016), frente a ≈ 12 % que se deriva de Hernández (0,34²). No está en el catálogo (cita de T07)",
-   "peldano": 2,
+   "fuente": "Hernández, G. (2013), «Colombia: términos de intercambio y fluctuaciones de la producción», Revista CEPAL 110: 113-131, Cuadro 2, columna (3) (p. 123): +1 % en el crecimiento de los TOT sube 0,0215 puntos el crecimiento trimestral del PIB (t = 4,08), y el efecto total con la persistencia, impreso en la misma columna, es 0,0318; en desviaciones típicas pasa de 0,23 a 0,34 (0,2315 y 0,3418; T07 P11). Central = punto medio de 0,0215 y 0,0318 (0,0267); rango ×0,5 y ×2 de cada lectura (bajo = 0,0215/2, alto = 2 × 0,0318). Es una regresión de series de tiempo, un diseño solo correlacional: peldaño 3 (M0.3; el banco de efectos le da κ = 2 al intervalo del estudio: [0,0008; 0,042]). Su muestra (1994-2011) incluye las crisis de 2008-2009 y 2011-2012, que por eso no validan este canal. Contraste: Oviedo y Sierra (2019) atribuyen ≈ 5 % de la variación de la actividad a los TOT (2001-2016), frente a ≈ 12 % que se deriva de Hernández (0,34²). Banco de efectos: `hernandez-2013-tot-pib`; catálogo: `hernandez-2013-terminos-de-intercambio-produccion`",
+   "peldano": 3,
    "rol": "ancla"
   },
   {
@@ -1635,13 +1635,13 @@
   {
    "simbolo": "η",
    "latex": "\\eta",
-   "que": "Elasticidad del recaudo tributario al PIB nominal en el ciclo (en el largo plazo la base guarda su razón con el PIB)",
+   "que": "Elasticidad del recaudo tributario al PIB real en el ciclo (en el largo plazo la base guarda su razón con el PIB)",
    "neutro": 1,
    "bajo": 0.8,
-   "central": 1.0,
+   "central": 0.96,
    "alto": 1.77,
    "unidad": "elasticidad",
-   "fuente": "Rincón, Berthel y Gómez (2003), Gráfica 4 (p. 17): ≈ 0,8 a mediados de los ochenta y más de 1 a finales de los noventa, en estimación recursiva; el 1,77 es la elasticidad del Box-Cox no restringido evaluada en las medias (Anexo 3, p. 30), y el modelo doble logarítmico restringido no se rechaza al 1 %. `f02-rincon-berthel-gomez-2003-balance-fiscal-estructural`. Variante: CARF (2026), cuadro 1, p. 4: 1,157 a 1,185 (`h1-carf-documento-tecnico-elasticidades-recaudo-2026`), que usa datos hasta 2025: con ella el recaudo de la bóveda deja de ser prueba",
+   "fuente": "Rincón, Berthel y Gómez (2003), Borradores de Economía 246, Anexo 3, salida 3.6 (p. 32 del PDF): modelo doble logarítmico estimado por MCO con T = 33 (1970-2002) sobre el PIB real (pesos de 1994): elasticidad constante ε̂ = 0,96, que los autores adoptan (la elasticidad unitaria no se rechaza); en el artículo el símbolo es ε, y η es otra elasticidad (la de las ventas de Ecopetrol, 1,91). La Gráfica 4 (p. 17) da ≈ 0,8 a mediados de los ochenta y más de 1 a finales de los noventa, en estimación recursiva; el 1,77 es la elasticidad del Box-Cox no restringido evaluada en las medias (Anexo 3, p. 30), un modelo que los autores no adoptan: extremo alto del rango. Rango = envolvente [0,8; 1,77] (M0.4). Banco de efectos: `rincon-2003-elasticidad-recaudo`. `f02-rincon-berthel-gomez-2003-balance-fiscal-estructural`. Variante: CARF (2026), cuadro 1, p. 4: 1,157 a 1,185 (`h1-carf-documento-tecnico-elasticidades-recaudo-2026`), que usa datos hasta 2025: con ella el recaudo de la bóveda deja de ser prueba",
    "peldano": 2,
    "rol": "ancla"
   },
@@ -1661,13 +1661,13 @@
   {
    "simbolo": "θ_p",
    "latex": "\\theta_p",
-   "que": "Elasticidad de la renta petrolera del GNC (componente exportador de los dividendos de Ecopetrol) al precio de exportación del año anterior",
+   "que": "Elasticidad del componente de exportaciones de los excedentes financieros de Ecopetrol que pasan al GNC (no toda la renta petrolera) al precio de exportación del año anterior",
    "neutro": 0,
    "bajo": 0.72,
    "central": 1.44,
    "alto": 2.88,
    "unidad": "elasticidad",
-   "fuente": "Rincón, Berthel y Gómez (2003), pp. 17-18 y Anexo 3, salida 3.8: ln(CE_t) = α + θ ln(PX_{t−1}), con CE el componente exportador de los excedentes que Ecopetrol transfiere al GNC (dividendos) y PX el precio implícito de exportación del crudo (dólares por barril); MCO, T = 12 (1991-2002), R² ajustado 0,75, F = 4,5, significativo solo al 10 %; la nota 5 dice que no se separó el efecto cantidad. Punto colombiano correlacional: ×0,5 y ×2. `f02-rincon-berthel-gomez-2003-balance-fiscal-estructural`",
+   "fuente": "Rincón, Berthel y Gómez (2003), pp. 17-18 y Anexo 3, salida 3.8: ln(CE_t) = α + θ ln(PX_{t−1}), con CE el componente exportador de los excedentes que Ecopetrol transfiere al GNC (dividendos) y PX el precio implícito de exportación del crudo (dólares por barril); MCO, T = 12 (1991-2002), R² ajustado 0,75, F = 4,5, significativo solo al 10 %; la nota 5 dice que no se separó el efecto cantidad. El R² ajustado de 0,75 con F = 4,5 y T = 12 no cuadran para un regresor (se esperaría F ≈ 33): error de impresión del anexo o regresores no mostrados (la sección 5.1 añade una dummy); la cifra 1,44 se mantiene. Sin e.e. ni t. Punto colombiano correlacional: ×0,5 y ×2. Banco de efectos: `rincon-2003-renta-petrolera`. `f02-rincon-berthel-gomez-2003-balance-fiscal-estructural`",
    "peldano": 2,
    "rol": "ancla"
   },
@@ -2029,9 +2029,9 @@
    "neutro": 0,
    "bajo": 2.9,
    "central": 11.2,
-   "alto": 12.9,
+   "alto": 14.2,
    "unidad": "puntos porcentuales de población fuera de pobreza (mediana municipal; en M2.25 se dividen por 100)",
-   "fuente": "Acemoglu, García-Jimeno y Robinson (2015), NBER WP 19813, Tabla 5 (p. 46 del PDF): 57,1 → 60,0 (parcial, lineal), 68,3 (general, lineal) y 70,0 (general, no lineal); vía T02 P6.1. `f13-agjr-2015-capacidad-estatal-red`",
+   "fuente": "Acemoglu, García-Jimeno y Robinson (2015), American Economic Review 105(8): 2364-2409, Tabla 5 (p. 2389 impresa; p. 26 del PDF), Panel I (modelo lineal): 57,1 → 60,0 (parcial) y 68,3 (general); el modelo no lineal, estimado por SMM, da 71,3 (general) y 61,8 (parcial). Bajo = 60,0 − 57,1 = 2,9; central = 68,3 − 57,1 = 11,2; alto = 71,3 − 57,1 = 14,2 (envolvente de cifras sin e.e., M0.4); vía T02 P6.1. El 70,0 y el 12,9 eran del documento de trabajo NBER w19813 (estimación no lineal por MLE). Banco de efectos: `agjr-2015-capacidad-estatal-red`. `f13-agjr-2015-capacidad-estatal-red`",
    "peldano": 2,
    "rol": "ancla"
   },
@@ -2109,7 +2109,7 @@
    "central": -0.6,
    "alto": -0.3,
    "unidad": "puntos de crecimiento (en M2.6 se dividen por 100)",
-   "fuente": "Andrian y otros (2024, BID) vía CEPAL (2026), Cuadro 2 (`andrian-2024-bid-el-nino-andes`; `cepal-2026-informe-especial-3-nino`): proyección condicional, de segunda mano; el original no se abrió y los valores por intensidad no son incertidumbre. Rango ×0,5 y ×2 de cada categoría; las categorías van por el pico del ONI con los umbrales de M1. Se combina en M0 por metaanálisis con Martin (2016): −0,76",
+   "fuente": "Andrian y otros (2024, BID; p. 18 del PDF y Gráfico 6, pp. 16-17) y CEPAL (2026), Cuadro 2 (`andrian-2024-bid-el-nino-andes`; `cepal-2026-informe-especial-3-nino`): proyección condicional, cifras verificadas en el original por el banco de efectos (`andrian-2024-nino-crecimiento`, 9-dic); sin error estándar ni intervalo: los valores por intensidad no son incertidumbre. El escenario extraordinario del estudio es de +2,5 °C en el Niño 3.4 (moderado 1,25; fuerte 1,7; nota 20, p. 16), no los 2,25 °C, que son la definición de la CEPAL. Rango ×0,5 y ×2 de cada categoría; las categorías van por el pico del ONI con los umbrales de M1. Se combina en M0 por metaanálisis con Martin (2016): −0,76",
    "peldano": 2,
    "rol": "ancla provisional"
   },
@@ -2129,13 +2129,13 @@
   {
    "simbolo": "β^π_N",
    "latex": "\\beta^\\pi_N",
-   "que": "Efecto de El Niño fuerte en la inflación del año siguiente (moderado 1,7 y extremo 3,3, cada uno con ×0,5 y ×2)",
+   "que": "Efecto de El Niño fuerte en la inflación del año siguiente (supuesto del motor; el estudio da el mismo año calendario) (moderado 1,7 y extremo 3,3, cada uno con ×0,5 y ×2)",
    "neutro": 0,
    "bajo": 1.15,
    "central": 2.3,
    "alto": 4.6,
    "unidad": "puntos de inflación",
-   "fuente": "Andrian y otros (2024) vía CEPAL (2026), Cuadro 2: proyección de segunda mano, original sin abrir. Rango ×0,5 y ×2, que cubre el 1,2 de Martin (2016). Alimentos: +7,3 puntos entre los meses 5 y 9 con El Niño fuerte (Abril-Salcedo y otros 2020; `abril-salcedo-2020-nino-alimentos`)",
+   "fuente": "Andrian y otros (2024; p. 6 del PDF y Gráfico 7) y CEPAL (2026), Cuadro 2: proyección, cifras verificadas en el original por el banco de efectos (`andrian-2024-nino-inflacion`, 9-dic), sin e.e. ni intervalo. El estudio da el crecimiento y la inflación del mismo año calendario: poner la inflación en el año siguiente es un supuesto del motor. Escenario extraordinario de +2,5 °C. Rango ×0,5 y ×2, que cubre el 1,2 de Martin (2016). Alimentos: +7,3 puntos entre los meses 5 y 9 con El Niño fuerte (Abril-Salcedo y otros 2020; `abril-salcedo-2020-nino-alimentos`)",
    "peldano": 2,
    "rol": "ancla provisional"
   },
@@ -3364,7 +3364,7 @@
    "hallazgo": "c_C y la regla de rangos; δ_móvil y T_k",
    "lente": "evidencia",
    "gravedad": "baja",
-   "que_se_hizo": "Aplicado: c_C central 0,075 (promedio) y de segunda mano; la cabecera agrega «punto sin rango: ×0,5 y ×2»; δ_móvil sale de los parámetros (no tiene ecuación); T_k sin el 5 sin fuente (8, con ×0,5 y ×2)."
+   "que_se_hizo": "Aplicado: c_C central 0,075 (promedio) y de segunda mano (el 9-dic pasa a 0,0833 = 1/12, de Knack y Keefer, sin el 0,067 de Zak y Knack, no verificado); la cabecera agrega «punto sin rango: ×0,5 y ×2»; δ_móvil sale de los parámetros (no tiene ecuación); T_k sin el 5 sin fuente (8, con ×0,5 y ×2)."
   },
   {
    "hallazgo": "κ_K: el alto de 0,28 supone 2,5 puntos",
@@ -3406,7 +3406,7 @@
    "hallazgo": "β_T: su muestra incluye eventos de validación; aritmética confusa",
    "lente": "evidencia",
    "gravedad": "baja",
-   "que_se_hizo": "Aplicado: 2008-2009 y 2011-2012 pasan a «Anclan»; aritmética explicada (0,0212 × 0,34/0,23)."
+   "que_se_hizo": "Aplicado: 2008-2009 y 2011-2012 pasan a «Anclan»; aritmética explicada (0,0212 × 0,34/0,23). Actualizado el 9-dic con el banco de efectos: 0,0215 (no 0,0212) y 0,0318 impreso (no 0,031); peldaño 3."
   },
   {
    "hallazgo": "d_t: n = 2 mezcla un año con regla y otro con escape",
@@ -3805,6 +3805,16 @@
    "**Neutro.** Con ν_L = ν_N = ν_c = ν_H = 0 y a^resc = 0, M2.4, M2.6, M2.9 y M2.20 son las del 5-dic.",
    "**Clasificación de los enlaces.** Donde la tabla de «Entradas» de M2 difiere de `datos/acople_aleatorio.json`, manda el JSON: los enlaces de choque que vienen de M1 (e01 a e15) llevan A1 desde la respuesta 18 de Edwin (9-dic), salvo lo que M2 suma como plata (desembolsos, remesas, producción y financiamiento multilateral), que pasa con σ = 0, y la inversión efectiva de M3 (e16) es contable, porque M2 la suma al capital público en pesos.",
    "**Adopción digital de M7.** M2 lee `m7.digital` (adopción de celular, internet y banda ancha) del mismo año, como dice el contrato; la tabla de «Entradas» no la listaba."
+  ],
+  "integracion_banco_9dic": [
+   "Eslava, Haltiwanger, Kugler y Kugler (2013), `eslava-2013-apertura-ptf` (β_τ, M2#6): versión publicada (Review of Economic Dynamics 16(1), Tabla 6): 0,0207 con t = 2,15 (antes 0,033 del documento de trabajo); rango [0,00183; 0,0396] (antes [0,013; 0,052]). El 0,0326 del documento de trabajo queda como nota.",
+   "Acemoglu, García-Jimeno y Robinson (2015), `agjr-2015-capacidad-estatal-red` (β_AG, M2#59): cifras de la versión publicada (American Economic Review 105(8)); el alto pasa de 12,9 a 14,2 (rango [2,9; 14,2]); el central (11,2) y el bajo no cambian.",
+   "Hernández (2013), `hernandez-2013-tot-pib` (β_T, M2#27): 0,0215 (t = 4,08) y 0,0318 con la persistencia (antes 0,0212 y 0,031); central = punto medio, 0,0267 (antes 0,026); rango [0,0108; 0,0636]; peldaño 3 (antes 2) por ser una serie de tiempo solo correlacional (M0.3).",
+   "Knack (2002), `knack-2002-confianza-crecimiento` (c_C, M2#10): central 1/12 = 0,0833 (antes 0,075, promedio con el 0,067 de Zak y Knack); rango [0,0416; 0,167]. El 0,067 queda anotado como no verificado.",
+   "Rincón, Berthel y Gómez (2003), `rincon-2003-elasticidad-recaudo` (η, M2#29): central 0,96 (antes 1,0), sobre el PIB real; rango [0,8; 1,77].",
+   "Rincón, Berthel y Gómez (2003), `rincon-2003-renta-petrolera` (θ_p, M2#31): se rotula el componente que mide (exportaciones de los excedentes financieros de Ecopetrol que pasan al GNC, no toda la renta petrolera) y se anota que el F y el R² del anexo no cuadran; el 1,44 se mantiene.",
+   "Acemoglu, Naidu, Restrepo y Robinson (2019), `acemoglu-2019-democracia-crecimiento` (H_S, M2#9): «25–30 años»; central 25 (antes 30), rango [25; 30].",
+   "Andrian y otros (2024), `andrian-2024-nino-crecimiento` y `andrian-2024-nino-inflacion` (β_N, M2#65; β^π_N, M2#67): el escenario extraordinario es +2,5 °C en el Niño 3.4 (antes 2,25, que es la definición de la CEPAL); −0,9 y +3,3 no cambian. La inflación «del año siguiente» es un supuesto del motor: el estudio da crecimiento e inflación para el mismo año (2024). M1 (O^ext) ya usa 2,5."
   ]
  }
 }

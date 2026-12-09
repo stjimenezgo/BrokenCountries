@@ -2892,7 +2892,7 @@
       "ilegal",
       "tierra"
     ],
-    "descripcion": "Episodio de El Niño: AMJ 1997 a MAM 1998; pico de +2,37 °C en NDJ 1997. Evento extremo (pico por encima de +2,25 °C, umbral de CEPAL 2026). Daños de USD 564 millones (0,57 % del PIB) según la CEPAL vía prensa, sin verificar.",
+    "descripcion": "Episodio de El Niño: AMJ 1997 a MAM 1998; pico de +2,37 °C en NDJ 1997. Con el umbral de la CEPAL 2026 (+2,25 °C) es evento extremo; con el de los motores (+2,5 °C, el escenario extraordinario de Andrian y otros, desde el 9-dic) no lo es. Daños de USD 564 millones (0,57 % del PIB) según la CEPAL vía prensa, sin verificar.",
     "fuente": "NOAA CPC (2026). Oceanic Niño Index (ONI), ERSSTv5. Consultado el 5-dic-2026. [catálogo F20: noaa-oni-enso]",
     "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php",
     "clase": "exógeno",
@@ -5240,7 +5240,7 @@
       "ilegal",
       "tierra"
     ],
-    "descripcion": "Episodio de El Niño: SON 2014 a AMJ 2016; pico de +2,59 °C en NDJ 2015. Evento extremo (pico por encima de +2,25 °C). Daños y pérdidas de 3,1 billones de pesos (DNP vía Banco Mundial; 1,6 billones invertidos en recuperación); pérdida de 0,59 % del PIB en 2015 (−0,6 pp de crecimiento, Melo León y otros 2020); alimentos para hogares de bajos ingresos +12,3 % en 2015-2016; siembras −0,4 % y arroz −11,9 % en 2014.",
+    "descripcion": "Episodio de El Niño: SON 2014 a AMJ 2016; pico de +2,59 °C en NDJ 2015. Evento extremo con el umbral de los motores (+2,5 °C, el escenario extraordinario de Andrian y otros, desde el 9-dic) y con el de la CEPAL (+2,25 °C). Daños y pérdidas de 3,1 billones de pesos (DNP vía Banco Mundial; 1,6 billones invertidos en recuperación); pérdida de 0,59 % del PIB en 2015 (−0,6 pp de crecimiento, Melo León y otros 2020); alimentos para hogares de bajos ingresos +12,3 % en 2015-2016; siembras −0,4 % y arroz −11,9 % en 2014.",
     "fuente": "NOAA CPC (2026). Oceanic Niño Index (ONI), ERSSTv5. Consultado el 5-dic-2026. [catálogo F20: noaa-oni-enso]; Banco Mundial (2022). Colombia: Notas sectoriales de política. Gestión del riesgo de desastres y resiliencia. Washington, D.C. [catálogo F20: bm-2022-nota-riesgo-desastres]; CEPAL (2026). Los efectos del fenómeno El Niño en América Latina y el Caribe y recomendaciones para enfrentarlo. Informe Especial de la CEPAL N.º 3, noviembre de 2026. Santiago. [catálogo F20: cepal-2026-informe-especial-3-nino]; DNP-Sinergia, «Balance de Resultados 2017» (abril de 2018) [ficha de plan 2014, ref. 4]",
     "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php",
     "clase": "exógeno",

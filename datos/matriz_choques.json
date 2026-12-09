@@ -2854,12 +2854,12 @@
         "nota": "Es un escenario para el año 2024 (VAR con El Niño exógeno), no un efecto por cada año de un episodio: contar por episodio, en el gobierno de su pico (brecha 05 §2)."
       },
       {
-        "nombre": "Δ crecimiento del PIB con El Niño extremo (+2,25 °C en Niño 3.4)",
+        "nombre": "Δ crecimiento del PIB con El Niño extremo (+2,5 °C en Niño 3.4)",
         "bajo": null,
         "central": -0.9,
         "alto": null,
         "unidad": "puntos porcentuales",
-        "fuente": "Andrian y otros (2024) vía CEPAL (2026)",
+        "fuente": "Andrian y otros (2024), escenario extraordinario de +2,5 °C (nota 20, p. 16 del original; cifra también en CEPAL 2026, Cuadro 2; verificada por el banco de efectos el 9-dic)",
         "id_fuente": "andrian-2024-bid-el-nino-andes",
         "peldaño": 2,
         "rol": "ancla",
@@ -3042,8 +3042,8 @@
       "M1"
     ],
     "corte_calibracion": 2005,
-    "pendiente": "Umbrales de Andrian y otros en el original (bloqueado por el editor); impactos de los episodios anteriores a 1997.",
-    "notas": "Dos estudios que miden lo mismo (Andrian y Martin, −0,76 pp) se combinan con metaanálisis en el banco. [Integración de brechas, 5-dic-2026] El Niño se cuenta por episodio y no por año (brecha 05): sumar el pico anual contaba dos veces seis episodios. «Extremo» = +2,25 °C en Niño 3.4 (CEPAL 2026, nota 2). Con series anuales de 1972-2025 el coeficiente de El Niño no es significativo. [8-dic, decisión 11] Los parámetros de la senda (M1.37 y M1.8) son comunes a todos los cruces natural.* y viven en esta fila. M1.7 queda igual: el IPCC no halla consenso sobre las frecuencias de las fases. M1 propone además «La Niña extrema» como prueba de estrés con fecha (pregunta 3 de M1, pendiente de Edwin)."
+    "pendiente": "Impactos de los episodios anteriores a 1997. (Los escenarios de Andrian y otros se leyeron en el original el 9-dic: 1,25, 1,7 y 2,5 °C, nota 20, p. 16.)",
+    "notas": "Dos estudios que miden lo mismo (Andrian y Martin, −0,76 pp) se combinan con metaanálisis en el banco. [Integración de brechas, 5-dic-2026] El Niño se cuenta por episodio y no por año (brecha 05): sumar el pico anual contaba dos veces seis episodios. «Extremo» = +2,5 °C en el Niño 3.4, el escenario extraordinario de Andrian y otros (nota 20, p. 16); la CEPAL (2026, nota 2) lo define en +2,25 °C, que el motor ya no usa (9-dic). Con series anuales de 1972-2025 el coeficiente de El Niño no es significativo. [8-dic, decisión 11] Los parámetros de la senda (M1.37 y M1.8) son comunes a todos los cruces natural.* y viven en esta fila. M1.7 queda igual: el IPCC no halla consenso sobre las frecuencias de las fases. M1 propone además «La Niña extrema» como prueba de estrés con fecha (pregunta 3 de M1, pendiente de Edwin)."
   },
   {
     "id": "natural.fiscal",

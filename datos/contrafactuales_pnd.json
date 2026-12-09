@@ -9561,7 +9561,7 @@
      "nota": "solo choques exógenos (arquitectura §2.7); un episodio cuenta una vez, en el gobierno de su pico (brecha 05)"
     }
    },
-   "justificacion": "Separación de factores (Q2a) con un choque exógeno, contado por episodio (brecha 05). Andrian y otros (2024; VAR con El Niño como variable exógena, leído en el resumen de Crossref y en el Cuadro 2 de CEPAL 2026; el original del BID no abrió) es un escenario para el año 2024: un El Niño moderado, fuerte o extremo resta 0,5 / 0,6 / 0,9 puntos de crecimiento y suma 1,7 / 2,3 / 3,3 puntos de inflación ese año; no es un efecto por cada año de un episodio. «Extremo» = +2,25 °C en Niño 3.4 (CEPAL 2026, nota 2). Medición colombiana de un episodio: −0,6 % del PIB en 2015 (Melo León y otros 2020, DNP; solo ese año). La persistencia está en disputa: reversión antes de dos años (Beltran y otros, FMI 2023, vía CEPAL) frente a −2 % del PIB regional en tres años (CEPAL 2026). Rango por episodio extremo: 0,6 a 1,8 puntos, central 0,9. Con series anuales de 1972-2025 el coeficiente de El Niño no es significativo con ninguna codificación: los datos ni confirman ni contradicen el parámetro. La parte propia de los daños (por ejemplo, el racionamiento de 1992) va en los contrafactuales del plan (CF-1990-4).",
+   "justificacion": "Separación de factores (Q2a) con un choque exógeno, contado por episodio (brecha 05). Andrian y otros (2024; VAR con El Niño como variable exógena, leído en el original por el banco de efectos el 9-dic, y antes en el resumen de Crossref y en el Cuadro 2 de CEPAL 2026) es un escenario para el año 2024: un El Niño moderado, fuerte o extremo resta 0,5 / 0,6 / 0,9 puntos de crecimiento y suma 1,7 / 2,3 / 3,3 puntos de inflación ese año; no es un efecto por cada año de un episodio. «Extremo» = +2,5 °C en el Niño 3.4, el escenario extraordinario de Andrian y otros (nota 20, p. 16 del original), que es el corte de los motores; la CEPAL (2026, nota 2) lo define en +2,25 °C. Medición colombiana de un episodio: −0,6 % del PIB en 2015 (Melo León y otros 2020, DNP; solo ese año). La persistencia está en disputa: reversión antes de dos años (Beltran y otros, FMI 2023, vía CEPAL) frente a −2 % del PIB regional en tres años (CEPAL 2026). Rango por episodio extremo: 0,6 a 1,8 puntos, central 0,9. Con series anuales de 1972-2025 el coeficiente de El Niño no es significativo con ninguna codificación: los datos ni confirman ni contradicen el parámetro. La parte propia de los daños (por ejemplo, el racionamiento de 1992) va en los contrafactuales del plan (CF-1990-4).",
    "fuente": "T07 P10, P11 (ENSO) y P12; D4 GOB_MESES_EL_NINO y ONI_PICO_ANUAL. D4 ENSO_EPISODIOS; NOAA, tabla ONI v6; brecha 05 §2 (Andrian y otros 2024 vía Crossref y CEPAL 2026; Melo León y otros 2020; Beltran y otros 2023).",
    "metricas": [
     {
@@ -9596,6 +9596,7 @@
      "crecimiento_perdido_acumulado_pp": 0.6,
      "reparto_por_meses_pp": 0.6,
      "con_extremo_225_pp": 0.6,
+     "con_extremo_250_pp": 0.6,
      "antes_suma_por_anio_pp": 0.6,
      "antes_anios_con_nino_moderado_o_mas": [
       "1972 (ONI 1,84: −0,6)"
@@ -9607,6 +9608,7 @@
      "crecimiento_perdido_acumulado_pp": 0.0,
      "reparto_por_meses_pp": 0.0,
      "con_extremo_225_pp": 0.0,
+     "con_extremo_250_pp": 0.0,
      "antes_suma_por_anio_pp": 0.0,
      "antes_anios_con_nino_moderado_o_mas": []
     },
@@ -9616,6 +9618,7 @@
      "crecimiento_perdido_acumulado_pp": 0.0,
      "reparto_por_meses_pp": 0.19,
      "con_extremo_225_pp": 0.0,
+     "con_extremo_250_pp": 0.0,
      "antes_suma_por_anio_pp": 0.9,
      "antes_anios_con_nino_moderado_o_mas": [
       "1982 (ONI 2,12: −0,9)"
@@ -9627,6 +9630,7 @@
      "crecimiento_perdido_acumulado_pp": 0.9,
      "reparto_por_meses_pp": 0.71,
      "con_extremo_225_pp": 0.6,
+     "con_extremo_250_pp": 0.6,
      "antes_suma_por_anio_pp": 1.4,
      "antes_anios_con_nino_moderado_o_mas": [
       "1983 (ONI 2,14: −0,9)",
@@ -9639,6 +9643,7 @@
      "crecimiento_perdido_acumulado_pp": 0.5,
      "reparto_por_meses_pp": 0.5,
      "con_extremo_225_pp": 0.5,
+     "con_extremo_250_pp": 0.5,
      "antes_suma_por_anio_pp": 0.5,
      "antes_anios_con_nino_moderado_o_mas": [
       "1987 (ONI 1,49: −0,5)"
@@ -9650,6 +9655,7 @@
      "crecimiento_perdido_acumulado_pp": 0.6,
      "reparto_por_meses_pp": 0.6,
      "con_extremo_225_pp": 0.6,
+     "con_extremo_250_pp": 0.6,
      "antes_suma_por_anio_pp": 1.1,
      "antes_anios_con_nino_moderado_o_mas": [
       "1991 (ONI 1,43: −0,5)",
@@ -9662,6 +9668,7 @@
      "crecimiento_perdido_acumulado_pp": 0.9,
      "reparto_por_meses_pp": 0.9,
      "con_extremo_225_pp": 0.9,
+     "con_extremo_250_pp": 0.6,
      "antes_suma_por_anio_pp": 1.8,
      "antes_anios_con_nino_moderado_o_mas": [
       "1997 (ONI 2,37: −0,9)",
@@ -9674,6 +9681,7 @@
      "crecimiento_perdido_acumulado_pp": 0.0,
      "reparto_por_meses_pp": 0.06,
      "con_extremo_225_pp": 0.0,
+     "con_extremo_250_pp": 0.0,
      "antes_suma_por_anio_pp": 0.5,
      "antes_anios_con_nino_moderado_o_mas": [
       "2002 (ONI 1,19: −0,5)"
@@ -9685,6 +9693,7 @@
      "crecimiento_perdido_acumulado_pp": 0.5,
      "reparto_por_meses_pp": 0.44,
      "con_extremo_225_pp": 0.5,
+     "con_extremo_250_pp": 0.5,
      "antes_suma_por_anio_pp": 0.0,
      "antes_anios_con_nino_moderado_o_mas": []
     },
@@ -9694,6 +9703,7 @@
      "crecimiento_perdido_acumulado_pp": 0.6,
      "reparto_por_meses_pp": 0.6,
      "con_extremo_225_pp": 0.6,
+     "con_extremo_250_pp": 0.6,
      "antes_suma_por_anio_pp": 0.6,
      "antes_anios_con_nino_moderado_o_mas": [
       "2009 (ONI 1,50: −0,6)"
@@ -9705,6 +9715,7 @@
      "crecimiento_perdido_acumulado_pp": 0.0,
      "reparto_por_meses_pp": 0.0,
      "con_extremo_225_pp": 0.0,
+     "con_extremo_250_pp": 0.0,
      "antes_suma_por_anio_pp": 0.0,
      "antes_anios_con_nino_moderado_o_mas": []
     },
@@ -9714,6 +9725,7 @@
      "crecimiento_perdido_acumulado_pp": 0.9,
      "reparto_por_meses_pp": 0.9,
      "con_extremo_225_pp": 0.9,
+     "con_extremo_250_pp": 0.9,
      "antes_suma_por_anio_pp": 2.3,
      "antes_anios_con_nino_moderado_o_mas": [
       "2015 (ONI 2,59: −0,9)",
@@ -9727,6 +9739,7 @@
      "crecimiento_perdido_acumulado_pp": 0.5,
      "reparto_por_meses_pp": 0.5,
      "con_extremo_225_pp": 0.5,
+     "con_extremo_250_pp": 0.5,
      "antes_suma_por_anio_pp": 0.0,
      "antes_anios_con_nino_moderado_o_mas": []
     },
@@ -9736,6 +9749,7 @@
      "crecimiento_perdido_acumulado_pp": 0.6,
      "reparto_por_meses_pp": 1.05,
      "con_extremo_225_pp": 0.6,
+     "con_extremo_250_pp": 0.6,
      "antes_suma_por_anio_pp": 2.1,
      "antes_anios_con_nino_moderado_o_mas": [
       "2023 (ONI 1,99: −0,6)",
@@ -9749,11 +9763,12 @@
      "crecimiento_perdido_acumulado_pp": 0.9,
      "reparto_por_meses_pp": 0.45,
      "con_extremo_225_pp": 0.9,
+     "con_extremo_250_pp": 0.9,
      "antes_suma_por_anio_pp": 0.0,
      "antes_anios_con_nino_moderado_o_mas": []
     }
    },
-   "nota_por_plan": "Episodio = al menos 5 trimestres móviles consecutivos con ONI ≥ +0,5 (NOAA y D4 ENSO_EPISODIOS). Cada episodio se asigna al gobierno en que cae su pico (trimestre de máximo ONI) y entra una sola vez, con la pérdida de su categoría: moderado (1,0-1,5) −0,5, fuerte (1,5-2,0) −0,6 y muy fuerte o extremo (≥ 2,0) −0,9 puntos de crecimiento (cortes de esta síntesis; CEPAL define «extremo» como +2,25 °C, columna aparte). Los episodios con pico menor de 1,0 no cuentan. La versión anterior sumaba el pico de cada año calendario (D4 ONI_PICO_ANUAL): contaba dos veces los episodios que cruzan el 31 de diciembre (1982-83, 1986-88, 1991-92, 1997-98, 2015-16 y 2023-24) y asignaba mal por calendario 1982-83, 2002-03, 2018-19 y 2026. El recuento reproduce los 14 valores de GOB_MESES_EL_NINO y los picos de la tabla ONI v6 de la NOAA. Bordes: ASO 1987 (1,49), DJF 1992 (1,54), NDJ 2009 (1,50) y NDJ 2018 (1,05) mueven ±0,1 punto con un redondeo. Rango por episodio extremo: 0,6 (Melo León y otros 2020, 2015) a 1,8 puntos (persistencia de CEPAL 2026), central 0,9. El episodio de 2026 sigue abierto: repetir el recuento al cerrarlo (brecha 05 §2).",
+   "nota_por_plan": "Episodio = al menos 5 trimestres móviles consecutivos con ONI ≥ +0,5 (NOAA y D4 ENSO_EPISODIOS). Cada episodio se asigna al gobierno en que cae su pico (trimestre de máximo ONI) y entra una sola vez, con la pérdida de su categoría: moderado (1,0-1,5) −0,5, fuerte (1,5-2,0) −0,6 y muy fuerte o extremo (≥ 2,0) −0,9 puntos de crecimiento (cortes de esta síntesis; los motores usan +2,5 °C para «extremo», el escenario extraordinario de Andrian y otros: columna `con_extremo_250_pp`; la CEPAL lo define en +2,25 °C: columna `con_extremo_225_pp`). Los episodios con pico menor de 1,0 no cuentan. La versión anterior sumaba el pico de cada año calendario (D4 ONI_PICO_ANUAL): contaba dos veces los episodios que cruzan el 31 de diciembre (1982-83, 1986-88, 1991-92, 1997-98, 2015-16 y 2023-24) y asignaba mal por calendario 1982-83, 2002-03, 2018-19 y 2026. El recuento reproduce los 14 valores de GOB_MESES_EL_NINO y los picos de la tabla ONI v6 de la NOAA. Bordes: ASO 1987 (1,49), DJF 1992 (1,54), NDJ 2009 (1,50) y NDJ 2018 (1,05) mueven ±0,1 punto con un redondeo. Rango por episodio extremo: 0,6 (Melo León y otros 2020, 2015) a 1,8 puntos (persistencia de CEPAL 2026), central 0,9. El episodio de 2026 sigue abierto: repetir el recuento al cerrarlo (brecha 05 §2).",
    "correcciones_brechas": [
     "brecha 05: por episodio y no por año; 2014-18 de 2,3 a 0,9; 2022-26 de 2,1 a 0,6; 2002-06, 2018-22 y 2026-30 de 0 a 0,5, 0,5 y 0,9."
    ]

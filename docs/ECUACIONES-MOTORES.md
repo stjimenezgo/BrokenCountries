@@ -1118,7 +1118,7 @@ $$
 \begin{aligned} cm_t&=\frac{(1-\omega^U_t)\,\pi^{e}_t+\omega^U_t\,\kappa^U_t\,i^{DTF}_t}{100},\qquad U_t=U_{t-1}\left(1+cm_t\right)\\ B^-_t&=(1-\alpha^{am}_t)\,\frac{1+cm_t}{1+\pi^e_t/100}\,B_{t-1}+N_t,\qquad \tilde B^-_t=(1-\alpha^{am}_t)\,\tilde B_{t-1}+N_t\\ T^{relq}_t&=\varrho^{relq}_t\left(B^-_t-\tilde B^-_t\right)^+,\qquad B_t=B^-_t-T^{relq}_t-X_t,\qquad \tilde B_t=\left(1-x_t\right)\tilde B^-_t,\quad x_t=\frac{X_t}{B^-_t-T^{relq}_t} \end{aligned}
 $$
 
-- **M11.7 · Crédito al sector privado sobre el PIB.** Es una corrección de errores estimada por Villar, Salamanca y Murcia (2005, 29 observaciones de 1974 a 2003). A largo plazo el crédito sube 0,35 por cada punto de endeudamiento externo privado y baja 2,27 por cada punto de cuña de represión.
+- **M11.7 · Crédito al sector privado sobre el PIB.** Es una corrección de errores estimada por Villar, Salamanca y Murcia (2005, anexo C: la corrección va de 1976 a 2003, con 28 observaciones, y la etapa de niveles de 1974 a 2003, con 30). Sus ocho coeficientes son de peldaño 3: serie de tiempo solo correlacional (M0.3). A largo plazo el crédito sube 0,35 por cada punto de endeudamiento externo privado y baja 2,27 por cada punto de cuña de represión.
 
 $$
 \begin{aligned}\Delta\ell_t&=-\kappa_\ell\left(\ell_{t-1}-\ell^*_{t-1}\right)+\varphi_0\,\Delta e^{ext}_t+\varphi_1\,\Delta e^{ext}_{t-1}-\varphi_2\,\Delta\rho^{rep}_t-\varphi_3\,\Delta\rho^{rep}_{t-1}-\psi_K\,\ell_{t-1}\,\Xi_{t-1}+\beta_a\,\Delta a_t+w^\ell_t\\ \ell^*_t&=\ell_0+a_1\,e^{ext}_t-a_2\,\rho^{rep}_t,\qquad \Xi_{t-1}=\sum_i\frac{A_{i,t-1}}{\sum_jA_{j,t-1}}\,\frac{\left(\kappa^{tgt}_{i,t}-\kappa_{i,t-1}\right)^+}{\kappa^{tgt}_{i,t}}\end{aligned}
@@ -1250,7 +1250,7 @@ $$
 
 - **Económico externo:** AR(1) de los precios reales con sorpresas remuestreadas por régimen y crisis global de Poisson (M1.2 y M1.3; crisis global: 0,07 al año). El AR(1) estacionario falla fuera de muestra en el carbón y el oro; el remuestreo por regímenes sí reproduce la frecuencia de saltos de los cuatro precios.
 
-**Choques raros como pruebas de estrés** (M10.28; `CHOQUES-MOTOR.md` §4.3): la pandemia, El Niño extremo (más de +2,25 °C), un sismo de magnitud 7 cerca de una ciudad, un desastre con 1.000 o más muertos, un éxodo masivo, el colapso de un régimen de precios y el corte abrupto de la ayuda tienen de uno a cinco casos en 57 años. No se promedian: se corren con fecha elegida y se reportan con y sin el choque.
+**Choques raros como pruebas de estrés** (M10.28; `CHOQUES-MOTOR.md` §4.3): la pandemia, El Niño extremo (+2,5 °C o más, el escenario extraordinario de Andrian y otros; la CEPAL lo define en +2,25 °C), un sismo de magnitud 7 cerca de una ciudad, un desastre con 1.000 o más muertos, un éxodo masivo, el colapso de un régimen de precios y el corte abrupto de la ayuda tienen de uno a cinco casos en 57 años. No se promedian: se corren con fecha elegida y se reportan con y sin el choque.
 
 **Lo nuevo del 8-dic en la capa de choques.**
 
@@ -2106,7 +2106,7 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 *Respuesta de Edwin (9-dic):* **Sí, llevan peso.** Los choques externos de M1 también llevan A1 (10 flechas de M1 pasan a conducta). Lo que el receptor suma como plata, población o regla, lo que va al zoom y las lecturas de M10 siguen con σ = 0. El banco entrega en esos enlaces el intervalo de la media del efecto (M0.22).
 *De:* M10, pregunta 1.
 
-*Ejemplo.* Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,026 por cada log de términos de intercambio, con rango de 0 a 0,062 (Hernández 2013, vía M0). Una caída de 20 % resta 0,58 % del PIB. Con peso aleatorio de σ = 0,3, el mismo choque restaría de 0,34 % a 0,91 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.
+*Ejemplo.* Hoy el efecto de los términos de intercambio en el PIB es una cifra por corrida: 0,0267 por cada log de términos de intercambio, con rango de 0,0108 a 0,0636 (Hernández 2013, vía M0). Una caída de 20 % resta 0,60 % del PIB. Con peso aleatorio de σ = 0,3, el mismo choque restaría de 0,35 % a 0,93 % según el año, en 90 % de los casos. Ese desacuerdo entre episodios (1986, 1998, 2014-2016) es lo que A1 modelaría, pero el banco ya lo abre con su rango: si se suman las dos cosas se cuenta dos veces, salvo que el banco entregue el intervalo de la media y el peso ponga la dispersión.
 
 - (a) No por ahora: las 11 flechas de M1 pasan con σ = 0 y su variación entre episodios queda en el ancho del banco (M0.5 y M0.6). A1 corre solo en las aristas de conducta de los demás motores.
 - (b) Sí, desde ya: el banco entrega el intervalo de la media (no el de predicción) y σ sale de la heterogeneidad entre episodios (M0.22), en las 11 flechas de M1.

@@ -475,8 +475,8 @@
     {
       "id": "M1.8",
       "nombre": "Intensidad y categoría",
-      "latex": "O_t = \\begin{cases} O_{t-1} & F_t = F_{t-1} \\neq \\text{neutral} \\\\ \\text{un pico de } \\hat{\\mathcal{O}}_{F_t} + \\operatorname{sgn}(F_t)\\,\\varpi_O\\,\\frac{\\max\\{t-2026,\\,0\\}}{10} & F_t \\neq F_{t-1},\\ F_t \\neq \\text{neutral} \\\\ 0 & F_t = \\text{neutral} \\end{cases}, \\qquad \\text{cat}_t = \\begin{cases} \\text{extremo} & \\lvert O_t \\rvert \\ge 2{,}25 \\\\ \\text{fuerte} & 1{,}5 \\le \\lvert O_t \\rvert < 2{,}25 \\\\ \\text{moderado} & 1{,}0 \\le \\lvert O_t \\rvert < 1{,}5 \\\\ \\text{débil} & 0{,}5 \\le \\lvert O_t \\rvert < 1{,}0 \\\\ \\text{neutral} & \\lvert O_t \\rvert < 0{,}5 \\end{cases}",
-      "explicacion": "El pico es el del episodio activo en octubre-diciembre, así que fase, pico y efecto usan la misma variable y un año neutral vale 0 (antes se mezclaban la fase de octubre-diciembre y el máximo del año calendario, y 26 de los 29 años neutrales tenían un pico de 0,5 o más). Cuando empieza un episodio, su pico se sortea entre los picos observados de los episodios de esa fase (16 de El Niño y 17 de La Niña en 1970-2024), y se conserva mientras la fase siga (dos años seguidos de la misma fase se tratan como un episodio). Desde 2027 el pico sorteado se corre $\\varpi_O$ °C por década, hacia El Niño y La Niña más intensos por igual (el IPCC espera más variabilidad de la lluvia de ENSO, no solo de El Niño); con $\\varpi_O = 0$ (neutro) es el sorteo de 1970-2026. El intervalo no tiene evidencia directa: la pendiente de los picos de El Niño de 1970-2026 es +0,087 °C por década con error estándar de 0,099 (17 episodios; sin el de 2026, +0,017 con 0,100 y 16), así que la historia no la distingue de cero, y el techo de 0,30 es el límite superior de su intervalo de 95 % (cálculo de este trabajo con `ENSO_EPISODIOS`). Con ese techo, la fracción de episodios de El Niño extremos ($\\lvert O \\rvert \\ge 2{,}25$) pasa de 12 % a 21 %, y los años de El Niño extremo, de 5,9 % a 8,5 % por año en 2027-2040; con 0,15 (punto medio, por convención), a 16 % y 6,9 % (cálculo de este trabajo, con la cadena de M1.7 y los 16 picos de 1970-2024). Como M2 lee la categoría, más picos extremos mueven su efecto en el crecimiento (−0,9 puntos con El Niño extremo) sin ningún término nuevo en M2. La categoría de El Niño es la que M2 usa para su efecto: −0,5, −0,6 o −0,9 puntos de crecimiento con El Niño moderado, fuerte o extremo, que son proyecciones condicionales de Andrian y otros leídas en CEPAL; el débil no tiene efecto medido. La Niña lleva su categoría con los mismos cortes, sin ese efecto. Los cortes de 0,5, 1,0 y 1,5 son los de `ENSO_EPISODIOS` (débil, moderado y fuerte); el de 2,25 es el umbral de extremo de Andrian y otros en el índice Niño 3.4, que aquí se asimila al ONI, así que el «muy fuerte» de `ENSO_EPISODIOS` (2,0 o más) queda repartido entre fuerte y extremo. Se prefiere el remuestreo a la normal $\\mathcal{N}(1{,}42;\\ 0{,}61^2)$ porque la normal da la mitad de los años extremos que se observaron (0,029 por año frente a 3 en 57 años).",
+      "latex": "O_t = \\begin{cases} O_{t-1} & F_t = F_{t-1} \\neq \\text{neutral} \\\\ \\text{un pico de } \\hat{\\mathcal{O}}_{F_t} + \\operatorname{sgn}(F_t)\\,\\varpi_O\\,\\frac{\\max\\{t-2026,\\,0\\}}{10} & F_t \\neq F_{t-1},\\ F_t \\neq \\text{neutral} \\\\ 0 & F_t = \\text{neutral} \\end{cases}, \\qquad \\text{cat}_t = \\begin{cases} \\text{extremo} & \\lvert O_t \\rvert \\ge 2{,}5 \\\\ \\text{fuerte} & 1{,}5 \\le \\lvert O_t \\rvert < 2{,}5 \\\\ \\text{moderado} & 1{,}0 \\le \\lvert O_t \\rvert < 1{,}5 \\\\ \\text{débil} & 0{,}5 \\le \\lvert O_t \\rvert < 1{,}0 \\\\ \\text{neutral} & \\lvert O_t \\rvert < 0{,}5 \\end{cases}",
+      "explicacion": "El pico es el del episodio activo en octubre-diciembre, así que fase, pico y efecto usan la misma variable y un año neutral vale 0 (antes se mezclaban la fase de octubre-diciembre y el máximo del año calendario, y 26 de los 29 años neutrales tenían un pico de 0,5 o más). Cuando empieza un episodio, su pico se sortea entre los picos observados de los episodios de esa fase (16 de El Niño y 17 de La Niña en 1970-2024), y se conserva mientras la fase siga (dos años seguidos de la misma fase se tratan como un episodio). Desde 2027 el pico sorteado se corre $\\varpi_O$ °C por década, hacia El Niño y La Niña más intensos por igual (el IPCC espera más variabilidad de la lluvia de ENSO, no solo de El Niño); con $\\varpi_O = 0$ (neutro) es el sorteo de 1970-2026. El intervalo no tiene evidencia directa: la pendiente de los picos de El Niño de 1970-2026 es +0,087 °C por década con error estándar de 0,099 (17 episodios; sin el de 2026, +0,017 con 0,100 y 16), así que la historia no la distingue de cero, y el techo de 0,30 es el límite superior de su intervalo de 95 % (cálculo de este trabajo con `ENSO_EPISODIOS`). Con ese techo, la fracción de episodios de El Niño extremos ($\\lvert O \\rvert \\ge 2{,}5$) pasa de 6 % a 12 %, y los años de El Niño extremo, de 3,9 % a 5,8 % por año en 2027-2040; con 0,15 (punto medio, por convención), a 9 % y 4,8 % (cálculo de este trabajo, repetido el 9-dic con la cadena de M1.7 y los 16 picos de 1970-2024; con el umbral anterior de 2,25 eran 12 % a 21 %, 5,9 % a 8,5 % y 16 % y 6,9 %). Como M2 lee la categoría, más picos extremos mueven su efecto en el crecimiento (−0,9 puntos con El Niño extremo) sin ningún término nuevo en M2. La categoría de El Niño es la que M2 usa para su efecto: −0,5, −0,6 o −0,9 puntos de crecimiento con El Niño moderado, fuerte o extremo, que son proyecciones condicionales de Andrian y otros leídas en CEPAL; el débil no tiene efecto medido. La Niña lleva su categoría con los mismos cortes, sin ese efecto. Los cortes de 0,5, 1,0 y 1,5 son los de `ENSO_EPISODIOS` (débil, moderado y fuerte); el de 2,5 es el escenario «extraordinario» de Andrian y otros en el índice Niño 3.4 (nota 20, p. 16; la CEPAL define «extremo» como +2,25 °C, que era el corte del motor hasta el 8-dic), que aquí se asimila al ONI, así que el «muy fuerte» de `ENSO_EPISODIOS` (2,0 o más) queda repartido entre fuerte y extremo. Se prefiere el remuestreo a la normal $\\mathcal{N}(1{,}42;\\ 0{,}61^2)$ porque la normal da poco más de un tercio de los años extremos que se observaron (0,013 por año frente a 2 en 57 años; con el corte de 2,25 era la mitad: 0,029 frente a 3).",
       "tipo": "dinámica",
       "peldano": 1,
       "tipo_detalle": "dinámica con regla de clasificación",
@@ -795,7 +795,7 @@
         "tecnologia.politica"
       ],
       "termino_latex": "S^{\\text{tec}}_{k,m,t} = \\big(\\tau_k,\\ \\text{cob}_{k,m,t}\\big)",
-      "canal": "La llegada y la cobertura del celular, el internet y la banda ancha van a M7, que calcula su adopción (M7.5) y se la pasa a M5 (umbrales de protesta: +4,6 % de probabilidad por +10 % de penetración de redes, Rusia; peldaño 3, con el rango duplicado que fija M0) y a M6 (confianza: −6,3 puntos por cobertura 3G plena, IC de −10,4 a −2,2, otros países; peldaño 3, con rango duplicado de −14,5 a +1,9); la cobertura va también a M4 y M6. Actualización del 8-dic (decisión 10): el internet satelital suma a la cobertura efectiva (M1.39) y la IA es una entrada de desinformación y opinión de M5, M6 y M7, sin efecto medido (exploración).",
+      "canal": "La llegada y la cobertura del celular, el internet y la banda ancha van a M7, que calcula su adopción (M7.5) y se la pasa a M5 (umbrales de protesta: +4,6 puntos porcentuales de probabilidad por +10 % de penetración de redes, Rusia; peldaño 3, con el rango duplicado que fija M0) y a M6 (confianza: −6,3 puntos por cobertura 3G plena, IC de −10,4 a −2,2, otros países; peldaño 3, con rango duplicado de −14,5 a +1,9); la cobertura va también a M4 y M6. Actualización del 8-dic (decisión 10): el internet satelital suma a la cobertura efectiva (M1.39) y la IA es una entrada de desinformación y opinión de M5, M6 y M7, sin efecto medido (exploración).",
       "clase": "exógeno (llegada); semiendógeno (cobertura: depende de la inversión y de las subastas)",
       "rezago": "Mismo año.",
       "parametros": [
@@ -1274,7 +1274,7 @@
         "natural.economia",
         "natural.territorio"
       ],
-      "termino_latex": "\\Pr\\big(F_t = j \\mid F_{t-1} = i\\big) = \\Pi_{ij}, \\qquad i, j \\in \\{\\text{Niña},\\ \\text{neutral},\\ \\text{Niño}\\}, \\qquad O_t = \\begin{cases} O_{t-1} & F_t = F_{t-1} \\neq \\text{neutral} \\\\ \\text{un pico de } \\hat{\\mathcal{O}}_{F_t} & F_t \\neq F_{t-1},\\ F_t \\neq \\text{neutral} \\\\ 0 & F_t = \\text{neutral} \\end{cases}, \\qquad \\text{cat}_t = \\begin{cases} \\text{extremo} & \\lvert O_t \\rvert \\ge 2{,}25 \\\\ \\text{fuerte} & 1{,}5 \\le \\lvert O_t \\rvert < 2{,}25 \\\\ \\text{moderado} & 1{,}0 \\le \\lvert O_t \\rvert < 1{,}5 \\\\ \\text{débil} & 0{,}5 \\le \\lvert O_t \\rvert < 1{,}0 \\\\ \\text{neutral} & \\lvert O_t \\rvert < 0{,}5 \\end{cases}",
+      "termino_latex": "\\Pr\\big(F_t = j \\mid F_{t-1} = i\\big) = \\Pi_{ij}, \\qquad i, j \\in \\{\\text{Niña},\\ \\text{neutral},\\ \\text{Niño}\\}, \\qquad O_t = \\begin{cases} O_{t-1} & F_t = F_{t-1} \\neq \\text{neutral} \\\\ \\text{un pico de } \\hat{\\mathcal{O}}_{F_t} & F_t \\neq F_{t-1},\\ F_t \\neq \\text{neutral} \\\\ 0 & F_t = \\text{neutral} \\end{cases}, \\qquad \\text{cat}_t = \\begin{cases} \\text{extremo} & \\lvert O_t \\rvert \\ge 2{,}5 \\\\ \\text{fuerte} & 1{,}5 \\le \\lvert O_t \\rvert < 2{,}5 \\\\ \\text{moderado} & 1{,}0 \\le \\lvert O_t \\rvert < 1{,}5 \\\\ \\text{débil} & 0{,}5 \\le \\lvert O_t \\rvert < 1{,}0 \\\\ \\text{neutral} & \\lvert O_t \\rvert < 0{,}5 \\end{cases}",
       "canal": "M2: −0,5, −0,6 o −0,9 puntos de crecimiento con El Niño moderado, fuerte o extremo (proyecciones condicionales de Andrian y otros) e inflación de alimentos +7,3 puntos de 5 a 9 meses después de uno fuerte (M2 lee la categoría del año anterior); M4: firma por municipio (M1.10). Actualización del 8-dic (decisión 11): desde 2027 el estado del choque es una senda creciente (M1.37: más pérdida esperada, más frecuencia de emergencias y El Niño y La Niña más intensos); el neutro y la sensibilidad son la versión estacionaria de 1970-2026.",
       "clase": "exógeno",
       "rezago": "Crecimiento en el año del pico; alimentos de 5 a 9 meses.",
@@ -1303,7 +1303,7 @@
         },
         {
           "simbolo": "O^ext",
-          "central": 2.25
+          "central": 2.5
         },
         {
           "simbolo": "O^mod",
@@ -1455,13 +1455,13 @@
         },
         {
           "simbolo": "nu",
-          "central": 0.196,
+          "central": 0.182,
           "bajo": 0.172,
           "alto": 0.222
         },
         {
           "simbolo": "1/gamma",
-          "central": 2.4,
+          "central": 2.0,
           "bajo": 1,
           "alto": 14.5
         },
@@ -1469,12 +1469,12 @@
           "simbolo": "R_ef",
           "central": 1.45,
           "bajo": 1.32,
-          "alto": 1.62
+          "alto": 1.61
         },
         {
           "simbolo": "kappa_rig",
           "central": 0.39,
-          "bajo": 0.3,
+          "bajo": 0.31,
           "alto": 0.46
         },
         {
@@ -2550,9 +2550,9 @@
     },
     {
       "choque": "El Niño extremo dos años seguidos",
-      "casos": "3 años extremos (1997-98, 2015-16 y 2026)",
-      "tasa": "0,053 (0,011 a 0,154)",
-      "como_se_usa": "Dos años seguidos con $O_t \\ge 2{,}25$",
+      "casos": "2 episodios extremos (2015-16 y 2026; con el corte de 2,25 eran 3, con 1997-98)",
+      "tasa": "0,035 (0,004 a 0,127)",
+      "como_se_usa": "Dos años seguidos con $O_t \\ge 2{,}5$",
       "llega_a": "M2, M3, M4"
     },
     {
@@ -3185,10 +3185,10 @@
       "que": "Umbral de El Niño extremo",
       "neutro": null,
       "bajo": null,
-      "central": 2.25,
+      "central": 2.5,
       "alto": null,
       "unidad": "°C",
-      "fuente": "`andrian-2024-bid-el-nino-andes` vía `cepal-2026-informe-especial-3-nino` (Cuadro 2, nota 2): umbral del índice Niño 3.4 que aquí se asimila al ONI; los efectos de Andrian y otros son proyecciones condicionales",
+      "fuente": "`andrian-2024-bid-el-nino-andes` (Andrian y otros 2024; efectos `andrian-2024-nino-crecimiento` y `andrian-2024-nino-inflacion` del banco), nota 20, p. 16: escenario «extraordinario» de +2,5 °C en el índice Niño 3.4 (moderado 1,25; fuerte 1,7), que aquí se asimila al ONI; los efectos de Andrian y otros son proyecciones condicionales a ese escenario. La CEPAL (2026, Cuadro 2, nota 2) define «extremo» como +2,25 °C: ese era el valor del motor hasta el 8-dic y no es de Andrian",
       "peldano": 2,
       "rol": "ancla",
       "sin_evidencia": false
@@ -3202,7 +3202,7 @@
       "central": 1.5,
       "alto": null,
       "unidad": "°C",
-      "fuente": "Convención de `ENSO_EPISODIOS` y de `noaa-oni-enso` («7 de 16 con pico ≥ 1,5»); los umbrales de Andrian y otros no se leyeron (original bloqueado)",
+      "fuente": "Convención de `ENSO_EPISODIOS` y de `noaa-oni-enso` («7 de 16 con pico ≥ 1,5»); los escenarios de Andrian y otros son de +1,25 (moderado), +1,7 (fuerte) y +2,5 °C (extraordinario), nota 20, p. 16: son niveles de escenario y no cortes de categoría, y el motor conserva la convención de `ENSO_EPISODIOS`",
       "peldano": 1,
       "rol": "supuesto",
       "sin_evidencia": false
@@ -3372,10 +3372,10 @@
       "que": "Inverso del periodo de incubación",
       "neutro": null,
       "bajo": 0.172,
-      "central": 0.196,
+      "central": 0.182,
       "alto": 0.222,
       "unidad": "por día",
-      "fuente": "`lauer-2020-incubacion-covid` (mediana de 5,1 días; IC 95 %: 4,5 a 5,8)",
+      "fuente": "`lauer-2020-incubacion-covid`: media de 5,5 días de la misma log-normal que da la mediana de 5,1; como la salida del compartimento de expuestos es exponencial, ν = 1/media = 1/5,5 = 0,182 por día (no 1/mediana = 0,196). Bajo y alto son 1/5,8 y 1/4,5, del IC 95 % de la mediana (4,5 a 5,8), porque la media no trae intervalo impreso",
       "peldano": 3,
       "rol": "ancla",
       "sin_evidencia": false
@@ -3414,10 +3414,10 @@
       "que": "Duración infecciosa, $T_g - 1/\\nu$",
       "neutro": null,
       "bajo": 1,
-      "central": 2.4,
+      "central": 2.0,
       "alto": 14.5,
       "unidad": "días",
-      "fuente": "Derivado aquí: el mínimo de 1 día es por construcción, sin fuente (evita duraciones nulas o negativas); el máximo sale de 19 − 4,5",
+      "fuente": "Derivado aquí: el mínimo de 1 día es por construcción, sin fuente (evita duraciones nulas o negativas); el máximo sale de 19 − 4,5 y el central, de 7,5 − 5,5 (el 9-dic; antes 7,5 − 5,1, con la mediana de la incubación)",
       "peldano": 4,
       "rol": "supuesto",
       "sin_evidencia": false
@@ -3429,9 +3429,9 @@
       "neutro": null,
       "bajo": 1.32,
       "central": 1.45,
-      "alto": 1.62,
+      "alto": 1.61,
       "unidad": "razón",
-      "fuente": "Cálculo de este trabajo con `ins-covid-casos-positivos`: el crecimiento diario de 0,0549 (10-abr a 10-may-2020) y de 0,0738 (16-mar a 5-abr) dan 1,45 y 1,62 con la estructura del SEIR; con la generación gamma del catálogo, 1,32",
+      "fuente": "Cálculo de este trabajo con `ins-covid-casos-positivos`: el crecimiento diario de 0,0549 (10-abr a 10-may-2020) y de 0,0738 (16-mar a 5-abr) dan 1,45 y 1,61 con la estructura del SEIR (con 1/ν = 5,5 y 1/γ = 2,0; con la mediana de 5,1 eran 1,45 y 1,62); con la generación gamma del catálogo (media 5,2 días y desviación 1,72, supuesto), 1,32 = (1 + 0,0549 × 0,569)^9,14 con 0,569 = 1,72² / 5,2 y 9,14 = (5,2 / 1,72)²; esa cuenta no usa 1/ν ni 1/γ y por eso no cambió el 9-dic (con 0,0738 daría 1,46, la cifra del catálogo)",
       "peldano": 1,
       "rol": "estimado",
       "sin_evidencia": false
@@ -3441,11 +3441,11 @@
       "latex": "\\kappa_{\\text{rig}}",
       "que": "Eficacia del rigor en el contagio",
       "neutro": 0,
-      "bajo": 0.3,
+      "bajo": 0.31,
       "central": 0.39,
       "alto": 0.46,
       "unidad": "sin unidad",
-      "fuente": "Derivado en cada sorteo: $(1 - R_{\\text{ef}}/R_0)/0{,}872$, con rigor de 87,2. Con $R_0 = 2{,}2$ da 0,39, y 0,30 o 0,46 con los otros $R_{\\text{ef}}$; al recorrer $R_0$ de 1,45 a 3,9 va de 0 a 0,76. Salió de 2020: 2020 no lo prueba",
+      "fuente": "Derivado en cada sorteo: $(1 - R_{\\text{ef}}/R_0)/0{,}872$, con rigor de 87,2. Con $R_0 = 2{,}2$ da 0,39, y 0,31 o 0,46 con los otros $R_{\\text{ef}}$; al recorrer $R_0$ de 1,45 a 3,9 va de 0 a 0,76. Salió de 2020: 2020 no lo prueba",
       "peldano": 4,
       "rol": "supuesto",
       "sin_evidencia": false
@@ -5318,8 +5318,8 @@
       "patron": "Años de El Niño extremo",
       "serie": "`noaa-oni-enso`",
       "periodo": "1970-2025",
-      "criterio": "Se rechaza si la frecuencia simulada cae fuera del IC de 2 en 56 (0,004 a 0,129)",
-      "resultado_previo": "Con la normal: 0,029; con el remuestreo de picos, cerca de 0,05: los dos dentro"
+      "criterio": "Se rechaza si la frecuencia simulada cae fuera del IC de 1 en 56 (0,0005 a 0,099; con el corte de 2,25 era 2 en 56, 0,004 a 0,129)",
+      "resultado_previo": "Con la normal: 0,013; con el remuestreo de picos, cerca de 0,02: los dos dentro (con el corte de 2,25: 0,029 y cerca de 0,05)"
     },
     {
       "patron": "Conteo de desastres",
@@ -5497,7 +5497,7 @@
     "La clasificación de ENSO cambia la cadena. Con la fase de octubre a diciembre (la del catálogo), neutral sigue a neutral 27 % de las veces; con la regla de «6 de 12 trimestres en un episodio» (`ENSO_FASE_ANUAL` de `datos/choques_exogenos.json`), 64 %. Ahora fase, pico y efecto usan la misma variable (el episodio activo en octubre-diciembre, M1.8), pero el efecto de Andrian y otros es por episodio y M2 lo aplica por año: hay que fijar en `datos/patrones.json` qué año recibe el efecto de un episodio que cruza dos años.",
     "Tendencia climática sin horizonte ni reparto. El Niño de 2026 (+2,73 °C) ya superó todo lo observado desde 1950, y la única cifra de cambio climático del catálogo (+8 % a +39 % en la pérdida anual esperada) no dice su horizonte ni si cambia la frecuencia o la severidad. Desde el 8-dic (decisión 11) los escenarios llevan una senda creciente (M1.37) y la versión estacionaria de 1970-2026 queda como neutro y como sensibilidad; pero la magnitud de 2027-2040 depende de una lectura del horizonte (pregunta 1 de «Cambios del 8-dic») y la señal física de aquí a 2040 es pequeña frente a la de 2050 (M1.37).",
     "El daño no tiene función. La magnitud no predice el daño, y el daño sale de remuestrear los cuatro eventos de la clase con cifra; DesInventar, la base municipal, dio error al descargarla. Alternativa: pedirla a la UNGRD, a OSSO o a UNDRR y estimar la vulnerabilidad por municipio.",
-    "El SEIR nacional homogéneo está mal identificado. El mes del pico depende de los infectados iniciales y de $R_0$ (de abril a noviembre de 2020, y sin epidemia con $R_0 = 1{,}4$); $\\kappa_{\\text{rig}}$ ya no es un parámetro aparte, sino que se deduce de 2020 en cada sorteo de $R_0$, así que 2020 no prueba nada; y la duración infecciosa sale de restar dos intervalos (2,4 días, con un mínimo de 1 por construcción). Como los canales económicos solo usan el rigor, el SEIR sirve para la carga sanitaria y las pruebas de estrés; en el modo histórico se usa la curva observada. Alternativa: un SEIR por departamento, acoplado por movilidad.",
+    "El SEIR nacional homogéneo está mal identificado. El mes del pico depende de los infectados iniciales y de $R_0$ (de abril a noviembre de 2020, y sin epidemia con $R_0 = 1{,}4$); $\\kappa_{\\text{rig}}$ ya no es un parámetro aparte, sino que se deduce de 2020 en cada sorteo de $R_0$, así que 2020 no prueba nada; y la duración infecciosa sale de restar dos intervalos (2,0 días, con un mínimo de 1 por construcción). Como los canales económicos solo usan el rigor, el SEIR sirve para la carga sanitaria y las pruebas de estrés; en el modo histórico se usa la curva observada. Alternativa: un SEIR por departamento, acoplado por movilidad.",
     "El dengue no sigue un ciclo fijo. El ciclo de tres años explicaba 2010-2019 y fallaba en 2022; ahora va por renovación, con 4 de 6 años en riesgo. El vínculo con El Niño depende de qué ventana del ONI se use (r = 0,62 con septiembre a enero; coeficiente negativo con el promedio anual) y no se separa de la epidemia: queda sin evidencia y exploratorio.",
     "Semiendógenos sin función de respuesta. Ni la certificación frente a la coca, ni la ayuda frente a la certificación, ni la calificación frente a la deuda tienen una estimación colombiana. Ya no quedan en cero: en los contrafactuales se recorren sus intervalos marcados y el rango se publica como «sin evidencia» (M1.28). Así la atribución no exculpa ni condena por construcción, pero el canal no da cifra para decidir.",
     "Exposición fija. Fijar el café en 1997 o el petróleo en 1988 evita que la violencia mueva la exposición, pero deja fuera las regiones nuevas (campos petroleros de los noventa, oro de aluvión de 2010 en adelante). Alternativa: exposiciones fijas por periodo, con su propia prueba de sensibilidad. La ubicación de las bases militares va en la tabla de exposiciones, pero hay que tomarla de una fuente distinta del estudio de Dube y Naidu, que es el patrón reservado 24.",
@@ -5761,7 +5761,7 @@
       "hallazgo": "$\\kappa$ del SEIR con otra generación y validado con el mismo 2020",
       "lente": "evidencia",
       "gravedad": "media",
-      "que_se_hizo": "Aplicado: $R_{\\text{ef}}$ con la estructura del SEIR (1,45; 1,32 a 1,62) y $\\kappa_{\\text{rig}}$ de 0,30 a 0,46; la validación queda con Abbott 2021; $R_0$ y $T_g$ marcados como de Wuhan, revisados a la baja"
+      "que_se_hizo": "Aplicado: $R_{\\text{ef}}$ con la estructura del SEIR (1,45; 1,32 a 1,61) y $\\kappa_{\\text{rig}}$ de 0,31 a 0,46 (recalculados el 9-dic con 1/ν = 5,5 y 1/γ = 2,0); la validación queda con Abbott 2021; $R_0$ y $T_g$ marcados como de Wuhan, revisados a la baja"
     },
     {
       "hallazgo": "«68 %» y «137 %» son log puntos",
@@ -6042,7 +6042,7 @@
       "por_que_entra": "Cierra la brecha de conexión donde la red terrestre no llega; M1 ya entrega la cobertura a M4, M6 y M7.",
       "datos": "Starlink inició servicio en Colombia en febrero de 2023 con permisos de MinTIC; en 2026 MinTIC tramita el primer «sandbox» regulatorio sectorial para soluciones satelitales (entre los proponentes, Starlink, Hughes y Comcel; `mintic-satelital-2026`). Hogares con internet en 2024: 72,5 % en cabeceras y 41,9 % en centros poblados y rural disperso (ECV 2024, `dane-ecv-2024`); 56,9 % en el rural en 2025 según MinTIC, que cita el comunicado de la ECV 2025 (no verificado en el original). No hay cifra de suscriptores satelitales.",
       "adopcion_en_m1": "Fracción de los hogares sin banda ancha fija que se suscriben; $t_0$ = 2023, $U_0 = 0$, $\\bar m$ sin evidencia; entra a la cobertura efectiva (M1.39).",
-      "canal": "M7 (adopción); M5 (+4,6 % de probabilidad de protesta por +10 % de penetración de redes, Rusia); M6 (−6,3 puntos de confianza por cobertura 3G plena, otros países); M4 (efecto de la cobertura celular en la violencia, pregunta 14 de Edwin: se estima con 2015-2020 y se valida con 2021-2024). Pasar de cobertura móvil a internet satelital es un supuesto.",
+      "canal": "M7 (adopción); M5 (+4,6 puntos porcentuales de probabilidad de protesta por +10 % de penetración de redes, Rusia); M6 (−6,3 puntos de confianza por cobertura 3G plena, otros países); M4 (efecto de la cobertura celular en la violencia, pregunta 14 de Edwin: se estima con 2015-2020 y se valida con 2021-2024). Pasar de cobertura móvil a internet satelital es un supuesto.",
       "peldano_del_canal": "3 (M5, M6, con rango duplicado); 2 (M4, cuando se estime); 5 (el paso de móvil a satelital)"
     },
     {
@@ -6126,6 +6126,12 @@
     ],
     "revision_9dic": [
       "Respuesta 18 de Edwin (9-dic): los choques externos de M1 también llevan A1. Diez flechas de M1 pasan a conducta: el estado de cada choque (precios, tasas, términos de intercambio, clima, desastres, pandemia, migración, ayuda, certificación, tecnología, drones, eventos) llega con el peso aleatorio al término de respuesta del receptor. Siguen con σ = 0 lo que el receptor suma como plata, población o regla (reglas, calendario, contexto, producción, remesas, desembolsos y la ayuda que M3 contabiliza), lo que va al zoom y las lecturas de M10. Para no contar dos veces la dispersión, en esos enlaces el banco entrega el intervalo de la media del efecto (M0.22) y la variación año a año la pone ω; σ sigue en exploración hasta tener 10 episodios por clase. Cuentas nuevas: 55 aristas de conducta y 51 contables; 161 de 401 pares (arista, variable) llevan A1."
+    ],
+    "integracion_banco_9dic": [
+      "Lauer y otros (2020), `lauer-2020-incubacion`: ν = 1/media = 1/5,5 = 0,182 por día (antes 1/mediana = 0,196), porque la salida del compartimento de expuestos del SEIR (M1.12) es exponencial; bajo y alto (0,172 y 0,222) quedan, del IC de la mediana. Consecuencias aritméticas: 1/γ = 7,5 − 5,5 = 2,0 días (antes 2,4); R_ef de 0,0738 = 1,61 (antes 1,62) y κ_rig de 0,31 a 0,46 (antes 0,30 a 0,46); R_ef central (1,45) y κ_rig central (0,39) no cambian al redondear.",
+      "Andrian y otros (2024), `andrian-2024-nino-crecimiento` y `andrian-2024-nino-inflacion`: O^ext = 2,5 °C (antes 2,25, que es la definición de la CEPAL). Se rehicieron los cálculos que dependen del corte y se pueden repetir con lo que M1 tiene a mano: episodios extremos de 1970-2026 (2 y no 3), tasa 0,035 (0,004 a 0,127), fracción de picos extremos con la deriva (6 %, 9 % y 12 % en 2027-2040) y años extremos por año (3,9 %, 4,8 % y 5,8 %). Alineados en una segunda vuelta del 9-dic con 2,5: las pruebas de estrés de M10, `docs/CHOQUES-MOTOR.md` §4.3, `datos/matriz_choques.json`, `datos/contrafactuales_pnd.json` y el soporte de M0 (S̄ = 2,5).",
+      "Dube y Vargas (2013), `dube-vargas-2013-petroleo-paramilitares`: en «Económico externo», +14 % de ataques paramilitares en el municipio productor medio (antes 13 % y 27 % con el oleoducto, del borrador). El patrón de calibración 18 conserva las cifras del borrador (`datos/patrones.json` está sellado).",
+      "Li y otros (2020), `li-2020-intervalo-serial` (T_g): sin cambios; pendiente de mirar. El banco da el rango [3,7; 48,1] días (IC 95 % de 5,3 a 19 con κ = 2) y la muestra es de 6 pares de casos."
     ]
   }
 }

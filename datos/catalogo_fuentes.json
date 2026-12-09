@@ -2424,17 +2424,17 @@
       },
       {
         "nombre": "Ganancia de PTF promedio por mejor selección tras la rebaja arancelaria",
-        "valor": "+3,3 puntos logarítmicos (0,0326; t = 3,27) en 1992-1998 para todas las plantas; sin efecto significativo en 1986-1991 (0,0019); 1986-1998: +1,5 (0,0154)",
-        "unidad": "puntos log de PTF",
-        "contexto": "Simulación dinámica con aranceles reales frente a los de 1984. Ojo: la Tabla 7 da +4,6 puntos (0,0462) para los incumbentes de 1985 en 1992-1998, MAYOR que el 3,3 de todas las plantas, mientras el texto dice que es menor; usar la cifra de la tabla con cautela y no la frase",
-        "donde": "Tabla 7 (p. 47 del PDF) y texto de las pp. 5 y 31 del PDF"
+        "valor": "+2,1 puntos logarítmicos (0,0207; t = 2,15) en 1992-1998 para todas las plantas; sin efecto significativo en 1986-1991 (0,0022; t = 0,30); 1986-1998: +1,1 (0,0106; t = 1,78)",
+        "unidad": "puntos log de PTF física (TFPQ)",
+        "contexto": "Versión publicada (RED 2013, Tabla 6). Simulación dinámica con aranceles reales frente a los de 1984; solo los incumbentes de 1985: +2,6 (0,0256; t = 2,05) en 1992-1998, y el texto publicado coincide con la tabla («larger gains»). El documento de trabajo NBER w14935 daba otras cifras (Tabla 7: 0,0326, t = 3,27, y 0,0462 para los incumbentes en 1992-1998; 0,0019 en 1986-1991; 0,0154 en 1986-1998) y un texto que contradecía su tabla («smaller gains»): no son las de los motores",
+        "donde": "Versión publicada, Tabla 6 (p. 151 impresa, p. 17 del PDF) y texto de la p. 16 del PDF"
       }
     ],
     "calidad": "alta",
-    "notas": "Muestra que más competencia internacional aumenta el peso de la productividad (y de los otros fundamentos) en la salida de plantas. La versión publicada (Review of Economic Dynamics 16(1): 135-158, 2013) no se leyó; la cita de la revista se verificó en Crossref.",
+    "notas": "Muestra que más competencia internacional aumenta el peso de la productividad (y de los otros fundamentos) en la salida de plantas. La versión publicada (Review of Economic Dynamics 16(1): 135-158, 2013) se leyó el 9-dic en el banco de efectos (`eslava-2013-apertura-ptf`): la cifra de la ganancia de PTF es la de su Tabla 6; las del documento de trabajo NBER w14935 (Tabla 7) quedan anotadas en el contexto del parámetro.",
     "verificado": {
       "estado": "accesible",
-      "como": "verif-F01 (5-dic-2026): PDF NBER descargado (294 KB, 50 páginas) y leído con pdftotext: Tabla 1 (entrada 0,07 y salida 0,09; N = 85.203) y Tabla 7 (0,0019 / 0,0326 / 0,0154 para todas las plantas; 0,0013 / 0,0462 / 0,0176 para los incumbentes de 1985) verificadas; el texto dice «más pequeñas» para los incumbentes, pero la tabla muestra cifras mayores; DOI resuelto en Crossref.",
+      "como": "verif-F01 (5-dic-2026): PDF NBER descargado (294 KB, 50 páginas) y leído con pdftotext: Tabla 1 (entrada 0,07 y salida 0,09; N = 85.203) y Tabla 7 (0,0019 / 0,0326 / 0,0154 para todas las plantas; 0,0013 / 0,0462 / 0,0176 para los incumbentes de 1985) verificadas; el texto dice «más pequeñas» para los incumbentes, pero la tabla muestra cifras mayores; DOI resuelto en Crossref. 9-dic-2026: versión publicada (RED 2013) cotejada en el banco de efectos: Tabla 6, p. 151 impresa: 0,0022 [0,30], 0,0207 [2,15] y 0,0106 [1,78] para todas las plantas y 0,0025, 0,0256 y 0,0113 para los incumbentes de 1985 (1986-1991, 1992-1998 y 1986-1998); las cifras de la Tabla 7 del documento de trabajo (0,0019, 0,0326 y 0,0154; 0,0013, 0,0462 y 0,0176) no son de la versión publicada.",
       "fecha": "2026-12"
     },
     "cita": "Eslava, M., Haltiwanger, J., Kugler, A. y Kugler, M. (2013). «Trade and market selection: Evidence from manufacturing plants in Colombia». Review of Economic Dynamics 16(1): 135-158, doi:10.1016/j.red.2012.10.009. Versión previa: NBER Working Paper 14935 (2009).",
@@ -29182,7 +29182,7 @@
     "cobertura": {
       "desde": 1988,
       "hasta": 2005,
-      "huecos": "Las cifras de abajo salen del borrador de nov-2008 (cgdev.org), no de la versión publicada; las magnitudes pueden cambiar levemente. No se encontró el paquete de replicación de la revista."
+      "huecos": "Las cifras que dicen «versión publicada» (Tabla 2 de la Review of Economic Studies 2013 y su Online Appendix, Tabla A.IV, cotejadas el 9-dic en el banco de efectos) son las de los motores; las demás salen del borrador de nov-2008 (cgdev.org), cuyas magnitudes cambiaron mucho (los coeficientes de la versión publicada son entre 2,1 y 3,1 veces los del borrador). No se encontró el paquete de replicación de la revista."
     },
     "unidad": "municipio-anual",
     "variables": [
@@ -29222,192 +29222,192 @@
     "parametros": [
       {
         "nombre": "violencia-guerrilla-ante-caida-precio-cafe",
-        "valor": 4,
+        "valor": 18,
         "unidad": "% de ataques adicionales",
-        "contexto": "Caída de 0,68 log puntos del precio interno del café (1997-2003); municipio cafetero medio frente a no cafetero; media de ataques 0,58/año",
-        "donde": "Introducción y Tabla II del borrador de 2008"
+        "contexto": "Caída de 0,68 log puntos del precio interno del café (1997-2003); municipio cafetero medio (1,52 mil ha) frente a no cafetero: 0,09 ataques guerrilleros más al año, 18 % sobre la media (versión publicada). El borrador de 2008 daba 4 %",
+        "donde": "Versión publicada: introducción y texto de resultados junto a la Tabla 2 (p. 1403 impresa)"
       },
       {
         "nombre": "violencia-paramilitar-ante-caida-precio-cafe",
-        "valor": "6 a 7",
+        "valor": 31,
         "unidad": "% de ataques adicionales",
-        "contexto": "Mismo choque; la introducción dice 7 % y el texto de la sección de resultados dice 6 %",
-        "donde": "Introducción y sección de resultados, Tabla II"
+        "contexto": "Mismo choque: 0,02 ataques paramilitares más al año (versión publicada). El borrador de 2008 daba 6 a 7 %",
+        "donde": "Versión publicada: introducción y texto de resultados junto a la Tabla 2 (p. 1403 impresa)"
       },
       {
         "nombre": "enfrentamientos-ante-caida-precio-cafe",
-        "valor": "7 a 8",
+        "valor": 22,
         "unidad": "% adicionales",
-        "contexto": "Mismo choque; 8 % en la introducción, 7 % en el texto",
-        "donde": "Tabla II"
+        "contexto": "Mismo choque: 0,10 choques más al año (versión publicada). El borrador de 2008 daba 7 a 8 %",
+        "donde": "Versión publicada: introducción y texto de resultados junto a la Tabla 2 (p. 1403 impresa)"
       },
       {
         "nombre": "bajas-ante-caida-precio-cafe",
-        "valor": 6,
+        "valor": 14,
         "unidad": "% adicionales",
-        "contexto": "Mismo choque; equivale a unas 495 muertes en la región cafetera",
-        "donde": "Sección de resultados, Tabla II"
+        "contexto": "Mismo choque: 0,27 muertes más al año, unas 1.013 muertes relacionadas con la guerra en las zonas cafeteras en los 7 años de la crisis (versión publicada). El borrador de 2008 daba 6 % y unas 495 muertes",
+        "donde": "Versión publicada: introducción y texto de resultados junto a la Tabla 2 (p. 1403 impresa)"
       },
       {
         "nombre": "violencia-ante-caida-precio-cafe-con-variable-instrumental",
         "valor": "guerrilla 6, paramilitares 9, enfrentamientos 9, bajas 6",
         "unidad": "% adicionales",
         "contexto": "Misma caída de 0,68 log puntos, periodo 1988-2005, con el volumen exportado de los otros grandes productores como instrumento del precio interno; efectos algo mayores que en la Tabla II",
-        "donde": "Tabla IV, panel B"
+        "donde": "Borrador de 2008, Tabla IV, panel B (no es de la versión publicada)"
       },
       {
         "nombre": "ataques-paramilitares-por-10pct-de-precio-panel-conjunto",
-        "valor": "café -10 %: +2 %; petróleo +10 %: +2 % (oleoducto) y +1 % (productor)",
+        "valor": "café −10 %: +5 %; petróleo +10 %: +1 % (productor medio)",
         "unidad": "% de ataques",
-        "contexto": "Efectos simultáneos de los dos choques en la misma muestra; los autores dicen que son de magnitud similar",
-        "donde": "Tabla IV, panel C (texto)"
+        "contexto": "Ataques paramilitares, columna (2) de la Tabla 2 de la versión publicada: los efectos del café son mayores que los del petróleo. El borrador de 2008 daba +2 %, +2 % (oleoducto) y +1 % (productor)",
+        "donde": "Versión publicada: texto junto a la Tabla 2 (p. 1403 impresa)"
       },
       {
         "nombre": "elasticidad-salario-agricola-precio-cafe",
         "valor": 0.18,
         "unidad": "elasticidad (log-log) diferencial",
         "contexto": "1 % más en el precio real del café sube 0,18 % más el salario agrícola real en el municipio cafetero medio; la caída de 68 % bajaría los salarios 12 % adicional",
-        "donde": "Tabla V"
+        "donde": "Borrador de 2008, Tabla V (no cotejada con la versión publicada)"
       },
       {
         "nombre": "violencia-paramilitar-ante-alza-petroleo-productores",
-        "valor": 13,
+        "valor": 14,
         "unidad": "% de ataques adicionales",
-        "contexto": "Alza de 1,37 log puntos del precio del petróleo (1998-2005); municipio productor medio",
-        "donde": "Tabla IV"
+        "contexto": "Alza de 1,37 log puntos del precio del petróleo (1998-2005); municipio productor medio (0,083 cientos de miles de barriles diarios): 0,08 ataques más en los 8 años, 0,01 al año, +14 % sobre la media (versión publicada). El borrador de 2008 daba 13 %",
+        "donde": "Versión publicada: texto junto a la Tabla 2 (p. 1403 impresa)"
       },
       {
         "nombre": "violencia-paramilitar-ante-alza-petroleo-oleoductos",
-        "valor": 27,
-        "unidad": "% de ataques adicionales",
-        "contexto": "Mismo choque; municipio medio por donde pasa un oleoducto",
-        "donde": "Tabla IV"
+        "valor": "sin cifra en %: coeficiente 0,150 (e.e. 0,079), significativo solo al 10 %",
+        "unidad": "ataques paramilitares por municipio-año por (cientos de km de oleoducto × log del precio)",
+        "contexto": "El oleoducto salió del cuerpo del artículo publicado y solo está en el Online Appendix, con producción y oleoducto juntos (producción: 0,668, e.e. 0,114). El borrador de 2008 daba +27 % (0,281, e.e. 0,113): esa cifra no está en la versión publicada",
+        "donde": "Versión publicada, Online Appendix (jul-2012), Tabla A.IV, p. 5 del PDF"
       },
       {
         "nombre": "elasticidad-ingreso-municipal-petroleo-productor",
         "valor": 0.04,
         "unidad": "elasticidad",
         "contexto": "1 % más en el precio del petróleo sube 0,04 % el ingreso de capital del municipio productor medio",
-        "donde": "Tabla VI"
+        "donde": "Borrador de 2008, Tabla VI (no cotejada con la versión publicada)"
       },
       {
         "nombre": "elasticidad-ingreso-municipal-petroleo-transporte",
         "valor": 0.17,
         "unidad": "elasticidad",
         "contexto": "Igual, para el municipio medio con oleoducto",
-        "donde": "Tabla VI"
+        "donde": "Borrador de 2008, Tabla VI (no cotejada con la versión publicada)"
       },
       {
         "nombre": "enfrentamientos-por-caida-10pct-precio-otros-cultivos",
         "valor": "café 8, caña 17, banano 14, palma 14, tabaco 17",
         "unidad": "% adicionales",
         "contexto": "Caída de 10 % en el precio del cultivo; el patrón (mano de obra intensiva = menos costo de oportunidad) se repite",
-        "donde": "Tabla VII"
+        "donde": "Borrador de 2008, Tabla VII (no cotejada con la versión publicada)"
       },
       {
         "nombre": "efecto-coca-posterior-a-1994",
         "valor": "enfrentamientos +28, bajas +57",
         "unidad": "% en el municipio cocalero medio",
         "contexto": "Control adicional por coca; no cambia el resultado central",
-        "donde": "Tabla XI, panel B"
+        "donde": "Borrador de 2008, Tabla XI, panel B (no cotejada con la versión publicada)"
       },
       {
         "nombre": "Café: intensidad cafetera × log precio interno, ataques guerrilleros",
-        "valor": -0.141,
+        "valor": -0.611,
         "unidad": "ataques por municipio-año por unidad de (miles de ha cafeteras × log del precio interno del café)",
-        "contexto": "Error estándar 0,077; IV; 1994-2005; N = 10.701",
-        "donde": "Tabla II, panel A, columna 1 (borrador 2008)"
+        "contexto": "Error estándar 0,249; VI; 1988-2005; 17.604 observaciones (978 unidades municipales × 18 años); con tendencias lineales por región y por municipios con coca en 1994 (versión publicada). El borrador de 2008 daba −0,141 (e.e. 0,077), Tabla II, panel A, columna 1, 1994-2005, N = 10.701",
+        "donde": "Versión publicada, Tabla 2, columna 1 (p. 1403 impresa)"
       },
       {
         "nombre": "Café: ataques paramilitares",
-        "valor": -0.048,
+        "valor": -0.16,
         "unidad": "ataques por municipio-año por unidad de (miles de ha cafeteras × log del precio interno)",
-        "contexto": "Error estándar 0,021",
-        "donde": "Tabla II, panel A, columna 2"
+        "contexto": "Error estándar 0,061; 17.604 observaciones (978 unidades municipales × 18 años); con tendencias lineales por región y por municipios con coca en 1994 (versión publicada). El borrador de 2008 daba −0,048 (e.e. 0,021)",
+        "donde": "Versión publicada, Tabla 2, columna 2 (p. 1403 impresa)"
       },
       {
         "nombre": "Café: choques armados",
-        "valor": -0.261,
+        "valor": -0.712,
         "unidad": "choques por municipio-año por unidad de (miles de ha cafeteras × log del precio interno)",
-        "contexto": "Error estándar 0,070",
-        "donde": "Tabla II, panel A, columna 3"
+        "contexto": "Error estándar 0,246; 17.604 observaciones (978 unidades municipales × 18 años); con tendencias lineales por región y por municipios con coca en 1994 (versión publicada). El borrador de 2008 daba −0,261 (e.e. 0,070)",
+        "donde": "Versión publicada, Tabla 2, columna 3 (p. 1403 impresa)"
       },
       {
         "nombre": "Café: muertes relacionadas con la guerra",
-        "valor": -0.918,
+        "valor": -1.828,
         "unidad": "muertes por municipio-año por unidad de (miles de ha cafeteras × log del precio interno)",
-        "contexto": "Error estándar 0,309",
-        "donde": "Tabla II, panel A, columna 4"
+        "contexto": "Error estándar 0,987 (significativo solo al 10 %); 17.604 observaciones (978 unidades municipales × 18 años); con tendencias lineales por región y por municipios con coca en 1994 (versión publicada). El borrador de 2008 daba −0,918 (e.e. 0,309)",
+        "donde": "Versión publicada, Tabla 2, columna 4 (p. 1403 impresa)"
       },
       {
         "nombre": "Caída de 68 % del precio del café (1997-2003) en un municipio cafetero promedio: ataques guerrilleros",
-        "valor": 0.04,
+        "valor": 0.18,
         "unidad": "fracción adicional",
-        "contexto": "Frente a municipios no cafeteros",
-        "donde": "Introducción del borrador"
+        "contexto": "Frente a municipios no cafeteros (versión publicada). El borrador de 2008 daba 0,04",
+        "donde": "Versión publicada, introducción"
       },
       {
         "nombre": "Misma caída: ataques paramilitares",
-        "valor": 0.07,
+        "valor": 0.31,
         "unidad": "fracción adicional",
-        "contexto": "Idem",
-        "donde": "Introducción del borrador"
+        "contexto": "Ídem (versión publicada). El borrador de 2008 daba 0,07",
+        "donde": "Versión publicada, introducción"
       },
       {
         "nombre": "Alza de 137 % del precio del petróleo (1998-2005): ataques paramilitares en municipio productor promedio",
-        "valor": 0.13,
+        "valor": 0.14,
         "unidad": "fracción adicional",
-        "contexto": "En municipio por donde pasa el oleoducto: 0,27",
-        "donde": "Introducción del borrador"
+        "contexto": "La versión publicada no da cifra para el municipio por donde pasa un oleoducto (el borrador de 2008 daba 0,13 para el productor y 0,27 para el oleoducto)",
+        "donde": "Versión publicada, introducción"
       },
       {
         "nombre": "Misma caída de 68 % del precio del café: choques armados",
-        "valor": 0.08,
+        "valor": 0.22,
         "unidad": "fracción adicional",
-        "contexto": "Frente a municipios no cafeteros",
-        "donde": "Introducción del borrador"
+        "contexto": "Frente a municipios no cafeteros (versión publicada). El borrador de 2008 daba 0,08",
+        "donde": "Versión publicada, introducción"
       },
       {
         "nombre": "Misma caída de 68 % del precio del café: muertes relacionadas con la guerra",
-        "valor": 0.06,
+        "valor": 0.14,
         "unidad": "fracción adicional",
-        "contexto": "Frente a municipios no cafeteros",
-        "donde": "Introducción del borrador"
+        "contexto": "Frente a municipios no cafeteros (versión publicada). El borrador de 2008 daba 0,06",
+        "donde": "Versión publicada, introducción"
       },
       {
         "nombre": "Efecto de la caída de 68 % del precio del café (1997-2003) en el municipio cafetero medio, frente a no cafeteros",
-        "valor": "guerrilla +4 %; paramilitares +7 %; combates +8 %; bajas +6 % (cifras de la introducción); el cuerpo del texto (p. 18, sobre las medias 1994-2005) da +4 %, +6 %, +7 % y +6 % en el mismo orden",
+        "valor": "guerrilla +18 %; paramilitares +31 %; combates +22 %; bajas +14 % (versión publicada)",
         "unidad": "% adicional de eventos",
-        "contexto": "Versión de trabajo de 2008; el mecanismo es el costo de oportunidad (menor salario)",
-        "donde": "Introducción, p. 18 y Tablas II y III"
+        "contexto": "El mecanismo es el costo de oportunidad (menor salario). En el borrador de 2008 eran +4 %, +7 %, +8 % y +6 % (introducción) y +4 %, +6 %, +7 % y +6 % (cuerpo del texto)",
+        "donde": "Versión publicada: introducción y texto de resultados junto a la Tabla 2 (p. 1403 impresa)"
       },
       {
         "nombre": "Elasticidad del salario agrícola real respecto al precio real del café",
         "valor": 0.18,
         "unidad": "% por %",
         "contexto": "Municipio cafetero medio frente a los no cafeteros; la caída de 68 % bajó el salario 12 % más",
-        "donde": "Tabla V, columna 2"
+        "donde": "Borrador de 2008, Tabla V, columna 2 (no cotejada con la versión publicada)"
       },
       {
         "nombre": "Efecto del alza de 137 % del precio del petróleo (1998-2005) sobre ataques paramilitares",
-        "valor": "+13 % (municipio productor medio); +27 % (municipio por donde pasa el oleoducto)",
+        "valor": "+14 % (municipio productor medio, versión publicada); sin porcentaje para el oleoducto",
         "unidad": "% adicional de eventos",
-        "contexto": "Mecanismo de rapacidad: más ingreso municipal para disputar",
-        "donde": "Tabla IV"
+        "contexto": "Mecanismo de rapacidad: más ingreso municipal para disputar. El borrador de 2008 daba +13 % (productor) y +27 % (oleoducto); la versión publicada no trae el +27 %",
+        "donde": "Versión publicada: introducción y texto junto a la Tabla 2"
       },
       {
         "nombre": "Elasticidad del ingreso municipal de capital respecto al precio del petróleo",
         "valor": "0.04 (productor); 0.17 (oleoducto)",
         "unidad": "% por %",
         "contexto": "El alza de 137 % dio 5 % y 23 % más ingresos",
-        "donde": "Tabla VI"
+        "donde": "Borrador de 2008, Tabla VI (no cotejada con la versión publicada)"
       }
     ],
     "calidad": "alta",
-    "notas": "Mecanismo doble que el motor puede usar: bonanza de un bien intensivo en mano de obra baja el conflicto (costo de oportunidad), bonanza de un recurso de capital lo sube (rapacidad). Identificación: choque de precio mundial por exposición municipal inicial; efectos diferenciales, no niveles. Los autores consideran a Colombia tomadora de precio en petróleo (menos de 1 % del mercado mundial); para el café usan además el precio interno y las exportaciones de Brasil, Vietnam e Indonesia como instrumento. | [F04 · dube-vargas-2013-estudio] Mecanismo: precio agrícola (intensivo en trabajo) cae, baja el costo de oportunidad de reclutarse y sube la violencia (efecto de costo de oportunidad); precio del petróleo sube, aumenta el botín por captura de rentas municipales y sube la violencia (efecto de rapacidad). Es el parámetro central para conectar el módulo externo (precios) con el territorial. Los datos del panel están en dube-vargas-panel-municipal-1988-2005. Verificación: la intensidad cafetera del borrador está en miles de hectáreas (1997), así que los coeficientes son por miles de ha × log del precio. | [F05 · dube-vargas-2013-restud-precios-conflicto] Dos canales opuestos: ingreso laboral que baja violencia (costo de oportunidad) y renta capturable que la sube (rapacidad). Es la base para cualquier regla de «renta disputable» en el módulo. El artículo controla por coca (datos de la DNE de 1994 y de UNODC de 1999 a 2004): muestra que la caída del café no produjo más siembra de coca en la región cafetera y reproduce el hallazgo de Angrist y Kugler de que la coca elevó las bajas en los municipios cocaleros, pero con un efecto independiente de los otros choques. La versión de 2013 tiene los mismos ejes pero cifras que deben confirmarse. | [F20 · dube-vargas-2013-commodity-conflict] Referencia para pasar de un choque de ingreso (como una helada, una sequía o un precio) a violencia municipal: la caída del café aumentó violencia donde se cultiva y el auge petrolero aumentó la violencia paramilitar donde hay petróleo. Aplica al canal natural vía ingreso agrícola.",
+    "notas": "Mecanismo doble que el motor puede usar: bonanza de un bien intensivo en mano de obra baja el conflicto (costo de oportunidad), bonanza de un recurso de capital lo sube (rapacidad). Identificación: choque de precio mundial por exposición municipal inicial; efectos diferenciales, no niveles. Los autores consideran a Colombia tomadora de precio en petróleo (menos de 1 % del mercado mundial); para el café usan además el precio interno y las exportaciones de Brasil, Vietnam e Indonesia como instrumento. | [F04 · dube-vargas-2013-estudio] Mecanismo: precio agrícola (intensivo en trabajo) cae, baja el costo de oportunidad de reclutarse y sube la violencia (efecto de costo de oportunidad); precio del petróleo sube, aumenta el botín por captura de rentas municipales y sube la violencia (efecto de rapacidad). Es el parámetro central para conectar el módulo externo (precios) con el territorial. Los datos del panel están en dube-vargas-panel-municipal-1988-2005. Verificación: la intensidad cafetera del borrador está en miles de hectáreas (1997), así que los coeficientes son por miles de ha × log del precio. | [F05 · dube-vargas-2013-restud-precios-conflicto] Dos canales opuestos: ingreso laboral que baja violencia (costo de oportunidad) y renta capturable que la sube (rapacidad). Es la base para cualquier regla de «renta disputable» en el módulo. El artículo controla por coca (datos de la DNE de 1994 y de UNODC de 1999 a 2004): muestra que la caída del café no produjo más siembra de coca en la región cafetera y reproduce el hallazgo de Angrist y Kugler de que la coca elevó las bajas en los municipios cocaleros, pero con un efecto independiente de los otros choques. La versión de 2013 tiene los mismos ejes pero cifras distintas, ya cotejadas el 9-dic en los parámetros marcados «versión publicada». | [F20 · dube-vargas-2013-commodity-conflict] Referencia para pasar de un choque de ingreso (como una helada, una sequía o un precio) a violencia municipal: la caída del café aumentó violencia donde se cultiva y el auge petrolero aumentó la violencia paramilitar donde hay petróleo. Aplica al canal natural vía ingreso agrícola.",
     "verificado": {
       "estado": "accesible",
-      "como": "verif-F13 (5-dic-2026): curl -sIL de url_datos = 200 application/pdf (redirige a www.cgdev.org/sites/default/files/archive/...); url (doi.org -> academic.oup.com) = 403 text/html (la editorial bloquea a curl), pero DOI y metadatos confirmados en Crossref (RES 80(4):1384-1421, 2013). PDF del borrador (1,6 MB) leído con pdftotext: confirmados 4/7/8/6 % (introducción), 4/6/7/6 % (texto), IV 6/9/9/6 %, petróleo 13 y 27 %, 0,18 (Tabla V), 0,04 y 0,17 (Tabla VI), Tabla VII, coca 28 y 57 % (Tabla XI), 495 muertes y media de 0,58 ataques de guerrilla; panel conjunto 2 %, 2 % y 1 %. | Fichas unidas: F04 · dube-vargas-2013-estudio: accesible; F05 · dube-vargas-2013-restud-precios-conflicto: accesible; F20 · dube-vargas-2013-commodity-conflict: solo_pagina",
+      "como": "verif-F13 (5-dic-2026): curl -sIL de url_datos = 200 application/pdf (redirige a www.cgdev.org/sites/default/files/archive/...); url (doi.org -> academic.oup.com) = 403 text/html (la editorial bloquea a curl), pero DOI y metadatos confirmados en Crossref (RES 80(4):1384-1421, 2013). PDF del borrador (1,6 MB) leído con pdftotext: confirmados 4/7/8/6 % (introducción), 4/6/7/6 % (texto), IV 6/9/9/6 %, petróleo 13 y 27 %, 0,18 (Tabla V), 0,04 y 0,17 (Tabla VI), Tabla VII, coca 28 y 57 % (Tabla XI), 495 muertes y media de 0,58 ataques de guerrilla; panel conjunto 2 %, 2 % y 1 %. | Fichas unidas: F04 · dube-vargas-2013-estudio: accesible; F05 · dube-vargas-2013-restud-precios-conflicto: accesible; F20 · dube-vargas-2013-commodity-conflict: solo_pagina 9-dic-2026: la versión publicada (RES 2013, Tabla 2, p. 1403 impresa, y su Online Appendix, Tabla A.IV) se cotejó en el banco de efectos (`dube-vargas-2013-cafe-ataques` y `dube-vargas-2013-petroleo-paramilitares`); los parámetros de esta ficha dicen cuáles son de la versión publicada y cuáles siguen siendo del borrador de 2008.",
       "fecha": "2026-12"
     },
     "cita": "Dube, O. y Vargas, J. F. (2013). Commodity Price Shocks and Civil Conflict: Evidence from Colombia. The Review of Economic Studies, 80(4), 1384-1421. https://doi.org/10.1093/restud/rdt009",
@@ -29643,15 +29643,15 @@
         "nombre": "Contrafactual: llevar a la mediana todos los municipios por debajo de la mediana de capacidad (agencias locales de 10)",
         "valor": "Equilibrio general: agencias 10 → 20,6; calidad de vida 48,0 → 58,2; cobertura de servicios públicos 53,3 → 73,7; población fuera de la pobreza 57,1 → 68,3; matrícula secundaria 56,6 → 82,4. Equilibrio parcial: calidad de vida 48,0 → 49,0; servicios 53,3 → 57,2; no pobres 57,1 → 60,0; secundaria 56,6 → 59,2",
         "unidad": "mediana de cada indicador (índices y %)",
-        "contexto": "Modelo lineal estimado por GMM en sistema. En el equilibrio parcial entre 43 % y 55 % del efecto viene del contagio entre vecinos; en el equilibrio general el 74-90 % es efecto de red. Panel II (modelo no lineal): el documento de trabajo NBER lo da con MLE (equilibrio general: agencias 10 → 28,8; no pobres 57,1 → 70,0; secundaria 56,6 → 76,4); el catálogo traía «SMM, 71,3», que no se pudo comprobar porque no se consiguió la versión AER",
-        "donde": "Tabla 5, panel I (documento de trabajo NBER 19813, p. 44; en el AER 2015 p. 2389, no comprobado)"
+        "contexto": "Modelo lineal estimado por GMM en sistema. En el equilibrio parcial entre 43 % y 55 % del efecto viene del contagio entre vecinos; en el equilibrio general el 74-90 % es efecto de red. Panel II (modelo no lineal): la versión AER publicada lo estima por SMM y da, en equilibrio general, agencias 10 → 23,4; calidad de vida 48,0 → 60,2; servicios 53,3 → 63,4; no pobres 57,1 → 71,3 (el alto de los motores, 14,2 = 71,3 − 57,1); secundaria 56,6 → 61,5; y en equilibrio parcial, no pobres 57,1 → 61,8 (cotejado el 9-dic). El documento de trabajo NBER w19813 lo daba con MLE (equilibrio general: agencias 10 → 28,8; no pobres 57,1 → 70,0; secundaria 56,6 → 76,4): no son las cifras de los motores",
+        "donde": "Tabla 5, paneles I y II (AER 2015, p. 2389 impresa, p. 26 del PDF, cotejada el 9-dic para calidad de vida, servicios y no pobres; documento de trabajo NBER 19813, p. 44)"
       }
     ],
     "calidad": "alta",
     "notas": "Es el paquete más útil para el módulo 'territorio': presencia estatal municipal medible y un coeficiente de complementariedad entre vecinos. Los instrumentos coloniales (caminos reales, 1843) dan causalidad pero la red es transversal; para dinámica hay que usar los parámetros, no las series. Incluye apéndice en línea (PDF de 1 MB) con cuadros adicionales. Verificado: la matriz cubre 1.019 de los 1.103 municipios del país (los datos los recolectaron Fergusson y Sánchez, según el texto); no son ~970. CORREGIDO: el catálogo decía que la presencia estatal era «alrededor de 2000-2003»; el texto dice 1995 (Fundación Social) y el diccionario trae las encomiendas de 1560. | [F03 · agr-2015-state-capacity-network] Es el único paquete público con presencia estatal por municipio (agencias, empleados, juzgados, notarías, bancos) y su relación con violencia y bienes públicos. La presencia estatal es de c. 1995-2000: no hay serie temporal, pero sí un corte de la era del conflicto fuerte, apto para calibrar la capacidad inicial por municipio del modelo y la complementariedad entre vecinos. La identificación usa presencia colonial y distancia a caminos reales como instrumentos: la causalidad es creíble pero el efecto de red es de largo plazo. Ver también el paquete de apéndice en línea. Verificación: el diccionario del zip confirma 26 variables de presencia estatal (S), 17 de violencia (Yv), 15 de bienes públicos (Yg) y 25 programas .m; N = 975 a 1.017 municipios según la columna de la Tabla 3.",
     "verificado": {
       "estado": "accesible",
-      "como": "verif-F13 (5-dic-2026): curl -sIL: página del archivo MIT = 200 text/html y url_datos = 200 application/zip (15,9 MB). ZIP abierto: 35 archivos y 2 carpetas (el catálogo decía 37 archivos). State_Capacity_Network_Work.mat leído con scipy: 1.019 municipios (no ~970), S con 26 columnas (medidas en 1995 según el texto, no en 2000-2003), Yv 17, Yg 15, Adj 1019x1019; diccionario PDF leído y coincide con las variables (los ataques paramilitares son de 2000 y 1998-2004, no desde 1988). NBER w19813 (PDF 1,6 MB) leído: Tabla 3 col. 3 = 0,020 (e.e. 0,003), Tabla 5 y texto; corregido el +10 de servicios públicos (la Tabla 5 da +20,4) y la nota al pie (23 en NBER). La versión AER publicada no se cotejó. DOI confirmado en Crossref (AER 105(8):2364-2409). | Fichas unidas: F03 · agr-2015-state-capacity-network: accesible",
+      "como": "verif-F13 (5-dic-2026): curl -sIL: página del archivo MIT = 200 text/html y url_datos = 200 application/zip (15,9 MB). ZIP abierto: 35 archivos y 2 carpetas (el catálogo decía 37 archivos). State_Capacity_Network_Work.mat leído con scipy: 1.019 municipios (no ~970), S con 26 columnas (medidas en 1995 según el texto, no en 2000-2003), Yv 17, Yg 15, Adj 1019x1019; diccionario PDF leído y coincide con las variables (los ataques paramilitares son de 2000 y 1998-2004, no desde 1988). NBER w19813 (PDF 1,6 MB) leído: Tabla 3 col. 3 = 0,020 (e.e. 0,003), Tabla 5 y texto; corregido el +10 de servicios públicos (la Tabla 5 da +20,4) y la nota al pie (23 en NBER). La versión AER publicada se cotejó el 9-dic en el banco de efectos (`agjr-2015-capacidad-estatal-red`, Tabla 5, p. 2389 impresa): modelo lineal 57,1 → 60,0 (parcial) y 68,3 (general); modelo no lineal (SMM) 57,1 → 61,8 (parcial) y 71,3 (general). DOI confirmado en Crossref (AER 105(8):2364-2409). | Fichas unidas: F03 · agr-2015-state-capacity-network: accesible",
       "fecha": "2026-12"
     },
     "cita": "Acemoglu, D., García-Jimeno, C. y Robinson, J. A. (2015). State Capacity and Economic Development: A Network Approach. American Economic Review, 105(8), 2364-2409. https://doi.org/10.1257/aer.20140044",
@@ -57471,7 +57471,7 @@
         "nombre": "κ_ℓ: velocidad de corrección del crédito sobre el PIB",
         "valor": 0.23,
         "unidad": "fracción por año",
-        "contexto": "ecuación 4: −0,23 (t = −1,82; 29 observaciones de 1974-2003; método de Engle y Yoo)",
+        "contexto": "ecuación 4 (anexo C: corrección de errores de 1976-2003, 28 observaciones; t corregido de Engle y Yoo): −0,23 (t = −1,82)",
         "donde": "ecuación 4"
       },
       {
@@ -57490,7 +57490,7 @@
       }
     ],
     "calidad": "alta",
-    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Ancla de κ_ℓ y ℓ_0 (crédito sobre el PIB, M11.7), de peldaño 2: por ser ancla, su crédito de 1974-2003 NO es patrón de calibración de esos parámetros (la validación de esa ecuación es 2004-2026). Da además datos de las reglas de M1: encajes, encaje marginal de 100 % en 1975, 1977-1980 y 1991, e impuesto de 2, 3 y 4 por mil.",
+    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Ancla de los ocho coeficientes de M11.7 (κ_ℓ, ℓ_0, a_1, a_2 y φ_0 a φ_3; crédito sobre el PIB), de peldaño 3 desde el 9-dic-2026 (M0.3: serie de tiempo solo correlacional; antes 2): por ser ancla, su crédito de 1974-2003 NO es patrón de calibración de esos parámetros (la validación de esa ecuación es 2004-2026). Da además datos de las reglas de M1: encajes, encaje marginal de 100 % en 1975, 1977-1980 y 1991, e impuesto de 2, 3 y 4 por mil.",
     "verificado": {
       "estado": "leido",
       "como": "M11 (8-dic-2026): leído en el original (cuadro 1, ecuaciones 3 y 4 y anexo A), según el documento de M11. La URL de Redalyc sale del encabezado del PDF; la integración comprobó curl GET 200 text/html en esa página y no repitió la lectura.",
@@ -59428,6 +59428,477 @@
       "fecha": "2026-12"
     },
     "cita": "Shapiro, J. N. y Weidmann, N. B. (2015). (Título, revista y URL no consignados por M4; «citado de memoria».)",
+    "catalogos": []
+  },
+  {
+    "id": "acemoglu-naidu-restrepo-robinson-2019-democracy-growth",
+    "nombre": "Acemoglu, Naidu, Restrepo y Robinson (2019), Democracy Does Cause Growth, Journal of Political Economy 127(1): 47-100",
+    "tipo": "estudio",
+    "productor": "Acemoglu, Naidu, Restrepo y Robinson",
+    "url": "https://economics.mit.edu/sites/default/files/publications/Democracy%20Does%20Cause%20Growth.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura del estudio: 1960-2010. Lugar: panel de 175 países (muestra entre países)."
+    },
+    "unidad": "años",
+    "variables": [
+      "transición permanente a la democracia (indicador consolidado de democracia, 1960-2010)",
+      "años tras la democratización en que se realiza la mayor parte de la ganancia de largo plazo del PIB per cápita (efecto largo plazo ≈ +20 %)"
+    ],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Horizonte (años tras una democratización) en que se materializa la mayor parte del efecto de largo plazo de la democracia sobre el PIB per cápita (alrededor de +20 %).",
+        "valor": "25",
+        "unidad": "años",
+        "contexto": "panel dinámico de países con efectos fijos y cuatro rezagos del PIB (estimador intragrupos, Arellano-Bond y HHK), más reponderación por puntaje de propensión y variables instrumentales con olas regionales de democratización; indicador de democracia que consolida varias medidas",
+        "donde": "p. 13 del PDF (impresa 59), sección de resultados del panel dinámico, párrafo sobre la Figura 2 (tiempo del efecto de una transición permanente, con intervalo de confianza al 95 %). El +20 % está en el resumen (p. 1 del PDF, impresa 47: «democratizations increase GDP per capita by about 20 percent in the long run») y en la Introducción (p. 2: «about 20 percent higher GDP per capita in the next 25 years»). Tabla 2 (p. 14 del PDF, impresa 60), columna (3), preferida: democracia 0,787 (e.e. 0,226); efecto de largo plazo 21,240 (e.e. 7,215); efecto tras 25 años 16,895 (e.e. 5,297)."
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del banco de efectos (9-dic-2026): efecto `acemoglu-2019-democracia-crecimiento` de datos/efectos.json (peldaño 3). Cita literal y lugar exacto en esa entrada y en docs/BANCO-DE-EFECTOS.md.",
+    "verificado": {
+      "estado": "leido",
+      "como": "Banco de efectos (9-dic-2026): el documento se abrió, se copió una cita literal con su página y tabla y una prueba mecánica comprobó que la cita está en una extracción independiente del archivo guardado. Auditoría humana pendiente (docs/AUDITORIA-30.md).",
+      "fecha": "2026-12"
+    },
+    "cita": "Acemoglu, Naidu, Restrepo y Robinson (2019), Democracy Does Cause Growth, Journal of Political Economy 127(1): 47-100",
+    "catalogos": []
+  },
+  {
+    "id": "blattman-green-ortega-tobon-2021-place-based-interventions",
+    "nombre": "Blattman, Green, Ortega y Tobón (2021), Place-Based Interventions at Scale: The Direct and Spillover Effects of Policing and City Services on Crime, Journal of the European Economic Association 19(4): 2022-2051 (NBER w23941; SSRN 3050823); texto abierto: BFI Working Paper 2019-40 (enero de 2019)",
+    "tipo": "estudio",
+    "productor": "Blattman, Green, Ortega y Tobón",
+    "url": "https://bfi.uchicago.edu/wp-content/uploads/2019/03/BFI-WP-2019-40.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura del estudio: 2016 (patrullaje intensivo de febrero a octubre de 2016, 8 meses). Lugar: Colombia (Bogotá)."
+    },
+    "unidad": "cambio relativo en delitos reportados por calle (fracción): suma de tres coeficientes = -0,423 delitos sobre la media de control 0,743 (-0,423/0,743 = -0,57)",
+    "variables": [
+      "calle (segmento) asignada a patrullaje policial intensivo (el doble de tiempo de patrulla, feb-oct 2016; en promedio 76 minutos adicionales de patrullaje por calle tratada según una nota del texto) Y a servicios municipales intensificados (recolección de basura, poda, limpieza de grafitis y mantenimiento del alumbrado): combinación de ambos, solo 75 calles",
+      "número de delitos reportados a la policía por segmento en los 8 meses de la intervención (media de las calles de control: 0,743)"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Cambio en los delitos reportados a la policía en las 75 calles de Bogotá que recibieron a la vez patrullaje intensivo (el doble) y servicios municipales, frente a calles de control, en un experimento de 1.919 calles asignadas al azar.",
+        "valor": "−0,57",
+        "unidad": "cambio relativo en delitos reportados por calle (fracción): suma de tres coeficientes = -0,423 delitos sobre la media de control 0,743 (-0,423/0,743 = -0,57)",
+        "contexto": "experimento aleatorizado de campo con asignación al azar de 1.919 segmentos de calle (cuatro condiciones: patrullaje intensivo, servicios municipales, ambos, ninguno), con inferencia por aleatorización (valores p RI) y análisis de desbordamientos espaciales en calles vecinas (<250 m); el 57 % sale de la especificación con interacción de ambos tratamientos, que NO es la primaria",
+        "donde": "Documento de trabajo BFI WP 2019-40 (15-ene-2019, 81 págs.), sección de resultados principales, p. 32 impresa (PDF p. 34): suma de los tres coeficientes -0.423, valor p 0.008, «57% decrease» en las 75 calles con ambos tratamientos; Tabla 6, p. 33 impresa (PDF p. 35); resumen de la introducción p. 5 impresa (PDF p. 7): «reported crimes fell by 57%, statistically significant at the 1% level»; cota 2-3 %: resumen (PDF p. 2) y p. 34 impresa (PDF p. 36). La cota de «más de 2 %» del texto del encargo está en el resumen de la versión publicada (JEEA 19(4), 2021, vía EconPapers), no en el PDF que abrí"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del banco de efectos (9-dic-2026): efecto `blattman-2021-patrullaje-servicios` de datos/efectos.json (peldaño 2). Cita literal y lugar exacto en esa entrada y en docs/BANCO-DE-EFECTOS.md.",
+    "verificado": {
+      "estado": "leido",
+      "como": "Banco de efectos (9-dic-2026): el documento se abrió, se copió una cita literal con su página y tabla y una prueba mecánica comprobó que la cita está en una extracción independiente del archivo guardado. Auditoría humana pendiente (docs/AUDITORIA-30.md).",
+      "fecha": "2026-12"
+    },
+    "cita": "Blattman, Green, Ortega y Tobón (2021), Place-Based Interventions at Scale: The Direct and Spillover Effects of Policing and City Services on Crime, Journal of the European Economic Association 19(4): 2022-2051 (NBER w23941; SSRN 3050823); texto abierto: BFI Working Paper 2019-40 (enero de 2019)",
+    "catalogos": []
+  },
+  {
+    "id": "cardenas-ostrom-2004-what-do-people-bring-into-the-game",
+    "nombre": "Cárdenas y Ostrom (2004), What Do People Bring Into the Game? Experiments in the Field About Cooperation in the Commons, CAPRi Working Paper 32, IFPRI (junio de 2004); publicado luego en Agricultural Systems 82: 307-326",
+    "tipo": "estudio",
+    "productor": "Cárdenas y Ostrom",
+    "url": "https://ageconsearch.umn.edu/record/51816/files/capriwp32.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura del estudio: verano de 1998. Lugar: Colombia (tres veredas rurales)."
+    },
+    "unidad": "meses en el bosque de desviación de la mejor respuesta de Nash por cada unidad de reducción promedio de los otros siete",
+    "variables": [
+      "reducción promedio de «meses en el bosque» de los otros siete jugadores del grupo respecto de la ronda anterior (DELTAVG7)",
+      "desviación de la mejor respuesta de Nash del jugador, en «meses en el bosque» (0 a 8): medida de cooperación (XDEVIA)"
+    ],
+    "modulos": [
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Reciprocidad en un juego de recursos de uso común en veredas colombianas: aumento de la desviación propia frente a la mejor respuesta de Nash por cada unidad que reducen los otros siete jugadores en la ronda anterior; tres tratamientos.",
+        "valor": "0,371",
+        "unidad": "meses en el bosque de desviación de la mejor respuesta de Nash por cada unidad de reducción promedio de los otros siete",
+        "contexto": "experimento de campo (juego de recursos de uso común, 8 jugadores por grupo, rondas repetidas) con campesinos; regresión MCO con efectos fijos por grupo sobre las decisiones de cada jugador; la cifra es un coeficiente de comportamiento dentro de la sesión, no un efecto de un tratamiento asignado al azar",
+        "donde": "CAPRi Working Paper 32, pág. 30 del PDF (impresa 27), Tabla 1 («Fixed-effects with OLS estimation to explain deviations from the Nash selfish strategy»), fila «Avg reduction by other 7 players DELTAVG7»: etapa 1 = 0.3916, COM = 0.2472, REG = 0.3710, con sus valores p debajo (0.000, 0.002, 0.014). Definición de la variable en la pág. 27 del PDF (impresa 24); interpretación de los coeficientes en la pág. 31 del PDF (impresa 28)."
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del banco de efectos (9-dic-2026): efecto `cardenas-ostrom-2004-reciprocidad` de datos/efectos.json (peldaño 3). Cita literal y lugar exacto en esa entrada y en docs/BANCO-DE-EFECTOS.md.",
+    "verificado": {
+      "estado": "leido",
+      "como": "Banco de efectos (9-dic-2026): el documento se abrió, se copió una cita literal con su página y tabla y una prueba mecánica comprobó que la cita está en una extracción independiente del archivo guardado. Auditoría humana pendiente (docs/AUDITORIA-30.md).",
+      "fecha": "2026-12"
+    },
+    "cita": "Cárdenas y Ostrom (2004), What Do People Bring Into the Game? Experiments in the Field About Cooperation in the Commons, CAPRi Working Paper 32, IFPRI (junio de 2004); publicado luego en Agricultural Systems 82: 307-326",
+    "catalogos": []
+  },
+  {
+    "id": "cerda-et-al-2012-reducing-violence-medellin",
+    "nombre": "Cerdá, Morenoff, Hansen, Tessari Hicks, Duque, Restrepo y Díez-Roux (2012), Reducing violence by transforming neighborhoods: a natural experiment in Medellín, Colombia, American Journal of Epidemiology 175(10): 1045-1053, doi:10.1093/aje/kwr428",
+    "tipo": "estudio",
+    "productor": "Cerdá, Morenoff, Hansen, Tessari Hicks, Duque, Restrepo y Díez-Roux",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3353133/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura del estudio: 2003-2008. Lugar: Colombia."
+    },
+    "unidad": "razón de tasas de cambios (intervención/control) = exp(diferencia en el cambio del log de la tasa de homicidios); 0,33 equivale a una caída 66-67 % mayor",
+    "variables": [
+      "Metrocable (línea K, 2004) más mejoras de infraestructura barrial (alumbrado, puentes peatonales, parques-biblioteca, centros comunitarios, más patrullaje) en los barrios de las comunas 1 y 2",
+      "tasa de homicidios del barrio (conteos anuales de la Fiscalía, por 100.000 habitantes), cambio 2003 a 2008 en intervención frente a control"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Reducción de la tasa de homicidios en 25 barrios intervenidos con Metrocable y mejoras de infraestructura frente a 23 barrios de control (diferencia en el cambio 2003-2008).",
+        "valor": "0,33",
+        "unidad": "razón de tasas de cambios (intervención/control) = exp(diferencia en el cambio del log de la tasa de homicidios); 0,33 equivale a una caída 66-67 % mayor",
+        "contexto": "experimento natural: 25 barrios con Metrocable frente a 23 barrios de control comparables (análisis de conglomerados), emparejamiento por puntaje de propensión; modelo jerárquico Poisson de la tasa de homicidios, diferencia en el cambio 2003-2008 y pruebas de permutación (estimador de Hodges-Lehmann)",
+        "donde": "Resumen (Abstract); Resultados, párrafo de la Figura 1: «a 66% (0.66 = 1 − exp[−1.1]) greater drop in the homicide rate (95% confidence interval (CI): −1.7, −0.5)»; Tabla 1, fila «Mean homicide rate per 100,000 population». Versión HTML de PubMed Central (PMC3353133), sin paginación impresa"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del banco de efectos (9-dic-2026): efecto `cerda-2012-urbanismo-social-medellin` de datos/efectos.json (peldaño 2). Cita literal y lugar exacto en esa entrada y en docs/BANCO-DE-EFECTOS.md.",
+    "verificado": {
+      "estado": "leido",
+      "como": "Banco de efectos (9-dic-2026): el documento se abrió, se copió una cita literal con su página y tabla y una prueba mecánica comprobó que la cita está en una extracción independiente del archivo guardado. Auditoría humana pendiente (docs/AUDITORIA-30.md).",
+      "fecha": "2026-12"
+    },
+    "cita": "Cerdá, Morenoff, Hansen, Tessari Hicks, Duque, Restrepo y Díez-Roux (2012), Reducing violence by transforming neighborhoods: a natural experiment in Medellín, Colombia, American Journal of Epidemiology 175(10): 1045-1053, doi:10.1093/aje/kwr428",
+    "catalogos": []
+  },
+  {
+    "id": "fergusson-harker-molina-yamin-2023-ghost-students",
+    "nombre": "Fergusson, Harker, Molina y Yamín (2023), Political Incentives and Corruption: Evidence from Ghost Students, documento de trabajo (Documento CEDE 2023-10, Universidad de los Andes; copia en el sitio del Departamento de Economía del MIT, 67 págs.)",
+    "tipo": "estudio",
+    "productor": "Fergusson, Harker, Molina y Yamín",
+    "url": "https://economics.mit.edu/sites/default/files/inline-files/Ghosts2023.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura del estudio: elecciones de 2011; auditoría de 2012 (listas de matrícula al 30-jun-2012, seis meses después de que los alcaldes asumieron el 1-ene-2012). Lugar: Colombia."
+    },
+    "unidad": "puntos porcentuales de la proporción de estudiantes inexistentes por colegio",
+    "variables": [
+      "alineación política: el candidato del partido del gobernador ganó la alcaldía en las elecciones locales de 2011 (indicador «Connection»; variable de asignación: margen de victoria del candidato del partido del gobernador)",
+      "estudiantes inexistentes por colegio (% de los estudiantes inscritos), auditoría censal de 2012"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de que el alcalde y el gobernador sean del mismo partido (alineación política) sobre la proporción de estudiantes inexistentes que halló la auditoría censal de 2012, con diseño de regresión discontinua en elecciones cerradas.",
+        "valor": "1,402",
+        "unidad": "puntos porcentuales de la proporción de estudiantes inexistentes por colegio",
+        "contexto": "regresión discontinua (elecciones municipales cerradas de 2011, margen de victoria del candidato del partido del gobernador), estimadores robustos con corrección de sesgo de Calonico et al. (2014) con ancho de banda óptimo (0,130 en la columna 1), errores agrupados por municipio; el texto dice que la columna 1 es la especificación base («our baseline estimate of 1.40»)",
+        "donde": "Tabla 3 «Main results: the effect of connection on ghost students (%)», p. 38 impresa (PDF p. 39), panel A «No controls», fila «Connection», columna (1): 1.402** (0.692). Texto: sección 5.2 «Main effects», p. 18 impresa (PDF p. 19): «We observe an increase of 1.2 to 1.5 percentage points in the share of ghosts»; el valor 1.40 se llama «our baseline estimate» en la p. 22 impresa (PDF p. 23)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del banco de efectos (9-dic-2026): efecto `fergusson-2023-estudiantes-inexistentes` de datos/efectos.json (peldaño 2). Cita literal y lugar exacto en esa entrada y en docs/BANCO-DE-EFECTOS.md.",
+    "verificado": {
+      "estado": "leido",
+      "como": "Banco de efectos (9-dic-2026): el documento se abrió, se copió una cita literal con su página y tabla y una prueba mecánica comprobó que la cita está en una extracción independiente del archivo guardado. Auditoría humana pendiente (docs/AUDITORIA-30.md).",
+      "fecha": "2026-12"
+    },
+    "cita": "Fergusson, Harker, Molina y Yamín (2023), Political Incentives and Corruption: Evidence from Ghost Students, documento de trabajo (Documento CEDE 2023-10, Universidad de los Andes; copia en el sitio del Departamento de Economía del MIT, 67 págs.)",
+    "catalogos": []
+  },
+  {
+    "id": "hernandez-2013-terminos-de-intercambio-produccion",
+    "nombre": "Hernández, G. (2013), Colombia: términos de intercambio y fluctuaciones de la producción, Revista CEPAL 110: 113-131",
+    "tipo": "estudio",
+    "productor": "Hernández, G.",
+    "url": "https://repositorio.cepal.org/bitstream/handle/11362/11617/110113136_es.pdf?sequence=1",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura del estudio: 1994-2011 (trimestral; 59 observaciones en la columna 3). Lugar: Colombia."
+    },
+    "unidad": "puntos de crecimiento trimestral del PIB por punto de crecimiento trimestral de los términos de intercambio (coeficiente adimensional entre dos diferencias de logaritmos; el texto lo expresa como «+1 % en el crecimiento de los TOT → +0,02 % en el crecimiento trimestral del PIB»)",
+    "variables": [
+      "dltotcl: primera diferencia del logaritmo de los términos de intercambio de los productos básicos exportables (petróleo, carbón, café y níquel sobre el índice de precios de las importaciones)",
+      "dlgdp: primera diferencia del logaritmo del PIB real trimestral con ajuste estacional (≈ crecimiento trimestral)"
+    ],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto contemporáneo del crecimiento de los términos de intercambio (cuatro productos básicos) sobre el crecimiento trimestral del PIB real de Colombia, con y sin persistencia (ARMA).",
+        "valor": "0,0215",
+        "unidad": "puntos de crecimiento trimestral del PIB por punto de crecimiento trimestral de los términos de intercambio (coeficiente adimensional entre dos diferencias de logaritmos; el texto lo expresa como «+1 % en el crecimiento de los TOT → +0,02 % en el crecimiento trimestral del PIB»)",
+        "contexto": "series de tiempo trimestrales; modelo ARMA(2,3) de dlgdp con dltotcl como regresor, estimado por mínimos cuadrados y métodos numéricos; sin identificación causal (los términos de intercambio se tratan como exógenos de economía pequeña tomadora de precios)",
+        "donde": "p. 123 impresa (PDF p. 11), Cuadro 2 «Términos de intercambio y fluctuaciones de la producción (I)», columna (3), fila «dltotclt» (0,0215***, t = 4,08) y fila «Efecto total (persistencia incluida)» (0,0318***); la columna (4) «Variable tipificada» da 0,2315 y 0,3418. Texto asociado en la p. 124 (PDF p. 12). El texto de la cita sale de texto_raw.txt (pdftotext sin -layout) porque con -layout las dos columnas de la página salen revueltas."
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del banco de efectos (9-dic-2026): efecto `hernandez-2013-tot-pib` de datos/efectos.json (peldaño 2). Cita literal y lugar exacto en esa entrada y en docs/BANCO-DE-EFECTOS.md.",
+    "verificado": {
+      "estado": "leido",
+      "como": "Banco de efectos (9-dic-2026): el documento se abrió, se copió una cita literal con su página y tabla y una prueba mecánica comprobó que la cita está en una extracción independiente del archivo guardado. Auditoría humana pendiente (docs/AUDITORIA-30.md).",
+      "fecha": "2026-12"
+    },
+    "cita": "Hernández, G. (2013), Colombia: términos de intercambio y fluctuaciones de la producción, Revista CEPAL 110: 113-131",
+    "catalogos": []
+  },
+  {
+    "id": "knack-2002-social-capital-growth-poverty",
+    "nombre": "Knack (2002), Social Capital, Growth, and Poverty: A Survey of Cross-Country Evidence, cap. 11 de Grootaert y van Bastelaer (eds.), The Role of Social Capital in Development, Cambridge University Press; MPRA Paper 24893",
+    "tipo": "estudio",
+    "productor": "Knack",
+    "url": "https://mpra.ub.uni-muenchen.de/24893/1/MPRA_paper_24893.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura del estudio: crecimiento 1980-92 (confianza medida en 1980-81 o 1990). Lugar: 29 economías de mercado de las Encuestas Mundiales de Valores (sección entre países)."
+    },
+    "unidad": "puntos porcentuales de crecimiento anual por punto porcentual de confianza (derivado de «12 puntos de confianza ≈ 1 punto de crecimiento»: 1/12)",
+    "variables": [
+      "confianza interpersonal: porcentaje de encuestados que dice que «se puede confiar en la mayoría de las personas» (escala 0-100; 12 puntos porcentuales de diferencia)",
+      "crecimiento anual del ingreso per cápita (1980-92)"
+    ],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Crecimiento anual adicional del ingreso per cápita por cada punto porcentual de confianza interpersonal (WVS), según la síntesis de Knack (2002) del resultado de Knack y Keefer (1997).",
+        "valor": "0,0833",
+        "unidad": "puntos porcentuales de crecimiento anual por punto porcentual de confianza (derivado de «12 puntos de confianza ≈ 1 punto de crecimiento»: 1/12)",
+        "contexto": "síntesis (capítulo de revisión) de regresiones de crecimiento tipo Barro entre países con la confianza de las Encuestas Mundiales de Valores como regresor, para 29 economías de mercado (Knack y Keefer 1997), con mínimos cuadrados en dos etapas como corrección de endogeneidad; la cifra es de segunda mano",
+        "donde": "p. 17 del PDF (impresa 16), párrafo «Knack and Keefer (1997) and Zak and Knack (2001) provide the most extensive cross-country tests…»; mismo párrafo: «Each 7 percentage point increase in trust is associated with a 1 percentage point increase in investment's share of GDP»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del banco de efectos (9-dic-2026): efecto `knack-2002-confianza-crecimiento` de datos/efectos.json (peldaño 3). Cita literal y lugar exacto en esa entrada y en docs/BANCO-DE-EFECTOS.md.",
+    "verificado": {
+      "estado": "leido",
+      "como": "Banco de efectos (9-dic-2026): el documento se abrió, se copió una cita literal con su página y tabla y una prueba mecánica comprobó que la cita está en una extracción independiente del archivo guardado. Auditoría humana pendiente (docs/AUDITORIA-30.md).",
+      "fecha": "2026-12"
+    },
+    "cita": "Knack (2002), Social Capital, Growth, and Poverty: A Survey of Cross-Country Evidence, cap. 11 de Grootaert y van Bastelaer (eds.), The Role of Social Capital in Development, Cambridge University Press; MPRA Paper 24893",
+    "catalogos": []
+  },
+  {
+    "id": "ortega-scartascini-2015-dont-blame-the-messenger",
+    "nombre": "Ortega, D. y Scartascini, C. (2015), Don't Blame the Messenger: A Field Experiment on Delivery Methods for Increasing Tax Compliance, IDB Working Paper Series IDB-WP-627 (octubre de 2015); versión de 2020 en Journal of Economic Behavior & Organization 170: 286-300",
+    "tipo": "estudio",
+    "productor": "Ortega, D. y Scartascini, C.",
+    "url": "https://web.archive.org/web/2023/https://publications.iadb.org/publications/english/document/Dont-Blame-the-Messenger-A-Field-Experiment-on-Delivery-Methods-for-Increasing-Tax-Compliance.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura del estudio: campaña de cobro de la DIAN sobre deudas de 2011 a 2013. Lugar: Colombia."
+    },
+    "unidad": "diferencia en probabilidad de pagar algo (0.042 = 4.2 puntos porcentuales) frente al control",
+    "variables": [
+      "asignación aleatoria (intención de tratar, ITT) al tratamiento «carta física (standard mail)» de cobro de deudas tributarias declaradas por la DIAN frente a control; las regresiones incluyen estratos (6 bloques por tamaño de deuda y deuda reciente) y efectos fijos de distrito",
+      "Paid: variable binaria igual a 1 si el contribuyente hizo cualquier pago que cancelara obligaciones después del experimento"
+    ],
+    "modulos": [
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de ser asignado a una carta de cobro sobre la probabilidad de pagar algo de una deuda tributaria declarada (ITT).",
+        "valor": "0,042",
+        "unidad": "diferencia en probabilidad de pagar algo (0.042 = 4.2 puntos porcentuales) frente al control",
+        "contexto": "experimento de campo aleatorizado por bloques con la Agencia Tributaria colombiana (DIAN); 20,818 contribuyentes con deudas de renta, patrimonio o IVA de 2011-2013; grupos asignados: control 6,776, carta 5,000, correo 5,000, visita 4,042; MCO con estratos y distrito, errores robustos",
+        "donde": "p. 15 impresa (PDF p. 18), Tabla 2 «ITT Results», panel inferior (cada tratamiento por separado), fila «Letter», columna [1] «Paid» sin controles (columna [2] con controles = 0.039); e.e. entre paréntesis en la línea de abajo"
+      },
+      {
+        "nombre": "Efecto de ser asignado a un correo electrónico de cobro sobre la probabilidad de pagar algo de una deuda tributaria declarada (ITT).",
+        "valor": "0,153",
+        "unidad": "diferencia en probabilidad de pagar algo (0.153 = 15.3 puntos porcentuales) frente al control",
+        "contexto": "experimento de campo aleatorizado por bloques con la Agencia Tributaria colombiana (DIAN); 20,818 contribuyentes con deudas de renta, patrimonio o IVA de 2011-2013; grupos asignados: control 6,776, carta 5,000, correo 5,000, visita 4,042; MCO con estratos y distrito, errores robustos",
+        "donde": "p. 15 impresa (PDF p. 18), Tabla 2 «ITT Results», panel inferior, fila «Email», columna [1] «Paid» sin controles (columna [2] con controles = 0.148); e.e. entre paréntesis en la línea de abajo"
+      },
+      {
+        "nombre": "Efecto de ser asignado a la visita personal de un inspector sobre la probabilidad de pagar algo de una deuda tributaria declarada (ITT).",
+        "valor": "0,136",
+        "unidad": "diferencia en probabilidad de pagar algo (0.136 = 13.6 puntos porcentuales) frente al control",
+        "contexto": "experimento de campo aleatorizado por bloques con la Agencia Tributaria colombiana (DIAN); 20,818 contribuyentes con deudas de renta, patrimonio o IVA de 2011-2013; grupos asignados: control 6,776, carta 5,000, correo 5,000, visita 4,042; MCO con estratos y distrito, errores robustos",
+        "donde": "p. 15 impresa (PDF p. 18), Tabla 2 «ITT Results», panel inferior, fila «Personal Visit», columna [1] «Paid» sin controles (columna [2] con controles = 0.133); e.e. entre paréntesis en la línea de abajo"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del banco de efectos (9-dic-2026): efecto `ortega-scartascini-2015-carta`; efecto `ortega-scartascini-2015-correo`; efecto `ortega-scartascini-2015-visita` de datos/efectos.json (peldaño 2). Cita literal y lugar exacto en esa entrada y en docs/BANCO-DE-EFECTOS.md.",
+    "verificado": {
+      "estado": "leido",
+      "como": "Banco de efectos (9-dic-2026): el documento se abrió, se copió una cita literal con su página y tabla y una prueba mecánica comprobó que la cita está en una extracción independiente del archivo guardado. Auditoría humana pendiente (docs/AUDITORIA-30.md).",
+      "fecha": "2026-12"
+    },
+    "cita": "Ortega, D. y Scartascini, C. (2015), Don't Blame the Messenger: A Field Experiment on Delivery Methods for Increasing Tax Compliance, IDB Working Paper Series IDB-WP-627 (octubre de 2015); versión de 2020 en Journal of Economic Behavior & Organization 170: 286-300",
+    "catalogos": []
+  },
+  {
+    "id": "rodrik-subramanian-trebbi-2004-institutions-rule",
+    "nombre": "Rodrik, Subramanian y Trebbi (2004), Institutions Rule: The Primacy of Institutions over Geography and Integration in Economic Development, Journal of Economic Growth 9(2): 131-165 (versión consultada: NBER Working Paper 9305, octubre de 2002)",
+    "tipo": "estudio",
+    "productor": "Rodrik, Subramanian y Trebbi",
+    "url": "http://web.archive.org/web/20261119141921id_/https://www.nber.org/system/files/working_papers/w9305/w9305.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura del estudio: PIB per cápita de 1995 (PPP), sección cruzada. Lugar: muestra entre países (80 países con mortalidad de colonos en la especificación preferida; 64 y 140 en las otras)."
+    },
+    "unidad": "log-puntos de ingreso per cápita por desviación estándar de Estado de derecho",
+    "variables": [
+      "calidad institucional medida con el índice de Estado de derecho (RULE, rango -2,5 a +2,5), en desviaciones estándar",
+      "log del PIB per cápita de 1995 (PPP)"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto del Estado de derecho (índice RULE, por desviación estándar) sobre el nivel del ingreso per cápita (log PIB per cápita 1995) en una sección cruzada de países; especificación preferida con variables instrumentales (mortalidad de colonos).",
+        "valor": "2",
+        "unidad": "log-puntos de ingreso per cápita por desviación estándar de Estado de derecho",
+        "contexto": "regresión de sección cruzada de países (MCO y mínimos cuadrados en dos etapas): log PIB per cápita 1995 sobre calidad institucional (RULE, instrumentada con la mortalidad de colonos de Acemoglu, Johnson y Robinson), integración (comercio/PIB, instrumentada con el comercio construido de Frankel y Romer) y geografía (distancia al ecuador); regresores estandarizados",
+        "donde": "p. 6 del PDF (impresa 5), Introducción; cifra en la Tabla 2 (p. 33 del PDF, impresa 31), panel B «Two-stage least squares», fila «Institutions (RULE)», columna (6) (muestra extendida de AJR, 80 países): 2.00, t = 3.55. El texto de p. 9 del PDF (impresa 8) lo compara con el MCO: «The coefficient on institutions in the IV estimation is nearly three times as large as in the corresponding OLS estimation (2 versus 0.7)»; el 0.70 es la Tabla 2, panel A, columna (6), t = 6.86."
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del banco de efectos (9-dic-2026): efecto `rodrik-2004-estado-de-derecho` de datos/efectos.json (peldaño 3). Cita literal y lugar exacto en esa entrada y en docs/BANCO-DE-EFECTOS.md.",
+    "verificado": {
+      "estado": "leido",
+      "como": "Banco de efectos (9-dic-2026): el documento se abrió, se copió una cita literal con su página y tabla y una prueba mecánica comprobó que la cita está en una extracción independiente del archivo guardado. Auditoría humana pendiente (docs/AUDITORIA-30.md).",
+      "fecha": "2026-12"
+    },
+    "cita": "Rodrik, Subramanian y Trebbi (2004), Institutions Rule: The Primacy of Institutions over Geography and Integration in Economic Development, Journal of Economic Growth 9(2): 131-165 (versión consultada: NBER Working Paper 9305, octubre de 2002)",
+    "catalogos": []
+  },
+  {
+    "id": "bernal-ramirez-arias-2017-de-cero-a-siempre",
+    "nombre": "Bernal, Ramírez y Arias (2017), Impactos de la estrategia «De Cero a Siempre» sobre el desarrollo integral de los niños y niñas en primera infancia, Universidad de los Andes e ICBF, 13 de diciembre de 2017",
+    "tipo": "estudio",
+    "productor": "Bernal, Ramírez y Arias",
+    "url": "https://www.icbf.gov.co/system/files/evaluacion_de_impacto_de_cero_a_siempre_-_elca_uniandes_2017_1.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura del estudio: 2011-2013 (efecto inmediato, ELCA 2013) y 2016 (mediano plazo). Lugar: Colombia."
+    },
+    "unidad": "desviaciones estándar del puntaje estandarizado de TVIP",
+    "variables": [
+      "expansión acelerada de cupos de atención integral a la primera infancia (De Cero a Siempre) 2011-2013 en municipios de tratamiento frente a municipios de control; efecto de intención de tratar sobre cohortes nacidas en 2009-2011",
+      "lenguaje receptivo (TVIP, puntaje estandarizado por edad) medido en ELCA 2013"
+    ],
+    "modulos": [
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto inmediato (2013) de la expansión de cupos de atención integral de De Cero a Siempre sobre el lenguaje receptivo (TVIP) de niños de cohortes completamente expuestas: +0,25 desviaciones estándar (ITT); sin efecto significativo en 2016.",
+        "valor": "0,25",
+        "unidad": "desviaciones estándar del puntaje estandarizado de TVIP",
+        "contexto": "diferencias en diferencias entre municipios con expansión rápida y lenta de cupos integrales y entre cohortes (pre: nacidos 2004-2006; parcial: 2007-2008; post: 2009-2011), con la Encuesta Longitudinal Colombiana (ELCA) de 2010, 2013 y 2016",
+        "donde": "p. 33 impresa (p. 33 del PDF), texto bajo el Cuadro 5 «Resultados principales», Panel A (2013), fila «Lenguaje receptivo (puntaje estandarizado)», columna ITT sin controles: 0,25** con e.e. (0.11); N=2.356; media de controles 0,05. Panel B (2016): 0,06 y 0,12, sin asteriscos. Las conclusiones están en las pp. 41-43 (el párrafo «Los resultados indican un efecto positivo y significativo sobre lenguaje receptivo en 2013» está en la p. 42 del PDF)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado por la integración del banco de efectos (9-dic-2026): efecto `uniandes-icbf-2017-de-cero-a-siempre` de datos/efectos.json (peldaño 2). Cita literal y lugar exacto en esa entrada y en docs/BANCO-DE-EFECTOS.md.",
+    "verificado": {
+      "estado": "leido",
+      "como": "Banco de efectos (9-dic-2026): el documento se abrió, se copió una cita literal con su página y tabla y una prueba mecánica comprobó que la cita está en una extracción independiente del archivo guardado. Auditoría humana pendiente (docs/AUDITORIA-30.md).",
+      "fecha": "2026-12"
+    },
+    "cita": "Bernal, Ramírez y Arias (2017), Impactos de la estrategia «De Cero a Siempre» sobre el desarrollo integral de los niños y niñas en primera infancia, Universidad de los Andes e ICBF, 13 de diciembre de 2017",
     "catalogos": []
   }
 ]
