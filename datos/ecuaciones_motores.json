@@ -14667,7 +14667,7 @@
        "unidad": "millones de USD (una vez)",
        "fuente": "unmas-colombia-drones-2026 (invitación a 117 empresas de 27 países)",
        "peldano": 1,
-       "rol": "evento de escenario y validación del orden de magnitud"
+       "rol": "evento de escenario (el monto de la licitación es su ancla)"
       }
      ],
      "solidez": "media",
@@ -15714,7 +15714,7 @@
      "unidad": "millones de USD (una vez)",
      "fuente": "unmas-colombia-drones-2026 (invitación a 117 empresas de 27 países)",
      "peldano": 1,
-     "rol": "evento de escenario y validación del orden de magnitud"
+     "rol": "evento de escenario (el monto de la licitación es su ancla)"
     },
     {
      "simbolo": "c_PC",
@@ -37217,7 +37217,7 @@
      "periodo": "2010-2024"
     },
     {
-     "patron": "Rigidez del gasto (Ḡ^rig): la da M2, su dueño",
+     "patron": "Rigidez del gasto (Ḡ^rig): la da M2, su dueño (para M9 es una entrada, no una calibración)",
      "serie": "`h1-carf-analisis-pgn-2027` (reconstrucción de 2000-2018 con el Portal de Transparencia Económica)",
      "periodo": "2019-2025"
     },
@@ -37227,7 +37227,7 @@
      "periodo": "en cada ancla"
     },
     {
-     "patron": "Tamaño del paro forzado (h^paro): costo de un episodio, medido en la copia del motor",
+     "patron": "Tamaño del paro forzado (h^paro): costo de un episodio, medido en la copia del motor (rol: ancla, como en M2; partición P12)",
      "serie": "`cinep-informe-luchas-2013` y `lafm-fedesarrollo-costo-paro-2021`",
      "periodo": "2013 y 2021"
     },
@@ -37392,8 +37392,8 @@
     },
     {
      "nombre": "Cribado y sensibilidad",
-     "que_hace": "Morris sobre los parámetros del juego aparte antes de contar libres (regla de 4.5), alrededor del central; ρ_P y σ_P se recorren por pares",
-     "costo": "unas 20 trayectorias × (k+1) evaluaciones"
+     "que_hace": "Morris sobre los parámetros del juego aparte antes de contar libres (regla de 4.5), alrededor del central; ρ_P y σ_P se recorren por pares. El ruido de un efecto se mide repitiendo unos 10 pasos con otras semillas (M10.36). Hecho el 9-dic sobre las salidas de la compuerta (docs/E0-deriva-corregida.md, sección 6): el primer default de 2026 lo mandan c_b y c_d, y la compuerta de 2010, c_0. Falta cribar contra los criterios de calibración para contar los libres",
+     "costo": "unas 20 trayectorias × (k+1) evaluaciones, más unas 20 para el ruido (con k = 14 y 100 semillas por punto, 1.455 s con 6 hilos)"
     },
     {
      "nombre": "Pesos de pares y memoria",
@@ -39350,8 +39350,8 @@
     {
      "id": "M10.36",
      "nombre": "Cribado de Morris",
-     "latex": "EE^{(r)}_i=\\frac{\\tilde Y\\!\\left(\\mathbf{x}^{(r)}+\\delta\\,\\mathbf{e}_i;\\,s_r\\right)-\\tilde Y\\!\\left(\\mathbf{x}^{(r)};\\,s_r\\right)}{\\delta},\\qquad \\mu_i=\\frac{1}{n_{\\text{tr}}}\\sum_{r}EE^{(r)}_i,\\qquad \\mu^{*}_i=\\frac{1}{n_{\\text{tr}}}\\sum_{r}\\left\\lvert EE^{(r)}_i\\right\\rvert-\\mu^{*}_{\\text{fict}},\\qquad \\sigma_i=\\sqrt{\\frac{1}{n_{\\text{tr}}-1}\\sum_{r}\\left(EE^{(r)}_i-\\mu_i\\right)^{2}}",
-     "explicacion": "Mueve un parámetro a la vez a lo largo de n_tr = 20 trayectorias al azar, con la misma semilla s_r en todos los puntos de cada trayectoria; sin eso, el ruido de Monte Carlo infla μ*, y un parámetro inerte saldría con μ* de 0,85 a 1,7 desviaciones. Los parámetros van normalizados a [0, 1] en su rango previo y la salida en desviaciones típicas (Ỹ), así que μ*_i se lee como cuánto mueve la salida recorrer el rango del parámetro, y se puede comparar entre salidas; al μ* se le resta el de un parámetro ficticio que no entra al modelo (el piso de ruido). σ_i dice si actúa en interacción o de forma no lineal. Con unos 130 parámetros más el ficticio son 20 × 132 = 2.640 corridas; los 15 a 20 de mayor μ* pasan a Sobol y el resto queda en su valor central.",
+     "latex": "EE^{(r)}_i=\\frac{\\tilde Y\\!\\left(\\mathbf{x}^{(r)}+\\delta\\,\\mathbf{e}_i;\\,s_r\\right)-\\tilde Y\\!\\left(\\mathbf{x}^{(r)};\\,s_r\\right)}{\\delta},\\qquad \\mu_i=\\frac{1}{n_{\\text{tr}}}\\sum_{r}EE^{(r)}_i,\\qquad \\mu^{*}_i=\\frac{1}{n_{\\text{tr}}}\\sum_{r}\\left\\lvert EE^{(r)}_i\\right\\rvert,\\qquad \\sigma_i=\\sqrt{\\frac{1}{n_{\\text{tr}}-1}\\sum_{r}\\left(EE^{(r)}_i-\\mu_i\\right)^{2}},\\qquad \\hat\\varepsilon_{EE}=\\sqrt{\\frac{1}{2m}\\sum_{q=1}^{m}\\left(EE^{[b]}_{q}-EE^{[a]}_{q}\\right)^{2}}",
+     "explicacion": "Mueve un parámetro a la vez a lo largo de n_tr = 20 trayectorias al azar, con la misma semilla s_r en todos los puntos de cada trayectoria; sin eso, el ruido de Monte Carlo infla μ*, y un parámetro inerte saldría con μ* de 0,85 a 1,7 desviaciones. Los parámetros van normalizados a [0, 1] en su rango previo y la salida en desviaciones típicas (Ỹ), así que μ*_i se lee como cuánto mueve la salida recorrer el rango del parámetro, y se puede comparar entre salidas. Un parámetro ficticio que no entra al modelo sale, con las semillas comunes, con efecto exactamente 0: prueba que cada punto es determinista y que el pareo funciona, pero no mide el ruido (corregido el 9-dic, al cribar el zoom). El ruido ε̂_EE se mide repitiendo m ≈ 10 pasos con otro bloque de semillas (bloques a y b), sin los parámetros inertes, cuyo efecto es 0 exacto: un efecto es claro si μ*_i > 2ε̂_EE y no se distingue de cero si μ*_i ≤ ε̂_EE (sin efecto, μ* saldría en unas 0,8 ε̂_EE). σ_i dice si actúa en interacción o de forma no lineal. Con unos 130 parámetros más el ficticio son 20 × 132 = 2.640 corridas, más unas 20 para el ruido; los 15 a 20 de mayor μ* pasan a Sobol y el resto queda en su valor central.",
      "tipo": "observación",
      "peldano": null,
      "peldano_nota": "sin peldaño: es método"
@@ -42096,8 +42096,8 @@
     },
     {
      "nombre": "Cribado de Morris",
-     "algoritmo": "Trayectorias de un factor a la vez con paso δ = 2/3, la misma semilla en cada trayectoria y un parámetro ficticio como piso de ruido",
-     "corridas": "20 × 132 = 2.640",
+     "algoritmo": "Trayectorias de un factor a la vez con paso δ = 2/3 y la misma semilla en cada trayectoria; un parámetro ficticio como prueba del pareo y unos 10 pasos repetidos con otras semillas para medir el ruido",
+     "corridas": "20 × 132 + 20 = 2.660",
      "costo": "0,7 h a 1 s por corrida"
     },
     {
@@ -42378,6 +42378,12 @@
       "lente": "matemática",
       "gravedad": "media",
       "que_se_hizo": "Aplicado. Misma semilla por trayectoria, parámetro ficticio como piso de ruido (2.640 corridas), μ_i definido y salida en desviaciones típicas por rango previo."
+     },
+     {
+      "hallazgo": "M10.36 (9-dic, al cribar el zoom): con semillas comunes el ficticio sale con efecto 0 exacto y no es piso de ruido",
+      "lente": "matemática",
+      "gravedad": "media",
+      "que_se_hizo": "Aplicado. El ficticio queda como prueba de determinismo y pareo; el ruido de un efecto se mide repitiendo unos 10 pasos con otro bloque de semillas, sin los inertes (ε̂ = √(media(dif²)/2)); claro si μ* > 2ε̂. Medido en docs/E0-deriva-corregida.md, sección 6."
      },
      {
       "hallazgo": "M10.39: el máximo sobre unos 60 criterios descarta parámetros verdaderos",
@@ -55511,7 +55517,7 @@
    "estudio": "dube-naidu-2015-bases-bullets-ballots",
    "nombre": "Dube y Naidu (2015), «Bases, Bullets, and Ballots»: ayuda militar de EE. UU. y conflicto en Colombia",
    "tipo": "estudio",
-   "rol": "ancla",
+   "rol": "contexto (solo valida: patrón reservado 24; el coeficiente se estima en la cadena, ARQUITECTURA §4.1)",
    "motor": "M4",
    "donde": "parámetro β^A_k (estimado (EM, 1993-2012))",
    "periodo": ""
@@ -56420,9 +56426,9 @@
    "estudio": "h1-carf-analisis-pgn-2027",
    "nombre": "CARF, «Análisis al proyecto de Presupuesto General de la Nación (PGN) 2027» (10-sep-2026): inflexibilidad del gasto del GNC 2019-2027 por componente y por tipo",
    "tipo": "documento",
-   "rol": "patrón de calibración",
+   "rol": "dato (entrada de M2, su dueño; M9 no calibra la rigidez)",
    "motor": "M9",
-   "donde": "calibracion: Rigidez del gasto (Ḡ^rig): la da M2, su dueño",
+   "donde": "calibracion: Rigidez del gasto (Ḡ^rig): la da M2, su dueño (para M9 es una entrada, no una calibración)",
    "periodo": "2019-2025"
   },
   {
@@ -56969,7 +56975,7 @@
    "estudio": "lafm-fedesarrollo-costo-paro-2021",
    "nombre": "Fedesarrollo: costo del paro nacional de mayo de 2021, entre 4,8 y 6,1 billones de pesos",
    "tipo": "documento",
-   "rol": "patrón de calibración",
+   "rol": "ancla",
    "motor": "M9",
    "donde": "calibracion: Tamaño del paro forzado (h^paro): costo de un episodio, medido en la c",
    "periodo": "2013 y 2021"
@@ -57617,7 +57623,7 @@
    "estudio": "ppi-metodo-y-codigo",
    "nombre": "Policy Priority Inference (PPI): método, paquete de Python y repositorio de datos y notebooks",
    "tipo": "replicacion",
-   "rol": "ancla",
+   "rol": "método (cotas del algoritmo de PPI; no es evidencia)",
    "motor": "M3",
    "donde": "parámetro alpha (estimado (prueba de recuperación))",
    "periodo": ""
@@ -57626,7 +57632,7 @@
    "estudio": "ppi-metodo-y-codigo",
    "nombre": "Policy Priority Inference (PPI): método, paquete de Python y repositorio de datos y notebooks",
    "tipo": "replicacion",
-   "rol": "patrón de calibración",
+   "rol": "método (el código con que se calibra; los patrones son los indicadores del DNP)",
    "motor": "M3",
    "donde": "calibracion: E2: factores de PPI por indicador (α, α′, β) y red de derrames 𝒜, tras",
    "periodo": "2002-2015"
@@ -57995,9 +58001,9 @@
    "estudio": "unmas-colombia-drones-2026",
    "nombre": "UNMAS Colombia: sistemas de aeronaves no tripuladas con cargas explosivas, amenazas y desafíos emergentes",
    "tipo": "documento",
-   "rol": "validación (patrón reservado o prueba fuera de muestra)",
+   "rol": "ancla",
    "motor": "M3",
-   "donde": "parámetro DeltaA_dron (evento de escenario y validación del orden de magnitud)",
+   "donde": "parámetro DeltaA_dron (evento de escenario (el monto de la licitación es su ancla))",
    "periodo": ""
   },
   {
@@ -58492,7 +58498,7 @@
    "estudio": "Lombardo y otros (2021), `lombardo-2021-cedlas-290-exodo-distribucion`",
    "roles": "Patrón reservado propuesto en M2 (pobreza y Gini por punto de inmigrantes) y ancla en la matriz de choques (migratorio.economia), copiada como ancla en M10; M6 toma del mismo informe un dato descriptivo (0,638 de los inscritos en el RAMV con PEP en 2018).",
    "resolucion": "Queda como patrón reservado. El ancla del canal migratorio es Peñaloza-Pacheco (2022), que mide salarios y empleo, lo que mueve el modelo; la pobreza y el Gini de Lombardo prueban si los 20 grupos de M2 lo propagan bien. Corregido en M10; falta la matriz de choques. El dato de M6 se registra partido por variable o se cita de su fuente primaria. Aviso de M0: los dos estudios comparten autor y datos (GEIH 2013-2019), así que esa prueba no es independiente y vale como chequeo de coherencia hasta tener otra estimación.",
-   "estado": "corregido en M10; pendiente en la matriz"
+   "estado": "corregido en M10 y en la matriz (9-dic); el dato de M6 va partido por variable (partición P19 de datos/procedencia.json)"
   },
   {
    "estudio": "Gewehr, Ruffoni y Carvalho (2019), `gewehr-2019-bass-tic`",

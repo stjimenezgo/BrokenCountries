@@ -16,20 +16,27 @@ export const pruebas = [
     assert.deepEqual(r.obsoletos.map((p) => `${p.tipo}: ${p.clave}`), []);
   }],
 
-  ['hoy F no es cero y se desglosa: 6 estudios con dos roles, 17 pares evento (9 eventos), 1 periodo y 3 ids', () => {
+  ['hoy F = 0: los 19 pendientes del 9-dic se cerraron (roles, variables distintas, periodo de M8 y fuentes)', () => {
     const r = probarProcedencia(real);
-    assert.equal(r.pasa, false);
-    assert.equal(r.F, 27);
-    assert.deepEqual(r.porTipo, { dos_roles: 6, evento_fija_y_valida: 17, periodo_calibra_y_valida: 1, id_sin_fuente: 3 });
-    assert.equal(r.fallas.filter((f) => f.tipo === 'evento_fija_y_valida').length, 9);
-    assert.ok(r.pendientes.every((f) => typeof f.razon === 'string' && f.razon.length > 20), 'todo pendiente trae su razón');
-    assert.equal(r.pendientes.length, r.fallas.length, 'todo lo que falla hoy está declarado');
+    assert.equal(r.pasa, true);
+    assert.equal(r.F, 0);
+    assert.deepEqual(r.porTipo, {});
+    assert.equal(r.pendientes.length, 0);
+    // Cada d = 1 escrito trae razón y fuente, y cubre un par que sin él fallaría (no hay d = 1 de adorno).
+    const d = real.procedencia.variables_distintas;
+    assert.equal(d.length, 15);
+    assert.equal(new Set(d.map((x) => x.evento)).size, 8);
+    assert.ok(d.every((x) => typeof x.razon === 'string' && x.razon.length > 40 && x.fuente), 'razón y fuente');
+    const sin = fallasDeEventos(real.matriz, []).fallas;
+    for (const x of d) assert.ok(sin.some((f) => f.clave === x.evento && f.pares.some((q) => q.fija === x.cruces[0] && q.valida === x.cruces[1])), `${x.evento}: ${x.cruces}`);
+    // la caída de la confianza (2019-2023) fija y validaba el mismo dato: se quitó de la validación, no se declaró distinta
+    assert.ok(!d.some((x) => x.evento === 'ide-caida-confianza-2019-2023'));
   }],
 
-  ['aviso W: siete eventos fijan y validan solo dentro de una misma familia, sin motor común', () => {
+  ['aviso W: catorce eventos fijan y validan dentro de una misma familia (siete sin motor común y siete partidos por variable)', () => {
     const r = probarProcedencia(real);
     const soloFamilia = r.avisos.filter((a) => a.tipo === 'evento_misma_familia' && !a.tambien_falla);
-    assert.equal(soloFamilia.length, 7);
+    assert.equal(soloFamilia.length, 14);
     assert.ok(r.W > 0);
   }],
 
@@ -42,8 +49,8 @@ export const pruebas = [
       const clases = [...new Set(e.usos.map((u) => u.clase).filter((c) => ['ancla', 'calibracion', 'reservado'].includes(c)))];
       assert.equal(e.rol, clases.length === 1 ? clases[0] : null, e.clave);
     }
-    assert.equal(p.particiones.length, 18);
-    assert.equal(p.pendientes.length, 19);
+    assert.equal(p.particiones.length, 19);
+    assert.equal(p.pendientes.length, 0);
   }],
 
   ['el registro de fuentes internas trae las 15 fichas de plan y las notas que citan los parámetros', () => {
@@ -65,7 +72,7 @@ export const pruebas = [
     assert.throws(() => seSolapan(['mil novecientos', '2000'], ['2001', '2002']), /no reconocido/);
   }],
 
-  ['resolverId: catálogo, ids_unidos, fichas, notas, alianzas y citas «base:sub»; lo demás no', () => {
+  ['resolverId: catálogo, ids_unidos, fichas, notas, alianzas, archivos de datos/ y citas «base:sub»; lo demás no', () => {
     const idx = indexarCatalogo(real.catalogo);
     const ctx = { catalogo: idx, internas: real.procedencia.fuentes_internas };
     const ok = (id) => resolverId(id, ctx).ok;
@@ -75,7 +82,10 @@ export const pruebas = [
     assert.ok(ok('nota:M11'));
     assert.ok(ok('alianzas:chiquita-banadex-auc-uraba-santa-marta-1997'));
     assert.ok(ok('cepal-2026-informe-especial-3-nino:melo-leon-2020'));
-    for (const malo of ['ficha-plan-1900:1', 'nota:no-existe', 'alianzas:conteo', 'no-existe-xyz', 'no-existe:sub', '', null, 'corte-t025-2004-estado-cosas-inconstitucional']) assert.ok(!ok(malo), String(malo));
+    assert.ok(ok('corte-t025-2004-estado-cosas-inconstitucional'), 'en el catálogo desde el 9-dic');
+    assert.ok(ok('archivo:datos/alianzas_sociales_politicas.json'));
+    for (const malo of ['ficha-plan-1900:1', 'nota:no-existe', 'alianzas:conteo', 'no-existe-xyz', 'no-existe:sub', '', null,
+      'archivo:datos/no-existe.json', 'archivo:../secreto.json', 'archivo:src/config.js', 'archivo:datos/alianzas_sociales_politicas.json:sub']) assert.ok(!ok(malo), String(malo));
   }],
 
   ['un evento con cruces distintos y motor común falla; con d = 1 escrito en variables_distintas deja de fallar', () => {
@@ -85,8 +95,9 @@ export const pruebas = [
     const distintas = antes.pares.map((p) => ({ evento: antes.clave, cruces: [p.fija, p.valida], razon: 'prueba', fuente: 'prueba' }));
     const despues = fallasDeEventos(e.matriz, distintas).fallas.find((f) => f.clave === 'ide-feminicidio-cely-2012');
     assert.equal(despues, undefined);
-    // y el pendiente que lo cubría queda obsoleto: la prueba lo avisa para que alguien lo borre
+    // y un pendiente que lo cubra queda obsoleto: la prueba lo avisa para que alguien lo borre
     e.procedencia.variables_distintas = distintas;
+    e.procedencia.pendientes = [{ tipo: 'evento_fija_y_valida', clave: 'ide-feminicidio-cely-2012', razon: 'pendiente de prueba, ya resuelto por el d = 1' }];
     const r = probarProcedencia(e);
     assert.ok(r.obsoletos.some((p) => p.clave === 'ide-feminicidio-cely-2012'));
   }],
@@ -176,9 +187,22 @@ export const pruebas = [
     assert.ok(probarProcedencia(e).obsoletos.some((p) => p.clave === 'pwt-11-0'));
   }],
 
-  ['MUTANTE: quitar un pendiente real lo convierte en falla nueva (nada se esconde)', () => {
+  ['MUTANTE: quitar un d = 1 escrito lo convierte en falla nueva (nada se esconde)', () => {
     const e = copia();
-    e.procedencia.pendientes = e.procedencia.pendientes.filter((p) => p.clave !== 'alianzas:conteo');
-    assert.ok(nuevas(e, 'id_sin_fuente').some((x) => x.clave === 'alianzas:conteo'));
+    e.procedencia.variables_distintas = e.procedencia.variables_distintas.filter((x) => x.evento !== 'mig-exodo-venezolano-2015-2024');
+    assert.ok(nuevas(e, 'evento_fija_y_valida').some((x) => x.clave === 'mig-exodo-venezolano-2015-2024'));
+  }],
+
+  ['MUTANTE: volver a validar la caída de la confianza en un cruce de opinión que comparte motor con su ancla se detecta', () => {
+    const e = copia();
+    e.matriz.find((c) => c.id === 'ideas_movimientos.opinion').eventos_validacion.push('ide-caida-confianza-2019-2023');
+    assert.ok(nuevas(e, 'evento_fija_y_valida').some((x) => x.clave === 'ide-caida-confianza-2019-2023'));
+  }],
+
+  ['MUTANTE: devolverle a M8 la validación de 2013-2014 con WhoGov (la calibra M5) se detecta', () => {
+    const e = copia();
+    const p = e.procedencia.particiones.find((x) => x.id === 'P08');
+    p.partes.find((x) => x.motor === 'M8').periodo = ['2013', '2025'];
+    assert.ok(nuevas(e, 'periodo_calibra_y_valida').some((x) => x.clave === 'P08|coalicion-de-gobierno'));
   }],
 ];

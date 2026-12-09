@@ -1,13 +1,19 @@
 # E0 · Deriva del zoom con el juego de parámetros aparte
 
-> 9-dic-2026 · Rama `contrafactuales-pnd` · Etapa E0, compuerta 4 (sección 4.4 de `docs/ARQUITECTURA-MOTOR.md`), con la corrección que pide M9 («Calibración», pasos 1, 2, 3 y 5). Sigue a `docs/E0-deriva-zoom.md`, que midió la deriva **sin** corregir. El juego aparte entra por `createWorld({ seed, anclas, parametros })`, el enganche 1 de Steven: `src/` no se toca y `node tools/regresion.js` sigue dando «Sin regresión». Se reproduce con `node tools/juego_aparte.js` (unos 11 minutos) y `node tools/juego_aparte.js --escalera` (unos 3 minutos más). Las cifras completas están en `datos/deriva_corregida.json`, las series de mercado en `datos/mercado_externo.json` y las pruebas en `motores/pruebas/juego_aparte.prueba.js` (`node tools/pruebas.js juego`: 10 pruebas y 10 mutantes).
+> 9-dic-2026 · Rama `contrafactuales-pnd` · Etapa E0, compuerta 4 (sección 4.4 de `docs/ARQUITECTURA-MOTOR.md`), con la corrección que pide M9 («Calibración», pasos 1, 2, 3 y 5). Sigue a `docs/E0-deriva-zoom.md`, que midió la deriva **sin** corregir. El juego aparte entra por `createWorld({ seed, anclas, parametros })`, el enganche 1 de Steven: `src/` no se toca y `node tools/regresion.js` sigue dando «Sin regresión». Se reproduce con `node tools/juego_aparte.js` (unos 11 minutos) y `node tools/juego_aparte.js --escalera` (unos 3 minutos más); el juego base, el cribado de Morris y su ruido, con `--base`, `--morris` y `--ruido` (sección 9). Las cifras completas están en `datos/deriva_corregida.json`, las series de mercado en `datos/mercado_externo.json` y las pruebas en `motores/pruebas/juego_aparte.prueba.js` (`node tools/pruebas.js juego`: 14 pruebas y 14 mutantes).
 
 ## Lo que dice
 
-- **La compuerta 4 no pasa con la deriva corregida.** Con el juego completo y 1.000 semillas:
-  - 2010 cae en default en **33,2 %** (IC de 95 %: 30,3 a 36,1) y no pasa;
-  - 2014 en **3,5 %** (2,4 a 4,6) y pasa, pero solo gracias al crecimiento que hunde el desempleo (escalera, sección 5);
-  - 2026 en **99,8 %**, con el primer default en la mediana del trimestre **15** (11 sin corregir).
+- **La compuerta 4 no pasa con la deriva corregida, con ninguno de los dos juegos.** Con 1.000 semillas y el mercado de la historia:
+  - **Juego base**, el de la prueba de estrés desde el 9-dic: los datos del paso 1 con el riesgo de Steven (sección 7).
+    - 2010 cae en default en **21,3 %** (IC de 95 %: 18,8 a 23,8) y no pasa por 3,8 puntos.
+    - 2014 en **0,8 %** y pasa.
+    - 2026 en **99,9 %**, con el primer default en la mediana del trimestre **15** (11 sin corregir).
+    - Desde el arranque por defecto, 13,2 % (37 % sin corregir).
+  - **Juego completo**, con el riesgo calibrado del paso 2 y el g_M del paso 3:
+    - 2010 en **33,2 %** (30,3 a 36,1) y no pasa;
+    - 2014 en **3,5 %** (2,4 a 4,6) y pasa, pero solo gracias al crecimiento que hunde el desempleo (escalera, sección 5);
+    - 2026 en **99,8 %**, también con la mediana en el trimestre **15**.
 - **Los datos solos (paso 1) bajan mucho la deriva.** Fijar por dato la fuerza laboral, el tope del spread y la media de la tasa lleva 2010 de 59 % a 33 % y 2014 de 18 % a 3 % (escalera, sección 5). Lo que más pesa es la fuerza laboral. La de Steven crece 2,6 % al año, el doble de la población; con la de los datos, la economía ya no se queda sin empleo. En una exploración de 200 semillas, la fuerza laboral sola baja 2010 de 59 % a 47 % y 2014 de 18 % a 4,5 %; la media de la tasa, a 52 % y 7,5 %; y el tope del spread, a 56,5 % y 10,5 %.
 - **El riesgo calibrado con el EMBIG real empuja hacia el default, no lo frena.** El bloque de deuda forzado ajusta el EMBIG de 1998-2014 con c_0 = −2,32 y c_r = −8,5, con un error de 103 pb. Con los valores de Steven (−4,3 y 10) el error es de 317 pb: su motor da un tercio del EMBIG de esos años. El c_0 calibrado queda fuera del rango previo de M9 (−5 a −3,5).
 - **El bloque calibrado no valida fuera de muestra.**
@@ -21,6 +27,9 @@
   - g_M se calibró para que el PIB constante crezca 2,85 % al año antes del default. Quedó en **0,0092**, fuera del rango previo de M9 (0,005 a 0,0075).
   - Con ese g_M el desempleo cae 3,5 y 4,7 puntos en diez años (2010 y 2014).
   - La regla de M9 para este caso es fijar g_M con el PIB y publicar la tendencia del desempleo como patrón fallido.
+- **Morris: la fecha del primer default en 2026 la mandan los pesos de la deuda y del déficit (sección 6).** Son supuestos de Steven sin evidencia. Recorrer su rango adelanta el primer default 8,2 y 5,7 trimestres; c_0 lo mueve 4,5.
+  - La compuerta de 2010 la mueve sobre todo c_0: 33 puntos de un extremo a otro de su rango.
+  - c_v no mueve nada mientras la política no cambie, y g_A no mueve el PIB.
 - **Qué quiere decir.** El zoom no entra a Q6 ni a Q7, que ya era la regla si la compuerta fallaba. Queda como prueba de estrés desde 2026, leída en el trimestre del primer default con diferencias pareadas (decisión D1). Lo nuevo es que su lado de deuda no valida con los datos de Colombia. El nivel absoluto del spread y la fecha del default no son confiables. Solo la diferencia pareada entre dos corridas con las mismas semillas puede servir, y con calidad baja.
 
 ## 1. Qué se hizo
@@ -139,6 +148,22 @@ El PIB a precios constantes (M9.36) valora las cantidades de cada empresa a los 
 | 2026 | `initDebt` | −2,346 | 1.000 | 100 % | 100 a 100 | 100 / 100 / 100 | No | 7 / 8 / 12 |
 | Arranque por defecto | `initDebt` | — | 632 | 63,2 % | 60,2 a 66,2 | 66,2 | No | 3 / 11 / 41 |
 
+**Con el juego base**, el de la prueba de estrés: los datos del paso 1 con el riesgo de Steven (c_0 −4,3, c_r 10 y su g_M). Mismas semillas y mismo método. Las últimas dos columnas son el crecimiento del PIB constante antes del default y el cambio del desempleo en diez años (mediana de las semillas).
+
+| Ancla | Mercado | z_anc | Con default | p̂ | IC de 95 %, Wald | Límite superior (Wald / Wilson / CP) | ¿Pasa? | Primer default p10 / mediana / p90 | PIB / desempleo |
+|---|---|---|---|---|---|---|---|---|---|
+| 2010 | historia | 0,984 | 213 | 21,3 % | 18,8 a 23,8 | 23,8 / 23,9 / 24,0 | **No** | 34 / 41 / 41 | 2,05 % / −1,7 |
+| 2014 | historia | 1,075 | 8 | 0,8 % | 0,2 a 1,4 | 1,4 / 1,6 / 1,6 | **Sí** | 41 / 41 / 41 | 2,42 % / −2,7 |
+| 2026 | historia | 0,114 | 999 | 99,9 % | 99,7 a 100 | 100 / 100 / 100 | **No** | 11 / 15 / 21 | 0,88 % / +0,5 |
+| 2010 | `initDebt` | 0,843 | 309 | 30,9 % | 28,0 a 33,8 | 33,8 / 33,8 / 33,9 | No | 31 / 41 / 41 | 1,89 % / −1,2 |
+| 2014 | `initDebt` | 0,860 | 38 | 3,8 % | 2,6 a 5,0 | 5,0 / 5,2 / 5,2 | Sí | 41 / 41 / 41 | 2,32 % / −2,4 |
+| 2026 | `initDebt` | −0,352 | 999 | 99,9 % | 99,7 a 100 | 100 / 100 / 100 | No | 9 / 13 / 19 | 0,02 % / +1,0 |
+| Arranque por defecto | `initDebt` | — | 132 | 13,2 % | 11,1 a 15,3 | 15,3 | Sí | 38 / 41 / 41 | — |
+
+- **z_anc cambia de signo.** Con el riesgo de Steven el motor da menos spread que el EMBIG, y z_anc lo sube al del ancla (en el juego completo pasaba lo contrario). Como z_anc decae, el spread vuelve después al nivel bajo de Steven.
+- **El mercado de la historia baja 2010 de 30,9 % a 21,3 %.** Es menos que con el riesgo calibrado (de 74 % a 33 %): con el riesgo de Steven el bloque da spreads más bajos en 1998-2003 y llegan menos hedge funds. En 2010, con las semillas 1000 a 1099, la historia deja en promedio 21,6 prestamistas (2,6 hedge funds y ningún buitre) con el juego base, y 31,3 (13,4 hedge funds y 5,5 buitres) con el completo; `initDebt` trae 17.
+- **El arranque por defecto pasa la compuerta (13,2 %, con límite de 15,3 %).** Es el arranque sin ancla de Steven, no el de un año de Colombia.
+
 **Escalera: qué mueve cada paso.** 400 semillas por ancla (las primeras 400 de las 1.000), con z_anc despejado en cada peldaño. Porcentaje de default a 40 trimestres; entre paréntesis, la mediana del primer default.
 
 | Peldaño | 2010 | 2014 | 2026 | PIB constante antes del default, 2010 / 2014 | Cambio del desempleo, 2010 / 2014 |
@@ -156,21 +181,84 @@ Lo que cada peldaño dice (con 400 semillas el error de muestreo de cada celda e
 - **D, el mercado de la historia.** Devuelve 16 y 38 puntos, porque con más prestamistas el mismo riesgo se financia más barato.
 - **E, g_M.** Es el que lleva 2010 a 34 % y 2014 a 3,5 %. Es también el que hace caer el desempleo 3,4 y 4,7 puntos: **2014 pasa la compuerta gracias al patrón que falla**. Sin ese g_M (peldaño D), 2014 da 15,3 % con límite superior de 18,8 %; con 1.000 semillas quedaría en la raya.
 
-## 6. Lo que esto cambia y lo que no
+## 6. Cribado de Morris
 
+**Qué se hizo.** Cribado de Morris (1991) con la regla de M9 («Cribado y sensibilidad»): 13 parámetros del juego más un ficticio, 20 trayectorias, 4 niveles y salto Δ = 2/3.
+- Son 300 puntos de 100 semillas cada uno, siempre las mismas (1000 a 1099), con el mercado de la historia.
+- En cada punto z_anc se despeja otra vez, para que el arranque siga en el EMBIG del ancla.
+- Los rangos son los de la tabla de parámetros de M9. μ_r, que no tiene alto en la tabla, va de 2,81 % a 3,77 % (las medias de 2000-2026 y de 1990-2026).
+- Quedan fuera la prima en pesos (no tiene cifra hasta que M2 dé la inflación esperada) y c_V (necesita el enganche 2).
+- Salidas: el default de 2010 y de 2014, la media del primer default en 2026 (una semilla sin default cuenta como el trimestre 41), y el crecimiento del PIB constante y el cambio del desempleo en 2010.
+
+El efecto μ* de un parámetro es cuánto se mueve la salida al recorrer su rango completo, en promedio sobre las 20 trayectorias.
+
+**El ruido.** Con las mismas semillas en todos los puntos, el ficticio da efecto exactamente 0. Eso prueba que cada punto es determinista y que el pareo funciona, pero no mide el ruido.
+- Para medirlo se repitieron 10 pasos con otro bloque de semillas (5000 a 5099). Se dejaron fuera los parámetros inertes: el ficticio y c_v, cuyo efecto es exactamente 0 y bajaría la cifra sin medir nada.
+- El ruido de un efecto, ε̂, es la desviación de la diferencia entre los dos bloques dividida por √2.
+- Un efecto es **claro** si μ* pasa de 2ε̂, y **dudoso** si queda entre ε̂ y 2ε̂. Un parámetro sin efecto daría unas 0,8 ε̂.
+- Con 10 pasos, ε̂ tiene un error de una quinta parte. Mide el ruido de medir con 100 semillas, no el de despejar z_anc, que se despeja siempre con las semillas 1 a 100.
+
+El signo es el de μ: «+» quiere decir que subir el parámetro sube la salida.
+
+| Salida | ε̂ | Claros (μ*) | Dudosos (μ*) |
+|---|---|---|---|
+| Default en 2010 (puntos) | 4,7 | c_0 +32,8 · g_M −16,9 · c_b +15,2 · c_a +12,5 · c_d +9,8 · μ_r +9,7 | fuerza laboral 8,2 · g_A 7,3 · c_r 6,2 |
+| Default en 2014 (puntos) | 1,5 | c_0 +5,0 | g_M 3,0 · c_b 2,9 · c_r 2,5 · μ_r 2,4 · c_a 2,2 · g_A 2,0 · c_P 1,7 |
+| Primer default en 2026 (trimestres) | 0,41 | c_b −8,2 · c_d −5,7 · c_0 −4,5 · g_M +2,0 · c_r +1,9 · μ_r −1,2 · c_π +1,0 | c_P 0,8 · tope del spread 0,7 · g_A 0,6 · c_a 0,4 |
+| PIB constante en 2010 (puntos por año) | 0,30 | g_M +1,4 · c_0 −0,75 | μ_r 0,42 |
+| Desempleo en 2010 (puntos) | 0,78 | g_M −3,9 · fuerza laboral +3,7 · c_0 +2,2 | μ_r 1,1 |
+
+Lo que no sale en la tabla no se distingue del ruido.
+
+**Lo que dice.**
+- **La fecha del primer default en la prueba de estrés la mandan dos supuestos sin evidencia.**
+  - c_b y c_d son los pesos de la deuda y del déficit en el riesgo. Son de Steven, con ±50 % «sin evidencia» en la tabla de M9.
+  - Recorrer su rango adelanta el primer default 8,2 y 5,7 trimestres; c_0 lo mueve 4,5.
+  - En los 300 puntos, la media del primer default va del trimestre 11,8 al 35,8.
+  - c_b y c_d actúan casi en línea recta (σ es 0,42 y 0,54 veces μ*). c_0 interactúa más (0,84).
+  - Que el nivel no es confiable ya lo decía la sección 5. Lo nuevo es de dónde viene esa incertidumbre.
+  - La prueba de estrés lee diferencias pareadas (decisión D1). Lo que falta saber es si c_b y c_d cambian la diferencia entre una medida y el statu quo, y eso se criba cuando exista la primera medida.
+- **La compuerta de 2010 la mueve sobre todo c_0.**
+  - De un extremo a otro de su rango, el default de 2010 cambia 33 puntos, y el de 2014, 5.
+  - Con c_0 = −5, el default de 2010 no pasa de 13 % en ninguno de los 70 puntos con ese nivel (con 100 semillas). Con −3,5, la media es 45 %.
+  - Bajar c_0 para pasar la compuerta sería ajustar una perilla contra la compuerta, lo que prohíbe la regla 6 de la sección 4.5. Además, el EMBIG pide un c_0 de −2,32, que empeora la deriva (secciones 2 y 3).
+- **g_A no mueve el PIB.** Su efecto en el crecimiento (0,26 puntos por año) no se distingue del ruido (0,30).
+  - Confirma la sección 4: g_A no se puede calibrar con el PIB y no se libera.
+  - g_M sí lo mueve (1,4) y es el que se calibra con el PIB.
+- **c_v no hace nada en la prueba de estrés.** Su efecto es exactamente 0 en todas las salidas.
+  - c_v multiplica la volatilidad de la política (`policyVolatility` en `src/model.js`): los cambios de impuestos y del salario mínimo en los últimos 12 trimestres. Sin medidas, esos cambios son 0.
+  - Pesará cuando una medida cambie impuestos o salario, y ahí habrá que cribarlo.
+- **El default de 2014 es raro y 100 semillas no alcanzan para cribarlo.**
+  - Es un 2 % en promedio, y solo c_0 sale claro.
+  - Cribarlo bien pide unas 1.000 semillas por punto: unas 4 horas.
+- **Lo que no da todavía: el conteo de libres de la regla 4.5.**
+  - Esa regla cuenta los criterios de calibración que mueve cada libre: el EMBIG por régimen, sus pendientes y los picos del VIX.
+  - Aquí se cribaron las salidas de la compuerta.
+  - Falta un Morris del bloque de deuda forzado contra esos criterios (sección 8).
+- **Método.** Restar el μ* del ficticio, como pedía M10.36, no quita nada con semillas comunes. M10.36 se corrigió el 9-dic: el ficticio queda como prueba de determinismo y el ruido se mide repitiendo pasos con otras semillas.
+
+## 7. Lo que esto cambia y lo que no
+
+- **El juego base de la prueba de estrés es el de los datos con el riesgo de Steven (9-dic).**
+  - La prueba de estrés arranca en 2026, y sus spreads son los de la ventana de validación (2015-2025). Ahí el riesgo de Steven acierta (113 pb de error y notas parecidas a las reales) y el calibrado no (480 pb, con notas CCC y CC).
+  - El juego completo queda como sensibilidad. Con el mercado de la historia, los dos dan la misma mediana del primer default en 2026 (trimestre 15); el p10 y el p90 son 11 y 21 en el base y 11 y 19 en el completo.
+  - El paso 1 es lo único que no depende de una calibración, y está en los dos.
 - **No cambia ninguna regla de Steven.** `src/` está igual y la huella de regresión también. El juego aparte entra por `parametros`.
 - **El zoom sigue fuera de Q6 y Q7.** Es lo que manda la arquitectura si la compuerta no pasa (sección 4.4, criterio 5). Desde 2026 queda como prueba de estrés leída en el primer default con diferencias pareadas, como ya decía la decisión D1.
 - **Lo que sí cambia: la calidad del zoom.** Su lado de deuda no reproduce el EMBIG de Colombia en las dos ventanas con un solo juego. Por las reglas de validación de M9, la dinámica del spread queda en calidad baja.
 - **La regla 6 de la sección 4.5 se respeta.** No se agregó ninguna perilla para bajar la deriva. Las tres decisiones de método de la sección 1 son de coherencia: el mercado con que se calibra, y no confundir el default con la tendencia.
 
-## 7. Lo que falta
+## 8. Lo que falta
 
 1. **Enganche 2** (pedido a Steven el 9-dic, comentario en el PR #1). Trae:
    - el término del VIX en `commonZ`, para calibrar c_V de verdad y no por la reputación;
    - los procesos de precio y tasa en `parametros`;
    - las series observadas, para la prueba de re-anclaje de 2014-2024.
-2. **La forma del mercado de deuda**, si se quiere usar el nivel del spread: la nota que sale del riesgo, los mandatos y la entrada de prestamistas. Es de Steven. Se le puede mostrar la tabla de la sección 2.
-3. **Cribado de Morris** de los parámetros del juego antes de fijar los libres (regla de 4.5). No se hizo.
+2. **La forma del mercado de deuda**, si se quiere usar el nivel del spread: la nota que sale del riesgo, los mandatos y la entrada de prestamistas. Es de Steven y queda como límite conocido del zoom.
+3. ~~Cribado de Morris de los parámetros del juego~~: hecho el 9-dic sobre las salidas de la compuerta (sección 6). Falta:
+   - el mismo cribado del bloque de deuda forzado contra los criterios de calibración, para contar los libres de la regla 4.5;
+   - el de la diferencia pareada, cuando exista la primera medida;
+   - el default de 2014 con unas 1.000 semillas por punto.
 4. **La prima de la deuda en pesos por ancla.** Necesita la inflación esperada de M2.
 5. **Repetir con datos que hoy están en el neutro:**
    - la composición de la deuda por año;
@@ -179,7 +267,7 @@ Lo que cada peldaño dice (con 400 semillas el error de muestreo de cada celda e
    - el déficit suavizado del ancla.
 6. **M2.** Cuando exista, la meta de g_M debe ser su senda por ancla, no la banda de 2,7 % a 3 %.
 
-## 8. Costo y reproducción
+## 9. Costo y reproducción
 
 - **`node tools/juego_aparte.js`: 660 s.**
   - Calibración del paso 2: 56 s.
@@ -187,6 +275,9 @@ Lo que cada peldaño dice (con 400 semillas el error de muestreo de cada celda e
   - Paso 3: 40 s.
   - Compuerta, 6.000 corridas más los despejes de z_anc: unos 2 minutos.
 - **`--escalera`: 144 s.** Cinco peldaños, tres anclas y 400 semillas.
+- **`--base`: 111 s.** El juego base con 1.000 semillas, dos mercados, tres anclas y el arranque por defecto.
+- **`--morris`: 1.455 s** con 6 hilos (`--hilos`). 300 puntos de 100 semillas en las tres anclas, con z_anc despejado en cada uno.
+- **`--ruido`: 116 s** con 6 hilos. Lee `morris` del JSON y repite 10 pasos con las semillas 5000 a 5099.
 - **Determinismo.** Las semillas son fijas, y dos corridas completas dieron las mismas cifras.
 - **Pruebas.** `node tools/pruebas.js juego` cubre:
   - calendario e interpolación;
@@ -197,7 +288,8 @@ Lo que cada peldaño dice (con 400 semillas el error de muestreo de cada celda e
   - el tramo y Nelder-Mead;
   - el observador del PIB constante;
   - el crecimiento antes del default;
-  - el mercado de la historia;
-  - la coherencia del JSON escrito.
+  - el mercado de la historia y la clave de su caché;
+  - las trayectorias de Morris, sus efectos y su ruido;
+  - la coherencia del JSON escrito, también del juego base y de Morris.
 
   Cada caso tiene un mutante que lo rompe.

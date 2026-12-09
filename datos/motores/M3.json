@@ -469,7 +469,7 @@
      "unidad": "millones de USD (una vez)",
      "fuente": "unmas-colombia-drones-2026 (invitación a 117 empresas de 27 países)",
      "peldano": 1,
-     "rol": "evento de escenario y validación del orden de magnitud"
+     "rol": "evento de escenario (el monto de la licitación es su ancla)"
     }
    ],
    "solidez": "media",
@@ -1516,7 +1516,7 @@
    "unidad": "millones de USD (una vez)",
    "fuente": "unmas-colombia-drones-2026 (invitación a 117 empresas de 27 países)",
    "peldano": 1,
-   "rol": "evento de escenario y validación del orden de magnitud"
+   "rol": "evento de escenario (el monto de la licitación es su ancla)"
   },
   {
    "simbolo": "c_PC",

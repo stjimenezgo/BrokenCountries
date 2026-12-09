@@ -1,6 +1,10 @@
 // Juego de parámetros aparte del zoom y su deriva corregida (M9, «Calibración», pasos 1, 2, 3 y 5; E0, compuerta 4).
 //   node tools/juego_aparte.js            → calibra, mide con 1.000 semillas por ancla y escribe datos/deriva_corregida.json (≈ 15 min)
 //   node tools/juego_aparte.js --rapido   → 200 semillas y calibraciones cortas, para ver que corre (no escribe el JSON)
+//   node tools/juego_aparte.js --escalera → peldaños A a E con 400 semillas (clave `escalera` del JSON)
+//   node tools/juego_aparte.js --base     → el juego base de la prueba de estrés con 1.000 semillas (clave `juego_base`)
+//   node tools/juego_aparte.js --morris [--hilos 6] [--semillas 100] → cribado de Morris del juego (clave `morris`)
+//   node tools/juego_aparte.js --ruido [--hilos 6] → ruido de un efecto elemental: pasos de Morris con otras semillas (`morris.ruido`)
 // Qué hace, en el orden de M9:
 //   paso 1  fija por dato g_LF, el tope del spread y la media de la tasa (tabla de parámetros de M9, con su fuente);
 //   paso 2  calibra c_0 y c_r con el BLOQUE DE DEUDA FORZADO: el mercado de deuda de Steven (src/debt.js) alimentado trimestre a
@@ -13,6 +17,7 @@
 //      crearlos es w.lenders (y w.nextLenderId), que createWorld no usa para calibrar nada.
 // INV: c_V no se calibra (commonZ no tiene el término del VIX: enganche 2) y g_A queda en 1 (medido: no mueve el PIB constante).
 import { readFileSync, writeFileSync } from 'node:fs';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createWorld, step } from '../src/model.js';
@@ -234,9 +239,13 @@ export function crecimientoAntesDelDefault(serie, tau, T = TRIMESTRES) {
 const ANCLAS = leerAnclasReales();
 const TRIMESTRE_DEL_ANCLA = { 2010: '2010T4', 2014: '2014T4', 2026: '2025T4' }; // el ancla 2026 usa el dato de 2025
 
+// Clave de la memoria: el juego ENTERO. El bloque depende de todos los pesos de commonZ (c_b, c_d, c_P…), no solo de c_0 y c_r;
+// con una clave parcial, Morris reusaría prestamistas de otro juego sin aviso.
+export const claveJuego = (p) => Object.keys(p).sort().map((k) => `${k}=${p[k]}`).join(',');
+
 // Prestamistas del bloque de la misma semilla, corrido desde 1998 hasta el ancla con el juego de parámetros.
 export function prestamistasDeLaHistoria(seed, parametros, ancla, cache) {
-  const clave = `${seed}|${ancla}|${parametros.c0}|${parametros.cr}|${parametros.maxSpread}|${parametros.rf0}`;
+  const clave = `${seed}|${ancla}|${claveJuego(parametros)}`;
   if (cache?.has(clave)) return cache.get(clave);
   const fund = fundamentales('1998T1', TRIMESTRE_DEL_ANCLA[ancla]);
   const L = correrBloque(seed, parametros, fund).prestamistas.map((x) => ({ ...x, since: 0, idle: 0 }));
@@ -268,10 +277,10 @@ export function despejarZancCon(ancla, parametros, mercado, cache, { semillas = 
 
 const mediana = (v) => { const s = v.filter((x) => x != null).sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
 
-export function medirAncla(ancla, parametros, zAnc, { N = 200, mercado = 'historia', cache } = {}) {
+export function medirAncla(ancla, parametros, zAnc, { N = 200, mercado = 'historia', cache, semilla0 = SEMILLA0 } = {}) {
   const taus = [], crec = [], du = [];
   for (let i = 0; i < N; i++) {
-    const w = mundo(SEMILLA0 + i, ancla, parametros, zAnc, mercado, cache);
+    const w = mundo(semilla0 + i, ancla, parametros, zAnc, mercado, cache);
     const base = preciosBase(w), yc = [];
     for (let t = 0; t < TRIMESTRES; t++) { step(w); yc.push(pibConstante(w, base).constante); }
     const tau = tauCensurado(w.outcome.default);
@@ -280,7 +289,7 @@ export function medirAncla(ancla, parametros, zAnc, { N = 200, mercado = 'histor
     const fin = Math.min(TRIMESTRES, tau - 1), h = w.hist;
     if (fin >= 8) du.push((h[fin].u + h[fin - 1].u + h[fin - 2].u + h[fin - 3].u) / 4 - (h[1].u + h[2].u + h[3].u + h[4].u) / 4);
   }
-  return { ...resumenCelda(taus), crecimiento_pib_constante: mediana(crec), semillas_con_crecimiento: crec.filter((x) => x != null).length, cambio_desempleo: mediana(du) };
+  return { ...resumenCelda(taus), tau_media: taus.reduce((s, x) => s + x, 0) / N, crecimiento_pib_constante: mediana(crec), semillas_con_crecimiento: crec.filter((x) => x != null).length, cambio_desempleo: mediana(du) };
 }
 
 // ---------------------------------------------------------------- paso 3: g_M contra la senda de M2
@@ -427,6 +436,224 @@ async function escalera() {
   console.log('escrita la escalera en datos/deriva_corregida.json');
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (process.argv.includes('--escalera')) await escalera(); else await principal();
+// ---------------------------------------------------------------- juego base de la prueba de estrés (9-dic)
+
+// El peldaño B de la escalera: los datos del paso 1 y el riesgo de Steven (c_0 −4,3, c_r 10 y su g_M). El riesgo calibrado del
+// paso 2 no valida en 2015-2025 y queda como sensibilidad. Lectura principal con el mercado de la historia, como en el resto de
+// la compuerta (el zoom arranca con los prestamistas que deja la historia bajo las mismas reglas); el de initDebt, de contraste.
+export const JUEGO_BASE = PASO1;
+
+async function base() {
+  const archivo = path.join(aqui, '..', 'datos', 'deriva_corregida.json');
+  const r = JSON.parse(readFileSync(archivo, 'utf8'));
+  const N = 1000, cache = new Map(), t0 = Date.now();
+  const out = { parametros: { ...JUEGO_BASE }, semillas: N, compuerta: {} };
+  for (const mercado of ['historia', 'inicial']) {
+    out.compuerta[mercado] = {};
+    for (const a of ANCLAS_GATE) {
+      const z = despejarZancCon(a, JUEGO_BASE, mercado, cache);
+      const m = (out.compuerta[mercado][a] = { ...z, ...medirAncla(a, JUEGO_BASE, z.z_anc, { N, mercado, cache }) });
+      console.log(`[${((Date.now() - t0) / 1000).toFixed(0)} s] ${mercado} ${a}: ${(100 * m.phat).toFixed(1)} % (sup ${(100 * m.compuerta4.lim_sup_wald).toFixed(1)}) τ ${m.primer_default.mediana} · PIB ${(100 * m.crecimiento_pib_constante).toFixed(2)} % · Δu ${(100 * m.cambio_desempleo).toFixed(1)} pp`);
+    }
+  }
+  const taus = [];
+  for (let i = 0; i < N; i++) { const w = createWorld({ seed: SEMILLA0 + i, parametros: JUEGO_BASE }); for (let t = 0; t < TRIMESTRES; t++) step(w); taus.push(tauCensurado(w.outcome.default)); }
+  out.arranque_por_defecto = resumenCelda(taus);
+  out.segundos = (Date.now() - t0) / 1000;
+  r.juego_base = out;
+  writeFileSync(archivo, JSON.stringify(r, null, 1) + '\n');
+  console.log(`arranque por defecto: ${(100 * out.arranque_por_defecto.phat).toFixed(1)} % · escrito juego_base en datos/deriva_corregida.json`);
+}
+
+// ---------------------------------------------------------------- cribado de Morris (regla de 4.5; M9, «Cribado y sensibilidad»)
+
+// Rangos: bajo y alto de la tabla de parámetros de M9, alrededor del central. μ_r (rf0) no tiene alto en la tabla: va de 2,81 %
+// (media de 2000-2026) a 3,77 % (1990-2026). Fuera: la prima en pesos (sin cifra hasta descontar la inflación esperada de M2) y
+// c_V (commonZ no tiene el término: enganche 2). `ficticio` no entra al modelo y, con las mismas semillas en todos los puntos, su
+// efecto sale exactamente 0: prueba que cada punto es determinista y que el pareo funciona, NO mide el ruido. El ruido de un efecto
+// elemental se mide repitiendo pasos con otro bloque de semillas (docs/E0-deriva-corregida.md, «Cribado de Morris»).
+export const RANGOS_MORRIS = Object.freeze({
+  gM: [0.005, 0.0075], gLF: [0.0022, 0.0046], gA: [1, 2.5], maxSpread: [0.0928, 0.12], rf0: [0.0281, 0.0377],
+  c0: [-5, -3.5], cr: [-10, 10], cb: [1.75, 5.25], cd: [6, 18], cv: [3, 9], ca: [1.5, 4.5], cP: [0.4, 1.2], cPi: [4, 12],
+  ficticio: [0, 1],
+});
+export const SALIDAS_MORRIS = ['p_2010', 'p_2014', 'tau_media_2026', 'pib_2010', 'du_2010'];
+
+// Generador fijo (mulberry32): las trayectorias se repiten idénticas; Math.random no.
+function mulberry32(a) {
+  return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+// Morris (1991) con p niveles en [0, 1] y salto Δ = p / (2(p − 1)): cada trayectoria parte de un nivel al azar y mueve cada
+// coordinada UNA vez, en orden al azar, +Δ si cabe y −Δ si no (con p = 4: 0 ↔ 2/3 y 1/3 ↔ 1).
+export function trayectoriasMorris(k, r, { niveles = 4, semilla = 20261209 } = {}) {
+  const azar = mulberry32(semilla), D = niveles / (2 * (niveles - 1)), T = [];
+  for (let j = 0; j < r; j++) {
+    let x = Array.from({ length: k }, () => Math.floor(azar() * niveles) / (niveles - 1));
+    const orden = Array.from({ length: k }, (_, i) => i);
+    for (let i = k - 1; i > 0; i--) { const m = Math.floor(azar() * (i + 1)); [orden[i], orden[m]] = [orden[m], orden[i]]; }
+    const puntos = [x], pasos = [];
+    for (const i of orden) {
+      const d = x[i] + D <= 1 + 1e-9 ? D : -D;
+      x = x.slice(); x[i] = Math.round((x[i] + d) * (niveles - 1)) / (niveles - 1);
+      puntos.push(x); pasos.push({ i, d });
+    }
+    T.push({ puntos, pasos });
+  }
+  return { D, T };
+}
+
+export function aParametros(x, rangos = RANGOS_MORRIS) {
+  const par = {};
+  Object.entries(rangos).forEach(([n, [lo, hi]], i) => { if (n !== 'ficticio') par[n] = lo + x[i] * (hi - lo); });
+  return par;
+}
+
+// Un punto: z_anc despejado otra vez en cada ancla (el arranque sigue en el EMBIG) y N semillas, las mismas en todos los puntos.
+// La bisección va con 14 iteraciones y no 22: 16 / 2^14 ≈ 0,001 logit, de sobra para cribar, y el punto cuesta un tercio menos.
+export function evaluarPunto(par, { N = 100, mercado = 'historia', semilla0 = SEMILLA0 } = {}) {
+  const cache = new Map(), y = {};
+  for (const a of ANCLAS_GATE) {
+    const z = despejarZancCon(a, par, mercado, cache, { iteraciones: 14 });
+    const m = medirAncla(a, par, z.z_anc, { N, mercado, cache, semilla0 });
+    if (a === '2026') y.tau_media_2026 = m.tau_media;
+    else { y[`p_${a}`] = m.phat; if (a === '2010') { y.pib_2010 = m.crecimiento_pib_constante; y.du_2010 = m.cambio_desempleo; } }
+  }
+  return y;
+}
+
+// μ (media de los efectos), μ* (media del valor absoluto) y σ, por parámetro y salida. EE = Δy / Δx en la escala [0, 1].
+export function efectosMorris(T, Y, nombres, salidas = SALIDAS_MORRIS) {
+  const ee = Object.fromEntries(nombres.map((n) => [n, Object.fromEntries(salidas.map((s) => [s, []]))]));
+  T.forEach((tr, j) => tr.pasos.forEach(({ i, d }, p) => {
+    for (const s of salidas) { const a = Y[j][p][s], b = Y[j][p + 1][s]; if (a != null && b != null) ee[nombres[i]][s].push((b - a) / d); }
+  }));
+  const res = {};
+  for (const n of nombres) {
+    res[n] = {};
+    for (const s of salidas) {
+      const v = ee[n][s], m = v.length;
+      const mu = m ? v.reduce((t, x) => t + x, 0) / m : null;
+      res[n][s] = { r: m, mu, mu_estrella: m ? v.reduce((t, x) => t + Math.abs(x), 0) / m : null,
+        sigma: m > 1 ? Math.sqrt(v.reduce((t, x) => t + (x - mu) ** 2, 0) / (m - 1)) : null };
+    }
+  }
+  return res;
+}
+
+// Ruido de un efecto elemental. Con las mismas semillas en todos los puntos el ficticio sale 0 y no lo mide: se repiten pasos con
+// otro bloque de semillas. Trayectorias pares y luego impares, en el paso 1 + (j mod 12) para que la posición rote. Fuera los inertes
+// (el ficticio y los que dieron efecto exactamente 0 en todas las salidas): su diferencia es 0 sin ruido y bajaría ε̂.
+export const SEMILLA_RUIDO = 5000;
+export function pasosDeRuido(T, nombres, n = 10, inertes = ['ficticio']) {
+  const pasos = [], orden = [...T.keys()].sort((a, b) => (a % 2) - (b % 2) || a - b);
+  for (const j of orden) {
+    if (pasos.length >= n) break;
+    const p = 1 + (j % 12), { i, d } = T[j].pasos[p];
+    if (!inertes.includes(nombres[i])) pasos.push({ j, p, i, d });
+  }
+  return pasos;
+}
+export const inertesMorris = (efectos, salidas = SALIDAS_MORRIS) =>
+  Object.keys(efectos).filter((n) => n === 'ficticio' || salidas.every((s) => efectos[n][s].mu_estrella === 0));
+
+// ε̂ por salida: dos bloques independientes dan EE con ruido ε cada uno, así que su diferencia tiene varianza 2ε² y ε̂ = √(media(dif²)/2).
+// Veredicto con ese ε̂: un parámetro sin efecto daría μ* ≈ 0,8 ε (media de |N(0, ε²)|); «claro» pide μ* > 2ε̂ y «no se distingue», μ* ≤ ε̂.
+export function ruidoDeEfectos(filas, salidas = SALIDAS_MORRIS) {
+  const eps = {};
+  for (const s of salidas) {
+    const d = filas.map((f) => f[s]).filter((v) => v.original != null && v.otras_semillas != null).map((v) => v.otras_semillas - v.original);
+    eps[s] = d.length ? Math.sqrt(d.reduce((t, x) => t + x * x, 0) / d.length / 2) : null;
+  }
+  return eps;
+}
+export const veredictoMorris = (muEstrella, eps) => (muEstrella == null || eps == null ? null
+  : muEstrella > 2 * eps ? 'claro' : muEstrella > eps ? 'dudoso' : 'no se distingue');
+
+// Reparte evaluarPunto entre hilos con reparto dinámico; devuelve las salidas en el orden de las tareas ({ par, semilla0 }).
+async function evaluarEnHilos(tareas, { hilos, N, mercado }) {
+  const salidas = tareas.map(() => null), t0 = Date.now(), trabajadores = [];
+  if (!tareas.length) return salidas;
+  let siguiente = 0, hechas = 0;
+  await new Promise((listo, falla) => {
+    const archivo = fileURLToPath(import.meta.url);
+    for (let h = 0; h < Math.min(hilos, tareas.length); h++) {
+      const w = new Worker(archivo, { workerData: { rol: 'morris', N, mercado } });
+      trabajadores.push(w);
+      const dar = () => {
+        if (siguiente >= tareas.length) return;
+        const k = siguiente++;
+        w.postMessage({ k, par: tareas[k].par, semilla0: tareas[k].semilla0 ?? SEMILLA0 });
+      };
+      w.on('message', ({ k, y }) => {
+        salidas[k] = y; hechas++;
+        if (hechas % 15 === 0 || hechas === tareas.length) console.log(`[${((Date.now() - t0) / 1000).toFixed(0)} s] ${hechas}/${tareas.length} puntos`);
+        if (hechas === tareas.length) listo(); else dar();
+      });
+      w.on('error', falla);
+      dar();
+    }
+  });
+  await Promise.all(trabajadores.map((w) => w.terminate()));
+  return salidas;
+}
+
+const argNum = (k, def) => { const i = process.argv.indexOf(k); return i > 0 ? Number(process.argv[i + 1]) : def; };
+
+async function morris() {
+  const hilos = argNum('--hilos', 6), N = argNum('--semillas', 100), r = argNum('--trayectorias', 20), mercado = 'historia';
+  const nombres = Object.keys(RANGOS_MORRIS), { D, T } = trayectoriasMorris(nombres.length, r);
+  const tareas = T.flatMap((tr, j) => tr.puntos.map((x, p) => ({ j, p, par: aParametros(x) })));
+  const t0 = Date.now(), salidas = await evaluarEnHilos(tareas, { hilos, N, mercado });
+  const Y = T.map((tr) => tr.puntos.map(() => null));
+  tareas.forEach(({ j, p }, k) => { Y[j][p] = salidas[k]; });
+  const efectos = efectosMorris(T, Y, nombres);
+  const archivo = path.join(aqui, '..', 'datos', 'deriva_corregida.json');
+  const res = JSON.parse(readFileSync(archivo, 'utf8'));
+  res.morris = { mercado, semillas_por_punto: N, trayectorias: r, niveles: 4, delta: D, rangos: RANGOS_MORRIS, salidas: SALIDAS_MORRIS,
+    puntos: tareas.length, efectos, trayectorias_y_salidas: T.map((tr, j) => ({ puntos: tr.puntos, pasos: tr.pasos, salidas: Y[j] })),
+    segundos: (Date.now() - t0) / 1000 };
+  writeFileSync(archivo, JSON.stringify(res, null, 1) + '\n');
+  for (const s of SALIDAS_MORRIS) {
+    const fila = nombres.map((n) => [n, efectos[n][s].mu_estrella]).sort((a, b) => b[1] - a[1]);
+    console.log(`${s}: ${fila.map(([n, v]) => `${n} ${v?.toFixed(3)}`).join(' · ')}`);
+  }
+  console.log('escrito morris en datos/deriva_corregida.json');
+}
+
+// Lee `morris` del JSON (no lo recalcula) y repite sus pasos de ruido con el bloque SEMILLA_RUIDO.
+async function ruido() {
+  const archivo = path.join(aqui, '..', 'datos', 'deriva_corregida.json');
+  const res = JSON.parse(readFileSync(archivo, 'utf8')), m = res.morris;
+  if (!m) throw new Error('falta `morris` en datos/deriva_corregida.json: corre antes --morris');
+  const nombres = Object.keys(m.rangos), T = m.trayectorias_y_salidas, inertes = inertesMorris(m.efectos, m.salidas);
+  const pasos = pasosDeRuido(T, nombres, 10, inertes);
+  const tareas = pasos.flatMap((s) => [s.p, s.p + 1].map((p) => ({ par: aParametros(T[s.j].puntos[p], m.rangos), semilla0: SEMILLA_RUIDO })));
+  const t0 = Date.now(), y = await evaluarEnHilos(tareas, { hilos: argNum('--hilos', 6), N: m.semillas_por_punto, mercado: m.mercado });
+  const ee = (a, b, d) => (a == null || b == null ? null : (b - a) / d);
+  const filas = pasos.map((s, q) => {
+    const o = T[s.j].salidas, f = { parametro: nombres[s.i], trayectoria: s.j, paso: s.p };
+    for (const k of m.salidas) f[k] = { original: ee(o[s.p][k], o[s.p + 1][k], s.d), otras_semillas: ee(y[2 * q][k], y[2 * q + 1][k], s.d) };
+    return f;
+  });
+  const epsilon = ruidoDeEfectos(filas, m.salidas);
+  const veredicto = Object.fromEntries(nombres.map((n) => [n, Object.fromEntries(m.salidas.map((s) => [s, veredictoMorris(m.efectos[n][s].mu_estrella, epsilon[s])]))]));
+  m.ruido = { semilla0: SEMILLA_RUIDO, semillas: m.semillas_por_punto, inertes, pasos: filas, epsilon, veredicto, segundos: (Date.now() - t0) / 1000 };
+  writeFileSync(archivo, JSON.stringify(res, null, 1) + '\n');
+  for (const s of m.salidas) console.log(`${s}: ε̂ = ${epsilon[s]?.toPrecision(3)} · claros: ${nombres.filter((n) => veredicto[n][s] === 'claro').join(', ')}`);
+  console.log('escrito morris.ruido en datos/deriva_corregida.json');
+}
+
+if (!isMainThread && workerData?.rol === 'morris') {
+  parentPort.on('message', (t) => {
+    parentPort.postMessage({ k: t.k, y: evaluarPunto(t.par, { N: workerData.N, mercado: workerData.mercado, semilla0: t.semilla0 }) });
+  });
+}
+
+if (isMainThread && process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv.includes('--escalera')) await escalera();
+  else if (process.argv.includes('--base')) await base();
+  else if (process.argv.includes('--morris')) await morris();
+  else if (process.argv.includes('--ruido')) await ruido();
+  else await principal();
 }

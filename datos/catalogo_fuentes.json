@@ -59900,5 +59900,100 @@
     },
     "cita": "Bernal, Ramírez y Arias (2017), Impactos de la estrategia «De Cero a Siempre» sobre el desarrollo integral de los niños y niñas en primera infancia, Universidad de los Andes e ICBF, 13 de diciembre de 2017",
     "catalogos": []
+  },
+  {
+    "id": "corte-t025-2004-estado-cosas-inconstitucional",
+    "nombre": "Corte Constitucional, Sentencia T-025 de 2004: estado de cosas inconstitucional en la atención a la población desplazada",
+    "tipo": "documento",
+    "productor": "Corte Constitucional de Colombia, Sala Tercera de Revisión",
+    "url": "https://www.corteconstitucional.gov.co/relatoria/2004/t-025-04.htm",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1997,
+      "hasta": 2004,
+      "huecos": "Sentencia del 22-ene-2004; revisa la política de atención al desplazamiento desde la Ley 387 de 1997."
+    },
+    "unidad": "sentencia",
+    "variables": [
+      "previsión del CONPES 3057 de 1999: población desplazada y presupuesto de la política en 2001-2002"
+    ],
+    "modulos": [
+      "migratorio",
+      "estado"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Previsión del CONPES 3057 de 1999 para 2001-2002",
+        "valor": 400000,
+        "unidad": "personas desplazadas por atender (con US$ 360 millones)",
+        "contexto": "«CONPES 3057 de 1999 dijo que se requerían US $ 360 millones de dólares para la ejecución de la política y atender 400.000 personas desplazadas durante los años 2001 a 2002, sin incluir costos para adjudicación de tierras y vivienda»",
+        "donde": "nota al pie 160"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregada al catálogo en la revisión de procedencia de E0 (9-dic): la matriz de choques la citaba en migratorio.estado sin entrada en el catálogo. Fuente primaria judicial; la previsión del CONPES 3057 se cita tal como la trae la sentencia.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: la página de la relatoría responde 200 (913.657 bytes, SHA-256 686e223af8d1a6867f201982e4dc30baa4e85f9292efdbaa3e8b6c2a0f33e9f3); se leyó la nota 160 con la previsión del CONPES 3057 (400.000 personas, US$ 360 millones, 2001-2002).",
+      "fecha": "2026-12"
+    },
+    "cita": "Corte Constitucional de Colombia (2004). Sentencia T-025 de 2004, M. P. Manuel José Cepeda Espinosa. Bogotá, 22 de enero de 2004.",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "ibanez-velez-2008-conflicto-y-migracion-forzada",
+    "nombre": "Ibáñez y Vélez (2008), «Civil Conflict and Forced Migration: The Micro Determinants and Welfare Losses of Displacement in Colombia»",
+    "tipo": "estudio",
+    "productor": "World Development 36(4): 659-676",
+    "url": "https://doi.org/10.1016/j.worlddev.2007.04.013",
+    "url_datos": null,
+    "acceso": "pago",
+    "licencia": "Artículo de pago (Elsevier); solo se leyó el resumen",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Encuesta a hogares desplazados; el texto y las tablas no se leyeron (ScienceDirect y SSRN dieron 403 en la búsqueda de fuentes)."
+    },
+    "unidad": "hogar desplazado",
+    "variables": [
+      "determinantes de la decisión de migrar",
+      "pérdida de bienestar del desplazamiento"
+    ],
+    "modulos": [
+      "migratorio",
+      "tierra"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Pérdida de bienestar del hogar desplazado",
+        "valor": 0.37,
+        "unidad": "fracción del valor presente del consumo agregado rural de toda la vida",
+        "contexto": "cifra del resumen (IDEAS/RePEc), tal como la toma la matriz de choques; no separa la tierra de los demás activos",
+        "donde": "resumen"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Agregada al catálogo en la revisión de procedencia de E0 (9-dic): la matriz de choques la citaba en migratorio.tierra (ancla) sin entrada en el catálogo. Una sola fuente y solo el resumen: hay que leer el texto antes de sellar el valor.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Revisión de E0, 9-dic-2026: Crossref (api.crossref.org/works/10.1016/j.worlddev.2007.04.013) confirma título, revista, volumen 36, número 4, páginas 659-676, abril de 2008, y los autores Ibáñez y Vélez. El 0,37 es del resumen; el texto no se leyó.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ibáñez, A. M. y Vélez, C. E. (2008). Civil Conflict and Forced Migration: The Micro Determinants and Welfare Losses of Displacement in Colombia. World Development 36(4): 659-676.",
+    "catalogos": [
+      "E0"
+    ]
   }
 ]

@@ -65,6 +65,8 @@ export function indexarCatalogo(catalogo) {
 const RE_FICHA = /^ficha-plan-(\d{4}):\d+$/;
 const RE_NOTA = /^nota:(.+)$/;
 const RE_ALIANZA = /^alianzas:(.+)$/;
+// Un archivo de datos/ del repositorio, para cifras que salen de contar sobre él (no de una fuente del catálogo).
+const RE_ARCHIVO = /^archivo:(datos\/[\w.-]+\.json)$/;
 
 // Devuelve { ok, via } o { ok: false, razon }.
 export function resolverId(id, { catalogo: { ids, alias }, internas }) {
@@ -77,6 +79,10 @@ export function resolverId(id, { catalogo: { ids, alias }, internas }) {
   if (m) return internas.notas?.includes(m[1]) ? { ok: true, via: 'nota' } : { ok: false, razon: `no hay nota «${m[1]}»` };
   m = id.match(RE_ALIANZA);
   if (m) return internas.alianzas?.includes(m[1]) ? { ok: true, via: 'alianza' } : { ok: false, razon: `no hay alianza «${m[1]}» en datos/alianzas_*.json` };
+  // Antes que «base:sub»: «archivo:» no es un id del catálogo con una cita dentro.
+  m = id.match(RE_ARCHIVO);
+  if (m) return internas.archivos?.includes(m[1]) ? { ok: true, via: 'archivo' } : { ok: false, razon: `no hay archivo «${m[1]}» en el registro de fuentes internas` };
+  if (id.startsWith('archivo:')) return { ok: false, razon: 'una cita «archivo:» solo puede nombrar un JSON de datos/ (datos/nombre.json)' };
   // «base:sub»: una cita dentro de una fuente del catálogo (por ejemplo, un estudio dentro de un informe)
   const i = id.indexOf(':');
   if (i > 0) {

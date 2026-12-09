@@ -539,8 +539,8 @@
   {
    "id": "M10.36",
    "nombre": "Cribado de Morris",
-   "latex": "EE^{(r)}_i=\\frac{\\tilde Y\\!\\left(\\mathbf{x}^{(r)}+\\delta\\,\\mathbf{e}_i;\\,s_r\\right)-\\tilde Y\\!\\left(\\mathbf{x}^{(r)};\\,s_r\\right)}{\\delta},\\qquad \\mu_i=\\frac{1}{n_{\\text{tr}}}\\sum_{r}EE^{(r)}_i,\\qquad \\mu^{*}_i=\\frac{1}{n_{\\text{tr}}}\\sum_{r}\\left\\lvert EE^{(r)}_i\\right\\rvert-\\mu^{*}_{\\text{fict}},\\qquad \\sigma_i=\\sqrt{\\frac{1}{n_{\\text{tr}}-1}\\sum_{r}\\left(EE^{(r)}_i-\\mu_i\\right)^{2}}",
-   "explicacion": "Mueve un parámetro a la vez a lo largo de n_tr = 20 trayectorias al azar, con la misma semilla s_r en todos los puntos de cada trayectoria; sin eso, el ruido de Monte Carlo infla μ*, y un parámetro inerte saldría con μ* de 0,85 a 1,7 desviaciones. Los parámetros van normalizados a [0, 1] en su rango previo y la salida en desviaciones típicas (Ỹ), así que μ*_i se lee como cuánto mueve la salida recorrer el rango del parámetro, y se puede comparar entre salidas; al μ* se le resta el de un parámetro ficticio que no entra al modelo (el piso de ruido). σ_i dice si actúa en interacción o de forma no lineal. Con unos 130 parámetros más el ficticio son 20 × 132 = 2.640 corridas; los 15 a 20 de mayor μ* pasan a Sobol y el resto queda en su valor central.",
+   "latex": "EE^{(r)}_i=\\frac{\\tilde Y\\!\\left(\\mathbf{x}^{(r)}+\\delta\\,\\mathbf{e}_i;\\,s_r\\right)-\\tilde Y\\!\\left(\\mathbf{x}^{(r)};\\,s_r\\right)}{\\delta},\\qquad \\mu_i=\\frac{1}{n_{\\text{tr}}}\\sum_{r}EE^{(r)}_i,\\qquad \\mu^{*}_i=\\frac{1}{n_{\\text{tr}}}\\sum_{r}\\left\\lvert EE^{(r)}_i\\right\\rvert,\\qquad \\sigma_i=\\sqrt{\\frac{1}{n_{\\text{tr}}-1}\\sum_{r}\\left(EE^{(r)}_i-\\mu_i\\right)^{2}},\\qquad \\hat\\varepsilon_{EE}=\\sqrt{\\frac{1}{2m}\\sum_{q=1}^{m}\\left(EE^{[b]}_{q}-EE^{[a]}_{q}\\right)^{2}}",
+   "explicacion": "Mueve un parámetro a la vez a lo largo de n_tr = 20 trayectorias al azar, con la misma semilla s_r en todos los puntos de cada trayectoria; sin eso, el ruido de Monte Carlo infla μ*, y un parámetro inerte saldría con μ* de 0,85 a 1,7 desviaciones. Los parámetros van normalizados a [0, 1] en su rango previo y la salida en desviaciones típicas (Ỹ), así que μ*_i se lee como cuánto mueve la salida recorrer el rango del parámetro, y se puede comparar entre salidas. Un parámetro ficticio que no entra al modelo sale, con las semillas comunes, con efecto exactamente 0: prueba que cada punto es determinista y que el pareo funciona, pero no mide el ruido (corregido el 9-dic, al cribar el zoom). El ruido ε̂_EE se mide repitiendo m ≈ 10 pasos con otro bloque de semillas (bloques a y b), sin los parámetros inertes, cuyo efecto es 0 exacto: un efecto es claro si μ*_i > 2ε̂_EE y no se distingue de cero si μ*_i ≤ ε̂_EE (sin efecto, μ* saldría en unas 0,8 ε̂_EE). σ_i dice si actúa en interacción o de forma no lineal. Con unos 130 parámetros más el ficticio son 20 × 132 = 2.640 corridas, más unas 20 para el ruido; los 15 a 20 de mayor μ* pasan a Sobol y el resto queda en su valor central.",
    "tipo": "observación",
    "peldano": null,
    "peldano_nota": "sin peldaño: es método"
@@ -3285,8 +3285,8 @@
   },
   {
    "nombre": "Cribado de Morris",
-   "algoritmo": "Trayectorias de un factor a la vez con paso δ = 2/3, la misma semilla en cada trayectoria y un parámetro ficticio como piso de ruido",
-   "corridas": "20 × 132 = 2.640",
+   "algoritmo": "Trayectorias de un factor a la vez con paso δ = 2/3 y la misma semilla en cada trayectoria; un parámetro ficticio como prueba del pareo y unos 10 pasos repetidos con otras semillas para medir el ruido",
+   "corridas": "20 × 132 + 20 = 2.660",
    "costo": "0,7 h a 1 s por corrida"
   },
   {
@@ -3567,6 +3567,12 @@
     "lente": "matemática",
     "gravedad": "media",
     "que_se_hizo": "Aplicado. Misma semilla por trayectoria, parámetro ficticio como piso de ruido (2.640 corridas), μ_i definido y salida en desviaciones típicas por rango previo."
+   },
+   {
+    "hallazgo": "M10.36 (9-dic, al cribar el zoom): con semillas comunes el ficticio sale con efecto 0 exacto y no es piso de ruido",
+    "lente": "matemática",
+    "gravedad": "media",
+    "que_se_hizo": "Aplicado. El ficticio queda como prueba de determinismo y pareo; el ruido de un efecto se mide repitiendo unos 10 pasos con otro bloque de semillas, sin los inertes (ε̂ = √(media(dif²)/2)); claro si μ* > 2ε̂. Medido en docs/E0-deriva-corregida.md, sección 6."
    },
    {
     "hallazgo": "M10.39: el máximo sobre unos 60 criterios descarta parámetros verdaderos",

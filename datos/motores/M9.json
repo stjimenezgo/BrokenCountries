@@ -2123,7 +2123,7 @@
    "periodo": "2010-2024"
   },
   {
-   "patron": "Rigidez del gasto (Ḡ^rig): la da M2, su dueño",
+   "patron": "Rigidez del gasto (Ḡ^rig): la da M2, su dueño (para M9 es una entrada, no una calibración)",
    "serie": "`h1-carf-analisis-pgn-2027` (reconstrucción de 2000-2018 con el Portal de Transparencia Económica)",
    "periodo": "2019-2025"
   },
@@ -2133,7 +2133,7 @@
    "periodo": "en cada ancla"
   },
   {
-   "patron": "Tamaño del paro forzado (h^paro): costo de un episodio, medido en la copia del motor",
+   "patron": "Tamaño del paro forzado (h^paro): costo de un episodio, medido en la copia del motor (rol: ancla, como en M2; partición P12)",
    "serie": "`cinep-informe-luchas-2013` y `lafm-fedesarrollo-costo-paro-2021`",
    "periodo": "2013 y 2021"
   },
@@ -2298,8 +2298,8 @@
   },
   {
    "nombre": "Cribado y sensibilidad",
-   "que_hace": "Morris sobre los parámetros del juego aparte antes de contar libres (regla de 4.5), alrededor del central; ρ_P y σ_P se recorren por pares",
-   "costo": "unas 20 trayectorias × (k+1) evaluaciones"
+   "que_hace": "Morris sobre los parámetros del juego aparte antes de contar libres (regla de 4.5), alrededor del central; ρ_P y σ_P se recorren por pares. El ruido de un efecto se mide repitiendo unos 10 pasos con otras semillas (M10.36). Hecho el 9-dic sobre las salidas de la compuerta (docs/E0-deriva-corregida.md, sección 6): el primer default de 2026 lo mandan c_b y c_d, y la compuerta de 2010, c_0. Falta cribar contra los criterios de calibración para contar los libres",
+   "costo": "unas 20 trayectorias × (k+1) evaluaciones, más unas 20 para el ruido (con k = 14 y 100 semillas por punto, 1.455 s con 6 hilos)"
   },
   {
    "nombre": "Pesos de pares y memoria",

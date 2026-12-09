@@ -95,7 +95,8 @@ const particiones = [
   ]),
   P('P08', ['h2-whogov-4-0-gabinetes-1966-2025'], orig(7), [
     parte('M5', 'calibracion', 'coalicion-de-gobierno', [null, '2014']),
-    parte('M8', 'reservado', 'coalicion-de-gobierno', ['2013', '2025']),
+    // 9-dic: M8 valida desde 2015 (la propuesta de los documentos); 2013 y 2014 los calibra M5.
+    parte('M8', 'reservado', 'coalicion-de-gobierno', ['2015', '2025']),
   ]),
   P('P09', ['h6-ucdp-nonstate-conflict-261'], orig(8), [
     parte('M4', 'ancla', 'reemplazo-entre-armados'),
@@ -110,7 +111,7 @@ const particiones = [
   P('P12', ['lafm-fedesarrollo-costo-paro-2021', 'cinep-informe-luchas-2013'], orig(11), [
     parte('M2', 'ancla', 'costo-del-paro'),
     parte('M9', 'ancla', 'costo-del-paro'),
-  ], { nota: 'El documento dice «el mismo rol en los dos» (ancla); la tabla de roles marca el uso de M9 como patrón de calibración.' }),
+  ], { nota: 'El documento dice «el mismo rol en los dos» (ancla). La tabla de roles marcaba el uso de M9 como patrón de calibración; corregida el 9-dic.' }),
   P('P13', ['mintic-cobertura-movil-centro-poblado-2015-2023', 'mindefensa-policia-homicidio-municipal', 'cnmh-sievcac-datos-gov-co-api'], orig(12), [
     parte('M4', 'calibracion', 'cobertura-celular-y-violencia-Q14', ['2015', '2020']),
     parte('M4', 'reservado', 'cobertura-celular-y-violencia-Q14', ['2021', '2024']),
@@ -135,6 +136,12 @@ const particiones = [
     parte('M11', 'ancla', 'razon-recuperado-sobre-desembolsado'),
     parte('M11', 'reservado', 'costo-fiscal-bruto-patron-33'),
   ], { nota: 'Revisión del 9-dic: partición por variable. La tabla de dobles_roles todavía lo da «pendiente en M11» hasta que M11 lo diga.' }),
+  // Lombardo y otros (2021): patrón reservado de M2 (pobreza, Gini e ingreso por punto de inmigrantes, GEIH 2013-2019) y un dato
+  // descriptivo que M6 toma del mismo informe (0,638 de los inscritos en el RAMV con PEP en 2018). Son variables distintas.
+  P('P19', ['lombardo-2021-cedlas-290-exodo-distribucion'], ecu.dobles_roles.find((d) => d.estudio.startsWith('Lombardo')).resolucion, [
+    parte('M2', 'reservado', 'pobreza-gini-e-ingreso-por-punto-de-inmigrantes', ['2013', '2019']),
+    parte('M6', 'ancla', 'g_m-fraccion-con-permiso-PEP-2018', ['2018', '2018']),
+  ], { nota: 'Revisión del 9-dic: partición por variable, una de las dos salidas que da la resolución («se registra partido por variable o se cita de su fuente primaria»).' }),
 ];
 
 // --- registro de fuentes internas: fichas, alianzas y notas
@@ -142,8 +149,9 @@ const ids = (arr) => (Array.isArray(arr) ? arr : arr.alianzas ?? Object.values(a
 const listar = (dir, re) => readdirSync(path.join(raiz, dir)).filter((n) => n.endsWith('.md')).map((n) => n.match(re)?.[1]).filter(Boolean);
 const choquesMd = readFileSync(path.join(raiz, 'docs', 'CHOQUES-MOTOR.md'), 'utf8');
 const internas = {
-  _regla: 'ficha-plan-AAAA:N = fila N de la ficha del plan AAAA (investigacion/pnd); alianzas:ID = id en datos/alianzas_*.json; nota:X = documento o sección de nota (docs/motores, investigacion/fuentes, investigacion/temas, «### hueco-choque-N» de docs/CHOQUES-MOTOR.md).',
+  _regla: 'ficha-plan-AAAA:N = fila N de la ficha del plan AAAA (investigacion/pnd); alianzas:ID = id en datos/alianzas_*.json; archivo:datos/X.json = un JSON de datos/, para cifras contadas sobre él; nota:X = documento o sección de nota (docs/motores, investigacion/fuentes, investigacion/temas, «### hueco-choque-N» de docs/CHOQUES-MOTOR.md).',
   fichas: leer('datos', 'contrafactuales_pnd.json').planes.map((p) => p.id).sort(),
+  archivos: readdirSync(path.join(raiz, 'datos')).filter((n) => n.endsWith('.json')).map((n) => `datos/${n}`).sort(),
   alianzas: [...new Set(['alianzas_documentadas', 'alianzas_armadas_politicas', 'alianzas_sociales_politicas'].flatMap((n) => ids(leer('datos', `${n}.json`))))].sort(),
   notas: [...new Set([
     ...listar('docs/motores', /^(M\d+)-/),

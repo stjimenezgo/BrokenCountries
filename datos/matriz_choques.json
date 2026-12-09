@@ -858,8 +858,7 @@
     ],
     "rezago": "Contemporáneo con la cobertura (2008-2017).",
     "eventos_validacion": [
-      "tec-internet-generalizado-2012-2017",
-      "ide-caida-confianza-2019-2023"
+      "tec-internet-generalizado-2012-2017"
     ],
     "eventos_calibracion": [],
     "eventos_anclaje": [],
@@ -2722,7 +2721,8 @@
         "fuente": "DANE, Encuesta de Cultura Política",
         "id_fuente": "f19-dane-ecp-cultura-politica",
         "peldaño": 1,
-        "rol": "validacion"
+        "rol": "estimado",
+        "nota": "9-dic (M0.12): es la misma caída de la ECP de 2019-2021 que ancla sanitario.opinion, así que no puede validar aquí; el evento ide-caida-confianza-2019-2023 sale de la validación de este cruce y de tecnologia.opinion."
       },
       {
         "nombre": "p y q genéricos de Bass",
@@ -2738,7 +2738,6 @@
     ],
     "rezago": "Escalones de 5-7 años (1998-2005); cohortes en décadas.",
     "eventos_validacion": [
-      "ide-caida-confianza-2019-2023",
       "ide-su-214-matrimonio-2016",
       "ide-c-055-2022",
       "ide-plebiscito-2016",
@@ -2777,9 +2776,10 @@
         "alto": null,
         "unidad": "episodios (7 desde 2013)",
         "fuente": "datos/alianzas_sociales_politicas.json y alianzas_armadas_politicas.json",
-        "id_fuente": "alianzas:conteo",
+        "id_fuente": "archivo:datos/alianzas_sociales_politicas.json",
         "peldaño": 1,
-        "rol": "entrada"
+        "rol": "entrada",
+        "nota": "Conteo sobre el archivo de alianzas sociales y políticas (las armadas están en alianzas_armadas_politicas.json). El filtro que da 11 episodios desde 1994 (7 desde 2013) no está escrito: hay que reconstruirlo antes de usar la cifra."
       },
       {
         "nombre": "Votos de la coalición de identidad ASI-UP-MAIS (Senado 2018)",
@@ -3906,7 +3906,8 @@
         "fuente": "Lombardo y otros (2021), Figura 2",
         "id_fuente": "lombardo-2021-cedlas-290-exodo-distribucion",
         "peldaño": 2,
-        "rol": "ancla"
+        "rol": "validacion",
+        "nota": "Patrón reservado de M2 (9-dic, dobles_roles): el ancla del canal es Peñaloza-Pacheco (2022), arriba."
       },
       {
         "nombre": "Gini por punto de inmigrantes",
@@ -3917,7 +3918,8 @@
         "fuente": "Lombardo y otros (2021)",
         "id_fuente": "lombardo-2021-cedlas-290-exodo-distribucion",
         "peldaño": 2,
-        "rol": "ancla"
+        "rol": "validacion",
+        "nota": "Patrón reservado de M2 (9-dic, dobles_roles): el ancla del canal es Peñaloza-Pacheco (2022), arriba."
       },
       {
         "nombre": "Pobreza monetaria por punto de inmigrantes",
@@ -3928,7 +3930,8 @@
         "fuente": "Lombardo y otros (2021), Tabla 2",
         "id_fuente": "lombardo-2021-cedlas-290-exodo-distribucion",
         "peldaño": 2,
-        "rol": "ancla"
+        "rol": "validacion",
+        "nota": "Patrón reservado de M2 (9-dic, dobles_roles): el ancla del canal es Peñaloza-Pacheco (2022), arriba."
       },
       {
         "nombre": "Remesas recibidas, 2025 y 2003 (máximo)",
@@ -4047,7 +4050,7 @@
         "id_fuente": "corte-t025-2004-estado-cosas-inconstitucional",
         "peldaño": 1,
         "rol": "estimado",
-        "nota": "Con el corte de oct-2018 serían 1.427.208 (661.470 + 765.738). [id nuevo, no está en el catálogo]"
+        "nota": "Con el corte de oct-2018 serían 1.427.208 (661.470 + 765.738). [en el catálogo desde el 9-dic]"
       },
       {
         "nombre": "Subregistro del desplazamiento, según la Corte Constitucional en 2009",
@@ -4352,7 +4355,7 @@
         "id_fuente": "ibanez-velez-2008-conflicto-y-migracion-forzada",
         "peldaño": 2,
         "rol": "ancla",
-        "nota": "Una sola fuente y solo el resumen: el texto y las tablas no se leyeron (ScienceDirect y SSRN dieron 403). No separa la tierra de los demás activos. [id nuevo, no está en el catálogo]"
+        "nota": "Una sola fuente y solo el resumen: el texto y las tablas no se leyeron (ScienceDirect y SSRN dieron 403). No separa la tierra de los demás activos. [en el catálogo desde el 9-dic]"
       },
       {
         "nombre": "Solicitudes de restitución por persona desplazada (acumulado)",

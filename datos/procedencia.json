@@ -1314,11 +1314,11 @@
    "id": "dube-naidu-2015-bases-bullets-ballots",
    "nombre": "Dube y Naidu (2015), «Bases, Bullets, and Ballots»: ayuda militar de EE. UU. y conflicto en Colombia",
    "tipo": "estudio",
-   "rol": null,
+   "rol": "reservado",
    "usos": [
     {
-     "clase": "ancla",
-     "rol_original": "ancla",
+     "clase": "ninguno",
+     "rol_original": "contexto (solo valida: patrón reservado 24; el coeficiente se estima en la cadena, ARQUITECTURA §4.1)",
      "motor": "M4",
      "donde": "parámetro β^A_k (estimado (EM, 1993-2012))"
     },
@@ -2682,7 +2682,7 @@
    "id": "h1-carf-analisis-pgn-2027",
    "nombre": "CARF, «Análisis al proyecto de Presupuesto General de la Nación (PGN) 2027» (10-sep-2026): inflexibilidad del gasto del GNC 2019-2027 por componente y por tipo",
    "tipo": "documento",
-   "rol": null,
+   "rol": "ancla",
    "usos": [
     {
      "clase": "ancla",
@@ -2691,10 +2691,10 @@
      "donde": "parámetro Ḡ^rig (entrada (de M2))"
     },
     {
-     "clase": "calibracion",
-     "rol_original": "patrón de calibración",
+     "clase": "ninguno",
+     "rol_original": "dato (entrada de M2, su dueño; M9 no calibra la rigidez)",
      "motor": "M9",
-     "donde": "calibracion: Rigidez del gasto (Ḡ^rig): la da M2, su dueño",
+     "donde": "calibracion: Rigidez del gasto (Ḡ^rig): la da M2, su dueño (para M9 es una entrada, no una calibración)",
      "periodo": "2019-2025"
     }
    ]
@@ -3467,7 +3467,7 @@
    "id": "lafm-fedesarrollo-costo-paro-2021",
    "nombre": "Fedesarrollo: costo del paro nacional de mayo de 2021, entre 4,8 y 6,1 billones de pesos",
    "tipo": "documento",
-   "rol": null,
+   "rol": "ancla",
    "usos": [
     {
      "clase": "ancla",
@@ -3476,8 +3476,8 @@
      "donde": "parámetro c_P (ancla)"
     },
     {
-     "clase": "calibracion",
-     "rol_original": "patrón de calibración",
+     "clase": "ancla",
+     "rol_original": "ancla",
      "motor": "M9",
      "donde": "calibracion: Tamaño del paro forzado (h^paro): costo de un episodio, medido en la c",
      "periodo": "2013 y 2021"
@@ -4834,14 +4834,14 @@
    "rol": null,
    "usos": [
     {
-     "clase": "ancla",
-     "rol_original": "ancla",
+     "clase": "ninguno",
+     "rol_original": "método (cotas del algoritmo de PPI; no es evidencia)",
      "motor": "M3",
      "donde": "parámetro alpha (estimado (prueba de recuperación))"
     },
     {
-     "clase": "calibracion",
-     "rol_original": "patrón de calibración",
+     "clase": "ninguno",
+     "rol_original": "método (el código con que se calibra; los patrones son los indicadores del DNP)",
      "motor": "M3",
      "donde": "calibracion: E2: factores de PPI por indicador (α, α′, β) y red de derrames 𝒜, tras",
      "periodo": "2002-2015"
@@ -5317,7 +5317,7 @@
    "id": "unmas-colombia-drones-2026",
    "nombre": "UNMAS Colombia: sistemas de aeronaves no tripuladas con cargas explosivas, amenazas y desafíos emergentes",
    "tipo": "documento",
-   "rol": null,
+   "rol": "ancla",
    "usos": [
     {
      "clase": "ancla",
@@ -5333,10 +5333,10 @@
      "periodo": "1994-2025 (la cobertura municipal, 2015-2023)"
     },
     {
-     "clase": "reservado",
-     "rol_original": "validación (patrón reservado o prueba fuera de muestra)",
+     "clase": "ancla",
+     "rol_original": "ancla",
      "motor": "M3",
-     "donde": "parámetro DeltaA_dron (evento de escenario y validación del orden de magnitud)"
+     "donde": "parámetro DeltaA_dron (evento de escenario (el monto de la licitación es su ancla))"
     },
     {
      "clase": "ancla",
@@ -5994,7 +5994,7 @@
      "clase": "reservado",
      "canal": "coalicion-de-gobierno",
      "periodo": [
-      "2013",
+      "2015",
       "2025"
      ]
     }
@@ -6085,7 +6085,7 @@
      "periodo": null
     }
    ],
-   "nota": "El documento dice «el mismo rol en los dos» (ancla); la tabla de roles marca el uso de M9 como patrón de calibración."
+   "nota": "El documento dice «el mismo rol en los dos» (ancla). La tabla de roles marcaba el uso de M9 como patrón de calibración; corregida el 9-dic."
   },
   {
    "id": "P13",
@@ -6241,12 +6241,176 @@
     }
    ],
    "nota": "Revisión del 9-dic: partición por variable. La tabla de dobles_roles todavía lo da «pendiente en M11» hasta que M11 lo diga."
+  },
+  {
+   "id": "P19",
+   "fuentes": [
+    "lombardo-2021-cedlas-290-exodo-distribucion"
+   ],
+   "origen": "Queda como patrón reservado. El ancla del canal migratorio es Peñaloza-Pacheco (2022), que mide salarios y empleo, lo que mueve el modelo; la pobreza y el Gini de Lombardo prueban si los 20 grupos de M2 lo propagan bien. Corregido en M10; falta la matriz de choques. El dato de M6 se registra partido por variable o se cita de su fuente primaria. Aviso de M0: los dos estudios comparten autor y datos (GEIH 2013-2019), así que esa prueba no es independiente y vale como chequeo de coherencia hasta tener otra estimación.",
+   "partes": [
+    {
+     "motor": "M2",
+     "clase": "reservado",
+     "canal": "pobreza-gini-e-ingreso-por-punto-de-inmigrantes",
+     "periodo": [
+      "2013",
+      "2019"
+     ]
+    },
+    {
+     "motor": "M6",
+     "clase": "ancla",
+     "canal": "g_m-fraccion-con-permiso-PEP-2018",
+     "periodo": [
+      "2018",
+      "2018"
+     ]
+    }
+   ],
+   "nota": "Revisión del 9-dic: partición por variable, una de las dos salidas que da la resolución («se registra partido por variable o se cita de su fuente primaria»)."
   }
  ],
- "variables_distintas": [],
+ "variables_distintas": [
+  {
+   "evento": "nat-roya-cafe-2008-2011",
+   "cruces": [
+    "tecnologia.economia",
+    "natural.economia"
+   ],
+   "razon": "tecnologia.economia fija con la roya la caída de la producción de café (−31 % frente a 2007, Avelino y otros); natural.economia valida el crecimiento del PIB (La Niña de 2010-2011 y El Niño de 2015). El PIB agregado no es la producción de café: la prueba mide cómo se propaga la pérdida, aunque la incluye.",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "tec-internet-generalizado-2012-2017",
+   "cruces": [
+    "tecnologia.sociedad",
+    "tecnologia.opinion"
+   ],
+   "razon": "Los cruces que calibran usan la adopción de internet (usuarios: +13,3 puntos en 2012-2017; curvas de Bass de M7) y la protesta por usuario; tecnologia.opinion valida la confianza en el gobierno durante la expansión, que mueve un efecto anclado aparte (Guriev y otros).",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "tec-internet-generalizado-2012-2017",
+   "cruces": [
+    "tecnologia.medios",
+    "tecnologia.opinion"
+   ],
+   "razon": "Los cruces que calibran usan la adopción de internet (usuarios: +13,3 puntos en 2012-2017; curvas de Bass de M7) y la protesta por usuario; tecnologia.opinion valida la confianza en el gobierno durante la expansión, que mueve un efecto anclado aparte (Guriev y otros).",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "tec-internet-generalizado-2012-2017",
+   "cruces": [
+    "terceros.medios",
+    "tecnologia.opinion"
+   ],
+   "razon": "Los cruces que calibran usan la adopción de internet (usuarios: +13,3 puntos en 2012-2017; curvas de Bass de M7) y la protesta por usuario; tecnologia.opinion valida la confianza en el gobierno durante la expansión, que mueve un efecto anclado aparte (Guriev y otros).",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "ide-paro-nacional-2021",
+   "cruces": [
+    "ideas_movimientos.economia",
+    "ideas_movimientos.fiscal"
+   ],
+   "razon": "ideas_movimientos.economia fija el costo económico de los paros (fracción del PIB, Fedesarrollo); ideas_movimientos.fiscal valida la respuesta fiscal y política: el retiro de la reforma tributaria y lo que deja de recaudarse.",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "ide-c-355-2006",
+   "cruces": [
+    "ideas_movimientos.sociedad",
+    "ideas_movimientos.opinion"
+   ],
+   "razon": "Los cruces de sociedad y religión calibran la movilización y los actores (luchas sociales, contramovimientos y actores religiosos); ideas_movimientos.opinion valida las actitudes de la población (encuestas de opinión), otra variable.",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "ide-c-355-2006",
+   "cruces": [
+    "ideas_movimientos.religion",
+    "ideas_movimientos.opinion"
+   ],
+   "razon": "Los cruces de sociedad y religión calibran la movilización y los actores (luchas sociales, contramovimientos y actores religiosos); ideas_movimientos.opinion valida las actitudes de la población (encuestas de opinión), otra variable.",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "ide-feminicidio-cely-2012",
+   "cruces": [
+    "ideas_movimientos.sociedad",
+    "ideas_movimientos.opinion"
+   ],
+   "razon": "ideas_movimientos.sociedad calibra la movilización (luchas con convocatoria femenina); ideas_movimientos.opinion valida las actitudes de la población (encuestas), otra variable.",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "nat-nina-2010-2011",
+   "cruces": [
+    "natural.estado",
+    "natural.economia"
+   ],
+   "razon": "natural.estado fija la respuesta institucional (la emergencia deja una entidad o un fondo; la ejecución del Fondo Adaptación) y natural.territorio calibra la tasa de desastres; natural.economia valida el crecimiento del PIB de 2010 y natural.fiscal la adición presupuestal de 2011 (5,7 billones).",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "nat-nina-2010-2011",
+   "cruces": [
+    "natural.estado",
+    "natural.fiscal"
+   ],
+   "razon": "natural.estado fija la respuesta institucional (la emergencia deja una entidad o un fondo; la ejecución del Fondo Adaptación) y natural.territorio calibra la tasa de desastres; natural.economia valida el crecimiento del PIB de 2010 y natural.fiscal la adición presupuestal de 2011 (5,7 billones).",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "nat-nina-2010-2011",
+   "cruces": [
+    "natural.territorio",
+    "natural.economia"
+   ],
+   "razon": "natural.estado fija la respuesta institucional (la emergencia deja una entidad o un fondo; la ejecución del Fondo Adaptación) y natural.territorio calibra la tasa de desastres; natural.economia valida el crecimiento del PIB de 2010 y natural.fiscal la adición presupuestal de 2011 (5,7 billones).",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "mig-exodo-venezolano-2015-2024",
+   "cruces": [
+    "migratorio.economia",
+    "migratorio.fiscal"
+   ],
+   "razon": "migratorio.economia fija los salarios y el empleo por punto de oferta migrante (Peñaloza-Pacheco) y migratorio.territorio el flujo y su decaimiento; migratorio.fiscal valida el costo fiscal de la migración.",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "mig-exodo-venezolano-2015-2024",
+   "cruces": [
+    "migratorio.territorio",
+    "migratorio.fiscal"
+   ],
+   "razon": "migratorio.economia fija los salarios y el empleo por punto de oferta migrante (Peñaloza-Pacheco) y migratorio.territorio el flujo y su decaimiento; migratorio.fiscal valida el costo fiscal de la migración.",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "san-covid-19-2020-2022",
+   "cruces": [
+    "sanitario.opinion",
+    "sanitario.sociedad"
+   ],
+   "razon": "sanitario.opinion fija los cambios de confianza institucional y sanitario.religion los de afiliación religiosa (Latinobarómetro, LAPOP y ECP); sanitario.sociedad valida la organización civil (organizaciones sin ánimo de lucro nuevas), otra variable.",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  },
+  {
+   "evento": "san-covid-19-2020-2022",
+   "cruces": [
+    "sanitario.religion",
+    "sanitario.sociedad"
+   ],
+   "razon": "sanitario.opinion fija los cambios de confianza institucional y sanitario.religion los de afiliación religiosa (Latinobarómetro, LAPOP y ECP); sanitario.sociedad valida la organización civil (organizaciones sin ánimo de lucro nuevas), otra variable.",
+   "fuente": "revisión de E0 (9-dic-2026): parámetros y canales de los dos cruces en datos/matriz_choques.json"
+  }
+ ],
  "_variables_distintas": "Cada elemento dice que un evento mide variables distintas en dos cruces: {evento, cruces: [fija, valida], razon, fuente}. Es el d(c,c') = 1 de M0.12; hoy ninguno está escrito.",
  "fuentes_internas": {
-  "_regla": "ficha-plan-AAAA:N = fila N de la ficha del plan AAAA (investigacion/pnd); alianzas:ID = id en datos/alianzas_*.json; nota:X = documento o sección de nota (docs/motores, investigacion/fuentes, investigacion/temas, «### hueco-choque-N» de docs/CHOQUES-MOTOR.md).",
+  "_regla": "ficha-plan-AAAA:N = fila N de la ficha del plan AAAA (investigacion/pnd); alianzas:ID = id en datos/alianzas_*.json; archivo:datos/X.json = un JSON de datos/, para cifras contadas sobre él; nota:X = documento o sección de nota (docs/motores, investigacion/fuentes, investigacion/temas, «### hueco-choque-N» de docs/CHOQUES-MOTOR.md).",
   "fichas": [
    "pnd-1970",
    "pnd-1974",
@@ -6263,6 +6427,34 @@
    "pnd-2018",
    "pnd-2022",
    "pnd-2026"
+  ],
+  "archivos": [
+   "datos/acople_aleatorio.json",
+   "datos/alianzas_armadas_politicas.json",
+   "datos/alianzas_documentadas.json",
+   "datos/alianzas_sociales_politicas.json",
+   "datos/catalogo_fuentes.json",
+   "datos/choques_exogenos.json",
+   "datos/choques_historicos.json",
+   "datos/cobertura_series.json",
+   "datos/colombia_historico.json",
+   "datos/contrafactuales.json",
+   "datos/contrafactuales_pnd.json",
+   "datos/costo_prototipo.json",
+   "datos/deriva_corregida.json",
+   "datos/deriva_zoom.json",
+   "datos/ecuaciones_motores.json",
+   "datos/efectos.json",
+   "datos/matriz_choques.json",
+   "datos/medidas_escenarios.json",
+   "datos/mercado_externo.json",
+   "datos/patrones.json",
+   "datos/politica_gobernabilidad.json",
+   "datos/procedencia.json",
+   "datos/pwt_maddison.json",
+   "datos/sello.json",
+   "datos/series_nacionales.json",
+   "datos/wdi_wgi.json"
   ],
   "alianzas": [
    "acdegam-puerto-boyaca-1982",
@@ -6431,101 +6623,5 @@
    "hueco-choque-4"
   ]
  },
- "pendientes": [
-  {
-   "tipo": "dos_roles",
-   "clave": "dube-naidu-2015-bases-bullets-ballots",
-   "razon": "M4 lista a Dube y Naidu (2015) como ancla de β^A_k y también como patrón reservado 24. ARQUITECTURA §4.1 ya lo dejó «solo patrón 24» (el coeficiente de la ayuda lo estima la cadena, EM 1993-2012): falta quitar el rótulo «ancla» del registro de M4 (dobles_roles: «pendiente en el diagrama»). [ancla (M4) y reservado (M4), sin partición registrada.]"
-  },
-  {
-   "tipo": "dos_roles",
-   "clave": "h1-carf-analisis-pgn-2027",
-   "razon": "M9 cita este análisis como ancla de la rigidez Ḡ^rig («entrada de M2») y como patrón de calibración de la misma cifra («la da M2, su dueño»). Falta decidir: M2 es el dueño de la rigidez y M9 solo la lee, así que el rol de M9 sobra. No figura en dobles_roles. [ancla (M9) y calibracion (M9), sin partición registrada.]"
-  },
-  {
-   "tipo": "dos_roles",
-   "clave": "lafm-fedesarrollo-costo-paro-2021",
-   "razon": "M2 lo usa como ancla del costo del paro (c_P) y la tabla de roles marca a M9 como patrón de calibración (h^paro). El documento de particiones dice «el mismo rol en los dos» (ancla): falta corregir el rótulo de M9. No figura en dobles_roles. [ancla (M2) y calibracion (M9); la partición P12 no registra el rol calibracion.]"
-  },
-  {
-   "tipo": "dos_roles",
-   "clave": "lombardo-2021-cedlas-290-exodo-distribucion",
-   "razon": "reservado (M2) y ancla (M6), sin partición registrada. Los documentos ya lo tienen en dobles_roles (corregido en M10; pendiente en la matriz): Queda como patrón reservado. El ancla del canal migratorio es Peñaloza-Pacheco (2022), que mide salarios y empleo, lo que mueve el modelo; la pobreza y el Gini de Lombardo prueban si los 20 grupos de M2 lo propagan bien. Corregido en M10; falta la matriz de choques. El dato de M6 se registra partido por variable o se cita de su fuente primaria. Aviso de M0: los dos estudios comparten autor y datos (GEIH 2013-2019), así que esa prueba no es independiente y vale como chequeo de coherencia hasta tener otra estimación."
-  },
-  {
-   "tipo": "dos_roles",
-   "clave": "ppi-metodo-y-codigo",
-   "razon": "M3 cita el método y el código de PPI como ancla (α, prueba de recuperación) y a la vez como patrón de calibración (E2: factores de PPI por indicador). Falta decidir si es un solo rol (el método) o registrar la partición por variable (α frente a los factores). No figura en dobles_roles. [ancla (M3) y calibracion (M3), sin partición registrada.]"
-  },
-  {
-   "tipo": "dos_roles",
-   "clave": "unmas-colombia-drones-2026",
-   "razon": "Drones armados: M1 y M4 lo usan como ancla (g_d, β_dr) y M3 como validación del orden de magnitud de ΔA_dron. Falta decidir el rol único o separar por variable. No figura en dobles_roles. [ancla (M1, M4) y reservado (M3), sin partición registrada.]"
-  },
-  {
-   "tipo": "evento_fija_y_valida",
-   "clave": "nat-roya-cafe-2008-2011",
-   "razon": "fija en tecnologia.economia y valida en natural.economia (motor común: M2, M1). M0.12 lo exige: falla mientras procedencia.json no escriba que las dos variables son distintas (variables_distintas) o el evento deje de validar."
-  },
-  {
-   "tipo": "evento_fija_y_valida",
-   "clave": "tec-internet-generalizado-2012-2017",
-   "razon": "fija en tecnologia.sociedad, tecnologia.medios, terceros.medios y valida en tecnologia.opinion (motor común: M7). M0.12 lo exige: falla mientras procedencia.json no escriba que las dos variables son distintas (variables_distintas) o el evento deje de validar."
-  },
-  {
-   "tipo": "evento_fija_y_valida",
-   "clave": "ide-paro-nacional-2021",
-   "razon": "fija en ideas_movimientos.economia y valida en ideas_movimientos.fiscal (motor común: M2). M0.12 lo exige: falla mientras procedencia.json no escriba que las dos variables son distintas (variables_distintas) o el evento deje de validar."
-  },
-  {
-   "tipo": "evento_fija_y_valida",
-   "clave": "ide-c-355-2006",
-   "razon": "fija en ideas_movimientos.sociedad, ideas_movimientos.religion y valida en ideas_movimientos.opinion (motor común: M7). M0.12 lo exige: falla mientras procedencia.json no escriba que las dos variables son distintas (variables_distintas) o el evento deje de validar."
-  },
-  {
-   "tipo": "evento_fija_y_valida",
-   "clave": "ide-feminicidio-cely-2012",
-   "razon": "fija en ideas_movimientos.sociedad y valida en ideas_movimientos.opinion (motor común: M7). M0.12 lo exige: falla mientras procedencia.json no escriba que las dos variables son distintas (variables_distintas) o el evento deje de validar."
-  },
-  {
-   "tipo": "evento_fija_y_valida",
-   "clave": "nat-nina-2010-2011",
-   "razon": "fija en natural.estado, natural.territorio y valida en natural.economia, natural.fiscal (motor común: M1, M3). M0.12 lo exige: falla mientras procedencia.json no escriba que las dos variables son distintas (variables_distintas) o el evento deje de validar."
-  },
-  {
-   "tipo": "evento_fija_y_valida",
-   "clave": "mig-exodo-venezolano-2015-2024",
-   "razon": "fija en migratorio.economia, migratorio.territorio y valida en migratorio.fiscal (motor común: M2). M0.12 lo exige: falla mientras procedencia.json no escriba que las dos variables son distintas (variables_distintas) o el evento deje de validar."
-  },
-  {
-   "tipo": "evento_fija_y_valida",
-   "clave": "san-covid-19-2020-2022",
-   "razon": "fija en sanitario.opinion, sanitario.religion y valida en sanitario.sociedad (motor común: M7). M0.12 lo exige: falla mientras procedencia.json no escriba que las dos variables son distintas (variables_distintas) o el evento deje de validar."
-  },
-  {
-   "tipo": "evento_fija_y_valida",
-   "clave": "ide-caida-confianza-2019-2023",
-   "razon": "fija en sanitario.opinion y valida en tecnologia.opinion, ideas_movimientos.opinion (motor común: M6, M7). M0.12 lo exige: falla mientras procedencia.json no escriba que las dos variables son distintas (variables_distintas) o el evento deje de validar."
-  },
-  {
-   "tipo": "periodo_calibra_y_valida",
-   "clave": "P08|coalicion-de-gobierno",
-   "razon": "h2-whogov-4-0-gabinetes-1966-2025, canal «coalicion-de-gobierno»: M5 calibracion y M8 reservado; se tocan … a 2014 y 2013 a 2025. M5 calibra las cuotas con datos hasta 2014 y M8 valida las entradas y salidas de partidos con 2013-2025: se solapan 2013 y 2014. Propuesta: M8 valida desde 2015."
-  },
-  {
-   "tipo": "id_sin_fuente",
-   "clave": "alianzas:conteo",
-   "razon": "no hay alianza «conteo» en datos/alianzas_*.json; se usa en ideas_movimientos.alianzas (entrada). No es un id de alianza sino el conteo del catálogo de alianzas: hay que citar el archivo."
-  },
-  {
-   "tipo": "id_sin_fuente",
-   "clave": "corte-t025-2004-estado-cosas-inconstitucional",
-   "razon": "no está en el catálogo, ni en ids_unidos, ni en el registro de fuentes internas; se usa en migratorio.estado (estimado). Hay que agregar la fuente al catálogo o citar otra."
-  },
-  {
-   "tipo": "id_sin_fuente",
-   "clave": "ibanez-velez-2008-conflicto-y-migracion-forzada",
-   "razon": "no está en el catálogo, ni en ids_unidos, ni en el registro de fuentes internas; se usa en migratorio.tierra (ancla). Hay que agregar la fuente al catálogo o citar otra."
-  }
- ]
+ "pendientes": []
 }

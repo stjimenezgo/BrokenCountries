@@ -143,6 +143,71 @@ export function caso_prestamistas_de_la_historia(impl = real) {
   afirma(b.hist[1].spread < a.hist[1].spread, `spread con el mercado de la historia ${b.hist[1].spread} y con el inicial ${a.hist[1].spread}`);
 }
 
+// La memoria de prestamistas distingue juegos que difieren en CUALQUIER parámetro (Morris mueve c_b, c_d, c_P…, no solo c_0 y c_r).
+export function caso_clave_del_juego(impl = real) {
+  afirma(impl.claveJuego({ c0: -4.3, cb: 3.5 }) === impl.claveJuego({ cb: 3.5, c0: -4.3 }), 'el orden de las claves no cambia la clave');
+  afirma(impl.claveJuego({ c0: -4.3, cb: 3.5 }) !== impl.claveJuego({ c0: -4.3, cb: 1.75 }), 'c_b distinto, clave distinta');
+  const par = { ...real.PASO1, c0: -2.4, cr: -8 }, otro = { ...par, cb: 1.75 }, cache = new Map();
+  impl.prestamistasDeLaHistoria(11, par, '2010', cache);
+  const L = impl.prestamistasDeLaHistoria(11, otro, '2010', cache);
+  afirma(cache.size === 2, `dos juegos que difieren en c_b deben ocupar dos lugares de la memoria y ocupan ${cache.size}`);
+  afirma(JSON.stringify(L) === JSON.stringify(real.prestamistasDeLaHistoria(11, otro, '2010', null)), 'con memoria da lo mismo que sin ella');
+}
+
+// ---------------------------------------------------------------- cribado de Morris
+
+export function caso_trayectorias_de_morris(impl = real) {
+  const k = 6, r = 9, { D, T } = impl.trayectoriasMorris(k, r);
+  cerca(D, 2 / 3, 1e-12, 'Δ con 4 niveles');
+  afirma(T.length === r, `${r} trayectorias`);
+  const niveles = new Set([0, 1 / 3, 2 / 3, 1].map((v) => v.toFixed(9)));
+  for (const tr of T) {
+    afirma(tr.puntos.length === k + 1 && tr.pasos.length === k, 'k + 1 puntos y k pasos');
+    afirma(new Set(tr.pasos.map((p) => p.i)).size === k, 'cada parámetro se mueve una sola vez por trayectoria');
+    tr.puntos.forEach((x) => x.forEach((v) => afirma(niveles.has(v.toFixed(9)), `nivel fuera de la malla: ${v}`)));
+    tr.pasos.forEach(({ i, d }, p) => {
+      const a = tr.puntos[p], b = tr.puntos[p + 1];
+      afirma(a.every((v, m) => (m === i ? Math.abs(b[m] - v - d) < 1e-9 : b[m] === v)), `el paso ${p} mueve solo el parámetro ${i}, en ${d}`);
+      cerca(Math.abs(d), D, 1e-12, 'el salto es ±Δ');
+    });
+  }
+  afirma(JSON.stringify(impl.trayectoriasMorris(k, r)) === JSON.stringify({ D, T }), 'la misma semilla da las mismas trayectorias');
+  const par = impl.aParametros(Object.keys(real.RANGOS_MORRIS).map((_, i) => (i % 2 ? 1 : 0)));
+  afirma(!('ficticio' in par), 'el ficticio no entra al modelo');
+  cerca(par.gM, real.RANGOS_MORRIS.gM[0], 1e-15, 'nivel 0 = bajo'); cerca(par.gLF, real.RANGOS_MORRIS.gLF[1], 1e-15, 'nivel 1 = alto');
+}
+
+export function caso_efectos_de_morris(impl = real) {
+  // y = a·x es lineal: cada efecto elemental vale a_i, suba o baje el parámetro; μ = a_i, μ* = |a_i| y σ = 0.
+  const a = [3, -2, 0, 0.5], nombres = ['p', 'q', 'r', 's'], { T } = real.trayectoriasMorris(4, 8, { semilla: 7 });
+  const Y = T.map((tr) => tr.puntos.map((x, n) => ({ y: x.reduce((t, v, i) => t + a[i] * v, 0), z: n === 0 ? null : 1 })));
+  const e = impl.efectosMorris(T, Y, nombres, ['y', 'z']);
+  nombres.forEach((n, i) => {
+    cerca(e[n].y.mu, a[i], 1e-9, `μ de ${n}`); cerca(e[n].y.mu_estrella, Math.abs(a[i]), 1e-9, `μ* de ${n}`); cerca(e[n].y.sigma, 0, 1e-9, `σ de ${n}`);
+  });
+  afirma(nombres.reduce((t, n) => t + e[n].z.r, 0) === 4 * 8 - 8, 'un efecto con una salida nula no se cuenta');
+}
+
+export function caso_ruido_de_morris(impl = real) {
+  // Dos bloques que difieren en 0,4 en todos los pasos: la diferencia al cuadrado es 0,16, así que ε̂ = 0,4/√2; sin pares no hay ε̂.
+  const filas = [0.1, -0.3, 0.2].map((o) => ({ y: { original: o, otras_semillas: o + 0.4 }, z: { original: null, otras_semillas: 1 } }));
+  const e = impl.ruidoDeEfectos(filas, ['y', 'z']);
+  cerca(e.y, 0.4 / Math.SQRT2, 1e-12, 'ε̂ con una diferencia constante');
+  afirma(e.z === null, 'sin pares completos no hay ε̂');
+  afirma(impl.veredictoMorris(2.1, 1) === 'claro' && impl.veredictoMorris(1.5, 1) === 'dudoso' && impl.veredictoMorris(1, 1) === 'no se distingue', 'veredictos');
+  const ef = { a: { y: { mu_estrella: 0 }, z: { mu_estrella: 0 } }, b: { y: { mu_estrella: 0 }, z: { mu_estrella: 0.1 } }, ficticio: { y: { mu_estrella: 0.5 }, z: { mu_estrella: 0 } } };
+  afirma(JSON.stringify(impl.inertesMorris(ef, ['y', 'z'])) === '["a","ficticio"]', 'inerte = efecto 0 exacto en todas las salidas, más el ficticio');
+  // los pasos: ninguno de un inerte, pares antes que impares, en la posición 1 + (j mod 12), a lo sumo n
+  const nombres = Object.keys(real.RANGOS_MORRIS), { T } = real.trayectoriasMorris(nombres.length, 8, { semilla: 3 });
+  const pasos = impl.pasosDeRuido(T, nombres, 6, ['ficticio', 'cv']);
+  afirma(pasos.length === 6, 'seis pasos');
+  afirma(pasos.every(({ i }) => !['ficticio', 'cv'].includes(nombres[i])), 'ningún paso de un inerte');
+  pasos.forEach(({ j, p, i, d }, q) => {
+    afirma(p === 1 + (j % 12) && T[j].pasos[p].i === i && T[j].pasos[p].d === d, `el paso ${q} es el de la trayectoria ${j}`);
+    if (q) afirma((pasos[q - 1].j % 2) < (j % 2) || ((pasos[q - 1].j % 2) === (j % 2) && pasos[q - 1].j < j), 'pares primero, en orden');
+  });
+}
+
 // ---------------------------------------------------------------- el resultado escrito
 
 export function caso_resultado(impl = real) {
@@ -158,6 +223,45 @@ export function caso_resultado(impl = real) {
       cerca(c.compuerta4.lim_sup_wald, Math.min(1, lim), 1e-9, `límite superior ${mercado} ${a}`);
       afirma(c.compuerta4.pasa_wald === (c.compuerta4.lim_sup_wald < 0.2), `veredicto ${mercado} ${a}`);
       cerca(c.spread_logrado_pb, { 2010: 172, 2014: 196, 2026: 198 }[a], 10, `arranque en el EMBIG ${mercado} ${a}`);
+    }
+  }
+  if (r.juego_base) {
+    afirma(JSON.stringify(r.juego_base.parametros) === JSON.stringify({ ...impl.JUEGO_BASE }), 'el juego base escrito es el del código');
+    afirma(r.juego_base.semillas === 1000, 'el juego base se mide con 1.000 semillas');
+    for (const mercado of ['historia', 'inicial']) for (const a of impl.ANCLAS_GATE) {
+      const c = r.juego_base.compuerta[mercado][a];
+      afirma(c.N === 1000 && c.compuerta4.pasa_wald === (c.compuerta4.lim_sup_wald < 0.2), `juego base: veredicto ${mercado} ${a}`);
+    }
+  }
+  if (r.morris) {
+    const m = r.morris, nombres = Object.keys(m.rangos);
+    afirma(JSON.stringify(m.rangos) === JSON.stringify(impl.RANGOS_MORRIS), 'Morris corrió con los rangos del código');
+    afirma(m.puntos === m.trayectorias * (nombres.length + 1), 'r × (k + 1) puntos');
+    const T = m.trayectorias_y_salidas.map((t) => ({ puntos: t.puntos, pasos: t.pasos })), Y = m.trayectorias_y_salidas.map((t) => t.salidas);
+    afirma(JSON.stringify(impl.trayectoriasMorris(nombres.length, m.trayectorias).T) === JSON.stringify(T), 'las trayectorias escritas son las de la semilla fija');
+    const e = impl.efectosMorris(T, Y, nombres, m.salidas);
+    for (const n of nombres) for (const s of m.salidas) {
+      const [x, y] = [e[n][s].mu_estrella, m.efectos[n][s].mu_estrella];
+      afirma((x == null && y == null) || Math.abs(x - y) < 1e-12, `μ* de ${n} en ${s} recalculado de las salidas: ${x} frente a ${y}`);
+    }
+    if (m.ruido) {
+      const inertes = impl.inertesMorris(m.efectos, m.salidas), R = m.ruido;
+      afirma(JSON.stringify(R.inertes) === JSON.stringify(inertes), 'los inertes escritos son los de los efectos');
+      afirma(R.pasos.length === 10, 'se repiten 10 pasos');
+      const pasos = impl.pasosDeRuido(m.trayectorias_y_salidas, nombres, 10, inertes);
+      pasos.forEach((st, q) => {
+        const f = R.pasos[q];
+        afirma(f.trayectoria === st.j && f.paso === st.p && f.parametro === nombres[st.i], `el paso repetido ${q} es el de la regla`);
+        for (const k of m.salidas) {
+          const a = Y[st.j][st.p][k], b = Y[st.j][st.p + 1][k], ee = a == null || b == null ? null : (b - a) / st.d;
+          afirma((ee == null && f[k].original == null) || Math.abs(ee - f[k].original) < 1e-12, `el efecto original del paso ${q} en ${k}`);
+        }
+      });
+      const eps = impl.ruidoDeEfectos(R.pasos, m.salidas);
+      for (const s of m.salidas) {
+        cerca(R.epsilon[s], eps[s], 1e-15, `ε̂ de ${s} recalculado`);
+        for (const n of nombres) afirma(R.veredicto[n][s] === impl.veredictoMorris(m.efectos[n][s].mu_estrella, eps[s]), `veredicto de ${n} en ${s}`);
+      }
     }
   }
 }
@@ -183,6 +287,25 @@ export const mutantes = {
   caso_crecimiento_antes_del_default: { ...real, crecimientoAntesDelDefault: (s, tau) => (tau < 9 ? null : real.crecimientoAntesDelDefault(s, 41)) },
   // devuelve el mercado de initDebt
   caso_prestamistas_de_la_historia: { ...real, prestamistasDeLaHistoria: (seed, par) => createWorld({ seed, parametros: par }).lenders },
+  // la clave de antes: solo c_0, c_r, el tope y la tasa (un juego con otro c_b reusa los prestamistas del primero)
+  caso_clave_del_juego: { ...real, prestamistasDeLaHistoria: (seed, par, ancla, cache) => {
+    const k = `${seed}|${ancla}|${par.c0}|${par.cr}|${par.maxSpread}|${par.rf0}`;
+    if (cache?.has(k)) return cache.get(k);
+    const L = real.prestamistasDeLaHistoria(seed, par, ancla, null); cache?.set(k, L); return L;
+  } },
+  // siempre +Δ: se sale de [0, 1]
+  caso_trayectorias_de_morris: { ...real, trayectoriasMorris: (k, r, o) => {
+    const t = real.trayectoriasMorris(k, r, o);
+    return { D: t.D, T: t.T.map((tr) => {
+      let x = tr.puntos[0]; const puntos = [x];
+      for (const { i } of tr.pasos) { x = x.slice(); x[i] += t.D; puntos.push(x); }
+      return { puntos, pasos: tr.pasos.map((p) => ({ ...p, d: t.D })) };
+    }) };
+  } },
+  // divide por |Δ|: los efectos de los pasos hacia abajo cambian de signo
+  caso_efectos_de_morris: { ...real, efectosMorris: (T, Y, n, s) => real.efectosMorris(T.map((tr) => ({ ...tr, pasos: tr.pasos.map((p) => ({ ...p, d: Math.abs(p.d) })) })), Y, n, s) },
+  // olvida dividir entre 2: toma el ruido de la diferencia por el de un efecto (ε̂ sale √2 veces mayor)
+  caso_ruido_de_morris: { ...real, ruidoDeEfectos: (f, s) => Object.fromEntries(Object.entries(real.ruidoDeEfectos(f, s)).map(([k, v]) => [k, v == null ? v : v * Math.SQRT2])) },
   // un paso 1 distinto del que se escribió
   caso_resultado: { ...real, PASO1: { ...real.PASO1, maxSpread: 0.4 } },
 };
@@ -190,7 +313,8 @@ export const mutantes = {
 // ---------------------------------------------------------------- formato de tools/pruebas.js
 const casos = {
   caso_trimestres_e_interpolacion, caso_fundamentales, caso_mercado_externo, caso_forzar, caso_bloque_no_toca_p, caso_tramo_y_nelder_mead,
-  caso_observador_pib_constante, caso_crecimiento_antes_del_default, caso_prestamistas_de_la_historia, caso_resultado,
+  caso_observador_pib_constante, caso_crecimiento_antes_del_default, caso_prestamistas_de_la_historia, caso_clave_del_juego,
+  caso_trayectorias_de_morris, caso_efectos_de_morris, caso_ruido_de_morris, caso_resultado,
 };
 const detecta = (n) => () => {
   const guarda = { ...P };
