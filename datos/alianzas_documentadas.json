@@ -1,0 +1,3486 @@
+[
+  {
+    "id": "benidorm-sitges-plebiscito-1957",
+    "desde": 1956,
+    "hasta": 1957,
+    "actores": [
+      {
+        "tipo": "partido",
+        "nombre": "Partido Liberal"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido Conservador (laureanismo y ospinismo)"
+      },
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Junta Militar de Gobierno (1957-1958)"
+      }
+    ],
+    "tipo_alianza": "electoral",
+    "objetivo": "Restaurar las instituciones civiles tras la dictadura de Rojas Pinilla y cerrar la violencia bipartidista. Declaración de Benidorm (24-jul-1956) y Pacto de Sitges (20-jul-1957) entre los dos jefes de partido; el Frente Civil de oposición pasó a llamarse Frente Nacional tras la caída de Rojas (10-may-1957).",
+    "contraprestacion": "Candidato único y gabinete bipartidista; las Fuerzas Armadas no se juzgan como institución (solo Rojas Pinilla); el plebiscito sirve de arbitraje entre las dos facciones conservadoras.",
+    "resultado": "Plebiscito del 1-dic-1957: 4.397.090 votantes, 4.169.294 por el sí y 206.864 por el no (4,7 %); primera votación con sufragio femenino efectivo. Hay una segunda cifra de 206.654 votos por el no en otra fuente; la de Semana (Pizarro, 2004) es la que se usa aquí.",
+    "ruptura": "Oposición doctrinaria de derecha y del Partido Comunista en el plebiscito; desde pronto se denunció el modelo como «restauración autoritaria» de las instituciones civiles.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "Pizarro Leongómez, E. «Diciembre 1 de 1957: paz de partidos». Semana, 30-may-2004.",
+    "url": "https://www.semana.com/especiales/articulo/diciembre-1957brpaz-partidos/65959-3",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl 200; texto de Semana leído: 4.397.090 votantes, 4.169.294 por el sí, 206.864 por el no (4,7 %), Benidorm (24-jul-1956), Sitges (20-jul-1957), caída de Rojas (10-may-1957) y primer voto femenino coinciden. La cifra alterna de 206.654 no está en la fuente leída.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "frente-nacional-1958-1974",
+    "desde": 1958,
+    "hasta": 1974,
+    "actores": [
+      {
+        "tipo": "partido",
+        "nombre": "Partido Liberal"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido Conservador"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Presidencia alternada"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Congreso y corporaciones públicas con paridad"
+      }
+    ],
+    "tipo_alianza": "legislativa",
+    "objetivo": "Alternar la Presidencia entre los dos partidos cada cuatro años durante dieciséis años y repartir por mitades el gabinete y las corporaciones públicas. La reforma de 1959 fijó la alternación y la de 1968 prolongó la paridad en la administración hasta 1978 (según la Enciclopedia del Banco de la República).",
+    "contraprestacion": "Reparto paritario de cargos y burocracia a cambio de cerrar el conflicto entre partidos; los terceros partidos quedan fuera de la competencia reglada.",
+    "resultado": "Se acabó la violencia abierta entre los partidos y se restauró el orden civil; a la vez se erosionaron los partidos tradicionales y se bloqueó la oposición legal, lo que alimentó guerrillas y movimientos de protesta.",
+    "ruptura": "Fin formal de la alternación en 1974 y de la paridad en 1978; elección de 1970 con rumores de fraude y toque de queda (Radio Nacional).",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "Radio Nacional de Colombia (2022) con base en archivo del Museo Nacional; Pizarro Leongómez (Semana, 2004). Contraste: Credencial Historia n.º 119 y n.º 201, Banco de la República (bloqueadas a curl por gestor de bots).",
+    "url": "https://radionacional.co/cultura/historia-colombiana/elecciones-presidenciales-en-tiempos-del-frente-nacional",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl 200; Radio Nacional (2022) confirma 1958-1974 y el toque de queda de 1970 por rumores de fraude. La reforma de 1959, la paridad hasta 1978 y las fichas de Credencial Historia no se leyeron.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "pacto-internacional-cafe-1962-1989",
+    "desde": 1962,
+    "hasta": 1989,
+    "actores": [
+      {
+        "tipo": "gremio",
+        "nombre": "Federación Nacional de Cafeteros"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno de Colombia"
+      },
+      {
+        "tipo": "externo",
+        "nombre": "Organización Internacional del Café y países consumidores"
+      }
+    ],
+    "tipo_alianza": "economica_politica",
+    "objetivo": "Sostener el precio con cuotas de exportación a los países productores, con ayuda económica de los consumidores desarrollados a productores de bajo ingreso.",
+    "contraprestacion": "Cuotas de producción y de exportación a cambio de precios estables.",
+    "resultado": "El régimen de cuotas colapsó en julio de 1989 en la sede de la OIC en Londres; desde entonces rige el mercado libre.",
+    "ruptura": "Julio de 1989: quedaron sin efecto las cláusulas económicas.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "Lanzetta, C. «El colapso del Pacto de Cuotas», Colombia Internacional (Universidad de los Andes); Semana, «El fin del pacto cafetero».",
+    "url": "https://revistas.uniandes.edu.co/index.php/colombia-int/article/download/2273/832",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "PDF leído (Lanzetta, Colombia Internacional): colapso del régimen de cuotas en julio de 1989 y cuotas como ayuda de los consumidores desarrollados a productores de bajo ingreso. El año 1962 y la nota de Semana no están en el texto leído.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "autodefensas-legales-decreto-3398-1965",
+    "desde": 1965,
+    "hasta": 1989,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno nacional (Ministerio de Defensa)"
+      },
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Fuerzas Militares"
+      },
+      {
+        "tipo": "movimiento",
+        "nombre": "Civiles organizados en grupos de autodefensa"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Primeras juntas de autodefensa y grupos de familias ganaderas"
+      },
+      {
+        "tipo": "gremio",
+        "nombre": "Ganaderos y propietarios rurales"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Contrainsurgencia con participación civil: el Decreto Legislativo 3398 del 24-dic-1965 («por el cual se organiza la defensa nacional»), adoptado como legislación permanente por la Ley 48 de 1968, dio base legal a «grupos de autodefensa» (arts. 25 y 33); el par. 3 del art. 33 permitía al Ministerio de Defensa autorizar a particulares el porte de armas de uso privativo de las Fuerzas Armadas.",
+    "contraprestacion": "Armas de uso privativo, cobertura legal y reglamentos militares a cambio de apoyo civil armado contra las guerrillas.",
+    "resultado": "Marco normativo en el que se formó, entre otros, el grupo paramilitar «Los Masetos» (Magdalena Medio); la Corte IDH lo identifica como fundamento legal de la formación de grupos paramilitares (La Rochela, párr. 85).",
+    "ruptura": "Decreto 815 de 1989 suspendió el par. 3 del art. 33 (tres meses después de la masacre de La Rochela); la Corte Suprema declaró inconstitucional ese parágrafo en mayo de 1989; los decretos 813 y 814 de 1989 penalizaron promover, financiar o conformar grupos paramilitares y derogaron la Ley 48 de 1968 (según el CNMH).",
+    "nivel": "nacional",
+    "evidencia": "fallo",
+    "fuente": "Corte IDH, Caso 19 Comerciantes vs. Colombia, Serie C 109 (5-jul-2004), párr. 84; Corte IDH, Caso Masacre de La Rochela vs. Colombia, Serie C 163 (11-may-2007), párr. 85-86; CNMH, ¡Basta Ya! (2013).",
+    "url": "https://edld.ehrac.org.uk/wp-content/uploads/2023/08/19_Comerciantes_ESP_Official.pdf",
+    "respaldo_delito": "fallo",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: copia de 19 Comerciantes (edld.ehrac.org.uk) 200 PDF leída: párr. 84.e cita el Decreto 3398 de 1965; La Rochela (copia 200 PDF) párr. 85-86: el Decreto 815 llegó tres meses después de la masacre; decretos 813 y 814 de 1989 en el CNMH. Las fechas de supervisión de cumplimiento e interpretación que menciona la entrada no se pudieron verificar (corteidh.or.cr responde 403).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "autodefensas-civiles-amparo-legal-1965-1989"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "autodefensas-civiles-amparo-legal-1965-1989",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "CNMH, «Paramilitarismo: balance de la contribución del CNMH al esclarecimiento histórico», 2018 (pp. 47-48); Corte IDH, Caso 19 Comerciantes vs. Colombia, Serie C n.º 109 (ficha técnica y texto completo de la copia del EHRAC, párr. 84, 113 y 116-120).",
+        "url": "https://centrodememoriahistorica.gov.co/wp-content/uploads/2020/01/PARAMILITARISMO.pdf",
+        "desde": 1965,
+        "hasta": 1989
+      }
+    ]
+  },
+  {
+    "id": "pacto-de-chicoral-1972",
+    "desde": 1972,
+    "hasta": 1973,
+    "actores": [
+      {
+        "tipo": "partido",
+        "nombre": "Partido Liberal"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido Conservador"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno de Pastrana Borrero (1970-1974)"
+      },
+      {
+        "tipo": "gremio",
+        "nombre": "Propietarios rurales y gremios agropecuarios (firmantes exactos por verificar)"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Congreso (Ley 4 de 1973)"
+      }
+    ],
+    "tipo_alianza": "economica_politica",
+    "objetivo": "Frenar la expropiación y la presión redistributiva de la Ley 135 de 1961 y proteger las tierras «adecuadamente explotadas».",
+    "contraprestacion": "El propietario queda a salvo si cumple mínimos de productividad (art. 21); renta presuntiva de 10 % del valor del terreno (4 % en ganadería, art. 133); exclusión de 100 ha (art. 24); procedimiento de expropiación más lento.",
+    "resultado": "Ley 4 de 1973 (29-mar-1973) modificó las Leyes 200 de 1936, 135 de 1961 y 1.ª de 1968. Hoy aparece derogada por el art. 178 de la Ley 1152 de 2007 y buena parte de su articulado por el art. 111 de la Ley 160 de 1994.",
+    "ruptura": "La literatura secundaria la presenta como el fin del impulso reformista del Frente Nacional (resumen de búsqueda, no leído en texto completo). Quiénes firmaron por los gremios (SAC, Fedegán) queda pendiente de una fuente primaria.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "Ley 4 de 1973 (texto y notas de vigencia), Gestor Normativo, Función Pública. La lectura política «Pacto de Chicoral» proviene de literatura secundaria (Bejarano, entre otros), no consultada en texto completo.",
+    "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=74097",
+    "respaldo_delito": "no_aplica",
+    "marca": "La arista «Pacto de Chicoral» entre partidos, Gobierno y gremios no tiene fuente leída: solo la Ley 4 de 1973 está verificada. No usar la alianza como dato hasta anexar un estudio primario.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Ley 4 de 1973 leída en el Gestor Normativo: expedida el 29-mar-1973; art. 133 (renta presuntiva de 10 %, 4 % con ganado o leche bajo condiciones); derogada por el art. 178 de la Ley 1152 de 2007. Que la ley sea fruto de un «Pacto de Chicoral» entre partidos y gremios, y quiénes firmaron, no tiene fuente leída: la arista de alianza queda sin verificar.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "narcopolitica-congreso-1978-1994",
+    "desde": 1978,
+    "hasta": 1994,
+    "actores": [
+      {
+        "tipo": "narcotrafico",
+        "nombre": "Organizaciones narcotraficantes (carteles de Medellín y de Cali)"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Senado de la República (senadores con relaciones documentadas)"
+      }
+    ],
+    "tipo_alianza": "electoral",
+    "objetivo": "Relaciones de narcotraficantes con senadores (la ficha de la CEV no detalla el objetivo ni la modalidad).",
+    "contraprestacion": "No detallada en la fuente consultada.",
+    "resultado": "La Comisión de la Verdad documentó que 26 senadores tuvieron alguna relación con narcotraficantes después de las elecciones de 1978, 34 después de las de 1982 y 44 después de las de 1986; atribuye al narcotráfico entre el 12 % y el 16 % del Congreso en la época del Proceso 8000. «Relación» no equivale a responsabilidad penal.",
+    "ruptura": "Proceso 8000 (1995-1996) y condenas de algunos congresistas; varios reaparecen luego en la parapolítica.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "Comisión de la Verdad, «Proceso 8000», Informe Final (ficha de archivo).",
+    "url": "https://www.comisiondelaverdad.co/proceso-8000",
+    "respaldo_delito": "informe_oficial",
+    "respaldo_nota": "Cifras de una ficha de archivo de la CEV sin fuente primaria citada; no implican condena.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: página de la CEV 200 leída: 26, 34 y 44 senadores con relación con narcotraficantes tras 1978, 1982 y 1986; 12 a 16 % del Congreso. La ficha no cita fuente; «relación» no equivale a responsabilidad penal.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "mas-muerte-a-secuestradores-1981",
+    "desde": 1981,
+    "hasta": 1983,
+    "actores": [
+      {
+        "tipo": "narcotrafico",
+        "nombre": "Narcotraficantes del Cartel de Medellín (familia Ochoa y otros)"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "MAS (Muerte a Secuestradores)"
+      },
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Integrantes de las Fuerzas Armadas (59 en servicio activo según la Procuraduría)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Responder al secuestro de Martha Nieves Ochoa por el M-19 (1981) y combatir a secuestradores y guerrilla en el Magdalena Medio; el MAS fue un nombre genérico bajo el que actuaba el paramilitarismo de la región.",
+    "contraprestacion": "Financiación de los narcotraficantes; participación y respaldo de militares (armas, información).",
+    "resultado": "Informe de la Procuraduría General del 20-feb-1983: 163 personas involucradas, 59 de ellas en servicio activo de las Fuerzas Armadas. El CNMH ubica al MAS en el origen del paramilitarismo en Colombia.",
+    "ruptura": "El MAS se diluye en estructuras paramilitares del Magdalena Medio (ACDEGAM y otras); sanciones disciplinarias limitadas (la Procuraduría solo recomendaba).",
+    "nivel": "regional",
+    "evidencia": "informe_oficial",
+    "fuente": "Procuraduría General de la Nación, informe sobre el MAS (20-feb-1983), citado en CNMH, ¡Basta Ya! (2013), cap. 1.",
+    "url": "https://www.centrodememoriahistorica.gov.co/descargas/informes2013/bastaYa/basta-ya-colombia-memorias-de-guerra-y-dignidad-2016.pdf",
+    "respaldo_delito": "informe_oficial",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: CNMH Basta Ya leído: informe de la Procuraduría del 20-feb-1983, 163 personas y 59 en servicio activo; secuestro de Martha Nieves Ochoa por el M-19. El informe de la Procuraduría se conoce solo a través del CNMH.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "acdegam-puerto-boyaca-magdalena-medio-1982",
+    "desde": 1982,
+    "hasta": 1991,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Autodefensas de Puerto Boyacá / ACDEGAM (Asociación de Campesinos y Ganaderos del Magdalena Medio)"
+      },
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Ejército (batallones del Magdalena Medio)"
+      },
+      {
+        "tipo": "narcotrafico",
+        "nombre": "Narcotraficantes que compraron fincas en la región (entre otros Gonzalo Rodríguez Gacha y Pablo Escobar)"
+      },
+      {
+        "tipo": "gremio",
+        "nombre": "Ganaderos y élites económicas locales"
+      },
+      {
+        "tipo": "empresa",
+        "nombre": "Texas Petroleum Company (delegados presentes en la reunión de 1982 según el CNMH; sin acusación ni condena en la fuente)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Contrainsurgencia y protección de patrimonio y negocios ilegales frente a las guerrillas y su extorsión (convergencia de tres intereses: élites económicas, narcotraficantes y militares).",
+    "contraprestacion": "Según los jefes paramilitares ante Justicia y Paz: armas, municiones, entrenamiento y respaldo del Ejército; financiación de narcotraficantes y ganaderos.",
+    "resultado": "Primera expresión del «narcoparamilitarismo» según el CNMH; base de masacres y desapariciones (19 comerciantes 1987, La Rochela 1989). Fechas de inicio y fin aproximadas (década de 1980).",
+    "ruptura": "Masacre de La Rochela (18-ene-1989) y los decretos de 1989 que suspendieron la base legal y penalizaron los grupos; fragmentación posterior.",
+    "nivel": "regional",
+    "evidencia": "informe_oficial",
+    "fuente": "CNMH, ¡Basta Ya! (2013), cap. 1 (Magdalena Medio, ACDEGAM); Corte IDH, Caso 19 Comerciantes, Serie C 109 (2004), hechos probados.",
+    "url": "https://www.centrodememoriahistorica.gov.co/descargas/informes2013/bastaYa/basta-ya-colombia-memorias-de-guerra-y-dignidad-2016.pdf",
+    "respaldo_delito": "informe_oficial",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: CNMH Basta Ya leído (ACDEGAM, narcoparamilitarismo); contexto de la sentencia 19 Comerciantes leído.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "acdegam-puerto-boyaca-1982"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "acdegam-puerto-boyaca-1982",
+        "origen": "F12B",
+        "evidencia": "informe_oficial",
+        "fuente": "CNMH, «El Estado suplantado: las autodefensas de Puerto Boyacá», Informe n.º 4, 2019.",
+        "url": "https://centrodememoriahistorica.gov.co/wp-content/uploads/2022/06/El-Estado-suplantado-Autodefensas-Puerto-Boyaca.pdf",
+        "desde": 1982,
+        "hasta": 1991
+      }
+    ]
+  },
+  {
+    "id": "acuerdos-la-uribe-farc-union-patriotica-1984",
+    "desde": 1984,
+    "hasta": 2002,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Betancur (Comisión de Paz, Diálogo y Verificación)"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "FARC-EP (Secretariado)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Unión Patriótica (UP), partido surgido del proceso (Partido Comunista y FARC)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Tregua y apertura política: el Gobierno se comprometió a dar garantías para que la UP actuara como los demás partidos.",
+    "contraprestacion": "Garantías políticas y de seguridad para la UP a cambio de la tregua y la entrada de las FARC a la política legal.",
+    "resultado": "La UP participó por primera vez en elecciones en 1986 y entre 1986 y 1994 obtuvo representación en Senado, Cámara, concejos, alcaldías y la Asamblea Constituyente de 1991 (Corte IDH). El CNMH fecha la firma de La Uribe el 28-mar-1984; la Corte IDH menciona el 24-may-1984.",
+    "ruptura": "Violencia sistemática contra la UP desde 1984 (ver exterminio-union-patriotica-corte-idh-1984-2016); el Consejo Nacional Electoral le suprimió la personería el 30-sep-2002 (res. 5659) y el Consejo de Estado se la restableció el 4-jul-2013.",
+    "nivel": "nacional",
+    "evidencia": "fallo",
+    "fuente": "Corte IDH, Caso Integrantes y Militantes de la Unión Patriótica vs. Colombia, Serie C 455 (27-jul-2022), sección de contexto; CNMH, ¡Basta Ya! (2013).",
+    "url": "https://reparations.qub.ac.uk/assets/uploads/seriec_455_esp-en-US.pdf",
+    "respaldo_delito": "no_aplica",
+    "respaldo_nota": "Acuerdo político, no un delito.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: sentencia UP (copia QUB 200 PDF) leída: Acuerdos de Uribe del 24-may-1984; CNMH: 28-mar-1984 (ambas fechas confirmadas); personería suprimida por la resolución 5659 del 30-sep-2002 y restablecida el 4-jul-2013.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "acuerdos-la-uribe-y-up-1984-1985"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "acuerdos-la-uribe-y-up-1984-1985",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Corte IDH, Caso Integrantes y militantes de la Unión Patriótica vs. Colombia, Serie C n.º 455, 27-jul-2022 (resumen de Columbia Global Freedom of Expression).",
+        "url": "https://globalfreedomofexpression.columbia.edu/wp-content/uploads/2024/04/Membros-e-militantes-da-Union-Patriotica-vs.-Colombia.pdf",
+        "desde": 1984,
+        "hasta": null
+      }
+    ]
+  },
+  {
+    "id": "exterminio-union-patriotica-corte-idh-1984-2016",
+    "desde": 1984,
+    "hasta": 2016,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Grupos paramilitares (71,5 % de los casos con autor reconocido)"
+      },
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Agentes del Estado: Ejército, policía y DAS (16,4 % solos; 6,2 % en acción conjunta con paramilitares)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Sectores de la política tradicional"
+      },
+      {
+        "tipo": "empresa",
+        "nombre": "Grupos empresariales"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Eliminar a un partido de oposición estigmatizado como vinculado a la guerrilla (el fallo documenta estigmatización por declaraciones de funcionarios y violencia sistemática).",
+    "contraprestacion": "Tolerancia, omisión y acción conjunta de agentes estatales; el Estado no protegió ni investigó pese a las alertas.",
+    "resultado": "La Corte IDH (27-jul-2022) declaró al Estado responsable de violaciones a los derechos de las personas identificadas en los Anexos I y III de la sentencia dentro de una violencia sistemática, masiva y generalizada (los peticionarios alegaban más de 6.000 presuntas víctimas y de la lista de 6.528 solo 2.279 estaban plenamente identificadas en 2014: párr. 19), con participación de agentes estatales y tolerancia y aquiescencia de las autoridades. La JEP (Auto 027 de 2019) identificó 5.733 víctimas únicas de violencia letal; el Auto AT075 del 7-abr-2022 fija el periodo 1984-2016.",
+    "ruptura": "Sentencia de la Corte IDH (con interpretación de 24-ene-2024, Serie C 515) y resolución de supervisión del 24-abr-2025 [las fechas de 2024 y 2025 no se pudieron verificar: el sitio de la Corte IDH bloquea clientes automáticos]; el caso 06 de la JEP continúa.",
+    "nivel": "nacional",
+    "evidencia": "fallo",
+    "fuente": "Corte IDH, Caso Integrantes y Militantes de la Unión Patriótica vs. Colombia, Serie C 455 (27-jul-2022), párr. 209, 216, 243 y puntos resolutivos; cifras 71,5/16,4/6,2 % del Observatorio de Memoria y Conflicto del CNMH (2.967 casos con autor reconocido).",
+    "url": "https://reparations.qub.ac.uk/assets/uploads/seriec_455_esp-en-US.pdf",
+    "respaldo_delito": "fallo",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: sentencia UP leída: párr. 209 (71,5 / 16,4 / 6,2 % de 2.967 casos), párr. 216 (5.733), párr. 19 (6.528 y 2.279) y puntos resolutivos; corregido el texto sobre «más de seis mil víctimas». Interpretación de 2024 y supervisión de 2025 sin verificar.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "alianza-contra-la-up-1985"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "alianza-contra-la-up-1985",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Corte IDH, Caso Integrantes y militantes de la Unión Patriótica vs. Colombia, Serie C n.º 455, 27-jul-2022; El Tiempo, «Estado acata condena de Corte IDH por exterminio de la UP».",
+        "url": "https://globalfreedomofexpression.columbia.edu/wp-content/uploads/2024/04/Membros-e-militantes-da-Union-Patriotica-vs.-Colombia.pdf",
+        "desde": 1985,
+        "hasta": 2006
+      }
+    ]
+  },
+  {
+    "id": "jep-caso-06-union-patriotica-fuerza-publica-paramilitares",
+    "desde": 1984,
+    "hasta": null,
+    "actores": [
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Brigadas y batallones del Ejército; Policía de Cundinamarca y Tolima; DAS"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Grupos paramilitares y sicarios"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Exterminio de la UP (patrón de violencia sostenida 1984-2007 según la Sala de Reconocimiento).",
+    "contraprestacion": "Inteligencia civil y militar colaboró con paramilitares y sicarios (según la Sala).",
+    "resultado": "JEP, caso 06 (abierto el 26-feb-2019): 5.733 víctimas asesinadas o desaparecidas entre 1984 y 2016 (4.616 homicidios, 1.117 desapariciones). Estado: el 9-dic-2025 la JEP imputó genocidio, a título de coautores, a cinco exmilitares (generales retirados Iván Ramírez Quintero y Rito Alejo del Río, y tres tenientes coroneles retirados). Imputación, no sentencia.",
+    "ruptura": "Proceso abierto; sin sentencia a la fecha de la página consultada.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "JEP, Macrocaso 06 (página oficial, consultada en dic-2026).",
+    "url": "https://www.jep.gov.co/Macrocasos/caso06.html",
+    "respaldo_delito": "informe_oficial",
+    "respaldo_nota": "Imputación de la JEP; sin sentencia.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: página de la JEP 200 leída: caso abierto el 26-feb-2019; 5.733 víctimas (4.616 homicidios y 1.117 desapariciones) 1984-2016; imputación de genocidio del 9-dic-2025 a cinco oficiales retirados. Es imputación, no sentencia.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "caso-19-comerciantes-1987",
+    "desde": 1987,
+    "hasta": 2004,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Grupo paramilitar del Magdalena Medio (Puerto Boyacá)"
+      },
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Ejército Nacional (base de Puerto Araujo, Batallón Bárbula)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Estado colombiano (reconoció responsabilidad internacional)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Control territorial del Magdalena Medio; eliminación de comerciantes señalados de colaborar con la guerrilla o de desacatar al grupo.",
+    "contraprestacion": "No descrita en el fallo como pago; el contexto es el respaldo legal y operativo a los grupos de autodefensa (Decreto 3398/1965 y Ley 48/1968).",
+    "resultado": "La Corte IDH (5-jul-2004) declaró la responsabilidad del Estado por la desaparición forzada de 19 comerciantes por un grupo paramilitar y por la falta de investigación y sanción; el Estado no reconoció su responsabilidad ante la Comisión (audiencia del 2-mar-2000) y controvirtió el caso ante la Corte. Corregido por el verificador: la sentencia no registra ningún reconocimiento del 11-jun-2002.",
+    "ruptura": "Sentencia de la Corte IDH; supervisión de cumplimiento posterior (resoluciones de 2006-2016).",
+    "nivel": "regional",
+    "evidencia": "fallo",
+    "fuente": "Corte IDH, Caso 19 Comerciantes vs. Colombia, Serie C 109 (5-jul-2004); ficha técnica en biblioteca.corteidh.or.cr/tablas/fichas/19comerciantes.pdf",
+    "url": "https://edld.ehrac.org.uk/wp-content/uploads/2023/08/19_Comerciantes_ESP_Official.pdf",
+    "respaldo_delito": "fallo",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: sentencia (copia 200 PDF) leída; corregido: el reconocimiento de responsabilidad del 11-jun-2002 no figura en la sentencia (el Estado dijo ante la Comisión que no podía reconocerla). Las fechas de supervisión de cumplimiento e interpretación que menciona la entrada no se pudieron verificar (corteidh.or.cr responde 403).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "alcaldes-ligados-a-paramilitares-1988-2015",
+    "desde": 1988,
+    "hasta": 2015,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Alcaldías con alcaldes vinculados a paramilitares (hechos de las sentencias de la Corte Suprema)"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Grupos paramilitares (AUC y antecesores)"
+      }
+    ],
+    "tipo_alianza": "territorial",
+    "objetivo": "Gobierno local con vínculos coercitivos: ventaja comparativa en seguridad y desplazamiento del gasto social.",
+    "contraprestacion": "Seguridad y orden local a cambio de espacio político y de recursos.",
+    "resultado": "Base original de 42.000 páginas de sentencias de la Corte Suprema (alcaldes de 1988 a 2015). Con regresión discontinua en elecciones reñidas, tener un alcalde ligado a una milicia reduce de forma significativa la inseguridad y el crimen, pero perjudica otros bienes públicos, sobre todo la educación. El archivo de réplica incluye 515 elecciones municipales cerradas en diez años electorales (1988-2015), 358 de ellas con alcalde «tratado» en 220 municipios.",
+    "ruptura": "No aplica.",
+    "nivel": "municipal",
+    "evidencia": "estudio",
+    "fuente": "Daly, S. Z., «How Do Violent Politicians Govern? The Case of Paramilitary-Tied Mayors in Colombia», datos de réplica en Harvard Dataverse (doi:10.7910/DVN/K1A9U0).",
+    "url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/K1A9U0",
+    "respaldo_delito": "fallo_citado_en_estudio",
+    "respaldo_nota": "La base original de la autora sale de sentencias de la Corte Suprema; los alcaldes no se nombran aquí.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: archivo de réplica descargado y contado: 515 elecciones, 358 con alcalde tratado en 220 municipios; descripción de Dataverse: 42.000 páginas de sentencias de la Corte Suprema.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "magnicidio-galan-santofimio-escobar-1989",
+    "desde": 1989,
+    "hasta": 2023,
+    "actores": [
+      {
+        "tipo": "partido",
+        "nombre": "Partido Liberal (exsenador Alberto Santofimio Botero, condenado)"
+      },
+      {
+        "tipo": "narcotrafico",
+        "nombre": "Cartel de Medellín (Pablo Escobar)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Eliminar a Luis Carlos Galán, precandidato presidencial, como contendor y obstáculo del narcotráfico (asesinado el 18-ago-1989).",
+    "contraprestacion": "No detallada en la fuente consultada (el fallo atribuye al político haber determinado a Escobar al crimen).",
+    "resultado": "Condena a 24 años como coautor del magnicidio (Corte Suprema, Sala de Casación Penal, 2011, tras una absolución del tribunal en 2008). La Sala inadmitió el recurso de revisión el 17-may-2023 (AP1261-2023, radicado 61070): la condena sigue en firme.",
+    "ruptura": "No aplica (hecho consumado); el proceso por otros partícipes sigue en Justicia y Paz según el comunicado de 2023.",
+    "nivel": "nacional",
+    "evidencia": "fallo",
+    "fuente": "Corte Suprema de Justicia, comunicado del 17-may-2023 sobre AP1261-2023 (radicado 61070). La fecha de 2011 y el fallo de 2008 provienen de prensa, no del comunicado.",
+    "url": "https://cortesuprema.gov.co/corte/index.php/2023/05/17/corte-suprema-de-justicia-mantiene-condena-contra-el-exsenador-alberto-santofimio-por-el-magnicidio-de-luis-carlos-galan-sarmiento/",
+    "respaldo_delito": "fallo",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: comunicado de la Corte Suprema (17-may-2023) 200 leído: condena de 24 años como coautor, revisión inadmitida, AP1261-2023, radicado 61070. Las fechas de 2011 y 2008 no están en el comunicado (la entrada ya lo dice).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "masacre-la-rochela-1989",
+    "desde": 1989,
+    "hasta": 2007,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "«Los Masetos» (grupo paramilitar del Magdalena Medio)"
+      },
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Agentes estatales (cooperación y aquiescencia reconocidas por el Estado)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Estado colombiano"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Impedir que una comisión judicial (15 funcionarios) investigara la desaparición de 19 comerciantes y vínculos de militares con paramilitares.",
+    "contraprestacion": "No descrita; el fallo señala que el Estado armó y entrenó al grupo en desarrollo de una política establecida por ley (Decreto 3398/1965).",
+    "resultado": "El 18-ene-1989 al menos 40 miembros de «Los Masetos», con cooperación y aquiescencia de agentes estatales, retuvieron y masacraron a la comisión judicial: 12 muertos y 3 sobrevivientes. Corte IDH, 11-may-2007: responsabilidad del Estado (reconocida parcialmente por éste).",
+    "ruptura": "Tres meses después el Gobierno suspendió la base legal (Decreto 815 de 1989). Sentencia de interpretación del 28-ene-2008 (Serie C 175).",
+    "nivel": "regional",
+    "evidencia": "fallo",
+    "fuente": "Corte IDH, Caso de la Masacre de La Rochela vs. Colombia, Serie C 163 (11-may-2007), párr. 74 y 85-86; ficha técnica de la Corte IDH.",
+    "url": "https://www.colectivodeabogados.org/wp-content/uploads/2007/06/SentenciaCIDHLaRochelaMay11de2007.pdf",
+    "respaldo_delito": "fallo",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: sentencia (copia 200 PDF) leída: 18-ene-1989, doce fallecidos y tres sobrevivientes de la comisión judicial, párr. 85-86 (Decreto 3398 y Decreto 815); el Estado se allanó a los hechos. Las fechas de supervisión de cumplimiento e interpretación que menciona la entrada no se pudieron verificar (corteidh.or.cr responde 403).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "paz-m19-epl-prt-quintin-lame-1989-1991",
+    "desde": 1989,
+    "hasta": 1991,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobiernos de Virgilio Barco y César Gaviria"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "M-19, EPL, PRT y Movimiento Quintín Lame"
+      },
+      {
+        "tipo": "movimiento",
+        "nombre": "Alianza Democrática M-19 (partido)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Desmovilización y reincorporación política de las guerrillas.",
+    "contraprestacion": "Participación política: la Alianza Democrática M-19 obtuvo el mayor número de escaños de la Asamblea Constituyente de 1991, solo superada por la suma de las facciones liberales (CNMH).",
+    "resultado": "M-19 y EPL se desmovilizaron entre 1989 y 1990; PRT y Quintín Lame en 1991; las conversaciones con el M-19 se reanudaron en enero de 1989.",
+    "ruptura": "Violencia posterior contra desmovilizados y rearme de disidencias; en Urabá los «comandos populares» (exEPL) terminaron alineados con los paramilitares.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "CNMH, ¡Basta Ya! (2013), caps. 1 y 2.",
+    "url": "https://www.centrodememoriahistorica.gov.co/descargas/informes2013/bastaYa/basta-ya-colombia-memorias-de-guerra-y-dignidad-2016.pdf",
+    "respaldo_delito": "no_aplica",
+    "respaldo_nota": "Acuerdos de paz; no se imputa delito.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: CNMH Basta Ya leído (desmovilizaciones, Asamblea Constituyente de 1991); PA-X v10 confirma los acuerdos de 1990-1991 con M-19, EPL, PRT y Quintín Lame.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "acuerdo-politico-m19-1990",
+    "desde": 1990,
+    "hasta": 1990,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno nacional"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partidos políticos con asiento en el Congreso"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "M-19"
+      },
+      {
+        "tipo": "iglesia",
+        "nombre": "Iglesia Católica (tutora moral y espiritual del proceso)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Desmovilización del M-19 y su tránsito a la política legal (Acuerdo político del 9-mar-1990).",
+    "contraprestacion": "Participación electoral y reformas políticas a cambio de dejar las armas; la Iglesia actúa como garante moral.",
+    "resultado": "El M-19 pasó a la política legal como Alianza Democrática M-19 y participó en el acuerdo político que convocó la Constituyente (ver constituyente-acuerdo-politico-1990).",
+    "ruptura": "Sin ruptura documentada en la fuente.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "PA-X (Universidad de Edimburgo), acuerdo n.º 168: Acuerdo político entre el Gobierno nacional, los partidos políticos, el M-19 y la Iglesia Católica, 9-mar-1990.",
+    "url": "https://www.peaceagreements.org/view/168/",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "PA-X n.º 168 leído (peaceagreements.org/view/168): 9-mar-1990, Gobierno, partidos, M-19 e Iglesia Católica como tutora moral y espiritual.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "constituyente-acuerdo-politico-1990",
+    "desde": 1990,
+    "hasta": 1991,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobiernos Barco y Gaviria"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido Liberal"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido Social Conservador"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Movimiento de Salvación Nacional"
+      },
+      {
+        "tipo": "movimiento",
+        "nombre": "Alianza Democrática M-19"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "EPL, PRT y Quintín Lame (en proceso de paz, interesados en la Constituyente)"
+      }
+    ],
+    "tipo_alianza": "legislativa",
+    "objetivo": "Convocar una asamblea constituyente como salida a la crisis de violencias. Voto no oficial de la «séptima papeleta» el 11-mar-1990; voto oficial por una Asamblea Constitucional el 27-may-1990 (88 % de sí según Indepaz); Decreto 1926 del 24-ago-1990 convoca el voto del 9-dic-1990.",
+    "contraprestacion": "Composición, forma de elección y alcance de las reformas pactados por los partidos y el M-19 a cambio de su participación.",
+    "resultado": "La Corte Suprema (sentencia 138 del 9-oct-1990) declaró constitucional el decreto pero inexequible la limitación del temario y el control posterior que traía el acuerdo; la Asamblea quedó soberana y produjo la Constitución de 1991.",
+    "ruptura": "El control político pactado por los partidos se rompió con el fallo; la Asamblea no quedó atada al acuerdo.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "González Posso, C. «Las papeletas y la convocatoria a la Constituyente», Indepaz.",
+    "url": "https://indepaz.org.co/wp-content/uploads/2025/07/Las-papeletas-y-la-convocatoria-a-la-Constituyente-Camilo-Gonzalez-Posso.pdf",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "PDF de Indepaz leído: 88 % del voto del 27-may-1990, decreto 927, decreto 1926 del 24-ago-1990, sentencia 138 del 9-oct-1990 y partes del acuerdo (Gobierno, partidos con asiento en el Congreso, Alianza Democrática M-19). Los nombres Liberal, Social Conservador y Salvación Nacional no aparecen en el texto leído; EPL, Quintín Lame y PRT sí.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "las-tangas-castano-epl-politicos-cordoba-1990",
+    "desde": 1990,
+    "hasta": 1991,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Autodefensas de Fidel Castaño (Córdoba)"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "EPL (desmovilizado en 1991)"
+      },
+      {
+        "tipo": "movimiento",
+        "nombre": "M-19 desmovilizado"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Dirigentes liberales y conservadores de Córdoba"
+      },
+      {
+        "tipo": "gremio",
+        "nombre": "Ganaderos cordobeses"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Facilitar la desmovilización del EPL y su llegada a la política legal en Córdoba; en octubre de 1990 las estructuras de Castaño entregaron las armas como parte del compromiso y a comienzos de 1991 se concertó en la hacienda Las Tangas un movimiento político amplio.",
+    "contraprestacion": "Castaño respaldaba y defendería a los desmovilizados mientras cumplieran lo pactado; a cambio, apoyo político y electoral.",
+    "resultado": "Candidatura de un ganadero cordobés (fallecido en 2011) a la Gobernación de Córdoba en las elecciones de octubre de 1991 (primera elección popular de gobernadores); perdió ante otro candidato. Se quitaron los nombres de las personas porque la fuente es un testimonio y una crónica, no un fallo. Una dirigente condenada lo llama «el primer pacto político» de Córdoba, anterior a Ralito.",
+    "ruptura": "Los pactos se desplazan hacia el proyecto político de las AUC desde 1998.",
+    "nivel": "regional",
+    "evidencia": "estudio",
+    "fuente": "Consultoría para la Comisión de la Verdad (J. D. Restrepo E., 2022), cap. 4, con testimonios (entrevista 142-PR-00002) y crónica periodística; no es hallazgo judicial.",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "sin_fallo_ni_informe_oficial",
+    "respaldo_nota": "Testimonio y crónica, no un fallo ni un informe oficial; no usar como hecho judicial.",
+    "marca": "Regla de delitos: fuente = consultoría de la CEV apoyada en una entrevista y una crónica periodística; sin fallo ni informe oficial sobre un delito. Se conserva solo como antecedente de un acuerdo de desmovilización.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: consultoría de la CEV leída (hacienda Las Tangas, comienzos de 1991; entrega de armas en octubre de 1990; elecciones de octubre de 1991). Se apoya en una entrevista a una exsenadora condenada y en una crónica; se quitaron los nombres de las personas.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "las-tangas-cordoba-1991"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "las-tangas-cordoba-1991",
+        "origen": "F12B",
+        "evidencia": "estudio",
+        "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 4, a partir de entrevistas y de una crónica periodística).",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 1990,
+        "hasta": 1991
+      }
+    ]
+  },
+  {
+    "id": "extraditables-constituyente-1991",
+    "desde": 1991,
+    "hasta": 1992,
+    "actores": [
+      {
+        "tipo": "narcotrafico",
+        "nombre": "Cartel de Medellín (Pablo Escobar, «Los Extraditables»)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Gaviria (política de sometimiento a la justicia)"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Asamblea Nacional Constituyente de 1991"
+      }
+    ],
+    "tipo_alianza": "legislativa",
+    "objetivo": "Que la Constitución de 1991 prohibiera la extradición de colombianos.",
+    "contraprestacion": "Intimidación sistemática a delegados: lo afirman Acemoglu, Robinson y Santos en su nota 44, sin citar fallo ni informe oficial, así que no se codifica como hecho judicial. El CNMH documenta que los carteles declararon la guerra al Estado para combatir la extradición y que su prohibición constitucional abrió el camino al sometimiento de Escobar; entrega de Escobar al día siguiente de que la prohibición quedó en el texto.",
+    "resultado": "Prohibición constitucional de la extradición; luego reformada para permitirla. Entrega de Escobar en 1991 y fuga de La Catedral el 21-jul-1992.",
+    "ruptura": "Fuga y persecución del Estado y de «Los Pepes»; Escobar muere el 2-dic-1993.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "Acemoglu, Robinson y Santos (2013), JEEA 11(S1), nota 44; CNMH, ¡Basta Ya! (2013), cap. 1.",
+    "url": "https://economics.mit.edu/sites/default/files/publications/The%20Monopoly%20of%20Violence-Evidence%20from%20Colombia.pdf",
+    "respaldo_delito": "informe_oficial_parcial",
+    "respaldo_nota": "El CNMH respalda el contexto; la intimidación sistemática a los delegados solo la afirma una nota de un estudio académico.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: Acemoglu, Robinson y Santos, nota 44, leída (intimidación a delegados por Escobar; la entrega al día siguiente de la prohibición) y CNMH Basta Ya (guerra de los carteles contra la extradición; la prohibición abrió el camino al sometimiento).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "red-inteligencia-armada-barrancabermeja-orden-200-05-1991",
+    "desde": 1991,
+    "hasta": 1995,
+    "actores": [
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Armada Nacional (red de inteligencia de Barrancabermeja)"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Civiles y grupos paramilitares incorporados a la red"
+      },
+      {
+        "tipo": "externo",
+        "nombre": "Asesoría del Departamento de Defensa y la CIA de EE. UU. en la reorganización de la inteligencia (según HRW)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Reorganizar la inteligencia militar con la Orden 200-05/91 (1991), que según Human Rights Watch institucionalizó el papel de civiles paramilitares en la red, con un modelo tomado de la experiencia del Magdalena Medio.",
+    "contraprestacion": "Información, cobertura y armas; la ayuda militar de EE. UU. (24 unidades del Ejército recibieron armamento supuestamente antinarcóticos) podía desviarse.",
+    "resultado": "Según HRW, una investigación de la Oficina de Investigaciones Especiales de la Procuraduría, apoyada sobre todo en testigos, vinculó la red de la Armada con 57 asesinatos en Barrancabermeja y alrededores (entre las primeras víctimas, una de 1992); en 1995 casi la mitad de los actos de violencia política con autor identificado se atribuyeron a paramilitares (HRW). Es lectura de una ONG, no un fallo.",
+    "ruptura": "HRW afirma que los oficiales implicados fueron ascendidos o condecorados y que la justicia militar encubrió sus casos.",
+    "nivel": "regional",
+    "evidencia": "estudio",
+    "fuente": "Human Rights Watch, «Colombia's Killer Networks: The Military-Paramilitary Partnership and the United States» (1996). Los 57 asesinatos están en killer3.htm (https://www.hrw.org/legacy/reports/1996/killer3.htm).",
+    "url": "https://www.hrw.org/legacy/reports/1996/killer1.htm",
+    "respaldo_delito": "sin_fallo_ni_informe_oficial",
+    "respaldo_nota": "Informe de una ONG que cita una investigación de la Procuraduría; no hay fallo; no usar como hecho judicial.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: HRW killer1 (Orden 200-05/91, 24 unidades del Ejército con armamento de EE. UU., asesoría del Departamento de Defensa y la CIA) y killer3 (57 asesinatos, investigación de la Procuraduría) leídos; corregida la atribución de los 57 asesinatos.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "fedegan-fondo-nacional-ganado-1993",
+    "desde": 1993,
+    "hasta": null,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Ministerio de Agricultura"
+      },
+      {
+        "tipo": "gremio",
+        "nombre": "Federación Colombiana de Ganaderos (Fedegán)"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Congreso (Ley 89 de 1993)"
+      }
+    ],
+    "tipo_alianza": "economica_politica",
+    "objetivo": "Crear la cuota de fomento ganadero y lechero y el Fondo Nacional del Ganado y entregar su administración y recaudo final a un gremio.",
+    "contraprestacion": "Contrato administrativo de no menos de 10 años con Fedegán; el presidente de Fedegán integra la junta directiva del Fondo.",
+    "resultado": "Ley 89 de 1993 (10-dic-1993); parafiscalidad gremial vigente.",
+    "ruptura": "Sin ruptura documentada en la fuente.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "Ley 89 de 1993, Secretaría del Senado (arts. 3, 5 y 7).",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0089_1993.html",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Ley 89 de 1993 leída (10-dic-1993). Corregido: el contrato de «no inferior a diez años» con Fedegán es el art. 7 (no el 3); el presidente de Fedegán en la junta del Fondo es el art. 5.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "los-pepes-1993-1994",
+    "desde": 1993,
+    "hasta": 1994,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Hermanos Fidel, Vicente y Carlos Castaño (autodefensas de Córdoba y Urabá)"
+      },
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Sectores del Estado que perseguían a Escobar"
+      },
+      {
+        "tipo": "narcotrafico",
+        "nombre": "Enemigos de Pablo Escobar («Perseguidos por Pablo Escobar»)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Derrotar a Pablo Escobar y, luego, a las guerrillas.",
+    "contraprestacion": "No detallada: el CNMH solo señala que el grupo combinó fuerzas legales e ilegales y que los Castaño salieron fortalecidos.",
+    "resultado": "El grupo «combinó fuerzas legales e ilegales»; la caída de Escobar (2-dic-1993) dejó a los Castaño como líderes del paramilitarismo (CNMH).",
+    "ruptura": "Muerte de Fidel Castaño en 1994 y reorganización bajo Carlos y Vicente (ACCU, luego AUC 1997).",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "CNMH, ¡Basta Ya! (2013), cap. 1.",
+    "url": "https://www.centrodememoriahistorica.gov.co/descargas/informes2013/bastaYa/basta-ya-colombia-memorias-de-guerra-y-dignidad-2016.pdf",
+    "respaldo_delito": "informe_oficial",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: CNMH Basta Ya leído («combinó fuerzas legales e ilegales»; fuga de La Catedral el 21-jul-1992).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "asesinato-senador-cepeda-vargas-1994",
+    "desde": 1994,
+    "hasta": 2010,
+    "actores": [
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Miembros del Ejército"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Uno o varios grupos paramilitares"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Eliminar a un senador de la UP y del Partido Comunista (asesinado el 9-ago-1994).",
+    "contraprestacion": "No descrita.",
+    "resultado": "Corte IDH (26-may-2010, Serie C 213): en la planeación y ejecución participaron miembros del Ejército y de grupos paramilitares; responsabilidad agravada del Estado.",
+    "ruptura": "Sentencia y supervisión (resoluciones de 2011 y 2020).",
+    "nivel": "nacional",
+    "evidencia": "fallo",
+    "fuente": "Corte IDH, Caso Manuel Cepeda Vargas vs. Colombia, Serie C 213 (26-may-2010), párr. 114-115 (ficha técnica de la Corte IDH).",
+    "url": "https://biblioteca.corteidh.or.cr/tablas/fichas/manuelcepeda.pdf",
+    "respaldo_delito": "fallo",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: ficha técnica de la Corte IDH (200 PDF) leída: 9-ago-1994; párr. 114-115 (participación de miembros del Ejército y de paramilitares; responsabilidad agravada). Las fechas de supervisión de cumplimiento e interpretación que menciona la entrada no se pudieron verificar (corteidh.or.cr responde 403).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "convivir-1994-1997",
+    "desde": 1994,
+    "hasta": 1997,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno nacional (Decreto 356/1994; Superintendencia de Vigilancia)"
+      },
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Ejército y Policía (coordinación y armamento)"
+      },
+      {
+        "tipo": "gremio",
+        "nombre": "Ganaderos, empresarios y líderes políticos que impulsaron las Convivir"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Paramilitares que operaron a través de algunas Convivir"
+      },
+      {
+        "tipo": "empresa",
+        "nombre": "Empresas y propietarios rurales usuarios de vigilancia y seguridad privada"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Servicios de vigilancia y seguridad privada comunitaria como esquema legal de autodefensa y apoyo a la contrainsurgencia.",
+    "contraprestacion": "Cobertura legal y armas (incluidas armas de uso restringido autorizadas por el parágrafo del art. 39) a cambio de apoyo a la fuerza pública.",
+    "resultado": "414 Convivir en marzo de 1997 (CNMH). La Corte Constitucional (C-572/97, 7-nov-1997) declaró inexequible el parágrafo del art. 39 del Decreto 356 y ordenó devolver al Comando General de las Fuerzas Militares las armas de uso restringido en seis días hábiles.",
+    "ruptura": "Sentencia C-572/97; la Resolución 368 de 1995 fue revocada por la Resolución 7164 del 22-oct-1997. Corte IDH (Ituango, 2006) describe Convivir como grupos con connivencia del Ejército en Ituango.",
+    "nivel": "nacional",
+    "evidencia": "fallo",
+    "fuente": "Corte Constitucional, Sentencia C-572 de 1997 (7-nov-1997); CNMH, ¡Basta Ya! (2013), cap. 1.",
+    "url": "https://www.corteconstitucional.gov.co/relatoria/1997/C-572-97.htm",
+    "respaldo_delito": "fallo",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: sentencia C-572/97 (200) leída: 7-nov-1997, parágrafo del art. 39 inexequible, armas devueltas en seis días hábiles; CNMH: 414 Convivir en marzo de 1997; la Corte IDH (Ituango) describe la connivencia.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "convivir-1994-1997",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Corte Constitucional, Sentencia C-572 de 1997; CNMH (2018), pp. 48-49.",
+        "url": "https://www.corteconstitucional.gov.co/relatoria/1997/C-572-97.htm",
+        "desde": 1994,
+        "hasta": 1997
+      }
+    ]
+  },
+  {
+    "id": "pacto-social-productividad-1994",
+    "desde": 1994,
+    "hasta": 1995,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Samper (Comisión del Pacto Social)"
+      },
+      {
+        "tipo": "gremio",
+        "nombre": "Empresarios"
+      },
+      {
+        "tipo": "sindicato",
+        "nombre": "Trabajadores"
+      }
+    ],
+    "tipo_alianza": "economica_politica",
+    "objetivo": "Concertar objetivos, contenidos y metas de un pacto tripartito sobre productividad, precios y salarios (Decreto 2380 del 25-oct-1994).",
+    "contraprestacion": "Moderación de salarios y precios a cambio de participación en política económica.",
+    "resultado": "Se atribuye al Decreto 2847 del 22-dic-1994 la creación de una comisión de seguimiento y evaluación (dato no verificado: la página citada solo trae el Decreto 2380). Un documento de la Presidencia recoge el pacto de 1996, firmado en dic-1995, y evaluaciones tripartitas del acuerdo de 1995; el texto firmado de 1994 no se pudo verificar.",
+    "ruptura": "Pendiente de verificar; los pactos posteriores se integraron a la Comisión Permanente de Concertación (Ley 278 de 1996).",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "Decreto 2380 de 1994 (Presidencia) y documento «Pacto social de productividad, precios y salarios», Rama Judicial (SIDN).",
+    "url": "https://www.dmsjuridica.com/buscador_20179478954/legislacion/decretos/?p=24262",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Decreto 2380 del 25-oct-1994 leído (crea la Comisión del Pacto Social de Productividad, Precios y Salarios). El Decreto 2847 de 1994 y el texto firmado del pacto no están en la página citada.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "proceso-8000-cartel-cali-campana-samper-1994",
+    "desde": 1994,
+    "hasta": 1996,
+    "actores": [
+      {
+        "tipo": "narcotrafico",
+        "nombre": "Cartel de Cali (hermanos Rodríguez Orejuela)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Campaña presidencial de Ernesto Samper (Partido Liberal)"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Cámara de Representantes (decisión sobre el Presidente)"
+      }
+    ],
+    "tipo_alianza": "electoral",
+    "objetivo": "Financiar la campaña presidencial de 1994 para ganar influencia en el Gobierno.",
+    "contraprestacion": "Aportes a la campaña: el tesorero recibió unos $5.000 millones de los hermanos Rodríguez Orejuela y los transfirió a la campaña (sentencia de la justicia regional, según El Tiempo).",
+    "resultado": "Condenas por enriquecimiento ilícito en la justicia regional: tesorero de la campaña, 64 meses (jul-1996, sentencia anticipada); exministro de Defensa, 63 meses (5-oct-1996). La Cámara precluyó la investigación contra el Presidente el 12-jun-1996 por 111 votos contra 43 (nota de El Tiempo del 13-jun-1996).",
+    "ruptura": "Capturas de los jefes del cartel en 1995; crisis de legitimidad y de gobernabilidad del gobierno Samper, que le impidió intentar una negociación con los grupos armados (CNMH).",
+    "nivel": "nacional",
+    "evidencia": "fallo",
+    "fuente": "El Tiempo (archivo): 12-jul-1996 (condena de Santiago Medina), 5-oct-1996 (condena de Fernando Botero), 13-jun-1996 (votación de la Cámara); Comisión de la Verdad, «Proceso 8000».",
+    "url": "https://www.eltiempo.com/archivo/documento/mam-436569",
+    "respaldo_delito": "fallo_citado_en_prensa",
+    "respaldo_nota": "Condenas de la justicia regional conocidas por prensa de la época; sin la sentencia.",
+    "marca": "Regla de delitos: solo hay prensa (Semana, 1997) y la atribución «según la Fiscalía»; falta fallo judicial o informe oficial con el estado del proceso. No alimentar el motor con esta arista como delito hasta anexar esa fuente.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: las tres notas de El Tiempo (200) leídas: 12-jul-1996 (64 meses al tesorero), 5-oct-1996 (63 meses al exministro, acuerdo con la Fiscalía avalado por un juez regional) y 13-jun-1996 (Cámara precluye por 111 votos contra 43); la sentencia original no se consultó.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "proceso-8000-1994-1996"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "proceso-8000-1994-1996",
+        "origen": "F12B",
+        "evidencia": "prensa_verificada",
+        "fuente": "Semana, «El proceso 8.000», 23-jun-1997; El Colombiano, «El país no absolvió a Samper».",
+        "url": "https://www.semana.com/especiales/articulo/el-proceso-8000/32798/",
+        "desde": 1994,
+        "hasta": 1996
+      }
+    ],
+    "nota_union": "F12B · proceso-8000-1994-1996 daba evidencia «prensa_verificada»; se conserva «fallo» de F12A, cuya verificación revisó el respaldo del hecho."
+  },
+  {
+    "id": "voto-en-zonas-paramilitares-elecciones-1994-2006",
+    "desde": 1994,
+    "hasta": 2006,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC (presencia territorial en municipios)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Terceros partidos y listas con votos concentrados en zonas paramilitares"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Candidatos presidenciales cercanos a las preferencias de los paramilitares (voto de 2002 y 2006)"
+      }
+    ],
+    "tipo_alianza": "electoral",
+    "objetivo": "Influir en elecciones al Senado, la Cámara y la Presidencia con presión armada.",
+    "contraprestacion": "Persistencia de los paramilitares donde entregaban votos al candidato ejecutivo (modelo teórico del artículo).",
+    "resultado": "Panel de municipios 1991-2006: el efecto de la presencia paramilitar sobre la votación de terceros partidos en el Senado crece tras 2002 (Tabla 3, col. 1: 10,04 en 1994, 12,54 en 1998, 42,22 en 2002 y 38,66 en 2006, puntos porcentuales, según lectura de la tabla; verificar contra el PDF). La Tabla 6 muestra persistencia paramilitar donde la votación de Uribe fue más alta.",
+    "ruptura": "Desmovilización de las AUC y condenas de la parapolítica.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "Acemoglu, D., Robinson, J. A. y Santos, R. J. (2013), «The Monopoly of Violence: Evidence from Colombia», JEEA 11(S1): 5-44, Tablas 3 y 6.",
+    "url": "https://economics.mit.edu/sites/default/files/publications/The%20Monopoly%20of%20Violence-Evidence%20from%20Colombia.pdf",
+    "respaldo_delito": "no_aplica",
+    "respaldo_nota": "Resultado estadístico agregado por municipio; no imputa delito a personas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: Tabla 3, columna (1), leída y reproducida con los datos de réplica (10,04; 12,54; 42,22; 38,66 puntos porcentuales por ataque por 1.000 habitantes); Tabla 6 leída. Corregida la unidad.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "uraba-brigada-xvii-paramilitares-comandos-populares-1995",
+    "desde": 1995,
+    "hasta": 1998,
+    "actores": [
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Brigada XVII del Ejército (Urabá)"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "ACCU/AUC de Urabá y Córdoba"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "Comandos populares (desmovilizados del EPL)"
+      },
+      {
+        "tipo": "empresa",
+        "nombre": "Sector bananero y ganadero del eje de Urabá"
+      }
+    ],
+    "tipo_alianza": "territorial",
+    "objetivo": "Controlar el eje bananero de Urabá frente a las FARC; el CNMH lo llama «modelo paramilitar de alianza ilegal, captura del poder político local y control del territorio», luego exportado al resto del país.",
+    "contraprestacion": "Según la sentencia de Justicia y Paz contra un jefe paramilitar de Urabá: miembros de la brigada suministraron información, «capacitaban a los civiles que se asociaban a las Convivir» y aprobaban «la entrega de material bélico».",
+    "resultado": "De 1994 a 1998 los paramilitares se impusieron en Urabá (52 masacres en la región, 32 en el eje bananero, según el CNMH); alineamiento de los comandos populares con los paramilitares.",
+    "ruptura": "Proceso penal contra el comandante de la brigada (general retirado Rito Alejo del Río) y su imputación por genocidio en el caso 06 de la JEP el 9-dic-2025 (no hay sentencia de la JEP).",
+    "nivel": "regional",
+    "evidencia": "informe_oficial",
+    "fuente": "CNMH, ¡Basta Ya! (2013), cap. 1 (cita la sentencia de Justicia y Paz contra Ever Veloza y el proceso penal contra el general); JEP, Macrocaso 06.",
+    "url": "https://www.centrodememoriahistorica.gov.co/descargas/informes2013/bastaYa/basta-ya-colombia-memorias-de-guerra-y-dignidad-2016.pdf",
+    "respaldo_delito": "informe_oficial",
+    "respaldo_nota": "El CNMH cita la sentencia de Justicia y Paz; la imputación de la JEP no es sentencia.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: CNMH Basta Ya leído: Brigada XVII («capacitaban a los civiles que se asociaban a las Convivir»), 52 masacres en Urabá de las que 32 en el eje bananero; JEP caso 06: imputación del 9-dic-2025 (sin sentencia).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "comision-permanente-concertacion-1996",
+    "desde": 1996,
+    "hasta": null,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno nacional"
+      },
+      {
+        "tipo": "gremio",
+        "nombre": "Representantes de los empleadores"
+      },
+      {
+        "tipo": "sindicato",
+        "nombre": "Representantes de los trabajadores"
+      }
+    ],
+    "tipo_alianza": "economica_politica",
+    "objetivo": "Instancia tripartita del art. 56 de la Constitución para concertar políticas salariales y laborales y fijar el salario mínimo.",
+    "contraprestacion": "Participación de gremios y centrales en política laboral a cambio de legitimidad de las decisiones.",
+    "resultado": "Creada por la Ley 278 de 1996 (30-abr-1996); vigente.",
+    "ruptura": "Cuando no hay acuerdo el Gobierno fija el salario por decreto (mecanismo previsto en la ley; la frecuencia no se midió aquí).",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "Ley 278 de 1996, Secretaría del Senado.",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0278_1996.html",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Ley 278 de 1996 leída (30-abr-1996; Diario Oficial n.º 42.783 del 10-may-1996).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "masacres-ituango-la-granja-el-aro-1996-1997",
+    "desde": 1996,
+    "hasta": 2006,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC (autodefensas de Córdoba y Urabá)"
+      },
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Ejército y Policía apostados en Ituango"
+      },
+      {
+        "tipo": "gremio",
+        "nombre": "Ganaderos y líderes políticos que impulsaron las Convivir en Ituango"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Control territorial de Ituango (Antioquia) frente a la guerrilla; terror sobre civiles.",
+    "contraprestacion": "Acción u omisión de la fuerza pública; las Convivir como cobertura legal (según el contexto recogido en la sentencia).",
+    "resultado": "Incursiones en La Granja (11-jun-1996) y El Aro (22-26-oct-1997). El Estado reconoció que agentes estatales participaron en algunas acciones; la Corte IDH (1-jul-2006, Serie C 148) declaró su responsabilidad.",
+    "ruptura": "Sentencia y supervisión de cumplimiento (2009, 2013, 2022, 2023).",
+    "nivel": "municipal",
+    "evidencia": "fallo",
+    "fuente": "Corte IDH, Caso de las Masacres de Ituango vs. Colombia, Serie C 148 (1-jul-2006).",
+    "url": "https://www.colectivodeabogados.org/wp-content/uploads/2006/08/SENTENCIA_ITUANGO.pdf",
+    "respaldo_delito": "fallo",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: sentencia Ituango (copia 200 PDF) leída: La Granja (11-jun-1996) y El Aro (22 al 26-oct-1997); allanamiento parcial del Estado. Las fechas de supervisión de cumplimiento e interpretación que menciona la entrada no se pudieron verificar (corteidh.or.cr responde 403).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "television-privada-ley-335-1996",
+    "desde": 1996,
+    "hasta": 1998,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Comisión Nacional de Televisión y Gobierno"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Congreso (Ley 335 de 1996)"
+      },
+      {
+        "tipo": "empresa",
+        "nombre": "Grupos económicos concesionarios de los canales privados nacionales"
+      },
+      {
+        "tipo": "medio",
+        "nombre": "Caracol Televisión y RCN Televisión"
+      }
+    ],
+    "tipo_alianza": "mediatica",
+    "objetivo": "Crear la televisión privada con concesiones nacionales adjudicadas por la Comisión Nacional de Televisión (Ley 335 del 20-dic-1996).",
+    "contraprestacion": "Concesiones por plazos fijos a cambio de pago al Estado; el art. 13 (que modifica el art. 56 de la Ley 182 de 1995) impidió que una misma entidad tuviera dos concesiones.",
+    "resultado": "Dos canales privados concentraron la audiencia y la pauta (el Media Ownership Monitor 2017 mide los dos mayores canales en más de dos tercios del alcance y 78 % de los ingresos publicitarios de TV). La Corte Constitucional revisó la ley en la C-350 de 1997.",
+    "ruptura": "Sin ruptura; en 2015 hubo litigio sobre la valoración de la prórroga de las concesiones.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "Ley 335 de 1996 (Función Pública) y Sentencia C-350 de 1997 de la Corte Constitucional; RSF, Media Ownership Monitor Colombia 2017.",
+    "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=7155",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Ley 335 de 1996 leída (expedida el 20-dic-1996). Corregido: la regla de «una sola concesión» está en el art. 13 (que modifica el art. 56 de la Ley 182 de 1995), no en el 14. MOM/RSF 2017 leído (dos mayores canales: más de dos tercios del alcance y 78 % de la pauta de TV). La mención de un «expediente judicial de 2015» no tiene fuente leída y se quitó del actor.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "chiquita-banadex-auc-uraba-santa-marta-1997",
+    "desde": 1997,
+    "hasta": 2004,
+    "actores": [
+      {
+        "tipo": "empresa",
+        "nombre": "Chiquita Brands International (filial colombiana Banadex)"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC (Urabá y Santa Marta)"
+      }
+    ],
+    "tipo_alianza": "economica_politica",
+    "objetivo": "Pagos regulares a las AUC en las dos regiones donde Chiquita tenía operaciones bananeras.",
+    "contraprestacion": "Más de 100 pagos que suman más de USD 1,7 millones, casi mensuales, desde una reunión de 1997 entre el jefe de las AUC y un alto directivo de Banadex en la que se insinuó daño físico si no se pagaba. Se registraron como pagos de «seguridad» pero la empresa nunca recibió servicios de seguridad reales. Banadex fue en 2003 la operación más rentable de la empresa.",
+    "resultado": "Declaración de culpabilidad ante el Tribunal Federal de Distrito de Columbia (19-mar-2007) por transacciones con un terrorista global designado: multa de USD 25 millones, programa de cumplimiento y cinco años de libertad vigilada. Los pagos continuaron hasta el 4-feb-2004; la empresa se autodenunció en abril de 2003.",
+    "ruptura": "La asesoría jurídica externa advirtió desde el 21-feb-2003 que debía parar los pagos; autodenuncia voluntaria en abril de 2003; fin de los pagos el 4-feb-2004. Tras la designación de las AUC como organización terrorista (10-sep-2001) hubo 50 pagos por más de USD 825.000.",
+    "nivel": "regional",
+    "evidencia": "fallo",
+    "fuente": "Departamento de Justicia de EE. UU., comunicado del 19-mar-2007 (acuerdo de culpabilidad de Chiquita).",
+    "url": "https://www.justice.gov/archive/opa/pr/2007/March/07_nsd_161.html",
+    "respaldo_delito": "fallo",
+    "respaldo_nota": "Acuerdo de culpabilidad de la empresa ante un tribunal federal; no se imputa a personas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: comunicado del DOJ (19-mar-2007, 200) leído: acuerdo de culpabilidad, multa de 25 millones de dólares, más de 100 pagos por más de 1,7 millones, 50 pagos por más de 825.000 desde el 10-sep-2001 hasta el 4-feb-2004, autodenuncia de abril de 2003.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "chiquita-auc-1997-2004"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "chiquita-auc-1997-2004",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "U.S. Department of Justice, comunicado n.º 07-161 del 19-mar-2007 y acuerdo de culpabilidad; U.S. District Court, D.D.C.",
+        "url": "https://www.justice.gov/archive/opa/pr/2007/March/07_nsd_161.html",
+        "desde": 1997,
+        "hasta": 2004
+      }
+    ]
+  },
+  {
+    "id": "masacre-mapiripan-1997",
+    "desde": 1997,
+    "hasta": 2005,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC (unos 100 hombres desde Urabá)"
+      },
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Brigada VII, Brigada Móvil II y Batallón Joaquín París (Ejército)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Estado colombiano (reconoció responsabilidad)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Control del Meta y el Guaviare frente a las FARC: asesinar y desaparecer civiles señalados de colaborar con ellas.",
+    "contraprestacion": "Transporte y paso de los paramilitares por zonas bajo control militar (aeropuerto de San José del Guaviare); inactividad deliberada de las tropas durante la masacre.",
+    "resultado": "Entre el 15 y el 20-jul-1997 fueron asesinados unos 49 civiles (cifra de la demanda de la CIDH). La Corte IDH (15-sep-2005, Serie C 134) halló colaboración de miembros de las fuerzas armadas con los paramilitares (acciones y omisiones que permitieron la masacre y encubrieron los hechos: párr. 120-121).",
+    "ruptura": "Sentencia y supervisión (2008, 2012); procesos penales contra oficiales.",
+    "nivel": "municipal",
+    "evidencia": "fallo",
+    "fuente": "Corte IDH, Caso de la Masacre de Mapiripán vs. Colombia, Serie C 134 (15-sep-2005).",
+    "url": "https://derechos.org/nizkor/colombia/doc/mapiripan3.html",
+    "respaldo_delito": "fallo",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: sentencia Mapiripán (copia Nizkor 200) leída: 15 al 20-jul-1997, al menos 49 civiles, párr. 120-121 (colaboración de las fuerzas armadas con los paramilitares). Las fechas de supervisión de cumplimiento e interpretación que menciona la entrada no se pudieron verificar (corteidh.or.cr responde 403).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "parapolitica-88-sentencias-aforados-2006-2022",
+    "desde": 1998,
+    "hasta": 2022,
+    "actores": [
+      {
+        "tipo": "congreso",
+        "nombre": "35 senadores y 37 representantes a la Cámara condenados"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "16 gobernadores condenados (18 de los 32 departamentos)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "12 partidos y movimientos (Conservador, Liberal, Cambio Radical, Colombia Democrática, Convergencia Popular Cívica, Partido de la U, MIO, MIP, MRAS, Alas-Equipo Colombia, Convergencia Ciudadana, Movimiento Político por la Seguridad Social)"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "16 estructuras de las AUC (Bloques Norte, Central Bolívar, Élmer Cárdenas, Héroes de Montes de María, Catatumbo, Tolima, Calima, Córdoba, Metro y otros)"
+      },
+      {
+        "tipo": "movimiento",
+        "nombre": "Juntas de acción comunal y líderes comunitarios"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Apropiarse de la representación política y del Estado local, regional y nacional para consolidar el paramilitarismo y acceder a recursos públicos.",
+    "contraprestacion": "Votos y control territorial a cambio de contratación, cargos y cogobierno (en Córdoba, un 10 % de la contratación); según los jefes paramilitares, el 35 % del Congreso fue elegido en sus zonas (declaración de Mancuso y Vicente Castaño, agosto de 2005: afirmación, no hallazgo judicial).",
+    "resultado": "88 sentencias condenatorias de 2006 a 2022 contra aforados por la Corte Suprema (CEV). Otros recuentos de prensa difieren por fecha de corte y por incluir o no a gobernadores y exparlamentarios; se usa la cifra de la CEV.",
+    "ruptura": "Capturas y condenas desde 2006; las preclusiones y la renuncia al fuero pasaron casos a la justicia ordinaria o a la JEP (admitidos y excluidos).",
+    "nivel": "nacional",
+    "evidencia": "fallo",
+    "fuente": "Consultoría para la Comisión de la Verdad (2022), cap. 2 («El fenómeno en datos»): 88 sentencias condenatorias de 2006 a 2022; fuente primaria: Corte Suprema de Justicia y Fiscalía General.",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "fallo_citado_en_consultoria_cev",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: consultoría de la CEV leída: 88 sentencias (35 + 37 + 16), 2006-2022, 18 departamentos, 12 partidos; el 35 % del Congreso es una afirmación de Mancuso y V. Castaño (agosto de 2005), no un hallazgo judicial.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "estrategia-auc-penetrar-poderes-publicos-1998",
+      "parapolitica-agregado-1998-2006"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "estrategia-auc-penetrar-poderes-publicos-1998",
+        "origen": "F12A",
+        "evidencia": "fallo",
+        "fuente": "Corte Suprema, Sala de Casación Penal, Auto del 23-nov-2016 (proceso 26625), p. 6, y sentencia contra Álvaro García Romero (23-feb-2015), p. 100, citados en la consultoría de la CEV (2022), caps. 2 y 4.",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 1998,
+        "hasta": 2006
+      },
+      {
+        "id": "parapolitica-agregado-1998-2006",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 4, «Pactos diversos»; fuentes primarias: sentencias de la Corte Suprema, Justicia y Paz y Fiscalía). Fuente primaria citada: Corte Suprema, Sala de Casación Penal, Auto del 23-nov-2016 (AP8040-2016, proceso 26625).",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 1998,
+        "hasta": 2006
+      }
+    ]
+  },
+  {
+    "id": "zona-de-distension-caguan-farc-pastrana-1998",
+    "desde": 1998,
+    "hasta": 2002,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Pastrana"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "FARC-EP"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Negociación de paz en una zona desmilitarizada de San Vicente del Caguán (zona de distensión/despeje).",
+    "contraprestacion": "Retiro de la fuerza pública de la zona; a cambio, diálogos con la guerrilla.",
+    "resultado": "Según el CNMH, durante el proceso las FARC siguieron ampliando su control territorial (en 2000 buscaron neutralizar el «cerrojo» que los paramilitares construían alrededor de la zona) y su voluntad de paz fue ambigua.",
+    "ruptura": "Ruptura tras el secuestro del senador liberal Jorge Géchem el 20-feb-2002 (CNMH).",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "CNMH, ¡Basta Ya! (2013), cap. 1 (las fechas exactas de instalación de la zona no se verificaron en esta fuente).",
+    "url": "https://www.centrodememoriahistorica.gov.co/descargas/informes2013/bastaYa/basta-ya-colombia-memorias-de-guerra-y-dignidad-2016.pdf",
+    "respaldo_delito": "no_aplica",
+    "respaldo_nota": "Proceso de paz; no se imputa delito.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: CNMH Basta Ya leído: secuestro del senador Gechem el 20-feb-2002 y «cerrojo» paramilitar alrededor de la zona.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "caguan-farc-pastrana-1998-2002"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "caguan-farc-pastrana-1998-2002",
+        "origen": "F12B",
+        "evidencia": "estudio",
+        "fuente": "PA-X, acuerdo n.º 162: Comunicado Pastrana-Marulanda (Acuerdo de Caquetania), 2-may-1999; Ley 418 de 1997.",
+        "url": "https://www.peaceagreements.org/view/162/",
+        "desde": 1998,
+        "hasta": 2002
+      }
+    ],
+    "nota_union": "F12B · caguan-farc-pastrana-1998-2002 daba evidencia «estudio»; se conserva «informe_oficial» de F12A, cuya verificación revisó el respaldo del hecho."
+  },
+  {
+    "id": "jep-caso-08-fuerza-publica-paramilitares-terceros-civiles",
+    "desde": 1999,
+    "hasta": null,
+    "actores": [
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Ejército y Policía (2.812 comparecientes)"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Grupos paramilitares (56.502 víctimas atribuidas)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Otros agentes del Estado (5 comparecientes; 280 víctimas atribuidas)"
+      },
+      {
+        "tipo": "empresa",
+        "nombre": "Terceros civiles (23 comparecientes)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Patrones criminales con motivación contrainsurgente, favorecimiento de intereses económicos particulares y control de la función pública en los territorios (Gran Magdalena, Montes de María, Ariari-Guayabero-Guaviare-Caguán-Florencia, Antioquia y Magdalena Medio).",
+    "contraprestacion": "Asociación de la fuerza pública con paramilitares y terceros civiles; detalle por subcaso.",
+    "resultado": "Universo provisional: 15.710 víctimas atribuidas a miembros de la fuerza pública, 56.502 a paramilitares y 280 a otros agentes; 2.840 presuntos responsables sometidos (2.812 de la fuerza pública, 5 otros agentes del Estado y 23 terceros civiles). El 10-nov-2026 la JEP imputó crímenes de guerra y de lesa humanidad a once comparecientes (nueve de la Armada Nacional y dos de la Policía Nacional) por 32 masacres en Montes de María entre 1999 y 2001. Imputación, no sentencia.",
+    "ruptura": "Caso abierto (anunciado el 30-ago-2022); en trámite.",
+    "nivel": "regional",
+    "evidencia": "informe_oficial",
+    "fuente": "JEP, Macrocaso 08 (página oficial consultada en dic-2026); «desde» corresponde al periodo de las masacres imputadas, no al inicio del patrón.",
+    "url": "https://www.jep.gov.co/Macrocasos/caso08.html",
+    "respaldo_delito": "informe_oficial",
+    "respaldo_nota": "Imputaciones de la JEP, no sentencias.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: página de la JEP leída: 15.710, 56.502 y 280 víctimas; 2.840 sometidos (2.812 + 5 + 23); imputación del 10-nov-2026 a nueve de la Armada y dos de la Policía por 32 masacres de Montes de María (1999-2001); caso abierto el 30-ago-2022. Corregido «Ejército» por «Armada Nacional».",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "pda-unidad-izquierda-2005",
+    "desde": 1999,
+    "hasta": 2025,
+    "actores": [
+      {
+        "tipo": "partido",
+        "nombre": "Polo Democrático Independiente"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Alternativa Democrática (MOIR, Partido Comunista, Opción Siete, Unidad Democrática)"
+      },
+      {
+        "tipo": "sindicato",
+        "nombre": "Central Unitaria de Trabajadores (eje de la unidad desde 1999)"
+      }
+    ],
+    "tipo_alianza": "electoral",
+    "objetivo": "Unificar a la izquierda legal: la unidad empezó a insinuarse en 1999 alrededor de la CUT; entre 2003 y 2005 hubo dos coaliciones (PDI y AD) que se fusionaron a fines de 2005 en el Polo Democrático Alternativo.",
+    "contraprestacion": "Una sola lista y candidatura a cambio de reparto interno entre corrientes.",
+    "resultado": "En 2006 su candidato presidencial «pulverizó el techo de la izquierda» y quedó en segundo lugar (Basset, 2008); en 2026 el PDA se fusionó en el Pacto Histórico (ver alianza-por-la-vida-pacto-historico-2026).",
+    "ruptura": "Tensiones internas por las aspiraciones presidenciales de sus dirigentes (prensa, sin verificar en texto); fusión en el Pacto Histórico en 2026.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "Basset, Y. «La izquierda colombiana en tiempos de Uribe», Nueva Sociedad n.º 214 (mar-abr de 2008); EU EOM Colombia 2026 (fusión de 2026).",
+    "url": "https://biblat.unam.mx/hevila/Nuevasociedad/2008/no214/1.pdf",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "PDF de Nueva Sociedad n.º 214 leído (Basset, 2008): unidad insinuada en 1999 alrededor de la CUT, dos coaliciones (PDI y AD) entre 2003 y 2005, PDA, y en 2006 el candidato «pulverizó el techo de la izquierda» y quedó segundo. La fusión de 2026 está en el informe de la UE (lista al PDA entre los fusionados).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "plan-colombia-1999",
+    "desde": 1999,
+    "hasta": null,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Pastrana"
+      },
+      {
+        "tipo": "externo",
+        "nombre": "Gobierno de EE. UU. (Estado, Defensa, Justicia, USAID)"
+      },
+      {
+        "tipo": "fuerza_publica",
+        "nombre": "Fuerzas Militares y Policía"
+      }
+    ],
+    "tipo_alianza": "economica_politica",
+    "objetivo": "Estrategia anunciada en sept-1999 para reducir 50 % la producción de coca en seis años y mejorar la seguridad.",
+    "contraprestacion": "Asistencia estadounidense (Defensa, Estado, Justicia y USAID) a cambio de erradicación y fortalecimiento de la fuerza pública.",
+    "resultado": "GAO (GAO-09-71, oct-2008): la meta de reducción de 50 % no se cumplió del todo, la seguridad mejoró y hacía falta un plan de «nacionalización» del apoyo; el apoyo estadounidense cayó de unos USD 601 millones en el año fiscal 2007 a unos USD 470 millones en el 2011.",
+    "ruptura": "Sin ruptura; transición hacia financiación colombiana.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "U.S. Government Accountability Office, GAO-09-71, «Plan Colombia: drug reduction goals were not fully met, but security has improved», 6-oct-2008.",
+    "url": "https://www.gao.gov/products/gao-09-71",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "GAO-09-71 leído con WebFetch (curl da 403): publicado el 6-oct-2008; meta de reducir 50 % la producción de drogas en 6 años; apoyo de EE. UU. de unos USD 601 millones (año fiscal 2007) a unos USD 470 millones (2011); más de USD 6.000 millones desde el año fiscal 2000.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "pacto-de-chivolo-magdalena-2000",
+    "desde": 2000,
+    "hasta": 2011,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC, Bloque Norte (Rodrigo Tovar Pupo)"
+      },
+      {
+        "tipo": "movimiento",
+        "nombre": "Movimiento «Provincia Unida por una Mejor Opción de Vida» (promovido por el Bloque Norte)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Aspirantes a alcaldías, concejos y a la Gobernación del Magdalena (15 municipios)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Aspirantes y líderes de 15 municipios del Magdalena"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "«Gran convención» del 28-sep-2000 en La Estrella (Chivolo), un mes antes de las elecciones regionales, para elegir el candidato único a la Gobernación del Magdalena entre dos aspirantes.",
+    "contraprestacion": "Apoyo armado al candidato escogido y macroproyectos; Tovar Pupo lo llamaba «el Estado de Autodefensa».",
+    "resultado": "Votaron 410 «electores»: 266 por el ganador y 138 por el otro. El comunicado público firmado tras la reunión fue la prueba central. Corte Suprema (23-feb-2011): el candidato escogido fue condenado a 90 meses por concierto para promover grupos armados al margen de la ley.",
+    "ruptura": "Procesos penales desde 2006-2008.",
+    "nivel": "regional",
+    "evidencia": "fallo",
+    "fuente": "Consultoría para la Comisión de la Verdad (J. D. Restrepo E., 2022), «Partidos políticos y paramilitarismo: el Estado de Autodefensa», cap. 4 y tablas de las sentencias de la Corte Suprema; Corte Suprema, sentencia del 23-feb-2011 (condenado José Domingo Dávila Armenta), p. 64-71; Verdad Abierta, «Pacto de Chivolo».",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "fallo_citado_en_consultoria_cev",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: consultoría de la CEV leída: 28-sep-2000, 410 electores (266 y 138), sentencia del 23-feb-2011 a 90 meses. La ficha de Verdad Abierta tiene errores de fecha (usar la CEV).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "pacto-chivolo-2000"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "pacto-chivolo-2000",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 4, «Pactos diversos»; fuentes primarias: sentencias de la Corte Suprema, Justicia y Paz y Fiscalía).",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 2000,
+        "hasta": 2003
+      }
+    ]
+  },
+  {
+    "id": "pacto-el-canito-casanare-2000",
+    "desde": 2000,
+    "hasta": 2021,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Autodefensas Campesinas de Casanare (ACC, clan Buitrago)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Candidatos y mandatarios de Casanare (Gobernación 2001-2003)"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Aspirantes a la Cámara de Representantes por Casanare"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Candidatos y dirigentes políticos del Casanare"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Reunión del 23-ago-2000 en el restaurante El Cañito (dos meses antes de las elecciones): acordar candidatos, un oficial de enlace entre la Gobernación y la organización, participación contractual con cada candidato y el programa de gobierno y plan de desarrollo.",
+    "contraprestacion": "Cogobierno con la organización armada, participación en contratos y burocracia; ventajas electorales para los candidatos pactados.",
+    "resultado": "Dos representantes a la Cámara condenados por la Corte Suprema (sentencias del 13-abr-2011 y 28-oct-2014) y el gobernador electo (2001-2003) admitió cargos de concierto para delinquir agravado, peculado y contrato sin cumplimiento de requisitos; se le atribuye poner recursos del Fondo de Ahorro y Estabilización Petrolera al servicio de las ACC. Dos candidatos a la Gobernación renunciaron por el pacto.",
+    "ruptura": "Sentencias de 2011 y 2014; el caso del gobernador pasó a la JEP (Resolución 1050 del 4-mar-2021, Sala de Definición de Situaciones Jurídicas). Las ACC no se acogieron a la desmovilización de las AUC de 2003.",
+    "nivel": "regional",
+    "evidencia": "fallo",
+    "fuente": "Consultoría para la Comisión de la Verdad (J. D. Restrepo E., 2022), «Partidos políticos y paramilitarismo: el Estado de Autodefensa», cap. 4 y tablas de las sentencias de la Corte Suprema; Corte Suprema, sentencias Wilches Carreño (13-abr-2011) y Hernández Díaz (28-oct-2014); JEP, Res. 1050 de 2021.",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "fallo_citado_en_consultoria_cev",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: consultoría de la CEV leída: reunión del 23-ago-2000; sentencias del 13-abr-2011 y 28-oct-2014; Resolución 1050 de la JEP del 4-mar-2021. Sentencias no descargadas.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "pacto-el-canito-2000"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "pacto-el-canito-2000",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 4, «Pactos diversos»; fuentes primarias: sentencias de la Corte Suprema, Justicia y Paz y Fiscalía).",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 2000,
+        "hasta": 2003
+      }
+    ]
+  },
+  {
+    "id": "pacto-granadazo-tierralta-2000",
+    "desde": 2000,
+    "hasta": 2011,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC, Bloque Córdoba (Salvatore Mancuso)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Alcaldía de Tierralta (alcaldes de 2001-2003, 2004-2007 y 2008-2011)"
+      },
+      {
+        "tipo": "movimiento",
+        "nombre": "Unos 300 líderes locales y regionales convocados"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Líderes locales y regionales de Tierralta (unos 300 asistentes)"
+      }
+    ],
+    "tipo_alianza": "territorial",
+    "objetivo": "Escoger al alcalde de Tierralta (Córdoba) y fijar reglas de la contratación pública, con el argumento de combatir la corrupción. Reunión de marzo de 2000 en Nueva Granada.",
+    "contraprestacion": "Se fijó que los políticos no cobraran a los contratistas más del 10 % de la contratación (versión de Mancuso ante Justicia y Paz).",
+    "resultado": "Fueron elegidos los tres alcaldes siguientes con el respaldo pactado. Dos fueron condenados por concierto para delinquir agravado (uno por sentencia anticipada; el otro a 126 meses el 21-ene-2020); del tercero solo consta su captura el 24-nov-2009.",
+    "ruptura": "Declaraciones de Mancuso ante Justicia y Paz y procesos penales desde 2009.",
+    "nivel": "municipal",
+    "evidencia": "fallo",
+    "fuente": "Consultoría para la Comisión de la Verdad (J. D. Restrepo E., 2022), «Partidos políticos y paramilitarismo: el Estado de Autodefensa», cap. 4 y tablas de las sentencias de la Corte Suprema; Tribunal Superior de Medellín, Sala de Justicia y Paz (23-abr-2015), p. 74.",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "fallo_citado_en_consultoria_cev",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: consultoría de la CEV leída: marzo de 2000, 10 % de la contratación, 75 meses (sentencia anticipada), captura del 24-nov-2009, 126 meses el 21-ene-2020, Tribunal de Medellín del 23-abr-2015 (p. 74). Sentencias no descargadas.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "pacto-granadazo-2000"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "pacto-granadazo-2000",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 4, «Pactos diversos»; fuentes primarias: sentencias de la Corte Suprema, Justicia y Paz y Fiscalía).",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 2000,
+        "hasta": 2011
+      }
+    ]
+  },
+  {
+    "id": "proyecto-por-una-uraba-grande-unida-y-en-paz-2000",
+    "desde": 2000,
+    "hasta": 2006,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC, Bloque Elmer Cárdenas (Fredy Rendón Herrera)"
+      },
+      {
+        "tipo": "movimiento",
+        "nombre": "Juntas de acción comunal y movimiento «Poder Popular Campesino»"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "Desmovilizados del EPL (movimiento Esperanza, Paz y Libertad)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Alcaldes y concejales de Urabá"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Movimiento «La Nueva Forma de Hacer Política» (facción de Cambio Radical en Antioquia)"
+      },
+      {
+        "tipo": "gremio",
+        "nombre": "Sectores económicos y sociales afines al proyecto contrainsurgente"
+      }
+    ],
+    "tipo_alianza": "territorial",
+    "objetivo": "Controlar concejos municipales, luego alcaldías y asamblea departamental; para 2002 elegir un representante a la Cámara y un senador.",
+    "contraprestacion": "Monopolizar las demandas de la comunidad y eliminar disensos; con aliados económicos y sociales del proyecto contrainsurgente.",
+    "resultado": "El Tribunal Superior de Bogotá (Sala de Justicia y Paz) sentenció al comandante del bloque bajo la Ley 975 de 2005 y describió el proyecto como «dominio de la vida política de la región».",
+    "ruptura": "Desmovilización del Bloque Elmer Cárdenas (2006).",
+    "nivel": "regional",
+    "evidencia": "fallo",
+    "fuente": "Consultoría para la Comisión de la Verdad (J. D. Restrepo E., 2022), «Partidos políticos y paramilitarismo: el Estado de Autodefensa», cap. 4 y tablas de las sentencias de la Corte Suprema; Tribunal Superior de Bogotá, Sala de Justicia y Paz (sentencia contra Fredy Rendón Herrera).",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "fallo_citado_en_consultoria_cev",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: consultoría de la CEV leída: sentencia de Justicia y Paz contra Fredy Rendón Herrera («el dominio de la vida política de la región»). Sentencia no descargada.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "proyecto-uraba-grande-2001"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "proyecto-uraba-grande-2001",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 4, «Pactos diversos»; fuentes primarias: sentencias de la Corte Suprema, Justicia y Paz y Fiscalía). Fuente primaria citada: Tribunal Superior de Bogotá, Sala de Justicia y Paz, sentencia contra el comandante del Bloque Elmer Cárdenas, 16-dic-2011.",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 2000,
+        "hasta": 2006
+      }
+    ]
+  },
+  {
+    "id": "convenio-politico-debate-electoral-magdalena-2001",
+    "desde": 2001,
+    "hasta": 2006,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC, Bloque Norte (Rodrigo Tovar Pupo)"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Aspirantes al Senado y a la Cámara por el Magdalena (elecciones de marzo de 2002)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Alcaldes y diputados de ocho municipios del Magdalena"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Líderes locales"
+      }
+    ],
+    "tipo_alianza": "electoral",
+    "objetivo": "Reunión de noviembre de 2001 en Sabanas de San Ángel para fijar las reglas de las elecciones legislativas de 2002 y el caudal necesario para elegir a tres aspirantes (dos senadores que buscaban repetir y un representante), con apoyo de las administraciones municipales.",
+    "contraprestacion": "Compromisos burocráticos de los candidatos con el grupo («Convenio Político para el Debate Electoral»).",
+    "resultado": "El documento original fue hallado el 28-jul-2006 por el Gaula del Ejército en la finca Nueva Roma; entre los senadores condenados por la Corte Suprema figuran varios del Magdalena ligados al Bloque Norte.",
+    "ruptura": "Hallazgo del documento (2006) e investigaciones de la Corte Suprema.",
+    "nivel": "regional",
+    "evidencia": "estudio",
+    "fuente": "Consultoría para la Comisión de la Verdad (J. D. Restrepo E., 2022), «Partidos políticos y paramilitarismo: el Estado de Autodefensa», cap. 4 y tablas de las sentencias de la Corte Suprema; el hallazgo del documento se conoce por prensa citada en la consultoría.",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "informe_oficial_parcial",
+    "respaldo_nota": "No se nombra a los tres aspirantes; la situación jurídica de los firmantes no está verificada.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: consultoría de la CEV leída: reunión de noviembre de 2001 en Sabanas de San Ángel; documento hallado por el Gaula el 28-jul-2006 en la finca Nueva Roma. Sus tablas de las 88 sentencias muestran condenados del Magdalena con el Bloque Norte, pero no los vinculan al convenio.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "pacto-magdalena-2001"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "pacto-magdalena-2001",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 4, «Pactos diversos»; fuentes primarias: sentencias de la Corte Suprema, Justicia y Paz y Fiscalía).",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 2001,
+        "hasta": 2002
+      }
+    ],
+    "nota_union": "F12B · pacto-magdalena-2001 daba evidencia «fallo»; se conserva «estudio» de F12A, cuya verificación revisó el respaldo del hecho."
+  },
+  {
+    "id": "pacto-de-ralito-2001",
+    "desde": 2001,
+    "hasta": 2015,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC (Salvatore Mancuso y otros jefes; reunión en Santa Fe de Ralito, Tierralta)"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Senadores y representantes a la Cámara firmantes"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobernadores, alcaldes y funcionarios de entidades estatales firmantes"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Líderes de partidos y movimientos"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Reunión del 23-jul-2001 con un documento «confidencial y secreto»: «refundar nuestra patria, firmar un nuevo contrato social»; comisiones de seguimiento a tres meses; 32 ejemplares de cuatro páginas. Versión de los firmantes: charla sobre paz; versión de la Corte: pacto que subordinó a los políticos a los paramilitares.",
+    "contraprestacion": "Representación política de las AUC en el Congreso a cambio de apoyo electoral; sin compromisos escritos concretos según varios asistentes.",
+    "resultado": "La Corte Suprema condenó a varios firmantes por concierto para delinquir (p. ej. sentencia del 25-nov-2008) y precluyó el proceso de otros; sentencias posteriores (12-ene-2012 y 25-may-2015) analizan la firma. La Corte dijo que los políticos «pusieron a los paramilitares a su mismo nivel, e inclusive se les subordinaron».",
+    "ruptura": "Procesos de la Corte Suprema desde 2006.",
+    "nivel": "nacional",
+    "evidencia": "fallo",
+    "fuente": "Consultoría para la Comisión de la Verdad (J. D. Restrepo E., 2022), «Partidos políticos y paramilitarismo: el Estado de Autodefensa», cap. 4 y tablas de las sentencias de la Corte Suprema; Corte Suprema, sentencias del 25-nov-2008 (López Cabrales y Montes Álvarez), 12-ene-2012 (Imbeth y otros; Feris Chadid y otros) y 25-may-2015 (De la Espriella); la situación jurídica de cada firmante está en la tabla del cap. 4.4 de la consultoría.",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "fallo_citado_en_consultoria_cev",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: consultoría de la CEV leída: 23-jul-2001, 32 ejemplares de cuatro páginas, sentencias del 25-nov-2008, 12-ene-2012 y 25-may-2015 y los nombres citados. Sentencias no descargadas.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "pacto-ralito-2001"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "pacto-ralito-2001",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 4, «Pactos diversos»; fuentes primarias: sentencias de la Corte Suprema, Justicia y Paz y Fiscalía). Contraste: Corte Constitucional, T-146 de 2010; Equipo Nizkor (texto del pacto); El Universal (2012).",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 2001,
+        "hasta": 2006
+      }
+    ]
+  },
+  {
+    "id": "acuerdo-ralito-gobierno-uribe-auc-2002",
+    "desde": 2002,
+    "hasta": 2006,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno de Álvaro Uribe (Alto Comisionado de Paz)"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC (Estado Mayor)"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Congreso (Ley 975 de 2005 de Justicia y Paz)"
+      },
+      {
+        "tipo": "iglesia",
+        "nombre": "Iglesia Católica (testigo)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Desmovilización, entrega de armas y reincorporación a la vida legal de las AUC (Acuerdo de Santa Fe de Ralito, julio de 2003), con un marco de alternatividad penal.",
+    "contraprestacion": "Beneficios penales (Ley 975 de 2005) y un intento de reconocer el delito de sedición; las «circunscripciones de paz» propuestas en la reforma política de 2003 no prosperaron.",
+    "resultado": "Desmovilización y desarme parcial de las estructuras paramilitares y disminución de la violencia, según el CNMH; el Gobierno hablaba de unos 30.000 integrantes a desmovilizar. La parapolítica se descubrió después.",
+    "ruptura": "Tensiones por la aplicación de la Ley de Justicia y Paz y traslado de jefes (ej. Jorge 40); investigaciones de la Corte Suprema desde 2006.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "CNMH, ¡Basta Ya! (2013); Consultoría para la Comisión de la Verdad (2022), cap. 6.",
+    "url": "https://www.centrodememoriahistorica.gov.co/descargas/informes2013/bastaYa/basta-ya-colombia-memorias-de-guerra-y-dignidad-2016.pdf",
+    "respaldo_delito": "no_aplica",
+    "respaldo_nota": "Acuerdo de desmovilización; no se imputa delito en esta entrada.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: CNMH Basta Ya y consultoría de la CEV leídos (desmovilización, Ley 975 de 2005, al menos 30.000 paramilitares a reincorporar según la consultoría).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "acuerdo-ralito-auc-gobierno-2003"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "acuerdo-ralito-auc-gobierno-2003",
+        "origen": "F12B",
+        "evidencia": "estudio",
+        "fuente": "PA-X, acuerdo n.º 167, 15-jul-2003; Ley 975 de 2005, Secretaría del Senado.",
+        "url": "https://www.peaceagreements.org/view/167/",
+        "desde": 2003,
+        "hasta": 2006
+      }
+    ],
+    "nota_union": "F12B · acuerdo-ralito-auc-gobierno-2003 daba evidencia «estudio»; se conserva «informe_oficial» de F12A, cuya verificación revisó el respaldo del hecho."
+  },
+  {
+    "id": "coalicion-uribista-2002-2010",
+    "desde": 2002,
+    "hasta": 2010,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Uribe (2002-2010)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido de la U (creado como eje del Congreso)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partidos de la coalición de gobierno"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Mayorías del Congreso"
+      }
+    ],
+    "tipo_alianza": "legislativa",
+    "objetivo": "Gobernar con mayorías en el Congreso alrededor de un partido-eje y de la figura presidencial.",
+    "contraprestacion": "Nombramientos y «gajes clientelistas» a los aliados, según el análisis de Nueva Sociedad (lectura interpretativa, no fallo).",
+    "resultado": "Reelección en 2006 (ver reeleccion-2004-yidispolitica).",
+    "ruptura": "El 26-feb-2010 la Corte Constitucional declaró inexequible la ley de referendo que permitía otra reelección; la coalición se reordenó con consultas internas de los partidos para escoger candidatos.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "Nueva Sociedad, «Colombia: elecciones atípicas y perspectivas inciertas», 2010.",
+    "url": "https://www.nuso.org/articulo/colombia-elecciones-atipicas-y-perspectivas-inciertas/",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Nueva Sociedad (2010) leído: Partido de la U como eje, «gajes clientelistas» (lectura del autor, no fallo) y fallo de la Corte Constitucional del 26-feb-2010 contra el referendo.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "das-bloque-norte-noguera-2002",
+    "desde": 2002,
+    "hasta": 2005,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Departamento Administrativo de Seguridad (DAS), dirección 2002-2005"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC, Bloque Norte (Rodrigo Tovar Pupo, alias Jorge 40) y Hernán Giraldo"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Según la prensa citada (El País, 2011; no está en el comunicado de la Corte): poner el DAS al servicio del Bloque Norte: información de inteligencia, borrado y alteración de antecedentes y órdenes de captura, entrega de listas de sindicalistas, estudiantes y dirigentes de izquierda.",
+    "contraprestacion": "No detallada; apoyo al control del Bloque Norte en la costa Caribe.",
+    "resultado": "Condena del exdirector del DAS a 25 años por la Sala Penal de la Corte Suprema (septiembre de 2011): concierto para delinquir agravado, autoría mediata del homicidio del profesor Alfredo Correa de Andreis, destrucción de documento público y revelación de secreto. En 2017 se le impuso otra condena por las interceptaciones ilegales (7 años y 10 meses).",
+    "ruptura": "Condenas de 2011 y 2017 (el grupo G-3 del DAS operó entre marzo de 2003 y octubre de 2005).",
+    "nivel": "nacional",
+    "evidencia": "fallo",
+    "fuente": "Corte Suprema, Sala de Casación Penal, comunicado 25/17 (11-sep-2017), que resume la condena de 2011; El País (Cali), «Los delitos de Jorge Noguera», 14-sep-2011.",
+    "url": "https://cortesuprema.gov.co/corte/index.php/2017/09/11/corte-suprema-dicta-nueva-condena-contra-exdirector-del-das-jorge-noguera/",
+    "respaldo_delito": "fallo_parcial",
+    "respaldo_nota": "Las condenas están confirmadas; el vínculo con el Bloque Norte y los detalles del objetivo vienen de prensa (El País, 2011), no del comunicado.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: comunicado 25/17 de la Corte Suprema (200) leído: condena de septiembre de 2011 a 25 años (concierto para delinquir agravado, homicidio de Correa de Andreis, destrucción de documento público, revelación de secreto) y de 2017 a siete años y 10 meses (grupo G-3, marzo de 2003 a octubre de 2005). El comunicado no menciona al Bloque Norte: ese vínculo viene de prensa.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "cumbre-de-caramelo-cordoba-2003",
+    "desde": 2003,
+    "hasta": 2012,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC (Salvatore Mancuso, Estado Mayor)"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Congresistas de Bolívar partidarios de otro candidato a la Gobernación"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Candidato y gobernación de Bolívar"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Reunión de septiembre de 2003 en Córdoba, meses después del Acuerdo de Ralito, para que Mancuso reconsiderara el candidato único escogido en Barranco de Loba. Los congresistas alegaron que buscaban impulsar iniciativas legislativas y que el grupo estaba en paz con el Gobierno.",
+    "contraprestacion": "Respaldo político a cambio de intermediación de los jefes paramilitares.",
+    "resultado": "La Corte Suprema abrió investigación a los asistentes y condenó a congresistas de Bolívar (20-jun-2012).",
+    "ruptura": "Condenas de 2012.",
+    "nivel": "regional",
+    "evidencia": "fallo",
+    "fuente": "Consultoría para la Comisión de la Verdad (J. D. Restrepo E., 2022), «Partidos políticos y paramilitarismo: el Estado de Autodefensa», cap. 4 y tablas de las sentencias de la Corte Suprema; Corte Suprema, sentencias del 20-jun-2012.",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "fallo_citado_en_consultoria_cev",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: consultoría de la CEV leída: septiembre de 2003; sentencias del 20-jun-2012. Sentencias no descargadas.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "cumbre-de-caramelo-2003"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "cumbre-de-caramelo-2003",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 4, «Pactos diversos»; fuentes primarias: sentencias de la Corte Suprema, Justicia y Paz y Fiscalía).",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 2003,
+        "hasta": 2003
+      }
+    ]
+  },
+  {
+    "id": "ley-justicia-y-paz-votos-articulos-70-71-2005",
+    "desde": 2003,
+    "hasta": 2005,
+    "actores": [
+      {
+        "tipo": "congreso",
+        "nombre": "Senadores de listas con alta votación en zonas de presencia paramilitar (terceros partidos y conservadores)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno de Álvaro Uribe (proyecto de ley)"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC (beneficiarias de los artículos)"
+      }
+    ],
+    "tipo_alianza": "legislativa",
+    "objetivo": "Reintroducir en la Ley de Justicia y Paz dos artículos rechazados en comisiones: el art. 70 (rebaja del 10 % de la pena a paramilitares ya acusados) y el art. 71 (sedición: delito político, no extraditable).",
+    "contraprestacion": "Según Acemoglu, Robinson y Santos: un posible «quid pro quo» entre el Ejecutivo y los paramilitares; correlación positiva entre la proporción de votos de una lista en áreas paramilitares y la de sus senadores a favor de reintroducir los artículos (el efecto pierde significancia al controlar por partido).",
+    "resultado": "La plenaria del Senado aprobó el recurso de apelación para reintroducirlos; los terceros partidos y los conservadores fueron los más proclives. No es prueba judicial de un acuerdo.",
+    "ruptura": "Reformas posteriores a la ley.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "Acemoglu, Robinson y Santos (2013), JEEA 11(S1), sección 5 y Tabla 5; Consultoría de la CEV (2022), cap. 6.2.",
+    "url": "https://economics.mit.edu/sites/default/files/publications/The%20Monopoly%20of%20Violence-Evidence%20from%20Colombia.pdf",
+    "respaldo_delito": "no_aplica",
+    "respaldo_nota": "Análisis estadístico de una votación; no imputa delito a nadie.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: Acemoglu, Robinson y Santos, sección 5 leída: artículos 70 (rebaja del 10 %) y 71 (sedición), comisión y votación nominal; el paquete de réplica trae rollcall_senate.dta.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "pacto-barranco-de-loba-bolivar-2003",
+    "desde": 2003,
+    "hasta": 2012,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "AUC, Bloque Central Bolívar (Iván Roberto Duque Gaviria)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Líderes locales del sur de Bolívar y candidatos a la Gobernación"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Congresistas de Bolívar"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Líderes locales (hasta 2.000 asistentes, según un testigo)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Reunión del 9-ago-2003 en Barranco de Loba para escoger el candidato único a la Gobernación de Bolívar en las elecciones de octubre de 2003.",
+    "contraprestacion": "Apoyo armado al candidato escogido (respaldado también por los Bloques Norte y Central Bolívar).",
+    "resultado": "Salió escogido un candidato; un sector adverso buscó a Mancuso para revertirlo (ver Cumbre de Caramelo). La Corte Suprema condenó a congresistas que asistieron a las reuniones (sentencias del 20-jun-2012).",
+    "ruptura": "Investigación de la Corte Suprema sobre los asistentes a Barranco de Loba y Caramelo.",
+    "nivel": "regional",
+    "evidencia": "fallo",
+    "fuente": "Consultoría para la Comisión de la Verdad (J. D. Restrepo E., 2022), «Partidos políticos y paramilitarismo: el Estado de Autodefensa», cap. 4 y tablas de las sentencias de la Corte Suprema; Corte Suprema, sentencias del 20-jun-2012 (condenados William Montes y Libardo Simancas).",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "fallo_citado_en_consultoria_cev",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: consultoría de la CEV leída: reunión del 9-ago-2003 y sentencias del 20-jun-2012 (Montes y Simancas). Sentencias no descargadas.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "barranco-de-loba-2003"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "barranco-de-loba-2003",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 4, «Pactos diversos»; fuentes primarias: sentencias de la Corte Suprema, Justicia y Paz y Fiscalía).",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 2003,
+        "hasta": 2004
+      }
+    ]
+  },
+  {
+    "id": "pacto-de-casanare-acc-alcaldias-2003",
+    "desde": 2003,
+    "hasta": 2007,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Autodefensas Campesinas de Casanare (ACC)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Al menos seis candidatos a alcaldías de Casanare (Villanueva, Maní, Tauramena, Sabanalarga, Aguazul y Monterrey)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Dirigentes políticos casanareños"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Pacto de lealtad con la causa paramilitar y coadministración del departamento para las elecciones de octubre de 2003; documento de 14 puntos firmado por los candidatos.",
+    "contraprestacion": "Control de las alcaldías y la gobernación a cambio de apoyo armado y electoral.",
+    "resultado": "Documento de 14 puntos con la agenda económica, social y política de las ACC. En enero de 2004 las ACC ratificaron el Acuerdo del Sur de Casanare (desmovilización), pero no se acogieron a la desmovilización de las AUC.",
+    "ruptura": "Captura de los jefes de las ACC y solicitud de admisión a la JEP (no aceptados hasta el momento de la consultoría).",
+    "nivel": "regional",
+    "evidencia": "estudio",
+    "fuente": "Consultoría para la Comisión de la Verdad (J. D. Restrepo E., 2022), «Partidos políticos y paramilitarismo: el Estado de Autodefensa», cap. 4 y tablas de las sentencias de la Corte Suprema; la consultoría no precisa la fecha exacta (entre uno y dos meses antes de las elecciones de octubre de 2003) ni la situación jurídica de los firmantes.",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "sin_fallo_ni_informe_oficial",
+    "respaldo_nota": "Sin fallo ni situación jurídica de los candidatos; no usar como hecho judicial.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: consultoría de la CEV leída; la propia consultoría no precisa la fecha ni la situación jurídica de los firmantes.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "pacto-casanare-2003"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "pacto-casanare-2003",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 4, «Pactos diversos»; fuentes primarias: sentencias de la Corte Suprema, Justicia y Paz y Fiscalía).",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 2003,
+        "hasta": 2007
+      }
+    ],
+    "nota_union": "F12B · pacto-casanare-2003 daba evidencia «fallo»; se conserva «estudio» de F12A, cuya verificación revisó el respaldo del hecho."
+  },
+  {
+    "id": "pacto-de-singapur-choco-2003",
+    "desde": 2003,
+    "hasta": 2007,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Bloque Elmer Cárdenas (AUC)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Las dos casas políticas más importantes del Chocó (clanes regionales)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobernación del Chocó y alcaldía de Quibdó"
+      }
+    ],
+    "tipo_alianza": "territorial",
+    "objetivo": "Acuerdo firmado el 10-jul-2003 en Quibdó, mediado por el jefe del bloque, para repartirse el poder en el departamento: apoyo a un candidato a la Gobernación 2004-2007, su sucesión en 2007 y la Alcaldía de Quibdó.",
+    "contraprestacion": "Fin de varios años de pugnas entre las dos casas políticas a cambio de respaldo paramilitar y de coadministración.",
+    "resultado": "La Sala de Casación Penal de la Corte Suprema condenó a los dirigentes de las dos casas y rechazó que fueran «facilitadores»: fueron «protagonistas y beneficiarios de un acuerdo político apoyado por las autodefensas».",
+    "ruptura": "Sin ruptura documentada; alianza prevista para varios períodos.",
+    "nivel": "regional",
+    "evidencia": "fallo",
+    "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 5.5; fuente primaria citada: Corte Suprema, Sala de Casación Penal, sentencia contra dos dirigentes chocoanos).",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "fallo",
+    "verificado": {
+      "estado": "accesible",
+      "como": "CEV (consultoría, PDF 1,4 MB) leída con pdftotext (apartado 5.5): firmado el 10-jul-2003 en Quibdó; sentencia de la Corte Suprema del 27-jul-2011 («protagonistas y beneficiarios de un acuerdo político apoyado por las autodefensas»).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "pacto-el-dificil-magdalena-2003",
+    "desde": 2003,
+    "hasta": 2007,
+    "actores": [
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Bloque Resistencia Tayrona (Hernán Giraldo Serna)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Alcaldes, concejales y candidato único a la Gobernación del Magdalena 2004-2007"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Un senador y dos representantes a la Cámara asistentes"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Candidatos a las regionales de oct-2003"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Reunión de comienzos de 2003 en la finca La Alemania (entre El Difícil y Pueblo Nuevo) para escoger al candidato único a la Gobernación del Magdalena y asegurar el apoyo de la campaña mediante constreñimiento físico.",
+    "contraprestacion": "Apoyo armado y presión sobre electores a cambio de cogobierno.",
+    "resultado": "Entre 90 y unos 600 asistentes según las versiones; elegido el candidato único con el apoyo del Bloque Resistencia Tayrona. Se conoce por la versión de un exjefe político del bloque ante Justicia y Paz.",
+    "ruptura": "Versiones libres en Justicia y Paz y procesos de la Corte Suprema.",
+    "nivel": "regional",
+    "evidencia": "estudio",
+    "fuente": "Consultoría para la Comisión de la Verdad (J. D. Restrepo E., 2022), «Partidos políticos y paramilitarismo: el Estado de Autodefensa», cap. 4 y tablas de las sentencias de la Corte Suprema; versión de José del Carmen Gelvez Albarracín ante la Unidad de Justicia y Paz (Fiscalía); situación jurídica de los asistentes no verificada aquí.",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+    "respaldo_delito": "sin_fallo_ni_informe_oficial",
+    "respaldo_nota": "Versión libre de un postulado; no es un fallo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: consultoría de la CEV leída: versión de un exjefe político del bloque ante Justicia y Paz (José del Carmen Gelvez); situación jurídica de los asistentes sin verificar.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "pacto-el-dificil-2003"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "pacto-el-dificil-2003",
+        "origen": "F12B",
+        "evidencia": "fallo",
+        "fuente": "Restrepo, J. D. «Partidos políticos y paramilitarismo: el Estado de Autodefensa». Consultoría para la Comisión de la Verdad, 2022 (apartado 4, «Pactos diversos»; fuentes primarias: sentencias de la Corte Suprema, Justicia y Paz y Fiscalía).",
+        "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+        "desde": 2003,
+        "hasta": 2004
+      }
+    ],
+    "nota_union": "F12B · pacto-el-dificil-2003 daba evidencia «fallo»; se conserva «estudio» de F12A, cuya verificación revisó el respaldo del hecho."
+  },
+  {
+    "id": "reeleccion-2004-yidispolitica",
+    "desde": 2004,
+    "hasta": 2008,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Uribe y funcionarios de la Presidencia"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Congresistas que votaron el Acto Legislativo 02 de 2004"
+      }
+    ],
+    "tipo_alianza": "legislativa",
+    "objetivo": "Aprobar la reelección presidencial inmediata (Acto Legislativo 02 de 2004).",
+    "contraprestacion": "Ofrecimientos de beneficios a congresistas a cambio de su voto, según los fallos de la Corte Suprema.",
+    "resultado": "La Corte Suprema (26-jun-2008) condenó por cohecho propio a una congresista cuyo voto «estuvo condicionado por actos corruptos previos al debate». Según prensa de 2024 (El Colombiano, no verificada en la fuente citada), en sept-2024 la Sala de Casación Penal ratificó la condena a dos exministros y a un exdirector del DAPRE por cohecho por dar y ofrecer.",
+    "ruptura": "Condenas posteriores; el Acto Legislativo siguió vigente por decisión de la Corte Constitucional de 2005.",
+    "nivel": "nacional",
+    "evidencia": "fallo",
+    "fuente": "Corte Suprema de Justicia, Sala de Casación Penal, sentencia anticipada del 26-jun-2008 (texto en Equipo Nizkor); Acto Legislativo 02 de 2004; El Colombiano, 27-sep-2024.",
+    "url": "https://derechos.org/nizkor/colombia/doc/paz/yidis2.html",
+    "respaldo_delito": "fallo",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Texto de Nizkor leído: sentencia anticipada del 26-jun-2008 por cohecho propio. La ratificación de septiembre de 2024 (El Colombiano) no está en la fuente citada y queda sin verificar.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "tlc-eeuu-plan-accion-laboral-2011",
+    "desde": 2006,
+    "hasta": 2012,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno de Colombia"
+      },
+      {
+        "tipo": "externo",
+        "nombre": "Gobierno y Congreso de EE. UU. (USTR)"
+      },
+      {
+        "tipo": "sindicato",
+        "nombre": "Sindicatos colombianos y AFL-CIO (promotores de las salvaguardas laborales)"
+      }
+    ],
+    "tipo_alianza": "economica_politica",
+    "objetivo": "Aprobar el TLC con EE. UU. condicionado a un Plan de Acción Laboral acordado el 7-abr-2011.",
+    "contraprestacion": "Compromisos de Colombia sobre derechos laborales (inspección, protección de sindicalistas, contratación) a cambio de la ratificación del TLC.",
+    "resultado": "El Congreso de EE. UU. aprobó el TLC el 12-oct-2011 (262-167 en la Cámara y 66-33 en el Senado; entró en vigor el 15-may-2012; cifras del CRS sin verificar, la fuente bloquea el acceso). El plan no es parte del acuerdo ni tiene solución de controversias; el USTR dio por cumplidos los hitos de junio de 2011.",
+    "ruptura": "La AFL-CIO y demócratas de la Cámara criticaron después su cumplimiento («falla sobre el terreno»).",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "USTR, comunicados de abr-2011 y jun-2011, y CRS (RL34470).",
+    "url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2011/april/release-colombian-action-plan-related-labor-rights",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "USTR leído: Plan de Acción Laboral iniciado el 7-abr-2011 y hitos cumplidos «hasta ahora». Las votaciones de 262-167 y 66-33 y la entrada en vigor del 15-may-2012 vienen del CRS (RL34470), que bloquea a curl, WebFetch y navegador: sin verificar.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "alcaldes-paramilitar-friendly-2007-predial",
+    "desde": 2007,
+    "hasta": 2015,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Alcaldías con alcaldes «paramilitar-friendly» elegidos en 2007"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Grupos paramilitares y sus aliados políticos"
+      }
+    ],
+    "tipo_alianza": "territorial",
+    "objetivo": "Acumular riqueza y poder político, lo que exige debilitar deliberadamente las instituciones locales.",
+    "contraprestacion": "Beneficios mutuos de políticos y actores violentos; menor recaudo y registro de tierras que favorece la apropiación.",
+    "resultado": "En elecciones reñidas, la victoria de un alcalde afín a los paramilitares en 2007 redujo de forma sustancial el recaudo del impuesto predial en los años siguientes; los municipios gobernados por ellos tuvieron peores avalúos catastrales, menor formalización de tierras y peor justicia local.",
+    "ruptura": "No aplica.",
+    "nivel": "municipal",
+    "evidencia": "estudio",
+    "fuente": "Nieto-Matiz, C., «When the state becomes complicit: mayors, criminal actors, and the deliberate weakening of the local state in Colombia», datos de réplica en Harvard Dataverse (doi:10.7910/DVN/NRO1SV, CC0).",
+    "url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/NRO1SV",
+    "respaldo_delito": "no_aplica",
+    "respaldo_nota": "Efecto estadístico a escala municipal; no imputa delitos a personas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: archivo .rda leído (1.086 municipios; 262 con margen definido); resumen de Dataverse cotejado.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "farcpolitica-computadores-reyes-2008-2016",
+    "desde": 2008,
+    "hasta": 2016,
+    "actores": [
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "FARC-EP"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Congresistas y dirigentes de oposición investigados («farcpolítica»)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Hipótesis de la Procuraduría y de procesos penales sobre vínculos políticos de dirigentes con las FARC, basada en archivos de los computadores incautados al comandante «Raúl Reyes» (2008).",
+    "contraprestacion": "No probada judicialmente en los casos revisados.",
+    "resultado": "Sin condenas en lo verificado: la Sala Penal de la Corte Suprema desacreditó los computadores como prueba por haberse obtenido ilícitamente (los militares no son policía judicial) y archivó procesos contra varios congresistas (nota de mayo de 2011). El Consejo de Estado (Sala Plena) anuló la destitución y la inhabilidad de 18 años que la Procuraduría impuso a una senadora (nota del 9-ago-2016).",
+    "ruptura": "Archivos y nulidades de 2011 y 2016; quedaba en discusión una segunda sanción de 14 años (2012) ante el Consejo de Estado.",
+    "nivel": "nacional",
+    "evidencia": "prensa_verificada",
+    "fuente": "El Heraldo, «Computadores de Raúl Reyes no son prueba para la Corte» (19-may-2011); Semana (9-ago-2016), anulación por el Consejo de Estado. Se incluye para dar el mismo rasero que a la parapolítica: acusación sin condena verificada.",
+    "url": "https://www.elheraldo.co/nacional/computadores-de-raul-reyes-no-son-prueba-para-la-corte-21883",
+    "respaldo_delito": "sin_fallo_ni_informe_oficial",
+    "respaldo_nota": "Acusación sin condena verificada; las decisiones judiciales citadas favorecen a los acusados.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: notas de El Heraldo (19-may-2011) y Semana (9-ago-2016) leídas; no hay condena. Cambiada la evidencia de «fallo» a «prensa_verificada» porque las decisiones judiciales citadas favorecen a los acusados y no se consultaron las providencias.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "medios-concentracion-propiedad-2017",
+    "desde": 2010,
+    "hasta": null,
+    "actores": [
+      {
+        "tipo": "medio",
+        "nombre": "Grupos RCN, Caracol, El Tiempo, El Espectador y Semana"
+      },
+      {
+        "tipo": "empresa",
+        "nombre": "Organización Ardila Lülle"
+      },
+      {
+        "tipo": "empresa",
+        "nombre": "Grupo Santo Domingo (Valorem)"
+      },
+      {
+        "tipo": "empresa",
+        "nombre": "Organización Luis Carlos Sarmiento Angulo (Grupo Aval)"
+      }
+    ],
+    "tipo_alianza": "mediatica",
+    "objetivo": "Concentración de la propiedad de medios en pocos grupos económicos con intereses en otros sectores (bancos, bebidas, comercio).",
+    "contraprestacion": "Alcance de audiencia y pauta a cambio de línea editorial no medida aquí; el estudio mide propiedad, no conducta.",
+    "resultado": "Tres corporaciones (Ardila Lülle, Santo Domingo y Sarmiento Angulo) acumulan el 57 % del alcance de mercado de los medios tradicionales con 18, 6 y 17 medios, respectivamente (RSF, 2017); la propiedad de medios se entrelaza con la élite política y económica.",
+    "ruptura": "Sin ruptura; los cambios de propietario posteriores (p. ej. Semana) se registran por separado.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "Reporteros Sin Fronteras y Consejo de Redacción, Media Ownership Monitor Colombia 2017.",
+    "url": "https://rsf.org/en/concentration-ownership-inhibits-media-pluralism-colombia",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Nota de RSF (2017) leída: 57 % del alcance con 18, 6 y 17 medios; más de dos tercios del alcance de TV y 78 % de la pauta. Quitado el actor «Grupo Gilinski (según estudios recientes)»: no aparece en las fuentes leídas.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "unidad-nacional-santos-2010",
+    "desde": 2010,
+    "hasta": 2018,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Santos"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido de la U"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido Conservador"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido Liberal"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Cambio Radical (miembro díscolo)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "PIN y otros partidos menores"
+      }
+    ],
+    "tipo_alianza": "legislativa",
+    "objetivo": "Gobierno de Unidad Nacional con mayorías amplias, formado tras la primera vuelta de 2010; el Partido Conservador fue el primero en adherirse.",
+    "contraprestacion": "Participación en el gabinete y la burocracia a cambio de votos en el Congreso (reparto no medido aquí).",
+    "resultado": "La coalición controló cerca del 75 % del Senado y el 83 % de la Cámara (Pachón, Iberoamericana, 2014) y aprobó la Ley de Víctimas y Restitución de Tierras, que una versión anterior no había logrado con el Gobierno Uribe; Santos fue reelegido en 2014 con 50,95 % en la segunda vuelta.",
+    "ruptura": "Cambio Radical fue un aliado díscolo desde 2010 por las pretensiones presidenciales de su jefe (Nueva Sociedad); la coalición se fragmentó al acercarse la elección de 2018.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "Pachón, M. «Colombia 2010: análisis de las elecciones presidenciales y legislativas», Colombia Internacional; Nueva Sociedad (2010); la cifra de 75 %/83 % viene de Pachón en Iberoamericana (2014): https://journals.iai.spk-berlin.de/index.php/iberoamericana/article/download/1115/788/2529.",
+    "url": "https://revistas.uniandes.edu.co/index.php/colombia-int/article/download/2676/10419/60003?inline=1",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Pachón 2014 leído (Iberoamericana XIV, 55, p. 182): 75 % del Senado y 83 % de la Cámara; 50,95 % en 2014. Pachón 2010 (HTML) confirma que el Partido Conservador fue el primero en adherir y la entrada de Liberal y Cambio Radical.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "acuerdo-final-farc-curules-2018-2026",
+    "desde": 2012,
+    "hasta": 2026,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno de Juan Manuel Santos"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "FARC-EP (luego partido Comunes)"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Congreso (Acto Legislativo 03 de 2017)"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Dejación de armas y reincorporación política de las FARC (Acuerdo Final de 2016).",
+    "contraprestacion": "Cinco curules garantizadas en el Senado y hasta cinco representantes adicionales en la Cámara para los periodos 2018-2022 y 2022-2026, y financiación estatal preponderante de sus campañas presidencial y al Senado en 2018 y 2022 (Acto Legislativo 03 del 23-may-2017).",
+    "resultado": "Entrada de las FARC a la política legal con representación garantizada por dos periodos.",
+    "ruptura": "Vencimiento de las curules con el periodo 2022-2026 (julio de 2026); disidencias de las FARC retomaron las armas (ver Paz Total); estado posterior a 2026 pendiente de verificar.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "Acto Legislativo 03 de 2017 (Diario Oficial 50.242 del 23-may-2017), arts. transitorios 2 y 3; texto del Acuerdo Final en la JEP (página oficial).",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_03_2017.html",
+    "respaldo_delito": "no_aplica",
+    "respaldo_nota": "Norma; no se imputa delito.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: Acto Legislativo 03 de 2017 (Secretaría del Senado, 200) leído: Diario Oficial 50.242 del 23-may-2017; cinco curules en el Senado y hasta cinco en la Cámara en 2018-2022 y 2022-2026.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "ids_unidos": [
+      "acuerdo-final-farc-2016",
+      "farc-curules-acto-legislativo-03-2017"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "acuerdo-final-farc-2016",
+        "origen": "F12B",
+        "evidencia": "informe_oficial",
+        "fuente": "Acto Legislativo 01 de 2016 (Secretaría del Senado); Ley 1957 de 2019.",
+        "url": "http://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_01_2016.html",
+        "desde": 2012,
+        "hasta": 2017
+      },
+      {
+        "id": "farc-curules-acto-legislativo-03-2017",
+        "origen": "F12B",
+        "evidencia": "informe_oficial",
+        "fuente": "Acto Legislativo 03 de 2017, Secretaría del Senado.",
+        "url": "http://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_03_2017.html",
+        "desde": 2017,
+        "hasta": 2026
+      }
+    ]
+  },
+  {
+    "id": "paro-agrario-2013",
+    "desde": 2013,
+    "hasta": 2014,
+    "actores": [
+      {
+        "tipo": "movimiento",
+        "nombre": "Dignidad Agropecuaria y organizaciones campesinas"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Santos"
+      },
+      {
+        "tipo": "gremio",
+        "nombre": "Productores agropecuarios (papa, café, arroz, lechería)"
+      }
+    ],
+    "tipo_alianza": "social_politica",
+    "objetivo": "Paro nacional agrario del 19-ago al 12-sep-2013 con el Pliego Nacional de Peticiones Agropecuarias y Populares.",
+    "contraprestacion": "Protección arancelaria, crédito y subsidios a cambio del levantamiento de bloqueos.",
+    "resultado": "La Silla Vacía cuenta 22 acuerdos con grupos de todo el territorio; el Decreto 1987 del 12-sep-2013 organizó el sistema de coordinación para cumplir los compromisos. Otras fuentes hablan de 88 acuerdos (Las2orillas) sin consenso en la cifra. [Sin verificar en la nota citada: el Decreto 1987 y la cifra de 88 acuerdos.]",
+    "ruptura": "Dignidad Agropecuaria quedó fuera del acuerdo inicial; el incumplimiento llevó a nuevos paros en marzo-abril de 2014 y a la Cumbre Agraria.",
+    "nivel": "nacional",
+    "evidencia": "prensa_verificada",
+    "fuente": "La Silla Vacía, «De la crisis al diálogo: lecciones que dejó el paro agrario de 2013»; Decreto 1987 de 2013.",
+    "url": "https://www.lasillavacia.com/historias/historias-silla-llena/de-la-crisis-al-di%C3%A1logo-lecciones-que-dej%C3%B3-el-paro-agrario-de-2013/",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "La Silla Vacía leída: 22 acuerdos firmados por el Gobierno y exclusión de Dignidad Agropecuaria. El Decreto 1987 de 2013 y la cifra de 88 acuerdos (Las2orillas) no están en la nota citada.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "cumbre-agraria-2014",
+    "desde": 2014,
+    "hasta": 2016,
+    "actores": [
+      {
+        "tipo": "movimiento",
+        "nombre": "Cumbre Agraria, Campesina, Étnica y Popular (campesinos, indígenas y afrodescendientes)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Santos"
+      }
+    ],
+    "tipo_alianza": "social_politica",
+    "objetivo": "Unificar las demandas campesinas, indígenas y afro y negociarlas en una Mesa Única Nacional (Decreto 870 del 8-may-2014).",
+    "contraprestacion": "Reconocimiento como interlocutor a cambio de desmovilizar los bloqueos de la protesta de 2014.",
+    "resultado": "Cumbre de 15-17 de marzo de 2014; mesa instalada en octubre de 2014 con acuerdos parciales (Santander de Quilichao, 13-may-2014). [Sin verificar en el decreto citado: las fechas de marzo, octubre y 13-may de 2014.]",
+    "ruptura": "Incumplimiento de los acuerdos denunciado hasta 2016-2017, con anuncio de nueva minga.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "Decreto 870 de 2014 (Presidencia); documentos de la Cumbre Agraria.",
+    "url": "https://jurinfo.jep.gov.co/Normograma/Compilacion/docs/decreto_0870_2014.htm",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Decreto 870 del 8-may-2014 leído (Mesa Única Nacional con la Cumbre Agraria, Campesina, Étnica y Popular). Las fechas de marzo y octubre de 2014 y el acuerdo del 13-may no están en el decreto.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "fnc-fondo-cafe-contrato-2016-2026",
+    "desde": 2016,
+    "hasta": 2026,
+    "actores": [
+      {
+        "tipo": "gremio",
+        "nombre": "Federación Nacional de Cafeteros"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Ministerios de Hacienda y de Agricultura"
+      }
+    ],
+    "tipo_alianza": "economica_politica",
+    "objetivo": "Contrato de administración del Fondo Nacional del Café y del Fondo de Estabilización de Precios (FEPCafé) a cargo del gremio, con contribución cafetera. El FoNC se creó el 22-nov-1940 y el FEPCafé está constituido por la Ley 1969 de 2019 (Vanguardia, 14-nov-2026); la contribución es de seis centavos de dólar por libra de café verde exportado.",
+    "contraprestacion": "El gremio administra los recursos parafiscales y la estabilización a cambio de política cafetera concertada con el Gobierno.",
+    "resultado": "El Gobierno Petro y la Federación firmaron una prórroga de cinco meses de la administración del FoNC (Vanguardia, 2-3 jul-2026) mientras se definía el modelo; esa prórroga vencía el 11-dic-2026 (Vanguardia, 14-nov-2026), lo que sitúa el vencimiento del contrato anterior hacia el 11-jul-2026. El 7-jul-2026 que traía esta fila y la prórroga del FEPCafé del 10-jul-2026 no aparecen en las fuentes leídas; el inicio del contrato en 2016 tampoco.",
+    "ruptura": "Antes de la prórroga circularon versiones de que el Gobierno quería quitarle a la Federación la administración del Fondo (Semana); analistas advirtieron riesgo de politización.",
+    "nivel": "nacional",
+    "evidencia": "prensa_verificada",
+    "fuente": "Vanguardia, 2-jul-2026; Forbes Colombia, 23-jun y 3-jul-2026; Semana (2026).",
+    "url": "https://www.vanguardia.com/economia/2026/07/02/confirman-prorroga-de-contrato-para-la-administracion-del-fondo-nacional-del-cafe/",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Vanguardia (2/3-jul-2026) leída: prórroga de cinco meses del FoNC firmada por el Gobierno y la FNC. No confirma el vencimiento del 7-jul ni el inicio en 2016: Vanguardia (14-nov-2026) dice que la prórroga vencía el 11-dic-2026, lo que sitúa el vencimiento hacia el 11-jul. El FoNC se creó el 22-nov-1940 y el FEPCafé por la Ley 1969 de 2019 (Vanguardia). Fechas corregidas en el texto.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "plebiscito-2016-no-iglesias",
+    "desde": 2016,
+    "hasta": 2016,
+    "actores": [
+      {
+        "tipo": "partido",
+        "nombre": "Centro Democrático"
+      },
+      {
+        "tipo": "iglesia",
+        "nombre": "Iglesias evangélicas y cristianas (Pacto Cristiano por la Paz, «Somos uno por Colombia»: más de 700 pastores que respaldaron el No, según El Espectador)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Campaña del Sí (Gobierno Santos)"
+      }
+    ],
+    "tipo_alianza": "religiosa_politica",
+    "objetivo": "Movilización de comunidades de fe en torno al No del plebiscito de 2016, con el discurso sobre la «ideología de género» y la familia.",
+    "contraprestacion": "Visibilidad y acceso político a cambio de votos movilizados; una estimación atribuida a un dirigente evangélico (10 millones de fieles, unos cuatro millones votantes, la mitad por el No) no aparece en la fuente citada y queda sin verificar; La Silla Vacía (2018) atribuye la cifra de diez millones de fieles a Cedecol.",
+    "resultado": "Ganó el No por estrecho margen; el papel causal de las iglesias es una tesis, no un resultado medido (Estudios Políticos, Universidad de Antioquia, 2022, analiza las representaciones de paz de las iglesias cristianas).",
+    "ruptura": "Sin ruptura; la alianza reaparece en 2018 en los partidos cristianos.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "Estudios Políticos (Universidad de Antioquia), artículo sobre representaciones de paz de las iglesias cristianas, 2022; El Espectador, «El fenómeno cristiano detrás del No», 2016.",
+    "url": "https://www.elespectador.com/politica/el-fenomeno-cristiano-detras-del-no-article-661678/",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "El Espectador leído: cumbre «Pacto Cristiano por la Paz, Somos uno por Colombia» con más de 700 pastores que respaldaron el No. No aparecen en el texto leído la «Confederación Evangélica de Colombia», los «diez días después» ni la estimación de 4 millones de votantes: quitados o marcados como no verificados.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "consulta-anticorrupcion-2018",
+    "desde": 2018,
+    "hasta": 2018,
+    "actores": [
+      {
+        "tipo": "movimiento",
+        "nombre": "Promotores de la consulta (entre ellos Claudia López)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Centro Democrático (prometió apoyarla y luego se opuso)"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Presidente Duque (votó la consulta)"
+      }
+    ],
+    "tipo_alianza": "social_politica",
+    "objetivo": "Aprobar siete medidas anticorrupción por consulta popular el 26-ago-2018 (reducir el sueldo de congresistas y altos funcionarios, entre otras).",
+    "contraprestacion": "Capital político de los promotores a cambio de movilización ciudadana.",
+    "resultado": "El Espectador (27-ago-2018): a la consulta le faltaron 468.922 votos para alcanzar el umbral. Las cifras de 11.666.050 votantes frente a 12.140.342, los 11.437.502 votos por el Sí y las resoluciones del CNE y la Registraduría que se citaban en esta fila no están en la nota citada y quedan sin verificar.",
+    "ruptura": "El Centro Democrático retiró su apoyo; los promotores impugnaron los resultados y en 2020 una tutela alegó irregularidades del censo.",
+    "nivel": "nacional",
+    "evidencia": "prensa_verificada",
+    "fuente": "El Espectador, «Quién ganó y quién perdió con la Consulta Anticorrupción», 2018; La República, 2018; Registraduría, Resolución 9941 de 2018.",
+    "url": "https://www.elespectador.com/politica/quien-gano-y-quien-perdio-con-la-consulta-anticorrupcion-article-808457/",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "El Espectador (27-ago-2018) leído: faltaron 468.922 votos para el umbral. Las cifras de 11.666.050, 12.140.342 y 11.437.502 y las resoluciones del CNE y la Registraduría no están en la nota citada: marcadas como no verificadas.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "estatuto-oposicion-2018",
+    "desde": 2018,
+    "hasta": null,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Santos"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Congreso"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partidos declarados en oposición e independientes"
+      }
+    ],
+    "tipo_alianza": "legislativa",
+    "objetivo": "Garantizar derechos a la oposición política y a los partidos independientes (Ley estatutaria 1909 del 9-jul-2018), parte de lo pactado en el Acuerdo Final.",
+    "contraprestacion": "Derechos de réplica, financiación y participación en mesas directivas a cambio del reconocimiento del gobierno de turno.",
+    "resultado": "Ley 1909 de 2018 vigente; los partidos deben declararse gobierno, independientes u oposición.",
+    "ruptura": "Sin ruptura; su efecto real sobre la oposición no se midió aquí.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "Ley 1909 de 2018, Secretaría del Senado.",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1909_2018.html",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Ley estatutaria 1909 de 2018 leída (9-jul-2018, Diario Oficial n.º 50.649).",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "mira-colombia-justa-libres-2018",
+    "desde": 2018,
+    "hasta": 2026,
+    "actores": [
+      {
+        "tipo": "iglesia",
+        "nombre": "Iglesias cristianas (Colombia Justa Libres)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "MIRA"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Colombia Justa Libres"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Campaña Duque (adhesión del MIRA)"
+      }
+    ],
+    "tipo_alianza": "religiosa_politica",
+    "objetivo": "Convertir la unidad de iglesias cristianas en listas propias y apoyo a candidatos presidenciales (el MIRA adhirió a Duque en 2018).",
+    "contraprestacion": "Votos movilizados desde congregaciones a cambio de representación y de apoyo a la agenda de familia.",
+    "resultado": "La Silla Vacía (20-mar-2018, sobre las elecciones del 11-mar-2018): los candidatos cristianos al Senado sumaron cerca de 1,2 millones de votos pero casi todos quedaron sin curul; el MIRA obtuvo 501.489 votos y tres senadores y la lista de Colombia Justa Libres figuraba sin curul. Las curules que CJL obtuvo en el escrutinio (reportadas por prensa como tres en el Senado y una en la Cámara, confirmadas por el Consejo de Estado en 2021) y la cifra de 327 mil votos del MIRA no están en la fuente citada y quedan sin verificar.",
+    "ruptura": "Reportes de prensa de 2022 y 2026 hablan de una votación menor (listas unidas del MIRA y CJL en 2022); sin verificar en texto.",
+    "nivel": "nacional",
+    "evidencia": "prensa_verificada",
+    "fuente": "La Silla Vacía, «El voto cristiano se desinfló» (publicado el 20-mar-2018); El Espectador, «El MIRA adhiere a Iván Duque» (2018); La República, «Así quedó el Senado» (2018).",
+    "url": "https://www.lasillavacia.com/historias/silla-nacional/el-voto-cristiano-se-desinflo/",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "La Silla Vacía leída (publicada el 20-mar-2018, sobre las elecciones del 11-mar): candidatos cristianos al Senado sumaron cerca de 1,2 millones de votos y casi todos se quemaron; el MIRA obtuvo 501.489 votos y tres senadores; la lista de Colombia Justa Libres figuraba sin curul. El resultado se corrigió: las curules de CJL en el escrutinio y los «327 mil votos» del MIRA no están en la fuente.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "paro-nacional-2021",
+    "desde": 2019,
+    "hasta": 2021,
+    "actores": [
+      {
+        "tipo": "sindicato",
+        "nombre": "Organizaciones sindicales del Comité Nacional del Paro"
+      },
+      {
+        "tipo": "movimiento",
+        "nombre": "Organizaciones indígenas, campesinas, ambientales, estudiantiles, de mujeres, de salud y pensionados"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Duque"
+      },
+      {
+        "tipo": "externo",
+        "nombre": "CIDH (visita de trabajo, 8-10 jun-2021)"
+      }
+    ],
+    "tipo_alianza": "social_politica",
+    "objetivo": "Pliego del Comité Nacional del Paro (constituido en 2019) y protesta desde el 28-abr-2021.",
+    "contraprestacion": "Negociación con el Gobierno a cambio de levantar bloqueos y paros.",
+    "resultado": "La CIDH visitó Colombia entre el 8 y el 10 de junio y publicó observaciones y recomendaciones el 7-jul-2021 (respuesta desproporcionada de la fuerza); el Comité entregó su informe a la CIDH el 9-jun-2021. La negociación con el Gobierno no quedó verificada en las fuentes leídas.",
+    "ruptura": "La mesa Gobierno-Comité no produjo un acuerdo verificado aquí.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "CIDH, Segundo informe de seguimiento de recomendaciones: visita de trabajo a Colombia 2021, OEA/Ser.L/V/II Doc. 280, 16-sep-2025; Comité Nacional de Paro, informe a la CIDH (9-jun-2021, colectivodeabogados.org).",
+    "url": "https://www.oas.org/es/cidh/informes/pdfs/2025/2informe_seguimiento_colombia2021_esp.pdf",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Informe de la CIDH (Doc. 280, 16-sep-2025) leído: visita de trabajo del 8 al 10 de junio de 2021 y protestas desde el 28-abr-2021. El Comité Nacional del Paro y su informe del 9-jun-2021 no aparecen en ese documento.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "citrep-paz-2022-2026",
+    "desde": 2022,
+    "hasta": 2026,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Estado (circunscripciones del Acuerdo de Paz de 2016)"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "Grupos armados con influencia en los municipios afectados"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Intereses políticos tradicionales"
+      }
+    ],
+    "tipo_alianza": "territorial",
+    "objetivo": "16 curules transitorias de paz en la Cámara para víctimas del conflicto sin afiliación partidista (elegidas en 2022 y 2026, la segunda y última vez).",
+    "contraprestacion": "Representación directa a víctimas a cambio de candidaturas sin partido.",
+    "resultado": "El mecanismo mostró fallos de diseño: el 3,2 % del electorado eligió el 8,8 % de las curules de la Cámara (la nota 30 del mismo informe da 3,5 %) y resultó permeable a la influencia de grupos armados y de intereses políticos tradicionales (EU EOM 2026).",
+    "ruptura": "Terminan en 2026.",
+    "nivel": "regional",
+    "evidencia": "informe_oficial",
+    "fuente": "Misión de Observación Electoral de la Unión Europea, Colombia 2026, Informe final (legislativas 8-mar, presidenciales 31-may, segunda vuelta 21-jun-2026).",
+    "url": "https://www.eeas.europa.eu/sites/default/files/2026/documents/Informe%20final%20EU%20EOM%20Colombia%202026%20ES.pdf",
+    "respaldo_delito": "informe_oficial",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Informe final de la UE leído: 16 curules CITREP; el resumen dice que el 3,2 % del electorado eligió el 8,8 % de las curules, pero la nota 30 del mismo informe dice 3,5 %: incoherencia de la fuente, anotada. Misión de observación, no fallo: «permeable» a grupos armados según numerosos informes.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "coalicion-gobierno-petro-2022-2023",
+    "desde": 2022,
+    "hasta": 2023,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Petro"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Pacto Histórico"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido Liberal"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido Conservador"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido de la U"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Alianza Verde"
+      }
+    ],
+    "tipo_alianza": "legislativa",
+    "objetivo": "Mayorías para la agenda de reformas: Liberal, Conservador y La U se unieron al Gobierno en septiembre de 2022.",
+    "contraprestacion": "Cargos y viceministerios a los partidos a cambio de votos; el Partido Liberal alegó que la ministra de Salud rechazó el 73 % de sus propuestas a la reforma de la salud. [El 73 % no figura en la nota citada.]",
+    "resultado": "La coalición duró menos de ocho meses.",
+    "ruptura": "El 25-abr-2023 el Presidente anunció el fin de la coalición tras la ponencia de la reforma a la salud (aprobada 10 votos a 8 en comisión) y pidió la renuncia de su gabinete; el 2-may-2023 el Conservador salió de la bancada de gobierno. Antes, el 14-abr, se había pedido la renuncia de seis viceministros de esos partidos. [La salida del Conservador del 2-may-2023 y los seis viceministros del 14-abr no figuran en la nota citada.]",
+    "nivel": "nacional",
+    "evidencia": "prensa_verificada",
+    "fuente": "El Espectador, «Reforma a la salud: el proyecto de la discordia que terminó con la coalición de gobierno»; Noticias RCN, abr-2023; El Tiempo, abr-2023.",
+    "url": "https://www.elespectador.com/politica/reforma-a-la-salud-el-proyecto-de-la-discordia-que-termino-con-la-coalicion-de-gobierno/",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "El Espectador leído: los partidos Liberal, Conservador y La U se unieron el 7-sep-2022; la coalición terminó el 25-abr-2023 (menos de ocho meses); ponencia de la reforma a la salud aprobada 10 a 8. El 73 %, los seis viceministros y el 2-may-2023 no están en la nota citada.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "paz-total-eln-mesa-nacional-2022",
+    "desde": 2022,
+    "hasta": null,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno de Gustavo Petro"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "ELN"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Mesa nacional de diálogo: ciclos en La Habana y Caracas; protocolo de cese al fuego bilateral, temporal y nacional.",
+    "contraprestacion": "No descrita en la fuente (el protocolo de cese al fuego bilateral es la contrapartida visible).",
+    "resultado": "VI ciclo en La Habana (protocolo de cese al fuego con documento del 5-feb-2024, citado con fecha del 14-feb-2024); el VII ciclo, previsto para el 8-22 de abril de 2024 en Caracas, fue congelado por el ELN y en su lugar las delegaciones se reunieron en Caracas del 12 al 22 de abril y acordaron realizarlo del 20 al 25 de mayo de 2024; el ELN convocó su VI Congreso el 12-abr-2024.",
+    "ruptura": "Estado posterior a mayo de 2024 pendiente de verificar con fuente primaria. Se quitó una referencia secundaria (Wikipedia) que no se pudo verificar.",
+    "nivel": "nacional",
+    "evidencia": "estudio",
+    "fuente": "Albeiro Caro, «La cohesión del ELN y su incidencia en el potencial de tránsito hacia la paz», Revista Sur (Corporación Nuevo Arco Iris), 29-abr-2024.",
+    "url": "https://www.sur.org.co/la-cohesion-del-eln-y-su-incidencia-en-el-potencial-de-transito-hacia-la-paz/",
+    "respaldo_delito": "no_aplica",
+    "respaldo_nota": "Proceso de paz; no se imputa delito.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: artículo de Revista Sur (29-abr-2024) leído; corregido el relato del VII ciclo y quitada la referencia a Wikipedia.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "paz-total-ley-2272-2022",
+    "desde": 2022,
+    "hasta": null,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno de Gustavo Petro (Comisionado de Paz)"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Congreso (Ley 2272 del 4-nov-2022)"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "ELN, disidencias de las FARC y otros grupos armados organizados"
+      },
+      {
+        "tipo": "narcotrafico",
+        "nombre": "Estructuras armadas organizadas de crimen de alto impacto (bandas urbanas y el Clan del Golfo)"
+      },
+      {
+        "tipo": "armado_paramilitar",
+        "nombre": "Estructuras armadas organizadas de crimen de alto impacto"
+      }
+    ],
+    "tipo_alianza": "armada_politica",
+    "objetivo": "Política de paz de Estado: conversaciones de paz con grupos armados organizados y «acercamientos» con estructuras armadas organizadas de crimen de alto impacto para su sometimiento a la justicia; zonas de ubicación temporal; regiones de paz.",
+    "contraprestacion": "Suspensión de órdenes de captura de los miembros representantes (art. 5, par. 2); zonas de ubicación temporal que no pueden estar en áreas urbanas ni son zonas de despeje (art. 5, par. 3).",
+    "resultado": "La Corte Constitucional (C-525 de 2023, Sala Plena) declaró exequible la ley por los cargos de forma y los acercamientos con estructuras de crimen de alto impacto; declaró inexequible «a juicio del Gobierno nacional» y condicionó los términos del sometimiento a que los defina el legislador y garantice los derechos de las víctimas; condicionó o declaró inexequibles las normas sobre zonas de ubicación temporal y excarcelación de voceros por separación de poderes. Arts. de 2022 con vigencia de cuatro años (art. 19) desde su promulgación.",
+    "ruptura": "Vigencia de cuatro años (hasta el 4-nov-2026): si el Congreso la prorrogó está pendiente de verificar. Cambio de gobierno el 7-ago-2026: estado de los procesos pendiente.",
+    "nivel": "nacional",
+    "evidencia": "fallo",
+    "fuente": "Ley 2272 de 2022 (Función Pública, Gestor Normativo); Corte Constitucional, Sentencia C-525 de 2023 (exp. D-15.099).",
+    "url": "https://www.corteconstitucional.gov.co/relatoria/2023/C-525-23.htm",
+    "respaldo_delito": "no_aplica",
+    "respaldo_nota": "Norma y control de constitucionalidad; no se imputa delito.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: sentencia C-525 de 2023 (200) leída en la parte resolutiva; Ley 2272 de 2022: expedición del 4-nov-2022, art. 19 (cuatro años). Si se prorrogó después de noviembre de 2026 sigue sin verificar.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A",
+      "F12B"
+    ],
+    "otras_fuentes": [
+      {
+        "id": "paz-total-ley-2272-2022",
+        "origen": "F12B",
+        "evidencia": "informe_oficial",
+        "fuente": "Ley 2272 de 2022, Secretaría del Senado.",
+        "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2272_2022.html",
+        "desde": 2022,
+        "hasta": null
+      }
+    ],
+    "nota_union": "F12B · paz-total-ley-2272-2022 daba evidencia «informe_oficial»; se conserva «fallo» de F12A, cuya verificación revisó el respaldo del hecho."
+  },
+  {
+    "id": "paz-total-comuneros-del-sur-narino-2023",
+    "desde": 2023,
+    "hasta": null,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno de Gustavo Petro (Oficina del Comisionado de Paz)"
+      },
+      {
+        "tipo": "armado_guerrilla",
+        "nombre": "Frente Comuneros del Sur (frente del ELN en Nariño)"
+      }
+    ],
+    "tipo_alianza": "territorial",
+    "objetivo": "Diálogo regional en Nariño con acompañamiento de la ONU, sin cese al fuego pero con medidas de desescalamiento.",
+    "contraprestacion": "No descrita en la fuente.",
+    "resultado": "Diálogos regionales desde agosto de 2023 con delegados de las Naciones Unidas y garante. El 27-abr-2024 el Gobierno dejó al Presidente la decisión de seguir dialogando con el frente.",
+    "ruptura": "Estado posterior pendiente de verificar.",
+    "nivel": "regional",
+    "evidencia": "estudio",
+    "fuente": "Albeiro Caro, Revista Sur (29-abr-2024).",
+    "url": "https://www.sur.org.co/la-cohesion-del-eln-y-su-incidencia-en-el-potencial-de-transito-hacia-la-paz/",
+    "respaldo_delito": "no_aplica",
+    "respaldo_nota": "Proceso de paz; no se imputa delito.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: artículo de Revista Sur (29-abr-2024) leído: diálogos regionales desde agosto de 2023 con la ONU como garante y comunicado del 27-abr-2024.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "paz-total-quibdo-bandas-clan-del-golfo-2024",
+    "desde": 2024,
+    "hasta": null,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno de Gustavo Petro (coordinador del diálogo en Quibdó)"
+      },
+      {
+        "tipo": "narcotrafico",
+        "nombre": "Bandas de Quibdó: Locos Yam, Los Mexicanos y RPS"
+      },
+      {
+        "tipo": "narcotrafico",
+        "nombre": "Clan del Golfo (proceso exploratorio separado; expansión sobre Quibdó)"
+      }
+    ],
+    "tipo_alianza": "territorial",
+    "objetivo": "Mesa sociojurídica de paz en Quibdó: desescalamiento de la violencia, reducción de homicidios y suspensión de extorsiones.",
+    "contraprestacion": "Beneficios del proceso sociojurídico a cambio de tregua; propuesta de una «Misión Quibdó» de transformación social.",
+    "resultado": "Acuerdo de desescalamiento firmado el 8 de agosto (de 2024, según la fecha de la nota); a comienzos de septiembre de 2024 las bandas anunciaron el levantamiento del cese al fuego pero siguieron en la mesa.",
+    "ruptura": "La expansión del Clan del Golfo sobre Quibdó presionó el proceso; el Clan no respondió a la ruta humanitaria de tregua propuesta.",
+    "nivel": "municipal",
+    "evidencia": "prensa_verificada",
+    "fuente": "El Espectador, «La expansión del Clan presiona negativamente el proceso con bandas en Quibdó», 3-sep-2024.",
+    "url": "https://www.elespectador.com/colombia-20/paz-y-memoria/clan-del-golfo-expansion-en-choco-amenaza-a-proceso-con-bandas-criminales-de-quibdo/",
+    "respaldo_delito": "no_aplica",
+    "respaldo_nota": "Proceso sociojurídico; no se imputan delitos a personas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F12A: nota de El Espectador (3-sep-2024) leída: acuerdo del 8 de agosto, tres bandas, levantamiento del cese al fuego y expansión del Clan del Golfo.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12A"
+    ]
+  },
+  {
+    "id": "reforma-laboral-consulta-popular-2025",
+    "desde": 2025,
+    "hasta": 2025,
+    "actores": [
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno Petro"
+      },
+      {
+        "tipo": "congreso",
+        "nombre": "Senado de la República"
+      }
+    ],
+    "tipo_alianza": "legislativa",
+    "objetivo": "Aprobar la reforma laboral, con la amenaza de una consulta popular como presión sobre el Congreso.",
+    "contraprestacion": "El Gobierno retira la consulta si el Congreso aprueba la reforma.",
+    "resultado": "El Senado negó la consulta popular el 14-may-2025 (49 votos por el no, según Cambio Colombia). Los demás datos de esta fila (47 votos a favor, la segunda votación del 17-jun-2025 con 52 y dos votos, la aprobación de la reforma laboral y la derogatoria del decreto) no están en la nota citada y quedan sin verificar.",
+    "ruptura": "La consulta quedó sin uso una vez aprobada la reforma.",
+    "nivel": "nacional",
+    "evidencia": "prensa_verificada",
+    "fuente": "La República, 2025; Cambio Colombia, 2025.",
+    "url": "https://cambiocolombia.com/poder/articulo/2025/5/senado-niega-la-consulta-popular-del-gobierno-de-gustavo-petro",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Cambio Colombia leído: la plenaria del Senado negó la consulta con 49 votos por el no (14-may-2025). No aparecen en la nota el conteo a favor, la votación del 17-jun-2025 ni el trámite de la reforma: marcados como no verificados.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "alianza-por-la-vida-pacto-historico-2026",
+    "desde": 2026,
+    "hasta": 2026,
+    "actores": [
+      {
+        "tipo": "partido",
+        "nombre": "Pacto Histórico (fusión de Unión Patriótica, Polo Democrático Alternativo, Partido Comunista Colombiano, Colombia Humana y Progresistas)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Alianza Verde"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "En Marcha (no mencionado en el informe de la UE)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "MAIS"
+      },
+      {
+        "tipo": "sindicato",
+        "nombre": "CUT (respaldo a Cepeda; no mencionada en el informe de la UE)"
+      }
+    ],
+    "tipo_alianza": "electoral",
+    "objetivo": "Unificar a la izquierda en una sola lista tras la aprobación de última hora del CNE para el 8-mar-2026 y presentar a Iván Cepeda como candidato de la coalición «Alianza por la Vida».",
+    "contraprestacion": "Cierre de listas y reparto de espacios a cambio de unidad.",
+    "resultado": "El Pacto Histórico aumentó su representación en el nuevo Congreso y consolidó su posición como principal fuerza de la izquierda; Cepeda pasó a la segunda vuelta con 40,9 % (De la Espriella obtuvo 43,7 %; participación de 57,9 %) y en la segunda vuelta obtuvo 48,7 %.",
+    "ruptura": "Perdió la segunda vuelta por unos 250 mil votos.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "Misión de Observación Electoral de la Unión Europea, Colombia 2026, Informe final (legislativas 8-mar, presidenciales 31-may, segunda vuelta 21-jun-2026). Contraste: El Espectador, «Estos son los respaldos y alianzas que tienen De la Espriella y Cepeda para segunda vuelta».",
+    "url": "https://www.eeas.europa.eu/sites/default/files/2026/documents/Informe%20final%20EU%20EOM%20Colombia%202026%20ES.pdf",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Informe final de la UE leído. Corregido: Cepeda pasó a la segunda vuelta con 40,9 % (De la Espriella, 43,7 %) y obtuvo 48,7 % en la segunda. «En Marcha» y la CUT no aparecen en el informe: marcados.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "consultas-interpartidistas-2026",
+    "desde": 2026,
+    "hasta": 2026,
+    "actores": [
+      {
+        "tipo": "partido",
+        "nombre": "Centro y centroderecha (Gran Consulta por Colombia)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Centroizquierda (Frente por la Vida)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Centro (Consulta de las Soluciones)"
+      }
+    ],
+    "tipo_alianza": "electoral",
+    "objetivo": "Tres consultas interpartidistas el 8-mar-2026 para escoger candidato presidencial por coalición.",
+    "contraprestacion": "Los contendientes derrotados quedan obligados por ley a respaldar al ganador.",
+    "resultado": "Ganaron Paloma Valencia (Gran Consulta por Colombia, de centroderecha), Roy Barreras (Frente por la Vida, de centroizquierda) y Claudia López (Consulta de las Soluciones, de centro), que pasaron a la elección del 31 de mayo.",
+    "ruptura": "El CNE rechazó la inscripción del precandidato Iván Cepeda en el Frente por la Vida porque ya había participado en una primaria interpartidista en oct-2025 y la ley prohíbe segundas primarias para la misma elección; Cepeda sostuvo que la de octubre era intrapartidista porque los partidos se estaban fusionando.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "Misión de Observación Electoral de la Unión Europea, Colombia 2026, Informe final (legislativas 8-mar, presidenciales 31-may, segunda vuelta 21-jun-2026).",
+    "url": "https://www.eeas.europa.eu/sites/default/files/2026/documents/Informe%20final%20EU%20EOM%20Colombia%202026%20ES.pdf",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Informe final de la UE leído: tres consultas del 8-mar-2026, ganadores Valencia, Barreras y López, derrotados obligados por ley a respaldarlos; exclusión de Cepeda por el CNE.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "de-la-espriella-segunda-vuelta-2026",
+    "desde": 2026,
+    "hasta": 2026,
+    "actores": [
+      {
+        "tipo": "partido",
+        "nombre": "Defensores de la Patria (movimiento del candidato)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido Conservador (el informe de la UE lo ubica negociando caso por caso con el nuevo Gobierno)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Partido de la U (el informe de la UE lo ubica negociando caso por caso con el nuevo Gobierno)"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Cambio Radical"
+      },
+      {
+        "tipo": "partido",
+        "nombre": "Centro Democrático"
+      },
+      {
+        "tipo": "gremio",
+        "nombre": "Fenalco (no mencionado en el informe de la UE)"
+      }
+    ],
+    "tipo_alianza": "electoral",
+    "objetivo": "En el balotaje del 21-jun-2026, el candidato que había rechazado el apoyo formal de los partidos en la primera vuelta recibió el apoyo de la mayoría de los partidos tradicionales y de derecha.",
+    "contraprestacion": "Apoyo político y gremial a cambio de compromisos de gobierno (no medidos aquí).",
+    "resultado": "Elegido el 21-jun-2026 con 49,6 % frente a 48,7 % (unos 250 mil votos), con participación de 63 % (63,6 % y 26.344.960 votantes en el capítulo de resultados); la prensa registra la proclamación del CNE el 24-jun-2026.",
+    "ruptura": "Sin ruptura documentada.",
+    "nivel": "nacional",
+    "evidencia": "informe_oficial",
+    "fuente": "Misión de Observación Electoral de la Unión Europea, Colombia 2026, Informe final (legislativas 8-mar, presidenciales 31-may, segunda vuelta 21-jun-2026). Contraste: El Espectador (2026).",
+    "url": "https://www.eeas.europa.eu/sites/default/files/2026/documents/Informe%20final%20EU%20EOM%20Colombia%202026%20ES.pdf",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Informe final de la UE leído: 49,6 % contra 48,7 %, unos 250.000 votos; participación de 63 % en el resumen y 63,6 % (26.344.960 votantes) en el capítulo de resultados. El informe dice que recibió el apoyo de la mayoría de los partidos tradicionales y de derecha; tras la elección ubica al CD y a Cambio Radical con el Gobierno y al Liberal, Conservador y La U negociando caso por caso. Fenalco no aparece: marcado.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  },
+  {
+    "id": "fnc-fondo-cafe-renovacion-2026",
+    "desde": 2026,
+    "hasta": 2036,
+    "actores": [
+      {
+        "tipo": "gremio",
+        "nombre": "Federación Nacional de Cafeteros"
+      },
+      {
+        "tipo": "gobierno",
+        "nombre": "Gobierno De la Espriella (Hacienda y Agricultura)"
+      }
+    ],
+    "tipo_alianza": "economica_politica",
+    "objetivo": "Nuevos contratos de diez años del Fondo Nacional del Café y del Fondo de Estabilización de Precios, firmados en Santa Marta en noviembre de 2026.",
+    "contraprestacion": "Continuidad de la administración gremial a cambio de compromisos de inversión y de política cafetera.",
+    "resultado": "Contratos de diez años del FoNC y el FEPCafé firmados en Santa Marta (Vanguardia, 14-nov-2026; la prórroga previa de cinco meses vencía el 11-dic-2026); Forbes Colombia no se leyó.",
+    "ruptura": "Sin ruptura.",
+    "nivel": "nacional",
+    "evidencia": "prensa_verificada",
+    "fuente": "Vanguardia, 14-nov-2026; Forbes Colombia, 17-nov-2026.",
+    "url": "https://www.vanguardia.com/economia/2026/11/14/gobierno-renueva-por-diez-anos-el-fondo-nacional-del-cafe-y-el-fondo-de-estabilizacion-de-precios/",
+    "respaldo_delito": "no_aplica",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Vanguardia (14-nov-2026) leída: contratos de diez años del FoNC y el FEPCafé firmados en Santa Marta; la prórroga previa vencía el 11-dic-2026. Forbes no se leyó.",
+      "fecha": "2026-12"
+    },
+    "origen": [
+      "F12B"
+    ]
+  }
+]

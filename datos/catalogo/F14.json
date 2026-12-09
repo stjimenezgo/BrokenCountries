@@ -1,0 +1,2580 @@
+[
+  {
+    "id": "f14-bazzi-et-al-2022-panel-conflicto-municipal",
+    "nombre": "Panel municipal de violencia y factores de riesgo de Colombia (Colombia_prepped), paquete de «The Promise and Pitfalls of Conflict Prediction»",
+    "tipo": "replicacion",
+    "productor": "Samuel Bazzi, Robert A. Blair, Christopher Blattman, Oeindrila Dube, Matthew Gudgeon y Richard Peck; Harvard Dataverse (copias OSZB8E y FWVDD3); Review of Economics and Statistics 104(4):764-779",
+    "url": "https://doi.org/10.7910/DVN/OSZB8E",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6367799",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab (Stata .dta original; 63 MB), con scripts en R",
+    "cobertura": {
+      "desde": 1991,
+      "hasta": 2004,
+      "huecos": "Los predictores van de 1991 a 2004 y el resultado es la violencia del año siguiente (hasta 2005). Verificado con el DDI de Dataverse: 14.322 filas = 1.023 municipios × 14 años (panel equilibrado, 1991-2004); las 203 banderas mi_ marcan valores imputados con regresión y efectos fijos de departamento. Hay una versión extendida (colombia_prepped_extended.tab, 77 MB) que no inspeccioné."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "year, origmun, department, region",
+      "dv_clashes, dv_govatt, dv_paratt, dv_gueratt, dv_attacks, dv_violence (cada una con versiones DUM y HIGHDUM) y dv_violspike: violencia del año siguiente por tipo de actor",
+      "precios del café, petróleo, carbón, oro, plata y platino y su interacción con la exposición municipal (rhs_cofint, rhs_oilprod88, rhs_coalres78, rhs_mining78) con rezagos L0 a L2 (p. ej. rhs_lopL0, rhs_cofintxlinternalpL0)",
+      "ingresos y gastos municipales del DNP (41 variables rhs_dnp*: rhs_dnprevtot, rhs_dnpspendtot, rhs_dnprevtax, rhs_dnpspendcap y otras)",
+      "presencia estatal (judoffices, notaries, jail, hospital, schools, polinsp, taxoffice, postaloff, teleoff)",
+      "coca, amapola y erradicación (rhs_dcoca1994, rhs_hcoca1994, rhs_derrad1994, rhs_dpoppy1994, rhs_cocahec_col/bol/per con rezagos) y cultivo andino de coca",
+      "bases militares de EE. UU. y su interacción (rhs_usmil_bases6, rhs_usmil_lrmil_col, rhs_usmil_lrnar_col y productos con rezagos)",
+      "elecciones (47 variables rhs_elec_*)",
+      "herencia colonial (rhs_RoyalRoad, rhs_Encomiendas, rhs_SlaveShare1843, rhs_Pop1843, rhs_CrownEmployees, rhs_ColStatePresence)",
+      "geografía, clima, pendiente y aptitud para palma y caña",
+      "687 columnas en total: 455 predictores rhs_, 22 resultados dv_ y 203 banderas mi_ de imputación. Todos los predictores llevan el prefijo rhs_ (verif-F14: los nombres sin prefijo de la versión anterior del catálogo no existen tal cual)"
+    ],
+    "modulos": [
+      "territorio",
+      "estado",
+      "ilegal",
+      "politica",
+      "externo",
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "CC0. Es el panel municipal más completo para 1991-2004 que encontré con paquete público: junta en un solo archivo los choques de precios (café, petróleo, minerales, coca), la ayuda y las bases militares de EE. UU., las finanzas municipales del DNP, la presencia estatal, las elecciones y la herencia colonial. Los nombres de variable coinciden con los diseños de Dube y Vargas (cofint, linternalp, lop, oilprod88), Dube y Naidu (usmil_*) y Acemoglu, García-Jimeno y Robinson (RoyalRoad, Encomiendas); es una inferencia por nombres, hay que confirmarla en el apéndice. El resumen del artículo dice que los modelos identifican focos de violencia persistentes y que la violencia no es solo autorregresiva (los historiales desagregados predicen mejor). Las fuentes originales de la violencia no figuran en el README que leí. ADVERTENCIA (verif-F14): el campo origmun trae valores corruptos en el .tab de Dataverse (el DDI reporta máximo 7,08E19 y la última fila lleva 7.08237E19 para el departamento 70); no unir por origmun sin reconstruir el código DANE a partir de department y del orden de municipios.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (colombia_prepped.tab, 63,028,573 bytes, id 6367799); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. DDI de Dataverse (…/6367799/metadata/ddi): 14.322 casos y 687 variables (455 rhs_, 22 dv_, 203 mi_); rango de bytes del .tab (63 MB, sobre el tope de 50 MB, no se bajó entero): encabezado de 687 columnas, primera fila year=1991 y última year=2004 (14.322 = 1.023 municipios × 14 años, panel equilibrado).",
+      "fecha": "2026-12"
+    },
+    "cita": "Bazzi, S., Blair, R. A., Blattman, C., Dube, O., Gudgeon, M. y Peck, R. (2022). The Promise and Pitfalls of Conflict Prediction: Evidence from Colombia and Indonesia. Review of Economics and Statistics, 104(4), 764-779. doi:10.1162/rest_a_01016. Datos: Harvard Dataverse, doi:10.7910/DVN/OSZB8E."
+  },
+  {
+    "id": "f14-osorio-2023-panel-dube-vargas-y-seis-bases-de-actores-armados",
+    "nombre": "Panel municipal 1988-2005 con las variables del diseño de Dube y Vargas y seis medidas de presencia de actores armados en el paquete; el artículo publicado compara siete (paquete de «Are Many Sets of Eyes Better Than One?»)",
+    "tipo": "replicacion",
+    "productor": "Javier Osorio; Harvard Dataverse; International Interactions 49(2):268-285",
+    "url": "https://doi.org/10.7910/DVN/IBEO6B",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6908649",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab y csv (R); el archivo grande Col_data.tab pesa 51 MB",
+    "cobertura": {
+      "desde": 1988,
+      "hasta": 2005,
+      "huecos": "dube_vargas_similarity.tab trae 18 años (1988-2005) para 998 municipios (17.964 filas); data_actors.csv tiene 34.782 filas = 1.122 municipios × 31 años (1988-2018), con separador «;». No descargué Col_data.tab (51 MB). Los significados de los sufijos VI, CD, CL, IN, RC/RE y UC de las seis fuentes están en el artículo, no en el README."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "gueratt, paratt, clashes, casualties, govatt, guermass, parmass, guerkidpol, parkidpol (eventos violentos por tipo de actor)",
+      "oilprod88, coalprod04, coalres78, goldprod04, mining78 (exposición minera y petrolera)",
+      "cofint, ltop3cof, linternalp (café: intensidad e índice del precio)",
+      "lop, lgoldp, lcoalp, lsilverp, lplatp (precios internacionales en logaritmos)",
+      "coca, coca94, evercoca, yrspropara, lpop, rainfall, temperature",
+      "Paramilitaries, Guerrilla, FARC, ELN y AUC según cada una de seis fuentes (sufijos VI, CD, CL, IN, RC/RE, UC) y su unión (All)"
+    ],
+    "modulos": [
+      "territorio",
+      "ilegal",
+      "externo",
+      "parametros"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "similitud-jaccard-maxima-entre-medidas-de-presencia-armada-agregada",
+        "valor": 28.7,
+        "unidad": "% (índice de Jaccard; mejor caso)",
+        "contexto": "Siete medidas subnacionales de actores armados en Colombia; con guerrilla y paramilitares agregados la similitud llega como máximo a 28,7 %. Las cifras 37,1 % y 18,6 % que traía la descripción del depósito de Dataverse son de una versión previa con seis medidas; no usarlas.",
+        "donde": "Resumen del artículo publicado (International Interactions 49(2):268-285; texto confirmado en OpenAlex)"
+      },
+      {
+        "nombre": "similitud-jaccard-entre-medidas-de-grupos-armados-especificos",
+        "valor": 14.4,
+        "unidad": "% (índice de Jaccard)",
+        "contexto": "Misma comparación con grupos específicos (FARC, ELN, AUC): la similitud cae a 14,4 %.",
+        "donde": "Resumen del artículo publicado (International Interactions 49(2):268-285)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es lo más cercano a los datos del artículo de Dube y Vargas (REStud 2013) que encontré: el script de Osorio tiene una sección «replicate Dube and Vargas with different measures» y los nombres de variable coinciden (cofint, oilprod88, linternalp). No es el paquete de la revista; confirmar contra el apéndice de Dube y Vargas antes de citar cifras. Lección para el modelo (cifras del artículo publicado: Jaccard de 28,7 % con actores agregados y 14,4 % con grupos específicos; la descripción del depósito, con 37,1 % y 18,6 %, es de una versión previa): las fuentes de presencia armada coinciden poco, así que ninguna debe tratarse como verdad única. Licencia: datos CC0; el código lleva licencia MIT según el README.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (dube_vargas_similarity.tab, 6,784,503 bytes, id 6908649); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. Descargados dube_vargas_similarity.tab (17.964 filas × 107 columnas = 998 municipios × 18 años, 1988-2005; las 29 variables citadas existen) y data_actors.csv (34.782 filas × 33 columnas, separador «;», 1.122 municipios, 1988-2018) y README. El parámetro Jaccard se corrigió contra el resumen publicado (28,7 % y 14,4 %, siete medidas): las cifras 37,1 % y 18,6 % son de la descripción del depósito (versión previa con seis medidas).",
+      "fecha": "2026-12"
+    },
+    "cita": "Osorio, J. (2023). Are many sets of eyes better than one? Evaluating multiple databases of armed actors in Colombia. International Interactions, 49(2), 268-285. doi:10.1080/03050629.2023.2180500. Datos: Harvard Dataverse, doi:10.7910/DVN/IBEO6B."
+  },
+  {
+    "id": "f14-ch-shapiro-steele-vargas-2018-impuestos-y-conflicto-municipal",
+    "nombre": "Endogenous Taxation in Ongoing Internal Conflict: finanzas, elecciones, regalías y acciones armadas por municipio, 1988-2013",
+    "tipo": "replicacion",
+    "productor": "Rafael Ch, Jacob N. Shapiro, Abbey Steele y Juan F. Vargas; Harvard Dataverse; American Political Science Review 112(4):996-1015",
+    "url": "https://doi.org/10.7910/DVN/PCM2O2",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3157433",
+    "acceso": "abierto",
+    "licencia": "Sin licencia abierta: los términos del depósito prohíben distribuir o publicar los datos fuera de Harvard Dataverse",
+    "formato": "zip con .dta de Stata (52 MB) y do-files",
+    "cobertura": {
+      "desde": 1988,
+      "hasta": 2013,
+      "huecos": "Cobertura de 1988 a 2013 confirmada por los sufijos de año de ENDOGENOUS_TAXATION_V2.dta (26 familias fiscales y de conflicto × 26 años; población desde 1985, luces desde 1992). El panel anual largo (PANEL_FISCAL.dta) solo cubre 1993-2012. No medí cuántos municipios reportan cada variable fiscal en cada año. ENDOGENOUS_TAXATION_V2.dta está en formato ancho (un municipio por fila, año en el nombre)."
+    },
+    "unidad": "municipio (formato ancho: 1.182 filas por 5.876 variables; año en el sufijo)",
+    "variables": [
+      "población total, urbana y rural",
+      "ingresos totales, corrientes, tributarios, predial e industria y comercio (ICA), regalías, transferencias nacionales y del SGP",
+      "gasto corriente y total; inversión por sector (educación, salud, agua, transporte, fortalecimiento institucional, promoción del desarrollo, servicios públicos)",
+      "concentración electoral (índices de Herfindahl de candidatos a Senado, Cámara y alcaldía, margen de victoria, participación)",
+      "regalías por petróleo, carbón, oro-plata-platino, níquel, esmeraldas y hierro",
+      "acciones armadas por municipio-año de FARC, ELN, AUC, paramilitares y guerrillas (variables farc, eln, auc, para, guer)",
+      "luminosidad nocturna 1992-2013; encuesta de estatutos tributarios municipales",
+      "PANEL_FISCAL_pc.dta: 80 variables fiscales per cápita para 1.122 municipios, SIN año (es un corte); PANEL_FISCAL.dta: panel anual de 22.440 filas (1.122 municipios × 20 años, 1993-2012) y 429 variables; LIGHT92_13.dta: luces nocturnas, 23.298 filas"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "territorio",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es el panel fiscal municipal más largo con paquete de replicación que encontré: cubre 1988-2013, es decir, los tres años previos a la Constitución de 1991 y el giro de la descentralización. Sirve para calibrar recaudo propio, transferencias y regalías por municipio y para validar cómo reacciona el recaudo a la violencia. Términos del depósito: no distribuir ni publicar los datos fuera de Harvard Dataverse; no copiarlos al repositorio, citar y descargar de allí.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (DATA.zip, 52,267,784 bytes, id 3157433); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. DATA.zip descargado (52,3 MB) y leídas las cabeceras Stata: ENDOGENOUS_TAXATION_V2.dta = 1.182 obs × 5.876 variables (418 familias con sufijo de año; fiscales y de conflicto 1988-2013); PANEL_FISCAL_pc.dta = 1.122 obs × 81 variables (sin año: corte); PANEL_FISCAL.dta = 22.440 filas (1.122 municipios × 20 años, 1993-2012) × 429 variables; LIGHT92_13.dta = 23.298 filas × 5 variables. Variables farc, eln, auc, para y guer presentes.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ch, R., Shapiro, J. N., Steele, A. y Vargas, J. F. (2018). Endogenous Taxation in Ongoing Internal Conflict: The Case of Colombia. American Political Science Review, 112(4), 996-1015. doi:10.1017/S0003055418000333. Datos: Harvard Dataverse, doi:10.7910/DVN/PCM2O2."
+  },
+  {
+    "id": "f14-fergusson-querubin-ruiz-vargas-2021-elecciones-locales-y-violencia",
+    "nombre": "The Real Winner's Curse: elecciones de alcaldía 1997-2011 y violencia paramilitar por municipio",
+    "tipo": "replicacion",
+    "productor": "Leopoldo Fergusson, Pablo Querubín, Nelson A. Ruiz y Juan F. Vargas; Harvard Dataverse; American Journal of Political Science 65(1):52-68",
+    "url": "https://doi.org/10.7910/DVN/KQU3RR",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3465784",
+    "acceso": "abierto",
+    "licencia": "Sin licencia declarada: el depósito pide contactar a los autores antes de usar los datos",
+    "formato": "tab (Stata .dta original) y do-files",
+    "cobertura": {
+      "desde": 1997,
+      "hasta": 2011,
+      "huecos": "Solo cinco elecciones locales (1997, 2000, 2003, 2007, 2011). La violencia de eventos viene de Restrepo, Vargas y Spagat (2003) actualizada hasta 2014 por la Universidad del Rosario, y llega al archivo solo como tasa per cápita."
+    },
+    "unidad": "municipio-elección-candidato (9.216 filas; columnas vote_share y party_code)",
+    "variables": [
+      "year, muni_code",
+      "parvio_ip4_pc (violencia paramilitar per cápita)",
+      "vote_share, votes, party_code, vote_share2, winxvote_share",
+      "left_mayor, right_mayor, other_mayor, unknown_mayor y sus sucesores",
+      "left94, right94 (voto de 1994)",
+      "pobl_tot, indrural, altura, discapital, dismdo, Violencia_48_a_53, ind_alfa1993, rainfall, coca94d, regiones"
+    ],
+    "modulos": [
+      "politica",
+      "territorio",
+      "alianzas",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "violencia-paramilitar-tras-victoria-estrecha-de-izquierda-excluida",
+        "valor": 1,
+        "unidad": "desviaciones estándar de eventos violentos de paramilitares",
+        "contexto": "Regresión discontinua en alcaldías: partido de izquierda antes excluido gana por margen estrecho. No hay efecto sobre la violencia guerrillera ni tras victorias de derecha u otros partidos nuevos",
+        "donde": "Resumen del artículo (AJPS 65(1):52-68); texto confirmado en OpenAlex"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Cuantifica la reacción de las élites tradicionales (con ventaja comparativa en violencia) cuando entra un actor político nuevo: es un parámetro directo para un acople «apertura política que amenaza élites locales produce violencia armada aliada a ellas». Condiciones de uso: el depósito dice que tiene información limitada sobre su uso y pide contactar a los autores.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (complete_sample.tab, 1,955,588 bytes, id 3465784); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. complete_sample.tab descargado (1,96 MB): 9.216 filas × 32 columnas; años de elección 1997 (1.804 filas), 2000, 2003, 2007 y 2011. El parámetro de 1 desviación estándar se confirmó contra el resumen del artículo (OpenAlex/Crossref).",
+      "fecha": "2026-12"
+    },
+    "cita": "Fergusson, L., Querubín, P., Ruiz, N. A. y Vargas, J. F. (2021). The Real Winner's Curse. American Journal of Political Science, 65(1), 52-68. doi:10.1111/ajps.12508. Datos: Harvard Dataverse, doi:10.7910/DVN/KQU3RR."
+  },
+  {
+    "id": "f14-acemoglu-fergusson-robinson-romero-vargas-2020-falsos-positivos",
+    "nombre": "The Perils of High-Powered Incentives: paquete de replicación sobre los «falsos positivos» del Ejército, 2000-2010",
+    "tipo": "replicacion",
+    "productor": "Daron Acemoglu, Leopoldo Fergusson, James A. Robinson, Dario Romero y Juan F. Vargas; openICPSR (E111542); American Economic Journal: Economic Policy 12(3):1-43",
+    "url": "https://www.openicpsr.org/openicpsr/project/111542/view",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente (paquete de Stata probable)",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2010,
+      "huecos": "Cobertura según la descripción de DataCite (recolección 2000-2010). No pude ver los archivos ni sus formatos (openICPSR devuelve 403 a clientes automáticos). El acceso «registro gratuito» es la política general de openICPSR, no lo comprobé aquí."
+    },
+    "unidad": "municipio-anual (panel de municipios, según la descripción) con datos de brigadas",
+    "variables": [
+      "muertes de civiles presentadas como bajas en combate («falsos positivos») por municipio",
+      "periodo de incentivos de alto poder (recompensas por bajas)",
+      "proporción de brigadas al mando de coroneles frente a generales",
+      "calidad de las instituciones judiciales locales",
+      "indicadores de seguridad municipal"
+    ],
+    "modulos": [
+      "estado",
+      "territorio",
+      "politica",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Parámetro de agente-principal dentro del aparato armado del Estado: incentivos fuertes sobre una métrica observable (bajas) producen violaciones donde el control judicial es débil y donde los mandos tienen más incentivo de carrera. Sirve para modelar «motivos de quienes deciden saltarse las reglas» dentro de la fuerza pública. Variables listadas según la descripción, no según el diccionario.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre en el navegador: 5 autores, Time Period 2000-2010, unidad municipios-año, carpetas Data, Programs, Tables y readme.pdf (126,9 KB); fuentes CINEP, CERAC, Procuraduría, CEDE, DANE, DNP e ICFES. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Acemoglu, D., Fergusson, L., Robinson, J. A., Romero, D. y Vargas, J. F. (2020). The Perils of High-Powered Incentives: Evidence from Colombia's False Positives. American Economic Journal: Economic Policy, 12(3), 1-43. doi:10.1257/pol.20180168. Paquete: doi:10.3886/E111542V1."
+  },
+  {
+    "id": "f14-ortega-poveda-2024-resistencia-civil-y-represion-rebelde-1985-2005",
+    "nombre": "Resistance and Repression: panel municipal 1985-2005 de resistencia civil y violencia rebelde, con votos de concejo 1984-2003 y casos del Observatorio de Memoria y Conflicto",
+    "tipo": "replicacion",
+    "productor": "Pablo Ortega Poveda; Harvard Dataverse (doi:10.7910/DVN/WKIJGS)",
+    "url": "https://doi.org/10.7910/DVN/WKIJGS",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/10590272",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab, xlsx y R (RData); el paquete completo pesa varios cientos de MB",
+    "cobertura": {
+      "desde": 1985,
+      "hasta": 2005,
+      "huecos": "El panel de análisis (3,4 MB) tiene 22.437 filas y 20 columnas (21 años, 1985-2005) con variables ya transformadas; los casos crudos del OMC son 11 xlsx de la actualización de septiembre de 2023. El resultado de concejo cubre 1984 a 2003 (nueve elecciones). No identifiqué la revista de publicación."
+    },
+    "unidad": "municipio-anual (panel de análisis); municipio-partido-elección (concejos)",
+    "variables": [
+      "year, divipola",
+      "muertes de civiles por FARC y ELN (dv4b, dv2) y casos por tipo de objetivo (civil, militar, ambiguo) del Observatorio de Memoria y Conflicto (CNMH)",
+      "estrategias de resistencia civil (protesta, santuario, autodefensa; índices iv2, iv3, iv4b)",
+      "controles: población, ruralidad, necesidades básicas insatisfechas 1985, presencia militar, representación de izquierda en el concejo",
+      "Concejo_1984-2003.tab (29 MB): votos y curules por partido y municipio (coddpto, divipola, codigo_partido, votos, curules)",
+      "población municipal DANE por área, sexo y edad 1985-2017 (xlsx)"
+    ],
+    "modulos": [
+      "territorio",
+      "sociedad",
+      "politica",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es una de las pocas fuentes con paquete de replicación que baja a los años ochenta a escala municipal (concejos desde 1984, casos de conflicto desde 1985, población y NBI de 1985). Sirve para ver la relación entre izquierda local, resistencia civil y violencia rebelde antes de la Constitución de 1991 y como línea base 1985-1990 para actores.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (Ortega(2024)-DataAnalysis_Updated(09302024).tab, 3,384,560 bytes, id 10590272); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. Panel .tab descargado (3,4 MB): 22.437 filas × 20 columnas, años 1985-2005 (21 años).",
+      "fecha": "2026-12"
+    },
+    "cita": "Ortega Poveda, P. (2024). Replication Data for: Resistance and Repression. How Do Rebels Respond to Civilian Self-Protection Strategies in War Zones? Harvard Dataverse, doi:10.7910/DVN/WKIJGS."
+  },
+  {
+    "id": "f14-ahmed-johnson-vasquez-cortes-2025-titulacion-colectiva-y-ataques-1980-2012",
+    "nombre": "Land Titling, Race, and Political Violence: panel municipal 1980-2012 de titulación colectiva, ataques por actor y herencia colonial",
+    "tipo": "replicacion",
+    "productor": "Ali Ahmed, Marcus Johnson y Mateo Vásquez-Cortés; Harvard Dataverse; World Politics 77(4):812-853",
+    "url": "https://doi.org/10.7910/DVN/R86PKT",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/10858481",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab (Stata original), shapefiles y do-files",
+    "cobertura": {
+      "desde": 1980,
+      "hasta": 2012,
+      "huecos": "Panel de 37.026 filas (1.122 municipios por 33 años). La fuente primaria de las series de ataques (sumattacks_*) no figura en el encabezado; hay que mirarla en el codebook (codebook_land.docx). Los totales por año son mis sumas sobre el archivo descargado."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "Año, coddepto, codmpio",
+      "total_land_title, landtitle, any_title (titulación colectiva, incluida la Ley 70 de comunidades negras), reserve_land_title",
+      "sumattacks_public, sumattacks_guerrilla, sumattacks_paramilitary",
+      "herencia colonial: TotalCrownEmployees, ColStatePresenceIdx, num_encomiendas1560, presence_mines1560, pop1843, royalroaddist, foundation_date",
+      "presencia estatal: courts, notary, police_posts, hospital, health_center, schools, jails, tax_office, agbank_office",
+      "landgini02, tracts, avaluo_rur_pcrur, area_titul_comunidades_negras, area_resguardos_indigenas, hectareas_titulos_mineros, hectareas_oil_gas",
+      "1985: auc85, fuerza85, guerrillas85, totviolencia85, pct_minority85; anucraids1971_78 (invasiones de tierra de la ANUC 1971-78); conflictos_1901_1917, conflictos_1918_1931; Violencia_48_a_53"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "estado",
+      "alianzas",
+      "parametros"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "ataques-paramilitares-1985",
+        "valor": 295,
+        "unidad": "ataques (suma de sumattacks_paramilitary en los 1.122 municipios)",
+        "contexto": "Serie para validar la trayectoria de la violencia paramilitar; fuente primaria por confirmar",
+        "donde": "master_violence_landtitle_caracteristicas.tab; cálculo propio"
+      },
+      {
+        "nombre": "ataques-paramilitares-1990",
+        "valor": 80,
+        "unidad": "ataques (suma de sumattacks_paramilitary)",
+        "contexto": "Mismo archivo",
+        "donde": "master_violence_landtitle_caracteristicas.tab; cálculo propio"
+      },
+      {
+        "nombre": "ataques-paramilitares-2000",
+        "valor": 883,
+        "unidad": "ataques (suma de sumattacks_paramilitary)",
+        "contexto": "Mismo archivo",
+        "donde": "master_violence_landtitle_caracteristicas.tab; cálculo propio"
+      },
+      {
+        "nombre": "ataques-guerrilleros-1985",
+        "valor": 26,
+        "unidad": "ataques (suma de sumattacks_guerrilla)",
+        "contexto": "Mismo archivo",
+        "donde": "master_violence_landtitle_caracteristicas.tab; cálculo propio"
+      },
+      {
+        "nombre": "ataques-guerrilleros-1990",
+        "valor": 996,
+        "unidad": "ataques (suma de sumattacks_guerrilla)",
+        "contexto": "Mismo archivo",
+        "donde": "master_violence_landtitle_caracteristicas.tab; cálculo propio"
+      },
+      {
+        "nombre": "ataques-guerrilleros-2000",
+        "valor": 837,
+        "unidad": "ataques (suma de sumattacks_guerrilla)",
+        "contexto": "Mismo archivo",
+        "donde": "master_violence_landtitle_caracteristicas.tab; cálculo propio"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Panel de 1980 a 2012 con titulación de tierras, ataques por actor, presencia estatal, herencia colonial y señales de movilización campesina (invasiones de la ANUC 1971-78). El resultado central: la titulación colectiva de comunidades negras elevó los ataques paramilitares donde se solicitaron títulos, mientras la de campesinos e indígenas tuvo menos ataques después del reconocimiento. Es un acople directo entre reforma de tierras, élites armadas y minorías étnicas. Aviso (verif-F14): la serie paramilitar no es monótona (295 en 1985, 80 en 1990, 883 en 2000); la fuente primaria de sumattacks_* no está en el encabezado, así que no tratar esa caída de 1990 como hecho histórico sin leer el codebook.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (master_violence_landtitle_caracteristicas.tab, 13,895,934 bytes, id 10858481); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. master_violence_landtitle_caracteristicas.tab descargado (13,9 MB): 37.026 filas × 101 columnas, 1.122 municipios, 1980-2012; todas las variables citadas existen. Recalculé las 6 sumas por año de los parámetros y coinciden (295/80/883 paramilitares y 26/996/837 guerrilleros en 1985/1990/2000).",
+      "fecha": "2026-12"
+    },
+    "cita": "Ahmed, A., Johnson, M. y Vásquez-Cortés, M. (2025). Land Titling, Race, and Political Violence: Theory and Evidence from Colombia. World Politics, 77(4), 812-853. doi:10.1353/wp.2025.a971546. Datos: Harvard Dataverse, doi:10.7910/DVN/R86PKT."
+  },
+  {
+    "id": "f14-weintraub-2016-ayuda-al-desarrollo-y-violencia-insurgente-1988-2010",
+    "nombre": "Do All Good Things Go Together? Ayuda al desarrollo y violencia insurgente: panel municipal 1988-2010",
+    "tipo": "replicacion",
+    "productor": "Michael Weintraub; Harvard Dataverse; Journal of Politics 78(4):989-1002",
+    "url": "https://doi.org/10.7910/DVN/PTIERC",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/2775842",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab y dta (Stata)",
+    "cobertura": {
+      "desde": 1988,
+      "hasta": 2010,
+      "huecos": "El panel está desbalanceado: 26.409 filas para 1.166 municipios y 23 años. La definición del tratamiento (variable treated y did) no está en los encabezados; está en el artículo."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "kciv_FARC, attacks_FARC, indiscrim_FARC (civiles muertos, ataques e ataques indiscriminados de las FARC)",
+      "armyraids (operativos del Ejército)",
+      "treated, did, period (tratamiento de ayuda y diseño de diferencias en diferencias)",
+      "medias 1998-2001 de ataques de paramilitares, choques guerrilla-paramilitares y choques con el gobierno",
+      "oil, gems, border, coca_hectares_2002, NBI_level, population_2005, share1998, share2002",
+      "dist_current_road, roads_ln, dismercado, orgncap2"
+    ],
+    "modulos": [
+      "territorio",
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Muestra los efectos de una política de ayuda al desarrollo en la violencia de las FARC, municipio por municipio. Sirve para parametrizar si «más presencia estatal con inversión» baja o sube la violencia insurgente. El programa estudiado y el signo del efecto hay que tomarlos del artículo; no los verifiqué.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (Weintraub_JOP_AidViolence_Stata13.tab, 5,241,718 bytes, id 2775842); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. .tab descargado (5,2 MB): 26.409 filas × 46 columnas, 1.166 municipios (divipola), años 1988-2010; 11 filas tienen el año vacío.",
+      "fecha": "2026-12"
+    },
+    "cita": "Weintraub, M. (2016). Do All Good Things Go Together? Development Assistance and Insurgent Violence in Civil War. The Journal of Politics, 78(4), 989-1002. doi:10.1086/686026. Datos: Harvard Dataverse, doi:10.7910/DVN/PTIERC."
+  },
+  {
+    "id": "f14-arjona-chacon-garcia-montoya-2025-asesinatos-de-politicos-locales",
+    "nombre": "The Impact of Political Assassinations on Turnout: casi 2.000 asesinatos de políticos locales, 1980-2023, y participación electoral por municipio",
+    "tipo": "replicacion",
+    "productor": "Ana Arjona, Mario Chacón y Laura García-Montoya; Harvard Dataverse; Proceedings of the National Academy of Sciences 122(11)",
+    "url": "https://doi.org/10.7910/DVN/CHXJRF",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/10806936",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab (Stata original)",
+    "cobertura": {
+      "desde": 1934,
+      "hasta": 2023,
+      "huecos": "El conjunto original cubre 1980-2023; el archivo kill_panel_calendar_year.tab solo trae municipio-años con al menos un hecho (1.966 filas, 695 municipios), con 21 muertes antes de 1980 en toda la muestra. Los paneles completos están en panel_full_final.tab y panel_datos_municipales.tab (no leídos)."
+    },
+    "unidad": "municipio-anual (concejales, alcaldes, candidatos y exfuncionarios muertos y atacados)",
+    "variables": [
+      "codemun, year",
+      "mayor_kills, council_kills, candidate_kills, inoffice_kills, exmayor_kills, formerserv_kills, any_kills (y *_att para intentos fallidos)",
+      "panel_datos_municipales.tab: panel municipal con participación y controles",
+      "violence_paracovbal_1993 y 2005 (cobertura paramilitar)",
+      "post_conflict_2019 y 2023, treatments_postconflict"
+    ],
+    "modulos": [
+      "politica",
+      "territorio",
+      "sociedad"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "asesinatos-de-politicos-locales-decada-1980",
+        "valor": 402,
+        "unidad": "muertes (suma de any_kills en el archivo)",
+        "contexto": "Muestra de 695 municipios con al menos un hecho; serie objetivo para validar la violencia contra políticos locales",
+        "donde": "kill_panel_calendar_year.tab; cálculo propio"
+      },
+      {
+        "nombre": "asesinatos-de-politicos-locales-decada-1990",
+        "valor": 675,
+        "unidad": "muertes (suma de any_kills)",
+        "contexto": "Mismo archivo",
+        "donde": "kill_panel_calendar_year.tab; cálculo propio"
+      },
+      {
+        "nombre": "asesinatos-de-politicos-locales-decada-2000",
+        "valor": 579,
+        "unidad": "muertes (suma de any_kills)",
+        "contexto": "Mismo archivo",
+        "donde": "kill_panel_calendar_year.tab; cálculo propio"
+      },
+      {
+        "nombre": "asesinatos-de-politicos-locales-decada-2010",
+        "valor": 154,
+        "unidad": "muertes (suma de any_kills)",
+        "contexto": "Mismo archivo",
+        "donde": "kill_panel_calendar_year.tab; cálculo propio"
+      },
+      {
+        "nombre": "asesinatos-de-politicos-locales-2020-2023",
+        "valor": 45,
+        "unidad": "muertes (suma de any_kills)",
+        "contexto": "Mismo archivo; solo cuatro años",
+        "donde": "kill_panel_calendar_year.tab; cálculo propio"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Serie larga de violencia contra políticos locales que arranca en los ochenta, justo donde el resto de la evidencia municipal es escasa. Resultado: los asesinatos reducen la participación electoral a corto y mediano plazo, incluso después del acuerdo de paz. Útil para el costo político de ser candidato y para validar el pico de los años noventa.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (kill_panel_calendar_year.tab, 226,118 bytes, id 10806936); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. kill_panel_calendar_year.tab descargado (226 KB): 1.966 filas × 28 columnas, 695 municipios, años 1934-2023. Recalculé la suma de any_kills por década y coincide con los parámetros: 402 / 675 / 579 / 154 / 45 (más 21 antes de 1980).",
+      "fecha": "2026-12"
+    },
+    "cita": "Arjona, A., Chacón, M. y García-Montoya, L. (2025). The impact of political assassinations on turnout: Evidence from Colombia. Proceedings of the National Academy of Sciences, 122(11). doi:10.1073/pnas.2414767122. Datos: Harvard Dataverse, doi:10.7910/DVN/CHXJRF."
+  },
+  {
+    "id": "f14-albarracin-milanese-valencia-wolff-2023-asesinato-de-lideres-sociales",
+    "nombre": "Local Competitive Authoritarianism and Post-Conflict Violence: asesinato de líderes sociales por municipio, 2017-2019",
+    "tipo": "replicacion",
+    "productor": "Juan Albarracín, Juan Pablo Milanese, Ivan Valencia y Jonas Wolff; Harvard Dataverse; International Interactions 49(2):237-267",
+    "url": "https://doi.org/10.7910/DVN/YKL6QK",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6563792",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab (Stata original)",
+    "cobertura": {
+      "desde": 2017,
+      "hasta": 2019,
+      "huecos": "Corte transversal: el periodo de asesinatos es 2017-2019 (variable asesinatos_total_1719); las demás variables son de años previos (coca 2016, oro 2017, presencia armada)."
+    },
+    "unidad": "municipio (corte transversal; 1.123 filas)",
+    "variables": [
+      "dep, mun, cod",
+      "asesinatos_new, asesinatos_total, asesinatos_dummy_1719, asesinatos_total_1719",
+      "hectareas_coca16, onzasoro17, tasahom1000",
+      "solicitud_RTDAF (solicitudes de restitución)",
+      "FARC_presence, Guerrilla_presence, paras_presence, criminal_presence, multiple_presence",
+      "nep_mun (partidos efectivos), logleft2015, Participacion, Vanhanen, judicial_mean, DifCon"
+    ],
+    "modulos": [
+      "territorio",
+      "politica",
+      "sociedad",
+      "ilegal"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es un corte transversal posterior al Acuerdo de 2016. Sirve para validar dónde se asesina a líderes sociales (competitividad política local, economías ilegales, restitución de tierras) pero no para dinámica en el tiempo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (lideres.tab, 185,696 bytes, id 6563792); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. lideres.tab descargado (186 KB): 1.123 filas × 24 columnas, corte transversal sin año; variables citadas presentes. Crossref: International Interactions 49(2):237-267.",
+      "fecha": "2026-12"
+    },
+    "cita": "Albarracín, J., Milanese, J. P., Valencia, I. y Wolff, J. (2023). Local competitive authoritarianism and post-conflict violence: An analysis of the assassination of social leaders in Colombia. International Interactions, 49(2), 237-267. doi:10.1080/03050629.2023.2142218. Datos: Harvard Dataverse, doi:10.7910/DVN/YKL6QK."
+  },
+  {
+    "id": "f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica",
+    "nombre": "The Rise and Persistence of Illegal Crops: coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
+    "tipo": "replicacion",
+    "productor": "Mounu Prem, Juan F. Vargas y Daniel Mejía; Harvard Dataverse; Review of Economics and Statistics 105(2):344-358",
+    "url": "https://doi.org/10.7910/DVN/RUTN7X",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/4442006",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab (Stata original); los datos de grilla están fuera del paquete",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2018,
+      "huecos": "MainData.tab cubre 2011-2018 (1.092 municipios, 8.736 filas); MainData_Long.tab cubre 2008-2018 con 10 variables (12.012 filas). Los datos de grilla de coca usados en dos regresiones y dos figuras no están en el paquete (se piden aparte, según el README). Los precios de la coca faltan en 2017."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "year, coddepto, muni_code",
+      "coca_area_grid, coca_area_extension, coca_area_new, sh_coca",
+      "sh_eradication, applications, PNIS, pr_PNIS, avg_sh_beneficiaries_fest",
+      "announcement (anuncio de política) y las covariables medidas antes del anuncio",
+      "FARC1, battalion_announcement, LabsDestuction, gold_11, dist_min, airportsR80, lndis_sea, lndis_ven",
+      "suitability, ShaptaPalma, ShaptaCacao",
+      "Data_PricesCoca: precio de hoja, pasta e hidrocloruro 2005-2018",
+      "Data_CountryCoca: coca de Colombia, Perú y Bolivia"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio",
+      "estado",
+      "externo",
+      "parametros"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "CC0. Por el título y las variables (announcement, PNIS, pr_PNIS), estudia un anuncio de política que promete beneficios a quien tiene coca y cómo eso atrae siembras que persisten. Es la mejor fuente de paquete abierto para la oferta de coca municipal reciente, y trae los precios de la coca como entrada. El cuerpo del efecto (magnitud del salto en siembras) debe tomarse de la tabla principal del artículo; no la verifiqué.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (MainData.tab, 4,067,226 bytes, id 4442006); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. Descargados MainData.tab (8.736 filas × 77 columnas = 1.092 municipios × 8 años, 2011-2018), MainData_Long.tab (12.012 filas × 10 columnas, 2008-2018, 1.092 municipios), Data_PricesCoca.tab (2005-2018 sin 2017; hoja, pasta e hidrocloruro) y README.rtf.",
+      "fecha": "2026-12"
+    },
+    "cita": "Prem, M., Vargas, J. F. y Mejía, D. (2023). The Rise and Persistence of Illegal Crops: Evidence from a Naive Policy Announcement. Review of Economics and Statistics, 105(2), 344-358. Datos: Harvard Dataverse, doi:10.7910/DVN/RUTN7X."
+  },
+  {
+    "id": "f14-campos-nieto-matiz-schenoni-2025-aspersion-aerea-y-violencia",
+    "nombre": "Spraying Conflict: aspersión aérea de coca y violencia armada, panel municipal 2000-2015",
+    "tipo": "replicacion",
+    "productor": "Juan Felipe Campos-Contreras, Camilo Nieto-Matiz y Luis Schenoni; Harvard Dataverse; British Journal of Political Science 55",
+    "url": "https://doi.org/10.7910/DVN/S2K8HA",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/10994409",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab (Stata original)",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2015,
+      "huecos": "Una sola tabla de 17.952 filas (1.122 municipios por 16 años). No confirmé el significado exacto de mulhom, statev y turf_violence: es mi lectura de los nombres."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "codmpio, year, regiones",
+      "errad_aerea, errad_manual, errad_total, d_errad_aerea_p90, errad_aerea_dummy",
+      "coca_hist_2000_2015",
+      "eventos per cápita de insurgentes, paramilitares y crimen organizado (percap_insur_events, percap_param_crimorg_events, percap_total_events)",
+      "homicidios múltiples (insur_mulhom, param_crimorg_mulhom), violencia contra el Estado (insur_statev, param_crimorg_statev), turf_violence (disputa entre grupos)",
+      "pop_tot, elevation, area_total, total_expenditure, MPI_2005, cov_light_mean, cov_desemp_fisc"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio",
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "CC0. Resultado según el resumen: la aspersión aérea aumenta la violencia, sobre todo la de paramilitares y organizaciones criminales (represalias contra el Estado, guerras territoriales, victimización civil), mientras la insurgente cambia poco. Es un parámetro de política (erradicación forzosa) que el motor de gobierno puede activar y que reacciona sobre el control territorial.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (bjps25_main_data.tab, 7,729,013 bytes, id 10994409); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. bjps25_main_data.tab descargado (7,7 MB): 17.952 filas × 82 columnas = 1.122 municipios × 16 años (2000-2015); las variables citadas existen.",
+      "fecha": "2026-12"
+    },
+    "cita": "Campos-Contreras, J. F., Nieto-Matiz, C. y Schenoni, L. (2025). Spraying Conflict: Aerial Drug Eradication and Armed Violence in Colombia. British Journal of Political Science, 55. doi:10.1017/S000712342500033X. Datos: Harvard Dataverse, doi:10.7910/DVN/S2K8HA."
+  },
+  {
+    "id": "f14-dion-russler-2008-coca-y-erradicacion-en-el-plan-colombia",
+    "nombre": "Eradication Efforts, the State, Displacement and Poverty: cultivo de coca por departamento durante el Plan Colombia",
+    "tipo": "replicacion",
+    "productor": "Michelle Dion y Catherine Russler; Harvard Dataverse; Journal of Latin American Studies 40(3):399-421",
+    "url": "https://doi.org/10.7910/DVN/KV19NN",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3131496",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab (Stata original) y do-files",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2005,
+      "huecos": "Corte transversal con rezagos a escala departamental (deptid); los años de las variables rezagadas no están en el encabezado. La cobertura 2001-2005 sale del resumen, no del archivo."
+    },
+    "unidad": "departamento (corte transversal con rezagos)",
+    "variables": [
+      "deptid",
+      "cocax100 y Lcocax100 (coca por 100 km²)",
+      "Lspraykm2 (aspersión aérea)",
+      "Ldisplaced (desplazados)",
+      "Lrec100, Lroads, Lcorrupt100, Lpoverty, Lpubinfra, Lagroecon",
+      "Lg100000 (gasto)"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio",
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "CC0. Resultado según el resumen: la aspersión aérea reduce la coca sobre todo por desplazamiento, y la coca es menos intensa donde hay más presencia estatal. Es una unidad departamental, más gruesa que el panel municipal de Campos et al., pero cubre el inicio del Plan Colombia.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (datameans031307.tab, 3,249 bytes, id 3131496); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. datameans031307.tab descargado: 32 filas (departamentos) × 12 variables.",
+      "fecha": "2026-12"
+    },
+    "cita": "Dion, M. L. y Russler, C. (2008). Eradication Efforts, the State, Displacement and Poverty: Explaining Coca Cultivation in Colombia during Plan Colombia. Journal of Latin American Studies, 40(3), 399-421. doi:10.1017/S0022216X08004380. Datos: Harvard Dataverse, doi:10.7910/DVN/KV19NN."
+  },
+  {
+    "id": "f14-angrist-kugler-2008-datos-de-coca-mortalidad-y-ocupacion",
+    "nombre": "Rural Windfall or a New Resource Curse? Datos de replicación: mortalidad por departamento, sexo y edad 1990-2000",
+    "tipo": "replicacion",
+    "productor": "Joshua D. Angrist y Adriana D. Kugler; Harvard Dataverse; Review of Economics and Statistics 90(2):191-215",
+    "url": "https://doi.org/10.7910/DVN/IBHUAX",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/1311347",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab (Stata y SAS originales) y zip",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2000,
+      "huecos": "Complementa el estudio ya catalogado en F13 (f13-angrist-kugler-2008-coca-ingreso-conflicto), que da los parámetros; este es el paquete con datos. data00.tab (12.544 filas) es mortalidad por departamento de ocupación, sexo y edad; los demás archivos (data_urban_alt, pop_sex, GSP, table10) no los abrí."
+    },
+    "unidad": "departamento-anual-sexo-edad",
+    "variables": [
+      "dep_ocu, year, sex, age",
+      "death, violent, disease, accident, violent_, homicide",
+      "populati (población)"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "CC0. Útil para validar la relación entre auge cocalero y muertes violentas en los noventa a escala departamental. Para la magnitud del efecto usar el catálogo F13.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (data00.tab, 441,247 bytes, id 1311347); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. data00.tab descargado (441 KB): 12.544 filas × 11 columnas, años 1990-2000.",
+      "fecha": "2026-12"
+    },
+    "cita": "Angrist, J. D. y Kugler, A. D. (2008). Rural Windfall or a New Resource Curse? Coca, Income, and Civil Conflict in Colombia. Review of Economics and Statistics, 90(2), 191-215. doi:10.1162/rest.90.2.191. Datos: Harvard Dataverse, doi:10.7910/DVN/IBHUAX."
+  },
+  {
+    "id": "f14-alvarez-2024-homicidio-actores-ilegales-y-coca-mensual-2012-2019",
+    "nombre": "Homicide and illegal actors in Colombia 2012-2019: panel mensual municipal de homicidios, coca, grupos armados y PNIS",
+    "tipo": "panel",
+    "productor": "Giovanny Alvarez; Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/0AIRTM",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/10215654",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab",
+    "cobertura": {
+      "desde": 2012,
+      "hasta": 2019,
+      "huecos": "Reúne cinco bases de terceros; el autor no detalla en la ficha cuáles. No hay revista identificada. Las fuentes originales de cada variable deben confirmarse antes de citar."
+    },
+    "unidad": "municipio-mes (96.712 filas)",
+    "variables": [
+      "id, municipality, depto, year, month",
+      "homicideraw (homicidios), pop",
+      "cocah2 (hectáreas de coca)",
+      "farc, dissidents, eln, agc, pnis (indicadoras de presencia)",
+      "school_enrollment, dropout_1to5, dropout_6to11, urban_pop, rural_pop, indigenous, black",
+      "gvaraw, gvamillion, gvapc (valor agregado)"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "CC0. Útil para validar el periodo posterior al Acuerdo de 2016 (fragmentación de actores, disidencias y AGC) con frecuencia mensual. Calidad media porque las fuentes de cada variable no están documentadas en la ficha.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (counternarcotics policy in colombia.tab, 11,822,619 bytes, id 10215654); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. .tab descargado (11,8 MB): 96.712 filas × 24 columnas, años 2012-2019.",
+      "fecha": "2026-12"
+    },
+    "cita": "Alvarez, G. (2024). Homicide and illegal actors in Colombia 2012-2019. Harvard Dataverse, doi:10.7910/DVN/0AIRTM."
+  },
+  {
+    "id": "f14-rozo-2018-homicidios-y-empresas-manufactureras",
+    "nombre": "Is Murder Bad for Business? Panel municipal 1995-2010 de homicidios, votos de Uribe, transferencias y luces nocturnas",
+    "tipo": "replicacion",
+    "productor": "Sandra V. Rozo; Harvard Dataverse; Review of Economics and Statistics 100(5):769-782",
+    "url": "https://doi.org/10.7910/DVN/8PTX1L",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3096863",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab (Stata original) y shapefile",
+    "cobertura": {
+      "desde": 1995,
+      "hasta": 2010,
+      "huecos": "Solo es replicable en parte: la Encuesta Anual Manufacturera de DANE, que da el resultado sobre empresas, es información confidencial y se consulta dentro de DANE; el paquete trae solo los controles públicos."
+    },
+    "unidad": "municipio-anual (1.122 municipios por 16 años)",
+    "variables": [
+      "muncod, year",
+      "hom_r (tasa de homicidios), lhom_r",
+      "s_uribe_02, s_uribe_06 (voto por Uribe, instrumento)",
+      "pop_tot, exp, sgp_educ, sgp_health, sgp_other (transferencias)",
+      "nlight95_y, s_ind_y, s_ss_y, s_agri_y, pebancaria_y, y_corr_tribut_IyC, hom94_y, ba_tot_vr"
+    ],
+    "modulos": [
+      "economia",
+      "territorio",
+      "politica",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "elasticidad del producto de las plantas a la tasa de homicidios (corregida en 2026)",
+        "valor": "−0,084 / −0,128 / −0,133 (EE 0,069 / 0,076 / 0,082)",
+        "unidad": "elasticidad",
+        "contexto": "variables instrumentales con F de primera etapa de 5,5-6,8; el intervalo incluye el cero; original −0,20",
+        "donde": "Fe de erratas, REStat 108(3): 862 (2026), Tabla 1 corregida"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "CC0. Une violencia homicida, votos de Uribe, transferencias, luces nocturnas y recaudo de industria y comercio en un panel de 1995 a 2010; es un buen insumo para calibrar el vínculo entre violencia local y actividad empresarial. El resultado sobre empresas depende de datos de DANE que hay que solicitar. [Integración de brechas, 5-dic-2026] Brecha 03: el PDF es de acceso abierto (CC BY 4.0) y se leyó completo con su fe de erratas del 21-may-2026 (REStat 108(3): 862): la elasticidad del producto de las plantas a los homicidios pasa de −0,20 a −0,084 / −0,128 / −0,133 (EE 0,069-0,082; F de primera etapa 5,5-6,8: instrumento débil), el número de firmas queda sin identificar (F ≈ 0) y la elasticidad agregada de −0,39 ya no existe. Mide homicidio común en 317 municipios urbanos, no conflicto armado. Las cifras corregidas salen de una sola copia (HTML de MIT Press; el PDF de la fe de erratas dio 403).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (figures1_3_4_data.tab, 901,902 bytes, id 3096863); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. figures1_3_4_data.tab descargado (902 KB): 17.952 filas × 6 columnas = 1.122 municipios × 16 años (1995-2010). Crossref: REStat 100(5):769-782. | Brecha 03 (5-dic-2026): artículo y fe de erratas leídos (HTML de MIT Press); paquete de replicación doi:10.7910/DVN/8PTX1L.",
+      "fecha": "2026-12"
+    },
+    "cita": "Rozo, S. V. (2018). Is Murder Bad for Business? Evidence from Colombia. Review of Economics and Statistics, 100(5), 769-782. doi:10.1162/rest_a_00735. Datos: Harvard Dataverse, doi:10.7910/DVN/8PTX1L."
+  },
+  {
+    "id": "f14-saavedra-romero-2021-mineria-ilegal-por-satelite-y-reforma-de-regalias",
+    "nombre": "Local Incentives and National Tax Evasion: minas ilegales identificadas con imágenes satelitales y reforma de regalías",
+    "tipo": "replicacion",
+    "productor": "Santiago Saavedra y Mauricio Romero; Harvard Dataverse; European Economic Review 138:103843",
+    "url": "https://doi.org/10.7910/DVN/NML0MG",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/4892598",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "zip y rar (varios GB de imágenes), shapefiles y código",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Paquete de varios GB (Data zip de 539 MB y diez .rar de unos 2 GB cada uno): no lo descargué. No confirmé el rango de años del panel."
+    },
+    "unidad": "municipio y pixel de imagen satelital (minas por municipio-año, según el resumen)",
+    "variables": [
+      "minas identificadas con aprendizaje automático sobre imágenes satelitales",
+      "reforma de regalías (cambio en transferencias a la localidad)",
+      "shapefiles municipales (Shapes.zip, 11 MB)"
+    ],
+    "modulos": [
+      "ilegal",
+      "fiscal",
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "CC0. Evidencia de que menores transferencias a la localidad donde ocurre la actividad gravada reducen los incentivos de las autoridades locales para frenar la evasión (minería ilegal). Es un parámetro de diseño del reparto de regalías. La estimación y su cifra están en el artículo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (Data_EEREV-D-20-01269R1.zip, 539,387,404 bytes, id 4892598); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. El contenido de los archivos no se re-leyó en esta verificación: solo metadatos, lista de archivos y tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Saavedra, S. y Romero, M. (2021). Local incentives and national tax evasion: The response of illegal mining to a tax reform in Colombia. European Economic Review, 138, 103843. doi:10.1016/j.euroecorev.2021.103843. Datos: Harvard Dataverse, doi:10.7910/DVN/NML0MG."
+  },
+  {
+    "id": "f14-prem-vargas-namen-2023-dividendo-de-paz-en-capital-humano",
+    "nombre": "The Human Capital Peace Dividend: cese al fuego permanente de las FARC y resultados educativos",
+    "tipo": "replicacion",
+    "productor": "Mounu Prem, Juan F. Vargas y Olga Namen; openICPSR (E135341); Journal of Human Resources 58(3)",
+    "url": "https://doi.org/10.3886/E135341V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": "CC BY 4.0 (ficha de ICPSR)",
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No pude ver los archivos (403). El periodo y la unidad de las pruebas Saber 11 deben leerse del paquete."
+    },
+    "unidad": "municipio y año (educación; unidad por confirmar)",
+    "variables": [
+      "resultados educativos (pruebas estandarizadas, según el resumen)",
+      "exposición al cese al fuego permanente de las FARC"
+    ],
+    "modulos": [
+      "territorio",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Complementa la ficha de estudio f13-prem-namen-vargas-capital-humano-paz del catálogo F13: aquí el paquete con datos. El estudio mide cuánto mejora la educación local cuando cesa el conflicto, un parámetro del dividendo de paz.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre en icpsr.umich.edu (ICPSR 135341, «Replication Data for: The Human Capital Peace Dividend», CC BY 4.0, versión V1.1 de 2-ago-2026); la lista de archivos no es visible en la ficha pública. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Prem, M., Vargas, J. F. y Namen, O. (2023). The Human Capital Peace Dividend. Journal of Human Resources, 58(3). Paquete: doi:10.3886/E135341V1."
+  },
+  {
+    "id": "f14-perilla-prem-purroy-2023-minas-antipersonal-y-paz",
+    "nombre": "How Peace Saves Lives: víctimas de minas antipersonal 2007-2019 y negociación de paz",
+    "tipo": "replicacion",
+    "productor": "Sergio Perilla, Mounu Prem y Miguel E. Purroy; openICPSR/ICPSR (E194681)",
+    "url": "https://doi.org/10.3886/E194681V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2007,
+      "hasta": 2019,
+      "huecos": "Periodo según DataCite (recolección 2007-2019). No pude ver los archivos."
+    },
+    "unidad": "municipio-anual (accidentes por minas; unidad por confirmar)",
+    "variables": [
+      "accidentes y víctimas de minas antipersonal por municipio y año",
+      "negociaciones de paz y desminado"
+    ],
+    "modulos": [
+      "territorio",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Mide cuántas vidas salva la reducción de accidentes por minas tras la paz y bajo qué condiciones institucionales. Es complementaria de F13 (f13-prem-purroy-vargas-minas-desminado).",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre en icpsr.umich.edu (ICPSR 194681, «Data for How Peace Saves Lives: Evidence from Colombia»): Geographic coverage Colombia y Time periods 2007-2019 (confirma la cobertura); archivos no visibles. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Perilla, S., Prem, M. y Purroy, M. E. (2023). How Peace Saves Lives: Evidence from Colombia. Paquete: doi:10.3886/E194681V1."
+  },
+  {
+    "id": "f14-tellez-2022-tierra-oportunismo-y-desplazamiento",
+    "nombre": "Land, Opportunism, and Displacement in Civil Wars: desplazamiento municipal, palma de aceite, restitución y encuesta de víctimas",
+    "tipo": "replicacion",
+    "productor": "Juan F. Téllez; Harvard Dataverse; American Political Science Review 116(2):403-418",
+    "url": "https://doi.org/10.7910/DVN/DG2J0F",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/4950806",
+    "acceso": "abierto",
+    "licencia": "Sin licencia abierta: los términos del depósito prohíben distribuir o publicar los datos fuera de Harvard Dataverse",
+    "formato": "rds y rda (R); diccionario en tab",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Los datos están en formato de R (rds); no los abrí, solo leí el diccionario de variables y el README. El rango de años del panel muni.rds no está en el diccionario."
+    },
+    "unidad": "municipio-anual (muni.rds), municipio (fondo.rds), individuo (survey.rds) y salarios (wages.rds)",
+    "variables": [
+      "cod_dane, year, disp_num, disp_rate (desplazamiento)",
+      "palm_presence, lnatprod, total_natpalm (palma de aceite)",
+      "farc_attack, farc_dummy, auc_dummy, coca",
+      "area_restitucion_total (Fondo de Tierras)",
+      "encuesta de víctimas (LRDP): displace, age, ed, sex",
+      "laViol_dum (La Violencia), nbi, altitude, disbogota"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "ilegal",
+      "economia"
+    ],
+    "usos": [
+      "parametro",
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Términos del depósito: no distribuir ni publicar fuera de Harvard Dataverse. Por el título y las variables (palma de aceite, desplazamiento, restitución), liga el desplazamiento con la expansión de la palma de aceite sobre tierra abandonada: un acople entre agroindustria, grupos armados y restitución. El signo y la magnitud hay que tomarlos del artículo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (muni.rds, 2,013,180 bytes, id 4950806); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. El contenido de los archivos no se re-leyó en esta verificación: solo metadatos, lista de archivos y tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Téllez, J. F. (2022). Land, Opportunism, and Displacement in Civil Wars: Evidence from Colombia. American Political Science Review, 116(2), 403-418. doi:10.1017/S0003055421001003. Datos: Harvard Dataverse, doi:10.7910/DVN/DG2J0F."
+  },
+  {
+    "id": "f14-fortou-johansson-munoz-mora-2023-control-armado-y-tierra-en-uraba",
+    "nombre": "Control, Dispute, and Concentration of Land During Civil War: predios rurales de Urabá por vereda",
+    "tipo": "replicacion",
+    "productor": "José Antonio Fortou, Sandra Lillian Johansson y Juan Carlos Muñoz-Mora; Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/QYPQAL",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6960394",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Una sola región (Urabá); datos catastrales a escala de vereda. No leí el archivo (142 KB) ni confirmé el rango de años."
+    },
+    "unidad": "predio y vereda (Urabá)",
+    "variables": [
+      "tamaño de predios y desigualdad de la tierra por vereda",
+      "control armado y disputa territorial",
+      "mecanismos de transferencia de tierra y número de transacciones"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "CC0. Resultado del resumen: los territorios disputados o bajo control paramilitar tienen predios más grandes, más desigualdad de la tierra y menos transacciones; los controlados por la insurgencia de izquierda tienen pequeños propietarios. Caso regional, no nacional.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (Munoz_etal_2023-Uraba.tab, 141,988 bytes, id 6960394); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. El contenido de los archivos no se re-leyó en esta verificación: solo metadatos, lista de archivos y tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fortou, J. A., Johansson, S. L. y Muñoz-Mora, J. C. (2023). Control, Dispute, and Concentration of Land During Civil War: Evidence from Colombia. Harvard Dataverse, doi:10.7910/DVN/QYPQAL."
+  },
+  {
+    "id": "f14-peralta-boltz-delacote-2025-restitucion-de-tierras-y-deforestacion",
+    "nombre": "Land Restitution and Deforestation in Colombia: paquete de replicación con datos municipales de cobertura, conflicto y reclamos de restitución",
+    "tipo": "replicacion",
+    "productor": "Laura Peralta, Marie Boltz, Philippe Delacote, Kenneth Houngbedji y Julien Jacob; Zenodo",
+    "url": "https://doi.org/10.5281/zenodo.17177023",
+    "url_datos": "https://zenodo.org/api/records/17177024/files/Replication_Package.zip/content",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "zip de 255,8 MB (Replication_Package.zip: do-files de Stata y datos en data/final) y README.pdf (127 KB)",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "El rango de años y la unidad exacta deben leerse del paquete (zip de 256 MB, sobre el tope de 50 MB: no se bajó). La descripción advierte que los datos de entrada del panel CEDE no se pueden redistribuir; los datos procesados sí van incluidos. El DOI de la ficha (…17177023) es el DOI conceptual y resuelve a la versión …17177024."
+    },
+    "unidad": "municipio (según la descripción)",
+    "variables": [
+      "cartografía municipal",
+      "cobertura del suelo y pérdida de bosque",
+      "tierra cultivada",
+      "indicadores socioeconómicos",
+      "dinámica del conflicto",
+      "reclamos de restitución"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Los datos son procesados (sin información sensible), listos para replicar. Sirve para ligar la restitución de tierras con el uso del suelo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14: la API de Zenodo (api/records/17177024) responde 200 desde este equipo (el 403 de la corrida anterior era un bloqueo temporal): título, 5 autores, CC BY 4.0, publicado el 24-sep-2025, archivos Replication_Package.zip (255.780.359 bytes) y README.pdf (127.542 bytes, descargado); un GET de rango a url_datos responde 206. El zip no se bajó por su tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Peralta, L., Boltz, M., Delacote, P., Houngbedji, K. y Jacob, J. (2025). Replication Package for Land Restitution and Deforestation in Colombia. Zenodo, doi:10.5281/zenodo.17177023."
+  },
+  {
+    "id": "f14-tundidor-2026-gini-de-tierra-y-analfabetismo-1950-1970",
+    "nombre": "Historical Land Inequality and Illiteracy Database for the Americas, 1950-1970 (Colombia por departamento)",
+    "tipo": "panel",
+    "productor": "Bárbara Tundidor; Zenodo",
+    "url": "https://doi.org/10.5281/zenodo.24697395",
+    "url_datos": null,
+    "acceso": "solicitud",
+    "licencia": "CC BY 4.0 declarada en el registro; el archivo tiene acceso restringido y se entrega solo por solicitud (afiliación y propósito de investigación)",
+    "formato": "xlsx con libro de códigos",
+    "cobertura": {
+      "desde": 1950,
+      "hasta": 1970,
+      "huecos": "Tres cortes (1950, 1960, 1970), no una serie anual. 12 países y 645 unidades subnacionales en total (Colombia está entre los 12 países); no pude contar cuántas son de Colombia porque el archivo está restringido. Registro publicado el 30-nov-2026; el listado de archivos viene vacío y api/records/24697396/files responde 403 «Permission denied»."
+    },
+    "unidad": "departamento-década (1950, 1960, 1970)",
+    "variables": [
+      "Gini de la tierra y proporción de latifundios (Largeholding Ratio)",
+      "analfabetismo total, urbano y rural",
+      "libro de códigos, notas metodológicas sobre umbrales de edad y cambios de límites, y referencias de los censos"
+    ],
+    "modulos": [
+      "tierra",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Construido a partir de censos agropecuarios y de población oficiales. Es de las pocas fuentes que fijan la desigualdad de la tierra y el analfabetismo hacia 1960-1970 a escala subnacional, el punto de arranque de un modelo que empiece en 1970. Es un depósito reciente (noviembre de 2026) de un solo autor: contrastar con los censos agropecuarios antes de usar cifras. CORRECCIÓN (verif-F14): la ficha decía acceso abierto, pero el depósito dice «access is restricted» y pide una solicitud; hasta que la concedan no es una fuente descargable ni cuenta para la columna vertebral.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F14: la API de Zenodo (api/records/24697396, HTTP 200) confirma título, autora, CC BY 4.0, cobertura de 12 países y 3 cortes (1950, 1960, 1970), publicación 30-nov-2026 y artículo asociado (Research in Economic History vol. 38, doi:10.1108/S0363-326820250000038004); los archivos no son visibles: la descripción exige solicitud de acceso. El DOI conceptual …24697395 resuelve a la versión …24697396.",
+      "fecha": "2026-12"
+    },
+    "cita": "Tundidor, B. (2026). Historical Land Inequality and Illiteracy Database for the Americas, 1950-1970: Original National and Subnational Data. Zenodo, doi:10.5281/zenodo.24697395."
+  },
+  {
+    "id": "f14-lara-rodriguez-2022-partidos-brutalidad-narcotrafico-y-corrupcion",
+    "nombre": "Party politics amid civil war: panel de partidos elegidos para cargos ejecutivos en 1.122 municipios, años 2010",
+    "tipo": "panel",
+    "productor": "Juan Sebastián Lara-Rodríguez; Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/77JATC",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6374507",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "xlsx y shapefile (250 MB)",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2019,
+      "huecos": "La ficha dice «durante los años 2010» sin año exacto. No identifiqué revista; la metodología de los índices de brutalidad y corrupción es del autor y no está contrastada."
+    },
+    "unidad": "municipio (1.122)",
+    "variables": [
+      "indicador compuesto de brutalidad",
+      "indicador de corrupción",
+      "narcotráfico (coca)",
+      "participación electoral",
+      "presencia de grupos armados no estatales",
+      "riesgo de fraude electoral",
+      "partido elegido para alcaldía, gobernación y presidencia"
+    ],
+    "modulos": [
+      "politica",
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "baja",
+    "notas": "CC0. Índices construidos por el propio autor, sin revisión por pares identificada. Úsese solo para explorar o validar patrones cualitativos, no para calibrar. Verif-F14: los indicadores de brutalidad, corrupción y narcotráfico por partido son índices del propio autor, no un fallo judicial ni un informe oficial; no usarlos para atribuir delitos a partidos o a personas ni como base de alianzas. Se quitó el módulo alianzas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (FINAL.xlsx, 1,512,572 bytes, id 6374507); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. El contenido de los archivos no se re-leyó en esta verificación: solo metadatos, lista de archivos y tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Lara-Rodríguez, J. S. (2022). Replication Data for: Party politics amid civil war: Brutality, narcotrafficking and corruption in Colombia's transition. Harvard Dataverse, doi:10.7910/DVN/77JATC."
+  },
+  {
+    "id": "f14-lara-rodriguez-2022-estructura-del-campo-en-guerra",
+    "nombre": "Structure of a Countryside at War: 13 variables rurales para 1.122 municipios, años 2010",
+    "tipo": "panel",
+    "productor": "Juan Sebastián Lara-Rodríguez; Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/F1OUKL",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6373740",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2019,
+      "huecos": "Corte transversal en la década de 2010 sin año exacto; fuente de cada variable por confirmar. Sin revista identificada."
+    },
+    "unidad": "municipio (1.122)",
+    "variables": [
+      "pobreza rural",
+      "progreso técnico rural",
+      "Gini rural",
+      "importaciones agroalimentarias",
+      "homicidios",
+      "ataques subversivos",
+      "desplazamiento forzado",
+      "coca",
+      "indicador de infraestructura",
+      "educación superior agropecuaria",
+      "distancia",
+      "población",
+      "área"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "economia"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "baja",
+    "notas": "CC0. Mismo autor y mismas reservas que la ficha anterior: índices construidos por él, sin revisión por pares identificada.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (Campo.xlsx, 140,012 bytes, id 6373740); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. El contenido de los archivos no se re-leyó en esta verificación: solo metadatos, lista de archivos y tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Lara-Rodríguez, J. S. (2022). Replication Data for: Structure of a Countryside at War: The case of Colombia. Harvard Dataverse, doi:10.7910/DVN/F1OUKL."
+  },
+  {
+    "id": "f14-alles-pachon-munoz-2021-votos-por-lista-y-departamento-1970-2002",
+    "nombre": "The Burden of Election Logistics: votos por lista y departamento para Cámara y Senado, 1970-2002, con índices de dispersión territorial del voto",
+    "tipo": "replicacion",
+    "productor": "Santiago Alles, Mónica Pachón y Manuela Muñoz; Harvard Dataverse; Journal of Politics 83(4):1635-1651",
+    "url": "https://doi.org/10.7910/DVN/IEQVC7",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3828244",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab (R) y shapefile de Antioquia",
+    "cobertura": {
+      "desde": 1970,
+      "hasta": 2002,
+      "huecos": "Diez elecciones legislativas entre 1970 y 2002 (cada cuatro años aproximadamente), a escala de departamento y lista, no de municipio. Los archivos de votos por municipio (APM_wVotes_mjP) no los abrí."
+    },
+    "unidad": "departamento-elección-lista (5.794 filas en el archivo del índice de Gini del voto)",
+    "variables": [
+      "department_name, year, chamber (HOUSE o SENATE), department_code, magnitude (número de escaños)",
+      "party_code, list_code, list_ID, vote_pct, n_mun, n_parties",
+      "Gini_idx, Gini_wt, G_idx (dispersión territorial del voto de cada lista)",
+      "liberal, conserv, reform",
+      "nbi, y_total_adj_pc (necesidades básicas y recaudo per cápita)",
+      "ciclos electorales: pres_cycle, gub_cycle, assy_cycle, may_cycle"
+    ],
+    "modulos": [
+      "politica",
+      "alianzas",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "CC0. Es de las pocas fuentes con listas electorales desde 1970 con paquete de replicación (la alternancia presidencial del Frente Nacional termina en 1974). Sirve para calibrar la fragmentación de listas liberal y conservadora, la dispersión territorial de las maquinarias y el efecto de la logística electoral (papeletas y magnitud del distrito) sobre la influencia territorial.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (APM_GiniIdx_RepData.tab, 1,454,066 bytes, id 3828244); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. APM_GiniIdx_RepData.tab descargado (1,45 MB): 5.794 filas × 32 columnas, 10 años de elección entre 1970 y 2002.",
+      "fecha": "2026-12"
+    },
+    "cita": "Alles, S., Pachón, M. y Muñoz, M. (2021). The Burden of Election Logistics: Election Ballots and the Territorial Influence of Party Machines in Colombia. The Journal of Politics, 83(4), 1635-1651. doi:10.1086/711899. Datos: Harvard Dataverse, doi:10.7910/DVN/IEQVC7."
+  },
+  {
+    "id": "f14-navia-2024-fragmentacion-partidista-congreso-1958-1990",
+    "nombre": "Número efectivo de partidos y de facciones por departamento, Senado y Cámara, 1958-1990",
+    "tipo": "panel",
+    "productor": "Patricio D. Navia; Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/3T0UA5",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/10254688",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab (Stata original) y do-file",
+    "cobertura": {
+      "desde": 1958,
+      "hasta": 1990,
+      "huecos": "Once elecciones (1958, 1962, 1964, 1966, 1968, 1970, 1974, 1978, 1982, 1986 y 1990) por 29 departamentos (434 filas). Solo mide partidos y facciones, no votos por candidato. Sin revista identificada."
+    },
+    "unidad": "departamento-elección",
+    "variables": [
+      "Depto, Ano",
+      "MD (magnitud del distrito)",
+      "NEPElecciones, NELElecciones, NEFCongreso, NEPCongreso (partidos y facciones efectivos)",
+      "SenadoDummy, FNDummy (Frente Nacional), Dummypresidencialesconcurrentes, Dummypresidenteliberal",
+      "Alfabetizacion, Urbano, Poblacion, LogPoblacion",
+      "NumeroEscanosCamara, NumerodeUnidadesElectorales"
+    ],
+    "modulos": [
+      "politica",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "CC0. Cubre el Frente Nacional y los años ochenta, justo donde los datos electorales con paquete son escasos. Útil para calibrar el número de facciones dentro de cada partido y su relación con la magnitud del distrito en el periodo en que dos partidos se repartían el poder.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (Variables NEP y NEF Colombia Senado y Cámara 1958-1990.tab, 60,992 bytes, id 10254688); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. .tab descargado (61 KB): 434 filas × 19 columnas, 11 años entre 1958 y 1990.",
+      "fecha": "2026-12"
+    },
+    "cita": "Navia, P. D. (2024). Replication Data for: The effects of district magnitude on the number of intra-party factions: The case of Colombia. Harvard Dataverse, doi:10.7910/DVN/3T0UA5."
+  },
+  {
+    "id": "f14-rueda-2017-compra-de-votos-y-tamano-de-mesa",
+    "nombre": "Small Aggregates, Big Manipulation: compra de votos, reportes de manipulación y resultados por grupo de votación",
+    "tipo": "replicacion",
+    "productor": "Miguel R. Rueda; Harvard Dataverse; American Journal of Political Science 61(1):163-177",
+    "url": "https://doi.org/10.7910/DVN/K6ZOOW",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/2796070",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (con términos adicionales en la ficha)",
+    "formato": "zip con datasets en Stata, código en Matlab y R (34 MB)",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No abrí el zip de 34 MB; años de las elecciones y unidad de los datasets por confirmar en el README del autor (17 KB)."
+    },
+    "unidad": "mesa o puesto de votación (según el resumen: grupos de votación pequeños)",
+    "variables": [
+      "reportes de observadores y ciudadanos sobre manipulación electoral",
+      "datos de encuesta sobre compra de votos",
+      "resultados electorales por grupo de votación"
+    ],
+    "modulos": [
+      "politica",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Datos CC0 con términos adicionales en la ficha. Resultado del resumen: los intermediarios condicionan pagos futuros a resultados publicados, y la compra de votos se sostiene cuando se publican resultados de grupos de votantes pequeños. Parámetro para la capacidad de la maquinaria clientelista y para el diseño del escrutinio.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (Datasets.zip, 34,441,128 bytes, id 2796070); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. El contenido de los archivos no se re-leyó en esta verificación: solo metadatos, lista de archivos y tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Rueda, M. R. (2017). Small Aggregates, Big Manipulation: Vote Buying Enforcement and Collective Monitoring. American Journal of Political Science, 61(1), 163-177. doi:10.1111/ajps.12260. Datos: Harvard Dataverse, doi:10.7910/DVN/K6ZOOW."
+  },
+  {
+    "id": "f14-rueda-ruiz-2020-compra-de-votos-y-sanciones-disciplinarias",
+    "nombre": "Political Agency, Election Quality, and Corruption: compra de votos y sanciones disciplinarias de los ganadores",
+    "tipo": "replicacion",
+    "productor": "Miguel R. Rueda y Nelson A. Ruiz; Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/P7NAJW",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3377990",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Archivo de 4 MB que no abrí; años y unidad por confirmar. El resumen indica una regresión discontinua difusa basada en las reglas de tamaño de los puestos de votación de Colombia."
+    },
+    "unidad": "puesto de votación o municipio (por confirmar)",
+    "variables": [
+      "compra de votos",
+      "sanciones del ganador por violar el código disciplinario de los funcionarios públicos",
+      "valor del cargo"
+    ],
+    "modulos": [
+      "politica",
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "CC0. Resultado del resumen: la compra de votos aumenta la probabilidad de que el ganador sea sancionado, y los cargos más valiosos se asocian con más compra de votos sin menos sanciones. Vincula fraude electoral con corrupción en el cargo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (replication_data.tab, 4,048,620 bytes, id 3377990); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. El contenido de los archivos no se re-leyó en esta verificación: solo metadatos, lista de archivos y tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Rueda, M. R. y Ruiz, N. A. (2020). Political Agency, Election Quality, and Corruption. Harvard Dataverse, doi:10.7910/DVN/P7NAJW."
+  },
+  {
+    "id": "f14-garbiras-diaz-montenegro-2024-vigilancia-ciudadana-de-elecciones",
+    "nombre": "All Eyes on Them: experimento de campo sobre vigilancia ciudadana e integridad electoral (elecciones locales de 2019)",
+    "tipo": "replicacion",
+    "productor": "Natalia Garbiras-Díaz y Mateo Montenegro; openICPSR (E160921); American Economic Review 112(8):2631-2668",
+    "url": "https://doi.org/10.3886/E160921V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "carpetas Code, Data y Output con README.pdf (formatos internos por confirmar)",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2019,
+      "huecos": "Experimento de campo entre el 6-sep-2019 y el 28-oct-2019 (elecciones locales del 27-oct-2019); la ficha de openICPSR declara fechas de recolección 2015-2019 (probablemente datos de línea de base). No pude ver los archivos."
+    },
+    "unidad": "municipio (698 del grupo de intervención) e individuo (usuarios de Facebook adultos)",
+    "variables": [
+      "reportes ciudadanos de irregularidades (totales y respaldados con evidencia)",
+      "anuncios de Facebook enviados a más de 4 millones de votantes potenciales",
+      "información a candidatos en un subconjunto de municipios",
+      "resultados electorales"
+    ],
+    "modulos": [
+      "politica",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Evidencia de que una tecnología barata (anuncios en redes) aumenta mucho los reportes de irregularidades: parámetro para el choque «redes sociales y vigilancia electoral».",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha openICPSR abre: carpetas Code, Data y Output y README.pdf (315,6 KB); Time Period 6-sep-2019 a 28-oct-2019 (campo) y Collection Date 2015-2019; unidad municipio e individuos; 698 municipios del grupo de intervención. Crossref: AER 112(8):2631-2668. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Garbiras-Díaz, N. y Montenegro, M. (2022). All Eyes on Them: A Field Experiment on Citizen Oversight and Electoral Integrity. American Economic Review, 112(8), 2631-2668. doi:10.1257/aer.20210778. Paquete: doi:10.3886/E160921V1."
+  },
+  {
+    "id": "f14-harding-prem-ruiz-vargas-2024-donaciones-de-campana-y-deforestacion",
+    "nombre": "Buying a Blind Eye: donaciones de campaña, aplicación de la ley y deforestación por municipio",
+    "tipo": "replicacion",
+    "productor": "Robin Harding, Mounu Prem, Nelson A. Ruiz y Juan F. Vargas; Harvard Dataverse; American Political Science Review 118(2):635-653",
+    "url": "https://doi.org/10.7910/DVN/GYX7GC",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/7059298",
+    "acceso": "abierto",
+    "licencia": "Sin licencia abierta: los términos del depósito prohíben distribuir o publicar los datos fuera de Harvard Dataverse",
+    "formato": "tab, xlsx, csv y un rar de 168 MB; 251 archivos",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Paquete grande (251 archivos): solo leí la lista y la descripción. Un archivo se llama «Database_URosario_2008-2011», lo que sugiere donaciones de 2007-2011, pero hay que confirmarlo. Términos: no redistribuir fuera de Dataverse."
+    },
+    "unidad": "municipio",
+    "variables": [
+      "donaciones de campaña y contratos",
+      "deforestación por municipio (deforestation_2011)",
+      "incendios (fires, fires_muni)",
+      "car (corporaciones autónomas regionales)",
+      "tamaño del concejo (council_size)",
+      "entrada_agro, controls, codebook"
+    ],
+    "modulos": [
+      "politica",
+      "estado",
+      "fiscal",
+      "ilegal"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Cuantifica cómo el dinero privado en campañas compra tolerancia regulatoria: captura de la autoridad ambiental local por quienes financian a los políticos. Útil para el acople entre financiación política, control estatal y economía ilegal (deforestación).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (controls.tab, 112,063 bytes, id 7059298); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. El contenido de los archivos no se re-leyó en esta verificación: solo metadatos, lista de archivos y tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Harding, R., Prem, M., Ruiz, N. A. y Vargas, J. F. (2024). Buying a Blind Eye: Campaign Donations, Regulatory Enforcement, and Deforestation. American Political Science Review, 118(2), 635-653. doi:10.1017/S0003055423000412. Datos: Harvard Dataverse, doi:10.7910/DVN/GYX7GC."
+  },
+  {
+    "id": "f14-shenk-2026-contratos-de-seguridad-entre-el-estado-y-empresas-extractivas",
+    "nombre": "Formalizing Corporate Counterinsurgency: contratos de cooperación entre empresas extractivas y el Estado, 2000-2020",
+    "tipo": "panel",
+    "productor": "Jamie Gillooly y Jamie Shenk; Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/51WMNS",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/13322621",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab (Stata) con do-files y registro",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2020,
+      "huecos": "Panel de contratos 2000-2020 según la descripción; no abrí el archivo de 2,5 MB, así que la unidad exacta y el número de filas están por confirmar."
+    },
+    "unidad": "contrato o empresa-año (por confirmar)",
+    "variables": [
+      "contratos de cooperación entre empresas extractivas y la fuerza pública",
+      "empresa y sector",
+      "ubicación y año"
+    ],
+    "modulos": [
+      "alianzas",
+      "estado",
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "CC0. Documenta una alianza formal entre Estado y empresas: contratos de cooperación entre empresas extractivas y el Estado. Caso de «alianza» documentado con contratos, no con testimonios; la naturaleza exacta de lo que se contrata (por ejemplo, seguridad pagada por la empresa) hay que confirmarla en el artículo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (Gillooly_Shenk_CCdata.tab, 2,535,156 bytes, id 13322621); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. El contenido de los archivos no se re-leyó en esta verificación: solo metadatos, lista de archivos y tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Gillooly, J. y Shenk, J. (2026). Replication Data for: Formalizing Corporate Counterinsurgency: State-Company Security Contracts in Colombia's Extractive Industries. Harvard Dataverse, doi:10.7910/DVN/51WMNS."
+  },
+  {
+    "id": "f14-holland-2022-derechos-de-propiedad-y-obstaculos-a-la-infraestructura",
+    "nombre": "Roadblocks: How Property Rights Undermine Development in Colombia: datos administrativos, encuesta y comparación entre países",
+    "tipo": "replicacion",
+    "productor": "Alisha C. Holland; Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/KRNGAS",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/5811299",
+    "acceso": "abierto",
+    "licencia": "Sin licencia declarada: el depósito pide contactar a los autores antes de usar los datos",
+    "formato": "tab y código",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No abrí los archivos. Los años y unidades de la encuesta y de los datos administrativos deben leerse del Readme.txt (4,9 KB)."
+    },
+    "unidad": "proyecto de infraestructura, encuestado y país (según los nombres de archivo)",
+    "variables": [
+      "AdministrativeData (proyectos de infraestructura)",
+      "SurveyData (encuesta)",
+      "CrossNationalPRData (derechos de propiedad entre países)",
+      "GFSShort, InvestmentIMF2015Data, WorldBankGDP"
+    ],
+    "modulos": [
+      "tierra",
+      "estado",
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Argumento del resumen: los derechos de propiedad fuertes (más compensación a más reclamantes) generan bloqueos de dueños, «trolls» de infraestructura y ampliaciones de alcance que retrasan las obras. Contraejemplo útil a la idea de que más derechos siempre aceleran el desarrollo. Términos de uso limitados: contactar a la autora.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (SurveyData.tab, 179,311 bytes, id 5811299); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. El contenido de los archivos no se re-leyó en esta verificación: solo metadatos, lista de archivos y tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Holland, A. C. (2022). Replication Data for: Roadblocks: How Property Rights Undermine Development in Colombia. Harvard Dataverse, doi:10.7910/DVN/KRNGAS."
+  },
+  {
+    "id": "f14-camacho-conover-2011-manipulacion-del-sisben",
+    "nombre": "Manipulation of Social Program Eligibility: puntajes del SISBEN",
+    "tipo": "replicacion",
+    "productor": "Adriana Camacho y Emily Conover; openICPSR (E114759); American Economic Journal: Economic Policy 3(2):41-65",
+    "url": "https://doi.org/10.3886/E114759V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No pude ver los archivos ni encontré resumen en DataCite. El año de la revista y las cifras del efecto deben tomarse del artículo."
+    },
+    "unidad": "hogar (SISBEN; por confirmar)",
+    "variables": [
+      "puntaje del SISBEN por hogar y municipio",
+      "elegibilidad a programas sociales",
+      "ciclos electorales"
+    ],
+    "modulos": [
+      "estado",
+      "politica",
+      "fiscal",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Por su título, estudia la manipulación de la elegibilidad a programas sociales que se asignan por puntaje (SISBEN). Ficha mínima: DataCite no trae resumen, así que hay que confirmar el contenido antes de usar. Punto de partida para «motivos de quienes se saltan las reglas» en el gasto social.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre: carpeta data y LICENSE.txt; el resumen coincide con la ficha (manipulación del puntaje del SISBEN en torno a las elecciones). La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Camacho, A. y Conover, E. (2011). Manipulation of Social Program Eligibility. American Economic Journal: Economic Policy, 3(2), 41-65. doi:10.1257/pol.3.2.41. Paquete: doi:10.3886/E114759V1."
+  },
+  {
+    "id": "f14-londono-velez-avila-mahecha-2021-evasion-del-impuesto-al-patrimonio",
+    "nombre": "Enforcing Wealth Taxes in the Developing World: datos administrativos de renta y patrimonio, 2015-2017",
+    "tipo": "replicacion",
+    "productor": "Juliana Londoño-Vélez y Javier Ávila-Mahecha; openICPSR (E120772); American Economic Review: Insights 3(2):131-148",
+    "url": "https://doi.org/10.3886/E120772V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2017,
+      "huecos": "Periodo según DataCite. Es probable que los microdatos de la DIAN estén reservados y no vayan en el paquete: confirmar qué trae. No pude ver los archivos."
+    },
+    "unidad": "contribuyente",
+    "variables": [
+      "declaraciones de renta y patrimonio",
+      "programa de declaración voluntaria de activos ocultos",
+      "filtración de los Panama Papers"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "evasion-en-el-0.01-por-ciento-mas-rico",
+        "valor": 40,
+        "unidad": "% de los contribuyentes del 0,01 % más rico que evaden (dos quintos)",
+        "contexto": "Con una tercera parte de su riqueza oculta en el exterior; más fiscalización mejora cumplimiento, recaudo y progresividad",
+        "donde": "Resumen del artículo (AER: Insights 3(2):131-148); texto confirmado en OpenAlex y en la ficha de openICPSR (E120772)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Cifra de evasión del extremo superior de la distribución del patrimonio para calibrar el módulo fiscal (impuesto a la riqueza, evasión externa). La cifra sale del resumen del paquete, no de una tabla que haya leído.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre: carpeta ReplicationFiles y LICENSE.txt; Time Period 2015-2017; el resumen confirma «two-fifths of the wealthiest 0.01 percent evade taxes» y un tercio de la riqueza oculta en el exterior (parámetro verificado). La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Londoño-Vélez, J. y Ávila-Mahecha, J. (2021). Enforcing Wealth Taxes in the Developing World: Quasi-Experimental Evidence from Colombia. American Economic Review: Insights, 3(2), 131-148. doi:10.1257/aeri.20200319. Paquete: doi:10.3886/E120772V1."
+  },
+  {
+    "id": "f14-rodrigues-silveira-2026-discursos-de-la-camara-parlaibero-co",
+    "nombre": "ParlaIbero-CO: discursos de la Cámara de Representantes de Colombia, 2000-2025",
+    "tipo": "microdatos",
+    "productor": "Rodrigo Rodrigues-Silveira; Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/TYYERX",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/14205579",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "csv (CO_deputies.csv, 156 KB; CO_interventions.csv, 507 MB), json y documentación en español, inglés y portugués",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2025,
+      "huecos": "Solo la Cámara (no el Senado). El 69,4 % de las intervenciones se liga a un parlamentario identificado (96,8 % efectivo). No descargué el corpus de 507 MB; la lista de parlamentarios (831 registros) tiene el id que lo une."
+    },
+    "unidad": "intervención (464.805 filas, 1.608 sesiones) y parlamentario (831 registros)",
+    "variables": [
+      "id_dep, speaker_name, sex, party, parliamentary_group, district, legislature, start_date, end_date (lista de parlamentarios)",
+      "texto de la intervención y metadatos de la sesión (CO_interventions.csv)",
+      "data_dictionary, known_limitations y process_report en tres idiomas"
+    ],
+    "modulos": [
+      "politica",
+      "medios",
+      "alianzas"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "intervenciones-en-el-corpus",
+        "valor": 464805,
+        "unidad": "filas (463.201 son discurso parlamentario)",
+        "contexto": "Cámara de Representantes del 2000-03-21 al 2025-12-16, 1.608 sesiones sin interrupción",
+        "donde": "README.md y corpus_info.json del depósito (Overview: 464.805 intervenciones, 1.608 sesiones, 2000-03-21 a 2025-12-16, 463.201 filas de discurso)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "CC BY 4.0. Corpus de texto para medir con qué partidos y temas habla cada congresista y cuándo cambia de grupo (coaliciones y oposición). Depósito de septiembre de 2026 con documentación y limitaciones declaradas. La lista de parlamentarios con fechas de inicio y fin permite reconstruir la composición por partido de la Cámara desde 2000.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (CO_deputies.csv, 155,976 bytes, id 14205579); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. README.md y corpus_info.json del depósito leídos: 464.805 intervenciones, 1.608 sesiones, 2000-03-21 a 2025-12-16, 463.201 filas de discurso; CO_deputies.csv descargado (156 KB). CO_interventions.csv (507 MB) no se bajó.",
+      "fecha": "2026-12"
+    },
+    "cita": "Rodrigues-Silveira, R. (2026). ParlaIbero-CO: Parliamentary Speeches from Colombia (2000-2025). Harvard Dataverse, doi:10.7910/DVN/TYYERX."
+  },
+  {
+    "id": "f14-diaz-pabon-2022-protesta-y-conflicto-armado-colombia-1948-2016",
+    "nombre": "Mobilisation and Armed Conflict: serie anual de protestas, violencia y gobernanza de Colombia, 1948-2016",
+    "tipo": "serie",
+    "productor": "Fabio Andrés Díaz Pabón; Harvard Dataverse (ZCSH4I y 8ESQMX)",
+    "url": "https://doi.org/10.7910/DVN/ZCSH4I",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6157603",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab y xlsx con diccionario de variables y fuentes",
+    "cobertura": {
+      "desde": 1948,
+      "hasta": 2016,
+      "huecos": "Serie nacional anual de 69 filas; varias columnas tienen huecos largos (por ejemplo, protestas por la paz y combatientes muertos solo desde los noventa). Las cifras de protesta vienen de CINEP; el resto, de Banco Mundial, UCDP/PRIO, V-Dem y otras. Sin revista identificada."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "socialprotests, protestsforpeace (CINEP)",
+      "tradeunionleadersassasinated, deadcombatants",
+      "battledeaths, deathstotalprio (UCDP/PRIO)",
+      "politicalassasinations, totalinternalviolence",
+      "protestcampaigns (NAVCO), antisystemmovt (V-Dem)",
+      "gini, palma, theil, humandevelopmentindex, gdpgrowth, inflation, gnipercapita, homicides",
+      "sizeofarmedforces, militaryexpenditure, statefragility, polity, childmortality, governmentexpenditure, socialprotectionexpenditure"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "CC0. Reúne en un archivo la protesta (CINEP) con la violencia y las variables macro desde 1948. Sirve como serie objetivo para validar el ciclo de protesta frente al ciclo del conflicto. Para el detalle de eventos de protesta hay que ir a la fuente primaria (CINEP).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (DATACOL.tab, 17,894 bytes, id 6157603); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. DATACOL.tab descargado (18 KB): 69 filas × 49 columnas, 1948-2016.",
+      "fecha": "2026-12"
+    },
+    "cita": "Díaz Pabón, F. A. (2022). Replication data, and data sources. Harvard Dataverse, doi:10.7910/DVN/ZCSH4I."
+  },
+  {
+    "id": "f14-payne-2026-actores-contra-derechos-en-america-latina",
+    "nombre": "Right-against-Rights Actors in Latin America: 792 actores que se movilizan contra derechos de grupos marginados (107 de Colombia)",
+    "tipo": "panel",
+    "productor": "Leigh A. Payne; Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/DRNBAK",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/13669255",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "xlsx con libro de códigos",
+    "cobertura": {
+      "desde": 1908,
+      "hasta": 2024,
+      "huecos": "Actores de siete países y el nivel transnacional; Colombia aporta 107 de 792 registros, 33 con afiliación religiosa. Los años son de fundación de la organización (1908-2024 para Colombia), no una serie de actividad."
+    },
+    "unidad": "actor u organización (una fila por actor)",
+    "variables": [
+      "assigned_country, start_of_activity, active, is_transnational, is_organization",
+      "government_or_party_member, scope, ragr_type (contramovimiento, movilización neoliberal radical u otra lógica)",
+      "rights_attacked, rights_defended, actor_type, is_religious",
+      "mob_strategies, founders, leaders, presencia en redes sociales"
+    ],
+    "modulos": [
+      "sociedad",
+      "religion",
+      "alianzas",
+      "opinion"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "actores-colombianos-en-la-base",
+        "valor": 107,
+        "unidad": "actores (33 religiosos)",
+        "contexto": "Fundados entre 1908 y 2024. 74 de los 107 tienen is_religious = na/dk: 33 es un piso, no el total de actores religiosos",
+        "donde": "public_dataset.xlsx, columna assigned_country = COL; cálculo propio"
+      }
+    ],
+    "calidad": "media",
+    "notas": "CC0. Mapa de actores que se organizan contra derechos de grupos marginados (mujeres, minorías sexuales, otros) y su afiliación religiosa: sirve para poblar el módulo de religión y contramovimientos con actores reales y sus estrategias. Depósito de abril de 2026.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (public_dataset.xlsx, 94,309 bytes, id 13669255); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. public_dataset.xlsx descargado (94 KB) y leído con un lector propio: 792 actores × 29 columnas; assigned_country = COL en 107 filas, 33 con is_religious = Yes (74 son «na/dk»); años de inicio 1908-2024; 21 actores con país INTL.",
+      "fecha": "2026-12"
+    },
+    "cita": "Payne, L. A. (2026). Right-against-Rights Actors in Latin America. Harvard Dataverse, doi:10.7910/DVN/DRNBAK."
+  },
+  {
+    "id": "f14-uribe-castro-2019-expropiacion-de-la-iglesia-y-conflicto-siglo-xix",
+    "nombre": "Expropriation of the Church's wealth and political conflict in 19th century Colombia: base completa y código",
+    "tipo": "replicacion",
+    "productor": "Mateo Uribe-Castro; openICPSR/ICPSR (E107803); Explorations in Economic History 73:101271",
+    "url": "https://doi.org/10.3886/E107803V2",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": "CC BY 4.0 (ficha de ICPSR)",
+    "formato": "Stata (do-file) y datos en la carpeta data",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Siglo XIX; no pude ver los archivos, así que los años exactos y la unidad (municipio o provincia) están por confirmar."
+    },
+    "unidad": "por confirmar (histórica, subnacional)",
+    "variables": [
+      "base completa del artículo (carpeta data)",
+      "riqueza de la Iglesia expropiada",
+      "conflicto político y violencia en el siglo XIX"
+    ],
+    "modulos": [
+      "religion",
+      "tierra",
+      "politica",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Según el título, es una raíz histórica del conflicto entre Estado e Iglesia por la riqueza y el poder. Según la descripción del paquete, incluye una base completa y un do-file para reproducir tablas y figuras.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre en icpsr.umich.edu (ICPSR 107803, V2.1 de 1-ago-2026, CC BY 4.0): resumen «dataset completo en la carpeta data y un do-file de Stata»; años y unidad no visibles. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Uribe-Castro, M. (2019). Expropriation of church wealth and political conflict in 19th century Colombia. Explorations in Economic History, 73, 101271. doi:10.1016/j.eeh.2019.03.001. Paquete: doi:10.3886/E107803V2."
+  },
+  {
+    "id": "f14-duran-guerra-espana-2026-carretas-y-transporte-siglo-xix",
+    "nombre": "Why Was the Wheel (Not) Used in the Andes? Adopción del transporte en carreta en la Colombia del siglo XIX",
+    "tipo": "replicacion",
+    "productor": "Xavier Durán y Jorge Guerra-España; ICPSR (datos del Journal of Economic History); Journal of Economic History 86(3):805-839",
+    "url": "https://doi.org/10.3886/ICPSR307689.V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Siglo XIX; no pude ver los archivos."
+    },
+    "unidad": "por confirmar (histórica)",
+    "variables": [
+      "datos, código y documentación para reproducir tablas y figuras del artículo"
+    ],
+    "modulos": [
+      "economia",
+      "externo"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Caso de adopción tecnológica lenta por costos y geografía; sirve como antecedente histórico para el modelo de difusión de tecnologías de transporte.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre en el sitio JEH de ICPSR (ICPSR 307689): Geographic coverage Colombia y Time periods 1500-1900; el resumen dice que los datos se refieren sobre todo al siglo XIX. Crossref: JEH 86(3):805-839. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Durán, X. y Guerra-España, J. (2026). Why Was the Wheel (Not) Used in the Andes? A Hypothesis Explaining the Slow Adoption of Wagon Transport and Evidence from Nineteenth-Century Colombia. The Journal of Economic History, 86(3), 805-839. doi:10.1017/S002205072610151X. Paquete: doi:10.3886/ICPSR307689.V1."
+  },
+  {
+    "id": "f14-bucheli-2025-cartel-del-cafe-colombia-brasil-1930-1940",
+    "nombre": "The Political Economy of Commodity Cartel Formation: The Case of Coffee, 1930-1940",
+    "tipo": "replicacion",
+    "productor": "Marcelo Bucheli; ICPSR (datos del Journal of Economic History)",
+    "url": "https://doi.org/10.3886/E228262V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 1930,
+      "hasta": 1940,
+      "huecos": "Periodo según DataCite. No pude ver los archivos."
+    },
+    "unidad": "por confirmar (negociaciones entre Colombia y Brasil)",
+    "variables": [
+      "negociaciones entre Colombia y Brasil",
+      "tenencia de la tierra y tipo de café de cada actor"
+    ],
+    "modulos": [
+      "externo",
+      "economia",
+      "alianzas"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Antecedente de los pactos internacionales del café: muestra por qué los gremios y los tipos de café dificultaron el primer cartel. Útil como estructura de una alianza entre países productores.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre en el sitio JEH de ICPSR (ICPSR 228262): Colombia y Brasil, Time periods 1930-1940. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Bucheli, M. (2025). The Political Economy of Commodity Cartel Formation: The Case of Coffee, 1930-1940. Paquete de replicación: doi:10.3886/E228262V1."
+  },
+  {
+    "id": "f14-astorga-2024-desigualdad-de-ingreso-latinoamerica-1920-2011",
+    "nombre": "Long-Term Income Inequality in Latin America: Ginis 1920-2011 de Argentina, Brasil, Chile, Colombia, México y Venezuela",
+    "tipo": "replicacion",
+    "productor": "Pablo Astorga; ICPSR (datos del Journal of Economic History); Journal of Economic History 84(4):1029-1065",
+    "url": "https://doi.org/10.3886/E208482V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 1920,
+      "hasta": 2011,
+      "huecos": "Serie reconstruida con tablas sociales dinámicas de cuatro grupos ocupacionales, no con encuestas de hogares: no es comparable directamente con las encuestas de hogares. No pude ver los archivos."
+    },
+    "unidad": "nacional (Gini global con cuatro grupos y Gini laboral con tres grupos, con componentes entre y dentro de grupos)",
+    "variables": [
+      "Gini total (4 grupos) y laboral (3 grupos)",
+      "componentes entre grupos y dentro de grupos"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Cubre casi todo el siglo XX, lo que permite fijar la desigualdad de arranque en 1970 con una trayectoria previa.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre en el sitio JEH de ICPSR (ICPSR 208482): Argentina, Brasil, Chile, Colombia, México y Venezuela, 1920-2011, 47 descargas. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Astorga, P. (2024). Revealing the Diversity and Complexity behind Long-Term Income Inequality in Latin America: 1920-2011. The Journal of Economic History, 84(4), 1029-1065. doi:10.1017/S0022050724000275. Paquete: doi:10.3886/E208482V1."
+  },
+  {
+    "id": "f14-bleakley-2010-erradicacion-de-la-malaria-1955",
+    "nombre": "Malaria Eradication in the Americas: A Retrospective Analysis of Childhood Exposure (Colombia, hacia 1955)",
+    "tipo": "replicacion",
+    "productor": "Hoyt Bleakley; openICPSR (E113746); American Economic Journal: Applied Economics",
+    "url": "https://doi.org/10.3886/E113746V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "La campaña colombiana es de hacia 1955 según el resumen; no pude ver los archivos ni las unidades."
+    },
+    "unidad": "por confirmar (Colombia, Brasil y México hacia 1955 y EE. UU. hacia 1920)",
+    "variables": [
+      "intensidad de la malaria antes de la campaña",
+      "exposición en la infancia",
+      "productividad laboral e ingresos de las cohortes"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Mide cuánto baja la productividad laboral por haber sufrido malaria de niño, a partir de la erradicación hacia 1955 en Brasil, Colombia y México: parámetro para choques sanitarios y su efecto de largo plazo.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre: carpetas longdiff y panel, LICENSE.txt y README (1,5 KB); campañas hacia 1955 en Brasil, Colombia y México y hacia 1920 en EE. UU. (el paquete no es solo de Colombia). La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Bleakley, H. (2010). Malaria Eradication in the Americas: A Retrospective Analysis of Childhood Exposure. American Economic Journal: Applied Economics, 2(2), 1-45. doi:10.1257/app.2.2.1. Paquete: doi:10.3886/E113746V1."
+  },
+  {
+    "id": "f14-cosar-guner-tybout-2016-dinamica-de-empresas-y-apertura-comercial",
+    "nombre": "Firm Dynamics, Job Turnover, and Wage Distributions in an Open Economy: modelo estimado con establecimientos industriales de Colombia",
+    "tipo": "replicacion",
+    "productor": "A. Kerem Coşar, Nezih Guner y James Tybout; openICPSR (E112863); American Economic Review 106(3):625-663",
+    "url": "https://doi.org/10.3886/E112863V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Periodo de los datos por confirmar. El censo manufacturero de DANE es confidencial, así que el paquete puede traer solo parámetros estimados y código, no los microdatos."
+    },
+    "unidad": "establecimiento (industria manufacturera)",
+    "variables": [
+      "rotación de empleo",
+      "distribución de salarios",
+      "aranceles y costos de despido",
+      "parámetros del modelo dinámico estimado"
+    ],
+    "modulos": [
+      "economia",
+      "externo",
+      "parametros"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es un modelo dinámico de empresas con comercio, aranceles y costos de despido calibrado a Colombia, y es lo más parecido al esqueleto de empresas del motor actual (entrada, salida, productividad heterogénea). Resultado del resumen: la integración global de Colombia subió el ingreso nacional a costa de más desempleo, desigualdad salarial y volatilidad de las empresas, mientras las reformas laborales moderaron el aumento del desempleo.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre: carpeta data y LICENSE.txt; datos de establecimientos de Colombia. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Coşar, A. K., Guner, N. y Tybout, J. (2016). Firm Dynamics, Job Turnover, and Wage Distributions in an Open Economy. American Economic Review, 106(3), 625-663. doi:10.1257/aer.20110457. Paquete: doi:10.3886/E112863V1."
+  },
+  {
+    "id": "f14-eslava-fieler-xu-2018-eslabonamientos-de-insumos-y-calidad",
+    "nombre": "Trade, Quality Upgrading, and Input Linkages: manufactura colombiana antes de la apertura de 1991",
+    "tipo": "replicacion",
+    "productor": "Marcela Eslava, Ana Cecília Fieler y Daniel Yi Xu; openICPSR (E231373; paquete hermano E113427); American Economic Review 108(1):109-146",
+    "url": "https://doi.org/10.3886/E231373V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "zip original.zip (74 MB) y paquete de programas (program_package2017)",
+    "cobertura": {
+      "desde": null,
+      "hasta": 1991,
+      "huecos": "Los datos son de empresas manufactureras colombianas antes de la liberalización comercial de 1991 (según el resumen); el rango exacto y si hay microdatos no lo pude ver."
+    },
+    "unidad": "empresa (por confirmar)",
+    "variables": [
+      "origen de los insumos por tecnología de la empresa",
+      "calidad, tecnología y demanda de habilidades"
+    ],
+    "modulos": [
+      "economia",
+      "externo",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Muestra que las empresas más avanzadas compran insumos a otras avanzadas, y que ese patrón magnifica los efectos del comercio y de adoptar tecnología. Paquete complementario: doi:10.3886/E113427V1 («(Indirect) Input Linkages», AER Papers and Proceedings 105(5):662-666, doi:10.1257/aer.p20151122).",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre: program_package2017, Changelog.txt, Manifest-v0/v1 y original.zip (74 MB); el resumen confirma datos de manufactura colombiana anteriores a la liberalización de 1991. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fieler, A. C., Eslava, M. y Xu, D. Y. (2018). Trade, Quality Upgrading, and Input Linkages: Theory and Evidence from Colombia. American Economic Review, 108(1), 109-146. doi:10.1257/aer.20150796. Paquete: doi:10.3886/E231373V1."
+  },
+  {
+    "id": "f14-pellegrina-gafaro-2022-comercio-y-productividad-agricola",
+    "nombre": "Trade, Farmers' Heterogeneity, and Agricultural Productivity: datos de fincas de Colombia",
+    "tipo": "replicacion",
+    "productor": "Heitor Pellegrina y Margarita Gafaro; ICPSR (E145721)",
+    "url": "https://doi.org/10.3886/E145721V2",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Datos de nivel de finca de Colombia; periodo y fuente (probablemente el censo agropecuario) por confirmar. No pude ver los archivos."
+    },
+    "unidad": "finca y municipio",
+    "variables": [
+      "productividad agrícola por finca",
+      "acceso a centros urbanos",
+      "participación en mercados no locales"
+    ],
+    "modulos": [
+      "economia",
+      "tierra",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Según el resumen, mejor acceso a centros urbanos eleva la productividad agrícola y la participación en mercados no locales. Parámetro para el módulo de agro y para el efecto de infraestructura vial.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre en icpsr.umich.edu (ICPSR 145721 V2): Colombia, datos a nivel de finca; periodo y archivos no visibles. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Pellegrina, H. S. y Gafaro, M. (2022). Trade, Farmers' Heterogeneity, and Agricultural Productivity: Evidence from Colombia. Paquete de replicación: doi:10.3886/E145721V2."
+  },
+  {
+    "id": "f14-allen-atkin-cantillo-hernandez-2024-camioneros-y-costos-de-transporte",
+    "nombre": "The Traveling Trucker Problem: encadenamiento de fletes de camioneros en Colombia",
+    "tipo": "replicacion",
+    "productor": "Treb Allen, David Atkin, Santiago Cantillo Cleves y Hernandez; openICPSR (E199247); AEA Papers and Proceedings 114:334-339",
+    "url": "https://doi.org/10.3886/E199247V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Periodo y fuente (registro de manifiestos de carga) no verificados; no pude ver los archivos."
+    },
+    "unidad": "viaje de camión",
+    "variables": [
+      "cadenas de fletes en un solo viaje antes de volver a casa",
+      "origen, destino y valor del flete"
+    ],
+    "modulos": [
+      "economia",
+      "externo"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Tres hechos nuevos sobre cómo los camioneros colombianos encadenan fletes antes de volver a casa. Sirve para modelar costos de transporte y comercio interno.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre: carpeta «Replication - Public»; el resumen coincide. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Allen, T., Atkin, D., Cantillo Cleves, S. y Hernandez (2024). The Traveling Trucker Problem. AEA Papers and Proceedings, 114, 334-339. doi:10.1257/pandp.20241044. Paquete: doi:10.3886/E199247V1."
+  },
+  {
+    "id": "f14-bahar-cowgill-guzman-2023-emprendimiento-de-refugiados-venezolanos",
+    "nombre": "Refugee Entrepreneurship: registro completo de empresas de Colombia por año de creación, con los venezolanos",
+    "tipo": "replicacion",
+    "productor": "Dany Bahar, Bo Cowgill y Jorge Guzmán; openICPSR (E189827); AEA Papers and Proceedings",
+    "url": "https://doi.org/10.3886/E189827V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "Stata (.dta de 1,6 GB) y do-file",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2021,
+      "huecos": "Periodo según DataCite (recolección 2015-2021). No pude ver los archivos."
+    },
+    "unidad": "empresa registrada en cámara de comercio",
+    "variables": [
+      "registro mercantil por año de creación",
+      "nacionalidad del propietario (venezolano o colombiano)"
+    ],
+    "modulos": [
+      "economia",
+      "externo",
+      "sociedad"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Datos de creación de empresas por inmigrantes venezolanos: parámetro del choque migratorio venezolano sobre la formación de empresas. Complementa F13 (f13-bahar-ibanez-rozo-2021-regularizacion-venezolanos).",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre: AllFiguresTables.do, BCG-AEAPPData.dta (1,6 GB) y ~README.txt; Time Period 2015-2021; unidad firma (registro de cámaras de comercio con la nacionalidad del dueño). La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Bahar, D., Cowgill, B. y Guzman, J. (2023). Refugee Entrepreneurship: The Case of Venezuelans in Colombia. AEA Papers and Proceedings, 113, 352-356. doi:10.1257/pandp.20231020. Paquete: doi:10.3886/E189827V1."
+  },
+  {
+    "id": "f14-rozo-moya-ibanez-2023-regularizacion-de-migrantes-y-pandemia",
+    "nombre": "Least Protected, Most Affected: panel de migrantes venezolanos durante la pandemia y su elegibilidad al estatuto de regularización",
+    "tipo": "replicacion",
+    "productor": "Urbina (nombre de pila por confirmar), Sandra V. Rozo, Andrés Moya y Ana María Ibáñez; openICPSR (E184441); AEA Papers and Proceedings 113:347-351",
+    "url": "https://doi.org/10.3886/E184441V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2021,
+      "huecos": "Periodo según DataCite (julio de 2020 a diciembre de 2021). No pude ver los archivos."
+    },
+    "unidad": "hogar o individuo (panel de encuesta)",
+    "variables": [
+      "salud, empleo y bienestar de migrantes venezolanos durante la pandemia",
+      "elegibilidad al programa de regularización"
+    ],
+    "modulos": [
+      "externo",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Cruza los dos choques del periodo reciente, la migración venezolana y la pandemia: parámetro del efecto protector de la regularización.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre: carpeta de replicación; Time Period jul-2020 a dic-2021; unidad individuos (migrantes venezolanos forzados). La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Urbina, D., Rozo, S. V., Moya, A. e Ibáñez, A. M. (2023). Least Protected, Most Affected: Impacts of Migration Regularization Programs on Pandemic Resilience. AEA Papers and Proceedings, 113, 347-351. doi:10.1257/pandp.20231019. Paquete: doi:10.3886/E184441V1."
+  },
+  {
+    "id": "f14-rozo-vargas-2021-migrantes-venezolanos-y-comportamiento-electoral",
+    "nombre": "Brothers or Invaders? How Crisis-Driven Migrants Shape Voting Behavior: archivos y datos de replicación",
+    "tipo": "replicacion",
+    "productor": "Sandra V. Rozo y Juan F. Vargas; Mendeley Data; Journal of Development Economics 150:102636",
+    "url": "https://doi.org/10.17632/b3fkfhh867.1",
+    "url_datos": "https://data.mendeley.com/public-api/zip/b3fkfhh867/download/1",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "Stata (.dta: mayor, president1, president2, economic_outcomes, pre_trends_controls, figure1), do-file RepMaterials.do y log JDE.smcl; zip de 9,8 MB",
+    "cobertura": {
+      "desde": 1994,
+      "hasta": 2018,
+      "huecos": "mayor.dta: 5.879 obs × 171 variables, elecciones de alcalde 1997, 2000, 2003, 2007, 2011 y 2015 (una fila con año corrupto); president1.dta: 7.727 × 181, presidenciales 1994-2018 (7 elecciones); president2.dta: 5.610 × 150 (1994, 1998, 2010, 2014, 2018); economic_outcomes.dta: 28.050 × 471 = 1.122 municipios × 25 años (1994-2018); pre_trends_controls.dta: 1.226 × 16."
+    },
+    "unidad": "municipio-año (1.122 municipios)",
+    "variables": [
+      "year, muncod",
+      "vl, vr, vc (votos de izquierda, derecha y centro), votes, vot_tot, svl, svr, svc (participaciones)",
+      "venezuelans, cum_venezuelans, pop_vene_1993, idpsven, sv93, venezuelans2005, foreigners2005 (migrantes venezolanos y su instrumento de 1993 y 2005)",
+      "economic_outcomes: y_total, y_corr_tribut, y_transf, g_total, SGP_* (ingresos, gastos y transferencias municipales)",
+      "controles: pib_percapita, gini, nlight95, hom_r (homicidios), informal, nbi, subsidized_1998, coca99, terrorism93, transfer95"
+    ],
+    "modulos": [
+      "externo",
+      "politica",
+      "opinion"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Efecto de la llegada de migrantes venezolanos en crisis sobre la votación local y presidencial en Colombia y sobre la economía municipal. Archivos leídos por sus cabeceras. La página de Mendeley enlaza como «artículo asociado» a otro trabajo (doi:10.1016/j.jdeveco.2020.102563, «Is a refugee crisis a housing crisis?»); la descripción del depósito y la cita de esta ficha (JDE 150:102636) son las correctas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14: Playwright abre data.mendeley.com/datasets/b3fkfhh867/1 (título, DOI 10.17632/b3fkfhh867.1, publicado 1-feb-2021, CC BY 4.0, 8 archivos listados); la API pública de Mendeley (public-api/zip/b3fkfhh867/download/1, redirige a S3) entregó el zip de 10,2 MB; leí las cabeceras .dta y la columna year de los cuatro archivos principales.",
+      "fecha": "2026-12"
+    },
+    "cita": "Rozo, S. V. y Vargas, J. F. (2021). Brothers or Invaders? How Crisis-Driven Migrants Shape Voting Behavior. Journal of Development Economics, 150, 102636. doi:10.1016/j.jdeveco.2021.102636. Datos: Mendeley Data, doi:10.17632/b3fkfhh867.1."
+  },
+  {
+    "id": "f14-castano-mesa-guerra-2025-impacto-fiscal-de-la-inmigracion-venezolana",
+    "nombre": "The Fiscal Impact of Immigration: desplazamiento laboral, salarios y asignación del gasto público ante la migración venezolana 2013-2018",
+    "tipo": "replicacion",
+    "productor": "Andrés M. Castaño Zuluaga y Carlos A. Mesa-Guerra; Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/ELKVT2",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/11899175",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab y código de Stata",
+    "cobertura": {
+      "desde": 2013,
+      "hasta": 2018,
+      "huecos": "No abrí los archivos (expshares.tab, fdiff.tab, groups.tab). La unidad (probablemente municipio o departamento) está por confirmar."
+    },
+    "unidad": "por confirmar (subnacional)",
+    "variables": [
+      "efectos por habilidad, sexo, tipo de empleo y sector sobre salarios y empleo",
+      "participaciones de exposición (expshares)",
+      "diferencias fiscales (fdiff)"
+    ],
+    "modulos": [
+      "externo",
+      "fiscal",
+      "economia"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "CC0. Mide efectos de segunda ronda de la migración venezolana (empleo, salarios y gasto público). Complementa los estudios de F13.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (expshares.tab, 81,378 bytes, id 11899175); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. El contenido de los archivos no se re-leyó en esta verificación: solo metadatos, lista de archivos y tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Castaño Zuluaga, A. M. y Mesa-Guerra, C. A. (2025). Replication Data for: The Fiscal Impact of Immigration: Labor Displacement, Wages, and the Allocation of Public Spending. Harvard Dataverse, doi:10.7910/DVN/ELKVT2."
+  },
+  {
+    "id": "f14-attanasio-barr-cardenas-2012-redes-sociales-y-reparto-del-riesgo",
+    "nombre": "Risk Pooling, Risk Preferences, and Social Networks: experimento en 70 comunidades colombianas",
+    "tipo": "replicacion",
+    "productor": "Orazio Attanasio, Abigail Barr, Juan Camilo Cárdenas, Garance Genicot y Costas Meghir; Harvard Dataverse (16OAH0) y openICPSR (E113814); American Economic Journal: Applied Economics",
+    "url": "https://doi.org/10.7910/DVN/16OAH0",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3184424",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "zip (2,7 MB) con datos y código",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No abrí el zip. Año del experimento y unidad (individuo y hogar en 70 comunidades) por confirmar en el artículo."
+    },
+    "unidad": "individuo y grupo de reparto del riesgo (70 comunidades)",
+    "variables": [
+      "actitudes frente al riesgo",
+      "redes de amistad y parentesco",
+      "conformación de grupos de reparto del riesgo"
+    ],
+    "modulos": [
+      "sociedad",
+      "opinion",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Muestra que amigos y parientes se agrupan por actitudes frente al riesgo, y que los desconocidos casi no se agrupan: es evidencia de dónde llega la confianza como seguro informal. Parámetro para el módulo de confianza y capital social.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (Risk_Pooling_Preferences_Replication.zip, 2,651,627 bytes, id 3184424); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. El contenido de los archivos no se re-leyó en esta verificación: solo metadatos, lista de archivos y tamaño.",
+      "fecha": "2026-12"
+    },
+    "cita": "Attanasio, O., Barr, A., Cárdenas, J. C., Genicot, G. y Meghir, C. (2012). Risk Pooling, Risk Preferences, and Social Networks. American Economic Journal: Applied Economics, 4(2), 134-167. doi:10.1257/app.4.2.134. Datos: Harvard Dataverse, doi:10.7910/DVN/16OAH0."
+  },
+  {
+    "id": "f14-miller-pinto-vera-hernandez-2013-regimen-subsidiado-de-salud",
+    "nombre": "Risk Protection, Service Use, and Health Outcomes under Colombia's Health Insurance Program for the Poor",
+    "tipo": "replicacion",
+    "productor": "Grant Miller, Diana Pinto y Marcos Vera-Hernández; openICPSR (E113871); American Economic Journal: Applied Economics",
+    "url": "https://doi.org/10.3886/E113871V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2005,
+      "huecos": "Recolección 2003-2005 según DataCite. No pude ver los archivos."
+    },
+    "unidad": "hogar e individuo (encuesta; regresión discontinua alrededor de un umbral de elegibilidad)",
+    "variables": [
+      "afiliación al Régimen Subsidiado",
+      "gasto de bolsillo y riesgo financiero",
+      "uso de servicios y resultados de salud"
+    ],
+    "modulos": [
+      "estado",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "efecto del régimen subsidiado sobre la visita médica preventiva",
+        "valor": "+0,29 (EE 0,11)",
+        "unidad": "probabilidad (base 0,39)",
+        "contexto": "regresión discontinua difusa, urbano",
+        "donde": "Tabla 4 (copia de autor en PMC)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Evaluación del seguro público para pobres con regresión discontinua (el umbral de elegibilidad hay que confirmarlo en el artículo): parámetro del efecto del aseguramiento público sobre riesgo financiero y salud. [Integración de brechas, 5-dic-2026] Brecha 02 confirmó el umbral en el texto (PMC4208673): puntaje simulado del Sisbén, umbral por municipio (promedio de 45,03 en la ECV de 2003 y 45,83 en la DHS de 2005), ancho de banda de ±2, solo urbano. Efectos (2SLS): visita preventiva +0,29 (EE 0,11; +75 %), controles de crecimiento +1,50 por año, gasto hospitalario de bolsillo −58.870 COP y su variabilidad −67.499; peso al nacer sin efecto.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre: DATA_CODE_README y LICENSE.txt; Time Period 2003-2005; unidad miembros del hogar. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Miller, G., Pinto, D. y Vera-Hernández, M. (2013). Risk Protection, Service Use, and Health Outcomes under Colombia's Health Insurance Program for the Poor. American Economic Journal: Applied Economics, 5(4), 61-91. doi:10.1257/app.5.4.61. Paquete: doi:10.3886/E113871V1."
+  },
+  {
+    "id": "f14-angrist-bettinger-kremer-vales-educativos-paces",
+    "nombre": "Vouchers for Private Schooling in Colombia: loterías del programa PACES",
+    "tipo": "replicacion",
+    "productor": "Joshua Angrist, Eric Bettinger, Erik Bloom, Elizabeth King y Michael Kremer; openICPSR (E116022); American Economic Review 92(5)",
+    "url": "https://doi.org/10.3886/E116022V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "SAS (.sas7bdat) y programas .sas",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No pude ver los archivos. Existe un paquete de seguimiento de largo plazo (E116225)."
+    },
+    "unidad": "estudiante",
+    "variables": [
+      "premios de las loterías de vales",
+      "años de escolaridad, repetición y puntajes"
+    ],
+    "modulos": [
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "efecto-del-vale-en-terminar-octavo-grado",
+        "valor": 10,
+        "unidad": "puntos porcentuales",
+        "contexto": "Tres años después de la lotería, los ganadores terminaron octavo grado unos 10 puntos más que los demás, sobre todo porque repitieron menos",
+        "donde": "Resumen del artículo (AER 92(5):1535-1558); texto confirmado en OpenAlex y en la ficha de openICPSR (E116022)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Experimento natural con loterías: parámetro del efecto de subsidiar la demanda de educación privada. La cifra sale del resumen del paquete.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre: aerdat4.sas7bdat (6,6 MB), tab5v1, tab7, tab7test (SAS), table1_final.sas y readme.txt; el resumen confirma «about 10 percentage points more likely to have finished 8th grade» (parámetro verificado). La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Angrist, J., Bettinger, E., Bloom, E., King, E. y Kremer, M. (2002). Vouchers for Private Schooling in Colombia: Evidence from a Randomized Natural Experiment. American Economic Review, 92(5), 1535-1558. doi:10.1257/000282802762024629. Paquete: doi:10.3886/E116022V1."
+  },
+  {
+    "id": "f14-attanasio-kugler-meghir-2011-jovenes-en-accion",
+    "nombre": "Subsidizing Vocational Training for Disadvantaged Youth in Colombia: ensayo aleatorio del programa Jóvenes en Acción",
+    "tipo": "replicacion",
+    "productor": "Orazio Attanasio, Adriana Kugler y Costas Meghir; openICPSR (E113791); American Economic Journal: Applied Economics",
+    "url": "https://doi.org/10.3886/E113791V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2005,
+      "hasta": null,
+      "huecos": "El programa se introdujo en 2005 según el resumen; no pude ver los archivos. Hay seguimiento de largo plazo en E113673."
+    },
+    "unidad": "joven (ensayo aleatorio)",
+    "variables": [
+      "asignación aleatoria de capacitación",
+      "empleo, ingresos y horas de trabajo"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Parámetro del rendimiento de la capacitación subsidiada a jóvenes pobres en un país de ingreso medio.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre: carpeta AEJApp-20090168_data y LICENSE.txt; el resumen coincide (programa aleatorizado de capacitación desde 2005). La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Attanasio, O., Kugler, A. y Meghir, C. (2011). Subsidizing Vocational Training for Disadvantaged Youth in Colombia: Evidence from a Randomized Trial. American Economic Journal: Applied Economics, 3(3), 188-220. doi:10.1257/app.3.3.188. Paquete: doi:10.3886/E113791V1."
+  },
+  {
+    "id": "f14-londono-velez-rodriguez-sanchez-2020-ser-pilo-paga",
+    "nombre": "Upstream and Downstream Impacts of College Merit-Based Financial Aid for Low-Income Students: Ser Pilo Paga",
+    "tipo": "replicacion",
+    "productor": "Juliana Londoño-Vélez, Catherine Rodríguez y Fabio Sánchez; openICPSR (E231594); American Economic Journal: Economic Policy",
+    "url": "https://doi.org/10.3886/E231594V1",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No pude ver los archivos; el periodo (primeras cohortes de Ser Pilo Paga) está por confirmar."
+    },
+    "unidad": "estudiante",
+    "variables": [
+      "elegibilidad por puntaje de la prueba Saber 11",
+      "matrícula, elección de universidad y composición estudiantil"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Según el resumen, la elegibilidad a la ayuda subió la matrícula inmediata en 56,5 puntos porcentuales para estudiantes cerca del umbral.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F14: curl y WebFetch dan 403 (Cloudflare), pero el navegador real (Playwright) sí abre la ficha tras el desafío: ficha abre: carpeta data y LICENSE.txt; el resumen coincide. La descarga de archivos redirige a login.icpsr.umich.edu (cuenta gratuita; probado en el proyecto 111542). Los datos no se bajaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Londoño-Vélez, J., Rodríguez, C. y Sánchez, F. (2020). Upstream and Downstream Impacts of College Merit-Based Financial Aid for Low-Income Students: Ser Pilo Paga in Colombia. American Economic Journal: Economic Policy, 12(2), 193-227. doi:10.1257/pol.20180131. Paquete: doi:10.3886/E231594V1."
+  },
+  {
+    "id": "f14-vera-jaramillo-2026-indicadores-laborales-subnacionales-1993-2026",
+    "nombre": "Reconstructing Subnational Labor Indicators in Colombia (1993-2026): series mensuales y anuales para 33 territorios",
+    "tipo": "serie",
+    "productor": "Jaime A. Vera-Jaramillo; Zenodo (versión 2.6.1 del marco ICML)",
+    "url": "https://doi.org/10.5281/zenodo.24357243",
+    "url_datos": "https://zenodo.org/api/records/24357243/files/icml_colombia_v2.6.1_data.zip/content",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "zip de 17,7 MB (icml_colombia_v2.6.1_data.zip): 20 CSV en universe_census y universe_geih (labor, informality, sectoral; nacional, departamentos y ciudades) y MONTHLY_REPORT.md",
+    "cobertura": {
+      "desde": 1993,
+      "hasta": 2026,
+      "huecos": "Enero de 1993 a agosto de 2026, 33 territorios (32 departamentos y Bogotá) × 404 meses = 13.332 filas en labor_departments_geih. En ese archivo 3.168 filas (24 %) llevan factor_is_assumed = True y 3.636 (27 %) cobertura_geih = PARCIAL; la fuente de 9.292 filas es DEPARTAMENTO_ANCLA_ANUAL (estimación anual anclada), no la GEIH mensual por departamento."
+    },
+    "unidad": "departamento-mes (32 departamentos y Bogotá)",
+    "variables": [
+      "indicadores del mercado laboral mensuales y anuales",
+      "estimaciones de informalidad",
+      "series sectoriales experimentales",
+      "dos universos de población (censal y GEIH)"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "baja",
+    "notas": "Serie departamental larga del mercado laboral y de la informalidad desde 1993, pero reconstruida por modelo y de un solo autor; no sustituye a la GEIH oficial. Úsese para contraste, no para calibrar. Método en arXiv:2508.12514 y código en GitHub (jaimevera1107/colombian-labor-market, etiqueta v2.6.1), según la descripción. Verif-F14: filtrar por cobertura_geih = COMPLETA y factor_is_assumed = False si se quiere solo lo observado.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14: la API de Zenodo (HTTP 200) y la descarga directa de icml_colombia_v2.6.1_data.zip (17.730.678 bytes, 25 entradas) funcionan; leí labor_departments_geih_cutoff-2026-08…csv: 13.332 filas × 37 columnas, period 1993-01 a 2026-08, 33 territory_id, CC BY 4.0, publicado 19-nov-2026.",
+      "fecha": "2026-12"
+    },
+    "cita": "Vera-Jaramillo, J. A. (2026). Reconstructing Subnational Labor Indicators in Colombia (1993-2026): Datasets. Zenodo, doi:10.5281/zenodo.24357243."
+  },
+  {
+    "id": "f14-acemoglu-garcia-jimeno-robinson-2012-eldorado-esclavitud-y-desarrollo",
+    "nombre": "Finding Eldorado: Slavery and Long-run Development in Colombia, datos y código de replicación (indicadores municipales de 1918, 1938, 1993 y 2005)",
+    "tipo": "replicacion",
+    "productor": "Daron Acemoglu (MIT), Camilo García-Jimeno y James A. Robinson; archivo de datos de Acemoglu en MIT; Journal of Comparative Economics 40(4):534-564",
+    "url": "https://economics.mit.edu/people/faculty/daron-acemoglu/data-archive",
+    "url_datos": "https://economics.mit.edu/sites/default/files/inline-files/Data_code_JCE.zip",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "zip (588 KB) con 14 archivos .mat de MATLAB y 8 scripts .m (Colonial_State, count_unique, Dummy_vs_Intensity, Neighborhood_Effects, Random_Effects, Random_Effects_Intensity, Robustness_Models, Robustness_Models_Final)",
+    "cobertura": {
+      "desde": 1918,
+      "hasta": 2005,
+      "huecos": "No pude leer el contenido de los .mat (no hay MATLAB, Octave ni scipy en esta máquina): solo comprobé los encabezados y los nombres de archivo. Según el script Colonial_State.m, las observaciones se organizan en pares de municipios (pair_id), así que la muestra es de pares de municipios vecinos y no de todos los municipios. Los años de Gini_DATA y CobSec_DATA no los pude confirmar."
+    },
+    "unidad": "municipio (pares de municipios vecinos, según el script)",
+    "variables": [
+      "alfabetización 1918 (Literacy_1918) y 1938 (Literacy_1938)",
+      "escolaridad 1918 (Schooling_1918)",
+      "vacunación 1918 (Vaccine_1918) y tasa de vacunación (VaccineRate)",
+      "electricidad (Electricity_1938 y Electricity), acueducto (Aqueduct_1938 y Aqueduct) y alcantarillado 1938 (Sewage_1938)",
+      "pobreza 1993 (Poverty93) y 2005 (Poverty05)",
+      "Gini (Gini_DATA)",
+      "cobertura (CobSec_DATA)"
+    ],
+    "modulos": [
+      "tierra",
+      "economia",
+      "estado",
+      "sociedad"
+    ],
+    "usos": [
+      "estructura",
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Con 1918 y 1938 es de lo poco que hay a escala municipal anterior a 1970: sirve para fijar la desigualdad histórica de servicios y educación que arrastra el modelo en su año de partida. Complementa la ficha f13-agjr-2015-capacidad-estatal-red del catálogo F13, que usa la misma familia de instrumentos históricos (Estado colonial, caminos reales). El resultado de la revista (esclavitud en la minería de oro y desarrollo posterior) debe leerse del artículo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F14: curl -sIL a Data_code_JCE.zip devuelve 200 application/zip, 588.251 bytes; descargado de nuevo y listado: 14 .mat y 8 .m (la ficha decía 7); Colonial_State.m confirma la estructura por pares (pair_id). Los .mat no se abrieron (sin MATLAB/Octave/scipy). Crossref confirma Journal of Comparative Economics 40(4):534-564.",
+      "fecha": "2026-12"
+    },
+    "cita": "Acemoglu, D., García-Jimeno, C. y Robinson, J. A. (2012). Finding Eldorado: Slavery and Long-run Development in Colombia. Journal of Comparative Economics, 40(4), 534-564. doi:10.1016/j.jce.2012.07.003."
+  }
+]

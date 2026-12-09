@@ -1,0 +1,1109 @@
+[
+  {
+    "id": "h1-carf-analisis-pgn-2027",
+    "nombre": "CARF, «Análisis al proyecto de Presupuesto General de la Nación (PGN) 2027» (10-sep-2026): inflexibilidad del gasto del GNC 2019-2027 por componente y por tipo",
+    "tipo": "documento",
+    "productor": "Comité Autónomo de la Regla Fiscal (CARF), Dirección Técnica",
+    "url": "https://www.carf.gov.co/documentos-tecnicos/informes-y-documentos-tecnicos",
+    "url_datos": "https://www.carf.gov.co/documents/d/guest/analisis-pgn-2027?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2027,
+      "huecos": "Antes de 2019 no hay serie. 2026 y 2027 son proyección del CARF. Los valores están en etiquetas de gráfico (no hay tabla de datos); en 2019-2021 falta la etiqueta del FEPC (≈ 0). Las ediciones del CARF difieren hasta 1 punto en un mismo año (2024: 89,6 % en abril de 2025, 90,6 % desde septiembre de 2025)"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "inflexibilidad total del gasto del GNC (% del gasto total)",
+      "inflexibilidad por componente: intereses, servicios personales, SGP, pensiones, aseguramiento en salud, FEPC, vigencias futuras, otros",
+      "inflexibilidad por tipo: constitucional, legal, obligaciones financieras, fallos judiciales",
+      "partidas potencialmente discrecionales (% del PIB)",
+      "Plan Financiero 2027: ingresos, gasto total, intereses, gasto primario, balances"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Inflexibilidad total del gasto del GNC",
+        "valor": {
+          "2019": 90.0,
+          "2020": 90.1,
+          "2021": 87.9,
+          "2022": 88.0,
+          "2023": 87.3,
+          "2024": 90.6,
+          "2025": 89.7,
+          "2026": 86.6,
+          "2027": 90.7
+        },
+        "unidad": "% del gasto total del GNC (con intereses)",
+        "contexto": "2026 y 2027 son proyección del CARF. Excluye adquisición de bienes y servicios, resto de transferencias, inversión sin vigencias futuras y FOME. Otras ediciones del CARF dan 89,6 % para 2024 (informe de abril de 2025) y 87,9 % para 2026 (PGN 2026, informe de septiembre de 2025)",
+        "donde": "diapositiva 24 (p. 24 del PDF), ambos gráficos"
+      },
+      {
+        "nombre": "Inflexibilidad: intereses",
+        "valor": {
+          "2019": 15.6,
+          "2020": 12.3,
+          "2021": 14.4,
+          "2022": 20.0,
+          "2023": 16.9,
+          "2024": 18.7,
+          "2025": 19.5,
+          "2026": 16.4,
+          "2027": 19.8
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Componente de la inflexibilidad; la lámina trae 7 etiquetas por columna en 2019-2021 y 8 desde 2022",
+        "donde": "diapositiva 24, gráfico izquierdo (componentes)"
+      },
+      {
+        "nombre": "Inflexibilidad: servicios personales",
+        "valor": {
+          "2019": 11.8,
+          "2020": 10.5,
+          "2021": 9.3,
+          "2022": 9.0,
+          "2023": 9.0,
+          "2024": 9.4,
+          "2025": 10.9,
+          "2026": 10.5,
+          "2027": 10.1
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Componente de la inflexibilidad; la lámina trae 7 etiquetas por columna en 2019-2021 y 8 desde 2022",
+        "donde": "diapositiva 24, gráfico izquierdo (componentes)"
+      },
+      {
+        "nombre": "Inflexibilidad: SGP",
+        "valor": {
+          "2019": 20.8,
+          "2020": 18.9,
+          "2021": 16.8,
+          "2022": 15.2,
+          "2023": 14.5,
+          "2024": 17.2,
+          "2025": 18.0,
+          "2026": 18.6,
+          "2027": 17.7
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Componente de la inflexibilidad; la lámina trae 7 etiquetas por columna en 2019-2021 y 8 desde 2022",
+        "donde": "diapositiva 24, gráfico izquierdo (componentes)"
+      },
+      {
+        "nombre": "Inflexibilidad: pensiones",
+        "valor": {
+          "2019": 17.1,
+          "2020": 18.1,
+          "2021": 15.7,
+          "2022": 12.0,
+          "2023": 14.6,
+          "2024": 15.3,
+          "2025": 17.1,
+          "2026": 15.2,
+          "2027": 16.5
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Componente de la inflexibilidad; la lámina trae 7 etiquetas por columna en 2019-2021 y 8 desde 2022",
+        "donde": "diapositiva 24, gráfico izquierdo (componentes)"
+      },
+      {
+        "nombre": "Inflexibilidad: aseguramiento en salud",
+        "valor": {
+          "2019": 7.7,
+          "2020": 7.0,
+          "2021": 7.6,
+          "2022": 7.8,
+          "2023": 8.5,
+          "2024": 9.2,
+          "2025": 8.0,
+          "2026": 9.1,
+          "2027": 8.9
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Componente de la inflexibilidad; la lámina trae 7 etiquetas por columna en 2019-2021 y 8 desde 2022",
+        "donde": "diapositiva 24, gráfico izquierdo (componentes)"
+      },
+      {
+        "nombre": "Inflexibilidad: FEPC",
+        "valor": {
+          "2019": 0.0,
+          "2020": 0.0,
+          "2021": 0.0,
+          "2022": 5.8,
+          "2023": 7.3,
+          "2024": 5.2,
+          "2025": 1.8,
+          "2026": 0.7,
+          "2027": 1.8
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Sin etiqueta en 2019-2021: se toma como 0 (el informe de abril de 2025, p. 60, dice que el FEPC subió 1,2 puntos del PIB entre 2019 y 2024 y 5,2 % del gasto total de 2024 = 1,21 puntos). Etiquetas desde 2022",
+        "donde": "diapositiva 24, gráfico izquierdo (componentes)"
+      },
+      {
+        "nombre": "Inflexibilidad: vigencias futuras",
+        "valor": {
+          "2019": 6.7,
+          "2020": 5.5,
+          "2021": 5.7,
+          "2022": 7.1,
+          "2023": 5.1,
+          "2024": 5.9,
+          "2025": 4.1,
+          "2026": 4.9,
+          "2027": 5.7
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Vigencias futuras presupuestales (no fiscales) de inversión, por falta de información (nota 2). Sexta etiqueta de las columnas de 2019-2021",
+        "donde": "diapositiva 24, gráfico izquierdo (componentes)"
+      },
+      {
+        "nombre": "Inflexibilidad: otros",
+        "valor": {
+          "2019": 10.5,
+          "2020": 17.8,
+          "2021": 18.4,
+          "2022": 11.3,
+          "2023": 11.3,
+          "2024": 9.8,
+          "2025": 10.4,
+          "2026": 11.1,
+          "2027": 10.2
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Incluye ICBF y SENA, contribuciones de nómina, IESP, FOMAG, bonos pensionales, deuda de entidades y fallos judiciales; el CARF no los desglosa en este gráfico",
+        "donde": "diapositiva 24, gráfico izquierdo (componentes)"
+      },
+      {
+        "nombre": "Inflexibilidad por tipo: constitucional",
+        "valor": {
+          "2019": 45.5,
+          "2020": 44.0,
+          "2021": 40.7,
+          "2022": 35.4,
+          "2023": 38.1,
+          "2024": 41.6,
+          "2025": 43.1,
+          "2026": 42.9,
+          "2027": 43.1
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Constitucional = SGP, pensiones y salud; legal = servicios personales, ICBF y SENA, nómina, IESP, FOMAG, deuda de entidades, bonos pensionales; obligaciones financieras = intereses, FEPC y vigencias futuras de inversión. No cuadra del todo con el gráfico de componentes en 2021-2023 (0,4 a 0,6 puntos en «constitucional»)",
+        "donde": "diapositiva 24, gráfico derecho (tipos)"
+      },
+      {
+        "nombre": "Inflexibilidad por tipo: legal",
+        "valor": {
+          "2019": 21.9,
+          "2020": 28.0,
+          "2021": 26.7,
+          "2022": 19.3,
+          "2023": 19.6,
+          "2024": 18.7,
+          "2025": 20.8,
+          "2026": 21.3,
+          "2027": 19.9
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Constitucional = SGP, pensiones y salud; legal = servicios personales, ICBF y SENA, nómina, IESP, FOMAG, deuda de entidades, bonos pensionales; obligaciones financieras = intereses, FEPC y vigencias futuras de inversión. No cuadra del todo con el gráfico de componentes en 2021-2023 (0,4 a 0,6 puntos en «constitucional»)",
+        "donde": "diapositiva 24, gráfico derecho (tipos)"
+      },
+      {
+        "nombre": "Inflexibilidad por tipo: obligaciones financieras",
+        "valor": {
+          "2019": 22.2,
+          "2020": 17.8,
+          "2021": 20.1,
+          "2022": 32.8,
+          "2023": 29.2,
+          "2024": 29.8,
+          "2025": 25.5,
+          "2026": 22.1,
+          "2027": 27.3
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Constitucional = SGP, pensiones y salud; legal = servicios personales, ICBF y SENA, nómina, IESP, FOMAG, deuda de entidades, bonos pensionales; obligaciones financieras = intereses, FEPC y vigencias futuras de inversión. No cuadra del todo con el gráfico de componentes en 2021-2023 (0,4 a 0,6 puntos en «constitucional»)",
+        "donde": "diapositiva 24, gráfico derecho (tipos)"
+      },
+      {
+        "nombre": "Inflexibilidad por tipo: fallos judiciales",
+        "valor": {
+          "2019": 0.4,
+          "2020": 0.3,
+          "2021": 0.4,
+          "2022": 0.5,
+          "2023": 0.4,
+          "2024": 0.4,
+          "2025": 0.4,
+          "2026": 0.3,
+          "2027": 0.4
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Constitucional = SGP, pensiones y salud; legal = servicios personales, ICBF y SENA, nómina, IESP, FOMAG, deuda de entidades, bonos pensionales; obligaciones financieras = intereses, FEPC y vigencias futuras de inversión. No cuadra del todo con el gráfico de componentes en 2021-2023 (0,4 a 0,6 puntos en «constitucional»)",
+        "donde": "diapositiva 24, gráfico derecho (tipos)"
+      },
+      {
+        "nombre": "Inflexibilidad sobre gasto primario (derivada)",
+        "valor": {
+          "2019": 88.2,
+          "2020": 88.7,
+          "2021": 85.9,
+          "2022": 85.0,
+          "2023": 84.7,
+          "2024": 88.4,
+          "2025": 87.2,
+          "2026": 84.0,
+          "2027": 88.4
+        },
+        "unidad": "% del gasto primario del GNC",
+        "contexto": "Derivación propia de hueco-1: (inflexibilidad total - intereses) / (100 - intereses), con los valores de este mismo gráfico. No es una cifra publicada. La cifra de 86,4 % para 2024 del patrón 8 (MFMP 2025) no se reproduce con esta serie",
+        "donde": "cálculo con diapositiva 24"
+      },
+      {
+        "nombre": "Proporción constitucional y legal en 2027",
+        "valor": 69.5,
+        "unidad": "% de la inflexibilidad total",
+        "contexto": "(43,1 + 19,9) / 90,7; el CARF dice «cerca del 70 %»",
+        "donde": "diapositiva 24, título"
+      },
+      {
+        "nombre": "Gasto total del GNC, escenario PGN 2.0, 2027",
+        "valor": 24.9,
+        "unidad": "% del PIB",
+        "contexto": "COP 529,2 billones; intereses 4,9 % del PIB (104,7 billones); gasto primario 20,0 % (424,4 billones). Con esto la inflexibilidad de 2027 equivale a 22,6 % del PIB",
+        "donde": "diapositivas 27 y 28"
+      },
+      {
+        "nombre": "Vigencias futuras de inversión",
+        "valor": {
+          "2026": 1.14,
+          "2027": 1.41
+        },
+        "unidad": "% del PIB",
+        "contexto": "Su nivel más alto desde 2022 y ligeramente sobre el promedio de 2015-2026 (1,37 %)",
+        "donde": "diapositiva 25"
+      },
+      {
+        "nombre": "Deuda judicial exigible de la Nación",
+        "valor": 16.4,
+        "unidad": "billones de pesos",
+        "contexto": "El PGN 2027 apropia COP 2,5 billones en sentencias y conciliaciones",
+        "donde": "diapositiva 31"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la serie que faltaba para el paso 1 del embudo de M3 y para el patrón 8. El denominador es el gasto total del GNC CON intereses (comprobado: intereses 2027 = 19,8 % de 529,175 billones = 104,7 billones, igual al Plan Financiero). Las cifras de las láminas 24 y 25 son «Cálculos DT-CARF»; el informe 2S-2026 (id h1-carf-informe-congreso-2s-2026) dice que se hicieron con el Portal de Transparencia Económica y el Anexo al mensaje presidencial del PGN 2027. El MFMP aparece como fuente de las vigencias futuras (lámina 25) y de las desviaciones de gasto (lámina 23), no de la inflexibilidad. Trampa: el gráfico de componentes y el de tipos no cuadran en 2021-2023 (hasta 0,6 puntos). Los valores se leyeron con las posiciones de las etiquetas y se comprobó que cada columna suma su total (diferencias ≤ 0,2).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-1: GET 200 application/pdf, 1.182.009 bytes, 36 páginas, SHA-256 f89228a915e152f5...; leído con pdftotext y con las posiciones de texto (pdf.js en Node); sumas por columna y cruces con el Plan Financiero recalculados.",
+      "fecha": "2026-12"
+    },
+    "cita": "Comité Autónomo de la Regla Fiscal (2026). Análisis al proyecto de Presupuesto General de la Nación (PGN) 2027. Bogotá, 10 de septiembre de 2026. Diapositiva 24. Fuente de la lámina: cálculos DT-CARF."
+  },
+  {
+    "id": "h1-carf-informe-congreso-2s-2026",
+    "nombre": "CARF, Informe al Congreso de la República, segundo semestre de 2026: misma serie de inflexibilidad 2019-2027 con su fuente (PTE y Anexo al mensaje presidencial)",
+    "tipo": "documento",
+    "productor": "Comité Autónomo de la Regla Fiscal (CARF)",
+    "url": "https://www.carf.gov.co/documentos-tecnicos/informes-al-congreso-de-la-republica",
+    "url_datos": "https://www.carf.gov.co/documents/d/guest/informe-al-congreso-2s-2026?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2027,
+      "huecos": "2026 y 2027 proyección del CARF; los valores son etiquetas de la gráfica 14"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "inflexibilidad del gasto del GNC por tipo 2019-2027 (% del gasto total)",
+      "gasto flexible",
+      "partidas potencialmente discrecionales (% del PIB)",
+      "vigencias futuras de inversión (% del PIB)"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Inflexibilidad total del gasto del GNC",
+        "valor": {
+          "2026": 86.6,
+          "2027": 90.7
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Proyección del CARF para el PGN 2027 (la gráfica 14 repite 2019-2025 de la serie principal, con diferencias de 0,1 en 2021 y 2023)",
+        "donde": "p. 43, gráfica 14 y texto"
+      },
+      {
+        "nombre": "Gasto flexible",
+        "valor": {
+          "2026": 13.4,
+          "2027": 9.3
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Complemento de la inflexibilidad",
+        "donde": "p. 43"
+      },
+      {
+        "nombre": "Obligaciones financieras",
+        "valor": {
+          "2026": 22.1,
+          "2027": 27.3
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Explican el aumento de la inflexibilidad agregada de 2027",
+        "donde": "p. 43"
+      },
+      {
+        "nombre": "Partidas potencialmente discrecionales (adquisición de bienes y servicios más inversión sin vigencias futuras)",
+        "valor": {
+          "2026": 1.9,
+          "2027": 1.4
+        },
+        "unidad": "% del PIB",
+        "contexto": "",
+        "donde": "p. 43"
+      },
+      {
+        "nombre": "Vigencias futuras de inversión",
+        "valor": {
+          "2026": 1.1,
+          "2027": 1.4
+        },
+        "unidad": "% del PIB",
+        "contexto": "Su nivel más alto desde 2022",
+        "donde": "p. 43"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Su valor es la fuente: la gráfica 14 dice «elaboración del CARF con base en datos del Portal de Transparencia Económica y Anexo al Mensaje Presidencial del PGN 2027». Eso indica que la serie se puede reconstruir hacia atrás con el PTE (ya catalogado en F02) y el Anexo; falta el detalle de transferencias (SGP, pensiones, salud), que el cuadro 5 del PTE trae agregado. Es el informe que remite al análisis del PGN 2027 en su nota 47.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-1: GET 200 application/pdf, 1.744.720 bytes, 78 páginas, SHA-256 e4c1aae0d3ecd6a1...; texto y gráfica 14 leídos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Comité Autónomo de la Regla Fiscal (2026). Informe al Congreso de la República, segundo semestre de 2026, p. 43 y gráfica 14."
+  },
+  {
+    "id": "h1-carf-informe-congreso-sep-2025",
+    "nombre": "CARF, Informe al Congreso de la República, septiembre de 2025: inflexibilidad del PGN 2026 (87,9 %), proyección a 2036 (92,7 %) y definición escrita de las partidas inflexibles",
+    "tipo": "documento",
+    "productor": "Comité Autónomo de la Regla Fiscal (CARF)",
+    "url": "https://www.carf.gov.co/documentos-tecnicos/informes-al-congreso-de-la-republica",
+    "url_datos": "https://www.carf.gov.co/documents/d/guest/informe-al-congreso-septiembre-2025?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2036,
+      "huecos": "2036 es proyección sin reformas; 2026 es el proyecto de PGN 2026"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "inflexibilidad del gasto del GNC 2019-2026 por componente (gráfica 29)",
+      "proyección de la inflexibilidad a 2036"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Inflexibilidad del gasto, proyecto de PGN 2026",
+        "valor": 87.9,
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Edición anterior de la proyección de 2026 (la de septiembre de 2026 da 86,6 %)",
+        "donde": "p. 45, gráfica 29"
+      },
+      {
+        "nombre": "Inflexibilidad del gasto en 2036, escenario sin reformas",
+        "valor": 92.7,
+        "unidad": "% del gasto total del GNC",
+        "contexto": "Con reforma a la salud el CARF estima una presión adicional promedio anual de 0,6 puntos del PIB frente a un escenario sin reforma",
+        "donde": "p. 8"
+      },
+      {
+        "nombre": "Principales componentes inflexibles, PGN 2026",
+        "valor": {
+          "SGP": 17.6,
+          "intereses": 16.9,
+          "pensiones": 16.9,
+          "servicios personales": 10.7,
+          "aseguramiento en salud": 10.0
+        },
+        "unidad": "% del gasto total del GNC",
+        "contexto": "SGP, pensiones, salud e intereses suman 61,4 %; con servicios personales, 72,1 %",
+        "donde": "p. 45"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La nota 45 (p. 45) es la definición de partida inflexible más explícita: SGP, pensiones, salud, servicios personales, ICBF y SENA, contribuciones de nómina, subsidios de energía y gas, IESP, FOMAG, deuda de entidades, bonos pensionales, intereses, FEPC y vigencias futuras de inversión. La gráfica 29 trae 2019-2025 con los mismos totales que la edición de 2026 (90,0; 90,1; 87,9; 88,0; 87,3; 90,6; 89,7) y «otros» con 0,1 a 0,2 puntos de diferencia en 2020-2022.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-1: GET 200 application/pdf, 2.178.112 bytes, 84 páginas, SHA-256 7ccd68848aeefae8...; texto leído y totales comparados con la edición de 2026.",
+      "fecha": "2026-12"
+    },
+    "cita": "Comité Autónomo de la Regla Fiscal (2025). Informe al Congreso de la República, septiembre de 2025, pp. 8 y 45."
+  },
+  {
+    "id": "h1-carf-informe-congreso-abr-2026",
+    "nombre": "CARF, Informe al Congreso de la República, abril de 2026: inflexibilidad promedio desde 2019 y comparación regional",
+    "tipo": "documento",
+    "productor": "Comité Autónomo de la Regla Fiscal (CARF)",
+    "url": "https://www.carf.gov.co/documentos-tecnicos/informes-al-congreso-de-la-republica",
+    "url_datos": "https://www.carf.gov.co/documents/d/guest/informe-al-congreso-abril-2026?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2026,
+      "huecos": "Solo un promedio y una definición; sin serie anual"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "inflexibilidad promedio desde 2019",
+      "definición de inflexibilidad del gasto"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Inflexibilidad promedio del GNC desde 2019",
+        "valor": 88,
+        "unidad": "% del gasto total (aprox.)",
+        "contexto": "«Cerca del 88 %»; la serie de la tabla del análisis del PGN 2027 da 89,1 % de promedio 2019-2025",
+        "donde": "p. 23"
+      },
+      {
+        "nombre": "Rigidez del gasto en América Latina, 2000-2017",
+        "valor": 70,
+        "unidad": "% del gasto total (aprox., «ligeramente inferior al 70 %»)",
+        "contexto": "Cita a Herrera y Olaberría (2020), con otra medida; Colombia tiene una proporción más alta",
+        "donde": "p. 23, nota 21"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La nota 20 define inflexibilidad como el conjunto de erogaciones cuya modificación es limitada en el corto plazo por disposiciones constitucionales, legales o contractuales, o por reglas automáticas de causación e indexación. El informe también observa que el recaudo tributario sigue la tendencia de antes de 2019 y no escalones permanentes: el efecto de la gestión de la DIAN contra la evasión es «objeto de investigación a futuro».",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-1: GET 200 application/pdf, 1.818.394 bytes, 72 páginas, SHA-256 5b51d1d6cbf07056...; texto leído.",
+      "fecha": "2026-12"
+    },
+    "cita": "Comité Autónomo de la Regla Fiscal (2026). Informe al Congreso de la República, abril de 2026, p. 23."
+  },
+  {
+    "id": "h1-carf-informe-congreso-abr-2025",
+    "nombre": "CARF, Informe al Congreso de la República, abril de 2025: inflexibilidad de 2024 (89,6 %), contribución de cada rubro al aumento del gasto y Comunicado 11 (83 %)",
+    "tipo": "documento",
+    "productor": "Comité Autónomo de la Regla Fiscal (CARF)",
+    "url": "https://www.carf.gov.co/documentos-tecnicos/informes-al-congreso-de-la-republica",
+    "url_datos": "https://www.carf.gov.co/documents/d/guest/informe-al-congreso-2025-abril?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2024,
+      "huecos": "La gráfica 27 (inflexibilidad 2019-2024) es una imagen sin etiquetas de texto: solo se leyeron las cifras del texto"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "gasto del GNC en % del PIB 2019-2024",
+      "inflexibilidad total 2024",
+      "aumento del gasto por rubro 2019-2024"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Inflexibilidad total del gasto del GNC en 2024 (edición de abril de 2025)",
+        "valor": 89.6,
+        "unidad": "% del gasto total",
+        "contexto": "Las ediciones posteriores del CARF dan 90,6 % para el mismo año",
+        "donde": "p. 60"
+      },
+      {
+        "nombre": "Gasto del GNC en 2024",
+        "valor": 23.2,
+        "unidad": "% del PIB",
+        "contexto": "Máximo histórico; +4,6 puntos frente a 2019 (18,6 % del PIB); ingresos +0,3 puntos en el mismo período",
+        "donde": "p. 60"
+      },
+      {
+        "nombre": "Aumento del gasto del GNC entre 2019 y 2024 por rubro",
+        "valor": {
+          "intereses": 1.4,
+          "FEPC": 1.2,
+          "salud": 0.7,
+          "pensiones": 0.4,
+          "otros gastos de funcionamiento y transferencias": 0.6,
+          "inversión": 0.2,
+          "SGP": 0.3
+        },
+        "unidad": "puntos del PIB",
+        "contexto": "Los cuatro primeros suman 3,7 de los 4,6 puntos",
+        "donde": "p. 60"
+      },
+      {
+        "nombre": "Parte inflexible del gasto actual (Comunicado 11 del CARF, 24-oct-2024)",
+        "valor": 83,
+        "unidad": "% del gasto (sin año ni denominador precisos)",
+        "contexto": "Emitido para advertir sobre la reforma del SGP (Acto Legislativo 03 de 2024); definición no explicada en el comunicado",
+        "donde": "p. 82 del PDF"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Muestra que las cifras de «inflexibilidad» cambian con la edición y la definición: 83 % (comunicado de oct-2024), 89,6 % (abr-2025), 90,6 % (desde sep-2025) para años vecinos. Útil para fijar la definición del patrón 8.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-1: GET 200 application/pdf, 2.231.018 bytes, 99 páginas, SHA-256 f47644965822dc42...; texto leído.",
+      "fecha": "2026-12"
+    },
+    "cita": "Comité Autónomo de la Regla Fiscal (2025). Informe al Congreso de la República, abril de 2025, pp. 60-61 y 82."
+  },
+  {
+    "id": "h1-carf-documento-tecnico-recaudo-por-gestion-2022",
+    "nombre": "CARF, «Análisis del recaudo tributario potencial asociado a la modernización y fortalecimiento de la administración tributaria» (documento técnico de recaudo por gestión, ago-2022): serie de evasión de IVA y renta de personas jurídicas de la DIAN",
+    "tipo": "documento",
+    "productor": "Comité Autónomo de la Regla Fiscal (CARF), Dirección Técnica; cifras de la DIAN",
+    "url": "https://www.carf.gov.co/documentos-tecnicos/informes-y-documentos-tecnicos",
+    "url_datos": "https://www.carf.gov.co/documents/d/guest/2022-08-25-documento-tecnico-recaudo-por-gestion-v4-1?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2005,
+      "hasta": 2019,
+      "huecos": "IVA 2005-2012 y 2015-2019; renta PJ 2007-2012 y 2015-2019; sin 2013-2014, sin antes de 2005 ni después de 2019. IVA 2009 provisional y 2010 preliminar; renta PJ 2012 preliminar"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "tasa de evasión del IVA (% del recaudo potencial)",
+      "tasa de evasión de renta de personas jurídicas (% del recaudo potencial)",
+      "monto de la evasión (miles de millones de pesos corrientes) y % del PIB",
+      "valor de un punto de evasión",
+      "recaudo por gestión de la DIAN (% del PIB)",
+      "efecto de la factura electrónica sobre el recaudo (literatura regional)"
+    ],
+    "modulos": [
+      "fiscal",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tasa de evasión del IVA",
+        "valor": {
+          "2005": 30.2,
+          "2006": 27.7,
+          "2007": 24.8,
+          "2008": 23.7,
+          "2009": 26.6,
+          "2010": 25.3,
+          "2011": 22.6,
+          "2012": 23.0,
+          "2015": 20.2,
+          "2016": 22.5,
+          "2017": 23.5,
+          "2018": 23.9,
+          "2019": 23.2
+        },
+        "unidad": "% del recaudo potencial",
+        "contexto": "Cruz (2011, 2005-2010; las cifras con un decimal vienen del gráfico 1), DIAN (2021, 2015-2019); 2011-2012 solo en el gráfico 1. Promedios: 26,4 % (2005-2010) y 22,7 % (2015-2019). El potencial se calcula con la matriz insumo-producto del DANE y el vector de tarifas del IVA, así que no incluye el gasto tributario",
+        "donde": "tablas 5 y 6 (pp. 6-7); gráfico 1 (p. 7)"
+      },
+      {
+        "nombre": "Tasa de evasión de renta de personas jurídicas",
+        "valor": {
+          "2007": 39.5,
+          "2008": 37.0,
+          "2009": 45.2,
+          "2010": 43.3,
+          "2011": 34.0,
+          "2012": 34.4,
+          "2015": 37.8,
+          "2016": 35.8,
+          "2017": 37.3,
+          "2018": 33.8,
+          "2019": 31.6
+        },
+        "unidad": "% del recaudo potencial",
+        "contexto": "Ávila y Cruz (2015, 2007-2012), DIAN (2021, 2015-2019). Promedios: 38,9 % (2007-2012) y 35,3 % (2015-2019). La CEPAL advierte que el método subestima la subdeclaración y no depura el excedente por beneficios tributarios",
+        "donde": "tablas 4 y 6; gráfico 1"
+      },
+      {
+        "nombre": "Evasión de IVA, monto",
+        "valor": {
+          "2005": 8006,
+          "2006": 8717,
+          "2007": 8624,
+          "2008": 8880,
+          "2009": 10168,
+          "2010": 10614
+        },
+        "unidad": "miles de millones de pesos corrientes",
+        "contexto": "Equivale a 2,4; 2,3; 2,0; 1,9; 2,0 y 2,0 % del PIB (promedio 2,1 %)",
+        "donde": "tabla 5 (pp. 6-7)"
+      },
+      {
+        "nombre": "Evasión de renta PJ, monto",
+        "valor": {
+          "2007": 10464,
+          "2008": 11349,
+          "2009": 13524,
+          "2010": 14468,
+          "2011": 14926,
+          "2012": 15195
+        },
+        "unidad": "miles de millones de pesos corrientes",
+        "contexto": "Equivale a 2,4; 2,4; 2,7; 2,7; 2,4 y 2,3 % del PIB (promedio 2,5 %)",
+        "donde": "tabla 4 (p. 6)"
+      },
+      {
+        "nombre": "Valor de un punto de evasión de IVA",
+        "valor": {
+          "2005": 265,
+          "2006": 314,
+          "2007": 348,
+          "2008": 375,
+          "2009": 382,
+          "2010": 430
+        },
+        "unidad": "miles de millones de pesos por punto de evasión",
+        "contexto": "",
+        "donde": "tabla 5"
+      },
+      {
+        "nombre": "Valor de un punto de evasión de renta PJ",
+        "valor": {
+          "2007": 265,
+          "2008": 307,
+          "2009": 300,
+          "2010": 334,
+          "2011": 439,
+          "2012": 442
+        },
+        "unidad": "miles de millones de pesos por punto de evasión",
+        "contexto": "",
+        "donde": "tabla 4"
+      },
+      {
+        "nombre": "Eficiencia recaudatoria e ineficiencias, IVA, promedio 2016-2018 (Peláez 2022, CIAT)",
+        "valor": {
+          "eficiencia": 41.0,
+          "ineficiencia por política (gasto tributario)": 45.0,
+          "ineficiencia X (incumplimiento)": 14.0
+        },
+        "unidad": "% del recaudo potencial a tarifa general",
+        "contexto": "Potencial distinto al de la DIAN: usar solo para contraste. Fuente de segunda mano",
+        "donde": "tabla 3 (p. 6)"
+      },
+      {
+        "nombre": "Eficiencia recaudatoria e ineficiencias, renta PJ, promedio 2016-2018 (Peláez 2022, CIAT)",
+        "valor": {
+          "eficiencia": 45.0,
+          "ineficiencia por política (gasto tributario)": 6.0,
+          "ineficiencia X (incumplimiento)": 49.0
+        },
+        "unidad": "% del recaudo potencial",
+        "contexto": "Fuente de segunda mano",
+        "donde": "tabla 3 (p. 6)"
+      },
+      {
+        "nombre": "Evasión según la Comisión de Expertos para la Equidad y el Crecimiento (2015)",
+        "valor": {
+          "IVA, rango bajo": 23,
+          "IVA, rango alto": 40,
+          "renta PJ, promedio": 39
+        },
+        "unidad": "%",
+        "contexto": "Contrabando: USD 7 mil millones. Fuente de segunda mano",
+        "donde": "tabla 8 (p. 8)"
+      },
+      {
+        "nombre": "Efecto de la factura electrónica sobre el recaudo de IVA (literatura regional)",
+        "valor": {
+          "mínimo": 4,
+          "máximo": 25
+        },
+        "unidad": "% de aumento del recaudo de IVA",
+        "contexto": "México: la tasa de evasión de IVA baja de 29,08 % (fines de 2013) a 16,40 % (2016). Fuente de segunda mano; efectos graduales y por sector",
+        "donde": "tabla 7 (p. 8); sección 2.2"
+      },
+      {
+        "nombre": "Recaudo por gestión de la DIAN",
+        "valor": {
+          "mínimo (2010)": 0.5,
+          "máximo (2021)": 1.6
+        },
+        "unidad": "% del PIB",
+        "contexto": "Rubro del recaudo bruto asociado a la lucha contra la evasión y el contrabando; no desglosado por acción",
+        "donde": "sección 4.1 (p. 15)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Carátula: 26 de agosto de 2022; el archivo se llama 2022-08-25. Definición: tasa de evasión = evasión / recaudo potencial (cuentas nacionales del DANE), la misma forma de la identidad de M2. Trampas: (a) las tablas 13 y 14 (recaudo máximo si se elimina toda la evasión: RPJ 25,8 billones, IVA 29,8 billones, 3,8 % del PIB) no se reproducen con la tasa y el recaudo proyectado de 2023 de la tabla 13 (recaudo × tasa da 28,6 y 14,2; recaudo × tasa/(1 - tasa) da 41,8 y 18,5): usar las tasas, no esos montos; (b) el enlace que cita el documento para la respuesta de la DIAN a la Cámara (21-oct-2021) devuelve 410; (c) la tabla 6 se extrae del PDF con las filas mezcladas: las filas correctas están en el gráfico 1.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-1: GET 200 application/pdf, 811.566 bytes, 20 páginas, SHA-256 fd61ac723f9d38cd...; tablas 4, 5, 6 y gráfico 1 leídos con las posiciones de texto; promedios recalculados y 13 etiquetas del gráfico cotejadas con las tablas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Comité Autónomo de la Regla Fiscal, Dirección Técnica (2022). Análisis del recaudo tributario potencial asociado a la modernización y fortalecimiento de la administración tributaria. Bogotá, 26 de agosto de 2022. Cita a Cruz, A. (2011), Medición de la evasión del IVA en Colombia, Cuadernos de Trabajo DIAN N.º 43; Ávila, J. y Cruz, A. (2015), Colombia: estimación de la evasión del impuesto de renta de personas jurídicas 2007-2012, DIAN; DIAN (2021), Presentación a la Misión de Expertos en Beneficios Tributarios."
+  },
+  {
+    "id": "h1-cepal-gomez-sabaini-moran-2020-evasion-tributaria",
+    "nombre": "Gómez Sabaini, J. C. y Morán, D. (2020), «Estrategias para abordar la evasión tributaria en América Latina y el Caribe: avances en su medición y panorama de las medidas recientes para reducir su magnitud» (CEPAL, Serie Macroeconomía del Desarrollo N.º 215)",
+    "tipo": "estudio",
+    "productor": "CEPAL",
+    "url": "https://hdl.handle.net/11362/46301",
+    "url_datos": "https://repositorio.cepal.org/server/api/core/bitstreams/98857a8e-ad37-4f1b-9d0d-2acc73172136/content",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2017,
+      "huecos": "Colombia: IVA 2017 y renta de sociedades 2016 como último dato; evasión contributiva solo 2010. La página del handle devuelve 403 a curl (anti-bot); el PDF abre por la API del repositorio"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "tasa de evasión del IVA (% de la recaudación teórica), brecha tributaria y recaudo de IVA (% del PIB)",
+      "brecha tributaria del impuesto sobre la renta de sociedades (% del PIB)",
+      "evasión contributiva en salud y pensiones",
+      "metodología de la DIAN para IVA y renta PJ"
+    ],
+    "modulos": [
+      "fiscal",
+      "opinion"
+    ],
+    "usos": [
+      "validacion",
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Evasión del IVA en Colombia, 2017",
+        "valor": 23.6,
+        "unidad": "% de la recaudación teórica",
+        "contexto": "Coincide con la serie de la DIAN para 2017 (23,5 %). Brecha tributaria 1,7 % del PIB; recaudo de IVA 5,5 % del PIB (consistente: 5,5 / (1 - 0,236) = 7,2 de potencial, y 7,2 - 5,5 = 1,7)",
+        "donde": "cuadro A.1 (p. 70 del PDF)"
+      },
+      {
+        "nombre": "Brecha tributaria del impuesto sobre la renta de sociedades en Colombia, 2016",
+        "valor": 2.0,
+        "unidad": "% del PIB",
+        "contexto": "Estudio oficial más reciente que usa la CEPAL",
+        "donde": "gráfico 7 (p. 31 del PDF)"
+      },
+      {
+        "nombre": "Evasión contributiva (salud, pensiones y parafiscales) en Colombia, 2010",
+        "valor": 30.0,
+        "unidad": "% (3,0 % del PIB)",
+        "contexto": "Gómez Sabaini, Cetrángolo y Morán (2014); en Argentina 21,5 % (2007) y en Perú 45,8 % (2007)",
+        "donde": "p. 33 del PDF"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Describe la metodología que usa la DIAN: IVA con la matriz insumo-producto del DANE por el método de la demanda y el vector de tarifas del impuesto (potencial = consumo final por tarifas por producto), a partir de Ávila y Cruz (2007, IVA 1998-2006, Documento Web 24 de la DIAN); renta PJ con cuentas nacionales, sin depurar el excedente bruto por beneficios tributarios, y la CEPAL advierte que no captura toda la subdeclaración y subestimaría su valor real (anexo 2, pp. 74-75 del PDF). Cita a la DIAN (2019), Informe de Gestión y Resultados 2018, como última actualización del IVA (hasta 2017).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-1: API pública de DSpace 200 (metadatos); PDF descargado, 1.765.257 bytes, 86 páginas, SHA-256 95e1e548f532ead1...; la página hdl.handle.net/11362/46301 devuelve 403 a curl.",
+      "fecha": "2026-12"
+    },
+    "cita": "Gómez Sabaini, J. C. y Morán, D. (2020). Estrategias para abordar la evasión tributaria en América Latina y el Caribe: avances en su medición y panorama de las medidas recientes para reducir su magnitud. Serie Macroeconomía del Desarrollo N.º 215. Santiago: CEPAL, 5 de noviembre de 2020. https://hdl.handle.net/11362/46301"
+  },
+  {
+    "id": "h1-wb-herrera-olaberria-2020-budget-rigidity",
+    "nombre": "Herrera, S. y Olaberría, E. (2020), «Budget Rigidity in Latin America and the Caribbean: Causes, Consequences, and Policy Implications» (Banco Mundial, International Development in Focus)",
+    "tipo": "estudio",
+    "productor": "Banco Mundial",
+    "url": "https://hdl.handle.net/10986/33571",
+    "url_datos": "https://openknowledge.worldbank.org/server/api/core/bitstreams/1a34178a-b45a-5e9f-a82c-9b6240d3ae15/content",
+    "acceso": "abierto",
+    "licencia": "CC BY 3.0 IGO",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2017,
+      "huecos": "Para Colombia solo tres puntos de la literatura previa (1990, 2000, «2006») y el recuadro 4.1; la serie de la medida nueva por país está en gráficos sin etiquetas. El año del 91 % queda sin confirmar: la fila dice 2006 y la nota dice 2003"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "rigidez del gasto como % del gasto primario y % del PIB (Colombia 1990, 2000, 2003-2006)",
+      "rigidez estructural (Herrera y Velasco 2019)",
+      "medida nueva de rigidez para 120 países, 2000-2017"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "validacion",
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Rigidez del gasto de Colombia, literatura previa",
+        "valor": {
+          "1990": 68,
+          "2000": 80,
+          "2006": 91
+        },
+        "unidad": "% del gasto primario",
+        "contexto": "Lozano (2000) para 1990 y 2000; Echeverry, Bonilla y Moya (2006) para el tercero (la nota dice datos de 2003). Equivale a 6 %, 13 % y 22 % del PIB. Concepto legal y contractual: no comparable sin más con la serie del CARF",
+        "donde": "tabla 3.1 (p. 28 del libro, p. 44 del PDF)"
+      },
+      {
+        "nombre": "Rigidez estructural de Colombia",
+        "valor": {
+          "2000": 46,
+          "2006": 45
+        },
+        "unidad": "% del gasto primario",
+        "contexto": "Medida de Herrera y Velasco (2019); 12 % y 13 % del PIB. Coincide en número con el «~45 %» del patrón 8, pero es de gasto primario y estructural, no de ingresos corrientes",
+        "donde": "tabla 3.1"
+      },
+      {
+        "nombre": "Reducción de las inflexibilidades presupuestales de Colombia con cuatro canales de flexibilización",
+        "valor": {
+          "antes": 95,
+          "después": 75
+        },
+        "unidad": "% del presupuesto (aprox.)",
+        "contexto": "Según Echeverry (2019, inédito): reformas constitucionales y legales, reducción de la deuda y del costo de endeudamiento, ingresos sin gasto asociado y realineación intrasectorial. «Movimiento pendular»: lo flexibilizado se deshizo con demandas sociales y gastos del acuerdo de paz",
+        "donde": "recuadro 4.1 (p. 36 del libro, p. 52 del PDF)"
+      },
+      {
+        "nombre": "Rigidez promedio de América Latina y el Caribe, 2000-2017, medida nueva",
+        "valor": 70,
+        "unidad": "% del gasto total (menos de 70)",
+        "contexto": "Los estudios previos daban más de 90 % del gasto total para muchos países: otra definición",
+        "donde": "resumen ejecutivo (p. xi)"
+      },
+      {
+        "nombre": "Parte estructural de la masa salarial pública en Colombia",
+        "valor": {
+          "mínimo": 80,
+          "máximo": 90
+        },
+        "unidad": "% de la masa salarial",
+        "contexto": "Comparte el rango con Panamá; Brasil y México, cerca de 70 %",
+        "donde": "capítulo 3 (figura 3.6)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Útil como ancla de comparación regional y para el recorrido largo (pendular) de la rigidez en Colombia desde 1990; no da la serie anual por componente. Echeverry (2019), «Combating Budget Inflexibility in Colombia 2000-2016», es un informe de apoyo inédito del Banco Mundial; el CEDE 2006-33 (Echeverry, Bonilla y Moya) no se abrió.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-1: handle y DOI 10.1596/978-1-4648-1520-1 con 200; API de DSpace (metadatos) 200; PDF descargado, 2.611.226 bytes, 73 páginas, SHA-256 6ff151c4e0675a98...; tabla 3.1 y recuadro 4.1 leídos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Herrera, S. y Olaberría, E. (2020). Budget Rigidity in Latin America and the Caribbean: Causes, Consequences, and Policy Implications. International Development in Focus. Washington, DC: World Bank. doi:10.1596/978-1-4648-1520-1. Licencia CC BY 3.0 IGO."
+  },
+  {
+    "id": "h1-carf-documento-tecnico-elasticidades-recaudo-2026",
+    "nombre": "CARF, «Actualización de la estimación de las elasticidades de recaudo tributario ante fluctuaciones del PIB» (abril de 2026)",
+    "tipo": "documento",
+    "productor": "Comité Autónomo de la Regla Fiscal (CARF)",
+    "url": "https://www.carf.gov.co/documentos-tecnicos/informes-y-documentos-tecnicos",
+    "url_datos": "https://www.carf.gov.co/documents/d/guest/documento-tecnico-elasticidades-2026?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1987,
+      "hasta": 2025,
+      "huecos": "Sin desglose por impuesto: solo cuotas de renta y el resto del recaudo no petrolero"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "elasticidad del recaudo tributario no petrolero al PIB: cuotas del impuesto de renta y resto"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Elasticidad de recaudo al PIB, resto de impuestos no petroleros (no cuotas)",
+        "valor": {
+          "2022": 1.179,
+          "2023": 1.174,
+          "2024": 1.185,
+          "2025": 1.175,
+          "2026": 1.157
+        },
+        "unidad": "elasticidad",
+        "contexto": "Estimaciones del CARF de cada año; 2026 con MCO dinámico, datos de 1987 a 2025. Convergen a 1 cuando la brecha del producto es cero",
+        "donde": "cuadro 1 (p. 4)"
+      },
+      {
+        "nombre": "Elasticidad de recaudo al PIB rezagado, cuotas del impuesto de renta",
+        "valor": {
+          "2022": 1.073,
+          "2023": 1.092,
+          "2024": 0.793,
+          "2025": 1.054,
+          "2026": 1.031
+        },
+        "unidad": "elasticidad",
+        "contexto": "2024 con otra metodología (Engle y Yoo, 3 etapas). Las cuotas se pagan sobre la actividad del año anterior",
+        "donde": "cuadro 1 (p. 4)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "No es evasión ni rigidez: se agrega porque M2 necesita la respuesta del recaudo al ciclo junto con la evasión y no estaba en el catálogo. Sirve contra el patrón de recaudo «en escalones» tras cada reforma (el informe de abril de 2026, p. 23, observa que el recaudo sigue la tendencia previa a 2019).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-1: GET 200 application/pdf, 803.376 bytes, 32 páginas, SHA-256 84812d8675de26a2...; cuadro 1 leído.",
+      "fecha": "2026-12"
+    },
+    "cita": "Comité Autónomo de la Regla Fiscal (2026). Actualización de la estimación de las elasticidades de recaudo tributario ante fluctuaciones del PIB. Abril de 2026."
+  },
+  {
+    "id": "h1-dian-estudios-evasion-iva-renta",
+    "nombre": "DIAN, estudios de evasión del IVA y de la renta de personas jurídicas: Ávila y Cruz (2007, IVA 1998-2006), Cruz (2011, IVA 2005-2010), Ávila y Cruz (2015, renta PJ 2007-2012) y presentación a la Misión de Expertos en Beneficios Tributarios (2021, 2015-2019)",
+    "tipo": "estudio",
+    "productor": "Dirección de Impuestos y Aduanas Nacionales (DIAN)",
+    "url": "https://www.dian.gov.co/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1998,
+      "hasta": 2019,
+      "huecos": "IVA 1998-2006 (Documento Web 24), 2005-2010 (Cuaderno de Trabajo 43); renta PJ 2007-2012 (Documento Web 57); 2015-2019 (presentación de 2021). Sin 2013-2014 ni después de 2019 en las fuentes citadas"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "tasa de evasión del IVA",
+      "tasa de evasión de renta de personas jurídicas",
+      "metodología de brechas tributarias con cuentas nacionales"
+    ],
+    "modulos": [
+      "fiscal",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Son las fuentes primarias de la serie que reúne el CARF (id h1-carf-documento-tecnico-recaudo-por-gestion-2022) y la CEPAL (id h1-cepal-gomez-sabaini-moran-2020-evasion-tributaria). No se pudieron abrir: la portada de la DIAN y /dian/cifras abren (200) pero no traen enlaces a estudios económicos, cuatro rutas supuestas dieron 404 y el enlace de la respuesta de la DIAN a la Cámara (21-oct-2021) que cita el CARF devuelve 410. El 1998-2004 del IVA solo se conoce por la cita de la CEPAL. Pedir los documentos a la DIAN o abrirlos con un navegador real.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "hueco-1: la portada https://www.dian.gov.co/ responde 200 pero ninguna página probada trae los documentos; camara.gov.co (respuesta de la DIAN, 2021) responde 410. Los datos de estas fuentes se verificaron solo a través del CARF y la CEPAL.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ávila, J. y Cruz, A. (2007). Evasión del Impuesto al Valor Agregado (IVA) en Colombia: estimación para el período 1998-2006. Documento Web N.º 24, DIAN. Cruz, A. (2011). Medición de la evasión del IVA en Colombia: actualización nueva base de cuentas nacionales 2005. Cuadernos de Trabajo N.º 43 (suplemento 2005-2010), DIAN. Ávila, J. y Cruz, A. (2015). Colombia: estimación de la evasión del impuesto de renta de personas jurídicas 2007-2012. Documento Web N.º 57, DIAN. DIAN (2021). Presentación a la Misión de Expertos en Beneficios Tributarios."
+  },
+  {
+    "id": "h1-ciat-pelaez-2022-brecha-tributaria",
+    "nombre": "Peláez (2022), «Eficiencia recaudatoria y brecha tributaria en América Latina y el Caribe: Impuesto al Valor Agregado e Impuesto sobre la Renta Empresarial» (Documentos de Trabajo del CIAT)",
+    "tipo": "estudio",
+    "productor": "Centro Interamericano de Administraciones Tributarias (CIAT)",
+    "url": "https://www.ciat.org/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2018,
+      "huecos": "Solo el promedio 2016-2018 de Colombia, tal como lo cita el CARF"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "eficiencia recaudatoria",
+      "ineficiencia por gasto tributario",
+      "ineficiencia X (incumplimiento)"
+    ],
+    "modulos": [
+      "fiscal",
+      "opinion"
+    ],
+    "usos": [
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "IVA, promedio 2016-2018",
+        "valor": {
+          "eficiencia": 41.0,
+          "ineficiencia por política (gasto tributario)": 45.0,
+          "ineficiencia X": 14.0
+        },
+        "unidad": "% del recaudo potencial a tarifa general",
+        "contexto": "Cifras tomadas del CARF (2022), no del estudio",
+        "donde": "tabla 3 del documento del CARF (p. 6)"
+      },
+      {
+        "nombre": "Renta de personas jurídicas, promedio 2016-2018",
+        "valor": {
+          "eficiencia": 45.0,
+          "ineficiencia por política (gasto tributario)": 6.0,
+          "ineficiencia X": 49.0
+        },
+        "unidad": "% del recaudo potencial",
+        "contexto": "Cifras tomadas del CARF (2022), no del estudio",
+        "donde": "tabla 3 del documento del CARF (p. 6)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Descompone la brecha en política (gasto tributario) e incumplimiento. Su «ineficiencia X» del IVA (14 %) no es comparable con la evasión de la DIAN (22-24 %) porque el potencial de partida es otro (tarifa general frente a vector de tarifas): usar cada una con su definición. No se localizó el documento; la portada del CIAT abre (200) pero sin ruta verificada al texto.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "hueco-1: https://www.ciat.org/ responde 200; el documento no se localizó sin buscador. Las cifras se conocen solo por la tabla 3 del documento del CARF (2022).",
+      "fecha": "2026-12"
+    },
+    "cita": "Peláez (2022). Eficiencia recaudatoria y brecha tributaria en América Latina y el Caribe: Impuesto al Valor Agregado e Impuesto sobre la Renta Empresarial. Documentos de Trabajo del CIAT. Citado por el CARF (2022, nota 9, p. 6)."
+  }
+]

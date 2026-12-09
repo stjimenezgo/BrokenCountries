@@ -1,0 +1,3235 @@
+[
+  {
+    "id": "f16-dane-eevv-defunciones-1979-1991",
+    "nombre": "DANE: Estadísticas Vitales, defunciones 1979-1991 (microdatos anonimizados, con municipio de ocurrencia y de residencia)",
+    "tipo": "microdatos",
+    "productor": "DANE, Dirección de Censos y Demografía (catálogo ANDA, estudio 396)",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/396",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/396/get-microdata",
+    "acceso": "abierto",
+    "licencia": "Uso público con cita «Fuente: Departamento Administrativo Nacional de Estadística: www.dane.gov.co»; la ficha prohíbe copiar o reproducir los datos en medios electrónicos que los pongan a disposición de múltiples usuarios sin visto bueno escrito del DANE (no subir los microdatos al repositorio) y reserva una licencia con costo para microdatos que exijan procesamiento adicional",
+    "formato": "zip con txt tabulado y sav, un archivo por año (Defun1979.zip a Defun1991.zip, 2 a 3 MB cada uno)",
+    "cobertura": {
+      "desde": 1979,
+      "hasta": 1991,
+      "huecos": "Subregistro al inicio: 110.400 defunciones y 785 municipios con registros en 1979, frente a 163.692 y 1.016 en 1991. La serie de homicidios del DANE queda entre 86 % y 93 % de la que citan Montenegro y Posada (1994) para 1981, 1985 y 1990. Verificación F16: la OMS trae más muertes que este archivo en 1979 (172.424 defunciones y 8.378 homicidios, frente a 110.400 y 5.342) y en 1981 (167.293 y 10.079, frente a 139.505 y 8.576); coincide exactamente de 1984 a 1987 y de 1989 a 1991, y en 1988 difiere en 69 homicidios (18.852 frente a 18.783). Sin 1970-1978. El archivo de 1979 trae las cabeceras en mayúscula; los demás en minúscula."
+    },
+    "unidad": "individuo (cada fila es una defunción; se agrega a municipio-mes o municipio-año)",
+    "variables": [
+      "cod_dpto",
+      "cod_munic",
+      "a_defun (código de área 1, 2 o 3; significado por confirmar en el diccionario del ANDA)",
+      "ano",
+      "mes",
+      "sexo",
+      "gru_ed1",
+      "est_civil",
+      "codptore",
+      "codmunre",
+      "sit_defun",
+      "c_bas1 (causa básica, CIE-9 de 4 dígitos)",
+      "cons_exp",
+      "cau_homol (lista homologada de 3 dígitos; 101 = homicidio)"
+    ],
+    "modulos": [
+      "territorio",
+      "ilegal",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Homicidios registrados (cau_homol = 101, que coincide con c_bas1 de 96xx)",
+        "valor": "5.342 (1979); 6.797 (1980); 8.576 (1981); 9.360 (1984); 12.101 (1985); 14.288 (1986); 15.598 (1987); 18.783 (1988); 21.607 (1989); 24.033 (1990); 29.413 (1991)",
+        "unidad": "muertes por año",
+        "contexto": "Conteo propio sobre los 13 archivos descargados",
+        "donde": "Defun1979 a Defun1991"
+      },
+      {
+        "nombre": "Tasa nacional de homicidios",
+        "valor": "20,9 (1979); 32,1 (1981); 41,3 (1985); 74,1 (1990); 88,9 (1991)",
+        "unidad": "por 100.000 habitantes",
+        "contexto": "Cálculo propio con la población anual del Banco Mundial (SP.POP.TOTL)",
+        "donde": "Defun* y WDI"
+      },
+      {
+        "nombre": "Municipios con al menos un homicidio",
+        "valor": "545 (1979); 777 (1985); 839 (1990); 862 (1991)",
+        "unidad": "municipios",
+        "contexto": "Conteo propio por código cod_dpto + cod_munic de ocurrencia",
+        "donde": "Defun1979, 1985, 1990, 1991"
+      },
+      {
+        "nombre": "Tasa de homicidios de Medellín",
+        "valor": "121 (1985, con 1.749 homicidios); 365 (1990, con 5.851)",
+        "unidad": "por 100.000 habitantes",
+        "contexto": "Cálculo propio: homicidios por lugar de ocurrencia sobre la proyección municipal del DANE; el resumen de Sánchez y Núñez cita un pico de 380 en Medellín con otra fuente",
+        "donde": "Defun1985, Defun1990 y f16-dane-proyecciones-poblacion-municipal-1985-1994"
+      },
+      {
+        "nombre": "Homicidios según la OMS en los años en que difiere del DANE",
+        "valor": "8.378 (1979); 10.079 (1981); 18.852 (1988)",
+        "unidad": "muertes por año",
+        "contexto": "WHO Mortality Database, CIE-9 lista 09A, código B55; en 1979 equivalen a 32,8 por 100.000 y en 1981 a 37,7 (con la población del Banco Mundial), frente a 20,9 y 32,1 con este archivo. Usar la OMS o corregir el nivel de 1979-1981 antes de calibrar.",
+        "donde": "Morticd9, Colombia 2130 (ver f16-oms-mortalidad-colombia-1968-1996)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la única serie municipal de muertes violentas que se pudo bajar y leer para antes de 1991: da homicidio por municipio y mes desde 1979. cod_dpto + cod_munic forma el código DIVIPOLA de 5 dígitos y cruza con la proyección municipal 1985-1994 (1 municipio sin población en 1985, 0 en 1990). Mide lugar de ocurrencia y también de residencia (codptore y codmunre). Los códigos de departamento coinciden con la numeración DIVIPOLA vigente (33 códigos en 1985 y 1991, incluidos Arauca 81, Casanare 85 y Putumayo 86, que eran territorios nacionales). Hay subregistro en 1979-1983 y mejora después; no usar la tasa de 1979-1980 como nivel sin corregir. La ficha del ANDA dice que no hay una variable de homicidio; se identificó por la lista homologada (101) y por la causa básica de la CIE-9 (E960-E969), y las dos dan el mismo conteo todos los años. Verificación F16: cau_homol = 101 y c_bas1 que empieza por 96 dan el mismo conteo en los 13 años. Los denominadores de las tasas son inciertos: la población de 1990 es 32,4 millones en el Banco Mundial, 33,3 en la retroproyección del DANE y 35,5 en las cuentas nacionales base 1975; con la última, la tasa de 1990 baja de 74,1 a 67,6 por 100.000.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se descargaron sin registro los 13 zip (ids 6344 a 6356 del ANDA, Defun1979 a Defun1991) y se contaron filas, homicidios, municipios y departamentos por año; todas las cifras del catálogo se reproducen (5.342; 6.797; 8.576; 9.360; 12.101; 14.288; 15.598; 18.783; 21.607; 24.033 y 29.413 homicidios; 110.400 y 163.692 defunciones; 545, 777, 839 y 862 municipios con homicidio; Medellín 1.749 y 5.851). Las tasas nacionales (20,9; 32,1; 41,3; 74,1; 88,9) se recalcularon con SP.POP.TOTL. Se leyó la ficha del ANDA (licencia, cita, fechas de recolección 1979-1991 y lista de archivos). Hallazgo: la OMS tiene más muertes que este archivo en 1979 y 1981 (ver cobertura).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2016). Estadísticas Vitales, EEVV, 1979-1991 [microdatos]. Archivo Nacional de Datos (ANDA), estudio 396. Bogotá: DANE."
+  },
+  {
+    "id": "f16-dane-proyecciones-poblacion-municipal-1985-1994",
+    "nombre": "DANE: proyecciones (retroproyecciones) de población por municipio, 1985-1994, por área",
+    "tipo": "serie",
+    "productor": "DANE, Dirección de Censos y Demografía",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion",
+    "url_datos": "https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/Municipal/DCD-area-proypoblacion-Mun-1985-1994.xlsx",
+    "acceso": "abierto",
+    "licencia": "Datos abiertos del DANE, con cita de la fuente",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1985,
+      "hasta": 1994,
+      "huecos": "Es el único archivo municipal del DANE anterior a 1995 (el siguiente es 1995-2004). No hay población municipal para 1970-1984: hay que interpolar entre los censos de 1973 y 1985 o usar IPUMS."
+    },
+    "unidad": "municipio-anual (cabecera, centros poblados y rural, total)",
+    "variables": [
+      "DP (departamento)",
+      "DPNOM",
+      "DPMP (código DIVIPOLA de 5 dígitos)",
+      "MPIO",
+      "AÑO",
+      "ÁREA GEOGRÁFICA",
+      "Población"
+    ],
+    "modulos": [
+      "territorio",
+      "sociedad",
+      "economia",
+      "estado"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Población de Medellín",
+        "valor": "1.450.177 (1985)",
+        "unidad": "habitantes",
+        "contexto": "Fila «Total» del archivo",
+        "donde": "hoja Municipal, fila de 1985"
+      },
+      {
+        "nombre": "Población de Medellín",
+        "valor": "1.604.309 (1990)",
+        "unidad": "habitantes",
+        "contexto": "Fila «Total» del archivo; con 5.851 homicidios da 365 por 100.000",
+        "donde": "hoja Municipal, fila de 1990"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Sirve de denominador de las tasas municipales de homicidio de f16-dane-eevv-defunciones-1979-1991. El archivo trae 11.220 filas «Total» (1.122 códigos de municipio por 10 años). Son retroproyecciones hechas después de los censos de 1993 y 2005, no conteos; IPUMS estima un subconteo de 8,8 % en el censo de 1985. Existe también el archivo por área, sexo y edad (1985-1994, 41 MB) que no se descargó.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet. Se descargó el xlsx (1.177.938 bytes): hoja Municipal con 33.672 filas, 11.220 filas «Total» (1.122 códigos DIVIPOLA por 10 años). Medellín 1.450.177 (1985) y 1.604.309 (1990). Cruce con los homicidios del DANE: 1 código con homicidios sin población en 1985 (18765) y ninguno en 1990; tasas de Medellín 121 y 365 por 100.000 reproducidas.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (s. f.). Proyecciones de población municipales, 1985-1994, por área. Bogotá: DANE."
+  },
+  {
+    "id": "f16-dane-proyecciones-poblacion-nacional-1950-2017",
+    "nombre": "DANE: proyecciones de población nacional 1950-2017, por área, sexo y edad",
+    "tipo": "serie",
+    "productor": "DANE, Dirección de Censos y Demografía",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion",
+    "url_datos": "https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/Nacional/PPED-AreaSexoEdadNac-1950-2017.xlsx",
+    "acceso": "abierto",
+    "licencia": "Datos abiertos del DANE, con cita de la fuente",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1950,
+      "hasta": 2017,
+      "huecos": "Departamental solo desde 1985 (1985-1992, 1993-2004 y 2005-2017 en archivos separados); municipal solo desde 1985."
+    },
+    "unidad": "nacional-anual (por área urbana y rural, sexo y edad simple)",
+    "variables": [
+      "AÑO",
+      "ÁREA GEOGRÁFICA",
+      "sexo",
+      "edad",
+      "población"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia",
+      "opinion"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Población total de Colombia (retroproyección del DANE)",
+        "valor": "22.780.007 (1970); 24.248.669 (1973); 27.684.385 (1980); 30.419.892 (1985); 33.268.154 (1990)",
+        "unidad": "habitantes",
+        "contexto": "Fila «Total» del archivo por área, sexo y edad; la población de centros poblados y rural disperso es 46,0 % en 1970, 36,9 % en 1980 y 31,8 % en 1990 (el Banco Mundial da 41,8 %, 35,3 % y 30,5 %)",
+        "donde": "hoja Nacional_1950_2017"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Da la estructura por edades para 1970-1990 (transición demográfica, bono, urbanización), que el motor actual no tiene. Hay un archivo hermano solo por área (PPED-AreaNac-1950-2017.xlsx, 220 filas, descargado). La población de 1970 difiere mucho según la fuente: 22,8 millones en esta retroproyección del DANE, 21,8 en las cuentas nacionales base 1975, 21,4 en Maddison y 20,8 en PWT y WDI (hasta 9 % de diferencia); la participación rural de 1970 es 46,0 % aquí y 41,8 % en WDI. Elegir una sola fuente para el motor y para las tasas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet. Se descargó el archivo por área, sexo y edad (495.373 bytes; hoja Nacional_1950_2017, 220 filas, columnas Hombres_0..100, Mujeres_0..100 y Total_0..100) y se leyó; el archivo hermano por área (PPED-AreaNac-1950-2017.xlsx, 49.052 bytes) respondió 200.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (s. f.). Proyecciones de población nacional 1950-2017. Bogotá: DANE."
+  },
+  {
+    "id": "f16-dane-cuentas-nacionales-base-1975-1965-1995",
+    "nombre": "DANE: Cuentas Nacionales de Colombia, base 1975, serie 1965-1995 (47 cuadros)",
+    "tipo": "serie",
+    "productor": "DANE, Dirección de Síntesis y Cuentas Nacionales",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-anuales",
+    "url_datos": "https://www.dane.gov.co/files/investigaciones/pib/anuales/pib_anual_Base1975.zip",
+    "acceso": "abierto",
+    "licencia": "Datos abiertos del DANE, con cita de la fuente",
+    "formato": "zip con 47 archivos xls (28 de cuentas de producción, gastos de consumo y formación de capital; 10 de sectores institucionales; 9 consolidadas)",
+    "cobertura": {
+      "desde": 1965,
+      "hasta": 1995,
+      "huecos": "Algunos cuadros empiezan en 1970. Las cifras de 1990-1995 se rotulan «p» (provisionales). Base 1975: para unirla con las bases 1994, 2005 y 2015 hay que empalmar."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "PIB por ramas de actividad y por CIIU, a precios corrientes y constantes de 1975",
+      "agregados macroeconómicos",
+      "oferta y demanda finales y totales",
+      "consumo final de los hogares",
+      "formación bruta de capital fijo, también por sectores institucionales (1970-1995)",
+      "exportaciones FOB e importaciones CIF según la clasificación de cuentas nacionales",
+      "cuentas de las administraciones públicas y por subsectores (1970-1995)",
+      "gastos de las administraciones públicas por finalidad y objeto económico (1970-1995)",
+      "cuentas de hogares, sociedades no financieras e instituciones financieras",
+      "cuenta de acumulación y financiación de capital",
+      "cuenta de transacciones exteriores no financieras",
+      "PIB total y por habitante",
+      "índices de precios implícitos y de volumen"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "estado",
+      "externo"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "PIB total a precios corrientes",
+        "valor": "132.768 (1970); 405.108 (1975); 1.579.130 (1980); 4.965.883 (1985); 20.228.122 (1990)",
+        "unidad": "millones de pesos corrientes",
+        "contexto": "Archivo «PIB total y por habitante»; abre en 1970 aunque el nombre dice 1965-95",
+        "donde": "Hoja1, columna precios corrientes"
+      },
+      {
+        "nombre": "PIB por habitante a precios constantes de 1975",
+        "valor": "14.119 (1970); 15.877 (1975); 18.071 (1980); 18.146 (1985); 20.687 (1990); 23.726 (1995)",
+        "unidad": "pesos de 1975",
+        "contexto": "Mismo archivo; el ingreso por persona queda plano entre 1980 y 1985, como en el Banco Mundial. Población de las cuentas: 21.779 miles (1970), 29.094 (1980) y 35.542 (1990)",
+        "donde": "Hoja1"
+      },
+      {
+        "nombre": "Administraciones públicas: gastos de consumo final e ingresos totales",
+        "valor": "consumo final 12.284 (1970), 36.176 (1975), 159.371 (1980); ingresos totales 21.072, 66.419 y 277.775",
+        "unidad": "millones de pesos corrientes",
+        "contexto": "Archivo «administraciones públicas, 1970-95»; el archivo «gastos por finalidad y objeto económico» abre con 1970 (consumo final 12.284) y trae 9 finalidades por año",
+        "donde": "Hoja1"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la base oficial que cubre 1970-1990 con el detalle institucional que piden los módulos `fiscal` y `estado`: gasto público por finalidad y objeto económico, y cuentas de las administraciones públicas por subsectores (los archivos se llaman «administraciones públicas» y «administraciones públicas por subsectores», 1970-95). Verificación F16: de los 47 xls se abrieron tres (gasto por finalidad y objeto económico; administraciones públicas; PIB total y por habitante) y contienen lo que dice el nombre; los otros 44 se listaron pero no se abrieron. La población de estas cuentas (35,5 millones en 1990) es mayor que la del Banco Mundial (32,4): cuidado al calcular tasas por habitante. Ver el cambio de base (1975, 1994, 2000, 2005, 2015) antes de empalmar con series posteriores.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/zip. Se descargó el zip (823.907 bytes) y se listó: 47 xls en tres carpetas, con los nombres citados. Se abrieron con xlrd el de gasto por finalidad y objeto económico (312 filas, 1970-1995, millones de pesos), el de administraciones públicas (52 filas) y el de PIB total y por habitante (1970-1995): sus cifras están en parametros.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (s. f.). Cuentas Nacionales de Colombia, base 1975, serie 1965-1995 [archivos agrupados]. Bogotá: DANE."
+  },
+  {
+    "id": "f16-dane-pib-departamental-retropolado-1980-2025",
+    "nombre": "DANE: PIB por departamento, serie retropolada 1980-2025 (base 2015), con valor agregado por actividad",
+    "tipo": "serie",
+    "productor": "DANE, Cuentas Nacionales Departamentales",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-departamentales",
+    "url_datos": "https://www.dane.gov.co/files/operaciones/PIB/anex-PIBDep-RetropoDepart-2025pr.xlsx",
+    "acceso": "abierto",
+    "licencia": "Datos abiertos del DANE, con cita de la fuente",
+    "formato": "xlsx (7 cuadros)",
+    "cobertura": {
+      "desde": 1980,
+      "hasta": 2025,
+      "huecos": "Serie retropolada (estimada hacia atrás con la base 2015), no medida en su época; 2025 es preliminar. Los departamentos creados en 1991 van agrupados como «Nuevos departamentos». No hay valor agregado municipal anterior a 2011."
+    },
+    "unidad": "departamento-anual (24 departamentos más «Nuevos departamentos»; código DIVIPOLA de 2 dígitos)",
+    "variables": [
+      "PIB a precios corrientes (miles de millones de pesos)",
+      "PIB en volumen encadenado, año de referencia 2015",
+      "valor agregado por actividad económica, corriente y en volumen",
+      "PIB según actividades agregadas"
+    ],
+    "modulos": [
+      "economia",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "PIB nacional a precios corrientes",
+        "valor": "2.072 miles de millones de pesos (1980); 2.601 (1981); 5.075 (1984)",
+        "unidad": "miles de millones de pesos corrientes",
+        "contexto": "Cuadro 1, fila COLOMBIA",
+        "donde": "Cuadro 1"
+      },
+      {
+        "nombre": "Peso de Bogotá y de Antioquia en el PIB de 1980",
+        "valor": "Bogotá 494 de 2.072 (23,8 %); Antioquia 343 (16,6 %)",
+        "unidad": "miles de millones de pesos y %",
+        "contexto": "Cálculo propio sobre el Cuadro 1",
+        "donde": "Cuadro 1"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la forma de tener PIB regional de 1980 a 1990 con una sola base y códigos DIVIPOLA. Ojo: el DANE lo llama retropolación y la página no explica cómo se estimó 1980-1993; conviene compararla con la serie contemporánea base 1975 (ver f16-dane-pib-departamental-base-1975-1980-1995). No sirve para 1970-1979. Verificación F16: con la serie contemporánea base 1975 el peso de Bogotá en 1980 es 21,1 % (no 23,8 %) y el de Antioquia 16,0 %; la retropolación sobreestima a Bogotá frente a la medición de la época.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet. Se descargó el xlsx (2.451.740 bytes) y se leyó el Cuadro 1: COLOMBIA 2.072,3 (1980), 2.601,3 (1981) y 5.074,9 (1984) miles de millones; Bogotá 494,0 (23,8 %) y Antioquia 343,3 (16,6 %); 24 departamentos más la fila «Nuevos departamentos» (48,6 en 1980); el Cuadro 3 abre con valor agregado de agricultura. Actualizado el 3 de julio de 2026 según el pie del cuadro.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2026). Cuentas Nacionales Departamentales: Producto Interno Bruto por departamento, series retropoladas, base 2015, 1980-2025pr. Bogotá: DANE."
+  },
+  {
+    "id": "f16-dane-pib-departamental-base-1975-1980-1995",
+    "nombre": "DANE: PIB departamental base 1975, serie 1980-1995 (total, per cápita y por ramas de actividad)",
+    "tipo": "serie",
+    "productor": "DANE, Cuentas Nacionales Departamentales",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-departamentales",
+    "url_datos": "https://www.dane.gov.co/files/investigaciones/pib/departamentales/base-1975/PIB-TOTAL/Pibtotalresumencorrientesyconstantes-base1975.xls",
+    "acceso": "abierto",
+    "licencia": "Datos abiertos del DANE, con cita de la fuente",
+    "formato": "xls (cinco archivos: PIB total corriente y constante, per cápita corriente y constante, ramas corriente y constante)",
+    "cobertura": {
+      "desde": 1980,
+      "hasta": 1995,
+      "huecos": "Base 1975; empalmar con la base 1994 (1990-2005) y siguientes. Sin años anteriores a 1980."
+    },
+    "unidad": "departamento-anual",
+    "variables": [
+      "PIB total corriente y a precios constantes de 1975",
+      "PIB por habitante corriente y constante",
+      "PIB por ramas de actividad, corriente y constante"
+    ],
+    "modulos": [
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "PIB departamental total (suma de departamentos)",
+        "valor": "1.555.025 (1980); 4.859.472 (1985); 19.207.913 (1990)",
+        "unidad": "millones de pesos corrientes",
+        "contexto": "Cuadro 1; el PIB nacional de las cuentas base 1975 es 1.579.130 en 1980",
+        "donde": "Hoja1, fila «Departamentos»"
+      },
+      {
+        "nombre": "Peso de Bogotá y de Antioquia en el PIB de 1980",
+        "valor": "Bogotá 328.024 (21,1 %); Antioquia 248.274 (16,0 %)",
+        "unidad": "millones de pesos y %",
+        "contexto": "Cálculo propio; con la serie retropolada base 2015 son 23,8 % y 16,6 %",
+        "donde": "Hoja1, Cuadro 1"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la serie contemporánea a la época (no retropolada) de PIB regional. Los otros cuatro archivos están bajo la misma carpeta: .../base-1975/PIB-PERCAPITA/PIBTOTALPERCACONSTANTES-base1975.xls, .../PIBTOTALPERCACORRIENTES-base1975.xls y .../RAMAS-DE-ACTIVIDAD/PIBRAMASCONSTANTES-base1975.xls y PIBRAMASCORRIENTES-base1975.xls (los cuatro respondieron 200 en la verificación F16). Se abrió con xlrd el de PIB total (hoja Hoja1, 79 filas, Cuadro 1, 1980-1995, millones de pesos corrientes); los otros cuatro no se abrieron.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/vnd.ms-excel. Se descargó y leyó el xls de PIB total (25.088 bytes): Cuadro 1 de 1980 a 1995 con Antioquia, Atlántico, Bogotá, etc.; los cuatro xls hermanos de per cápita y ramas respondieron 200 (curl -sIL).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (s. f.). Cuentas departamentales, base 1975, 1980-1995. Bogotá: DANE."
+  },
+  {
+    "id": "f16-dane-nbi-1985-1993-2005",
+    "nombre": "DANE: Necesidades Básicas Insatisfechas (NBI) de los censos de 1985, 1993 y 2005",
+    "tipo": "indice",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/pobreza-y-condiciones-de-vida/necesidades-basicas-insatisfechas-nbi",
+    "url_datos": "https://www.dane.gov.co/files/investigaciones/condiciones_vida/NBI.xls",
+    "acceso": "abierto",
+    "licencia": "Datos abiertos del DANE, con cita de la fuente",
+    "formato": "xls (serie 1993 por nacional, departamento y municipio) y pdf (presentación 1985-1993-2005: https://www.dane.gov.co/files/censos/resultados/prest_NBI_100708.pdf)",
+    "cobertura": {
+      "desde": 1985,
+      "hasta": 2005,
+      "huecos": "NBI.xls (el enlace url_datos) trae solo el NBI total por municipio calculado con el censo de 1993 (1.110 municipios con valor; una sola columna «% N.B.I.»). El NBI municipal del censo de 2005 está en otro archivo de la misma página: https://www.dane.gov.co/files/censo2005/NBI_desagregadas_cab_resto_mpio_nal_30jun11.xls (cabecera, resto y total, con miseria, componentes y coeficiente de variación; a 31-dic-2011). La página no publica un cuadro de 1985: ese año solo aparece en la presentación comparativa de 1985, 1993 y 2005 (pdf de diapositivas), por lo que el NBI de 1985 por municipio queda sin confirmar."
+    },
+    "unidad": "municipio-censal (NBI.xls: censo de 1993; el de 2005 está en otro archivo); nacional y departamental (1985, según la presentación)",
+    "variables": [
+      "NBI total por municipio, censo de 1993 (NBI.xls)",
+      "NBI 2005 por municipio, cabecera, resto y total, con personas en miseria y componentes: vivienda, servicios, hacinamiento, inasistencia escolar y dependencia económica (archivo de 2005)"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es un indicador de pobreza estructural comparable entre censos. Sánchez y Chacón (2005) explican la actividad guerrillera de 1974-1982 con pobreza y desigualdad y sí usan el NBI (con datos del censo de 1973), según su Cuadro 2 (p. 27): coeficiente 1,10 (significativo al 99 %). Verificación F16: se leyó NBI.xls (hoja «95-2005», que solo tiene los datos de 1993) y el xls de 2005; las diapositivas del pdf son imágenes y no se leyeron. Pendiente confirmar el NBI de 1985 por municipio, y si el CEDE lo trae.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/vnd.ms-excel. Se descargaron NBI.xls (147.968 bytes; 1.110 municipios con valor del censo de 1993), el xls de 2005 (997.376 bytes; 1.139 filas; cabecera, resto y total por municipio) y el boletín pdf de 2005 (87.721 bytes), y se leyó el contenido de los dos xls. Corrección: NBI.xls solo cubre 1993; el catálogo lo daba por 1993 y 2005.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (s. f.). Necesidades Básicas Insatisfechas, censos 1985, 1993 y 2005. Bogotá: DANE."
+  },
+  {
+    "id": "f16-dane-anda-censo-1985",
+    "nombre": "DANE: Censo Nacional de Población y Vivienda de 1985 (ficha y documentación en el ANDA)",
+    "tipo": "microdatos",
+    "productor": "DANE, Dirección de Censos y Demografía (ANDA, estudio 115)",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/115",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/115/pdf-documentation",
+    "acceso": "no_disponible",
+    "licencia": "Ley 79 de 1993: solo se entregan resúmenes numéricos; citar al DANE; la copia para varios usuarios exige permiso escrito",
+    "formato": "pdf (documentación) y DDI/XML y JSON (metadatos); los microdatos no están",
+    "cobertura": {
+      "desde": 1985,
+      "hasta": 1985,
+      "huecos": "La página «Obtener microdatos» dice «Data Access Not Available»: el DANE no entrega los microdatos del censo de 1985 por el ANDA. La ficha lista como cortes el total nacional, el departamento, la capital, la cabecera y el resto; no lista el municipio."
+    },
+    "unidad": "individuo, hogar y vivienda (muestra expandida del 10 % de las viviendas particulares)",
+    "variables": [
+      "vivienda: tipo, ocupación, materiales, cuartos, energía, agua, saneamiento, tenencia",
+      "persona: edad, sexo, parentesco, estado civil, asistencia escolar, alfabetismo, nivel educativo, actividad económica y posición ocupacional",
+      "fecundidad y migración (lugar de nacimiento y residencia en octubre de 1980)",
+      "supervivencia de madres e hijos"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "El empadronamiento fue del 15 al 30 de octubre de 1985. El único camino público a los microdatos es IPUMS Internacional (ver f16-ipums-colombia-censos-1973-1985), con municipios de 20.000 habitantes o más agrupados. La documentación pdf respondió 200 (305.301 bytes). Verificación F16: la ficha confirma la muestra cocensal del 10 % de las viviendas particulares y el empadronamiento del 15 al 30 de octubre de 1985; la documentación pdf tiene 94 páginas.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/octet-stream. Se leyó la ficha 115 (fechas 1985-10-15 a 1985-10-30; muestra de ampliación del 10 %) y la página get-microdata: «Data Access Not Available». La documentación pdf (305.301 bytes, 94 páginas) es un pdf real y no se leyó completa.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (1985). Censo Nacional de Población y Vivienda 1985, DANE-DCD-CENSO-1985. Bogotá: DANE."
+  },
+  {
+    "id": "f16-dane-anda-censo-1973",
+    "nombre": "DANE: Censo Nacional de Población y Vivienda de 1973 (ficha y documentación en el ANDA)",
+    "tipo": "microdatos",
+    "productor": "DANE, Dirección de Censos y Demografía (ANDA, estudio 117)",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/117",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/117/pdf-documentation",
+    "acceso": "no_disponible",
+    "licencia": "Ley 79 de 1993: solo se entregan resúmenes numéricos; citar al DANE; la copia para varios usuarios exige permiso escrito",
+    "formato": "pdf (documentación) y DDI/XML y JSON (metadatos); los microdatos no están",
+    "cobertura": {
+      "desde": 1973,
+      "hasta": 1973,
+      "huecos": "«Data Access Not Available» en la página de microdatos. Subenumeración en los Territorios Nacionales (Arauca, Caquetá, Vaupés, Putumayo) y en zonas selváticas, según la ficha."
+    },
+    "unidad": "individuo, hogar y vivienda (censo de enumeración completa; resultados por total municipal, cabecera y resto del municipio)",
+    "variables": [
+      "sexo, edad, estado civil, lugar de nacimiento y residencia",
+      "alfabetismo, nivel educativo y asistencia escolar",
+      "actividad económica, ocupación, rama, posición ocupacional, meses trabajados e ingresos por rangos",
+      "fecundidad",
+      "vivienda: tipo, materiales, servicios, cuartos, hogares por vivienda, tenencia"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Censo del 24 de octubre de 1973; unos 28 millones de registros; plan de 53 cuadros publicados en parte. La ficha dice que los resultados llegan a municipio; las tabulaciones municipales no se localizaron en línea. Corrección F16: el catálogo decía «muestra de expansión del 10 % de las viviendas particulares»; la ficha describe una enumeración completa y una «muestra de avance» del 4 % de los hogares particulares (el 10 % del que hablan otros pasajes es el error relativo del diseño). La muestra del 10 % es la de IPUMS, sacada de las cintas del 100 %. La documentación pdf tiene 128 páginas.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/octet-stream. Se leyó la ficha 117 (28 millones de registros, 53 cuadros, muestra de avance del 4 %, subenumeración en Arauca y otros territorios) y la página get-microdata: «Data Access Not Available». La documentación pdf (383.579 bytes, 128 páginas) es un pdf real. La exportación DDI no se probó de nuevo.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (1973). Censo Nacional de Población y Vivienda 1973, DANE-DCD-CENSO-1973. Bogotá: DANE."
+  },
+  {
+    "id": "f16-ipums-colombia-censos-1973-1985",
+    "nombre": "IPUMS Internacional: muestras del 10 % de los censos de Colombia de 1973 y 1985",
+    "tipo": "microdatos",
+    "productor": "Minnesota Population Center (IPUMS Internacional), con los datos del DANE",
+    "url": "https://international.ipums.org/international-action/sample_details/country/co",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": "Términos de IPUMS Internacional: cuenta gratuita, citar, no redistribuir; no se leyeron en esta corrida",
+    "formato": "extracción en csv, dta, spss o sas, según lo que se pida al registrarse",
+    "cobertura": {
+      "desde": 1973,
+      "hasta": 1985,
+      "huecos": "La geografía más fina son los municipios con 20.000 habitantes o más en 1993, y el resto se agrupa. La muestra de 1973 excluye alojamientos colectivos e indígenas; la de 1985 también."
+    },
+    "unidad": "individuo (muestra del 10 %, factor de expansión 10 en 1973)",
+    "variables": [
+      "escolaridad",
+      "urbanización",
+      "empleo por clase y rama",
+      "fecundidad",
+      "vivienda"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia",
+      "territorio",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tamaño de las muestras",
+        "valor": "1.988.831 personas (1973); 2.643.125 (1985)",
+        "unidad": "registros",
+        "contexto": "Ficha de muestras de IPUMS",
+        "donde": "sample_details/country/co"
+      },
+      {
+        "nombre": "Subconteo estimado del censo",
+        "valor": "7,2 % (1973); 8,8 % (1985)",
+        "unidad": "% de la población",
+        "contexto": "Ficha de muestras de IPUMS",
+        "donde": "sample_details/country/co"
+      },
+      {
+        "nombre": "Viviendas sin empadronar en 1985 por actividad guerrillera",
+        "valor": "unas 3.000",
+        "unidad": "viviendas",
+        "contexto": "Ficha de muestras de IPUMS, nota de 1985",
+        "donde": "sample_details/country/co"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es lo mejor para estructura social de 1973 a 1985 a escala subnacional, y el único camino a microdatos de esos dos censos. Complementa f16-dane-anda-censo-1973 y f16-dane-anda-censo-1985, que no entregan microdatos. Ya hay una ficha general en el catálogo F11 (ipums-international-colombia); esta resalta las dos muestras del periodo. El subconteo de 1985 (8,8 %) y las viviendas sin empadronar por actividad guerrillera son datos útiles sobre el control territorial en 1985. Verificación F16: la misma ficha lista también los censos de 1964, 1993 y 2005; la muestra de 1973 es del 10 % de los hogares particulares, sacada por IPUMS de las cintas del 100 %, y la de 1985 es la muestra cocensal del 10 %; ambas excluyen alojamientos colectivos e indígenas.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html. Se leyó la ficha de muestras: tamaños 1.988.831 y 2.643.125; subconteo 7,2 % y 8,8 %; unas 3.000 viviendas (de 6 millones) sin empadronar en 1985 por actividad guerrillera; geografía mínima: municipios de 20.000 habitantes o más en 1993. La extracción exige cuenta de IPUMS y no se probó.",
+      "fecha": "2026-12"
+    },
+    "cita": "Minnesota Population Center (s. f.). Integrated Public Use Microdata Series, International: Colombia, censos de 1973 y 1985. Universidad de Minnesota."
+  },
+  {
+    "id": "f16-fnc-precios-area-produccion-cafe",
+    "nombre": "Federación Nacional de Cafeteros: precios del café (externo desde 1913, interno desde 1944), producción desde 1956 y área",
+    "tipo": "serie",
+    "productor": "Federación Nacional de Cafeteros de Colombia, Dirección de Investigaciones Económicas",
+    "url": "https://federaciondecafeteros.org/estadisticas-cafeteras/",
+    "url_datos": "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Diciembre-2026.xlsx",
+    "acceso": "abierto",
+    "licencia": "Publicación del gremio; citar a la Federación",
+    "formato": "xlsx (11 hojas)",
+    "cobertura": {
+      "desde": 1913,
+      "hasta": 2026,
+      "huecos": "El enlace del archivo cambia con cada actualización; la ruta estable es la página. El área por departamento empieza en 2002. El precio OIC mensual empieza en 2000."
+    },
+    "unidad": "nacional-mensual y anual",
+    "variables": [
+      "precio interno diario (desde 2003) y mensual (desde enero de 1944), pesos por carga de 125 kg",
+      "precio externo (Ex-dock) mensual y anual civil y cafetero desde 1913, centavos de dólar por libra de excelso",
+      "precio indicativo OIC mensual desde 2000",
+      "producción registrada mensual desde enero de 1956, miles de sacos de 60 kg",
+      "área cultivada por departamento y por tecnificación",
+      "valor de la cosecha"
+    ],
+    "modulos": [
+      "externo",
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Precio externo del café colombiano (Ex-dock), promedio anual civil",
+        "valor": "54,0 (1970); 67,4 (1975); 144,7 (1976); 236,7 (1977); 164,8 (1978); 156,2 (1980); 148,0 (1985); 196,7 (1986); 116,2 (1989); 95,1 (1990)",
+        "unidad": "centavos de dólar por libra de excelso",
+        "contexto": "Hoja «4. Precio Ex_Dock Anual Civil»",
+        "donde": "hoja 4"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la trayectoria de entrada del choque cafetero: bonanza de 1976-1977 (el precio externo se multiplica por 3,5 entre 1975 y 1977), caída en 1989-1990. Es el insumo que usan Dube y Vargas (ver F13, f13-dube-vargas-2013-commodities-conflicto) para explicar la violencia municipal; con 1970-1990 se puede probar si el mismo mecanismo sirve antes de 1990. El contexto de la caída de 1989 (fin del pacto de cuotas de la Organización Internacional del Café) es del conocimiento general y debe citarse con fuente antes de usarlo. Verificación F16: las hojas anuales llegan a 2025 y las mensuales a noviembre de 2026; la hoja Indice dice «Fecha de elaboración: Julio 2022» (rótulo viejo, los datos son recientes).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet. Se descargó el xlsx (466.064 bytes). Hoja 4: 113 años (1913-2025); 54,0 (1970); 67,4 (1975); 144,7 (1976); 236,7 (1977); 164,8 (1978); 156,2 (1980); 148,0 (1985); 196,7 (1986); 116,2 (1989); 95,1 (1990): coinciden. Cociente 1977/1975 = 3,51 y 1990/1977 = 0,40. Hoja 3 mensual 1913-01 a 2026-11; hoja 2 interno mensual desde enero de 1944 (el catálogo decía diciembre de 1943: corregido); producción mensual desde enero de 1956; interno diario desde 2003-01-02; OIC desde 2000-01.",
+      "fecha": "2026-12"
+    },
+    "cita": "Federación Nacional de Cafeteros de Colombia (2026). Estadísticas cafeteras: precios, área y producción de café (archivo de diciembre de 2026). Bogotá."
+  },
+  {
+    "id": "f16-fnc-exportaciones-cafe-1958",
+    "nombre": "Federación Nacional de Cafeteros: exportaciones de café, volumen y valor mensual desde 1958",
+    "tipo": "serie",
+    "productor": "Federación Nacional de Cafeteros de Colombia",
+    "url": "https://federaciondecafeteros.org/estadisticas-cafeteras/",
+    "url_datos": "https://federaciondecafeteros.org/wp-content/uploads/2026/10/Exportaciones-Octubre-2026.xlsx",
+    "acceso": "abierto",
+    "licencia": "Publicación del gremio; citar a la Federación",
+    "formato": "xlsx (12 hojas, 3,6 MB)",
+    "cobertura": {
+      "desde": 1958,
+      "hasta": 2026,
+      "huecos": "El enlace cambia con cada actualización. El archivo de valor marca la información reciente como preliminar."
+    },
+    "unidad": "nacional-mensual (también por tipo, puerto, destino y exportador en las otras hojas)",
+    "variables": [
+      "volumen exportado (miles de sacos de 60 kg)",
+      "valor (millones de dólares)",
+      "volumen por tipo de café, puerto y destino",
+      "exportador"
+    ],
+    "modulos": [
+      "externo",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Primera hoja (volumen) con 826 meses desde enero de 1958 hasta octubre de 2026; la de valor tiene el mismo rango. Sirve para pasar del precio externo al ingreso de divisas cafetero, que en los años setenta era una parte grande de las exportaciones (la participación exacta debe calcularse con las cuentas nacionales base 1975).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet. Se descargó el xlsx (3.644.617 bytes): hojas 1 (volumen, «Información definitiva») y 2 (valor, «Información Preliminar») con 826 meses de enero de 1958 a octubre de 2026; 12 hojas en total; «Fecha Actualización: Junio 2026» en la hoja Indice.",
+      "fecha": "2026-12"
+    },
+    "cita": "Federación Nacional de Cafeteros de Colombia (2026). Exportaciones de café, archivo de octubre de 2026. Bogotá."
+  },
+  {
+    "id": "f16-bm-pink-sheet-commodities-1960-2026",
+    "nombre": "Banco Mundial: Commodity Price Data (Pink Sheet), series históricas anuales y mensuales desde 1960",
+    "tipo": "serie",
+    "productor": "Banco Mundial, Prospects Group",
+    "url": "https://www.worldbank.org/en/research/commodity-markets",
+    "url_datos": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Annual.xlsx",
+    "acceso": "abierto",
+    "licencia": "Datos abiertos del Banco Mundial (CC BY 4.0 según la política general del Banco; no se verificó en la página)",
+    "formato": "xlsx (hojas anual y mensual, nominal y real)",
+    "cobertura": {
+      "desde": 1960,
+      "hasta": 2026,
+      "huecos": "El enlace lleva un código que cambia con cada edición; la ruta estable es la página. El archivo anual empieza en 1960 y su última fila es 2025 (el 2026 no está en el anual); el mensual tiene su propio inicio (no verificado)."
+    },
+    "unidad": "mundial-anual y mensual, precios de referencia en dólares",
+    "variables": [
+      "petróleo (promedio, Brent, Dubai, WTI)",
+      "café arábica y robusta ($/kg)",
+      "cacao",
+      "azúcar",
+      "banano",
+      "maíz",
+      "arroz",
+      "trigo",
+      "carbón",
+      "oro",
+      "fertilizantes y otros"
+    ],
+    "modulos": [
+      "externo",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Café arábica",
+        "valor": "1,15 (1970); 1,44 (1975); 3,15 (1976); 5,17 (1977); 3,47 (1980); 3,23 (1985); 4,29 (1986); 2,39 (1989); 1,97 (1990)",
+        "unidad": "dólares corrientes por kg",
+        "contexto": "Hoja «Annual Prices (Nominal)»",
+        "donde": "columna Coffee, Arabica"
+      },
+      {
+        "nombre": "Petróleo, promedio de referencia",
+        "valor": "1,2 (1970); 10,4 (1975); 12,6 (1977); 36,9 (1980); 27,2 (1985); 14,4 (1986); 22,9 (1990)",
+        "unidad": "dólares corrientes por barril",
+        "contexto": "Hoja «Annual Prices (Nominal)»",
+        "donde": "columna Crude oil, average"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la entrada externa para 1970-1990 con una sola fuente y una sola metodología: petróleo (choques de 1973 y 1979, contracontrachoque de 1986), café y otros productos de exportación. La serie del café del Banco Mundial es el precio internacional (arábica); la de la Federación es el precio del café colombiano Ex-dock. Los valores citados son nominales; la hoja en dólares reales existe y no se leyó.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet. Se descargó el xlsx anual (400.214 bytes; «Updated on September 02, 2026»), hoja Annual Prices (Nominal), 1960-2025. Café arábica ($/kg): 1,15; 1,44; 3,15; 5,17; 3,47; 3,23; 4,29; 2,39; 1,97 (1970, 1975, 1976, 1977, 1980, 1985, 1986, 1989, 1990). Petróleo promedio ($/bbl): 1,2; 10,4; 12,6; 36,9; 27,2; 14,4; 22,9 (1970, 1975, 1977, 1980, 1985, 1986, 1990): coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Mundial (2026). Commodity Price Data (The Pink Sheet), series anuales históricas, actualizado el 2 de septiembre de 2026."
+  },
+  {
+    "id": "f16-wdi-colombia-estructura-1960-1995",
+    "nombre": "Banco Mundial (WDI): estructura de Colombia 1960-1995 (PIB per cápita, agro, población rural, fecundidad, inflación)",
+    "tipo": "api",
+    "productor": "Banco Mundial, World Development Indicators",
+    "url": "https://databank.worldbank.org/source/world-development-indicators",
+    "url_datos": "https://api.worldbank.org/v2/country/COL/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=1960:1995",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0 según la política general del Banco; no se verificó en esta corrida",
+    "formato": "api (json)",
+    "cobertura": {
+      "desde": 1960,
+      "hasta": 1995,
+      "huecos": "Vacíos medidos en 1960-1995: recaudo tributario (GC.TAX.TOTL.GD.ZS) y matrícula primaria bruta (SE.PRM.ENRR) salen vacíos; el Gini (SI.POV.GINI) trae solo 5 datos entre 1980 y 1992; homicidios (VC.IHR.PSRC.P5) empiezan en 1990; el valor agregado agrícola empieza en 1965."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "NY.GDP.PCAP.KD",
+      "NV.AGR.TOTL.ZS",
+      "SP.RUR.TOTL.ZS",
+      "SP.DYN.TFRT.IN",
+      "SP.DYN.LE00.IN",
+      "FP.CPI.TOTL.ZG",
+      "NE.EXP.GNFS.ZS",
+      "SP.POP.TOTL",
+      "SI.POV.GINI",
+      "VC.IHR.PSRC.P5"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad",
+      "opinion"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "PIB per cápita",
+        "valor": "1.961 (1960); 2.421 (1970); 2.844 (1975); 3.301 (1980); 3.290 (1985); 3.714 (1990); 4.190 (1995)",
+        "unidad": "dólares constantes de 2015",
+        "contexto": "NY.GDP.PCAP.KD; entre 1980 y 1985 el ingreso por persona se estanca",
+        "donde": "API, indicador NY.GDP.PCAP.KD"
+      },
+      {
+        "nombre": "Valor agregado de agricultura, silvicultura y pesca",
+        "valor": "27,3 (1965); 25,1 (1970); 23,9 (1975); 19,4 (1980); 17,0 (1985); 17,1 (1990); 14,0 (1995)",
+        "unidad": "% del PIB",
+        "contexto": "NV.AGR.TOTL.ZS",
+        "donde": "API, indicador NV.AGR.TOTL.ZS"
+      },
+      {
+        "nombre": "Población rural",
+        "valor": "51,9 (1960); 41,8 (1970); 35,3 (1980); 30,5 (1990); 28,2 (1995)",
+        "unidad": "% de la población",
+        "contexto": "SP.RUR.TOTL.ZS",
+        "donde": "API, indicador SP.RUR.TOTL.ZS"
+      },
+      {
+        "nombre": "Fecundidad",
+        "valor": "6,7 (1960); 5,3 (1970); 3,8 (1980); 3,0 (1990)",
+        "unidad": "hijos por mujer",
+        "contexto": "SP.DYN.TFRT.IN",
+        "donde": "API, indicador SP.DYN.TFRT.IN"
+      },
+      {
+        "nombre": "Inflación del IPC",
+        "valor": "6,9 (1970); 23,4 (1975); 26,6 (1980); 24,1 (1985); 29,2 (1990)",
+        "unidad": "% anual",
+        "contexto": "FP.CPI.TOTL.ZG",
+        "donde": "API, indicador FP.CPI.TOTL.ZG"
+      },
+      {
+        "nombre": "Coeficiente de Gini del ingreso",
+        "valor": "55,1 (1980); 53,1 (1988); 52,8 (1989); 51,3 (1991); 51,3 (1992)",
+        "unidad": "puntos (0-100)",
+        "contexto": "Cinco observaciones entre 1980 y 1992; hay tres antes de 1990 (el catálogo decía que 1980 era la única)",
+        "donde": "API, indicador SI.POV.GINI"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Da el estado inicial macro del año 1970 y 1980 para una corrida histórica (agro 25 % del PIB y 42 % de población rural en 1970; el diagnóstico del motor habla de ~25 % y hoy 10 %). Hay una ficha de tendencias recientes en F11 (wdi-colombia-tendencias) y de TIC en F09; esta fija los años 1960-1995 y sus vacíos. Las series del Banco Mundial son compilaciones: para el PIB conviene contrastar con las cuentas nacionales del DANE y con Maddison y la PWT.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/json. Se consultó la API para los 12 indicadores (1960:1995). Reproducidos: PIB per cápita 2.421 (1970), 2.844, 3.301, 3.290, 3.714 (1990), 4.190 (1995); agro 25,1; 23,9; 19,4; 17,0; 17,1; 14,0 % (desde 1965); rural 41,8; 37,9; 35,3; 32,9; 30,5 %; fecundidad 5,3; 4,4; 3,8; 3,2; 3,0; inflación 6,9; 23,4; 26,6; 24,1; 29,2 % (16,2 a 33,8 en 1975-1990, con máximo de 33,8 en 1977); población 20.811.782 (1970) y 32.440.069 (1990). Vacíos confirmados: GC.TAX.TOTL.GD.ZS y SE.PRM.ENRR sin datos; VC.IHR.PSRC.P5 solo 1990-1995 (75,0 en 1990). Corrección: el Gini trae 3 datos antes de 1990, no uno.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Mundial (2026). World Development Indicators, Colombia, indicadores NY.GDP.PCAP.KD, NV.AGR.TOTL.ZS, SP.RUR.TOTL.ZS, SP.DYN.TFRT.IN, FP.CPI.TOTL.ZG, SI.POV.GINI, SP.POP.TOTL. Actualización del 11 de noviembre de 2026."
+  },
+  {
+    "id": "f16-maddison-project-2023-colombia",
+    "nombre": "Maddison Project Database 2023: PIB per cápita y población de Colombia, 1 a 2022",
+    "tipo": "serie",
+    "productor": "Groningen Growth and Development Centre (GGDC), Universidad de Groninga",
+    "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023",
+    "url_datos": "https://dataverse.nl/api/access/datafile/421302",
+    "acceso": "abierto",
+    "licencia": "Citar al Maddison Project; términos en la página (no se verificaron)",
+    "formato": "xlsx (hojas GDPpc, Population, Full data, Regional data); también dta (https://dataverse.nl/api/access/datafile/421303)",
+    "cobertura": {
+      "desde": 1,
+      "hasta": 2022,
+      "huecos": "Antes de 1900 las cifras de Colombia son interpolaciones muy gruesas; 1950-2022 es la parte útil."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "gdppc (PIB per cápita en dólares internacionales de 2011)",
+      "pop (población, miles)"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "PIB per cápita",
+        "valor": "3.432 (1950); 4.932 (1970); 6.786 (1980); 7.693 (1990); 8.497 (2000)",
+        "unidad": "dólares internacionales de 2011",
+        "contexto": "Hoja Full data, Colombia",
+        "donde": "hoja Full data"
+      },
+      {
+        "nombre": "Población",
+        "valor": "21.430 (1970); 26.631 (1980); 32.957 (1990)",
+        "unidad": "miles de habitantes",
+        "contexto": "Hoja Full data, Colombia; difiere de PWT y WDI (20.812 y 20,8 millones en 1970)",
+        "donde": "hoja Full data"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Contraste de largo plazo para la trayectoria del PIB per cápita (sin los saltos de base de las cuentas del DANE). El crecimiento 1970-1990 con esta serie es 56 % acumulado (4.932 a 7.693) y con WDI 53 % (2.421 a 3.714 en dólares de 2015): las dos coinciden. Para empalmar con el DANE usar la serie del DANE, no esta.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos HEAD 403, GET 206 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet. Se descargó el xlsx (4.903.804 bytes; hoja Full data, columnas countrycode, country, region, year, gdppc, pop): 776 filas de Colombia (1-2022); gdppc 3.432 (1950), 4.932 (1970), 6.786 (1980), 7.693 (1990), 8.497 (2000); población 21.430, 26.631 y 32.957 miles (1970, 1980, 1990): coinciden. El enlace dataverse.nl da 403 a HEAD y 200/206 a GET (redirige a un objeto firmado de SURF).",
+      "fecha": "2026-12"
+    },
+    "cita": "Bolt, J. y van Zanden, J. L. Maddison Project Database, versión 2023. Groningen Growth and Development Centre (la cita exacta está en la página de la base)."
+  },
+  {
+    "id": "f16-pwt-110-colombia-1950-2023",
+    "nombre": "Penn World Table 11.0: Colombia 1950-2023 (PIB real, empleo, horas, capital humano, participación del trabajo, capital)",
+    "tipo": "panel",
+    "productor": "Groningen Growth and Development Centre (GGDC), Universidad de Groninga",
+    "url": "https://www.rug.nl/ggdc/productivity/pwt/",
+    "url_datos": "https://dataverse.nl/api/access/datafile/554105",
+    "acceso": "abierto",
+    "licencia": "Citar a la PWT; términos en la página (no se verificaron)",
+    "formato": "xlsx (hojas Info, Legend, Data); también dta (https://dataverse.nl/api/access/datafile/554030) y DOI https://doi.org/10.34894/FABVLR",
+    "cobertura": {
+      "desde": 1950,
+      "hasta": 2023,
+      "huecos": null
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "rgdpe",
+      "rgdpo",
+      "pop",
+      "emp",
+      "avh",
+      "hc",
+      "ccon",
+      "cda",
+      "cgdpe",
+      "cgdpo",
+      "cn",
+      "ck",
+      "ctfp",
+      "cwtfp",
+      "rgdpna",
+      "rconna",
+      "rdana",
+      "rnna",
+      "rkna",
+      "rtfpna",
+      "rwtfpna",
+      "labsh",
+      "irr",
+      "delta",
+      "xr",
+      "pl_con",
+      "pl_da",
+      "pl_gdpo",
+      "csh_c",
+      "csh_i",
+      "csh_g",
+      "csh_x",
+      "csh_m"
+    ],
+    "modulos": [
+      "economia",
+      "externo"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Participación del trabajo en el ingreso (labsh)",
+        "valor": "0,472 (1970); 0,495 (1980); 0,448 (1990); 0,477 (2000)",
+        "unidad": "fracción del PIB",
+        "contexto": "Colombia, PWT 11.0",
+        "donde": "hoja Data"
+      },
+      {
+        "nombre": "Índice de capital humano (hc)",
+        "valor": "1,446 (1950); 1,684 (1970); 1,789 (1980); 1,921 (1990); 2,163 (2000)",
+        "unidad": "índice",
+        "contexto": "Colombia, PWT 11.0, basado en años de escolaridad y retornos",
+        "donde": "hoja Data"
+      },
+      {
+        "nombre": "Empleo (emp)",
+        "valor": "5,64 millones (1970); 7,89 (1980); 10,51 (1990)",
+        "unidad": "millones de personas",
+        "contexto": "Colombia, PWT 11.0",
+        "donde": "hoja Data"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Entrega lo que el modelo necesita para una función de producción histórica: capital, empleo, capital humano y participación del trabajo. 74 años de Colombia (1950-2023) leídos. El capital y la productividad total de los factores son estimaciones de la PWT, no mediciones oficiales.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos HEAD 403, GET 206 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet. Se descargó el xlsx (5.839.841 bytes; hojas Info, Legend y Data; «Penn World Table, version 11.0»): 74 filas de Colombia (1950-2023); labsh 0,472 (1970), 0,495 (1980), 0,448 (1990), 0,477 (2000); hc 1,446; 1,684; 1,789; 1,921; 2,163; emp 5,64; 7,89; 10,51 millones: coinciden. Las 35 variables listadas existen. El enlace dataverse.nl da 403 a HEAD y 206 a GET.",
+      "fecha": "2026-12"
+    },
+    "cita": "Feenstra, R. C., Inklaar, R. y Timmer, M. P. (2015). The Next Generation of the Penn World Table, American Economic Review 105(10); datos de la versión PWT 11.0, Groningen Growth and Development Centre, DOI 10.34894/FABVLR."
+  },
+  {
+    "id": "f16-oms-mortalidad-colombia-1968-1996",
+    "nombre": "OMS: Base de Datos de Mortalidad (CIE-8 y CIE-9), Colombia 1968-1996, por causa, sexo y edad",
+    "tipo": "serie",
+    "productor": "Organización Mundial de la Salud (WHO Mortality Database)",
+    "url": "https://www.who.int/data/data-collection-tools/who-mortality-database",
+    "url_datos": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd08.zip?sfvrsn=6e1eba55_7&ua=1",
+    "acceso": "abierto",
+    "licencia": "Datos abiertos de la OMS, con cita; términos en la página (no se verificaron)",
+    "formato": "zip con un archivo csv sin extensión (Morticd8 de 34 MB, Morticd9 de 83 MB); CIE-9 en https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd09.zip?sfvrsn=cfa97ceb_3&ua=1",
+    "cobertura": {
+      "desde": 1968,
+      "hasta": 1996,
+      "huecos": "Colombia (código 2130) trae, en CIE-8, los años 1968, 1969, 1970, 1972 y 1974 a 1977; en CIE-9, 1979, 1981 y 1984 a 1996. Faltan 1971, 1973, 1978, 1980, 1982 y 1983. El año 1970 viene en otra lista (08B) y no se leyó."
+    },
+    "unidad": "nacional-anual (por causa, sexo y grupo de edad)",
+    "variables": [
+      "Country",
+      "Year",
+      "List",
+      "Cause",
+      "Sex",
+      "Frmat",
+      "Deaths1 a Deaths26",
+      "IM_Frmat"
+    ],
+    "modulos": [
+      "territorio",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Homicidios (CIE-8, código A148 de la lista 08A)",
+        "valor": "3.264 (1968); 2.887 (1969); 3.821 (1972); 4.416 (1974); 4.327 (1975); 4.722 (1976); 5.423 (1977)",
+        "unidad": "muertes por año (hombres más mujeres)",
+        "contexto": "Cálculo propio sumando hombres y mujeres. El código A148 queda confirmado: con la misma base, A148 suma 16.848 para EE. UU. en 1970 (13.278 hombres y 3.570 mujeres), la cifra de homicidios de ese año; A147 (23.480) es suicidio",
+        "donde": "Morticd8, Colombia 2130"
+      },
+      {
+        "nombre": "Tasa de homicidios 1968-1977",
+        "valor": "16,5 (1968); 14,2 (1969); 17,5 (1972); 19,3 (1974); 18,5 (1975); 19,8 (1976); 22,2 (1977)",
+        "unidad": "por 100.000 habitantes",
+        "contexto": "Cálculo propio con la población del Banco Mundial",
+        "donde": "Morticd8 y WDI"
+      },
+      {
+        "nombre": "Homicidios (CIE-9, código B55 de la lista 09A)",
+        "valor": "8.378 (1979); 10.079 (1981); 9.360 (1984); 12.101 (1985); 14.288 (1986); 15.598 (1987); 18.852 (1988); 21.607 (1989); 24.033 (1990); 29.413 (1991); 30.004 (1992); 29.549 (1993); 27.620 (1994); 23.443 (1995); 24.849 (1996)",
+        "unidad": "muertes por año",
+        "contexto": "Coinciden con el conteo de los microdatos del DANE de 1984 a 1987 y de 1989 a 1991; difieren en 1979 (OMS 8.378; DANE 5.342), 1981 (10.079; 8.576) y 1988 (18.852; 18.783). En 1979 y 1981 la OMS trae también muchas más defunciones totales (172.424 y 167.293, frente a 110.400 y 139.505 del DANE)",
+        "donde": "Morticd9, Colombia 2130"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es el único acceso abierto a homicidios nacionales de 1968 a 1977, antes de los microdatos del DANE (1979). Con ella la serie 1968-1991 queda en 16,5 a 88,9 por 100.000, con huecos de años sueltos. Toma la estadística vital del DANE (idéntica de 1984 a 1991, salvo 1988) pero con series más completas en 1979 y 1981, y por tanto el DANE de 1979-1981 queda por debajo; hereda el subregistro de la policía (el DANE queda entre 86 % y 93 % de la serie de Montenegro y Posada). Los totales de muertes de la lista 08A de 1968 (169.083) no son comparables con los de 1977 (145.426) y no se pudo explicar la diferencia con los archivos: no usar totales de muertes de CIE-8 sin revisar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/x-zip-compressed. Se descargaron morticd08.zip (5,4 MB) y morticd09.zip (13,5 MB) y se leyó el código de país 2130. CIE-8 lista 08A: 1968, 1969, 1972 y 1974-1977 (3.264; 2.887; 3.821; 4.416; 4.327; 4.722; 5.423 homicidios); 1970 viene en la lista 08B, sin homicidio separado; CIE-9 lista 09A: 1979, 1981 y 1984-1996. Faltan 1971, 1973, 1978, 1980, 1982 y 1983: confirmado. El código A148 se confirmó con EE. UU. 1970. Corrección: los homicidios de la OMS no coinciden con los del DANE en 1979, 1981 y 1988.",
+      "fecha": "2026-12"
+    },
+    "cita": "Organización Mundial de la Salud (2026). WHO Mortality Database, archivos Morticd8 y Morticd9, Colombia (código 2130). Ginebra: OMS."
+  },
+  {
+    "id": "f16-freedom-house-fiw-1973-2024",
+    "nombre": "Freedom House: Freedom in the World, calificaciones y estatus de los países, ediciones 1973-2024",
+    "tipo": "indice",
+    "productor": "Freedom House",
+    "url": "https://freedomhouse.org/report/freedom-world",
+    "url_datos": "https://freedomhouse.org/sites/default/files/2024-02/Country_and_Territory_Ratings_and_Statuses_FIW_1973-2024.xlsx",
+    "acceso": "abierto",
+    "licencia": "Citar a Freedom House; términos en el sitio (no se verificaron)",
+    "formato": "xlsx (hojas INDEX, Country Ratings, Territory Ratings, Historical distribution)",
+    "cobertura": {
+      "desde": 1972,
+      "hasta": 2023,
+      "huecos": "El primer informe cubre 1972; hasta 1980 es un informe por año, y de 1981 a 1989 los periodos son de 12 a 17 meses. Son dos calificaciones (derechos políticos y libertades civiles) de 1 a 7, de juicio de analistas."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "PR (derechos políticos)",
+      "CL (libertades civiles)",
+      "Status (Free, Partly Free, Not Free)"
+    ],
+    "modulos": [
+      "politica",
+      "sociedad",
+      "medios"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Colombia: PR, CL y estatus",
+        "valor": "PR 2 y CL 2 (1972-1974); PR 2 y CL 3 (1975 a nov-1988), estatus Libre; PR 3 y CL 4, Parcialmente libre (nov-1988 a dic-1989 y 1990); PR 2 y CL 4 (1991 a 1993)",
+        "unidad": "puntos 1 (más libre) a 7",
+        "contexto": "Hoja «Country Ratings, Statuses», fila Colombia",
+        "donde": "hoja Country Ratings"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Marca el deterioro de las libertades en el periodo electoral y de violencia de 1988-1990 (de Libre a Parcialmente libre). Es juicio experto, no medición; usarlo para validar la dirección de cambio, no el nivel. F09 tiene otra ficha de Freedom House (prensa 1979-2017).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet. Se descargó el xlsx (202.350 bytes; hojas INDEX, Country Ratings Statuses, Territory Ratings Statuses, Historical distribution) y se leyó la fila de Colombia: PR 2 y CL 2 (años 1972, 1973 y 1974); 2 y 3 (1975 a Nov. 1987-Nov. 1988), Libre; 3 y 4, Parcialmente libre (Nov. 1988-Dic. 1989 y 1990); 2 y 4 (1991 y 1992, y las ediciones siguientes hasta 1993-94). Coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Freedom House (2024). Country and Territory Ratings and Statuses, FIW 1973-2024. Washington, D. C."
+  },
+  {
+    "id": "f16-vdem-v16-indices-institucionales-colombia",
+    "nombre": "V-Dem v16: índices de poliarquía, clientelismo, corrupción, integridad física, justicia, sociedad civil y polarización, Colombia 1789-2025",
+    "tipo": "indice",
+    "productor": "V-Dem Institute, Universidad de Gotemburgo",
+    "url": "https://www.v-dem.net/data/the-v-dem-dataset/",
+    "url_datos": "https://v-dem.net/media/datasets/V-Dem-CY-FullOthers-v16_csv.zip",
+    "acceso": "abierto",
+    "licencia": "Citar a V-Dem; términos en el sitio (no se verificaron)",
+    "formato": "zip con csv (26,9 MB), codebook.pdf, cautionary_notes.pdf, suggested_citation.pdf",
+    "cobertura": {
+      "desde": 1789,
+      "hasta": 2025,
+      "huecos": "Son estimaciones de expertos con un modelo de medición; antes de 1990 hay más incertidumbre y algunos índices casi no varían (v2x_corr 0,485 entre 1958 y 1975)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "v2x_polyarchy",
+      "v2xnp_client",
+      "v2x_corr",
+      "v2x_clphy",
+      "v2x_jucon",
+      "v2x_cspart",
+      "v2cacamps",
+      "v2elvotbuy",
+      "v2x_rule",
+      "v2x_civlib",
+      "v2xpe_exlpol",
+      "v2pepwrses"
+    ],
+    "modulos": [
+      "politica",
+      "estado",
+      "sociedad",
+      "alianzas"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Poliarquía (democracia electoral), v2x_polyarchy",
+        "valor": "0,228 (1958); 0,350 (1970); 0,445 (1975); 0,409 (1980); 0,454 (1985); 0,473 (1990)",
+        "unidad": "índice 0-1",
+        "contexto": "Colombia",
+        "donde": "csv, v2x_polyarchy"
+      },
+      {
+        "nombre": "Clientelismo, v2xnp_client (más alto, más clientelismo)",
+        "valor": "0,752 (1970); 0,729 (1975); 0,803 (1980); 0,772 (1985); 0,757 (1990)",
+        "unidad": "índice 0-1",
+        "contexto": "Colombia",
+        "donde": "csv, v2xnp_client"
+      },
+      {
+        "nombre": "Integridad física (v2x_clphy)",
+        "valor": "0,473 (1970); 0,353 (1975); 0,165 (1980); 0,469 (1985); 0,409 (1990)",
+        "unidad": "índice 0-1",
+        "contexto": "Colombia; el valor de 1980 es el mínimo de la década",
+        "donde": "csv, v2x_clphy"
+      },
+      {
+        "nombre": "Participación de la sociedad civil (v2x_cspart)",
+        "valor": "0,421 (1970); 0,501 (1980); 0,517 (1985); 0,575 (1990)",
+        "unidad": "índice 0-1",
+        "contexto": "Colombia",
+        "donde": "csv, v2x_cspart"
+      },
+      {
+        "nombre": "Compra de votos (v2elvotbuy, más negativo, más compra)",
+        "valor": "-1,62 (1970); -1,28 (1975); -1,27 (1980); -1,19 (1990)",
+        "unidad": "puntaje de variable ordinal ajustada",
+        "contexto": "Colombia",
+        "donde": "csv, v2elvotbuy"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Permite validar trayectorias de institucionalidad que el motor político no tiene: apertura electoral después del Frente Nacional, clientelismo estable y alto, y un hundimiento de la integridad física hacia 1980 (estado de sitio y violencia política). Se descargó el zip completo sin llenar el formulario que F09 describe (el enlace directo respondió 200); queda por confirmar si el sitio cambió o si la ruta es provisional. Ya hay fichas de V-Dem en F09 (libertad de expresión) y F11 (polarización); esta cubre las demás variables.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/zip. Se descargó el zip (26.867.425 bytes) sin formulario y se leyó el csv V-Dem-CY-Full+Others-v16: 237 filas de Colombia (1789-2025); los 12 indicadores existen. v2x_polyarchy 0,228; 0,350; 0,445; 0,409; 0,454; 0,473 (1958-1990); v2xnp_client 0,752; 0,729; 0,803; 0,772; 0,757; v2x_clphy 0,473; 0,353; 0,165; 0,469; 0,409; v2x_cspart 0,421; 0,501; 0,517; 0,575; v2elvotbuy -1,62 (1970), -1,28 (1975), -1,27 (1980) y -1,19 (1990); v2x_corr 0,485 en 1958-1975: coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "V-Dem Institute (2026). V-Dem Country-Year Dataset v16 (Full+Others). Varieties of Democracy (V-Dem) Project, Universidad de Gotemburgo."
+  },
+  {
+    "id": "f16-polity5-1800-2018",
+    "nombre": "Polity5: serie anual de regímenes políticos 1800-2018 (Center for Systemic Peace)",
+    "tipo": "indice",
+    "productor": "Center for Systemic Peace",
+    "url": "https://www.systemicpeace.org/polityproject.html",
+    "url_datos": "https://www.systemicpeace.org/inscr/p5v2018.xls",
+    "acceso": "abierto",
+    "licencia": "Citar a Polity5; términos en el sitio (no se verificaron)",
+    "formato": "xls (4,5 MB) y sav (1,4 MB: https://www.systemicpeace.org/inscr/p5v2018.sav)",
+    "cobertura": {
+      "desde": 1832,
+      "hasta": 2018,
+      "huecos": "La serie mundial arranca en 1800, pero Colombia tiene 187 filas, de 1832 a 2018; Polity5 no se actualizó después."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "polity2",
+      "democ",
+      "autoc",
+      "durable",
+      "xrreg",
+      "xrcomp",
+      "xropen",
+      "xconst",
+      "parreg",
+      "parcomp"
+    ],
+    "modulos": [
+      "politica",
+      "estado"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Puntaje polity2 de Colombia",
+        "valor": "7 (1957-1973); 8 (1974-1990); 9 (1991-1992)",
+        "unidad": "escala -10 a 10",
+        "contexto": "democ = 7, 8 y 9; autoc = 0; xconst 6 (7 desde 1991); parcomp 4. A diferencia de Freedom House y V-Dem, no registra deterioro en 1988-1990",
+        "donde": "xls, country = Colombia"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Complementa a V-Dem con una escala antigua y muy usada en la literatura de guerra civil. Verificación F16: se leyó el xls (17.574 filas, 37 columnas) y las diez variables listadas existen. Polity5 es casi plano para Colombia (7 a 9 entre 1957 y 1992): sirve como contraste, no como serie para calibrar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/vnd.ms-excel. Se descargó el xls (4.487.680 bytes) y se leyó con pandas: Colombia, 1832-2018; polity2 7 hasta 1973, 8 de 1974 a 1990 y 9 desde 1991. El enlace .sav responde 200 (1.447.819 bytes) sin abrirse.",
+      "fecha": "2026-12"
+    },
+    "cita": "Marshall, M. G. y Gurr, T. R. (2020). Polity5: Political Regime Characteristics and Transitions, 1800-2018. Center for Systemic Peace."
+  },
+  {
+    "id": "f16-ucdp-prio-conflicto-armado-1946-2024",
+    "nombre": "UCDP/PRIO Armed Conflict Dataset v25.1: conflicto armado de Colombia por díada y año, 1964-2024",
+    "tipo": "eventos",
+    "productor": "Uppsala Conflict Data Program (UCDP) y PRIO",
+    "url": "https://ucdp.uu.se/downloads/",
+    "url_datos": "https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-251-csv.zip",
+    "acceso": "abierto",
+    "licencia": "Citar a UCDP/PRIO; términos en el sitio (no se verificaron)",
+    "formato": "zip con csv (44 KB); libro de códigos en https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-251.pdf",
+    "cobertura": {
+      "desde": 1964,
+      "hasta": 2024,
+      "huecos": "El conjunto cubre el mundo desde 1946; el conflicto de Colombia (conflict_id 289) aparece en 60 filas, de 1964 a 2024 (cada fila es un año y una combinación de actores). Es de nivel de país: no hay ubicación municipal."
+    },
+    "unidad": "díada de actores-año (nacional)",
+    "variables": [
+      "conflict_id",
+      "location",
+      "side_a",
+      "side_b",
+      "incompatibility",
+      "year",
+      "intensity_level",
+      "cumulative_intensity",
+      "type_of_conflict",
+      "start_date",
+      "ep_end",
+      "ep_end_date"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Intensidad del conflicto de Colombia, 1964-1991",
+        "valor": "Nivel 1 (conflicto menor, de 25 a 999 muertes en combate por año, según la convención de UCDP no releída aquí) todos los años de 1964 a 1991 salvo 1985, que figura en nivel 2 (guerra), con el ELN, las FARC y el M-19",
+        "unidad": "nivel 1 o 2",
+        "contexto": "Conteo propio de las 60 filas del csv. Codebook v25.1 leído: nivel 1 = conflicto menor, 25 a 999 muertes en combate en el año; nivel 2 = guerra, 1.000 o más; cumulative_intensity = 1 desde 1979 (el conflicto superó las 1.000 muertes acumuladas). También es nivel 2 el año 1992",
+        "donde": "csv, conflict_id 289"
+      },
+      {
+        "nombre": "Actores en el periodo",
+        "valor": "FARC en todos los años desde 1964 (salvo 1969-1970 y 1973, solo ELN); ELN en 1966, 1969-1970, 1973 y de 1984 a 1992; M-19 en 1978-1979, 1981-1986 y 1988; EPL en 1984 y de 1987 a 1990",
+        "unidad": "actores por año",
+        "contexto": "Filas del csv, columna side_b (1980: solo FARC; 1985-1986: ELN, FARC y M-19; 1987 y 1989-1990: ELN, EPL y FARC)",
+        "donde": "csv, side_b"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Sirve para validar el tamaño de la violencia armada de 1970-1990 y quiénes la ejercían, a escala nacional. El cuadro de actores por año muestra el paso de FARC y ELN a una coalición más amplia (M-19, EPL) a mediados de los ochenta. No cuenta como conflicto lo que no llega a 25 muertes de combate: los grupos pequeños de los setenta pueden no aparecer. El libro de códigos (ucdp-prio-acd-251.pdf, 435.311 bytes) se leyó en la verificación F16 y confirma los umbrales.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 application/x-zip-compressed. Se descargó el zip (43.893 bytes; UcdpPrioConflict_v25_1.csv, 2.752 filas) y el libro de códigos pdf (435.311 bytes): conflict_id 289, 60 filas de 1964 a 2024; intensity_level 1 todos los años 1964-1991 salvo 1985 (nivel 2). Corrección: el catálogo describía los actores con años inexactos (p. ej. el M-19 no aparece en 1980 y sí en 1984 y 1988; el EPL no aparece en 1985 ni 1986).",
+      "fecha": "2026-12"
+    },
+    "cita": "UCDP/PRIO Armed Conflict Dataset v25.1. Uppsala Conflict Data Program y PRIO (la cita exacta está en https://ucdp.uu.se/downloads/)."
+  },
+  {
+    "id": "f16-cow-intrastate-war-v4-1",
+    "nombre": "Correlates of War: Intra-State War Data v4.1, guerras civiles de Colombia",
+    "tipo": "eventos",
+    "productor": "Correlates of War Project",
+    "url": "https://correlatesofwar.org/data-sets/cow-war/",
+    "url_datos": "https://correlatesofwar.org/wp-content/uploads/Intra-StateWarData_v4.1.csv",
+    "acceso": "abierto",
+    "licencia": "Citar al proyecto COW; términos en el sitio (no se verificaron)",
+    "formato": "csv (55 KB)",
+    "cobertura": {
+      "desde": 1840,
+      "hasta": 1989,
+      "huecos": "Umbral de 1.000 muertes en combate por año: no codifica nada entre el fin de La Violencia (agosto de 1958) y el inicio de la guerra de 1989. Las muertes de la octava guerra se registran con cifras con coma (10,480 y 17,681) en el csv."
+    },
+    "unidad": "guerra (nacional)",
+    "variables": [
+      "WarNum",
+      "WarName",
+      "SideA",
+      "SideB",
+      "StartYear1",
+      "EndYear1",
+      "Outcome",
+      "SideADeaths",
+      "SideBDeaths"
+    ],
+    "modulos": [
+      "territorio",
+      "politica"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Séptima guerra colombiana, «La Violencia»",
+        "valor": "9 de abril de 1948 a 7 de agosto de 1958; 9.800 muertes del lado del gobierno y 20.000 del lado liberal",
+        "unidad": "muertes en combate",
+        "contexto": "Fila WarNum 731",
+        "donde": "csv, WarNum 731"
+      },
+      {
+        "nombre": "Octava guerra colombiana (FARC y señores de la droga)",
+        "valor": "inicia el 19 de agosto de 1989; 10.480 muertes del lado del gobierno y 17.681 del otro, sin fecha de fin",
+        "unidad": "muertes en combate",
+        "contexto": "Fila WarNum 856; Outcome 5 (en curso en la codificación)",
+        "donde": "csv, WarNum 856"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la prueba de que, con el umbral de las guerras civiles (1.000 muertes en combate), 1958-1989 son 31 años sin guerra en Colombia: la guerrilla de 1964-1988 es de baja intensidad, y el motor debe reproducirla como violencia crónica y no como guerra civil. Las cifras de muertes de las dos guerras recientes son estimaciones muy gruesas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/csv. Se descargó el csv (54.987 bytes): 8 guerras de Colombia (WarNum 536, 565, 605, 612, 626, 636, 731 y 856), no 7 como decía el catálogo (la octava, «Eighth Colombia», no contiene la palabra «Colombian»). WarNum 731: 9-abr-1948 a 7-ago-1958, 9.800 y 20.000 muertes; WarNum 856: desde el 19-ago-1989, 10,480 y 17,681 muertes (con coma en el csv), Outcome 5: coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "Sarkees, M. R. y Wayman, F. (2010). Resort to War: 1816-2007 (Intra-State War Data v4.1). Correlates of War Project."
+  },
+  {
+    "id": "f16-noaa-oni-enso-1950-2026",
+    "nombre": "NOAA: Oceanic Niño Index (ONI), El Niño y La Niña por trimestre móvil, 1950-2026",
+    "tipo": "serie",
+    "productor": "NOAA, Climate Prediction Center",
+    "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php",
+    "url_datos": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+    "acceso": "abierto",
+    "licencia": "Dominio público de EE. UU., con cita",
+    "formato": "txt (columnas SEAS, YR, TOTAL, ANOM)",
+    "cobertura": {
+      "desde": 1950,
+      "hasta": 2026,
+      "huecos": null
+    },
+    "unidad": "global-trimestral móvil (anomalía de la temperatura del mar en la región Niño 3.4, en °C)",
+    "variables": [
+      "SEAS",
+      "YR",
+      "TOTAL",
+      "ANOM"
+    ],
+    "modulos": [
+      "externo",
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Episodios ENOS 1970-1992 (rachas de 5 trimestres seguidos con ONI de 0,5 o más en valor absoluto), con su pico",
+        "valor": "La Niña jun-1970 a feb-1972 (pico -1,36); El Niño may-1972 a abr-1973 (1,84); La Niña abr-1973 a jul-1974 (-2,04); La Niña sep-1974 a abr-1976 (-1,58); El Niño ago-1976 a mar-1977 (0,84) y sep-1977 a mar-1978 (0,84); El Niño abr-1982 a jul-1983 (2,14); La Niña sep-1983 a mar-1984 (-0,96) y sep-1984 a jul-1985 (-1,06); El Niño ago-1986 a feb-1988 (1,49); La Niña abr-1988 a abr-1989 (-1,85); El Niño may-1991 a jul-1992 (1,54)",
+        "unidad": "anomalía en °C",
+        "contexto": "Cálculo propio sobre oni.ascii.txt",
+        "donde": "oni.ascii.txt"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Da la fecha y la fuerza de los eventos que el motor debe reproducir como choques naturales del periodo: el Niño de 1982-1983 (el mayor de 1970-1990, pico 2,14) y la Niña de 1973-1974 (-2,04). El ONI mide el océano, no el impacto en Colombia: la respuesta de lluvias, cosechas y energía (sequía de 1991-1992 en la que hubo racionamiento eléctrico, por ejemplo) debe tomarse de otras fuentes que no se verificaron aquí.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/plain. Se descargó oni.ascii.txt (23.075 bytes): 922 trimestres de DJF 1950 a SON 2026. Se recalcularon las rachas de 5 trimestres con |ONI| >= 0,5 en 1970-1992 y coinciden los 12 episodios y sus picos (-1,36; 1,84; -2,04; -1,58; 0,84; 0,84; 2,14; -0,96; -1,06; 1,49; -1,85; 1,54). Las fechas del catálogo usan el primer mes del primer trimestre y el último del último.",
+      "fecha": "2026-12"
+    },
+    "cita": "NOAA Climate Prediction Center (2026). Cold and Warm Episodes by Season, Oceanic Niño Index (ONI). Maryland: NOAA/NWS."
+  },
+  {
+    "id": "f16-cinep-luchas-sociales-1975-2019",
+    "nombre": "CINEP: Base de Datos de Luchas Sociales en Colombia (protesta social desde 1975)",
+    "tipo": "eventos",
+    "productor": "Centro de Investigación y Educación Popular, Programa por la Paz (CINEP/PPP)",
+    "url": "https://cinep.org.co/base-de-datos-de-luchas-sociales/",
+    "url_datos": "https://cinep.org.co/luchas/1975-1980/index.html",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "consulta en línea por periodos (nueve periodos de 1975-1980 a 2016-2019); no se vio una descarga masiva",
+    "cobertura": {
+      "desde": 1975,
+      "hasta": 2019,
+      "huecos": "Fuente: prensa escrita, radio, televisión, internet, redes y comunicados; mide visibilidad. Verificación F16: la página publica nueve tableros (1975-1980, 1981-1985, 1986-1990, 1991-1995, 1996-2000, 2001-2005, 2006-2010, 2011-2015 y 2016-2019) con gráficos agregados (participación departamental, ámbitos, convocantes, participantes, motivos, adversarios y tipos de lucha); no hay descarga de eventos. Para los eventos hay que escribir al SIG."
+    },
+    "unidad": "agregado por periodo de 5 años y departamento (tableros públicos); la base de eventos con ubicación espacio-temporal no se descarga",
+    "variables": [
+      "ubicación espacio-temporal de la acción",
+      "actores",
+      "modalidades de lucha",
+      "motivos",
+      "convocantes",
+      "adversarios"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Número de luchas sociales por periodo",
+        "valor": "3.015 (1975-1980); 2.382 (1981-1985); 2.418 (1986-1990)",
+        "unidad": "luchas",
+        "contexto": "Suma de las series de ámbitos, convocantes y motivos de cada tablero; la suma por departamento es mayor (3.324; 2.617; 2.703) porque una lucha puede abarcar varios departamentos. 1975-1980 son 6 años (unas 500 por año) y 1981-1985 y 1986-1990 son 5",
+        "donde": "tableros https://cinep.org.co/luchas/<periodo>/index.html"
+      },
+      {
+        "nombre": "Luchas por departamento, 1975-1980 (los cuatro primeros)",
+        "valor": "Antioquia 453; Bogotá 423; Valle 381; Santander 371; Atlántico 218; Cauca 178",
+        "unidad": "luchas",
+        "contexto": "Pestaña «Participación Deptal.» del tablero 1975-1980; en 1981-1985 y 1986-1990 encabezan Antioquia y Bogotá",
+        "donde": "tablero 1975-1980"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la serie de protesta con más historia que se encontró y cubre 1975-1990. Los actores que registra son trabajadores, pobladores urbanos, campesinos, indígenas y afrodescendientes, estudiantes, mujeres, víctimas, presos y gremios. Complementa el libro de Archila (2003) sobre 1958-1990 (ver f16-archila-2003-protestas-1958-1990, pendiente). El CINEP también ofrece un archivo digital de prensa desde 1979 y acciones colectivas por la paz (Datapaz) desde 1979 (ver f16-cinep-archivo-prensa-1979-datapaz). Sesgo de visibilidad: los eventos que la prensa no cubre no están. Verificación F16: la página de la base cita a Archila (2008), Idas y venidas, vueltas y revueltas, con el subtítulo «protestas sociales en Colombia, 1958-1999» (p. 155: 1987 fue el punto máximo de movilización social de la década), y el libro «Cuando la copa se rebosa. Luchas sociales en Colombia 1975-2015» (Archila, García, Parra y Restrepo, 2019).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html. Se leyó la página de la base y se abrieron los tableros de 1975-1980, 1981-1985 y 1986-1990 (páginas HTML con gráficos Vue/ApexCharts): se extrajeron los totales agregados. Corrección: lo público son agregados por periodo; no hay evento a evento ni descarga.",
+      "fecha": "2026-12"
+    },
+    "cita": "CINEP/PPP (s. f.). Base de Datos de Luchas Sociales en Colombia, 1975-2019. Bogotá: CINEP."
+  },
+  {
+    "id": "f16-cinep-banco-datos-ddhh-sivel",
+    "nombre": "CINEP: Banco de Datos de Derechos Humanos y Violencia Política (sistema SIVeL, revista Noche y Niebla)",
+    "tipo": "eventos",
+    "productor": "CINEP/PPP y Justicia y Paz",
+    "url": "https://www.nocheyniebla.org/sivel-4/",
+    "url_datos": "https://base.nocheyniebla.org/casos/",
+    "acceso": "solicitud",
+    "licencia": null,
+    "formato": "consulta en línea (SIVeL); los años anteriores y más filtros, por solicitud al Banco de Datos",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2025,
+      "huecos": "Según el SIG de CINEP, la plataforma en línea cubre desde 2000 y los años anteriores (hasta los sesenta) se piden por correo. La plataforma base.nocheyniebla.org (SIVeL 2.2.0) muestra 48.187 casos en su portada. Que el Banco de Datos nazca en 1988 es dato que esta revisión no pudo verificar (búsquedas web agotadas). Sin descarga masiva verificada."
+    },
+    "unidad": "evento-georreferenciado (caso de violencia política y violación de derechos humanos)",
+    "variables": [
+      "homicidio político y presunto homicidio político",
+      "desaparición forzada",
+      "tortura",
+      "acciones bélicas y muertes en combate",
+      "violencia político-social"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas",
+      "sociedad"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es el registro no estatal más antiguo de violencia política (1988). Para 1988-1999 hay que pedirlo. En los casos que implican delitos solo se usan hechos con fallo judicial o informe oficial. El sitio nocheyniebla.org publicó el 16 de octubre de 2026 un aviso de acceso indebido a su WordPress: no abrir archivos descargados de ese sitio sin revisarlos, y preferir la plataforma base.nocheyniebla.org.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. La página nocheyniebla.org/sivel-4 carga y confirma el aviso del 16-oct-2026 («Un atacante creó un administrador en nuestro WordPress»); base.nocheyniebla.org/casos/ carga (SIVeL 2.2.0, «Casos: 48187»). La página del SIG confirma que la plataforma cubre desde 2000 y que lo anterior se pide por correo. No se consultaron casos ni se descargó nada del dominio principal.",
+      "fecha": "2026-12"
+    },
+    "cita": "CINEP/PPP y Justicia y Paz (s. f.). Banco de Datos de Derechos Humanos y Violencia Política. Noche y Niebla. Bogotá."
+  },
+  {
+    "id": "f16-cinep-archivo-prensa-1979-datapaz",
+    "nombre": "CINEP: Archivo Digital de Prensa desde 1979 y base de acciones colectivas por la paz (Datapaz) desde 1979",
+    "tipo": "documento",
+    "productor": "CINEP/PPP, Sistema de Información General (SIG)",
+    "url": "https://cinep.org.co/bases-de-datos-sistema-de-informacion-general-sig/",
+    "url_datos": null,
+    "acceso": "solicitud",
+    "licencia": null,
+    "formato": "base documental en línea; el acceso se pide por correo al SIG de CINEP; Datapaz con suscripción y un tablero público de ArcGIS",
+    "cobertura": {
+      "desde": 1979,
+      "hasta": 2026,
+      "huecos": "Acceso por solicitud; no se exploró el contenido."
+    },
+    "unidad": "documento de prensa (10 periódicos nacionales y regionales)",
+    "variables": [
+      "notas de prensa clasificadas por temas de ciencias sociales",
+      "acciones colectivas por la paz"
+    ],
+    "modulos": [
+      "sociedad",
+      "medios",
+      "politica"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es una vía de acceso a la cobertura de prensa de 1979-1990 para reconstruir eventos que no están en bases abiertas. Hay que pedir el acceso; en esta corrida solo se leyó la descripción de la página. Verificación F16: el SIG dice que el Archivo Digital de Prensa (10 fuentes, desde 1979) se obtiene «solicitando acceso a través de un correo» y que Datapaz (desde 1979) es una «base bajo suscripción».",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html. Se leyó la página del SIG (cinco o seis bases descritas): Archivo Digital de Prensa desde 1979 por solicitud y Datapaz desde 1979 bajo suscripción. No se exploró el contenido.",
+      "fecha": "2026-12"
+    },
+    "cita": "CINEP/PPP (s. f.). Sistema de Información General: Archivo Digital de Prensa y Datapaz. Bogotá: CINEP."
+  },
+  {
+    "id": "f16-cede-bases-historicas-1963-1984",
+    "nombre": "CEDE (Universidad de los Andes): bases históricas de empleo, gasto de hogares y vacantes, 1963-1984 (más censos 1964-1993 restringidos)",
+    "tipo": "encuesta",
+    "productor": "Centro de Estudios sobre Desarrollo Económico (CEDE), Universidad de los Andes",
+    "url": "https://datoscede.uniandes.edu.co/catalogo-de-datos/",
+    "url_datos": null,
+    "acceso": "solicitud",
+    "licencia": "Catálogo CEDE: acceso público, solo para usuarios de la Universidad o en sala de procesamiento con autorización; los censos exigen acuerdo de confidencialidad",
+    "formato": "SharePoint de la Universidad (los enlaces piden iniciar sesión en Microsoft); los DOI 10.57924/CXSH12 y 10.57924/ZJVS0U caen en un desafío anti-bots",
+    "cobertura": {
+      "desde": 1963,
+      "hasta": 1994,
+      "huecos": "Empleo y Desempleo 1963-1970 (diez ciudades); PREFAM 1967 (Bogotá, Cali, Medellín y Barranquilla); Historias de vida, transición demográfica 1984 (Bogotá urbana y áreas rurales de Cundinamarca, Boyacá y la región central y cafetera); Job Vacancies in Colombia 1976-2012 (siete ciudades). Los censos de 1964, 1973, 1985 y 1993 son «restringidos»."
+    },
+    "unidad": "hogar y persona (muestras urbanas)",
+    "variables": [
+      "empleo y desempleo por hogar y persona (1963-1970)",
+      "presupuestos familiares (1967)",
+      "historias de vida (1984)",
+      "vacantes laborales (1976-2012)"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es de lo poco de microdatos de hogares con fecha anterior a 1990 que figura en un catálogo en línea. No se encontró Encuesta Nacional de Hogares de los setenta ni de los ochenta en el ANDA del DANE (en las búsquedas «hogares», «ingresos» y «agropecuario» la encuesta de hogares más antigua que apareció fue la ECH de 2001). El panel municipal del CEDE empieza en 1993 (ver F06, cede-panel-municipal); no se encontró electoral anterior a 1993 en este catálogo. Pendiente: ver si el catálogo trae NBI de 1985 por municipio.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html. Se leyó el catálogo de datos del CEDE: Empleo y Desempleo 1963-1970 (diez ciudades), PREFAM 1967 (Bogotá, Cali, Medellín y Barranquilla), Job Vacancies 1976-2012 (siete ciudades) y los censos 1964, 1973, 1985 y 1993 como bases restringidas a la comunidad uniandina (acuerdo de confidencialidad y autorización de un profesor de planta). Los enlaces de descarga van a un inicio de sesión de Microsoft.",
+      "fecha": "2026-12"
+    },
+    "cita": "CEDE, Universidad de los Andes (s. f.). Catálogo de datos del CEDE: Empleo y Desempleo, PREFAM, Historias de Vida y Job Vacancies. Bogotá."
+  },
+  {
+    "id": "f16-harvard-atlas-comercio-sitc-1962",
+    "nombre": "Harvard Growth Lab, Atlas de Complejidad Económica: comercio por producto SITC Rev. 2 desde 1962",
+    "tipo": "panel",
+    "productor": "Growth Lab, Universidad de Harvard",
+    "url": "https://atlas.hks.harvard.edu/data-downloads",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Cada archivo trae su requisito de cita (según la página); no verificado",
+    "formato": "no verificado; el DOI https://doi.org/10.7910/DVN/H8SFD2 cae en un desafío anti-bots",
+    "cobertura": {
+      "desde": 1962,
+      "hasta": 2022,
+      "huecos": "La página dice «de 1962 a hoy» para SITC, con unos 700 productos a 4 dígitos; no se vio el archivo."
+    },
+    "unidad": "país-producto-año",
+    "variables": [
+      "exportaciones e importaciones por producto SITC Rev. 2 a 4 dígitos"
+    ],
+    "modulos": [
+      "externo",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es la vía para ver cómo cambió la canasta exportadora de 1970-1990 (café, petróleo, flores, carbón, no tradicionales) con una clasificación única. El DOI y el archivo exacto quedan pendientes: el Dataverse de Harvard devuelve un desafío anti-bots desde este equipo. Para exportaciones no tradicionales hay también un documento del GRECO (ver f16-greco-exportaciones-no-tradicionales).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html. Se leyó la página de descargas: SITC Rev. 2, de 1962 al presente, unos 700 productos a 4 dígitos; servicios desde 1980. El DOI de Dataverse (10.7910/DVN/H8SFD2) responde 202 con un desafío anti-bots y no se pudo abrir.",
+      "fecha": "2026-12"
+    },
+    "cita": "Growth Lab, Universidad de Harvard (s. f.). The Atlas of Economic Complexity: International Trade Data (SITC Rev. 2). Cambridge, Mass."
+  },
+  {
+    "id": "f16-greco-desempeno-macroeconomico-series-1905-1997",
+    "nombre": "GRECO: El desempeño macroeconómico colombiano, series estadísticas 1905-1997 (segunda versión)",
+    "tipo": "serie",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/121.html",
+    "url_datos": "https://doi.org/10.32468/be.121",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1905,
+      "hasta": 1997,
+      "huecos": "Pendiente leer el documento para confirmar variables y cortes de método."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "series macroeconómicas anuales del siglo XX (según la ficha: inflación 1905-1922 estimada con dos indicadores de dos ciudades y una canasta más amplia; producción del primer cuarto de siglo estimada con una función de demanda de dinero y con la relación entre comercio internacional y producto; lista completa por confirmar en el documento)"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es la base de series largas que sostiene el trabajo de crecimiento del siglo XX en Colombia; la primera versión es el Borrador 95 (1998, DOI 10.32468/be.95, https://ideas.repec.org/p/bdr/borrec/095.html, ficha sin resumen). Verificación F16: la ficha del Borrador 121 sí trae resumen (compilación de series, criterio de selección y empalme, y las dos estimaciones de 1905-1922); no dice qué variables hay. Hay que bajar el PDF y verificar si trae anexo de datos en Excel. Para 1970-1990 es la alternativa a unir las bases del DANE.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. Las series no se vieron: el contenido numérico queda sin verificar.",
+      "fecha": "2026-12"
+    },
+    "cita": "Grupo de Estudios del Crecimiento Económico Colombiano (GRECO) (1999). El desempeño macroeconómico colombiano, series estadísticas 1905-1997 (segunda versión). Borradores de Economía n.º 121, Banco de la República. DOI 10.32468/be.121 (RePEc:bdr:borrec:121)."
+  },
+  {
+    "id": "f16-greco-crecimiento-economico-siglo-xx-aspectos-globales",
+    "nombre": "GRECO: El crecimiento económico colombiano en el siglo XX, aspectos globales",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/134.html",
+    "url_datos": "https://doi.org/10.32468/be.134",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1900,
+      "hasta": 1999,
+      "huecos": "Las fechas de inicio y fin son las del siglo XX según el título; confirmar en el PDF."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "PIB per cápita",
+      "acumulación de factores",
+      "productividad (contabilidad del crecimiento)"
+    ],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Crecimiento del PIB per cápita en el siglo XX",
+        "valor": "2,3 % anual",
+        "unidad": "% anual",
+        "contexto": "El resumen plantea la pregunta de por qué fue 2,3 % y no más alto; es la cifra de referencia del estudio",
+        "donde": "resumen (IDEAS)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Marco de contabilidad del crecimiento de largo plazo de Colombia (el libro de 2002 del GRECO, «El crecimiento económico colombiano en el siglo XX», es la versión publicada; ver f16-greco-2002-libro-crecimiento, pendiente). Útil para dar al motor un modelo de crecimiento con restricciones medidas (L1 del diagnóstico).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. El 2,3 % anual del PIB per cápita está en el resumen (comprobado).",
+      "fecha": "2026-12"
+    },
+    "cita": "Grupo de Estudios del Crecimiento Económico Colombiano (GRECO) (1999). El crecimiento económico colombiano en el siglo XX, aspectos globales. Borradores de Economía n.º 134, Banco de la República. DOI 10.32468/be.134 (RePEc:bdr:borrec:134)."
+  },
+  {
+    "id": "f16-greco-exportaciones-no-tradicionales",
+    "nombre": "GRECO: Exportaciones no tradicionales de Colombia",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/170.html",
+    "url_datos": "https://doi.org/10.32468/be.170",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Periodo no verificado."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "exportaciones no tradicionales"
+    ],
+    "modulos": [
+      "externo",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Ficha sin resumen en IDEAS; el periodo exacto no se pudo leer. Complementa el Borrador 163 de Urrutia, Posada, Pontón y otros (exportaciones totales y tradicionales).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. La ficha de IDEAS dice «No abstract is available for this item» (comprobado), así que el período sigue sin verificar.",
+      "fecha": "2026-12"
+    },
+    "cita": "Grupo de Estudios del Crecimiento Económico Colombiano (GRECO) (2001). Exportaciones no tradicionales de Colombia. Borradores de Economía n.º 170, Banco de la República. DOI 10.32468/be.170 (RePEc:bdr:borrec:170)."
+  },
+  {
+    "id": "f16-urrutia-posada-comercio-exterior-siglo-xx",
+    "nombre": "Comercio exterior y actividad económica de Colombia en el siglo XX: exportaciones totales y tradicionales",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/163.html",
+    "url_datos": "https://doi.org/10.32468/be.163",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1900,
+      "hasta": 2000,
+      "huecos": "Periodo según el título; confirmar en el PDF."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "exportaciones totales y tradicionales",
+      "actividad económica"
+    ],
+    "modulos": [
+      "externo",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Series largas de exportaciones tradicionales (café, petróleo, banano, etc.) para unir con el precio externo y los volúmenes de la Federación de Cafeteros. El resumen existe pero no da variables ni cifras; variables por confirmar.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. Resumen leído (economía pequeña y moderadamente abierta; los socios comerciales condicionan el cambio técnico y la acumulación); sin variables ni períodos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Miguel Urrutia, Carlos Esteban Posada, Adriana Pontón y otros (2000). Comercio exterior y actividad económica de Colombia en el siglo XX: exportaciones totales y tradicionales. Borradores de Economía n.º 163, Banco de la República. DOI 10.32468/be.163 (RePEc:bdr:borrec:163)."
+  },
+  {
+    "id": "f16-junguito-rincon-politica-fiscal-siglo-xx",
+    "nombre": "La política fiscal en el siglo XX en Colombia",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/318.html",
+    "url_datos": "https://doi.org/10.32468/be.318",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1899,
+      "hasta": 2003,
+      "huecos": "Series de 1899 a 2003 según el resumen; el texto no se leyó."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "ingresos, gastos, déficit y deuda del gobierno, con series metodológicamente consistentes 1899-2003"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Carga tributaria",
+        "valor": "alrededor de 5 % del PIB durante la mayor parte del siglo XX; cerca de 14 % en 2003",
+        "unidad": "% del PIB",
+        "contexto": "Según el resumen: sube tras las reformas de mediados de los noventa, que los autores describen como incompletas",
+        "donde": "resumen (IDEAS)"
+      },
+      {
+        "nombre": "Deuda pública en 2003",
+        "valor": "54 % del PIB",
+        "unidad": "% del PIB",
+        "contexto": "Según el resumen: déficits acumulados",
+        "donde": "resumen (IDEAS)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la serie fiscal de largo plazo que sirve de línea base para 1970-1990 (la carga tributaria del Gobierno Nacional Central pasa de cerca de 5 % a 14 % del PIB en el siglo). Aquí no se bajó el texto por el desafío anti-bots; el resumen se leyó con WebFetch. Dos fuentes de contraste oficial: DANE base 1975 (cuentas de las administraciones públicas 1970-1995) y el Balance fiscal estructural de Rincón, Berthel y Gómez.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. Comprobados en el resumen: series fiscales 1899-2003, carga tributaria cercana a 5 % del PIB durante el siglo y 14 % en 2003, deuda de 54 % del PIB.",
+      "fecha": "2026-12"
+    },
+    "cita": "Roberto Junguito y Hernán Rincón (2004). La política fiscal en el siglo XX en Colombia. Borradores de Economía n.º 318, Banco de la República. DOI 10.32468/be.318 (RePEc:bdr:borrec:318)."
+  },
+  {
+    "id": "f16-rincon-berthel-gomez-balance-fiscal-estructural-1980-2002",
+    "nombre": "Balance fiscal estructural y cíclico del Gobierno Nacional Central de Colombia, 1980-2002",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/246.html",
+    "url_datos": "https://doi.org/10.32468/be.246",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1980,
+      "hasta": 2002,
+      "huecos": "Elasticidades por leer en el texto."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "balance estructural total y primario",
+      "balance cíclico",
+      "elasticidades de ingresos y gastos"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Diferencia entre balance estructural y observado",
+        "valor": "entre 0,1 % y 0,4 % del PIB (más superávit estructural que observado) a comienzos de los ochenta y de los noventa",
+        "unidad": "% del PIB",
+        "contexto": "Por los movimientos cíclicos del PIB, según el resumen",
+        "donde": "resumen (IDEAS)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Trae las elasticidades que el motor necesita para separar el efecto del ciclo en el balance fiscal (palancas `vat`, `corpTax`, gasto). Las estimaciones están en el PDF, que no se pudo bajar.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. Comprobado en el resumen: diferencia de 0,1 % a 0,4 % del PIB a comienzos de los ochenta y de los noventa, y de 0,2 % a 0,4 % en sentido contrario el resto del período.",
+      "fecha": "2026-12"
+    },
+    "cita": "Hernán Rincón, Jenny Berthel y Miguel Gómez (2003). Balance fiscal estructural y cíclico del Gobierno Nacional Central de Colombia, 1980-2002. Borradores de Economía n.º 246, Banco de la República. DOI 10.32468/be.246 (RePEc:bdr:borrec:246)."
+  },
+  {
+    "id": "f16-rubio-ojeda-montes-deuda-externa-1970-2002",
+    "nombre": "Deuda externa, inversión y crecimiento en Colombia, 1970-2002",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/272.html",
+    "url_datos": "https://doi.org/10.32468/be.272",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1970,
+      "hasta": 2002,
+      "huecos": "Variables por confirmar."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "deuda externa pública y privada",
+      "inversión",
+      "crecimiento"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo",
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Deuda externa y crecimiento (especificación lineal)",
+        "valor": "un aumento de 5,6 puntos en la deuda externa como proporción del PIB se asocia con una caída de un punto en la tasa de crecimiento del producto",
+        "unidad": "puntos de deuda/PIB por punto de crecimiento",
+        "contexto": "MC2E con variables instrumentales, Colombia 1970-2002; el resumen no da errores estándar",
+        "donde": "resumen (IDEAS)"
+      },
+      {
+        "nombre": "Umbral de la curva de Laffer de la deuda externa",
+        "valor": "el efecto sobre el crecimiento es negativo a partir de 27,1 puntos del PIB",
+        "unidad": "% del PIB",
+        "contexto": "Especificación cuadrática; además, la inversión privada se asocia directamente con el flujo de endeudamiento privado e inversamente con el público externo",
+        "donde": "resumen (IDEAS)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Por su título cubre justo 1970-2002 y relaciona deuda externa, inversión y crecimiento. El resumen da dos umbrales (ver parametros). Sería el contraste para el mercado de deuda soberana del motor (prestamistas, spread, reestructuración) en el periodo.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. Resumen leído: MC2E con variables instrumentales, 1970-2002; los umbrales están en parametros.",
+      "fecha": "2026-12"
+    },
+    "cita": "Orlando Rubio M., Jair Ojeda J. y Enrique Montes U. (2004). Deuda externa, inversión y crecimiento en Colombia, 1970-2002. Borradores de Economía n.º 272, Banco de la República. DOI 10.32468/be.272 (RePEc:bdr:borrec:272)."
+  },
+  {
+    "id": "f16-echeverry-inflacion-moderada-1970-1991",
+    "nombre": "The rise and perpetuation of a moderate inflation, Colombia 1970-1991",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/050.html",
+    "url_datos": "https://doi.org/10.32468/be.50",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1970,
+      "hasta": 1991,
+      "huecos": null
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "inflación",
+      "reservas internacionales",
+      "choques agrícolas y de política"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Causas de la inflación moderada y sostenida",
+        "valor": "choques de reservas, choques agrícolas y de política, y falta de compromiso de las autoridades con la baja inflación",
+        "unidad": "cualitativo",
+        "contexto": "Metodología de estudio de eventos; no se halló costo de la inflación en periodos de inflación alta pero estable, según el resumen",
+        "donde": "resumen (IDEAS)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "El IPC del Banco Mundial para Colombia oscila entre 16 % y 34 % anual en 1975-1990 (33,8 % en 1977, el máximo) (ver f16-wdi-colombia-estructura-1960-1995), una inflación «moderada» y persistente: este estudio da el mecanismo para el motor (inflación como equilibrio de choques y credibilidad).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. Comprobado el resumen; el rango de inflación de las notas (16 % a 34 %, máximo 33,8 % en 1977) se recalculó con WDI.",
+      "fecha": "2026-12"
+    },
+    "cita": "Juan Carlos Echeverry (1996). The rise and perpetuation of a moderate inflation, Colombia 1970-1991. Borradores de Economía n.º 50, Banco de la República. DOI 10.32468/be.50 (RePEc:bdr:borrec:050)."
+  },
+  {
+    "id": "f16-martinez-anatomia-ciclos-economicos-1970-2007",
+    "nombre": "Anatomía de los ciclos económicos en Colombia 1970-2007",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/496.html",
+    "url_datos": "https://doi.org/10.32468/be.496",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1970,
+      "hasta": 2007,
+      "huecos": "Fechas de picos y valles por leer en el PDF."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "fases del ciclo",
+      "duración y amplitud de expansiones y recesiones"
+    ],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Ciclos completos desde 1970",
+        "valor": "cuatro; los auges los impulsan mejoras en los términos de intercambio y flujos de capital, y los factores y políticas internas los amplifican hasta hacerlos insostenibles",
+        "unidad": "cualitativo",
+        "contexto": "Resumen de la ficha; sin fechas",
+        "donde": "resumen (IDEAS)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Fechas de ciclo para validar que el motor reproduzca expansiones y recesiones de 1970-1990 (por ejemplo el estancamiento del PIB per cápita de 1980-1985). El resumen habla de cuatro ciclos completos desde 1970, sin fechas.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. Resumen leído: cuatro ciclos completos desde 1970, auges impulsados por términos de intercambio y flujos de capital; sin fechas en el resumen.",
+      "fecha": "2026-12"
+    },
+    "cita": "Gloria Cecilia Martínez (2008). Anatomía de los ciclos económicos en Colombia 1970-2007. Borradores de Economía n.º 496, Banco de la República. DOI 10.32468/be.496 (RePEc:bdr:borrec:496)."
+  },
+  {
+    "id": "f16-montenegro-posada-criminalidad-en-colombia",
+    "nombre": "Criminalidad en Colombia",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/004.html",
+    "url_datos": "https://doi.org/10.32468/be.4",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1981,
+      "hasta": 1992,
+      "huecos": "La fuente y el periodo exacto de cada cifra están en el PDF."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "tasa de homicidios",
+      "comparación internacional"
+    ],
+    "modulos": [
+      "territorio",
+      "ilegal",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tasa de homicidios",
+        "valor": "77,5 (promedio 1987-1992); 36 (1981); 48 (1985); 80 (1990)",
+        "unidad": "por 100.000 habitantes",
+        "contexto": "Serie del estudio; la fuente de las notas (1) y (2) no se leyó. Comparación del mismo resumen: Brasil 24,6; México 20,6; Venezuela 16,4; EE. UU. 8",
+        "donde": "resumen (IDEAS)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Da la serie de homicidios 1981-1990 con la que se miden los estudios de violencia de los noventa. Frente a ella, los microdatos del DANE (f16-dane-eevv-defunciones-1979-1991) dan 32,1 (1981), 41,3 (1985) y 74,1 (1990) por 100.000: entre 86 % y 93 % de las cifras de Montenegro y Posada. El resumen sostiene que la alta tasa de homicidios no se asocia a guerra civil ni a violencia política (los muertos en acciones armadas serían una fracción pequeña).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. Comprobado en el resumen: 77,5 (1987-1992); 36, 48 y 80 por 100.000 en 1981, 1985 y 1990; Brasil 24,6, México 20,6, Venezuela 16,4 y EE. UU. 8 en 1986-1989; menos de 1 % de los homicidios en 1993 por acciones armadas. La página del ítem en repositorio.banrep.gov.co carga en navegador y declara licencia CC BY-NC-SA 4.0, publicación del 14-oct-1994.",
+      "fecha": "2026-12"
+    },
+    "cita": "Armando Montenegro y Carlos Esteban Posada (1994). Criminalidad en Colombia. Borradores de Economía n.º 4, Banco de la República. DOI 10.32468/be.4 (RePEc:bdr:borrec:004)."
+  },
+  {
+    "id": "f16-kalmanovitz-instituciones-colombianas-siglo-xx",
+    "nombre": "Las instituciones colombianas en el siglo XX",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/131.html",
+    "url_datos": "https://doi.org/10.32468/be.131",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1900,
+      "hasta": 1999,
+      "huecos": null
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "historia de las instituciones económicas y políticas"
+    ],
+    "modulos": [
+      "estado",
+      "politica",
+      "economia"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Texto de estructura: cómo cambiaron las reglas (Constitución, banca central, hacienda) a lo largo del siglo. Útil para fechar normas de 1970-1990 con su contexto. Hay otros dos Borradores de Kalmanovitz en la misma línea: «La política fiscal colombiana en un contexto histórico» (n.º 112, 1999, DOI 10.32468/be.112) y «Las instituciones, la ley y el desarrollo económico» (n.º 69, 1997).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. El resumen es «borrowed from another version of this item» en IDEAS: describe el enfoque neoinstitucional.",
+      "fecha": "2026-12"
+    },
+    "cita": "Salomón Kalmanovitz (1999). Las instituciones colombianas en el siglo XX. Borradores de Economía n.º 131, Banco de la República. DOI 10.32468/be.131 (RePEc:bdr:borrec:131)."
+  },
+  {
+    "id": "f16-kalmanovitz-lopez-agricultura-1950-2000",
+    "nombre": "La agricultura en Colombia entre 1950 y 2000",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/255.html",
+    "url_datos": "https://doi.org/10.32468/be.255",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1950,
+      "hasta": 2000,
+      "huecos": "Contenido por confirmar."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "producción agropecuaria",
+      "rendimientos",
+      "política agraria"
+    ],
+    "modulos": [
+      "economia",
+      "tierra"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es la serie de la agricultura del periodo (el agro pasa de cerca de 27 % del PIB en 1965 a 14 % en 1995 según el Banco Mundial). Los mismos autores publicaron el libro «La agricultura colombiana en el siglo XX» (Banco de la República y Fondo de Cultura Económica, 2006; ver f16-kalmanovitz-lopez-2006-libro-agricultura, pendiente). La ficha de IDEAS no deja claro el resumen de este documento (el texto que muestra parece describir el periodo de Ospina y Gómez); abrir el PDF para confirmar el contenido.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. Corrección de estado: el resumen de IDEAS es un texto prestado de otra versión (segunda república conservadora, 1946-1957), no describe 1950-2000: el contenido del Borrador 255 no está confirmado.",
+      "fecha": "2026-12"
+    },
+    "cita": "Salomón Kalmanovitz y Enrique López (2003). La agricultura en Colombia entre 1950 y 2000. Borradores de Economía n.º 255, Banco de la República. DOI 10.32468/be.255 (RePEc:bdr:borrec:255)."
+  },
+  {
+    "id": "f16-ramirez-tellez-educacion-siglo-xx",
+    "nombre": "La educación primaria y secundaria en Colombia en el siglo XX",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/379.html",
+    "url_datos": "https://doi.org/10.32468/be.379",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1900,
+      "hasta": 2000,
+      "huecos": "Periodo según el título; variables por confirmar."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "matrícula",
+      "cobertura",
+      "gasto educativo"
+    ],
+    "modulos": [
+      "sociedad",
+      "estado",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Ritmo de la expansión educativa",
+        "valor": "rápida de 1950 a mediados de los setenta; freno desde mediados de los setenta hasta comienzos de los ochenta; nueva expansión hasta finales del siglo",
+        "unidad": "cualitativo",
+        "contexto": "Cobertura primaria y secundaria; al terminar los noventa, cobertura, eficiencia y calidad seguían bajas",
+        "donde": "resumen (IDEAS)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Para la tendencia de educación del módulo `opinion` (tendencias) y el capital humano de `economia`: matrícula primaria y secundaria por décadas. En el Banco Mundial la matrícula primaria bruta de 1960-1995 sale vacía (ver f16-wdi-colombia-estructura-1960-1995), así que este estudio es la alternativa. Variables por confirmar. Verificación F16: el resumen da la tendencia cualitativa de 1950 a 2000, sin cifras.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. Resumen leído: los indicadores educativos crecieron a un ritmo nunca antes visto de 1950 a mediados de los setenta, se frenaron hasta comienzos de los ochenta y volvieron a expandirse hasta finales del siglo.",
+      "fecha": "2026-12"
+    },
+    "cita": "María Teresa Ramírez G. y Juana Patricia Téllez C. (2006). La educación primaria y secundaria en Colombia en el siglo XX. Borradores de Economía n.º 379, Banco de la República. DOI 10.32468/be.379 (RePEc:bdr:borrec:379)."
+  },
+  {
+    "id": "f16-avella-financiamiento-externo-siglo-xx",
+    "nombre": "El acceso de Colombia al financiamiento externo durante el siglo XX: una síntesis",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/387.html",
+    "url_datos": "https://doi.org/10.32468/be.387",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1900,
+      "hasta": 2000,
+      "huecos": null
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "deuda externa",
+      "acceso a mercados de capital"
+    ],
+    "modulos": [
+      "externo",
+      "fiscal"
+    ],
+    "usos": [
+      "estructura",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Síntesis histórica del acceso de Colombia al financiamiento externo en el siglo XX: contexto para el mercado de deuda del motor. El resumen es general; no se sabe qué tanto cubre 1970-1990.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. El resumen existe (fases de auge y receso en los mercados de capitales, incumplimientos y renegociaciones) y no da cifras.",
+      "fecha": "2026-12"
+    },
+    "cita": "Mauricio Avella Gómez (2006). El acceso de Colombia al financiamiento externo durante el siglo XX: una síntesis. Borradores de Economía n.º 387, Banco de la República. DOI 10.32468/be.387 (RePEc:bdr:borrec:387)."
+  },
+  {
+    "id": "f16-posada-tamayo-transicion-economia-urbana",
+    "nombre": "La transición hacia una economía urbana y el aumento del producto per cápita: el caso colombiano del siglo XX desde la perspectiva de Lucas",
+    "tipo": "estudio",
+    "productor": "Banco de la República (Colombia), serie Borradores de Economía",
+    "url": "https://ideas.repec.org/p/bdr/borrec/534.html",
+    "url_datos": "https://doi.org/10.32468/be.534",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1900,
+      "hasta": 2000,
+      "huecos": null
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "urbanización",
+      "producto per cápita"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Modelo (de Lucas) de transición a una economía urbana para el siglo XX: es la pieza que falta para dar al motor historia (L2 del diagnóstico: el agro pesaba ~25 % del PIB en 1970). El resumen describe un modelo de Lucas con crecimiento en U invertida, no el modelo agro-urbano de dos sectores: ajustar la descripción al leer el PDF.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos 200 text/html. Se leyó la ficha de IDEAS (título, autores, año, número y DOI coinciden con la cita). La ficha de IDEAS carga y el DOI redirige a repositorio.banrep.gov.co; el PDF devuelve la página de Radware a curl y, en un navegador real (probado con el Borrador 4), redirige al inicio de sesión de DSpace: el texto no se pudo abrir. Resumen leído: modelo de Lucas con tasa de crecimiento en «U invertida» para el siglo XX; el título completo agrega «desde la perspectiva de Lucas».",
+      "fecha": "2026-12"
+    },
+    "cita": "Carlos Esteban Posada y Jorge Andrés Tamayo (2008). La transición hacia una economía urbana y el aumento del producto per cápita: el caso colombiano del siglo XX desde la perspectiva de Lucas. Borradores de Economía n.º 534, Banco de la República. DOI 10.32468/be.534 (RePEc:bdr:borrec:534)."
+  },
+  {
+    "id": "f16-sanchez-chacon-conflicto-estado-descentralizacion-1974-2002",
+    "nombre": "Conflicto, Estado y descentralización: del progreso social a la disputa armada por el control local, 1974-2002",
+    "tipo": "estudio",
+    "productor": "Universidad de los Andes, Facultad de Economía, CEDE (serie Documentos CEDE)",
+    "url": "https://ideas.repec.org/p/col/000089/002184.html",
+    "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/7935/dcede2005-33.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1974,
+      "hasta": 2002,
+      "huecos": "Datos del IEPRI 1974-1982 sin enlace público (recogidos de cinco periódicos: El Tiempo, El Colombiano, El País, La Patria y Vanguardia Liberal); hay un salto de 1983 y 1984 entre las dos fuentes. Solo 91 municipios (un poco más del 8 % de los existentes) registran actividad armada en 1974-1978 (p. 4)."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "actividad armada de FARC, ELN y M-19 por municipio 1974-1982 (recopilada por el IEPRI)",
+      "ataques de guerrilla, autodefensas y delincuentes por municipio 1985-2002 (Fundación Social, DNP y Presidencia)",
+      "variables económicas, fiscales, sociales y políticas municipales"
+    ],
+    "modulos": [
+      "territorio",
+      "estado",
+      "alianzas",
+      "fiscal"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion",
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Mecanismo central",
+        "valor": "la descentralización (desde mediados de los ochenta) trasladó el conflicto a una disputa por el poder local; la actividad guerrillera temprana (1974-1982) se explica más por pobreza y desigualdad",
+        "unidad": "cualitativo (econometría municipal)",
+        "contexto": "El resumen habla de un nexo fuerte entre la intensificación de la acción armada y la mayor independencia política y la fortaleza fiscal de los gobiernos locales",
+        "donde": "resumen (IDEAS)"
+      },
+      {
+        "nombre": "Actividad armada 1974-1978, modelo tobit espacial (tasa de actividad)",
+        "valor": "NBI 1,10***; cobertura primaria -2,59***; varianza de la educación 0,70***; cobertura de alcantarillado 1,72***; eficiencia de la justicia -0,88***; impuesto per cápita 1973 0,01 (no significativo); presencia de oro 0,38*; rezago espacial 0,22***; violencia tardía 1958-1965 0,32*; constante -1,74***",
+        "unidad": "coeficientes (*** 99 %, ** 95 %, * 90 %)",
+        "contexto": "N = 942 municipios, con dummies de año; el rezago espacial 0,22 es el efecto contagio entre municipios vecinos",
+        "donde": "Cuadro 2, p. 27"
+      },
+      {
+        "nombre": "Presencia de FARC, ELN y autodefensas 1985-2002, probit espacial (algunos coeficientes)",
+        "valor": "FARC / ELN / AUC: rezago temporal 1 0,1850*** / 0,1331*** / 0,1679***; transferencias 0,0501*** / 0,0421*** / 0,0509***; participación electoral -0,1907*** / -0,0577*** / -0,1404***; eficiencia de la justicia -0,0872*** / -0,0687*** / -0,2242***; rezago espacial FARC 0,3893*** / 0,3102*** (ELN) ",
+        "unidad": "coeficientes",
+        "contexto": "N = 13.029 (FARC), 14.070 (ELN) y 5.203 (autodefensas, 1995-2002); R2 0,25; 0,35 y 0,16; el texto no dice si son efectos marginales",
+        "donde": "Cuadro 3, p. 31"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la pieza que más se acerca a lo que Edwin pide para 1970-1990: un panel municipal del conflicto armado desde 1974 con variables fiscales y políticas. Los datos del IEPRI (1974-1982) no tienen conjunto público: es el hueco principal de la cobertura municipal. Verificación F16: se leyó el texto completo (45 páginas); el mecanismo del resumen se confirma y los coeficientes de los Cuadros 2 y 3 están en parametros. Para la expansión de FARC y ELN de 1985-1992 a 1993-2002 (OLS espacial, N = 997) ver el Cuadro 4, p. 32. Ver también el Documento CEDE 2000-08 (f16-cede-farc-eln-expansion-territorial).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos HEAD 403, GET 200 text/html. El PDF de repositorio.uniandes.edu.co devuelve la página de bot (BunkerWeb, 19 KB) a curl y a WebFetch, pero un navegador real (Chromium) lo descarga (application/pdf); se leyó con pdftotext y, para las tablas, como imagen. Confirmado con el texto: fuentes (IEPRI 1974-1982; Fundación Social, DNP y Presidencia 1985-2002), 91 municipios en 1974-1978 y los Cuadros 2 y 3.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fabio Sánchez y Mario Chacón (2005). Conflicto, Estado y descentralización: del progreso social a la disputa armada por el control local, 1974-2002. Documentos CEDE n.º 2184, Universidad de los Andes (RePEc:col:000089:002184)."
+  },
+  {
+    "id": "f16-sanchez-nunez-determinantes-crimen-violento",
+    "nombre": "Determinantes del crimen violento en un país altamente violento: el caso de Colombia",
+    "tipo": "estudio",
+    "productor": "Universidad de los Andes, Facultad de Economía, CEDE (serie Documentos CEDE)",
+    "url": "https://ideas.repec.org/p/col/000089/020096.html",
+    "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/7936/dcede2001-02.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1991,
+      "hasta": 1998,
+      "huecos": "Corrección F16: las regresiones usan un panel de 5.688 observaciones municipales de 1991 a 1998 (2.844 de 1995 a 1998) y una muestra de siete ciudades (105 a 147 observaciones); la trayectoria de 1950-2000 solo es la introducción. Por tanto no aportan parámetros de 1970-1990."
+    },
+    "unidad": "municipio-anual (1991-1998) y siete ciudades principales",
+    "variables": [
+      "tasa de homicidios",
+      "variables municipales económicas, institucionales y de conflicto"
+    ],
+    "modulos": [
+      "territorio",
+      "sociedad",
+      "ilegal"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tasa nacional de homicidios, trayectoria",
+        "valor": "poco más de 15 por 100.000 a mediados de los setenta; más de 50 a mediados de los cincuenta (La Violencia); cerca de 80 en los ochenta, con descenso desde mediados de los noventa",
+        "unidad": "por 100.000 habitantes",
+        "contexto": "Resumen de la ficha",
+        "donde": "resumen (IDEAS)"
+      },
+      {
+        "nombre": "Picos de homicidios urbanos",
+        "valor": "380 en Medellín y 160 en Cali (con sus áreas metropolitanas)",
+        "unidad": "por 100.000 habitantes",
+        "contexto": "Resumen de la ficha; los microdatos del DANE dan 365 para Medellín en 1990",
+        "donde": "resumen (IDEAS)"
+      },
+      {
+        "nombre": "Persistencia de la tasa de homicidios (tasa rezagada)",
+        "valor": "0,762; 0,704; 0,693; 0,645; 0,689; 0,636 (municipios, 1991-1998 y 1995-1998); 0,779; 0,785; 0,935 (siete ciudades)",
+        "unidad": "coeficiente (significativo al 99 %)",
+        "contexto": "Cuadro 2 (MCO, SPT y MC2E) y Cuadro 1; sirve de referencia para el coeficiente de persistencia del panel de homicidios, pero es de otro periodo",
+        "donde": "Cuadros 1 y 2, p. 29"
+      },
+      {
+        "nombre": "Difusión espacial (tasa de homicidios de los vecinos)",
+        "valor": "0,175; 0,243; 0,179",
+        "unidad": "coeficiente (significativo al 99 %)",
+        "contexto": "Modelos con rezago espacial (SPT y MC2E), municipios 1991-1998 y 1995-1998",
+        "donde": "Cuadro 2, p. 29"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Estudio de los determinantes municipales de la violencia homicida; da el rango de calibración de la tasa de homicidios (15 en los setenta, 80 en los ochenta; picos de 380 en Medellín y 160 en Cali). Verificación F16: autoría confirmada en el PDF (Fabio Sánchez Torres y Jairo Núñez Méndez; Documento CEDE 2001-02, versión revisada); la econometría es de 1991-1998 y no de 1950-2000. La cifra de «15 a mediados de los setenta» es menor que la medida con los certificados de defunción de la OMS (18 a 20 en 1974-1976), por la diferencia de fuente.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos HEAD 403, GET 200 text/html. El PDF de repositorio.uniandes.edu.co devuelve la página de bot (BunkerWeb, 19 KB) a curl y a WebFetch, pero un navegador real (Chromium) lo descarga (application/pdf); se leyó con pdftotext y, para las tablas, como imagen. Confirmado con el texto: 15 a mediados de los setenta, más de 50 a mediados de los cincuenta, cerca de 80 en los ochenta, picos de 380 y 160; autores; periodo real de las regresiones (Cuadros 1 y 2).",
+      "fecha": "2026-12"
+    },
+    "cita": "Fabio Sánchez Torres y Jairo Núñez Méndez (2001). Determinantes del crimen violento en un país altamente violento: el caso de Colombia (versión revisada). Documentos CEDE n.º 2001-02 (RePEc: Documentos CEDE 20096), Universidad de los Andes (RePEc:col:000089:020096)."
+  },
+  {
+    "id": "f16-cede-farc-eln-expansion-territorial",
+    "nombre": "FARC-ELN: evolución y expansión territorial",
+    "tipo": "estudio",
+    "productor": "Universidad de los Andes, Facultad de Economía, CEDE (serie Documentos CEDE)",
+    "url": "https://ideas.repec.org/p/col/000089/020092.html",
+    "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/7881/dcede2000-08.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1964,
+      "hasta": 1998,
+      "huecos": "Tesis de pregrado de 1999-2000; las series de hombres y frentes llegan a 1998; los ejercicios econométricos (décadas de 1970 y 1990) no se revisaron en detalle."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "presencia guerrillera por municipio",
+      "variables socioeconómicas municipales"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Ejercicios econométricos",
+        "valor": "probabilidad de presencia guerrillera en el municipio en función de variables socioeconómicas, para las décadas del setenta y del noventa",
+        "unidad": "probabilidad",
+        "contexto": "Según el resumen",
+        "donde": "resumen (IDEAS)"
+      },
+      {
+        "nombre": "Número de hombres de las FARC",
+        "valor": "200 (1964); 740 (1970); 820 (1975); 980 (1980); 2.590 (1985); 4.800 (1990); 6.700 (1998)",
+        "unidad": "combatientes",
+        "contexto": "Fuente del cuadro: Observatorio de Violencia, Consejería para la Paz, Presidencia de la República",
+        "donde": "Cuadro No. 1, p. 31 del pdf"
+      },
+      {
+        "nombre": "Número de frentes rurales de las FARC",
+        "valor": "7 (1978); 11 (1980); 30 (1985); 46 (1990); 63 (1998)",
+        "unidad": "frentes",
+        "contexto": "La serie de frentes empieza en 1978; hombres por frente: 121 (1978), 86 (1985), 104 (1990); no hay serie de frentes urbanos",
+        "donde": "Cuadro No. 1"
+      },
+      {
+        "nombre": "Número de hombres del ELN",
+        "valor": "15 (1964); 150 (1970); 27 (1975); 70 (1980); 700 (1985); 2.200 (1990); 4.500 (1998)",
+        "unidad": "combatientes",
+        "contexto": "Caída de 150 a 27 entre 1970 y 1975 y crecimiento desde 1983; frentes: 3 (1978), 7 (1985), 23 (1990), 33 (1998)",
+        "donde": "Cuadro No. 1"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Trae el único cuadro cuantitativo de fuerza guerrillera por año que se halló (hombres y frentes de FARC y ELN, 1964-1998), útil para calibrar el crecimiento de los grupos armados en `territorio`, y un ejercicio municipal para los setenta (Tabla No. 1). Verificación F16: autoría confirmada en el PDF: María Alejandra Vélez, tesis de pregrado en Economía de la Universidad de los Andes (asesor Mauricio Rubio), Documento CEDE 2000-08, junio de 2000 (IDEAS la lista como «infocede»).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos HEAD 403, GET 200 text/html. El PDF de repositorio.uniandes.edu.co devuelve la página de bot (BunkerWeb, 19 KB) a curl y a WebFetch, pero un navegador real (Chromium) lo descarga (application/pdf); se leyó con pdftotext y, para las tablas, como imagen. Confirmado el resumen (ejercicios para los setenta y los noventa), la autoría y el Cuadro No. 1; la figura se leyó como imagen. La fuente del Cuadro No. 1 es secundaria (Observatorio de Violencia): tomar sus cifras como orden de magnitud.",
+      "fecha": "2026-12"
+    },
+    "cita": "María Alejandra Vélez (2000). FARC-ELN: evolución y expansión territorial. Tesis de pregrado; Documentos CEDE n.º 2000-08 (RePEc: Documentos CEDE 20092), Universidad de los Andes (RePEc:col:000089:020092)."
+  },
+  {
+    "id": "f16-rubio-conflicto-finanzas-publicas-municipales",
+    "nombre": "Conflicto y finanzas públicas municipales en Colombia",
+    "tipo": "estudio",
+    "productor": "Universidad de los Andes, Facultad de Economía, CEDE (serie Documentos CEDE)",
+    "url": "https://ideas.repec.org/p/col/000089/002182.html",
+    "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/8203/dcede2002-17.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1987,
+      "hasta": 1998,
+      "huecos": "Corrección F16: la presencia guerrillera continua es 1987-1998 (variable pg8798) y la tasa de homicidios promedio es 1990-1998; el catálogo decía 1985-2000. La econometría es simple y no aborda la simultaneidad (el propio texto lo dice)."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "presencia de actores armados por municipio",
+      "finanzas públicas municipales",
+      "votaciones",
+      "manifestaciones de la sociedad civil"
+    ],
+    "modulos": [
+      "territorio",
+      "fiscal",
+      "politica",
+      "ilegal"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Hallazgo sobre actores armados",
+        "valor": "los recursos de origen energético atraen a la guerrilla y a los paramilitares; el conflicto afecta la capacidad de cobrar tributos locales y su composición; el narcotráfico es el actor armado con más vínculos con la esfera política",
+        "unidad": "cualitativo",
+        "contexto": "Resumen de la ficha",
+        "donde": "resumen (IDEAS)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Conecta presencia armada municipal, recaudo local y votaciones: relaciona los módulos `territorio`, `fiscal` y `politica`. Verificación F16: periodo 1987-1998 confirmado en el texto; para los años 1997-1998 la fuente de presencia es el Ejército y para la guerrilla anterior las bases de Camilo Echandía.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos HEAD 403, GET 200 text/html. El PDF de repositorio.uniandes.edu.co devuelve la página de bot (BunkerWeb, 19 KB) a curl y a WebFetch, pero un navegador real (Chromium) lo descarga (application/pdf); se leyó con pdftotext y, para las tablas, como imagen. Confirmado el resumen (energía atrae guerrilla y paramilitares; narcotráfico con más vínculos con la esfera política; juventud de la población) y el periodo de los datos (1987-1998).",
+      "fecha": "2026-12"
+    },
+    "cita": "Mauricio Rubio (2002). Conflicto y finanzas públicas municipales en Colombia. Documentos CEDE n.º 2182, Universidad de los Andes (RePEc:col:000089:002182)."
+  },
+  {
+    "id": "f16-sanchez-nunez-geografia-desarrollo-municipal",
+    "nombre": "Geography and economic development: a municipal approach for Colombia",
+    "tipo": "estudio",
+    "productor": "Universidad de los Andes, Facultad de Economía, CEDE (serie Documentos CEDE)",
+    "url": "https://ideas.repec.org/p/col/000089/020090.html",
+    "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/8757/dcede2000-04.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1973,
+      "hasta": 1995,
+      "huecos": "Periodo confirmado en el texto: ingreso per cápita municipal entre 1973 y 1995."
+    },
+    "unidad": "municipio",
+    "variables": [
+      "ingreso per cápita municipal",
+      "crecimiento del ingreso y de la población",
+      "variables geográficas: suelo, clima, distancia a mercados"
+    ],
+    "modulos": [
+      "economia",
+      "territorio",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Peso de la geografía",
+        "valor": "explica entre 36 % y 47 % de la varianza del ingreso per cápita municipal y entre 35 % y 40 % de la de su crecimiento; entre 25 % y 32 % en los municipios pobres",
+        "unidad": "% de la varianza",
+        "contexto": "Resumen de la ficha; distancia a los mercados y tipo de suelo son lo que más pesa",
+        "donde": "resumen (IDEAS)"
+      },
+      {
+        "nombre": "Ingreso per cápita municipal medio en 1973",
+        "valor": "unos 16.000 pesos de 1975 en las regiones Caribe y Andina; el Pacífico, 20 % menos",
+        "unidad": "pesos de 1975",
+        "contexto": "Texto de la sección de datos; en 1995 el ingreso per cápita del Caribe fue similar al de 1973",
+        "donde": "Tabla 1 y texto (pdf)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Da el peso de la geografía en el ingreso municipal: sirve para fijar las dotaciones iniciales de cada región (distancia a mercados) cuando se pasa de 6 regiones a municipios. Verificación F16: autoría confirmada en el PDF (Fabio Sánchez Torres y Jairo Núñez Méndez, versión final del documento 2000-04); en municipios ricos la geografía explica 18 % a 25 % de la varianza del ingreso y 16 % a 17 % de la de su crecimiento; en los pobres, 24 % a 27 % de la del crecimiento.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos HEAD 403, GET 200 text/html. El PDF de repositorio.uniandes.edu.co devuelve la página de bot (BunkerWeb, 19 KB) a curl y a WebFetch, pero un navegador real (Chromium) lo descarga (application/pdf); se leyó con pdftotext y, para las tablas, como imagen. Confirmados los porcentajes del resumen (36 %-47 %, 35 %-40 %, 25 %-32 %) y el periodo 1973-1995.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fabio Sánchez Torres y Jairo Núñez Méndez (2000). Geography and economic development: a municipal approach for Colombia. Documentos CEDE n.º 2000-04 (RePEc: Documentos CEDE 20090), Universidad de los Andes (RePEc:col:000089:020090)."
+  },
+  {
+    "id": "f16-chacon-dinamica-determinantes-la-violencia",
+    "nombre": "Dinámica y determinantes de la violencia durante La Violencia en Colombia",
+    "tipo": "estudio",
+    "productor": "Universidad de los Andes, Facultad de Economía, CEDE (serie Documentos CEDE)",
+    "url": "https://ideas.repec.org/p/col/000089/002363.html",
+    "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/8857/dcede2004-16.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1946,
+      "hasta": 1963,
+      "huecos": "Datos de base sin enlace público."
+    },
+    "unidad": "municipio",
+    "variables": [
+      "intensidad de la violencia por municipio en 1946-1950 y 1958-1963",
+      "variables económicas, geográficas, espaciales y políticas previas",
+      "polarización política"
+    ],
+    "modulos": [
+      "territorio",
+      "politica",
+      "alianzas"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Muertes durante La Violencia",
+        "valor": "más de 190.000",
+        "unidad": "muertes (1946-1966)",
+        "contexto": "Resumen de la ficha",
+        "donde": "resumen (IDEAS)"
+      },
+      {
+        "nombre": "Patrón espacial",
+        "valor": "la violencia se difunde en el espacio, persiste en el tiempo y se usa como intimidación sobre todo en municipios con polarización política",
+        "unidad": "cualitativo (econometría espacial)",
+        "contexto": "Resumen de la ficha",
+        "donde": "resumen (IDEAS)"
+      },
+      {
+        "nombre": "Muestra y municipios violentos",
+        "valor": "755 municipios; 199 con violencia en 1946-1950 y 183 en 1958-1963",
+        "unidad": "municipios",
+        "contexto": "Modelos probit autorregresivos espaciales",
+        "donde": "Cuadros 1.3 y 1.5, pp. 32 y 37"
+      },
+      {
+        "nombre": "Difusión espacial (rho)",
+        "valor": "0,1646** y 0,1711*** (1946-1950); 0,442***, 0,1753*** y 0,1779*** (1958-1963)",
+        "unidad": "coeficiente probit",
+        "contexto": "Efecto contagio entre municipios violentos; la violencia temprana eleva la tardía (0,3828***, 0,3722** y 0,447***)",
+        "donde": "Cuadros 1.3 y 1.5"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es el antecedente de los estudios de violencia municipal: da una medida de La Violencia por municipio (la que usan después Fergusson y otros) y los determinantes que el motor debe reproducir para el pasado inmediato de 1970. Los datos de La Violencia por municipio de Guzmán y otros (la fuente citada por Chávez 2021) no se encontraron en línea. Verificación F16: el PDF trae también el Gráfico 1.1 (tasa de homicidios nacional 1946-2000) y la Tabla 1 del anexo (tasas de homicidios por departamentos desde 1951). Documento CEDE 2004-16.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos HEAD 403, GET 200 text/html. El PDF de repositorio.uniandes.edu.co devuelve la página de bot (BunkerWeb, 19 KB) a curl y a WebFetch, pero un navegador real (Chromium) lo descarga (application/pdf); se leyó con pdftotext y, para las tablas, como imagen. Confirmado el resumen (más de 190.000 muertes; dos periodos; difusión y persistencia) y los Cuadros 1.3 y 1.5 (leídos como imagen).",
+      "fecha": "2026-12"
+    },
+    "cita": "Mario Chacón (2004). Dinámica y determinantes de la violencia durante La Violencia en Colombia. Documentos CEDE n.º 2363, Universidad de los Andes (RePEc:col:000089:002363)."
+  },
+  {
+    "id": "f16-fergusson-ibanez-riano-la-violencia-educacion",
+    "nombre": "Conflict, educational attainment and structural transformation: La Violencia in Colombia",
+    "tipo": "estudio",
+    "productor": "Universidad de los Andes, Facultad de Economía, CEDE (serie Documentos CEDE)",
+    "url": "https://ideas.repec.org/p/col/000089/013880.html",
+    "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/8609/dcede2015-35.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1946,
+      "hasta": 1966,
+      "huecos": null
+    },
+    "unidad": "municipio-cohorte",
+    "variables": [
+      "exposición a La Violencia por municipio y cohorte",
+      "años de escolaridad",
+      "estructura sectorial del empleo"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Muestra que la exposición a La Violencia antes y durante la edad escolar reduce los años de escolaridad y desplaza a las cohortes hacia ocupaciones con menos capital humano. Efecto de largo plazo sobre la transformación estructural (L2 del diagnóstico). Coeficientes en el PDF, bloqueado.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos HEAD 403, GET 200 text/html. El PDF de repositorio.uniandes.edu.co devuelve la página de bot (BunkerWeb, 19 KB) a curl y a WebFetch, pero un navegador real (Chromium) lo descarga (application/pdf); se leyó con pdftotext y, para las tablas, como imagen. Confirmado el resumen (menos años de escolaridad por exposición antes y durante la edad escolar; efecto en la transformación estructural). No se extrajeron coeficientes.",
+      "fecha": "2026-12"
+    },
+    "cita": "Leopoldo Fergusson, Ana María Ibáñez y Juan Felipe Riaño (2015). Conflict, educational attainment and structural transformation: La Violencia in Colombia. Documentos CEDE n.º 2015-35 (RePEc: Documentos CEDE 13880), Universidad de los Andes (RePEc:col:000089:013880)."
+  },
+  {
+    "id": "f16-ricciulli-costo-fiscal-conflicto-la-violencia",
+    "nombre": "The fiscal cost of conflict: evidence from La Violencia in Colombia",
+    "tipo": "estudio",
+    "productor": "Universidad de los Andes, Facultad de Economía, CEDE (serie Documentos CEDE)",
+    "url": "https://ideas.repec.org/p/col/000089/018537.html",
+    "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/47921/dcede2020-46.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1940,
+      "hasta": 1964,
+      "huecos": "Corrección F16: el panel principal son 9 años entre 1940 y 1953 (1940, 1943, 1944 y 1948-1953) y la serie de largo plazo se extiende con 1957-1964; el catálogo decía 1946-1970. Excluye Bogotá y los territorios nacionales."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "recaudo tributario municipal",
+      "razón impuestos/ingresos totales",
+      "exposición a La Violencia"
+    ],
+    "modulos": [
+      "fiscal",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de La Violencia en el recaudo local",
+        "valor": "-10,3 % en el recaudo tributario municipal y -2,8 puntos en la razón impuestos/ingresos totales; efectos de más de una década",
+        "unidad": "%, puntos porcentuales",
+        "contexto": "Diferencias en diferencias, 738 municipios (108 afectados y 630 de control), 1940-1953. El «10,3 %» del resumen es el coeficiente -0,103 (error estándar 0,052; p < 0,05) sobre log(recaudo) con controles; sin controles es -0,092 (0,049; p < 0,10). Los -2,8 puntos son el efecto sobre la razón impuestos/ingresos totales (texto de la p. 16). Sin efecto significativo sobre ingresos no tributarios ni transferencias",
+        "donde": "Tabla 3 (p. 16 del documento; pdf p. 20) y resumen"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es un parámetro directo para el módulo `estado`: cuánta capacidad fiscal local pierde un municipio por conflicto y cuánto tarda en recuperarla. Útil para llevar la herencia de La Violencia a la capacidad inicial de 1970. Verificación F16: datos de los Informes Financieros del Contralor (1940-1953) y Estadísticas Fiscales del DANE (1957-1964); la violencia se codifica con la Revista de Criminalidad (1948-1953) y Guzmán y otros (1962).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos HEAD 403, GET 200 text/html. El PDF de repositorio.uniandes.edu.co devuelve la página de bot (BunkerWeb, 19 KB) a curl y a WebFetch, pero un navegador real (Chromium) lo descarga (application/pdf); se leyó con pdftotext y, para las tablas, como imagen. Confirmado con el texto y la Tabla 3: -0,103 (EE 0,052) con controles, N = 6.348 y 714 municipios; -0,092 sin controles; -2,8 puntos en la razón impuestos/ingresos (p. 16). Se corrigió el periodo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Diana Ricciulli (2020). The fiscal cost of conflict: evidence from La Violencia in Colombia. Documentos CEDE n.º 18537, Universidad de los Andes (RePEc:col:000089:018537)."
+  },
+  {
+    "id": "f16-gaviria-cambio-social-segunda-mitad-siglo-xx",
+    "nombre": "Cambio social en Colombia durante la segunda mitad del siglo XX",
+    "tipo": "estudio",
+    "productor": "Universidad de los Andes, Facultad de Economía, CEDE (serie Documentos CEDE)",
+    "url": "https://ideas.repec.org/p/col/000089/007714.html",
+    "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/8229/dcede2010-30.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1950,
+      "hasta": 2000,
+      "huecos": null
+    },
+    "unidad": "nacional",
+    "variables": [
+      "esperanza de vida",
+      "alfabetización",
+      "urbanización",
+      "pobreza",
+      "condición de la mujer",
+      "educación",
+      "movilidad social"
+    ],
+    "modulos": [
+      "sociedad",
+      "opinion",
+      "economia"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Describe las transformaciones sociales 1950-2000: convergencia de esperanza de vida, alfabetización y urbanización hacia el mundo en desarrollo; la educación crece muy rápido en los sesenta; mejora la condición de la mujer; y todo con un desempeño económico mediocre. Al final del siglo la violencia, la desigualdad y el desempleo estaban en niveles altos. Es la fuente narrativa de las tendencias que el módulo `opinion` debe mover.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos HEAD 403, GET 200 text/html. El PDF de repositorio.uniandes.edu.co devuelve la página de bot (BunkerWeb, 19 KB) a curl y a WebFetch, pero un navegador real (Chromium) lo descarga (application/pdf); se leyó con pdftotext y, para las tablas, como imagen. Confirmado el resumen (esperanza de vida, alfabetización, urbanización, pobreza, mujer, educación y movilidad; violencia, desigualdad y desempleo muy altos a finales de siglo). Cita en su bibliografía a Londoño (1995, TM Editores) y a Kalmanovitz y López (2007).",
+      "fecha": "2026-12"
+    },
+    "cita": "Alejandro Gaviria (2010). Cambio social en Colombia durante la segunda mitad del siglo XX. Documentos CEDE n.º 2010-30 (RePEc: Documentos CEDE 7714), Universidad de los Andes (RePEc:col:000089:007714)."
+  },
+  {
+    "id": "f16-sanchez-impuestos-reformas-tributarias-1980-2003",
+    "nombre": "Impuestos y reformas tributarias en Colombia, 1980-2003",
+    "tipo": "estudio",
+    "productor": "Universidad de los Andes, Facultad de Economía, CEDE (serie Documentos CEDE)",
+    "url": "https://ideas.repec.org/p/col/000089/002824.html",
+    "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/7927/dcede2005-11.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1980,
+      "hasta": 2003,
+      "huecos": null
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "estructura impositiva",
+      "recaudos",
+      "reformas tributarias",
+      "elasticidades de renta, IVA, aduanas y GMF (Cuadros 3.1 a 3.4)"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "estructura",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Reformas tributarias 1980-2003",
+        "valor": "ocho: 1983, 1986, 1990, 1992, 1995, 1998, 2000 y 2003",
+        "unidad": "reformas",
+        "contexto": "Según el resumen: la mayoría buscó aumentar el recaudo y sus efectos fueron transitorios, mientras el gasto fue inflexible a la baja",
+        "donde": "resumen (IDEAS)"
+      },
+      {
+        "nombre": "Elasticidad del impuesto a la renta ante el PIB nominal",
+        "valor": "promedio 1982-2003: 1,42; máximo 3,72 en 1987 (un año después de la reforma de 1986); por reforma, en el año: 1,83 (1983), 1,29 (1986), 1,18 (1992), 0,64 (1995)",
+        "unidad": "elasticidad",
+        "contexto": "Las reformas de 1986 y 1995 la subieron y las de 1983 y 1992 la bajaron",
+        "donde": "Cuadro 3.1, p. 34"
+      },
+      {
+        "nombre": "Elasticidad del IVA interno ante el PIB nominal",
+        "valor": "promedio 1981-2003: 1,31; en el año de la reforma: -1,12 (1983, la tarifa pasó de 6 % a 10 %), 0,77 (1990), 1,62 (1992), 0,86 (1995), 0,31 (1998)",
+        "unidad": "elasticidad",
+        "contexto": "Positiva todos los años salvo 1983",
+        "donde": "Cuadro 3.2, p. 35"
+      },
+      {
+        "nombre": "Elasticidad del impuesto de aduanas",
+        "valor": "sube de 0,33 en 1990 a 5,65 en 1992 y vuelve a los niveles de los ochenta en 1993",
+        "unidad": "elasticidad",
+        "contexto": "Relativamente constante en los ochenta",
+        "donde": "texto de la sección 3.1, p. 35"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Fecha las reformas tributarias de 1980-2003: de ellas, las de 1983, 1986 y 1990 caen en el periodo. Son los eventos con los que se mueven `vat`, `corpTax` y `payrollTax` del motor en una corrida histórica y el soporte de la rigidez del gasto que el diagnóstico fija en 2,3 %. Verificación F16: el texto trae las elasticidades de renta, IVA, aduanas y GMF (Cuadros 3.1 a 3.4); su autoría es de Fabio Sánchez y Silvia Espinosa (Documento CEDE 2005-11), no solo de Sánchez como en IDEAS.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html; datos HEAD 403, GET 200 text/html. El PDF de repositorio.uniandes.edu.co devuelve la página de bot (BunkerWeb, 19 KB) a curl y a WebFetch, pero un navegador real (Chromium) lo descarga (application/pdf); se leyó con pdftotext y, para las tablas, como imagen. Confirmadas las ocho reformas (1983, 1986, 1990, 1992, 1995, 1998, 2000 y 2003) y las elasticidades de los Cuadros 3.1 y 3.2; la autoría es de dos personas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fabio Sánchez y Silvia Espinosa (2005). Impuestos y reformas tributarias en Colombia, 1980-2003. Documentos CEDE n.º 2005-11 (RePEc: Documentos CEDE 2824; la ficha de IDEAS lista solo a Sánchez), Universidad de los Andes (RePEc:col:000089:002824)."
+  },
+  {
+    "id": "f16-comision-estudios-violencia-1987-informe",
+    "nombre": "Comisión de Estudios sobre la Violencia: «Colombia: violencia y democracia» (informe de 1987)",
+    "tipo": "documento",
+    "productor": "Comisión de Estudios sobre la Violencia, informe presentado al Ministerio de Gobierno",
+    "url": null,
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "libro o informe impreso; copia digital no localizada",
+    "cobertura": {
+      "desde": 1987,
+      "hasta": 1987,
+      "huecos": "Año del informe; el periodo que cubre no se verificó."
+    },
+    "unidad": "nacional-anual",
+    "variables": [],
+    "modulos": [
+      "territorio",
+      "sociedad",
+      "politica",
+      "ilegal"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es el diagnóstico de la violencia en Colombia al final del periodo (1987) que Edwin pidió. Verificación F16: la existencia y la referencia (COLCIENCIAS y Universidad Nacional; la Comisión fue convocada por la administración Barco) salen de la bibliografía del Documento CEDE 2001-02; el catálogo decía «Informe presentado al Ministerio de Gobierno», dato no verificado y retirado. No se localizó una copia digital con URL verificada.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F16 (5-dic-2026). Sin copia digital localizada. La búsqueda web de esta revisión también está agotada (200 por turno, compartida) y no se rodeó con otros buscadores. La referencia bibliográfica se confirmó en el Documento CEDE 2001-02.",
+      "fecha": "2026-12"
+    },
+    "cita": "Comisión de Estudios sobre la Violencia (1987). Colombia: violencia y democracia. Bogotá: COLCIENCIAS, Universidad Nacional de Colombia."
+  },
+  {
+    "id": "f16-archila-2003-protestas-1958-1990",
+    "nombre": "Archila (2003): Idas y venidas, vueltas y revueltas, protestas sociales en Colombia 1958-1990",
+    "tipo": "estudio",
+    "productor": "ICANH y CINEP",
+    "url": null,
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "libro o informe impreso; copia digital no localizada",
+    "cobertura": {
+      "desde": 1958,
+      "hasta": 1990,
+      "huecos": "Libro; la base de eventos que lo sustenta es la de luchas sociales del CINEP (ver f16-cinep-luchas-sociales-1975-2019)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es el estudio de referencia sobre protesta en 1958-1990 y trae series por año y por tipo de protesta. No se localizó una copia digital con URL verificada. Verificación F16: la página de la base de luchas sociales del CINEP cita este libro como Archila (2008), con el subtítulo «protestas sociales en Colombia, 1958-1999»; la fecha y el periodo de la cita quedan sin resolver.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F16 (5-dic-2026). Sin copia digital localizada. La búsqueda web de esta revisión también está agotada (200 por turno, compartida) y no se rodeó con otros buscadores. Solo se confirmó su cita en la página del CINEP (con otra fecha y periodo).",
+      "fecha": "2026-12"
+    },
+    "cita": "Archila Neira, M. (2003). Idas y venidas, vueltas y revueltas: protestas sociales en Colombia, 1958-1990. Bogotá: ICANH y CINEP."
+  },
+  {
+    "id": "f16-ocampo-1987-historia-economica-de-colombia",
+    "nombre": "Ocampo (comp., 1987): Historia económica de Colombia",
+    "tipo": "estudio",
+    "productor": "Siglo XXI Editores y Fedesarrollo",
+    "url": null,
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "libro o informe impreso; copia digital no localizada",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Libro; cobertura exacta no verificada."
+    },
+    "unidad": "nacional-anual",
+    "variables": [],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "estado",
+      "externo"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es el relato de la historia económica con los hechos de 1970-1986 que se citan en los planes de desarrollo. No se localizó una copia digital con URL verificada.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F16 (5-dic-2026). Sin copia digital localizada. La búsqueda web de esta revisión también está agotada (200 por turno, compartida) y no se rodeó con otros buscadores. No apareció en las bibliografías de los PDF leídos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ocampo, J. A. (comp.) (1987). Historia económica de Colombia. Bogotá: Siglo XXI Editores y Fedesarrollo."
+  },
+  {
+    "id": "f16-urrutia-arrubla-1970-compendio-estadisticas-historicas",
+    "nombre": "Urrutia y Arrubla (1970): Compendio de estadísticas históricas de Colombia",
+    "tipo": "serie",
+    "productor": "Universidad Nacional de Colombia",
+    "url": null,
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "libro o informe impreso; copia digital no localizada",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "La cobertura del compendio no se verificó (se publicó en 1970, así que termina antes de 1970)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "externo",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es la compilación clásica de series históricas anterior al periodo. Sirve para el estado inicial de 1970, no para 1970-1990. No se localizó una copia digital con URL verificada.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F16 (5-dic-2026). Sin copia digital localizada. La búsqueda web de esta revisión también está agotada (200 por turno, compartida) y no se rodeó con otros buscadores. No apareció en las bibliografías de los PDF leídos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Urrutia, M. y Arrubla, M. (1970). Compendio de estadísticas históricas de Colombia. Bogotá: Universidad Nacional de Colombia."
+  },
+  {
+    "id": "f16-londono-1995-distribucion-ingreso-siglo-xx",
+    "nombre": "Londoño (1995): Distribución del ingreso y desarrollo económico, Colombia en el siglo XX",
+    "tipo": "estudio",
+    "productor": "Tercer Mundo Editores, Banco de la República y Fedesarrollo",
+    "url": null,
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "libro o informe impreso; copia digital no localizada",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Libro; cobertura exacta de las series de Gini no verificada."
+    },
+    "unidad": "nacional-anual",
+    "variables": [],
+    "modulos": [
+      "economia",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es la fuente habitual de las series de desigualdad (Gini) de 1938 a 1990 de Colombia. El Banco Mundial solo da 5 observaciones del Gini entre 1980 y 1992 (ver f16-wdi-colombia-estructura-1960-1995). No se localizó una copia digital con URL verificada. Verificación F16: la bibliografía de Gaviria (2010) lo cita como Londoño, Juan Luis (1995), Distribución del ingreso y desarrollo económico, Bogotá: TM Editores.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F16 (5-dic-2026). Sin copia digital localizada. La búsqueda web de esta revisión también está agotada (200 por turno, compartida) y no se rodeó con otros buscadores. Existencia confirmada en la bibliografía del Documento CEDE 2010-30.",
+      "fecha": "2026-12"
+    },
+    "cita": "Londoño de la Cuesta, J. L. (1995). Distribución del ingreso y desarrollo económico: Colombia en el siglo XX. Bogotá: Tercer Mundo Editores, Banco de la República y Fedesarrollo."
+  },
+  {
+    "id": "f16-rubio-1999-crimen-e-impunidad",
+    "nombre": "Rubio (1999): Crimen e impunidad, precisiones sobre la violencia",
+    "tipo": "estudio",
+    "productor": "TM Editores y CEDE, Universidad de los Andes",
+    "url": null,
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "libro o informe impreso; copia digital no localizada",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Libro; series y periodo no verificados."
+    },
+    "unidad": "nacional-anual",
+    "variables": [],
+    "modulos": [
+      "territorio",
+      "estado",
+      "ilegal"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Estudia homicidio e impunidad en Colombia (justicia penal) con cifras de los ochenta y noventa. No se localizó copia digital con URL verificada; el mismo autor tiene en línea dos Documentos CEDE sobre conflicto y finanzas municipales y sobre secuestro (ver f16-rubio-conflicto-finanzas-publicas-municipales).",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F16 (5-dic-2026). Sin copia digital localizada. La búsqueda web de esta revisión también está agotada (200 por turno, compartida) y no se rodeó con otros buscadores. No apareció en la bibliografía de Rubio (2002).",
+      "fecha": "2026-12"
+    },
+    "cita": "Rubio, M. (1999). Crimen e impunidad: precisiones sobre la violencia. Bogotá: TM Editores y CEDE, Universidad de los Andes."
+  },
+  {
+    "id": "f16-greco-2002-libro-crecimiento",
+    "nombre": "GRECO (2002): El crecimiento económico colombiano en el siglo XX",
+    "tipo": "estudio",
+    "productor": "Banco de la República y Fondo de Cultura Económica",
+    "url": null,
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "libro o informe impreso; copia digital no localizada",
+    "cobertura": {
+      "desde": 1900,
+      "hasta": 2000,
+      "huecos": "Libro; el periodo se toma del título del siglo XX. El mismo grupo publicó el Borrador de Economía n.º 134 (ver f16-greco-crecimiento-economico-siglo-xx-aspectos-globales), que sí tiene ficha verificada."
+    },
+    "unidad": "nacional-anual",
+    "variables": [],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "estructura",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Versión publicada del trabajo del GRECO. No se localizó copia digital con URL verificada; el repositorio del Banco de la República está tras un desafío anti-bots.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F16 (5-dic-2026). Sin copia digital localizada. La búsqueda web de esta revisión también está agotada (200 por turno, compartida) y no se rodeó con otros buscadores. Sin referencia confirmada en los PDF leídos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Grupo de Estudios del Crecimiento Económico Colombiano, GRECO (2002). El crecimiento económico colombiano en el siglo XX. Bogotá: Banco de la República y Fondo de Cultura Económica."
+  },
+  {
+    "id": "f16-kalmanovitz-lopez-2006-libro-agricultura",
+    "nombre": "Kalmanovitz y López (2006): La agricultura colombiana en el siglo XX",
+    "tipo": "estudio",
+    "productor": "Banco de la República y Fondo de Cultura Económica",
+    "url": null,
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "libro o informe impreso; copia digital no localizada",
+    "cobertura": {
+      "desde": 1900,
+      "hasta": 2000,
+      "huecos": "Libro; periodo tomado del título."
+    },
+    "unidad": "nacional-anual",
+    "variables": [],
+    "modulos": [
+      "economia",
+      "tierra"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Series de producción, área y rendimientos agrícolas del siglo XX. Existe una ficha verificada de un Borrador de los mismos autores (ver f16-kalmanovitz-lopez-agricultura-1950-2000). No se localizó copia digital con URL verificada. Verificación F16: Gaviria (2010) cita otra obra de los mismos autores: Kalmanovitz y López (2007), «Aspectos de la agricultura colombiana en el siglo XX», en Robinson y Urrutia (eds.), Economía colombiana del siglo XX. Un análisis cuantitativo, Fondo de Cultura Económica, pp. 127-172.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F16 (5-dic-2026). Sin copia digital localizada. La búsqueda web de esta revisión también está agotada (200 por turno, compartida) y no se rodeó con otros buscadores. Existe un capítulo de 2007 de los mismos autores citado en Gaviria (2010), pero el libro de 2006 no se confirmó.",
+      "fecha": "2026-12"
+    },
+    "cita": "Kalmanovitz, S. y López Enciso, E. (2006). La agricultura colombiana en el siglo XX. Bogotá: Banco de la República y Fondo de Cultura Económica."
+  },
+  {
+    "id": "f16-guzman-et-al-2006-indice-la-violencia",
+    "nombre": "Guzmán y otros (2006): índice municipal de La Violencia (citado por Chávez, 2021)",
+    "tipo": "indice",
+    "productor": "Autores citados por Chávez (Documento CEDE 19558); la edición exacta del libro de Guzmán, Fals Borda y Umaña no se verificó",
+    "url": "https://ideas.repec.org/p/col/000089/019558.html",
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "libro o informe impreso; copia digital no localizada",
+    "cobertura": {
+      "desde": 1946,
+      "hasta": 1966,
+      "huecos": "El resumen de Chávez (2021) dice que usa «el índice de violencia construido por Guzmán y otros (2006)» para el periodo de los cincuenta a mediados de los sesenta. No se encontró el índice ni su base en línea."
+    },
+    "unidad": "municipio",
+    "variables": [],
+    "modulos": [
+      "territorio",
+      "politica"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es el indicador municipal de La Violencia que usan los estudios CEDE posteriores. Sin esta base no se puede reproducir la herencia de violencia de 1970 por municipio. La URL es la ficha de IDEAS del estudio de Chávez (leída), no la del índice. Verificación F16: el índice como base municipal no existe en línea; la fuente primaria es el libro de 1962 (Ricciulli 2020 lo cita como Guzmán y otros, 1962, y Chacón 2004 como edición de 1980). Chacón (2004) construye su propia medida municipal con la Revista de Criminalidad.",
+    "verificado": {
+      "estado": "no_encontrado",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html. La ficha de IDEAS de Chávez (200) menciona el índice pero no lo contiene. El índice municipal no se encontró en línea; se retira de la columna vertebral y de cualquier uso de calibración hasta hallar la base. La búsqueda web está agotada.",
+      "fecha": "2026-12"
+    },
+    "cita": "Guzmán Campos, G., Fals Borda, O. y Umaña Luna, E., La Violencia en Colombia (1962; Chacón 2004 cita la 9.ª ed., 2 vols., Bogotá: Valencia Editores, 1980). Citado en: Chávez Báez, M. A. (2021). The legacy of violence: building or destroying trust? Evidence from Colombia’s La Violencia. Documentos CEDE 19558, como «el índice de violencia construido por Guzmán y otros (2006)»."
+  },
+  {
+    "id": "f16-registraduria-resultados-electorales-1958-1990",
+    "nombre": "Registraduría Nacional: resultados electorales históricos (Congreso, presidencia y alcaldes desde 1988)",
+    "tipo": "portal",
+    "productor": "Registraduría Nacional del Estado Civil",
+    "url": "https://www.registraduria.gov.co/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "libro o informe impreso; copia digital no localizada",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No se supo si hay resultados municipales anteriores a 1991 en línea. El catálogo del CEDE que se leyó no trae datos electorales anteriores a 1993."
+    },
+    "unidad": "municipio-anual",
+    "variables": [],
+    "modulos": [
+      "politica",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La pista pedía votaciones desde 1958. curl recibió 403 con desafío de Cloudflare desde este equipo en la portada y en la página de resultados históricos; no se vio el contenido. Las elecciones de alcaldes empiezan en 1988 (Acto Legislativo 1 de 1986; dato general, no verificado aquí).",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página HEAD 403, GET 403 text/html. La portada devuelve 403 con un desafío de Cloudflare a curl; historico.registraduria.gov.co no resuelve (código 000). No se vio el contenido, por lo que no se sabe si hay resultados anteriores a 1991.",
+      "fecha": "2026-12"
+    },
+    "cita": "Registraduría Nacional del Estado Civil (s. f.). Resultados electorales históricos. Bogotá."
+  },
+  {
+    "id": "f16-banrep-series-estadisticas-historicas",
+    "nombre": "Banco de la República: series estadísticas (precios, tasa de cambio, monetarias, cuentas externas)",
+    "tipo": "portal",
+    "productor": "Banco de la República",
+    "url": "https://www.banrep.gov.co/es/estadisticas",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "libro o informe impreso; copia digital no localizada",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "El portal devuelve el desafío anti-bots de Radware a curl; no se pudo ver qué series empiezan antes de 1990."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es la fuente oficial del IPC, la tasa de cambio, los agregados monetarios y la balanza de pagos. Para 1970-1990 hay que bajar los archivos con navegador. Como sustituto verificado, el Banco Mundial da inflación del IPC desde 1960 (ver f16-wdi-colombia-estructura-1960-1995). Verificación F16: suameca.banrep.gov.co redirige a un inicio de sesión (Oracle IDCS); las rutas de estadísticas del portal devuelven el desafío de Radware.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F16 (5-dic-2026). HTTP (curl -sIL): página 200 text/html. El portal devuelve 200 con el desafío de Radware (validate.perfdrive.com) a curl; suameca.banrep.gov.co redirige a un inicio de sesión. No se vio el contenido.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República (s. f.). Estadísticas económicas. Bogotá."
+  }
+]

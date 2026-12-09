@@ -1,0 +1,2490 @@
+[
+  {
+    "id": "upra-indice-informalidad-municipal-2019",
+    "nombre": "Índice de informalidad de la tenencia de la tierra, municipal, diciembre de 2019",
+    "tipo": "indice",
+    "productor": "UPRA (Unidad de Planificación Rural Agropecuaria)",
+    "url": "https://www.datos.gov.co/d/nr49-4vwb",
+    "url_datos": "https://www.datos.gov.co/resource/nr49-4vwb.csv?$select=municipio,departamen,cod_depart,cod_dane_m,area_ha,informalid&$limit=2000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json|geojson",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2019,
+      "huecos": "Una sola foto (dic-2019). 1.122 filas; 21 con informalid = -1 (sin información registral o catastral); La Tebaida sin registro 1 y 2. Cambió la metodología respecto de 2014 (UPRA lo advierte). El texto del informe dice 1.121 municipios con cálculo, pero sus cuatro rangos suman 1.102 y el CSV trae 1.101 con dato (en el rango 0-25 % el CSV da 78, el informe 79)."
+    },
+    "unidad": "municipio-foto",
+    "variables": [
+      "cod_dane_m (DIVIPOLA)",
+      "municipio",
+      "departamen",
+      "cod_depart",
+      "area_ha (área del municipio, no del universo rural predial)",
+      "informalid (fracción 0-1 de predios rurales presuntamente informales; -1 = sin información)",
+      "the_geom (multipolígono)"
+    ],
+    "modulos": [
+      "tierra",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Informalidad nacional de la tenencia (predios rurales presuntamente informales)",
+        "valor": 52.7,
+        "unidad": "% de predios",
+        "contexto": "vigencia 2019; el informe dice 1.121 municipios con cálculo (sus rangos suman 1.102; el CSV tiene 1.101 con dato)",
+        "donde": "Informe UPRA 2019, sección Resultados"
+      },
+      {
+        "nombre": "Municipios por rango de informalidad",
+        "valor": "175 (75-100 %); 497 (50-75 %); 351 (25-50 %); 79 (0-25 %)",
+        "unidad": "municipios",
+        "contexto": "2019",
+        "donde": "Informe UPRA 2019, sección Resultados"
+      },
+      {
+        "nombre": "Media municipal de informalid (sin los -1)",
+        "valor": 0.547,
+        "unidad": "fracción",
+        "contexto": "cálculo propio sobre la muestra descargada: 1.101 municipios con dato, mediana 0,563, p10 0,296, p90 0,789",
+        "donde": "CSV descargado de datos.gov.co"
+      },
+      {
+        "nombre": "Correlación municipal 2014-2019",
+        "valor": 0.715,
+        "unidad": "coeficiente de Pearson",
+        "contexto": "1.093 municipios con dato en ambos cortes; la media cambió -0,006",
+        "donde": "cálculo propio con ry73-kuaz y nr49-4vwb"
+      },
+      {
+        "nombre": "Informalidad media en municipios PDET frente al resto",
+        "valor": "0,618 (167 PDET) frente a 0,535 (934 resto)",
+        "unidad": "fracción",
+        "contexto": "cálculo propio; cruce con idrk-ba8y",
+        "donde": "CSV descargados"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es un indicador PRESUNTO: cuenta predios sin matrícula, con mejoras en predio ajeno, sin interrelación catastro-registro (ICARE), con falsa tradición o anotaciones, o baldíos, y resta los ya regularizados por la ANT y la URT. Mide el estado del catastro y del registro tanto como la informalidad real. Los -1 no son ceros. area_ha es la del municipio, no sirve de ponderador rural.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv (url_datos) y GET completo de la API Socrata: 1.122 filas. Recalculado: 21 con -1 (incluida La Tebaida), media 0,5473, mediana 0,5627, p10 0,2962, p90 0,7891, 175 municipios con informalid >= 0,75, correlación 2014-2019 0,7154 sobre 1.093, PDET 0,618 (167) frente a 0,535 (934). Informe PDF 2019 leído: 52,7 %, rangos 175/497/351/79.",
+      "fecha": "2026-12"
+    },
+    "cita": "UPRA (2020). Índice de informalidad municipal, diciembre de 2019. Bogotá: UPRA, publicado en datos.gov.co (id nr49-4vwb)."
+  },
+  {
+    "id": "upra-indice-informalidad-municipal-2014",
+    "nombre": "Índice de informalidad de la tenencia de la tierra, municipal, diciembre de 2014",
+    "tipo": "indice",
+    "productor": "UPRA (Unidad de Planificación Rural Agropecuaria)",
+    "url": "https://www.datos.gov.co/d/ry73-kuaz",
+    "url_datos": "https://www.datos.gov.co/resource/ry73-kuaz.csv?$select=municipio,departamen,cod_depart,cod_dane_m,area_ha,informalid&$limit=2000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json|geojson",
+    "cobertura": {
+      "desde": 2014,
+      "hasta": 2014,
+      "huecos": "Una sola foto. 28 municipios con informalid = -1; sin Cali ni La Tola (según el informe)."
+    },
+    "unidad": "municipio-foto",
+    "variables": [
+      "cod_dane_m",
+      "municipio",
+      "departamen",
+      "cod_depart",
+      "area_ha",
+      "informalid (fracción 0-1; -1 = sin información)",
+      "the_geom"
+    ],
+    "modulos": [
+      "tierra",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Informalidad nacional de la tenencia",
+        "valor": 54.31,
+        "unidad": "% de predios",
+        "contexto": "dic-2014",
+        "donde": "Informe UPRA 2014, sección Interpretación"
+      },
+      {
+        "nombre": "Municipios por rango de informalidad (texto del informe 2014)",
+        "valor": "288 (75-100 %); 429 (50-75 %); 334 (25-50 %); 68 (0-25 %)",
+        "unidad": "municipios",
+        "contexto": "1.122 municipios con cálculo según el texto; OJO: no concuerda con la tabla municipal del propio informe ni con el CSV de datos.gov.co, que dan 210 municipios >= 75 % (no 288). Para calibrar, usar el CSV",
+        "donde": "Informe UPRA 2014, sección Interpretación"
+      },
+      {
+        "nombre": "Media municipal de informalid (sin los -1)",
+        "valor": 0.554,
+        "unidad": "fracción",
+        "contexto": "cálculo propio; 1.094 municipios con dato, mediana 0,563",
+        "donde": "CSV descargado"
+      },
+      {
+        "nombre": "Municipios por rango de informalidad (recalculado sobre el CSV)",
+        "valor": "210 (75-100 %); 448 (50-75 %); 348 (25-50 %); 88 (0-25 %)",
+        "unidad": "municipios",
+        "contexto": "cálculo propio de verif-F06 sobre 1.094 municipios con dato; los 28 con -1 quedan fuera",
+        "donde": "CSV descargado de datos.gov.co (ry73-kuaz)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Metodología distinta de la de 2019 (no incluía el descuento por regularización de la ANT ni la URT). Para comparar 2014 con 2019 hay que tratar el cambio de método como parte de la diferencia. Verificación: el texto del informe (288 municipios en 75-100 %) contradice su propia tabla y el CSV (210); la comparación 2014-2019 de municipios por encima de 75 % es 210 -> 175, no 288 -> 175.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv y GET completo de la API Socrata: 1.122 filas. Recalculado: 28 con -1, media 0,5536, mediana 0,5627. ALERTA: el CSV da 210 municipios con informalid >= 0,75 (rangos 210/448/348/88 sobre 1.094), no los 288/429/334/68 del texto del informe; la tabla municipal del propio informe (PDF) coincide con el CSV (1.011 de 1.075 municipios idénticos al redondear; el resto son desalineaciones de la extracción de texto).",
+      "fecha": "2026-12"
+    },
+    "cita": "UPRA (2016). Índice de informalidad municipal, diciembre de 2014. Bogotá: UPRA, publicado en datos.gov.co (id ry73-kuaz)."
+  },
+  {
+    "id": "upra-indice-informalidad-departamental-2019",
+    "nombre": "Índice de informalidad de la tenencia de la tierra, departamental, diciembre de 2019",
+    "tipo": "indice",
+    "productor": "UPRA",
+    "url": "https://www.datos.gov.co/d/hc6u-q778",
+    "url_datos": "https://www.datos.gov.co/resource/hc6u-q778.csv?$select=cod_depart,departamen,area_ha,informalid&$limit=100",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json|geojson",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2019,
+      "huecos": "32 filas (departamentos)."
+    },
+    "unidad": "departamento-foto",
+    "variables": [
+      "cod_depart",
+      "departamen",
+      "area_ha",
+      "informalid"
+    ],
+    "modulos": [
+      "tierra"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es la agregación del índice municipal; el informe PDF trae además el número de predios presuntamente informales por departamento (Cuadro 3), que es el ponderador útil.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv y GET completo de la API Socrata: 32 filas. Valores cotejados con el Cuadro del informe UPRA 2019 (Boyacá, Cundinamarca, Nariño, Antioquia, Cauca coinciden).",
+      "fecha": "2026-12"
+    },
+    "cita": "UPRA (2020). Índice de informalidad departamental, diciembre de 2019. datos.gov.co (id hc6u-q778)."
+  },
+  {
+    "id": "upra-indice-informalidad-departamental-2014",
+    "nombre": "Índice de informalidad de la tenencia de la tierra, departamental, diciembre de 2014",
+    "tipo": "indice",
+    "productor": "UPRA",
+    "url": "https://www.datos.gov.co/d/2ask-qaam",
+    "url_datos": "https://www.datos.gov.co/resource/2ask-qaam.csv?$select=cod_depart,departamen,area_ha,informalid&$limit=100",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json|geojson",
+    "cobertura": {
+      "desde": 2014,
+      "hasta": 2014,
+      "huecos": "32 filas."
+    },
+    "unidad": "departamento-foto",
+    "variables": [
+      "cod_depart",
+      "departamen",
+      "area_ha",
+      "informalid"
+    ],
+    "modulos": [
+      "tierra"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Véase la nota de metodología de la versión municipal de 2014.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv y GET completo de la API Socrata: 32 filas. Valores cotejados con el Cuadro del informe UPRA 2014 (Boyacá, Cundinamarca, Nariño, Antioquia, Cauca coinciden).",
+      "fecha": "2026-12"
+    },
+    "cita": "UPRA (2016). Índice de informalidad departamental, diciembre de 2014. datos.gov.co (id 2ask-qaam)."
+  },
+  {
+    "id": "upra-informe-informalidad-2014",
+    "nombre": "Índice de informalidad (informe 2014, con tabla municipal en PDF)",
+    "tipo": "documento",
+    "productor": "UPRA",
+    "url": "https://upra.gov.co/sites/default/files/publicaciones/documentos//Indice_informalidad.pdf",
+    "url_datos": "https://upra.gov.co/sites/default/files/publicaciones/documentos//Indice_informalidad.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2014,
+      "hasta": 2014,
+      "huecos": null
+    },
+    "unidad": "municipio-foto",
+    "variables": [
+      "% de informalidad municipal",
+      "predios presuntamente informales por departamento",
+      "criterios del índice",
+      "fuentes (IGAC 2014, ICARE, SNR falsas tradiciones)"
+    ],
+    "modulos": [
+      "tierra",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Informalidad nacional",
+        "valor": 54.31,
+        "unidad": "% de predios",
+        "contexto": "2014",
+        "donde": "sección Interpretación"
+      },
+      {
+        "nombre": "Departamentos con mayor número de predios presuntamente informales",
+        "valor": "Boyacá 324.503 (16,2 %), Cundinamarca 264.515 (13,2 %), Nariño 196.641 (9,8 %), Antioquia 188.006 (9,4 %), Cauca 150.340 (7,5 %)",
+        "unidad": "predios",
+        "contexto": "2014; los cinco primeros",
+        "donde": "Cuadro 2 (verificado contra el original; la extracción de texto desordena las columnas)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Documenta la definición operativa del indicador: es la regla que el modelo debería copiar para generar su propio indicador de informalidad. Verificación: los rangos del texto (288 municipios en 75-100 %) no coinciden con la tabla municipal del mismo informe (≈ 210).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 application/pdf; PDF de 12,5 MB descargado y leído con pdftotext: 54,31 % y 288/429/334/68 (sección Interpretación, p. 10), nota al pie sin Cali ni La Tola, Cuadro 2 con los cinco primeros departamentos (324.503; 264.515; 196.641; 188.006; 150.340), ISBN 978-958-5552-73-9. El texto de rangos no concuerda con su tabla municipal (véase la entrada del CSV 2014).",
+      "fecha": "2026-12"
+    },
+    "cita": "UPRA (2016). Índice de informalidad. Bogotá: UPRA. ISBN 978-958-5552-73-9."
+  },
+  {
+    "id": "upra-informe-informalidad-2019",
+    "nombre": "Informalidad de la tenencia de la tierra en Colombia 2019 (informe)",
+    "tipo": "documento",
+    "productor": "UPRA",
+    "url": "https://upra.gov.co/sites/default/files/publicaciones/documentos/Informalidad_ten_tierra_Colombia_2019.pdf",
+    "url_datos": "https://upra.gov.co/sites/default/files/publicaciones/documentos/Informalidad_ten_tierra_Colombia_2019.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2019,
+      "huecos": null
+    },
+    "unidad": "municipio-foto",
+    "variables": [
+      "% de informalidad por municipio y departamento",
+      "predios presuntamente informales",
+      "cruces SIR-SNR 2020 y bases de baldíos y asuntos étnicos"
+    ],
+    "modulos": [
+      "tierra",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Informalidad nacional",
+        "valor": 52.7,
+        "unidad": "% de predios",
+        "contexto": "vigencia 2019",
+        "donde": "sección Resultados"
+      },
+      {
+        "nombre": "Concentración de predios informales",
+        "valor": "≈ 78 % (77,86 %) de los predios presuntamente informales del país en 10 departamentos",
+        "unidad": "% de predios informales",
+        "contexto": "2019",
+        "donde": "párrafo siguiente al Cuadro 4 (Principales departamentos en la informalidad nacional)"
+      },
+      {
+        "nombre": "Departamentos con mayor número de predios informales",
+        "valor": "Boyacá, Antioquia, Cundinamarca y Nariño",
+        "unidad": "orden",
+        "contexto": "2019",
+        "donde": "sección Resultados"
+      }
+    ],
+    "calidad": "media",
+    "notas": "El índice 2020 (indicador de informalidad vigencia 2020, municipal, departamental y predial) existe según la UPRA, pero no se localizó una URL verificable de descarga. Verificación: los cuatro rangos municipales del texto suman 1.102, no los 1.121 que dice la misma frase.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 application/pdf; PDF de 14,6 MB descargado y leído con pdftotext: 52,7 %, 1.121 municipios, rangos 175/497/351/79 (sección Resultados), 20 municipios sin información más La Tebaida, Cuadro 3 departamental, Cuadro 4 (10 departamentos = 77,86 %), orden Boyacá, Antioquia, Cundinamarca, Nariño.",
+      "fecha": "2026-12"
+    },
+    "cita": "UPRA (2020). Informalidad de la tenencia de la tierra en Colombia 2019. Bogotá: UPRA."
+  },
+  {
+    "id": "igac-fragmentacion-distribucion-propiedad-rural-2024",
+    "nombre": "Fragmentación y distribución de la propiedad rural en Colombia (primera edición, 2024), con anexos municipales",
+    "tipo": "estudio",
+    "productor": "IGAC, Dirección de Investigación y Prospectiva",
+    "url": "https://www.igac.gov.co/el-igac/areas-estrategicas/direccion-de-investigacion-y-prospectiva",
+    "url_datos": "https://www.igac.gov.co/sites/default/files/2024-07/FDPRC_IMP_VF3%201.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf|xlsx",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2023,
+      "huecos": "Foto catastral: vigencia jul-2023 para 834 municipios del IGAC y 124 de Antioquia; vigencia 2019 para los otros 164 municipios (gestores catastrales). Los anexos xlsx (fragmentación y Gini por municipio) están en enlaces de SharePoint del autor que HOY ESTÁN REVOCADOS («Este vínculo se ha quitado», probado el 5-dic-2026); en el PDF los anexos 5 y 6 repiten el mismo enlace. El municipal solo se ve en los visores ArcGIS (experience.arcgis.com, 2024 y 2025), sin descarga comprobada."
+    },
+    "unidad": "nacional|departamento|municipio (foto catastral)",
+    "variables": [
+      "Gini de propietarios (3 universos)",
+      "disparidad superior",
+      "percentiles 1, 5 y 10 % de propietarios",
+      "fragmentación predial por rangos de tamaño",
+      "género de la propiedad",
+      "conflicto de uso del suelo"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Gini de propietarios, predios rurales privados de particulares",
+        "valor": 0.89,
+        "unidad": "índice 0-1",
+        "contexto": "foto catastral 2023",
+        "donde": "Tabla 32 (pp. 120-121)"
+      },
+      {
+        "nombre": "Predios por propietario y área media por propietario",
+        "valor": "1,03 predios; 14,08 ha",
+        "unidad": "promedio nacional",
+        "contexto": "universo 1 (predios rurales privados de particulares)",
+        "donde": "pp. 120-121"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Catastro no es registro: no ve la informalidad ni la posesión sin título; los gestores catastrales descentralizados (Antioquia, Bogotá, Cali, Medellín, Barranquilla) llegan con otra vigencia. La Tabla 33 da el área acumulada por percentil de propietarios (la extracción de texto pierde la etiqueta de la primera fila: leer en el PDF). Los anexos por municipio permitirían un Gini inicial para ~1.100 municipios. Verificación: la segunda edición completa (2025) está en un SharePoint que exige inicio de sesión de Microsoft (no hay descarga anónima).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 application/pdf; PDF de 11,1 MB descargado y leído: Tabla 32 (Gini 0,89, p. 120), 1,03 predios y 14,08 ha por propietario (p. 120), vigencias 834/124/164 municipios, ISBN 978-958-5494-58-9. Los 7 anexos xlsx figuran como enlaces de SharePoint; los 4 probados con curl (anexos 3, 4, 5/6 y 7) devuelven 200 text/html con el mensaje «Este vínculo se ha quitado»: acceso revocado.",
+      "fecha": "2026-12"
+    },
+    "cita": "IGAC (2024). Fragmentación y distribución de la propiedad rural en Colombia. Bogotá: IGAC. ISBN 978-958-5494-58-9."
+  },
+  {
+    "id": "igac-concentracion-fragmentacion-2025-resumen",
+    "nombre": "Indicadores de distribución de la tenencia de la tierra: curva de Lorenz y Gini (segunda edición 2025, resumen de 20 láminas)",
+    "tipo": "documento",
+    "productor": "IGAC",
+    "url": "https://www.igac.gov.co/noticias/radiografia-actualizada-de-la-tierra-en-colombia-el-igac-lanza-en-icarrd20-la-segunda-edicion-de-su-estudio-sobre-propiedad-rural",
+    "url_datos": "https://www.igac.gov.co/sites/default/files/2026-04/12_Concentraci%C3%B3n%20y%20fragmentaci%C3%B3n.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2023,
+      "hasta": 2025,
+      "huecos": "Solo resultados nacionales y departamentales en el PDF; el visor ArcGIS trae el municipal."
+    },
+    "unidad": "nacional|departamento",
+    "variables": [
+      "Gini por universo",
+      "disparidad superior",
+      "estructura por tamaño en frontera agrícola",
+      "uso del suelo: sub y sobreutilización"
+    ],
+    "modulos": [
+      "tierra"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Gini, predios privados rurales",
+        "valor": 0.89,
+        "unidad": "índice",
+        "contexto": "disparidad superior 8,3",
+        "donde": "lámina «Concentración de la propiedad del suelo rural»"
+      },
+      {
+        "nombre": "Gini, predios privados en frontera agrícola",
+        "valor": 0.87,
+        "unidad": "índice",
+        "contexto": "disparidad superior 8,1",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Gini, predios privados en frontera agrícola con destino agropecuario",
+        "valor": 0.86,
+        "unidad": "índice",
+        "contexto": "disparidad superior 8,0",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Microfundio: participación en predios y en área",
+        "valor": "62,2 % de los predios; 4,2 % del área",
+        "unidad": "%",
+        "contexto": "predios privados en frontera agrícola",
+        "donde": "lámina «Resultados a nivel nacional»"
+      },
+      {
+        "nombre": "Latifundio: participación en predios y en área",
+        "valor": "≈ 1 % de los predios; ≈ 39 % del área (14,14 M ha)",
+        "unidad": "%",
+        "contexto": "ídem",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Mediana propiedad: participación",
+        "valor": "10,2 % de los predios; 40,9 % del área (14,82 M ha)",
+        "unidad": "%",
+        "contexto": "ídem",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Conflicto de uso del suelo agropecuario",
+        "valor": "subutilización 39,2 %; adecuado 28,6 %; sobreutilización 27,1 % de 42,74 M ha",
+        "unidad": "% del área",
+        "contexto": "frontera agrícola; fuente IGAC (2012) e IDEAM (2020)",
+        "donde": "lámina «Conflictos de uso del suelo»"
+      },
+      {
+        "nombre": "Gini en áreas subutilizadas frente a sobreutilizadas",
+        "valor": "0,89 frente a 0,80",
+        "unidad": "índice",
+        "contexto": "nacional",
+        "donde": "lámina «Coeficiente de Gini departamental en predios privados en conflicto»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es una presentación, no el libro; las cifras se leen de láminas. Es la mejor fuente para anclar el Gini de propietarios actual (0,86-0,89 según el universo).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/html (noticia, feb-2026) y 200 application/pdf; PDF de 3,7 MB leído: Gini 0,89/0,87/0,86 y disparidad 8,3/8,1/8,0; microfundio 62,2 % y 4,2 %; latifundio 14.142.116 ha (39,0 %); mediana propiedad 14.815.568 ha (40,9 %); conflicto de uso 39,2/28,6/27,1 % de 42.740.081 ha; Gini 0,89 frente a 0,80. Los dos visores ArcGIS de la lámina final responden 200.",
+      "fecha": "2026-12"
+    },
+    "cita": "IGAC (2025). Fragmentación y distribución de la propiedad rural en Colombia, segunda edición (resumen). Bogotá: IGAC."
+  },
+  {
+    "id": "upra-distribucion-propiedad-rural-2018",
+    "nombre": "Análisis de la distribución de la propiedad rural en Colombia, resultados 2018 (serie 2015-2018)",
+    "tipo": "documento",
+    "productor": "UPRA",
+    "url": "https://upra.gov.co/sites/default/files/publicaciones/documentos/Distribucion_2018.pdf",
+    "url_datos": "https://upra.gov.co/sites/default/files/publicaciones/documentos/Distribucion_2018.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2018,
+      "huecos": "El PDF pesa ~80 MB (171 págs.): se leyó el texto y no se guardó el archivo en la carpeta de muestras. Hay ediciones hermanas para 2015, 2016, 2017 y 2019 en la misma carpeta, y los resultados de 2020 en otra ruta (no verificada)."
+    },
+    "unidad": "nacional|departamento|municipio",
+    "variables": [
+      "Gini de la propiedad",
+      "Theil",
+      "disparidad inferior y superior",
+      "tamaño predial por UAF",
+      "índice sintético de distribución",
+      "predios rurales privados con destino agropecuario en frontera agrícola"
+    ],
+    "modulos": [
+      "tierra"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Gini de la propiedad rural nacional, 2015",
+        "valor": 0.861,
+        "unidad": "índice",
+        "contexto": "predios rurales privados con destino agropecuario en frontera agrícola",
+        "donde": "Cuadro 4-6 (p. 95)"
+      },
+      {
+        "nombre": "Gini de la propiedad rural nacional, 2016",
+        "valor": 0.861,
+        "unidad": "índice",
+        "contexto": "ídem",
+        "donde": "Cuadro 4-6 (p. 95)"
+      },
+      {
+        "nombre": "Gini de la propiedad rural nacional, 2017",
+        "valor": 0.869,
+        "unidad": "índice",
+        "contexto": "ídem",
+        "donde": "Cuadro 4-6 (p. 95)"
+      },
+      {
+        "nombre": "Gini de la propiedad rural nacional, 2018",
+        "valor": 0.868,
+        "unidad": "índice",
+        "contexto": "ídem",
+        "donde": "Cuadro 4-6 (p. 95) y apartado 4.2"
+      },
+      {
+        "nombre": "Theil nacional 2015-2018",
+        "valor": "0,1544 a 0,1615",
+        "unidad": "índice",
+        "contexto": "dispersión media según UPRA",
+        "donde": "texto bajo el Cuadro 4-6 (p. 95); la serie de Theil es 0,1551; 0,1544; 0,1615; 0,161"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Catastro IGAC y catastros descentralizados de Bogotá, Medellín, Antioquia, Cali y Barranquilla. Valores 2015-2018 casi planos: la serie sirve para anclar un nivel, no una dinámica. Verificación: la edición 2019 revisó el Gini de 2018 de 0,868 a 0,863 (Tabla 40 de esa edición); el Cuadro de esta edición se rotula 4-6, no 46.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 application/pdf (80,5 MB, 171 págs.); descargado a memoria (sin guardarlo, por el tope de 50 MB) y extraído el texto: Cuadro 4-6 (p. 95) trae Gini 0,861; 0,861; 0,869; 0,868 y Theil 0,1551; 0,1544; 0,1615; 0,161 para 2015-2018; apartado 4.2 confirma 0,868.",
+      "fecha": "2026-12"
+    },
+    "cita": "UPRA (2019). Análisis de la distribución de la propiedad rural en Colombia, resultados 2018. Bogotá: UPRA."
+  },
+  {
+    "id": "upra-distribucion-propiedad-rural-2019",
+    "nombre": "Análisis de la distribución de la propiedad rural en Colombia, resultados 2019",
+    "tipo": "documento",
+    "productor": "UPRA",
+    "url": "https://upra.gov.co/sites/default/files/publicaciones/documentos/distribucion_propiedad_rural_Colombia_2019.pdf",
+    "url_datos": "https://upra.gov.co/sites/default/files/publicaciones/documentos/distribucion_propiedad_rural_Colombia_2019.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2019,
+      "huecos": "La Tabla 40 da 2016-2019 a escala nacional; las tablas departamentales y municipales están en el mismo PDF (72 MB). Descarga completa por encima del tope de 50 MB: no se guardó."
+    },
+    "unidad": "nacional|departamento|municipio",
+    "variables": [
+      "Gini de la propiedad",
+      "Theil",
+      "disparidad",
+      "mercado formal de tierras"
+    ],
+    "modulos": [
+      "tierra"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Gini de la propiedad rural nacional, 2016",
+        "valor": 0.861,
+        "unidad": "índice",
+        "contexto": "predios rurales privados con destino agropecuario en frontera agrícola",
+        "donde": "Tabla 40 (p. 122)"
+      },
+      {
+        "nombre": "Gini de la propiedad rural nacional, 2017",
+        "valor": 0.869,
+        "unidad": "índice",
+        "contexto": "ídem",
+        "donde": "Tabla 40 (p. 122)"
+      },
+      {
+        "nombre": "Gini de la propiedad rural nacional, 2018 (revisado)",
+        "valor": 0.863,
+        "unidad": "índice",
+        "contexto": "ídem; la edición 2018 daba 0,868",
+        "donde": "Tabla 40 (p. 122)"
+      },
+      {
+        "nombre": "Gini de la propiedad rural nacional, 2019",
+        "valor": 0.864,
+        "unidad": "índice",
+        "contexto": "ídem",
+        "donde": "Tabla 40 (p. 122)"
+      },
+      {
+        "nombre": "Theil y disparidad superior nacionales, 2019",
+        "valor": "Theil 0,159; disparidad superior 8,014",
+        "unidad": "índice",
+        "contexto": "ídem",
+        "donde": "Tabla 40 (p. 122)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Edición posterior a la de 2018; encadena la serie hasta 2019 y revisa el Gini de 2018 (0,868 -> 0,863). Los valores 2016-2019 son casi planos (0,861 a 0,869): sirven para anclar el nivel, no una dinámica.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 application/pdf (72,4 MB, 223 págs.); descargado a memoria (sin guardarlo, por el tope de 50 MB) y leído el texto: Tabla 40 (p. 122) con Gini 0,861 (2016), 0,869 (2017), 0,863 (2018), 0,864 (2019), Theil 0,159 y disparidad superior 8,014 en 2019. Antes figuraba solo_pagina.",
+      "fecha": "2026-12"
+    },
+    "cita": "UPRA (2020). Análisis de la distribución de la propiedad rural en Colombia, resultados 2019. Bogotá: UPRA."
+  },
+  {
+    "id": "pachon-2021-distribucion-propiedad-rural-siglo-xxi",
+    "nombre": "Distribución de la propiedad rural en Colombia en el siglo XXI (Gini de tierras 1970-2019)",
+    "tipo": "estudio",
+    "productor": "Fabio A. Pachón Ariza, Universidad Nacional de Colombia; Revista de Economia e Sociologia Rural",
+    "url": "https://doi.org/10.1590/1806-9479.2021.242402",
+    "url_datos": "https://ageconsearch.umn.edu/record/341017/files/Fabio%20Alberto%20Pach%C3%B3n%20Ariza.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1970,
+      "hasta": 2019,
+      "huecos": "Serie con huecos: 1970, 1985 y 1994 (CEPAL), 2000-2011 anual (IGAC 2012) y 2004, 2010, 2013, 2014, 2018, 2019 (cálculo del autor sin Antioquia)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "Gini de tierras",
+      "comparación con 16 países de América Latina"
+    ],
+    "modulos": [
+      "tierra",
+      "parametros"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Gini de tierras de Colombia, 1970",
+        "valor": 0.86,
+        "unidad": "índice",
+        "contexto": "CEPAL (2004), reproducido por el autor",
+        "donde": "Tabla 1"
+      },
+      {
+        "nombre": "Gini de tierras de Colombia, 1985",
+        "valor": 0.79,
+        "unidad": "índice",
+        "contexto": "ídem",
+        "donde": "Tabla 1"
+      },
+      {
+        "nombre": "Gini de tierras de Colombia, 1994",
+        "valor": 0.79,
+        "unidad": "índice",
+        "contexto": "ídem",
+        "donde": "Tabla 1"
+      },
+      {
+        "nombre": "Gini de tierras de Colombia, 2000 a 2011",
+        "valor": "0,854; 0,856; 0,855; 0,855; 0,856; 0,855; 0,855; 0,856; 0,860; 0,859; 0,863; 0,874",
+        "unidad": "índice",
+        "contexto": "una cifra por año desde 2000; Atlas de IGAC (2012)",
+        "donde": "Tabla 5"
+      },
+      {
+        "nombre": "Gini de tierras, cálculo del autor sin Antioquia",
+        "valor": "2004 0,898; 2010 0,892; 2013 0,899; 2014 0,896; 2018 0,895; 2019 0,8955",
+        "unidad": "índice",
+        "contexto": "con datos del IGAC; difiere de la serie del Atlas por el universo",
+        "donde": "Tabla 4"
+      }
+    ],
+    "calidad": "media",
+    "notas": "El salto de 0,79 (1985-1994) a 0,85 (2000) mezcla bases distintas (censos y estimaciones frente a catastro) y no debe leerse como una dinámica real. Hay que modelar el nivel, no el salto.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 application/pdf (0,9 MB, 18 págs.) descargado y leído; Tabla 1 (Colombia 0,86; 0,79; 0,79) comprobada sobre la imagen de la página 3; Tabla 4 (2004 0,89809 ... 2019 0,8955) y Tabla 5 (2000-2011) coinciden con el catálogo; DOI confirmado en Crossref (autor, revista, vol. 60 n.º 4).",
+      "fecha": "2026-12"
+    },
+    "cita": "Pachón Ariza, F. A. (2021). Distribución de la propiedad rural en Colombia en el siglo XXI. Revista de Economia e Sociologia Rural, 60(4), e242402. https://doi.org/10.1590/1806-9479.2021.242402"
+  },
+  {
+    "id": "ibanez-munoz-2011-persistencia-concentracion-tierra",
+    "nombre": "La persistencia de la concentración de la tierra en Colombia: ¿qué pasó entre 2000 y 2010? (Nota de Política 9)",
+    "tipo": "estudio",
+    "productor": "Ana María Ibáñez y Juan Carlos Muñoz, CEDE-Universidad de los Andes (con datos del IGAC)",
+    "url": "https://gobierno.uniandes.edu.co/wp-content/uploads/NP-09.pdf",
+    "url_datos": "https://gobierno.uniandes.edu.co/wp-content/uploads/NP-09.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2010,
+      "huecos": "Los datos municipales de base no son públicos en esta nota; ver el Panel Municipal del CEDE."
+    },
+    "unidad": "nacional-anual|municipio",
+    "variables": [
+      "Gini de tierras y Gini de propietarios",
+      "rangos de tamaño",
+      "distribución del Gini municipal 2010",
+      "cambios 2000-2010"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "parametros"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Gini de tierras 2000 y 2010",
+        "valor": "0,85 a 0,86",
+        "unidad": "índice",
+        "contexto": "sin controlar por calidad de la tierra",
+        "donde": "Gráfica 1"
+      },
+      {
+        "nombre": "Gini de propietarios 2000 y 2010",
+        "valor": "0,877 en 2000; 0,891 en 2010",
+        "unidad": "índice",
+        "contexto": "suma de los predios de cada propietario",
+        "donde": "apartado 2"
+      },
+      {
+        "nombre": "Gini municipal 2010",
+        "valor": "media 0,69; el 50 % de los municipios supera 0,732; mínimo 0,40 (Valparaíso, Caquetá); máximo 0,923",
+        "unidad": "índice",
+        "contexto": "distribución entre municipios",
+        "donde": "Gráfica 2"
+      },
+      {
+        "nombre": "Municipios donde subió la concentración 2000-2010",
+        "valor": "54,3 % subió; 45,2 % bajó",
+        "unidad": "% de municipios",
+        "contexto": "",
+        "donde": "apartado 2"
+      },
+      {
+        "nombre": "Tierra en poder de los propietarios más grandes",
+        "valor": "75,7 % de la tierra en 13,6 % de los propietarios (2000); 77,6 % y 13,7 % (2010)",
+        "unidad": "%",
+        "contexto": "",
+        "donde": "apartado 2"
+      },
+      {
+        "nombre": "Reforma de la Ley 160 de 1994",
+        "valor": "meta 1.000.000 ha; entregadas 598.332 ha; la mitad de los predios en 40 municipios",
+        "unidad": "ha",
+        "contexto": "periodo no precisado en la nota (la comparación del texto usa 1993-2002)",
+        "donde": "apartado 1"
+      },
+      {
+        "nombre": "INCODER 2002-2007: de qué tierra asignó",
+        "valor": "53,4 % baldíos a colonos; 37,9 % baldíos a comunidades afro; 5,6 % reforma agraria",
+        "unidad": "% de la tierra asignada",
+        "contexto": "",
+        "donde": "apartado 1"
+      },
+      {
+        "nombre": "Desplazamiento y tierra",
+        "valor": "3,6 millones de campesinos expulsados; 55,4 % de los desplazados tenía tierra (13,2 ha en promedio); 31,2 % de ellos con título formal; ≈ 2 M ha abandonadas o usurpadas",
+        "unidad": "personas, %, ha",
+        "contexto": "estimación de los autores",
+        "donde": "apartado 1"
+      },
+      {
+        "nombre": "Costo de la tierra sin explotar",
+        "valor": "el lucro cesante por la tierra que permanece sin explotar reduce anualmente el crecimiento del PIB agrícola en un 4,3 % (texto del apartado 1)",
+        "unidad": "% anual",
+        "contexto": "estimación de los autores; el método no está en la nota",
+        "donde": "apartado 1"
+      },
+      {
+        "nombre": "Rangos de tamaño de predio, 2000 y 2010",
+        "valor": "> 2.000 ha: 15,38 % a 11,99 % del área; 20-50 ha: 12,46 % a 14,68 %; < 1 ha: 0,49 % a 0,98 %",
+        "unidad": "% del área",
+        "contexto": "Cuadro 1",
+        "donde": "apartado 2, Cuadro 1"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Documenta el mecanismo que importa para el modelo: la concentración sube por compra de nuevos predios por pocos propietarios (la brecha entre Gini de predios y de propietarios se abre desde 2005) y se asocia con presencia de grupos armados. El texto lo plantea como correlación.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 application/pdf (1,4 MB) descargado y leído completo; verificados con el texto: Gini 0,85-0,86 y de propietarios 0,877/0,891, Gini municipal 0,69/0,732/0,4/0,923, 54,3 %/45,2 %, 75,7 %/13,6 % y 77,6 %/13,7 %, Ley 160 (1.000.000 y 598.332 ha), INCODER 53,4/37,9/5,6 %, desplazamiento (3,6 M, 55,4 %, 13,2 ha, 31,2 %, ≈ 2 M ha), 4,3 % del PIB agrícola y Cuadro 1. Dos precisiones de contexto corregidas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ibáñez, A. M. y Muñoz, J. C. (2011). La persistencia de la concentración de la tierra en Colombia: ¿qué pasó entre 2000 y 2010? Notas de Política 9, Universidad de los Andes, agosto de 2011. ISSN 2027-7199."
+  },
+  {
+    "id": "offstein-2005-gini-tierra-municipal-cede",
+    "nombre": "National, Departmental and Municipal Rural Agricultural Land Distribution in Colombia: Analyzing the Web of Inequality, Poverty and Violence (Documento CEDE 3267)",
+    "tipo": "estudio",
+    "productor": "Norman Offstein, CEDE-Universidad de los Andes (datos del IGAC)",
+    "url": "https://econpapers.repec.org/paper/col000089/003267.htm",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Documento de junio de 2005; el año del corte catastral no se pudo leer porque el repositorio responde con una página de desafío anti-robots."
+    },
+    "unidad": "nacional|departamento|municipio",
+    "variables": [
+      "Gini de tamaño de predio",
+      "Gini de avalúo",
+      "pobreza",
+      "ruralidad",
+      "violencia"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de la distribución de la tierra sobre la violencia, tras controles",
+        "valor": "no significativo (conclusión del autor)",
+        "unidad": "cualitativo",
+        "contexto": "~2,5 millones de registros de predios del IGAC",
+        "donde": "resumen en EconPapers (Documento CEDE 3267)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es el antecedente más temprano de Gini de tierras por municipio. El PDF está en https://repositorio.uniandes.edu.co/bitstream/handle/1992/7939/dcede2005-37.pdf pero ese enlace devuelve una página de desafío anti-robots, no el archivo. Conclusión opuesta a buena parte de la literatura posterior, útil como contraste de signo para la elasticidad entre desigualdad de tierras y violencia.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F06: curl -sIL 200 text/html en EconPapers; resumen leído (≈ 2,5 millones de registros del IGAC, Gini de tamaño y de valor, «distribution does not explain significantly violence», 25-jun-2005, 41 págs.). El PDF del repositorio (dcede2005-37.pdf) devuelve 403 y redirige a /challenge: no descargable.",
+      "fecha": "2026-12"
+    },
+    "cita": "Offstein, N. (2005). National, Departmental and Municipal Rural Agricultural Land Distribution in Colombia: Analyzing the Web of Inequality, Poverty and Violence. Documentos CEDE 3267, Universidad de los Andes, 25 de junio de 2005."
+  },
+  {
+    "id": "cede-panel-municipal",
+    "nombre": "Panel Municipal del CEDE (1993-2023)",
+    "tipo": "panel",
+    "productor": "CEDE, Facultad de Economía, Universidad de los Andes",
+    "url": "https://datoscede.uniandes.edu.co/catalogo-de-datos/",
+    "url_datos": null,
+    "acceso": "solicitud",
+    "licencia": null,
+    "formato": "dta|csv",
+    "cobertura": {
+      "desde": 1993,
+      "hasta": 2023,
+      "huecos": "Cobertura por variable desigual; hay que leer el diccionario."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "agricultura",
+      "buen gobierno",
+      "características generales",
+      "conflicto y violencia",
+      "educación",
+      "salud (según la ficha del catálogo)"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "estado",
+      "ilegal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "El catálogo dice que los usuarios uniandinos descargan con su cuenta (enlace de SharePoint) y los externos piden la base por correo. Si trae Gini de tierras municipal, y desde qué año, debe confirmarse con el diccionario de variables: el cálculo de Gini de tierra y de avalúo con datos del IGAC que se localizó es Offstein (2005), un documento aparte, no el panel. El mismo catálogo lista además ELCA Tierras (2010, 2013, 2016; con acuerdo de confidencialidad y autorización de un profesor) y la Encuesta de Hogares Desplazados: pistas para el módulo `tierra` sin evaluar.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F06: curl -sIL 200 text/html; la ficha confirma «Panel Municipal CEDE», 1993-2023, cobertura municipal, temas agricultura, buen gobierno, características generales, conflicto y violencia, educación y salud; descarga por SharePoint con usuario Uniandes o solicitud por correo para externos. El diccionario no está público.",
+      "fecha": "2026-12"
+    },
+    "cita": "CEDE (s. f.). Panel Municipal CEDE. Universidad de los Andes, Catálogo de datos."
+  },
+  {
+    "id": "dane-cna-2014-microdatos",
+    "nombre": "Tercer Censo Nacional Agropecuario 2014 (3er CNA), microdatos",
+    "tipo": "microdatos",
+    "productor": "DANE",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/513",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/513/get-microdata",
+    "acceso": "abierto",
+    "licencia": "Anonimizados de uso público, gratis; citar «Departamento Administrativo Nacional de Estadística: www.dane.gov.co» (ficha del estudio)",
+    "formato": "csv|spss",
+    "cobertura": {
+      "desde": 2014,
+      "hasta": 2014,
+      "huecos": "Foto única; solo área rural; sin precios ni ingresos. 20 territorios biodiversos y de frontera además de 1.101 municipios."
+    },
+    "unidad": "unidad productora (UPA)-vereda-municipio",
+    "variables": [
+      "S01_15 Unidad productora: P_DEPTO, P_MUNIC, COD_VEREDA, PRED_ETNICA, S05_TENENCIA, TIPO_UC y ~380 variables",
+      "S06A Cultivos",
+      "S15H Hogares (incluye desplazamiento)",
+      "S15P Personas",
+      "S15V Viviendas",
+      "S09 Maquinaria",
+      "S14 Actividad no agropecuaria"
+    ],
+    "modulos": [
+      "tierra",
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Universo censado: propiedad privada",
+        "valor": "74.769.824 ha en 3.803.211 predios rurales (el catastro del IGAC lo cuenta como 3,8 millones de registros y 76.960.606 ha)",
+        "unidad": "ha, predios",
+        "contexto": "ficha del estudio; área rural continental e insular de 113,7 M ha",
+        "donde": "catálogo 513, descripción del estudio"
+      },
+      {
+        "nombre": "Universo censado: propiedad colectiva",
+        "valor": "166 territorios colectivos de comunidades negras con 5.215.976 ha; 756 resguardos indígenas con ≈ 32 a 34 M ha (la ficha trae 31.998.218 en un apartado y 34.000.000 en otro)",
+        "unidad": "ha",
+        "contexto": "ficha del estudio",
+        "donde": "catálogo 513, descripción del estudio"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "El zip nacional en SPSS pesa 496 MB (no se bajó); hay un zip CSV por departamento y un zip nacional en CSV (≈ 398 MB, recurso 8787) (muestra: Vichada, 2,7 MB, UPA 6.565 filas y 380 columnas). La variable de tenencia (S05_TENENCIA) y el área de la UPA permiten medir minifundio y tenencia precaria por vereda. Las etiquetas de variables salen del diccionario de datos del catálogo; el encabezado se verificó en la muestra.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: ficha del estudio leída (200): 74.769.824 ha en 3.803.211 predios, 5.215.976 ha en 166 TCCN, resguardos 34.000.000 y 31.998.218 ha, 1.101 municipios y 20 territorios; GET de /catalog/513/download/8786 (Vichada, CSV, 2,7 MB, 200): S01_15 con 6.565 UPA × 380 columnas y las variables P_DEPTO, P_MUNIC, COD_VEREDA, PRED_ETNICA, S05_TENENCIA, TIPO_UC; HEAD de los zips nacionales: SPSS 496.259.443 bytes y CSV 398.158.041 bytes (200). El diccionario confirma que S15H trae desplazamiento.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2017). Tercer Censo Nacional Agropecuario 2014. Catálogo Central de Datos, DANE-DCD-CNA-2014. Bogotá: DANE."
+  },
+  {
+    "id": "cnmh-2016-tierras-y-conflictos-rurales",
+    "nombre": "Tierras y conflictos rurales: historia, políticas agrarias y protagonistas (informe del CNMH, con series históricas de baldíos, INCORA y estimaciones de despojo)",
+    "tipo": "documento",
+    "productor": "Centro Nacional de Memoria Histórica",
+    "url": "https://centrodememoriahistorica.gov.co/wp-content/uploads/2020/01/tierras-y-conflictos-rurales.pdf",
+    "url_datos": "https://centrodememoriahistorica.gov.co/wp-content/uploads/2020/01/tierras-y-conflictos-rurales.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1827,
+      "hasta": 2013,
+      "huecos": "Las series del INCODER (baldíos 1903-2012) y del INCORA (1961-2001) se reproducen en tablas del informe: no se localizó el original. Faltan datos de 2001-2004 sobre el Fondo Nacional Agrario, según el propio informe."
+    },
+    "unidad": "nacional-anual|departamento",
+    "variables": [
+      "adjudicación de baldíos por rangos de tamaño y departamento",
+      "tierras ingresadas al Fondo Nacional Agrario",
+      "parcelas adjudicadas",
+      "estimaciones de ha abandonadas o despojadas",
+      "distribución por tipo de adjudicatario"
+    ],
+    "modulos": [
+      "tierra",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Baldíos adjudicados a particulares 1903-2012",
+        "valor": "≈ 23 millones de ha en 112 años (≈ 61 % de los 38.421.197 ha de propiedad privada rural del catastro de 2009)",
+        "unidad": "ha",
+        "contexto": "serie INCODER (2012)",
+        "donde": "introducción (p. 20)"
+      },
+      {
+        "nombre": "Baldíos adjudicados 1962-1987",
+        "valor": "293.185 adjudicaciones; 10.288.783 ha; promedio anual 11.742 terrenos y 408.670 ha",
+        "unidad": "adjudicaciones, ha",
+        "contexto": "99,9 % a personas naturales",
+        "donde": "Tabla 17 (p. 153)"
+      },
+      {
+        "nombre": "Tierras ingresadas al Fondo Nacional Agrario 1995-2000",
+        "valor": "303.503 ha (1.564 predios); repartidas 295.619 ha a 20.681 familias (14 ha por familia); 1995: 320 predios y 56.173 ha; pico en 1996: 485 predios y 100.557 ha; 2000: 80 predios y 15.212 ha",
+        "unidad": "ha, familias",
+        "contexto": "compra subsidiada de Ley 160; fuente INCORA (2002)",
+        "donde": "Tabla 29 (p. 200) y Tabla 30 (p. 201)"
+      },
+      {
+        "nombre": "Tierras compradas por el PNR 1982-1987",
+        "valor": "264 predios; 99.808 ha",
+        "unidad": "ha",
+        "contexto": "1987 el año más activo: 160 predios y 49.890 ha",
+        "donde": "Tabla 21 (p. 160)"
+      },
+      {
+        "nombre": "Superficie agrícola y en pastos 1950 y 1988",
+        "valor": "pastos de 12,1 a 26,7 M ha; agrícola de 2,6 a 4,3 M ha",
+        "unidad": "M ha",
+        "contexto": "fuente citada: MinAgricultura y DNP (1990)",
+        "donde": "capítulo sobre la estructura agraria (p. 241)"
+      },
+      {
+        "nombre": "Estimaciones de ha abandonadas o despojadas",
+        "valor": "Catastro alternativo 10,0; Acción Social 6,5; Comisión de Seguimiento (ENV-2010) 6,6; Sintradin 4,9; PMA 2001 4,0; Contraloría 2005 2,9; URT 2013 (RTDA) 3,4; Ibáñez-Moya-Velásquez 2006 1,2",
+        "unidad": "M ha",
+        "contexto": "rango de 1,2 a 10 M ha según base y método",
+        "donde": "Tabla 49 (p. 329)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la única fuente de este lote para el periodo 1962-1990 en cifras de reforma agraria. Es un informe secundario: reproduce tablas del INCODER y del INCORA; hay que verificar que las cifras se alineen con los originales si se usan como calibración. Los números de página proceden del texto impreso del informe.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 application/pdf; PDF de 12 MB descargado y leído; cotejados con el texto y la página impresa: p. 20 (23 M ha, 61 %, 38.421.197 ha), Tabla 17 (p. 153), Tabla 21 (p. 160), Tabla 29 (p. 200), Tabla 30 (p. 201), pastos 12,1 a 26,7 M ha (p. 241) y Tabla 49 (p. 329, comprobada sobre la imagen). Corregida la página de la Tabla 30.",
+      "fecha": "2026-12"
+    },
+    "cita": "Centro Nacional de Memoria Histórica (2016). Tierras y conflictos rurales: historia, políticas agrarias y protagonistas. Bogotá: CNMH."
+  },
+  {
+    "id": "albertus-kaplan-2013-land-reform-counterinsurgency",
+    "nombre": "Land Reform as a Counterinsurgency Policy: Evidence from Colombia",
+    "tipo": "estudio",
+    "productor": "Michael Albertus y Oliver Kaplan; Journal of Conflict Resolution",
+    "url": "https://doi.org/10.1177/0022002712446130",
+    "url_datos": null,
+    "acceso": "pago",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1988,
+      "hasta": 2000,
+      "huecos": "No se encontró un paquete de replicación; el sitio de la revista rechaza la descarga automática."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "actividad guerrillera por municipio",
+      "reforma agraria del INCORA por municipio",
+      "desigualdad de tierras"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "alianzas",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Resultado cualitativo según el resumen: los terratenientes frenaron la reforma a gran escala; fue pequeña y dispersa; las reformas mayores ocurrieron donde había violencia grave y la élite estaba en juego, y allí redujeron la actividad guerrillera. Los coeficientes no se extrajeron: el PDF no se pudo leer. Es el estudio que justifica una regla de reparto de tierras condicionada a la amenaza insurgente.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F06: HEAD al DOI: 403 text/html (SAGE); Crossref confirma título (subtítulo «Evidence from Colombia»), autores, JCR 57(2), 198-231 y el resumen (datos municipales de reforma agraria e insurgencia 1988-2000); sin paquete de replicación hallado (la búsqueda en Harvard Dataverse no lo muestra; se agotó el presupuesto de WebSearch). Crossref lista además una versión de trabajo en SSRN (10.2139/ssrn.1848129) que devuelve 403: no verificada.",
+      "fecha": "2026-12"
+    },
+    "cita": "Albertus, M. y Kaplan, O. (2013). Land Reform as a Counterinsurgency Policy: Evidence from Colombia. Journal of Conflict Resolution, 57(2), 198-231. https://doi.org/10.1177/0022002712446130"
+  },
+  {
+    "id": "urt-solicitudes-por-departamento-municipio",
+    "nombre": "Solicitudes de restitución por departamento y municipio (SRTDAF)",
+    "tipo": "eventos",
+    "productor": "Unidad de Restitución de Tierras (URT)",
+    "url": "https://www.datos.gov.co/d/33hn-pgph",
+    "url_datos": "https://www.datos.gov.co/resource/33hn-pgph.csv?$limit=2000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2026,
+      "huecos": "Foto acumulada (corte 2026-11-30); sin año por municipio. Para el tiempo hay que usar la serie mensual nacional."
+    },
+    "unidad": "municipio-acumulado",
+    "variables": [
+      "codigodanemunicipio",
+      "numerodesolicitudesenelsrtdaf",
+      "numerodesolicitudesinscr",
+      "numerodesolicitudesnoinscritas",
+      "numerodesolicitudesentramite",
+      "numerodepredios",
+      "numerodetitulares",
+      "numerosolicitudesmicrofocalizadas",
+      "fechadecorte"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Solicitudes de inscripción recibidas, total acumulado",
+        "valor": 177929,
+        "unidad": "solicitudes",
+        "contexto": "1.044 municipios; corte 2026-11-30",
+        "donde": "suma de numerodesolicitudesenelsrtdaf, cálculo propio"
+      },
+      {
+        "nombre": "Estado de las solicitudes recibidas",
+        "valor": "inscritas 50.563 (28,4 %); no inscritas 69.187 (38,9 %); en trámite 38.629 (21,7 %); sin estado en las tres columnas ≈ 19.550 (11 %)",
+        "unidad": "solicitudes",
+        "contexto": "cálculo propio sobre las columnas; las categorías no suman el total",
+        "donde": "CSV descargado"
+      },
+      {
+        "nombre": "Predios y titulares asociados a las solicitudes",
+        "valor": "156.104 predios; 152.570 titulares; 149.711 solicitudes microfocalizadas",
+        "unidad": "predios, personas, solicitudes",
+        "contexto": "cálculo propio",
+        "donde": "CSV descargado"
+      },
+      {
+        "nombre": "Concentración de solicitudes",
+        "valor": "los 20 municipios con más solicitudes reúnen 21,5 %; los 100 primeros, 56 %",
+        "unidad": "% de solicitudes",
+        "contexto": "cálculo propio",
+        "donde": "CSV descargado"
+      },
+      {
+        "nombre": "Solicitudes en municipios PDET",
+        "valor": "52,3 % (93.031 de 177.929)",
+        "unidad": "% de solicitudes",
+        "contexto": "cálculo propio; cruce con idrk-ba8y",
+        "donde": "CSV descargados"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Los datos son del registro administrativo de la URT: solo capturan quien solicita; no miden el despojo real. Las solicitudes están en el municipio del PREDIO, no del solicitante. Es el mismo universo de s87b-tjcc con más columnas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET API Socrata: 1.044 filas, corte 2026-11-30. Recalculado y coincidente: 177.929 solicitudes; 50.563 / 69.187 / 38.629 (28,4 / 38,9 / 21,7 %); resto sin estado 19.550 (11,0 %); 156.104 predios; 152.570 titulares; 149.711 microfocalizadas; top 20 = 21,5 % y top 100 = 56,0 %; PDET 93.031 (52,3 %).",
+      "fecha": "2026-12"
+    },
+    "cita": "URT (2026). Solicitudes de restitución por departamento y municipio. datos.gov.co (id 33hn-pgph), corte 30-nov-2026."
+  },
+  {
+    "id": "urt-solicitudes-discriminadas-municipios",
+    "nombre": "Estadísticas de solicitudes de restitución discriminadas por municipios",
+    "tipo": "eventos",
+    "productor": "URT",
+    "url": "https://www.datos.gov.co/d/s87b-tjcc",
+    "url_datos": "https://www.datos.gov.co/resource/s87b-tjcc.csv?$limit=2000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2026,
+      "huecos": "Foto acumulada; 1.044 filas."
+    },
+    "unidad": "municipio-acumulado",
+    "variables": [
+      "codigodanemunicipiopredio",
+      "numerodesolicitudes",
+      "numerodepredios",
+      "numpersonas"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Los datos son del registro administrativo de la URT: solo capturan quien solicita; no miden el despojo real. Las solicitudes están en el municipio del PREDIO, no del solicitante. Duplica en lo básico a 33hn-pgph; añade número de personas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET API Socrata: 1.044 filas; sumas numerodesolicitudes 177.932 (3 más que 33hn-pgph), predios 156.107, personas 152.573.",
+      "fecha": "2026-12"
+    },
+    "cita": "URT (2026). Estadísticas Solicitudes Restitución Discriminadas Municipios. datos.gov.co (id s87b-tjcc)."
+  },
+  {
+    "id": "urt-solicitudes-etapa-administrativa-y-judicial",
+    "nombre": "Solicitudes de restitución, etapa administrativa y judicial (demandas) por municipio",
+    "tipo": "eventos",
+    "productor": "URT",
+    "url": "https://www.datos.gov.co/d/tx4f-vbmu",
+    "url_datos": "https://www.datos.gov.co/resource/tx4f-vbmu.csv?$limit=2000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2026,
+      "huecos": "Foto acumulada; 1.044 filas."
+    },
+    "unidad": "municipio-acumulado",
+    "variables": [
+      "codigodane",
+      "numerodesolicitudesenelsrtdaf",
+      "solicitudesmicrofocalizadas",
+      "numerodesolicitudesinscr",
+      "titularesinscritosenelsrtdaf",
+      "titularesgeneromujer",
+      "titularesgenerohombre",
+      "titularesdemanda",
+      "titularesdemandageneromujer",
+      "titularesdemandagenerohombre"
+    ],
+    "modulos": [
+      "tierra",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Los datos son del registro administrativo de la URT: solo capturan quien solicita; no miden el despojo real. Las solicitudes están en el municipio del PREDIO, no del solicitante. Permite medir el embudo solicitud, inscripción, demanda y, junto con xm93-q47q, sentencia.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET API Socrata: 1.044 filas; suma numerodesolicitudesenelsrtdaf 177.929.",
+      "fecha": "2026-12"
+    },
+    "cita": "URT (2026). Solicitudes de Restitución Etapa Administrativa y Judicial. datos.gov.co (id tx4f-vbmu)."
+  },
+  {
+    "id": "urt-sentencias-ruta-individual",
+    "nombre": "Consolidado de sentencias de restitución, ruta individual, por municipio",
+    "tipo": "eventos",
+    "productor": "URT",
+    "url": "https://www.datos.gov.co/d/xm93-q47q",
+    "url_datos": "https://www.datos.gov.co/resource/xm93-q47q.csv?$limit=2000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2026,
+      "huecos": "Foto acumulada sin año de sentencia; 569 municipios con al menos una sentencia (570 filas: la última es la fila TOTAL, que hay que excluir antes de sumar)."
+    },
+    "unidad": "municipio-acumulado",
+    "variables": [
+      "c_d_municipio_dane",
+      "municipio_pdet",
+      "direccion_territorial_urt",
+      "no_sentencias_de_ruta",
+      "no_de_solicitudes_resueltas",
+      "no_de_personas_beneficiadas",
+      "mujeres_beneficiadas_en_sentencia_por_municipio",
+      "no_de_hect_reas_con_orden",
+      "no_de_familias_identificadas",
+      "no_de_predios_con_orden_de_restituci_n_y_o_compensaci_n_identificados_en_sentencia_por_municipio",
+      "c_d_departamento_dane",
+      "municipio_de_ubicaci_n_del",
+      "no_sentencias_que_incluyen (significado no documentado; total 912)"
+    ],
+    "modulos": [
+      "tierra",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Sentencias de la ruta individual, total",
+        "valor": 11823,
+        "unidad": "sentencias",
+        "contexto": "569 municipios; fila TOTAL del CSV, igual a la suma de las filas municipales (la versión anterior daba 23.646 por doble conteo)",
+        "donde": "CSV descargado, fila TOTAL y suma de no_sentencias_de_ruta sin esa fila"
+      },
+      {
+        "nombre": "Hectáreas con orden de restitución, ruta individual",
+        "valor": 312322,
+        "unidad": "ha",
+        "contexto": "fila TOTAL del CSV (312.321,9 ha); la versión anterior daba 624.644",
+        "donde": "CSV descargado, no_de_hect_reas_con_orden"
+      },
+      {
+        "nombre": "Solicitudes resueltas en sentencia, ruta individual",
+        "valor": "18.825 solicitudes (≈ 37 % de las 50.563 inscritas y ≈ 10,6 % de las 177.929 recibidas); 53.933 personas beneficiadas; 13.610 familias; 16.178 predios con orden",
+        "unidad": "solicitudes, personas, familias, predios",
+        "contexto": "cálculo propio sin la fila TOTAL; tamaño medio ≈ 26,4 ha por sentencia (312.322 / 11.823); corrige 37.650 solicitudes, ≈ 74 % y ≈ 21 % de la versión anterior",
+        "donde": "CSV descargado"
+      },
+      {
+        "nombre": "Sentencias en municipios PDET",
+        "valor": "43,4 % (5.134 de 11.823), frente al 52,3 % de las solicitudes",
+        "unidad": "% de sentencias",
+        "contexto": "cálculo propio; 123 de los 569 municipios con sentencia son PDET. La brecha con las solicitudes es de unos 9 puntos, no de 31: el cuello de botella judicial en la zona PDET es mucho menos marcado de lo que decía la versión anterior (21,7 %)",
+        "donde": "CSV descargados (xm93-q47q e idrk-ba8y)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Los datos son del registro administrativo de la URT: solo capturan quien solicita; no miden el despojo real. Las solicitudes están en el municipio del PREDIO, no del solicitante. El total de ha identificadas en sentencias que informa la URT (938.339 ha, informe de gestión 2025) incluye la ruta étnica; la individual (312.322 ha) es cerca de un tercio. TRAMPA: la última fila del CSV es «TOTAL»; sumar toda la columna duplica las cifras.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET API Socrata: 570 filas de datos; la ÚLTIMA fila es «TOTAL» (11.823 sentencias; 18.825 solicitudes resueltas; 53.933 personas; 312.321,9 ha; 13.610 familias; 16.178 predios; 912 en no_sentencias_que_incluyen) y es igual a la suma de las 569 filas municipales. La versión anterior del catálogo sumó la fila TOTAL junto con las municipales y duplicó todas las cifras; corregido.",
+      "fecha": "2026-12"
+    },
+    "cita": "URT (2026). ConsolidadoSentenciasRutaIndividualURT. datos.gov.co (id xm93-q47q)."
+  },
+  {
+    "id": "urt-sentencias-ruta-etnica",
+    "nombre": "Consolidado de sentencias de restitución, ruta étnica, por municipio",
+    "tipo": "eventos",
+    "productor": "URT",
+    "url": "https://www.datos.gov.co/d/p4xs-jmek",
+    "url_datos": "https://www.datos.gov.co/resource/p4xs-jmek.csv?$limit=2000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2026,
+      "huecos": "Foto acumulada; 438 filas en formato largo (columna «variable» con 5 indicadores × 88 municipios); hay que filtrar por «variable» antes de sumar."
+    },
+    "unidad": "municipio-acumulado",
+    "variables": [
+      "codigo_municipio_dane",
+      "municipio_pdet",
+      "direcci_n_territorial_urt",
+      "no_sentencias_tnicas",
+      "variable"
+    ],
+    "modulos": [
+      "tierra",
+      "sociedad",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Sentencias de la ruta étnica, total",
+        "valor": 138,
+        "unidad": "sentencias",
+        "contexto": "88 municipios; suma de la variable «No. sentencias étnicas proferidas por municipio»",
+        "donde": "CSV descargado, cálculo propio"
+      },
+      {
+        "nombre": "Hectáreas con orden de restitución, ruta étnica (suma de municipios)",
+        "valor": 1840134,
+        "unidad": "ha",
+        "contexto": "NO concilia con las 938.339 ha en sentencias (individual y étnica) del informe de gestión 2025: un territorio que cruza varios municipios probablemente se cuenta en cada uno; no usar sin depurar",
+        "donde": "CSV descargado, cálculo propio"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Los territorios colectivos de comunidades negras y los resguardos son la parte de la tierra más expuesta al despojo reciente; esta tabla trae el conteo de sentencias y, en formato largo, hectáreas, personas y familias (las hectáreas sumadas por municipio no concilian con el informe de gestión).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET API Socrata: 438 filas en formato largo (5 variables × 88 municipios; 86 en familias). Suma de la variable «sentencias étnicas proferidas»: 138; «hectáreas con orden»: 1.840.134 (suma de municipios).",
+      "fecha": "2026-12"
+    },
+    "cita": "URT (2026). ConsolidadoSentenciasRutaEtnicaURT. datos.gov.co (id p4xs-jmek)."
+  },
+  {
+    "id": "urt-solicitudes-por-mes",
+    "nombre": "Solicitudes de restitución por mes de presentación",
+    "tipo": "serie",
+    "productor": "URT",
+    "url": "https://www.datos.gov.co/d/2df8-4uep",
+    "url_datos": "https://www.datos.gov.co/resource/2df8-4uep.csv?$limit=500",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2026,
+      "huecos": "186 meses, de 2011-06 a 2026-11. Los meses se guardan como texto sin cero a la izquierda ('2026-9')."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "meses",
+      "solicitudes",
+      "predios",
+      "personas"
+    ],
+    "modulos": [
+      "tierra",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Solicitudes por año (suma de los meses)",
+        "valor": "2011 7.233 (desde junio); 2012 23.647; 2013 30.735; 2014 22.665; 2015 12.753; 2016 12.761; 2017 9.921; 2018 8.341; 2019 3.692; 2020 2.379; 2021 6.209; 2022 7.339; 2023 7.502; 2024 9.774; 2025 8.490; 2026 4.488 (hasta noviembre)",
+        "unidad": "solicitudes",
+        "contexto": "cálculo propio sobre el CSV descargado",
+        "donde": "tabla 2df8-4uep"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la única serie temporal de despojo declarado de este lote: pico en 2012-2014 y caída posterior. Ojo: la suma de 2025 (8.490) no coincide con las 8.041 solicitudes que dice el informe de gestión 2025 de la URT (fecha de radicación frente a fecha de registro).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET API Socrata: 186 filas, de 2011-06 a 2026-11 sin meses faltantes (el archivo viene ordenado como texto: 2026-9 primero); suma 177.929 = total municipal; sumas por año coinciden con las del catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "URT (2026). Solicitudes de restitución por mes. datos.gov.co (id 2df8-4uep)."
+  },
+  {
+    "id": "urt-demandas-por-oficina-y-mes",
+    "nombre": "Estadísticas de solicitudes con demanda (por oficina territorial, año y mes)",
+    "tipo": "serie",
+    "productor": "URT",
+    "url": "https://www.datos.gov.co/d/snu8-n63b",
+    "url_datos": "https://www.datos.gov.co/resource/snu8-n63b.csv?$limit=3000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2026,
+      "huecos": "2.905 filas; hay filas con agnodelademanda = 0 (sin año), que hay que excluir."
+    },
+    "unidad": "oficina territorial-mensual",
+    "variables": [
+      "direccionregional",
+      "oficinaterritorial",
+      "agnodelademanda",
+      "mesdelademanda",
+      "numerodesolicitudescondemanda"
+    ],
+    "modulos": [
+      "tierra",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Mide la oferta de demandas ante los jueces por oficina: sirve de insumo para modelar la capacidad judicial y administrativa como cuello de botella.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET API Socrata: 2.905 filas, 24 oficinas, 17 direcciones regionales; 11 filas con agnodelademanda = 0 (161 demandas); suma total 45.514.",
+      "fecha": "2026-12"
+    },
+    "cita": "URT (2026). Estadísticas Solicitudes Demanda. datos.gov.co (id snu8-n63b)."
+  },
+  {
+    "id": "urt-rupta-solicitudes",
+    "nombre": "Estadísticas de solicitudes RUPTA (protección de predios abandonados)",
+    "tipo": "eventos",
+    "productor": "URT",
+    "url": "https://www.datos.gov.co/d/wcv7-2aau",
+    "url_datos": "https://www.datos.gov.co/resource/wcv7-2aau.csv?$limit=500",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2026,
+      "huecos": "273 filas por dirección regional, oficina y tipo de solicitud; sin municipio ni año. Desde 2015 por el traslado del RUPTA a la URT."
+    },
+    "unidad": "oficina territorial-acumulado",
+    "variables": [
+      "direccionregionall",
+      "oficinaterritorial",
+      "tipodepresentaciondelasolicitud",
+      "tipodesolicitud",
+      "numerodesolicitudes"
+    ],
+    "modulos": [
+      "tierra",
+      "estado"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "El RUPTA pasó del INCODER a la URT por el Decreto 2365 de 2015 (según la descripción del conjunto). La serie histórica de predios protegidos 2005-2015 no está aquí. Verificación: más del 90 % de la suma (57.236 de 62.973) son cancelaciones de la medida de protección, no solicitudes nuevas: no leer la suma como medida de abandono.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET API Socrata: 273 filas; suma 62.973, de ellas 57.236 son «Cancelación de la medida de protección» y 4.097 «Inscripción de la medida».",
+      "fecha": "2026-12"
+    },
+    "cita": "URT (2026). Estadísticas Solicitudes Rupta. datos.gov.co (id wcv7-2aau)."
+  },
+  {
+    "id": "urt-informe-de-gestion-2025",
+    "nombre": "Informe de gestión 2025 de la URT (con el Contador de la Reforma Agraria)",
+    "tipo": "documento",
+    "productor": "URT",
+    "url": "https://www.urt.gov.co/",
+    "url_datos": "https://www.urt.gov.co/sites/default/files/informacion-de-planeacion/2026-01/informe-de-gestion-2025.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2025,
+      "huecos": "El certificado TLS del sitio no coincide con el nombre del servidor: con curl solo responde con la opción -k. Hay informes de gestión anuales desde 2014 en la misma carpeta."
+    },
+    "unidad": "nacional-acumulado",
+    "variables": [
+      "ha inscritas en el RTDAF",
+      "ha demandadas",
+      "ha identificadas en sentencias",
+      "ha entregadas",
+      "solicitudes recibidas por año"
+    ],
+    "modulos": [
+      "tierra",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Hectáreas inscritas en el Registro de Tierras Despojadas (histórico)",
+        "valor": 14204616,
+        "unidad": "ha",
+        "contexto": "rutas individual y colectiva; acumulado desde la Ley 1448 de 2011",
+        "donde": "Contador de la Reforma Agraria, p. 17"
+      },
+      {
+        "nombre": "Hectáreas demandadas ante jueces",
+        "valor": 13943584,
+        "unidad": "ha",
+        "contexto": "acumulado histórico",
+        "donde": "p. 17"
+      },
+      {
+        "nombre": "Hectáreas identificadas en sentencias de restitución",
+        "valor": 938339,
+        "unidad": "ha",
+        "contexto": "acumulado histórico",
+        "donde": "p. 18"
+      },
+      {
+        "nombre": "Hectáreas entregadas",
+        "valor": 633251,
+        "unidad": "ha",
+        "contexto": "acumulado histórico; 2025: 214.290",
+        "donde": "p. 18"
+      },
+      {
+        "nombre": "Solicitudes recibidas en 2025",
+        "valor": 8041,
+        "unidad": "solicitudes",
+        "contexto": "17 % en Tumaco, Tibú, Cajibío y Turbo",
+        "donde": "sección 2.1.1, p. 20"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Muestra el embudo en hectáreas: 14,2 millones inscritas, 13,9 demandadas, 0,94 con sentencia y 0,63 entregadas (≈ 4,5 % de lo inscrito). Las ha inscritas incluyen territorios colectivos extensos, por lo que no son comparables 1 a 1 con la ruta individual.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL sin -k falla (código 60, certificado TLS); con -k, 200 text/html (portal) y 200 application/pdf; PDF de 6,2 MB descargado y leído: 14.204.616 y 13.943.584 ha (p. 17), 938.339, 633.251 y 214.290 ha (p. 18), 8.041 solicitudes y 17 % en Tumaco, Tibú, Cajibío y Turbo (p. 20).",
+      "fecha": "2026-12"
+    },
+    "cita": "URT (2026). Informe de gestión 2025. Bogotá: Unidad de Restitución de Tierras."
+  },
+  {
+    "id": "uariv-ruv-cifras-victimas-por-hechos-municipal",
+    "nombre": "Cifras de víctimas por hechos, municipal (RUV, incluye abandono o despojo forzado de tierras y desplazamiento)",
+    "tipo": "eventos",
+    "productor": "UARIV (Unidad para las Víctimas)",
+    "url": "https://www.datos.gov.co/d/9qih-4vkc",
+    "url_datos": "https://www.datos.gov.co/resource/9qih-4vkc.csv",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 1985,
+      "hasta": 2026,
+      "huecos": "Víctimas desde 1985 (Ley 1448). Sin año de ocurrencia: cada corte mensual es un acumulado por municipio, sexo, etnia, discapacidad y ciclo vital. El conjunto apila 29 cortes mensuales (jun-2024 a oct-2026; ≈ 430.000 filas cada uno, salvo los dos primeros, parciales, con 1.536 y 54.483 filas): sumar sin filtrar por fecha_corte multiplica por ≈ 28. fecha_corte es texto con formatos mezclados («30/09/2026», «2024/08/31», «30/09/24», «30/06/2024 00:00»): filtrar con la cadena exacta."
+    },
+    "unidad": "municipio-acumulado",
+    "variables": [
+      "fecha_corte",
+      "cod_ciudad_muni",
+      "ciudad_municipio",
+      "cod_estado_depto",
+      "param_hecho (11 = abandono o despojo forzado de tierras; 5 = desplazamiento forzado; 12 = pérdida de bienes)",
+      "hecho",
+      "etnia",
+      "sexo",
+      "ciclo_vital",
+      "per_ocu",
+      "per_decla",
+      "per_ubic",
+      "per_sa",
+      "eventos"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Abandono o despojo forzado de tierras, personas por ocurrencia",
+        "valor": 52271,
+        "unidad": "personas-fila (no son únicas)",
+        "contexto": "corte 30/09/2026 y param_hecho = 11; 59.125 eventos; 882 municipios en la muestra descargada",
+        "donde": "agregación propia con $where en la API"
+      },
+      {
+        "nombre": "Desplazamiento forzado, personas por ocurrencia",
+        "valor": 9967220,
+        "unidad": "personas-fila (no son únicas)",
+        "contexto": "corte 30/09/2026 y param_hecho = 5; 11.026.517 eventos",
+        "donde": "agregación propia"
+      },
+      {
+        "nombre": "Abandono o despojo forzado de tierras, personas por ocurrencia (último corte)",
+        "valor": 52445,
+        "unidad": "personas-fila (no son únicas)",
+        "contexto": "corte 31/10/2026 y param_hecho = 11; 59.310 eventos; 888 municipios",
+        "donde": "agregación propia con $where en la API (verif-F06)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Tres trampas: (1) el conjunto apila los cortes; (2) el hecho «Desaparición forzada» y otros aparecen con tres codificaciones de tildes; (3) la propia UARIV advierte que el número de personas por hecho no equivale al total de víctimas. El abandono de tierras en el RUV es declarado y está subregistrado; la tabla 49 del CNMH muestra el rango de estimaciones (1,2 a 10 M ha). Para una serie por año hay que ir al portal de datos abiertos de la UARIV.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; API Socrata: 11.566.909 filas y 29 valores distintos de fecha_corte. Con fecha_corte='30/09/2026': abandono (param_hecho 11) 52.271 personas por ocurrencia, 59.125 eventos, 882 municipios; desplazamiento (5) 9.967.220 personas y 11.026.517 eventos. Con '31/10/2026' (último corte): abandono 52.445 personas, 59.310 eventos, 888 municipios. «Desaparición forzada» aparece con tres codificaciones (24.168; 500.466; 149.781 filas).",
+      "fecha": "2026-12"
+    },
+    "cita": "UARIV (2026). Cifras de Víctimas por Hechos Municipal. datos.gov.co (id 9qih-4vkc)."
+  },
+  {
+    "id": "upra-frontera-agricola-1-100000",
+    "nombre": "Frontera agrícola y frontera agrícola condicionada en Colombia, escala 1:100.000 (versión 4.1)",
+    "tipo": "indice",
+    "productor": "UPRA",
+    "url": "https://www.datos.gov.co/d/fyc7-sbtz",
+    "url_datos": "https://www.datos.gov.co/resource/fyc7-sbtz.csv?$select=cod_dane_m,municipio,tipo_front,area_ha&$limit=50000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json|geojson",
+    "cobertura": {
+      "desde": 2024,
+      "hasta": 2024,
+      "huecos": "Foto de la versión 4.1; 455.143 polígonos."
+    },
+    "unidad": "polígono-municipio",
+    "variables": [
+      "cod_dane_m",
+      "municipio",
+      "tipo_front (condicionada | no condicionada)",
+      "area_ha"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "economia"
+    ],
+    "usos": [
+      "estructura",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Área de frontera agrícola",
+        "valor": "22,80 M ha condicionada; 20,14 M ha no condicionada (≈ 42,9 M ha en total)",
+        "unidad": "ha",
+        "contexto": "suma de area_ha por tipo_front, cálculo propio",
+        "donde": "API Socrata"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Define el espacio de tierra donde el modelo permite expansión agropecuaria. Difiere en ≈ 0,2 M ha de las 42,74 M ha de la frontera que usa el IGAC (2025): mismo orden de magnitud, no idénticas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET con $select (4 columnas) 200; API: 455.143 polígonos; suma de area_ha: condicionada 22.803.490 y no condicionada 20.141.451 ha (≈ 42,94 M ha).",
+      "fecha": "2026-12"
+    },
+    "cita": "UPRA (2024). Identificación de la frontera agrícola y frontera agrícola condicionada en Colombia a escala 1:100.000, v4.1. datos.gov.co (id fyc7-sbtz)."
+  },
+  {
+    "id": "upra-precios-comerciales-tierra-rural",
+    "nombre": "Precios comerciales de la tierra rural agropecuaria (áreas incluidas y condicionadas para el mercado de tierras)",
+    "tipo": "indice",
+    "productor": "UPRA",
+    "url": "https://www.datos.gov.co/d/rttb-pk7n",
+    "url_datos": "https://www.datos.gov.co/resource/rttb-pk7n.csv?$select=cod_dane_m,municipio,categoria_,rango_prec,area_ha&$limit=50000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json|geojson",
+    "cobertura": {
+      "desde": 2022,
+      "hasta": 2022,
+      "huecos": "Foto única; el año de referencia de los precios no figura en la tabla (el conjunto se actualizó en junio de 2022). 101.644 polígonos."
+    },
+    "unidad": "polígono-municipio",
+    "variables": [
+      "cod_dane_m",
+      "categoria_ (incluida | condicionada)",
+      "rango_prec (rangos de precio; unidad por confirmar en la ficha)",
+      "area_ha"
+    ],
+    "modulos": [
+      "tierra",
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "El campo de precio viene en rangos de texto (por ejemplo «Mayor a 100 - hasta 120») y la unidad no se verificó. Útil para el mercado de tierras y el precio de oportunidad del acaparamiento. Verificación: rango_prec trae además los valores «CA» (9.608 polígonos) y «Cuerpo de Agua» (502), que no son rangos de precio.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET con $select (5 columnas) 200; API: 101.644 polígonos; rango_prec con rangos numéricos («Mayor a 5 - hasta 8», ...) y dos valores no numéricos.",
+      "fecha": "2026-12"
+    },
+    "cita": "UPRA (2022). Precios comerciales de la tierra rural agropecuaria. datos.gov.co (id rttb-pk7n)."
+  },
+  {
+    "id": "upra-unidades-fisicas-homogeneas-uaf",
+    "nombre": "Unidades físicas homogéneas para el cálculo de la Unidad Agrícola Familiar (UAF)",
+    "tipo": "indice",
+    "productor": "UPRA",
+    "url": "https://www.datos.gov.co/d/fy2r-gwsd",
+    "url_datos": "https://www.datos.gov.co/resource/fy2r-gwsd.csv?$select=cod_dane_m,municipio,uc_suelo,distri_adt&$limit=50000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json|geojson",
+    "cobertura": {
+      "desde": 2022,
+      "hasta": 2022,
+      "huecos": "Foto; 169.088 polígonos; el conjunto se actualizó en junio de 2022."
+    },
+    "unidad": "polígono-municipio",
+    "variables": [
+      "cod_dane_m",
+      "uc_suelo",
+      "pendiente",
+      "taxonomia",
+      "textura",
+      "ph",
+      "drenaje",
+      "p_idh (puntajes de capacidad de la tierra)"
+    ],
+    "modulos": [
+      "tierra",
+      "economia"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Base física para decidir cuánta tierra necesita una familia para vivir (la UAF de la Ley 160 de 1994). Solo da la capacidad de la tierra, no el tamaño de la UAF por municipio.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET con $select (4 columnas) 200; API: 169.088 polígonos; columnas (uc_suelo, pendiente, taxonomia, textura, ph, drenaje, distri_adt, p_idh, area_ha, entre ≈ 55) confirmadas.",
+      "fecha": "2026-12"
+    },
+    "cita": "UPRA (2022). Unidades físicas homogéneas en Colombia para el cálculo de la UAF. datos.gov.co (id fy2r-gwsd)."
+  },
+  {
+    "id": "minagricultura-eva-2007-2018",
+    "nombre": "Evaluaciones Agropecuarias Municipales (EVA), base histórica 2007-2018",
+    "tipo": "panel",
+    "productor": "Ministerio de Agricultura y Desarrollo Rural (Minagricultura)",
+    "url": "https://www.datos.gov.co/d/2pnw-mmge",
+    "url_datos": "https://www.datos.gov.co/resource/2pnw-mmge.csv?$limit=50000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2006,
+      "hasta": 2018,
+      "huecos": "El conjunto contiene el año 2006 pese a la descripción «2007 a 2018»; 206.068 filas."
+    },
+    "unidad": "municipio-cultivo-año",
+    "variables": [
+      "c_d_mun",
+      "cultivo",
+      "a_o",
+      "rea_sembrada_ha",
+      "rea_cosechada_ha",
+      "producci_n_t",
+      "rendimiento_t_ha"
+    ],
+    "modulos": [
+      "tierra",
+      "economia",
+      "ilegal"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Estimación por consenso («mecanismo subjetivo»), no un censo. Sirve para el uso de la tierra por cultivo y municipio.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; API: 206.068 filas, a_o de 2006 a 2018; columnas c_d_mun, cultivo, a_o, rea_sembrada_ha, rea_cosechada_ha, producci_n_t, rendimiento_t_ha confirmadas.",
+      "fecha": "2026-12"
+    },
+    "cita": "MinAgricultura (2019). Evaluaciones Agropecuarias Municipales EVA 2007-2018. datos.gov.co (id 2pnw-mmge)."
+  },
+  {
+    "id": "minagricultura-eva-2019-2025",
+    "nombre": "Evaluaciones Agropecuarias Municipales (EVA), base agrícola 2019-2025",
+    "tipo": "panel",
+    "productor": "UPRA (Unidad de Planificación de Tierras Rurales, Adecuación de Tierras y Usos Agropecuarios)",
+    "url": "https://www.datos.gov.co/d/uejq-wxrr",
+    "url_datos": "https://www.datos.gov.co/resource/uejq-wxrr.csv?$limit=50000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2025,
+      "huecos": "166.732 filas. Codificación de columnas distinta de la de 2007-2018: hay que armonizar antes de unir."
+    },
+    "unidad": "municipio-cultivo-año",
+    "variables": [
+      "c_digo_dane_municipio",
+      "cultivo",
+      "a_o",
+      "rea_sembrada",
+      "rea_cosechada",
+      "producci_n",
+      "rendimiento"
+    ],
+    "modulos": [
+      "tierra",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Continuación de la serie anterior. Ver la nota de método sobre el consenso.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; API: 166.732 filas, a_o de 2019 a 2025; columnas c_digo_dane_municipio, rea_sembrada, rea_cosechada, producci_n, rendimiento confirmadas.",
+      "fecha": "2026-12"
+    },
+    "cita": "UPRA (2026). Evaluaciones Agropecuarias Municipales EVA 2019-2025, base agrícola. datos.gov.co (id uejq-wxrr)."
+  },
+  {
+    "id": "fng-inventario-bovino-ciclos-vacunacion",
+    "nombre": "Inventario bovino y bufalino por ciclo de vacunación, municipal",
+    "tipo": "panel",
+    "productor": "Fondo Nacional del Ganado (FNG)",
+    "url": "https://www.datos.gov.co/d/cea5-4ctf",
+    "url_datos": "https://www.datos.gov.co/resource/cea5-4ctf.csv?$limit=20000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2026,
+      "huecos": "2026 incompleto (un solo ciclo). 15.884 filas; ~1.060 municipios por ciclo."
+    },
+    "unidad": "municipio-ciclo",
+    "variables": [
+      "vigencia",
+      "ciclo",
+      "departamento",
+      "municipio",
+      "total_predios_pm",
+      "total_bovinos_pm",
+      "total_bovinos_vacunados",
+      "total_bufalinos_pm"
+    ],
+    "modulos": [
+      "tierra",
+      "economia",
+      "ilegal"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Hato bovino nacional",
+        "valor": "≈ 28,2 M cabezas en 2019 y ≈ 29,2 M en 2025",
+        "unidad": "cabezas",
+        "contexto": "suma de total_bovinos_pm por vigencia dividida entre 2 (hay dos ciclos al año; sumar ambos duplica); cálculo propio",
+        "donde": "API Socrata"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Indicador de ganaderización extensiva, el principal uso del suelo asociado a la concentración. Es el inventario de los predios del ciclo de vacunación: la cobertura en la frontera agrícola no se verificó. No hay serie anterior a 2019 en este conjunto. Verificación: la vigencia 2026 viene escrita «2026.00» (y el total como decimal): normalizar antes de agrupar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; API: 15.884 filas; hato por ciclo 2019: 28,38 M y 28,02 M (media ≈ 28,2 M); 2025: 29,44 M y 29,03 M (media ≈ 29,2 M); 2026 solo ciclo I.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fondo Nacional del Ganado (2026). Inventario Bovino y Bufalino Ciclo de Vacunación. datos.gov.co (id cea5-4ctf)."
+  },
+  {
+    "id": "art-municipios-pdet",
+    "nombre": "Municipios PDET (Programas de Desarrollo con Enfoque Territorial)",
+    "tipo": "indice",
+    "productor": "Agencia de Renovación del Territorio (ART)",
+    "url": "https://www.datos.gov.co/d/idrk-ba8y",
+    "url_datos": "https://www.datos.gov.co/resource/idrk-ba8y.csv?$limit=500",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2017,
+      "hasta": 2026,
+      "huecos": null
+    },
+    "unidad": "municipio",
+    "variables": [
+      "cod_subreg",
+      "nom_subreg",
+      "cod_depto",
+      "cod_muni",
+      "nom_muni"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Municipios PDET y subregiones",
+        "valor": "170 municipios en 16 subregiones",
+        "unidad": "municipios",
+        "contexto": "lista completa de 170 filas",
+        "donde": "API Socrata"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la etiqueta de municipio priorizado para el cruce con todo lo demás. Los criterios de priorización (la descripción del conjunto solo dice «criterios definidos») no se verificaron aquí.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET: 170 filas, 16 subregiones, columnas cod_subreg, nom_subreg, cod_depto, cod_muni, nom_muni; 167 de los 170 tienen informalidad 2019 con dato.",
+      "fecha": "2026-12"
+    },
+    "cita": "ART (2026). Municipios PDET. datos.gov.co (id idrk-ba8y)."
+  },
+  {
+    "id": "art-iniciativas-pdet",
+    "nombre": "Iniciativas PDET (33.007 iniciativas por municipio y pilar)",
+    "tipo": "eventos",
+    "productor": "ART",
+    "url": "https://www.datos.gov.co/d/gmvf-t63e",
+    "url_datos": "https://www.datos.gov.co/resource/gmvf-t63e.csv?$limit=50000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2026,
+      "huecos": "Años de formulación de los planes de acción por subregión no verificados en esta sesión; corte mensual."
+    },
+    "unidad": "iniciativa-municipio",
+    "variables": [
+      "codigodane",
+      "pilar",
+      "sector",
+      "t_tulo_iniciativa",
+      "iniciativas_asociadas_a_los_pirc",
+      "nivel_que_lidetra_esta_iniciativa",
+      "en_planes_de_desarrollo_territoriales_2024_2027"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio",
+      "estado",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Iniciativas por pilar",
+        "valor": "ordenamiento social de la propiedad y uso del suelo 3.316; infraestructura y adecuación de tierras 3.887; salud 3.555; educación 7.088; vivienda y agua 2.693; reactivación económica 6.101; alimentación 1.782; reconciliación 4.585",
+        "unidad": "iniciativas",
+        "contexto": "total 33.007",
+        "donde": "API Socrata, agregación por pilar"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Las iniciativas son demandas de las comunidades, no ejecución. La columna en_planes_de_desarrollo_territoriales_2024_2027 permite medir qué parte de las iniciativas entra a los planes de desarrollo locales: una brecha plan-ejecución a escala municipal.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; API: 8 pilares con 3.316; 3.887; 3.555; 7.088; 2.693; 6.101; 1.782 y 4.585 iniciativas (total 33.007).",
+      "fecha": "2026-12"
+    },
+    "cita": "ART (2026). Iniciativas PDET. datos.gov.co (id gmvf-t63e)."
+  },
+  {
+    "id": "art-pnis-avance-atencion",
+    "nombre": "Avance de atención del PNIS (Programa Nacional Integral de Sustitución de Cultivos de Uso Ilícito), municipal",
+    "tipo": "eventos",
+    "productor": "ART, Dirección de Sustitución de Cultivos de Uso Ilícito",
+    "url": "https://www.datos.gov.co/d/v4pt-rnn9",
+    "url_datos": "https://www.datos.gov.co/resource/v4pt-rnn9.csv?$limit=500",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2017,
+      "hasta": 2026,
+      "huecos": "56 filas, un municipio por fila y un único corte (2026-09-09), no semestral. Foto acumulada del avance del programa (que arrancó en 2017)."
+    },
+    "unidad": "municipio-semestral",
+    "variables": [
+      "divipola_municipal",
+      "pagos_asistencia_alimentaria",
+      "asistencia_t_cnica_integral",
+      "proyectos_productivos_pp_corto",
+      "proyectos_productivos_pp_largo",
+      "recolectores",
+      "fecha_de_corte"
+    ],
+    "modulos": [
+      "ilegal",
+      "tierra",
+      "estado"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Referencia cruzada con el módulo `ilegal`. Solo 56 filas: no cubre todos los municipios del programa.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET: 56 filas, 56 códigos DIVIPOLA distintos, un solo fecha_de_corte (2026-09-09).",
+      "fecha": "2026-12"
+    },
+    "cita": "ART (2026). Avance_Atencion_PNIS. datos.gov.co (id v4pt-rnn9)."
+  },
+  {
+    "id": "ant-observatorio-de-tierras-rurales",
+    "nombre": "Observatorio de Tierras Rurales de la Agencia Nacional de Tierras (visor, indicadores y datos abiertos)",
+    "tipo": "portal",
+    "productor": "Agencia Nacional de Tierras (ANT)",
+    "url": "https://observatorio.ant.gov.co/",
+    "url_datos": "https://www.ant.gov.co/transparencia-y-acceso-a-la-informacion-publica/datos-abiertos",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2024,
+      "huecos": "La portada no indica la fecha de corte de cada indicador; el pie de la página dice «Ultima actualización: 15 de mayo de 2024», así que las cifras tienen dos años de antigüedad. No se pudo ubicar un archivo descargable verificado; hay otros dos accesos: el Sistema de Información de Tierras (sit.ant.gov.co) y el geovisor de la sentencia SU-288 de 2022, que respondió 502."
+    },
+    "unidad": "nacional|departamento|municipio",
+    "variables": [
+      "hectáreas formalizadas",
+      "hectáreas dispuestas para la reforma agraria (Fondo de Tierras)",
+      "personas inscritas en el RESO (Registro de Sujetos de Ordenamiento)",
+      "POSPR formulados"
+    ],
+    "modulos": [
+      "tierra",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Hectáreas formalizadas",
+        "valor": 2370162,
+        "unidad": "ha",
+        "contexto": "cifra de la portada del observatorio (fecha de corte no indicada)",
+        "donde": "portada de observatorio.ant.gov.co"
+      },
+      {
+        "nombre": "Hectáreas dispuestas para la reforma agraria",
+        "valor": 826735,
+        "unidad": "ha",
+        "contexto": "ídem; la meta del Acuerdo Final son 3 millones en 12 años",
+        "donde": "portada"
+      },
+      {
+        "nombre": "Personas inscritas en el RESO",
+        "valor": 2335560,
+        "unidad": "personas",
+        "contexto": "ídem",
+        "donde": "portada"
+      }
+    ],
+    "calidad": "media",
+    "notas": "La ANT no tiene conjuntos propios en datos.gov.co (solo activos de información). Conviene pedir los microdatos de adjudicación y formalización por municipio y año por solicitud de información pública: sería la mejor fuente de «baldíos titulados por municipio» desde 2017.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F06: curl -sIL 200 text/html (portal y página de datos abiertos); portada leída: 2'370.162 ha formalizadas, 826.735 ha dispuestas, 2'335.560 personas en RESO y 250 POSPR; el pie dice «Ultima actualización: 15 de mayo de 2024», es decir, son cifras de esa fecha. Sin archivo descargable comprobado.",
+      "fecha": "2026-12"
+    },
+    "cita": "ANT (s. f.). Observatorio de Tierras Rurales. Bogotá: Agencia Nacional de Tierras."
+  },
+  {
+    "id": "kroc-barometro-acuerdo-colombia",
+    "nombre": "Barometer Initiative del Instituto Kroc: seguimiento a la implementación del Acuerdo Final de Colombia",
+    "tipo": "portal",
+    "productor": "Instituto Kroc de Estudios Internacionales de Paz, Universidad de Notre Dame",
+    "url": "https://peaceaccords.nd.edu/barometer",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf|html",
+    "cobertura": {
+      "desde": 2017,
+      "hasta": 2026,
+      "huecos": "La página lista informes y visualizaciones, pero no se comprobó un archivo de datos descargable."
+    },
+    "unidad": "nacional-trimestral",
+    "variables": [
+      "avance de las 578 estipulaciones del Acuerdo, con el punto 1 (Reforma Rural Integral)"
+    ],
+    "modulos": [
+      "tierra",
+      "alianzas",
+      "estado"
+    ],
+    "usos": [
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Sirve para contrastar el cumplimiento de la meta del Fondo de Tierras (3 millones de ha) frente al avance oficial de la ANT. Los porcentajes por estipulación están en los informes en PDF.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F06: curl con otro agente de usuario: 403 (200 con el agente de la prueba masiva); WebFetch de la portada: confirma «all 578 stipulations» y la lista de informes trimestrales, archivados, de género, étnicos y breves de política; sin enlace de datos descargable comprobado.",
+      "fecha": "2026-12"
+    },
+    "cita": "Instituto Kroc (s. f.). Barometer Initiative: Colombia. Universidad de Notre Dame."
+  },
+  {
+    "id": "acuerdo-final-2016-punto-1-reforma-rural-integral",
+    "nombre": "Acuerdo Final para la terminación del conflicto (12-nov-2016), punto 1: Reforma Rural Integral",
+    "tipo": "documento",
+    "productor": "Gobierno de Colombia y FARC-EP (publicado por la JEP)",
+    "url": "https://www.jep.gov.co/Marco%20Normativo/Normativa_v2/01%20ACUERDOS/Texto-Nuevo-Acuerdo-Final.pdf",
+    "url_datos": "https://www.jep.gov.co/Marco%20Normativo/Normativa_v2/01%20ACUERDOS/Texto-Nuevo-Acuerdo-Final.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2016,
+      "huecos": null
+    },
+    "unidad": "documento",
+    "variables": [
+      "Fondo de Tierras",
+      "formalización masiva",
+      "catastro multipropósito",
+      "PDET"
+    ],
+    "modulos": [
+      "tierra",
+      "alianzas",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Meta del Fondo de Tierras",
+        "valor": "3 millones de ha en los primeros 12 años",
+        "unidad": "ha",
+        "contexto": "gratuito, de carácter permanente",
+        "donde": "punto 1.1.1 (p. 14 de 310)"
+      },
+      {
+        "nombre": "Meta de formalización masiva",
+        "valor": "7 millones de ha de pequeña y mediana propiedad",
+        "unidad": "ha",
+        "contexto": "punto 1.1.5",
+        "donde": "punto 1.1.5"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Son metas políticas, no resultados. Fuentes del Fondo, según el texto: extinción judicial de dominio, baldíos indebidamente ocupados y recuperados, sustracción de la Reserva Forestal, tierras inexplotadas (extinción administrativa), tierras adquiridas o expropiadas por interés social y tierras donadas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 application/pdf; PDF de 2,5 MB: Fondo de Tierras de 3 millones de ha en los primeros 12 años (punto 1.1.1, p. 14) y formalización de 7 millones de ha (punto 1.1.5, p. 16) localizados con pdftotext.",
+      "fecha": "2026-12"
+    },
+    "cita": "Gobierno de Colombia y FARC-EP (2016). Acuerdo Final para la terminación del conflicto y la construcción de una paz estable y duradera, 12 de noviembre de 2016."
+  },
+  {
+    "id": "ley-1448-2011-victimas-y-restitucion",
+    "nombre": "Ley 1448 de 2011 (Ley de Víctimas y Restitución de Tierras)",
+    "tipo": "documento",
+    "productor": "Congreso de la República (texto en el Gestor Normativo de Función Pública)",
+    "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=43043",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2026,
+      "huecos": "La ley tiene vigencia limitada y fue prorrogada; hasta cuándo no se verificó aquí."
+    },
+    "unidad": "documento",
+    "variables": [
+      "definición de despojo y abandono",
+      "inversión de la carga de la prueba",
+      "procedimiento administrativo y judicial de restitución"
+    ],
+    "modulos": [
+      "tierra",
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Fija el embudo que la URT mide: solicitud, inscripción en el registro, demanda, sentencia y entrega. El modelo debe tener esas etapas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/html; la página devuelve el título «Ley 1448 de 2011 - Gestor Normativo - Función Pública».",
+      "fecha": "2026-12"
+    },
+    "cita": "Colombia, Congreso de la República (2011). Ley 1448 de 2011, por la cual se dictan medidas de atención, asistencia y reparación integral a las víctimas del conflicto armado interno."
+  },
+  {
+    "id": "ley-160-1994-reforma-agraria",
+    "nombre": "Ley 160 de 1994 (Sistema Nacional de Reforma Agraria y Desarrollo Rural Campesino; compra subsidiada de tierras)",
+    "tipo": "documento",
+    "productor": "Congreso de la República (texto reproducido por Justia Colombia)",
+    "url": "https://colombia.justia.com/nacionales/leyes/ley-160-de-1994/gdoc/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1994,
+      "hasta": 2026,
+      "huecos": "Texto de un tercero; para citar, usar el Diario Oficial."
+    },
+    "unidad": "documento",
+    "variables": [
+      "UAF",
+      "baldíos",
+      "compra directa de tierras",
+      "zonas de reserva campesina"
+    ],
+    "modulos": [
+      "tierra",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Define la regla del mercado asistido de tierras (Ley 160) cuyo resultado cuantifica Ibáñez y Muñoz (598.332 ha entregadas de una meta de 1 M ha).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/html; la página de Justia contiene el título «Ley 160 De 1994» y 13 menciones de «Unidad Agrícola Familiar».",
+      "fecha": "2026-12"
+    },
+    "cita": "Colombia, Congreso de la República (1994). Ley 160 de 1994, por la cual se crea el Sistema Nacional de Reforma Agraria y Desarrollo Rural Campesino."
+  },
+  {
+    "id": "mininterior-resguardos-indigenas-2020",
+    "nombre": "Resguardos indígenas a nivel nacional 2020 (población por resguardo y municipio)",
+    "tipo": "indice",
+    "productor": "Ministerio del Interior",
+    "url": "https://www.datos.gov.co/d/epzt-64uw",
+    "url_datos": "https://www.datos.gov.co/resource/epzt-64uw.csv?$limit=2000",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Attribution-ShareAlike 4.0 (datos.gov.co)",
+    "formato": "csv|json",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2020,
+      "huecos": "966 filas (resguardo-municipio); solo población proyectada, sin área ni fecha de constitución."
+    },
+    "unidad": "resguardo-municipio",
+    "variables": [
+      "nombre_del_departamento",
+      "nombre_del_municipio",
+      "c_digo_del_resguardo_dane",
+      "nombre_del_resguardo",
+      "total_poblaci_n_proyecci"
+    ],
+    "modulos": [
+      "tierra",
+      "sociedad",
+      "territorio"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "baja",
+    "notas": "Lista de resguardos; no trae el área titulada, que es lo que el módulo necesita para la tierra colectiva (se encuentra en la capa geográfica de la ANT o del IGAC, no verificada). El censo agropecuario de 2014 sí trae UPA dentro de resguardos (variable PRED_ETNICA).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F06: curl -sIL 200 text/csv; GET: 966 filas, 268 municipios distintos; columnas nombre_del_departamento, nombre_del_municipio, c_digo_del_resguardo_dane, nombre_del_resguardo, total_poblaci_n_proyecci.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio del Interior (2021). Resguardos Indígenas a Nivel Nacional 2020. datos.gov.co (id epzt-64uw)."
+  },
+  {
+    "id": "igac-transacciones-inmobiliarias-2015-2023",
+    "nombre": "Registro de transacciones inmobiliarias en Colombia, IGAC 2015-2023 (más de 32 millones de registros)",
+    "tipo": "microdatos",
+    "productor": "IGAC, Observatorio Inmobiliario Catastral",
+    "url": "https://www.igac.gov.co/datos-abiertos/datos-abiertos-alfanumericos",
+    "url_datos": "https://www.datos.gov.co/d/7y2j-43cv",
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2023,
+      "huecos": "La API pública de datos.gov.co responde 403 «You must be logged in»; no se pudo leer la estructura ni comprobar si trae el sector rural."
+    },
+    "unidad": "transacción",
+    "variables": [
+      "sin comprobar"
+    ],
+    "modulos": [
+      "tierra",
+      "economia"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Candidata para medir la rotación del mercado de tierras rural y las compras de nuevos predios por pocos propietarios (el mecanismo de la concentración según Ibáñez y Muñoz). Se necesita una cuenta de datos.gov.co para probarla.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F06: curl -sIL a la página del IGAC 200 text/html; la API (datos.gov.co/resource/7y2j-43cv.json y /api/views/7y2j-43cv.json) responde «You must be logged in»; /d/7y2j-43cv redirige a /login.",
+      "fecha": "2026-12"
+    },
+    "cita": "IGAC (2024). Registro de Transacciones Inmobiliarias en Colombia IGAC 2015-2023. datos.gov.co (id 7y2j-43cv)."
+  },
+  {
+    "id": "igac-atlas-distribucion-propiedad-rural-2012",
+    "nombre": "Atlas de la distribución de la propiedad rural en Colombia (IGAC, 2012; Gini de tierras y de propietarios 2000-2011)",
+    "tipo": "estudio",
+    "productor": "IGAC con la Universidad de Antioquia (Facultad de Economía)",
+    "url": "https://www.igac.gov.co/el-igac/areas-estrategicas/direccion-de-investigacion-y-prospectiva",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "La publicación indica que su reproducción total o parcial exige autorización previa del IGAC",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2011,
+      "huecos": "No se localizó el PDF original: la copia que citan las búsquedas (jcmunozmora.github.io/assets/pdf/Atlas_Propiedad_Colombia.pdf) responde 404. La serie nacional de Gini 2000-2011 se tomó de Pachón (2021, Tabla 5), que cita el Atlas. Los Gini por municipio del Atlas no se pudieron ver."
+    },
+    "unidad": "nacional-anual|departamento|municipio",
+    "variables": [
+      "Gini de tierras",
+      "Gini de propietarios",
+      "tamaño de predio",
+      "estructura por rangos"
+    ],
+    "modulos": [
+      "tierra",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Gini de tierras nacional 2000 y 2011",
+        "valor": "0,854 en 2000; 0,874 en 2011",
+        "unidad": "índice",
+        "contexto": "serie anual entre ambos extremos en Pachón (2021)",
+        "donde": "Pachón (2021), Tabla 5"
+      },
+      {
+        "nombre": "Propiedad privada rural registrada en el catastro de 2009",
+        "valor": 38421197,
+        "unidad": "ha",
+        "contexto": "citada por el CNMH (2016) con página 113 del Atlas",
+        "donde": "CNMH (2016), introducción (p. 20)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es el origen de la serie municipal de Gini de tierras de 2000 a 2009 que usan Ibáñez y Muñoz. Si se consigue el original, es la base de calibración del Gini inicial por municipio. Los valores listados salen de fuentes secundarias.",
+    "verificado": {
+      "estado": "no_encontrado",
+      "como": "verif-F06: la página del IGAC citada (200 text/html) no enlaza el Atlas; la única copia conocida (jcmunozmora.github.io/.../Atlas_Propiedad_Colombia.pdf) responde 404; no se pudo buscar otra copia (presupuesto de WebSearch agotado). Las cifras 2000-2011 son de Pachón (2021, Tabla 5), verificada, y el 38.421.197 ha de la p. 20 del CNMH (2016), verificado.",
+      "fecha": "2026-12"
+    },
+    "cita": "IGAC (2012). Atlas de la distribución de la propiedad rural en Colombia. Bogotá: Imprenta Nacional de Colombia."
+  }
+]

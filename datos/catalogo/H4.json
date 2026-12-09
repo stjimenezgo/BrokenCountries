@@ -1,0 +1,861 @@
+[
+  {
+    "id": "h4-dane-proyecciones-poblacion-municipal-1995-2004",
+    "nombre": "DANE: proyecciones (retroproyecciones) de población por municipio, 1995-2004, por área",
+    "tipo": "serie",
+    "productor": "DANE, Dirección de Censos y Demografía (DCD)",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion",
+    "url_datos": "https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/Municipal/DCD-area-proypoblacion-Mun-1995-2004.xlsx",
+    "acceso": "abierto",
+    "licencia": "Sin licencia explícita en la página; el DANE pide citar la fuente",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1995,
+      "hasta": 2004,
+      "huecos": "Es el eslabón que faltaba entre f16-dane-proyecciones-poblacion-municipal-1985-1994 y el archivo 2005-2017. 54 códigos de municipio tienen población 0 en los años anteriores a su creación (201 filas «Total» en cero; el último año en cero va de 1995 a 2004) y el municipio de origen no se descuenta, así que las tasas necesitan una tabla de municipios creados. Actualización publicada el 22-mar-2023."
+    },
+    "unidad": "municipio-anual (cabecera municipal, centros poblados y rural disperso, total)",
+    "variables": [
+      "DP (código de departamento)",
+      "DPNOM",
+      "DPMP (aquí es el código DIVIPOLA de 5 dígitos)",
+      "MPIO (aquí es el nombre)",
+      "AÑO",
+      "ÁREA GEOGRÁFICA",
+      "Población"
+    ],
+    "modulos": [
+      "territorio",
+      "estado",
+      "politica",
+      "sociedad",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Población nacional 1995 (suma de 1.122 municipios)",
+        "valor": 36229830,
+        "unidad": "habitantes",
+        "contexto": "Suma de las filas «Total»; encadena con 1994 (35.629.174) con un crecimiento de 1,7 %",
+        "donde": "hoja Municipal, año 1995"
+      },
+      {
+        "nombre": "Población de Bogotá 1995",
+        "valor": 5455819,
+        "unidad": "habitantes",
+        "contexto": "Código 11001, fila «Total»",
+        "donde": "hoja Municipal"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Trampa de columnas: en este archivo DPMP trae el código y MPIO el nombre; en el de 2005-2017 están al revés; en el de 2018-2042 el código vuelve a MPIO y la columna de población se llama TOTAL. Hay que leer por contenido, no por nombre de columna. Existe el mismo archivo por área, sexo y edad (42,8 MB, h4-dane-proyecciones-poblacion-municipal-area-sexo-edad).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): HEAD 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet; descarga completa (1.184.823 bytes) y lectura con lector propio de xlsx (hoja Municipal, encabezado en la fila 12, datos desde la 13): 33.660 filas = 1.122 códigos × 10 años × 3 áreas. Suma de los 1.122 «Total»: 36.229.830 en 1995 y 41.188.093 en 2004. Medellín 1.756.761 (1995) y 2.019.930 (2004); Bogotá 5.455.819 (1995). Empalme con el archivo anterior: Medellín 1.726.016 (1994) a 1.756.761 (1995); nacional 35.629.174 a 36.229.830 (+1,7 %).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2023-2025). Proyecciones de población municipales por área, 1995-2004. Bogotá: DANE."
+  },
+  {
+    "id": "h4-dane-proyecciones-poblacion-municipal-2005-2017-vp",
+    "nombre": "DANE: proyecciones (retroproyecciones) de población por municipio, 2005-2017, por área (versión _VP, actualización de agosto de 2025)",
+    "tipo": "serie",
+    "productor": "DANE, Dirección de Censos y Demografía (DCD)",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion",
+    "url_datos": "https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/Municipal/DCD-area-proypoblacion-Mun-2005-2017_VP.xlsx",
+    "acceso": "abierto",
+    "licencia": "Sin licencia explícita en la página; el DANE pide citar la fuente",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2005,
+      "hasta": 2017,
+      "huecos": "La página dice que las series se basan en el censo de 2018 y se actualizaron con información posterior a la pandemia (nota metodológica del 22-mar-2023); los denominadores de paneles armados antes de esa actualización (por ejemplo, los del CEDE) pueden diferir en nivel y no se compararon en esta corrida. La página no define el sufijo «_VP». 4 códigos con población 0 hasta 2006-2007 (11 filas). Actualizado el 8-ago-2025 según la página."
+    },
+    "unidad": "municipio-anual (cabecera municipal, centros poblados y rural disperso, total)",
+    "variables": [
+      "DP",
+      "DPNOM",
+      "DPMP (aquí es el nombre del municipio)",
+      "MPIO (aquí es el código DIVIPOLA)",
+      "AÑO",
+      "ÁREA GEOGRÁFICA",
+      "Población"
+    ],
+    "modulos": [
+      "territorio",
+      "estado",
+      "politica",
+      "sociedad",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Población nacional 2017 (suma de 1.122 municipios)",
+        "valor": 47419200,
+        "unidad": "habitantes",
+        "contexto": "Suma de las filas «Total»; el crecimiento 2017-2018 del archivo siguiente es +1,8 %",
+        "donde": "hoja NuevaMpal, año 2017"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Misma trampa de columnas que el archivo de 1995-2004 (DPMP y MPIO invertidos). Existe la versión por área, sexo y edad (56 MB).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): HEAD 200; descarga completa (1.600.037 bytes), hoja NuevaMpal: 43.758 filas = 1.122 códigos × 13 años × 3 áreas. Suma de «Total»: 41.671.878 (2005) y 47.419.200 (2017). Medellín 2.046.341 (2005) y 2.385.018 (2017). Empalme: Medellín 2.019.930 (2004) a 2.046.341 (2005); nacional 41.188.093 a 41.671.878 (+1,2 %).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2023-2025). Proyecciones de población municipales por área, 2005-2017. Bogotá: DANE."
+  },
+  {
+    "id": "h4-dane-proyecciones-poblacion-municipal-2018-2042-pped",
+    "nombre": "DANE: proyecciones de población por municipio, 2018-2042, por área (PPED, actualización de julio-agosto de 2025)",
+    "tipo": "serie",
+    "productor": "DANE, Dirección de Censos y Demografía (DCD)",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion",
+    "url_datos": "https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/Municipal/PPED-AreaMun-2018-2042_VP.xlsx",
+    "acceso": "abierto",
+    "licencia": "Sin licencia explícita en la página; el DANE pide citar la fuente",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2042,
+      "huecos": "Proyecciones, no conteos, desde 2026 (hoy es dic-2026). Trae 1.123 códigos: aparece Nuevo Belén de Bajirá (27493) con 0 hasta 2023 y 29.812 en 2024, y Riosucio (27615) cae de 60.070 a 30.082 en el mismo año, así que hay un quiebre de serie por creación de municipio. El código 94663 queda en 0 en todos los años hasta 2042. Medellín empieza a perder población en 2026 (2,53 M en 2025 a 2,38 M en 2042) y Bogotá en 2027."
+    },
+    "unidad": "municipio-anual (cabecera municipal, centros poblados y rural disperso, total)",
+    "variables": [
+      "DP",
+      "DPNOM",
+      "MPIO (aquí es el código DIVIPOLA)",
+      "DPMP (aquí es el nombre)",
+      "AÑO",
+      "ÁREA GEOGRÁFICA",
+      "TOTAL"
+    ],
+    "modulos": [
+      "territorio",
+      "estado",
+      "politica",
+      "sociedad",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Población nacional 2026 (suma de 1.123 municipios)",
+        "valor": 53399171,
+        "unidad": "habitantes",
+        "contexto": "Suma de las filas «Total»",
+        "donde": "hoja PobMunicipalxárea, año 2026"
+      },
+      {
+        "nombre": "Riosucio (Chocó) antes y después de crearse Nuevo Belén de Bajirá",
+        "valor": "60.070 (2023) a 30.082 (2024)",
+        "unidad": "habitantes",
+        "contexto": "Quiebre de serie; Bajirá aparece con 29.812 en 2024",
+        "donde": "hoja PobMunicipalxárea, códigos 27615 y 27493"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "El modelo es de componentes por cohortes con enfoque multirregional (nota técnica de julio de 2025, h4-dane-nota-tecnica-pped-jul2025). Para la ventana de M4 (hasta 2024) usar solo 2018-2025; lo posterior es escenario. Existe la versión por área, sexo y edad (131,6 MB) y otra por pertenencia étnico-racial 2018-2035 (anex-DCD-Proypoblacion-PerteneniaEtnicoRacialmun.xlsx, no probada).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): HEAD 200; descarga completa (3.948.350 bytes). Libro con tres hojas (Índice, PPED con la nota metodológica «Actualizado el 30 de Julio de 2025», PobMunicipalxárea con encabezado en la fila 8). PobMunicipalxárea: 84.225 filas = 1.123 códigos × 25 años × 3 áreas. Suma de «Total»: 48.258.494 (2018), 52.613.753 (2024), 53.399.171 (2026), 56.038.651 (2042). Crecimiento nacional: +2,1 % en 2019 y +2,3 % en 2020 (la nota técnica menciona la revisión de la migración internacional), +1,4 % en 2021, +1,0 % en 2022.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2023-2025). Proyecciones de población municipales por área, 2018-2042. Bogotá: DANE."
+  },
+  {
+    "id": "h4-dane-proyecciones-poblacion-municipal-area-sexo-edad",
+    "nombre": "DANE: proyecciones de población por municipio, área, sexo y edad simple (1985-2042, tres archivos)",
+    "tipo": "serie",
+    "productor": "DANE, Dirección de Censos y Demografía (DCD)",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion",
+    "url_datos": "https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/Municipal/PPED-AreaSexoEdadMun-2018-2042_VP.xlsx",
+    "acceso": "abierto",
+    "licencia": "Sin licencia explícita en la página; el DANE pide citar la fuente",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1985,
+      "hasta": 2042,
+      "huecos": "Cuatro archivos: 1985-1994 (41 MB, mencionado en F16 sin ficha propia), 1995-2004 (42,8 MB), 2005-2017_VP (56,0 MB) y 2018-2042_VP (131,6 MB). Los tres nuevos pesan más del tope de 50 MB de las muestras: solo se verificaron los encabezados HTTP."
+    },
+    "unidad": "municipio-anual por área, sexo y edad simple",
+    "variables": [
+      "municipio",
+      "año",
+      "área geográfica",
+      "sexo",
+      "edad simple (0 a 100 y más)",
+      "población"
+    ],
+    "modulos": [
+      "territorio",
+      "sociedad",
+      "opinion",
+      "estado"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Sirve para la población en edad de votar (M5), la población joven en riesgo de reclutamiento y las razones de dependencia (M4), y para ponderar encuestas por sexo y edad. Rutas de los otros dos archivos: .../Municipal/DCD-area-sexo-edad-proypoblacion-Mun-1995-2004.xlsx y .../Municipal/DCD-area-sexo-edad-proypoblacion-Mun-2005-2017_VP.xlsx. Con 131 MB en un solo xlsx, leer con un lector por flujo (no cargar el libro entero).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): HEAD 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet de los tres archivos; Content-Length 131.609.579 (2018-2042), 55.969.926 (2005-2017) y 42.764.304 (1995-2004). No se descargaron (más de 50 MB); estructura de columnas no inspeccionada.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2023-2025). Proyecciones de población municipales por área, sexo y edad. Bogotá: DANE."
+  },
+  {
+    "id": "h4-dane-poblacion-certificada-decreto-1652-2021",
+    "nombre": "DANE: población municipal certificada (Decreto 1652 de 2021), retroproyecciones y proyecciones al 31 de diciembre",
+    "tipo": "serie",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion",
+    "url_datos": "https://www.dane.gov.co/files/investigaciones/poblacion/anexo-poblacion_certificada_decreto1652_2021.xls",
+    "acceso": "abierto",
+    "licencia": "Sin licencia explícita en la página; el DANE pide citar la fuente",
+    "formato": "xls",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Años no leídos: el archivo es un xls binario (OLE2) y esta corrida no tenía lector. La página lo describe como población total municipal certificada, con retroproyecciones y proyecciones a 31 de diciembre, publicada el 6-ene-2022."
+    },
+    "unidad": "municipio-anual (total)",
+    "variables": [
+      "población total municipal certificada"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal",
+      "territorio"
+    ],
+    "usos": [
+      "estructura",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La página la describe como población certificada con base en el Decreto 1652 de 2021, a 31 de diciembre. Si es la que usa el Sistema General de Participaciones para repartir transferencias no se verificó: de serlo, serviría a M3 como denominador legal en vez del demográfico. Hay que confirmar los años y si coincide con las series anteriores.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): GET 200 application/vnd.ms-excel, 204.288 bytes, cabecera OLE2 válida (d0cf11e0a1b11ae1); aparece el texto «Medell» una vez. Contenido no parseado.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2022). Anexo: población certificada, Decreto 1652 de 2021. Bogotá: DANE."
+  },
+  {
+    "id": "h4-dane-nota-tecnica-pped-jul2025",
+    "nombre": "DANE: Nota técnica de la actualización de Proyecciones de Población y Estudios Demográficos (PPED), julio de 2025",
+    "tipo": "documento",
+    "productor": "DANE, Dirección de Censos y Demografía",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion",
+    "url_datos": "https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/Nacional/NotaTecnica-PPED-jul2025.pdf",
+    "acceso": "abierto",
+    "licencia": "Sin licencia explícita en la página; el DANE pide citar la fuente",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2070,
+      "huecos": "Describe la serie nacional 2018-2070 y las series departamental y municipal derivadas; no trae cifras municipales."
+    },
+    "unidad": "documento",
+    "variables": [
+      "método de componentes por cohortes con enfoque multirregional",
+      "supuestos de fecundidad, mortalidad y migración",
+      "tratamiento de la pandemia de COVID-19",
+      "migración internacional (emigración e inmigración) y migración interna interregional"
+    ],
+    "modulos": [
+      "territorio",
+      "sociedad",
+      "opinion"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Dice qué supone la proyección sobre migración: nivelación de la inmigración y la emigración hacia el promedio histórico anterior a 2014 y uso de la Gran Encuesta Integrada de Hogares para la inmigración. Es la referencia para explicar por qué las series 2018-2025 suben más rápido en 2019-2020 y por qué las capitales pierden población desde 2026.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): GET 200 application/pdf, 855.854 bytes; texto extraído con pdftotext (82 KB), leídas las secciones 2.6 (migración internacional) y 2.7 (migración interna).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2025). Nota técnica: Actualización Proyecciones de Población y Estudios Demográficos (PPED), julio de 2025. Bogotá: DANE."
+  },
+  {
+    "id": "h4-li-2020-ntl-armonizada-dmsp-viirs-1992-2024",
+    "nombre": "Luces nocturnas armonizadas DMSP-VIIRS 1992-2024 (Li, Zhou, Zhao y Zhao), un GeoTIFF mundial por año",
+    "tipo": "serie",
+    "productor": "Li Xuecao, Zhou Yuyu, Zhao Min y Zhao Xia (figshare)",
+    "url": "https://doi.org/10.6084/m9.figshare.9828827.v10",
+    "url_datos": "https://api.figshare.com/v2/articles/9828827",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "tif",
+    "cobertura": {
+      "desde": 1992,
+      "hasta": 2024,
+      "huecos": "1992-2013 son DMSP-OLS calibrados entre satélites; 2014-2024 son VIIRS convertidos a números digitales (DN) tipo DMSP con una función sigmoide ajustada con los datos de 2013. El empalme 2013-2014 queda dentro de la ventana de validación de M4 (2013-2024). La API de figshare no devuelve licencia; el artículo es CC BY 4.0."
+    },
+    "unidad": "pixel-anual (30 arco-segundos, unos 1 km, mundial: 43.201 × 16.801 píxeles, de 75° N a 65° S)",
+    "variables": [
+      "DN armonizado, 0 a 63 (Harmonized_DN_NTL_<año>_calDMSP.tif hasta 2013; Harmonized_DN_NTL_<año>_simVIIRS.tif desde 2014)",
+      "DN_NTL_2013_simVIIRS.tif: VIIRS simulado de 2013, el año de traslape con DMSP"
+    ],
+    "modulos": [
+      "territorio",
+      "economia",
+      "estado"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Umbral recomendado por los autores",
+        "valor": 7,
+        "unidad": "DN (se usan píxeles con DN mayor que 7)",
+        "contexto": "Descripción del conjunto en figshare",
+        "donde": "figshare, descripción del artículo"
+      },
+      {
+        "nombre": "Salto de sensor en cabeceras con suma 3×3 de DN entre 20 y 60",
+        "valor": 0.44,
+        "unidad": "razón mediana 2014 / 2013 (n = 171)",
+        "contexto": "Controles: 1,03 en 2012-2013 y 1,00 en 2014-2015. 1.122 cabeceras de DIVIPOLA, suma de DN sin umbral en una ventana de 3×3 píxeles",
+        "donde": "cálculo propio verif-H4"
+      },
+      {
+        "nombre": "Salto de sensor en cabeceras con suma 3×3 de DN entre 60 y 150",
+        "valor": 0.5,
+        "unidad": "razón mediana 2014 / 2013 (n = 479)",
+        "contexto": "Controles: 1,00 en 2012-2013 y 1,08 en 2014-2015",
+        "donde": "cálculo propio verif-H4"
+      },
+      {
+        "nombre": "Salto de sensor en cabeceras con suma 3×3 de DN entre 150 y 400",
+        "valor": 0.78,
+        "unidad": "razón mediana 2014 / 2013 (n = 268)",
+        "contexto": "Controles: 1,04 y 1,03",
+        "donde": "cálculo propio verif-H4"
+      },
+      {
+        "nombre": "Salto de sensor en cabeceras con suma 3×3 de DN mayor que 400 (ciudades grandes)",
+        "valor": 1.0,
+        "unidad": "razón mediana 2014 / 2013 (n = 121)",
+        "contexto": "Controles: 1,02 y 1,00. Las ventanas urbanas de Bogotá, Medellín, Cali, Barranquilla, Bucaramanga y Cúcuta cambian entre 2 % y 6 % (suma de DN mayor que 7)",
+        "donde": "cálculo propio verif-H4"
+      },
+      {
+        "nombre": "Cabeceras con algún píxel de DN mayor que 7",
+        "valor": "858 (2013), 674 (2014), 713 (2015)",
+        "unidad": "cabeceras de 1.122",
+        "contexto": "Salen 187 y entran 3 entre 2013 y 2014, frente a 33 y 20 en 2012-2013 y 6 y 45 en 2014-2015",
+        "donde": "cálculo propio verif-H4"
+      },
+      {
+        "nombre": "Correlación de rangos de Spearman entre cabeceras",
+        "valor": "0,987 (2012-2013), 0,963 (2013-2014), 0,986 (2014-2015)",
+        "unidad": "coeficiente",
+        "contexto": "El orden entre municipios se conserva casi entero a través del empalme aunque el nivel no",
+        "donde": "cálculo propio verif-H4"
+      },
+      {
+        "nombre": "R² de log(valor agregado municipal) sobre log(1 + luz de la cabecera)",
+        "valor": "0,44 (2013), 0,55 (2014)",
+        "unidad": "R² entre 1.121 municipios",
+        "contexto": "Pendiente 0,64 en 2013 y 0,71 en 2014; con umbral DN > 7, R² 0,44 y 0,47 y pendiente 0,41 y 0,37. La relación luces-actividad cambia con el sensor",
+        "donde": "cálculo propio verif-H4 con h4-dane-valor-agregado-municipal-2011-2024p"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la serie que la arquitectura (5.2, M4) pide sin ficha propia. Hallazgo de la verificación: la armonización conserva las ciudades grandes (cambios de 2 % a 6 %) y el orden entre municipios, pero en los pueblos de brillo medio el VIIRS simulado de 2014 sale a la mitad del DMSP de 2013 (el archivo DN_NTL_2013_simVIIRS, del mismo año, da el mismo sentido: 0,70 entre 60 y 150 con umbral), y 187 cabeceras de 1.122 pasan a «apagadas». En la ventana rectangular de Colombia (incluye bordes) los píxeles con DN mayor que 7 pasan de 140.101 (2013) a 112.972 (2014), por los píxeles tenues (8 a 20: 96.487 a 65.492), mientras la suma de DN cambia −3,5 %. Por eso el panel de M4 no debe mezclar niveles de DN antes y después de 2014 sin una corrección por tramo de brillo o por rangos dentro de cada año. Formatos: hasta 2013, 8 bits sin signo, compresión PackBits y teselas de 4.336 × 1.696; desde 2014, 16 bits con signo, LZW y teselas de 256 × 256; ningún lector de GeoTIFF debería asumir un solo tipo. Los 34 archivos pesan de 21,8 a 40,9 MB; en la API cada uno trae su enlace https://ndownloader.figshare.com/files/<id> (17626034 es 2013 DMSP y 57065276 es 2014 VIIRS simulado). Hay otra serie armonizada con el sentido contrario (todo en unidades VIIRS): h4-chen-2021-npp-viirs-like-ntl-1992-2025. El paquete de Ch y otros trae LIGHT92_13.dta (f14-ch-shapiro-steele-vargas-2018-impuestos-y-conflicto-municipal): no se verificó si está intercalibrado entre satélites.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): API de figshare 200 (versión 10, publicada el 10-ago-2025, 34 archivos con MD5); descargados y con MD5 igual al de figshare los GeoTIFF de 2008, 2012, 2013 (DMSP), 2013 (VIIRS simulado), 2014 y 2015. Leídos con lector propio de TIFF (PackBits y LZW). Muestra de 1.122 cabeceras (coordenadas de DIVIPOLA) y de cinco ventanas urbanas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Li, X., Zhou, Y., Zhao, M. y Zhao, X. (2020; versión 10 de ago-2025). Harmonization of DMSP and VIIRS nighttime light data from 1992-2024 at the global scale. figshare. https://doi.org/10.6084/m9.figshare.9828827.v10"
+  },
+  {
+    "id": "h4-li-2020-sci-data-ntl-armonizada",
+    "nombre": "A harmonized global nighttime light dataset 1992-2018 (artículo que describe el método)",
+    "tipo": "estudio",
+    "productor": "Scientific Data 7: 168 (Li, Zhou, Zhao y Zhao)",
+    "url": "https://doi.org/10.1038/s41597-020-0510-y",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0 (el artículo)",
+    "formato": "html",
+    "cobertura": {
+      "desde": 1992,
+      "hasta": 2018,
+      "huecos": "El artículo cubre hasta 2018; el conjunto de figshare se extendió hasta 2024 después, sin artículo nuevo localizado."
+    },
+    "unidad": "documento",
+    "variables": [
+      "calibración escalonada de DMSP por satélite (F10, F12, F14, F16, F18)",
+      "conversión de VIIRS a DN tipo DMSP con una sigmoide sobre el logaritmo de la radiancia, ajustada con 2013",
+      "validación con histogramas de DN y número de píxeles encendidos"
+    ],
+    "modulos": [
+      "territorio",
+      "economia"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Año de ajuste de la sigmoide VIIRS a DMSP",
+        "valor": 2013,
+        "unidad": "año",
+        "contexto": "La relación se calcula con el año de traslape y se aplica a todos los años posteriores y a todo el mundo; no se ajusta por país ni por tipo de zona",
+        "donde": "sección Methods, figura 1b y ecuación 4"
+      },
+      {
+        "nombre": "Satélites DMSP usados por periodo",
+        "valor": "F10 (1992-1994), F12 (1995-1996), F14 (1997-2003), F16 (2004-2009), F18 (2010-2013)",
+        "unidad": "satélite",
+        "contexto": "Cada satélite lleva su propia calibración y su salto de nivel",
+        "donde": "Data Records"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Puede explicar por qué el empalme de 2014 distorsiona los pueblos de brillo medio y no las ciudades: la sigmoide es única para todo el mundo y se calibró con 2013 (explicación propia, no del artículo). El código está «bajo petición» a los autores (MATLAB y ArcGIS).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): doi.org 200 (nature.com); leídos el resumen, la sección de métodos y el pasaje de datos; no se leyó la sección de validación completa.",
+      "fecha": "2026-12"
+    },
+    "cita": "Li, X., Zhou, Y., Zhao, M. y Zhao, X. (2020). A harmonized global nighttime light dataset 1992-2018. Scientific Data 7, 168. https://doi.org/10.1038/s41597-020-0510-y"
+  },
+  {
+    "id": "h4-chen-2021-npp-viirs-like-ntl-1992-2025",
+    "nombre": "Luces nocturnas globales tipo NPP-VIIRS (versión 2), 1992-2025 (Chen, Yu y otros)",
+    "tipo": "serie",
+    "productor": "Universidad de Fuzhou (Chen Zuoqi, Yu Bailang y otros), Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/YGIVCD",
+    "url_datos": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/YGIVCD",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tif (dentro de zip)",
+    "cobertura": {
+      "desde": 1992,
+      "hasta": 2025,
+      "huecos": "La versión 2 se republicó en dic-2025 (hay que bajarla de nuevo) y el 2-dic-2026 se corrigieron valores atípicos de 2022. La versión 1 (2000-2018) y las «HasMask» siguen en el depósito y no son la vigente."
+    },
+    "unidad": "pixel-anual (el producto VIIRS original es de 15 arco-segundos, unos 500 m; la resolución de esta versión no se verificó)",
+    "variables": [
+      "radiancia tipo NPP-VIIRS por año, 1992-2025",
+      "nppviirs_like_V2_<año>.tif y su .tif.xml dentro de cada zip"
+    ],
+    "modulos": [
+      "territorio",
+      "economia",
+      "estado"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es la alternativa para la prueba de bóveda de M4 porque lleva todos los años a las unidades de VIIRS (los años de DMSP se convierten con calibración entre sensores y aprendizaje profundo de superresolución, según las dos referencias), y no al revés como la serie de Li y otros. No se verificó si resuelve el salto de 2013-2014 en pueblos de brillo medio: hay que repetir la medición de h4-li-2020-ntl-armonizada-dmsp-viirs-1992-2024 con esta serie antes de elegir. Cada zip de la versión 2 pesa entre 68,5 y 185,6 MB (2013_Version2 pesa 85,1 MB; las versiones 1 y las «HasMask» llegan a 206 MB), más que el tope de 50 MB de las muestras, y por eso no se descargó completo. Conviene registrar la fecha de bajada, porque la versión cambió dos veces en cinco meses. Cada archivo se baja con https://dataverse.harvard.edu/api/access/datafile/<id> (13295267 es 2013_Version2.zip).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): API de Dataverse 200 (versión 11, publicada el 2-dic-2026, licencia CC0, 67 archivos con sus tamaños); GET con rango de los últimos 70.000 bytes de 2013_Version2.zip (206): el directorio central lista nppviirs_like_V2_2013.tif y su .xml. No se descargó el zip entero.",
+      "fecha": "2026-12"
+    },
+    "cita": "Chen, Z., Yu, B., Yang, C., Zhou, Y., Yao, S., Qian, X., Wang, C., Wu, B. y Wu, J. (2021). An extended time series (2000-2018) of global NPP-VIIRS-like nighttime light data from a cross-sensor calibration. Earth System Science Data 13(3): 889-906; y Chen, Z., Liao, L., Wang, C., Shi, K. y Yu, B. (2026). The 1992-2024 global NPP-VIIRS-like nighttime light annual data from deep learning super-resolution reconstructed. Journal of Remote Sensing 6: 0874. Harvard Dataverse, https://doi.org/10.7910/DVN/YGIVCD"
+  },
+  {
+    "id": "h4-eog-viirs-vnl-anual-v2",
+    "nombre": "VIIRS Nighttime Lights (VNL) anual, versiones 2, 2.1 y 2.2, Earth Observation Group",
+    "tipo": "serie",
+    "productor": "Earth Observation Group (EOG), Colorado School of Mines",
+    "url": "https://eogdata.mines.edu/products/vnl/",
+    "url_datos": "https://eogdata.mines.edu/nighttime_light/annual/v22/",
+    "acceso": "registro_gratuito",
+    "licencia": "CC BY 4.0 según la página del producto (hay un documento de licencia aparte: https://eogdata.mines.edu/files/EOG_products_CC_License.pdf)",
+    "formato": "tif (gz)",
+    "cobertura": {
+      "desde": 2012,
+      "hasta": null,
+      "huecos": "La página dice que la versión 2.1 trae máscaras actualizadas de 2012 a 2021 y que la 2.2 es la actualización más reciente; el último año de la 2.2 no se pudo leer sin entrar."
+    },
+    "unidad": "pixel-anual (15 arco-segundos, unos 500 m, EPSG:4326)",
+    "variables": [
+      "radiancia media y mediana anual con máscara de áreas iluminadas",
+      "el cuadro de calidad (número de observaciones)"
+    ],
+    "modulos": [
+      "territorio",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es la radiancia VIIRS sin convertir a DN tipo DMSP: serviría para la bóveda 2013-2024 con un solo sensor, al precio de que la calibración 1993-2012 tenga que quedarse con DMSP (la serie de Li y otros o la de Chen). Las páginas de descarga redirigen a un inicio de sesión de EOG (Keycloak), sin sesión no se ve el listado de archivos. El portal de DMSP-OLS de NOAA (https://www.ncei.noaa.gov/products/dmsp-operational-linescan-system) responde 200, pero la ruta antigua downloadV4composites.html da 404 y los archivos no se verificaron.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-H4 (5-dic-2026): página del producto leída con WebFetch (versiones y rutas); GET de /nighttime_light/annual/v22/ y /v21/ redirige a eogauth.mines.edu (inicio de sesión); el PDF de licencia responde 206 application/pdf. No se descargó ningún dato.",
+      "fecha": "2026-12"
+    },
+    "cita": "Earth Observation Group, Colorado School of Mines. Annual VIIRS Nighttime Lights (VNL), https://eogdata.mines.edu/products/vnl/. La página pide citar además el artículo «Annual time series of global VIIRS nighttime lights derived from monthly averages: 2012 to 2019» (Elvidge y otros, Remote Sensing, 2021; autores y volumen no verificados en la corrida)."
+  },
+  {
+    "id": "h4-dane-valor-agregado-municipal-2011-2024p",
+    "nombre": "DANE: valor agregado por municipio, serie 2011-2024 provisional (base 2015, precios corrientes)",
+    "tipo": "panel",
+    "productor": "DANE, Cuentas Nacionales Departamentales",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-departamentales",
+    "url_datos": "https://www.dane.gov.co/files/operaciones/PIB/anex-PIBDep-ValorAgreMuni-2011-2024p.xlsx",
+    "acceso": "abierto",
+    "licencia": "Sin licencia explícita en la página; el DANE pide citar la fuente",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2024,
+      "huecos": "Solo precios corrientes (no hay serie encadenada municipal); tres grandes grupos de actividad (primarias, secundarias, terciarias); 2024 es provisional; nada anterior a 2011, así que cubre la bóveda 2013-2024 y solo 2011-2012 de la calibración. Geovisor: https://geoportal.dane.gov.co/geovisores/economia/valor-agregado-por-municipio/"
+    },
+    "unidad": "municipio-anual (miles de millones de pesos corrientes)",
+    "variables": [
+      "valor agregado total por municipio, 2011-2024p (Cuadro 1)",
+      "valor agregado por grandes actividades y peso relativo del municipio en el departamento, un cuadro por año (Cuadros 2 a 15)"
+    ],
+    "modulos": [
+      "economia",
+      "territorio",
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Valor agregado nacional 2024p (suma de 1.123 municipios)",
+        "valor": 1550974,
+        "unidad": "miles de millones de pesos corrientes",
+        "contexto": "Bogotá pesa 24,5 %, Medellín 6,0 %, Cali 4,3 %, Barranquilla 2,8 % y Cartagena 2,3 %",
+        "donde": "Cuadro 1, columna 2024p"
+      },
+      {
+        "nombre": "Cambios anuales de más de ×2 o menos de ×0,5",
+        "valor": "103 de 14.581 municipio-años (0,7 %)",
+        "unidad": "municipio-años",
+        "contexto": "Concentrados en municipios mineros y de hidrocarburos; el pico es 2021 con 21; ejemplos: Buriticá 2019 ×4,63, Abejorral 2021 ×2,48, Alejandría 2011 ×0,38",
+        "donde": "cálculo propio verif-H4 sobre el Cuadro 1"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Reemplaza a las siete entregas del «indicador de importancia económica municipal» (h4-dane-indicador-importancia-economica-municipal-2011-2017) y es el objetivo contra el que se puede ajustar la relación luces-actividad (R² entre 0,43 y 0,56 con la luz de la cabecera en 2012-2015, cálculo propio). Trae 1.123 códigos, con Nuevo Belén de Bajirá (27493) y el código 94663 en cero en los años previos. La nota del archivo cita el Decreto 0284 del 26-dic-2023 y la Ordenanza 180 del 27-jun-2023. El método de asignación municipal (ficha y metodología) está en dane.isolucion.co, cuyos enlaces (con PaginaLogin en la dirección) no se abrieron en esta corrida. El archivo se actualizó el 3-jul-2026.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): HEAD 200; descarga completa (2.130.279 bytes); 16 hojas (Índice y Cuadros 1 a 15); Cuadro 1 con 1.123 códigos de municipio; Medellín 34.443 (2011) y 92.624 (2024p) miles de millones; Bogotá 135.864 y 380.198; suma nacional 562.283 (2011), 959.792 (2019), 909.303 (2020), 1.550.974 (2024p).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2026). Valor agregado por municipio, serie 2011-2024p, base 2015, a precios corrientes (actualizado el 3 de julio de 2026). Bogotá: DANE."
+  },
+  {
+    "id": "h4-dane-indicador-importancia-economica-municipal-2011-2017",
+    "nombre": "DANE: indicador de importancia económica municipal, anexos de 2011 a 2017 (descontinuado)",
+    "tipo": "serie",
+    "productor": "DANE, Cuentas Nacionales Departamentales",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-departamentales/indicador-de-importancia-economica-municipal",
+    "url_datos": "https://www.dane.gov.co/files/investigaciones/boletines/cuentas/cuentas-departamentales/anexo-indicador-de-importancia-economica-municipal-2017provisional.xlsx",
+    "acceso": "abierto",
+    "licencia": "Sin licencia explícita en la página; el DANE pide citar la fuente",
+    "formato": "xls y xlsx (un archivo por año)",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2017,
+      "huecos": "El Decreto Ley 2106 de 2019 quitó la obligación de publicarlo; la página (actualizada el 15-jul-2018) dice que el DANE ya no lo publicará y que lo reemplaza el valor agregado municipal como anexo de las cuentas departamentales. Casi todos los años dicen «provisional»; la página no indica el año base."
+    },
+    "unidad": "municipio-anual (valor agregado a precios corrientes, vintage de 2013-2018)",
+    "variables": [
+      "valor agregado municipal a precios corrientes",
+      "indicador de importancia económica para la categorización de municipios (Ley 1551 de 2012)"
+    ],
+    "modulos": [
+      "economia",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "baja",
+    "notas": "Solo sirve para comparar vintages contra h4-dane-valor-agregado-municipal-2011-2024p (cuánto se revisó el valor de cada municipio) y para citar la fuente de los paneles que usaron las cifras viejas. Rutas de los otros años (mismo directorio): ...2016provisional.xlsx y ...2015provisional.xls, 2014, 2013, 2012 y 2011 con extensión .xls. Metodología vigente: /files/investigaciones/fichas/metodologia_importancia_economica_CD-02_V5_15-07-16.pdf.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): HEAD 200 de los siete anexos (2017 y 2016 xlsx de 169.212 y 132.568 bytes; 2015 a 2011 xls de 262 a 371 KB) y de la metodología (pdf). Contenido no leído.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2013-2018). Indicador de importancia económica municipal, anexos 2011-2017. Bogotá: DANE."
+  },
+  {
+    "id": "h4-chirps-v3-latam-mensual-1981-2026",
+    "nombre": "CHIRPS v3.0: precipitación mensual en celdas de 0,05°, recorte de América Latina, 1981 a oct-2026",
+    "tipo": "serie",
+    "productor": "Climate Hazards Center, Universidad de California en Santa Bárbara (con FEWS NET y USGS EROS)",
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+    "url_datos": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/latam/tifs/",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "tif",
+    "cobertura": {
+      "desde": 1981,
+      "hasta": 2026,
+      "huecos": "Empieza en 1981: no cubre El Niño de 1972-1973 ni La Niña de 1973-1974, solo desde El Niño de 1982-1983. Los meses recientes son preliminares hasta la tercera semana del mes siguiente. La licencia no está en el README ni en la página (campo vacío)."
+    },
+    "unidad": "pixel-mensual (0,05° ≈ 5,5 km; 1.720 × 1.900 celdas desde 120° O y 35° N hasta 34° O y 60° S)",
+    "variables": [
+      "precipitación en mm por mes (float32, sin etiqueta de valor ausente en el TIFF)",
+      "otras cadencias: pentadas, dekadas, 2 a 6 meses, anual (45 archivos, 1981-2025) y diaria; recortes de África y global"
+    ],
+    "modulos": [
+      "externo",
+      "territorio",
+      "tierra",
+      "ilegal"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Pendiente de la lluvia de diciembre sobre el ONI de nov-ene, Riohacha",
+        "valor": -61.1,
+        "unidad": "% de la media por °C del ONI (1981-2025, n = 45)",
+        "contexto": "Correlación −0,38. Es el caso más sensible de diez sitios; la media de diciembre es de 26 mm",
+        "donde": "cálculo propio verif-H4, media 3×3 celdas"
+      },
+      {
+        "nombre": "Pendiente de la lluvia de diciembre sobre el ONI, Barranquilla y Cúcuta",
+        "valor": "−28,7 y −23,6",
+        "unidad": "% por °C (correlación −0,24 y −0,45)",
+        "contexto": "Caribe y frontera oriental: El Niño seca, La Niña moja",
+        "donde": "cálculo propio verif-H4"
+      },
+      {
+        "nombre": "Pendiente de la lluvia de diciembre sobre el ONI, Medellín y Bogotá",
+        "valor": "−17,7 y −16,8",
+        "unidad": "% por °C (correlación −0,54 y −0,38)",
+        "contexto": "Andes",
+        "donde": "cálculo propio verif-H4"
+      },
+      {
+        "nombre": "Pendiente de la lluvia de diciembre sobre el ONI, Leticia",
+        "valor": 5.0,
+        "unidad": "% por °C (correlación +0,21)",
+        "contexto": "Amazonia: el signo es contrario al de los Andes y el Caribe; con n = 45 solo |r| mayor que 0,29 es significativo al 5 %; 5 de los 10 sitios lo superan y Pasto queda en el borde",
+        "donde": "cálculo propio verif-H4"
+      },
+      {
+        "nombre": "Lluvia de diciembre de 2010 (La Niña) frente a diciembre de 1997 (El Niño) en Riohacha",
+        "valor": "201 mm y 0,3 mm",
+        "unidad": "mm",
+        "contexto": "En Bogotá 155 y 15 mm; en Quibdó 1.141 y 283 mm; en Leticia 310 y 426 mm (diciembre de 2015: 387)",
+        "donde": "chirps-v3.0.2010.12.tif y chirps-v3.0.1997.12.tif, celda del centro"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Los archivos se llaman chirps-v3.0.<año>.<mes>.tif (p. ej. chirps-v3.0.2010.12.tif). Es la pieza que falta para repartir el choque de El Niño y La Niña por municipio en M1: con el ONI nacional todos reciben el mismo choque, y los diez sitios muestran respuestas de −61 % a +5 % por °C. Uso propuesto: promediar las celdas por municipio (con límites de h4-geoboundaries-col-adm2), calcular una anomalía estandarizada por mes y estimar por municipio la respuesta al ONI (con rezagos de 0 a 3 meses); la respuesta estimada con 1981-2025 se aplica al ONI de 1950-1980 suponiendo estabilidad, que es un supuesto. La celda de 5,5 km es más grande que muchos municipios de Boyacá, Cundinamarca y Nariño. Estaciones del IDEAM entran en el producto (README). El servidor devuelve 429 (demasiadas peticiones) con 6 descargas en paralelo: usar 1 o 2 y reintentar. Tamaño: unos 4 MB por mes, 550 archivos, unos 2,2 GB para la serie completa; no se descargó entera.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): GET 200 del índice, del README (7.585 bytes) y de los directorios monthly/latam/tifs (550 archivos, de 1981.01 a 2026.10) y annual/latam/tifs (45 archivos). Descargados y leídos (LZW, float32) los 45 diciembres de 1981 a 2025 y los meses 1997.12, 2010.12, 2011.04 y 2015.12; valores coherentes con el clima de cada sitio.",
+      "fecha": "2026-12"
+    },
+    "cita": "Climate Hazards Center, UC Santa Barbara (2025). CHIRPS v3.0, Climate Hazards Center InfraRed Precipitation with Stations versión 3. https://data.chc.ucsb.edu/products/CHIRPS/v3.0/"
+  },
+  {
+    "id": "h4-funk-2015-chirps-articulo",
+    "nombre": "The climate hazards infrared precipitation with stations: a new environmental record for monitoring extremes (artículo de CHIRPS)",
+    "tipo": "documento",
+    "productor": "Scientific Data 2: 150066 (Funk, Peterson, Landsfeld y otros)",
+    "url": "https://doi.org/10.1038/sdata.2015.66",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1981,
+      "hasta": 2015,
+      "huecos": "Describe CHIRPS v2.0; la versión 3.0 cambia las estaciones (más de 90 fuentes), la corrección de subcaptación de los pluviómetros y el relleno con ERA5, según el README de la v3.0. El artículo propio de la v3.0 no se localizó."
+    },
+    "unidad": "documento",
+    "variables": [
+      "método de CHIRPS: climatología, lluvia por nubes frías infrarrojas y combinación con estaciones",
+      "validación contra estaciones"
+    ],
+    "modulos": [
+      "externo",
+      "territorio"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Referencia a citar con CHIRPS. Los autores listados en la página incluyen a Chris Funk, Pete Peterson, Martin Landsfeld, Diego Pedreros, James Verdin, Shraddhanand Shukla, Gregory Husak y James Rowland, entre otros.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): doi.org 200 (nature.com/articles/sdata201566); título, revista y volumen leídos de las etiquetas de la página.",
+      "fecha": "2026-12"
+    },
+    "cita": "Funk, C., Peterson, P., Landsfeld, M., Pedreros, D., Verdin, J., Shukla, S., Husak, G., Rowland, J. y otros (2015). The climate hazards infrared precipitation with stations: a new environmental record for monitoring extremes. Scientific Data 2: 150066. https://doi.org/10.1038/sdata.2015.66"
+  },
+  {
+    "id": "h4-ideam-precipitacion-10min-datos-gov-co",
+    "nombre": "IDEAM: precipitación registrada cada 10 minutos en estaciones automáticas (datos.gov.co)",
+    "tipo": "api",
+    "productor": "IDEAM",
+    "url": "https://www.datos.gov.co/d/s54a-sgyg",
+    "url_datos": "https://www.datos.gov.co/resource/s54a-sgyg.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2026,
+      "huecos": "Primera observación del 20-ene-2003 y última del 3-dic-2026; no se obtuvo el conteo de filas (la consulta count(*) venció por tiempo) ni cuántas estaciones tienen datos cada año. La red de estaciones automáticas crece con los años: la cobertura de 2003 es mucho menor que la de 2020."
+    },
+    "unidad": "estación-10 minutos (con nombre de departamento y municipio de la estación)",
+    "variables": [
+      "codigoestacion",
+      "codigosensor",
+      "fechaobservacion",
+      "valorobservado (mm)",
+      "nombreestacion",
+      "departamento",
+      "municipio",
+      "zonahidrografica",
+      "latitud",
+      "longitud",
+      "descripcionsensor",
+      "unidadmedida"
+    ],
+    "modulos": [
+      "externo",
+      "territorio"
+    ],
+    "usos": [
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Sirve para comprobar CHIRPS con estaciones reales en 2003-2026 y para tener lluvia observada (no estimada) en municipios con estación. Con 10 minutos por estación el volumen es de miles de millones de filas: agregar en el servidor con $select y $group (API SODA; escapar el signo $ en bash). El control de calidad es el básico de la OMM, según la descripción.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): GET 200 de /api/views/s54a-sgyg.json (nombre «Precipitación», licencia CC_40_BY_SA, actualizado el 4-dic-2026) y de /resource/s54a-sgyg.json (dos filas leídas); min y max de fechaobservacion consultados con $select.",
+      "fecha": "2026-12"
+    },
+    "cita": "IDEAM (2026). Precipitación. Datos Abiertos Colombia, conjunto s54a-sgyg. https://www.datos.gov.co/d/s54a-sgyg"
+  },
+  {
+    "id": "h4-geoboundaries-col-adm2",
+    "nombre": "geoBoundaries: límites municipales de Colombia (ADM2, 1.122 unidades, fuente DANE 2020)",
+    "tipo": "portal",
+    "productor": "geoBoundaries, con datos de origen del DANE",
+    "url": "https://www.geoboundaries.org/",
+    "url_datos": "https://www.geoboundaries.org/api/current/gbOpen/COL/ADM2/",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "geojson",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2020,
+      "huecos": "Un solo corte (año representado 2020, 1.122 unidades): no trae los límites históricos ni a Nuevo Belén de Bajirá como municipio aparte. La tabla de equivalencias de municipios 1970-2025 sigue sin existir en abierto."
+    },
+    "unidad": "polígono municipal",
+    "variables": [
+      "polígono municipal",
+      "nombre",
+      "código geoBoundaries"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Sirve para promediar celdas de CHIRPS y de luces dentro de cada municipio (estadística zonal) sin pedir el Marco Geoestadístico del DANE, cuya página de descarga es dinámica y no se pudo leer. Los atributos del geojson son solo shapeName, shapeISO (vacío), shapeID, shapeGroup y shapeType: sin código DIVIPOLA ni departamento, y con nombres repetidos (hay varios «San Rafael»), así que el cruce con DIVIPOLA debe hacerse por geometría (coordenada de la cabecera dentro del polígono). El geojson pesa 210,7 MB (más que el tope de las muestras) y viene en el API (gjDownloadURL). Ver también h4-ocha-cod-ab-col.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): GET 200 del API (admUnitCount 1122, boundaryYearRepresented 2020, fuente DANE, CC BY 4.0, build del 2-nov-2026); el geojson (210.651.785 bytes) se descargó una vez para leer sus atributos: 1.122 elementos, ninguno llamado Bajirá; se borró por pasar el tope de 50 MB.",
+      "fecha": "2026-12"
+    },
+    "cita": "geoBoundaries, gbOpen COL ADM2 (fuente: DANE, año representado 2020). https://www.geoboundaries.org/api/current/gbOpen/COL/ADM2/ . La referencia del proyecto (Runfola y otros, PLOS ONE 2020) no se verificó en la corrida."
+  },
+  {
+    "id": "h4-ocha-cod-ab-col",
+    "nombre": "OCHA: límites administrativos de Colombia (COD-AB, niveles 0 a 3, con MGN2024 de secciones)",
+    "tipo": "portal",
+    "productor": "OCHA América Latina y el Caribe, con datos del DANE (en HDX)",
+    "url": "https://data.humdata.org/dataset/cod-ab-col",
+    "url_datos": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-col",
+    "acceso": "abierto",
+    "licencia": "CC BY-IGO",
+    "formato": "shp (zip), geodatabase, xlsx",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2024,
+      "huecos": "Revisado el 20-nov-2024. Nivel 2 con 1.122 municipios; nivel 3 (corregimientos y comunas) con cobertura parcial (31.880). Un solo corte, sin límites históricos."
+    },
+    "unidad": "polígono municipal y de veredas",
+    "variables": [
+      "departamento (33)",
+      "municipio (1.122)",
+      "corregimiento o comuna (31.880, parcial)",
+      "MGN2024 de sección urbana y rural"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Alternativa para el cruce con DIVIPOLA y con las proyecciones de población; no se verificó que traiga el código del DANE de cada municipio. Los zip pesan 61,6 MB (geodatabase) a 702,9 MB (secciones rurales), más que el tope de las muestras; ninguno se descargó.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-H4 (5-dic-2026): la página HDX responde 200 y package_show devuelve título, licencia CC BY-IGO, fechas y 7 recursos con su tamaño. Archivos no descargados.",
+      "fecha": "2026-12"
+    },
+    "cita": "OCHA y DANE (2024). Colombia - Subnational Administrative Boundaries (COD-AB), versión 02. Humanitarian Data Exchange. https://data.humdata.org/dataset/cod-ab-col"
+  }
+]

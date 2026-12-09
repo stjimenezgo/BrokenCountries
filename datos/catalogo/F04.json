@@ -1,0 +1,2410 @@
+[
+  {
+    "url_datos": "https://micrositios.centrodememoriahistorica.gov.co/observatorio/download/casos-asesinatos-selectivos/?wpdmdl=1252",
+    "licencia": "CC BY-SA 4.0 (según los metadatos del mismo conjunto en datos.gov.co)",
+    "parametros": [
+      {
+        "nombre": "Asesinatos selectivos registrados, año 1985",
+        "valor": 1229,
+        "unidad": "casos/año",
+        "contexto": "Todo el país",
+        "donde": "casos-asesinatos-selectivos.xlsx, columna Año"
+      },
+      {
+        "nombre": "Asesinatos selectivos registrados, año 1995",
+        "valor": 5858,
+        "unidad": "casos/año",
+        "contexto": "Todo el país",
+        "donde": "casos-asesinatos-selectivos.xlsx, columna Año"
+      },
+      {
+        "nombre": "Asesinatos selectivos registrados, año 2002 (pico)",
+        "valor": 13701,
+        "unidad": "casos/año",
+        "contexto": "Todo el país",
+        "donde": "casos-asesinatos-selectivos.xlsx, columna Año"
+      },
+      {
+        "nombre": "Asesinatos selectivos registrados, año 2010",
+        "valor": 895,
+        "unidad": "casos/año",
+        "contexto": "Todo el país",
+        "donde": "casos-asesinatos-selectivos.xlsx, columna Año"
+      },
+      {
+        "nombre": "Asesinatos selectivos registrados, año 2016",
+        "valor": 301,
+        "unidad": "casos/año",
+        "contexto": "Todo el país",
+        "donde": "casos-asesinatos-selectivos.xlsx, columna Año"
+      },
+      {
+        "nombre": "Acciones bélicas registradas, año 2002 (pico)",
+        "valor": 2580,
+        "unidad": "casos/año",
+        "contexto": "Todo el país",
+        "donde": "casos-acciones-belicas.xlsx, columna Año"
+      },
+      {
+        "nombre": "Acciones bélicas registradas, año 2016",
+        "valor": 96,
+        "unidad": "casos/año",
+        "contexto": "Todo el país; año del cese al fuego bilateral y el acuerdo",
+        "donde": "casos-acciones-belicas.xlsx, columna Año"
+      },
+      {
+        "nombre": "Masacres registradas, año 2001 (pico)",
+        "valor": 398,
+        "unidad": "casos/año",
+        "contexto": "Todo el país",
+        "donde": "casos-ma.xlsx, columna Año"
+      },
+      {
+        "nombre": "Municipios (códigos DANE municipales) con al menos un asesinato selectivo registrado",
+        "valor": 1082,
+        "unidad": "municipios",
+        "contexto": "De 1.122 en DIVIPOLA. La API da 1.113 códigos distintos: 00000 (sin municipio), 30 códigos de nivel departamental (terminan en 000) y 1.082 municipales. Solo municipales por década: 273 (1970s), 733 (1980s), 949 (1990s), 1.031 (2000s). Contando también los xx000 (sin 00000): 284, 755, 972, 1.058 y 1.112 en total",
+        "donde": "casos-asesinatos-selectivos.xlsx, columna Código DANE de Municipio"
+      },
+      {
+        "nombre": "Municipios (códigos DANE municipales) con al menos una acción bélica registrada",
+        "valor": 1008,
+        "unidad": "municipios",
+        "contexto": "La API da 1.038 códigos distintos: 00000, 29 de nivel departamental (xx000) y 1.008 municipales. Solo municipales por década: 177 (1970s), 535 (1980s), 810 (1990s), 857 (2000s). Contando también los xx000 (sin 00000): 190, 552, 824, 877 y 1.037 en total",
+        "donde": "casos-acciones-belicas.xlsx, columna Código DANE de Municipio"
+      }
+    ],
+    "id": "cnmh-omc-sievcac-bases",
+    "nombre": "Observatorio de Memoria y Conflicto (CNMH): bases de casos y víctimas del SIEVCAC, 11 tipos de violencia",
+    "tipo": "eventos",
+    "productor": "Centro Nacional de Memoria Histórica (CNMH), Observatorio de Memoria y Conflicto",
+    "url": "https://micrositios.centrodememoriahistorica.gov.co/observatorio/portal-de-datos/base-de-datos/",
+    "acceso": "abierto",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1944,
+      "hasta": 2026,
+      "huecos": "Corte 30-sep-2026. Años 1970-1979 casi vacíos (asesinatos selectivos 646, acciones bélicas 582, masacres 54 en toda la década) frente a 1980-1989 (11.866, 2.957 y 500). Registros con año 0000 (1.474, 224 y 22). Sin código municipal: 641, 267 y 14. La década de 2010 trae muchos menos casos que la de 2000 (asesinatos selectivos 5.400 contra 71.767): cambio de captura, no solo de violencia."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "ID Caso",
+      "Año",
+      "Mes",
+      "Día",
+      "Código DANE de Municipio",
+      "Municipio",
+      "Departamento",
+      "Región",
+      "Modalidad",
+      "Presunto Responsable",
+      "Descripción Presunto Responsable",
+      "Desplazamiento Forzado",
+      "Abandono o Despojo Forzado de Tierras",
+      "Amenaza o Intimidación",
+      "Total de Víctimas del Caso",
+      "Tipo de Armas",
+      "Latitud",
+      "Longitud",
+      "Grupo Armado 1-3 (acciones bélicas)",
+      "Iniciativa",
+      "Total Agentes del Estado",
+      "Guerrilleros",
+      "Paramilitares",
+      "Grupos Posdesmovilización"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "Es la base de eventos más completa y con código DANE de municipio. Sigue el criterio de «presunto responsable» (guerrilla, paramilitar, grupo posdesmovilización, agente del Estado, no identificado). Subregistro documentado por el proyecto JEP-CEV-HRDAG (ver hrdag-jep-cev-subregistro-1985-2018). Hay 22 archivos vigentes (11 de casos y 11 de víctimas) y 17 zips históricos por fecha de corte: para reproducir un resultado hay que fijar la fecha de corte. Los archivos se descargan con el enlace ?wpdmdl=<ID> de cada página de descarga (IDs 1240-1274). El sitio tiene un certificado que Windows ve como revocado. Verificación: los códigos de municipio traen seudocódigos (00000 = sin municipio; xx000 = solo departamento, p. ej. 05000 con 94 asesinatos selectivos); para contar municipios o unir por DANE hay que excluirlos. En AS el archivo xlsx usa columnas Latitud y Longitud; en AB y MA hay una sola columna latitud-longitud.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl --ssl-no-revoke (sin esa opción curl falla con error 35 de revocación); descargado CasosAS_202609.xlsx (16,7 MB, 157.001 filas, 30 columnas) y recontado: 1985=1.229, 1995=5.858, 2002=13.701, 2010=895, 2016=301, año 0000=1.474; por la API de datos.gov.co se recontaron AB (39.804; 2002=2.580; 2016=96) y MA (4.741; 2001=398, el pico) y las décadas (AS 646/11.866/60.380/71.767/5.400; AB 582/2.957/9.929/14.638/7.618; MA 54/500/1.552/1.719/136); metadatos: CC BY-SA 4.0, actualizado 19-nov-2026, corte 30-sep-2026; año mínimo 1944 (AS). El portal lista 22 enlaces wpdmdl vigentes (1240, 1242, 1252-1262, 1266-1274) y 17 cortes históricos. Corregido: el número de municipios (1.082 y 1.008, no 1.112 y 1.037, que incluían códigos de nivel departamental)",
+      "fecha": "2026-12"
+    },
+    "cita": "Centro Nacional de Memoria Histórica, Observatorio de Memoria y Conflicto. Sistema de Información de Eventos de Violencia del Conflicto Armado (SIEVCAC), bases de datos con corte a 30 de septiembre de 2026. Bogotá. Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://www.datos.gov.co/resource/sysu-pezb.json?$select=a_o,count(*)&$group=a_o&$order=a_o",
+    "licencia": "CC BY-SA 4.0",
+    "parametros": [],
+    "id": "cnmh-sievcac-datos-gov-co-api",
+    "nombre": "SIEVCAC del CNMH en datos.gov.co (API Socrata, mismos datos en formato consultable)",
+    "tipo": "api",
+    "productor": "Centro Nacional de Memoria Histórica (CNMH) vía datos.gov.co",
+    "url": "https://www.datos.gov.co/resource/sysu-pezb.json",
+    "acceso": "abierto",
+    "formato": "json",
+    "cobertura": {
+      "desde": 1944,
+      "hasta": 2026,
+      "huecos": "Los mismos del archivo xlsx (corte 30-sep-2026). Los nombres de columna pierden tildes (a_o, c_digo_dane_de_municipio)."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "a_o",
+      "mes",
+      "d_a",
+      "c_digo_dane_de_municipio",
+      "municipio",
+      "departamento",
+      "modalidad",
+      "presunto_responsable",
+      "total_de_v_ctimas_del_caso"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "IDs de casos: sysu-pezb (asesinatos selectivos, 157.001 filas), 39qq-a72j (acciones bélicas, 39.804), d78j-f66e (masacres, 4.741): estos tres verificados por API. Verificados por nombre en /api/views (existen y son del SIEVCAC; sin consultar filas): yfd7-8c9d (atentados), 3xsy-8xcp (ataques a poblaciones), 9r7i-ek3s (desaparición forzada), grup-7tjb (minas), hzd2-7ea7 (reclutamiento), cdw6-jexv (secuestro), k9qg-2svz (violencia sexual); víctimas: a2ga-ur2i, c59y-p4sz, cj8q-zu3u, 52eu-ic7d, fc55-h9nc, sg55-sszm, gtg9-672t, chb6-bfmq. Útil para agregar por municipio y año sin bajar los xlsx.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl a /resource con count(*) y agregación por a_o para sysu-pezb (157.001), 39qq-a72j (39.804) y d78j-f66e (4.741); coinciden con los xlsx; /api/views da CC BY-SA 4.0 y columnas con tildes perdidas (a_o, c_digo_dane_de_municipio). Los otros 15 ids citados en las notas (7 de casos, 8 de víctimas) existen y su nombre es de SIEVCAC; wy34-4u9y, rz2g-mxda e izf8-2qpv son «Cifras de Víctimas por Hechos» nacional, departamental y territorial",
+      "fecha": "2026-12"
+    },
+    "cita": "CNMH. SIEVCAC - Casos AS Asesinatos Selectivos, datos.gov.co (id sysu-pezb), actualizado 19-nov-2026, consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://geoportal-de-datos-abiertos-cnmh-cnmh.hub.arcgis.com/api/feed/dcat-us/1.1.json",
+    "licencia": "CC BY 4.0 (declarada en el feed DCAT de la capa de masacres)",
+    "parametros": [],
+    "id": "cnmh-geoportal-datos-abiertos",
+    "nombre": "Geoportal de datos abiertos del CNMH (visor de eventos de violencia y tablero de víctimas)",
+    "tipo": "portal",
+    "productor": "Centro Nacional de Memoria Histórica (CNMH)",
+    "url": "https://geoportal-de-datos-abiertos-cnmh-cnmh.hub.arcgis.com/",
+    "acceso": "abierto",
+    "formato": "csv, zip (shapefile y geodatabase), geojson, kml y servicio REST de ArcGIS (FeatureServer)",
+    "cobertura": {
+      "desde": 1944,
+      "hasta": 2026,
+      "huecos": "Rango tomado del texto del portal; no se probó cada capa."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "capas por tipo de violencia (casos y víctimas de los 11 tipos del SIEVCAC más capas de minas antipersonal)",
+      "capa Casos Masacres (MA): IdCaso, Anio_hecho, mes_hecho, dia_hecho, Geo_municipio, Nombre_Municipio, Nombre_Departamento, Modalidad, Presunto_Responsable, Total_Victimas_Caso, Latitud, Longitud"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "Alternativa visual y descargable (ArcGIS Hub) a las bases del Observatorio. El feed DCAT lista 289 conjuntos, la mayoría con descarga csv, zip, geojson y kml. Probada la capa Casos Masacres: el CSV baja (1,4 MB) y el FeatureServer devuelve 4.741 registros, igual que datos.gov.co; su fecha de modificación es 24-abr-2026, anterior al corte de las bases (30-sep-2026). La página de la capa «Acciones bélicas» que mostró el buscador devolvió 404 al probarla: hay que entrar por el portal o el feed.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl 200 a la portada y al feed DCAT (289 conjuntos); descargado el CSV de la capa Casos Masacres (200, text/csv, 29 columnas) y consultado el FeatureServer (count = 4.741); el texto de la portada dice «hechos de violencia ... entre 1944-2026». Corregido: estaba como solo_pagina y con formato pendiente",
+      "fecha": "2026-12"
+    },
+    "cita": "CNMH. Geoportal de Datos Abiertos. https://geoportal-de-datos-abiertos-cnmh-cnmh.hub.arcgis.com/ . Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip",
+    "licencia": "CC BY 4.0",
+    "parametros": [
+      {
+        "nombre": "Eventos GED de Colombia",
+        "valor": 16481,
+        "unidad": "eventos",
+        "contexto": "1989-2025; 9.383 de violencia unilateral contra civiles, 6.315 estatales, 783 no estatales",
+        "donde": "GEDEvent_v26_1.csv, country == Colombia"
+      },
+      {
+        "nombre": "Muertes estimadas (best) en eventos GED de Colombia",
+        "valor": 48897,
+        "unidad": "muertes",
+        "contexto": "1989-2025",
+        "donde": "GEDEvent_v26_1.csv, columna best"
+      },
+      {
+        "nombre": "Eventos GED de Colombia, año 2003 (pico)",
+        "valor": 2277,
+        "unidad": "eventos/año",
+        "contexto": "1989-2025",
+        "donde": "GEDEvent_v26_1.csv"
+      },
+      {
+        "nombre": "Eventos GED de Colombia, año 1989",
+        "valor": 53,
+        "unidad": "eventos/año",
+        "contexto": "Primer año",
+        "donde": "GEDEvent_v26_1.csv"
+      },
+      {
+        "nombre": "Eventos con precisión espacial 1-3 (punto exacto, 25 km o segundo nivel administrativo)",
+        "valor": 15426,
+        "unidad": "eventos",
+        "contexto": "93,6 % de los 16.481",
+        "donde": "where_prec == 1, 2 o 3; libro de códigos ged261.pdf"
+      }
+    ],
+    "id": "ucdp-ged-26-1",
+    "nombre": "UCDP Georeferenced Event Dataset (GED) 26.1, global, filtrado a Colombia",
+    "tipo": "eventos",
+    "productor": "Uppsala Conflict Data Program (UCDP), Universidad de Uppsala",
+    "url": "https://ucdp.uu.se/downloads/",
+    "acceso": "abierto",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 1989,
+      "hasta": 2025,
+      "huecos": "Solo eventos con al menos 1 muerte en violencia organizada atribuible a actor identificado; en Colombia 1989-1998 hay entre 48 y 182 eventos por año contra 1.071-2.277 en 1999-2005."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "year",
+      "type_of_violence",
+      "side_a",
+      "side_b",
+      "dyad_name",
+      "where_prec",
+      "adm_1",
+      "adm_2",
+      "latitude",
+      "longitude",
+      "date_start",
+      "deaths_a",
+      "deaths_b",
+      "deaths_civilians",
+      "deaths_unknown",
+      "best",
+      "high",
+      "low"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Subregistra frente al CNMH: en 2002 UCDP trae 1.928 eventos y el CNMH 13.701 asesinatos selectivos y 2.580 acciones bélicas. Sirve como validación independiente de la forma de la curva y de los actores, no del nivel. La API JSON (https://ucdp.uu.se/apidocs/) da lo mismo. Hay también «candidate events» mensuales (v26.0.10, octubre de 2026) para el año en curso.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl --ssl-no-revoke; descargado ged261-csv.zip (39,1 MB) y leído GEDEvent_v26_1.csv (417.968 eventos globales, 16.481 de Colombia 1989-2025); recontado por año (1989=53; 1993=48 y 1997=182 son el mínimo y el máximo de 1989-1998; 1999=1.071; 2002=1.928; 2003=2.277), tipos de violencia (3=9.383, 1=6.315, 2=783), suma de best (48.897) y where_prec 1-3 (15.426 = 93,6 %). La página de descargas confirma versión 26.1, CC BY 4.0 y «candidate events» v26.0.10 de octubre de 2026. La API JSON no se probó",
+      "fecha": "2026-12"
+    },
+    "cita": "Sundberg, R. y Melander, E. (2013). Introducing the UCDP Georeferenced Event Dataset. Journal of Peace Research 50(4). UCDP Georeferenced Event Dataset, versión 26.1, Universidad de Uppsala (libro de códigos ged261.pdf). Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": null,
+    "licencia": "Acuerdo de licencia de usuario final de ACLED (https://acleddata.com/eula); condiciones de redistribución sin revisar",
+    "parametros": [],
+    "id": "acled-colombia",
+    "nombre": "ACLED, eventos de violencia política y protesta en Colombia",
+    "tipo": "eventos",
+    "productor": "Armed Conflict Location & Event Data Project (ACLED)",
+    "url": "https://acleddata.com/conflict-data/download-data-files",
+    "acceso": "registro_gratuito",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2026,
+      "huecos": "Para Colombia la cobertura empieza en 1/2018 según la tabla oficial de cobertura. No sirve para 1970-2017."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "fecha",
+      "tipo de evento",
+      "actores",
+      "ubicación georreferenciada",
+      "muertes"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Requiere cuenta myACLED. Incluye protestas y disturbios, útil para el módulo sociedad. Para los años 2018-2026 compite con el CNMH, que tiene menos eventos recientes por rezago de captura.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F04 (5-dic-2026): curl 200 a la página de descargas (pide registrarse en myACLED) y a /methodology/countrytime-period-coverage, que dice «Colombia South America 1/2018-Present»; no se descargó nada; la licencia (EULA) no se revisó",
+      "fecha": "2026-12"
+    },
+    "cita": "Raleigh, C., Linke, A., Hegre, H. y Karlsen, J. (2010). Introducing ACLED. Journal of Peace Research 47(5). ACLED, base de datos, https://acleddata.com/ . Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": null,
+    "licencia": null,
+    "parametros": [],
+    "id": "cerac-bdcc",
+    "nombre": "CERAC: Base de Datos del Conflicto Armado en Colombia (BDCC, sistema SARAC)",
+    "tipo": "eventos",
+    "productor": "Centro de Recursos para el Análisis de Conflictos (CERAC)",
+    "url": "https://cerac.org.co/en/resources/bdcc/",
+    "acceso": "registro_gratuito",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1988,
+      "hasta": null,
+      "huecos": "El año inicial 1988 viene de los artículos metodológicos (Restrepo, Spagat y Vargas 2004), no de la página, que no da rango. El año final no se pudo confirmar."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "no listadas en la página (el glosario lo ofrece CERAC)"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Los datos se consultan tras iniciar sesión en el enlace de la página. La página lista además una hoja de tipos de municipio 2000-2012 y tres artículos metodológicos (Journal of Peace Research 2006, Survival 2005, Homo Oeconomicus 2004). Fuente de prensa y ONG; fue la base de Restrepo-Spagat-Vargas y de varios paneles públicos (ver osorio-2023-presencia-armados-siete-bases). Verificación: con un User-Agent de navegador la página responde 406; con el de curl, 200. El enlace de datos es /recursos/datosconflictoscolombia/loginbdcc/ (pide inicio de sesión).",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F04 (5-dic-2026): curl 200 a la página (User-Agent por defecto de curl) con la descripción del sistema SARAC, el glosario y los tres artículos de metodología (Homo Oeconomicus 21(2), 2004, pp. 396-428); los datos y la hoja «tipos de municipio 2000-2012» están tras un inicio de sesión (200 a la página de login); no se descargó nada; el rango 1988-… sigue sin confirmar",
+      "fecha": "2026-12"
+    },
+    "cita": "Restrepo, J., Spagat, M. y Vargas, J. F. (2004). The Dynamics of the Colombian Civil Conflict: A New Data Set. Homo Oeconomicus 21(2). CERAC, https://cerac.org.co/en/resources/bdcc/ . Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6908631",
+    "licencia": "CC0 1.0 para el paquete (los datos originales pertenecen a sus productores); código MIT",
+    "parametros": [
+      {
+        "nombre": "Similitud de Jaccard entre las siete bases, mejor caso con actores agregados: guerrilla",
+        "valor": 0.287,
+        "unidad": "índice 0-1",
+        "contexto": "Colombia municipal; paramilitares 0,275. El mejor par (ViPAA-CEDE) llega a 0,34 (figura 3). Corregido: el catálogo traía 0,371",
+        "donde": "Resumen e introducción del artículo (International Interactions 49(2))"
+      },
+      {
+        "nombre": "Similitud de Jaccard con actores desagregados: ELN (mejor caso por grupo, mínimo)",
+        "valor": 0.144,
+        "unidad": "índice 0-1",
+        "contexto": "FARC 0,153; AUC 0,239. Corregido: el catálogo traía 0,186",
+        "donde": "Resumen e introducción del artículo"
+      },
+      {
+        "nombre": "Municipios con presencia guerrillera, año 2002, base Restrepo",
+        "valor": 0.55,
+        "unidad": "fracción de 1.154 municipios",
+        "contexto": "Cálculo propio sobre REall.csv",
+        "donde": "REall.csv, columna Guerrilla"
+      },
+      {
+        "nombre": "Municipios con presencia guerrillera, año 2002, base ViPAA (VI)",
+        "valor": 0.467,
+        "unidad": "fracción de 1.100 municipios",
+        "contexto": "Cálculo propio sobre VIall.csv",
+        "donde": "VIall.csv, columna Guerrilla"
+      },
+      {
+        "nombre": "Municipios con presencia guerrillera, año 2002, base CEDE",
+        "valor": 0.612,
+        "unidad": "fracción de 1.100 municipios",
+        "contexto": "Cálculo propio sobre CDall.csv",
+        "donde": "CDall.csv, columna Guerrilla"
+      },
+      {
+        "nombre": "Municipios con presencia guerrillera, año 2002, base UCDP",
+        "valor": 0.178,
+        "unidad": "fracción de 1.150 municipios",
+        "contexto": "Cálculo propio sobre UCall.tab",
+        "donde": "UCall.tab, columna Guerrilla"
+      },
+      {
+        "nombre": "Municipios con presencia paramilitar, año 2002, base Restrepo",
+        "valor": 0.475,
+        "unidad": "fracción",
+        "contexto": "Cálculo propio",
+        "donde": "REall.csv, columna Paramilitaries"
+      },
+      {
+        "nombre": "Municipios con presencia paramilitar, año 2002, base ViPAA (VI)",
+        "valor": 0.113,
+        "unidad": "fracción",
+        "contexto": "Cálculo propio",
+        "donde": "VIall.csv, columna Paramilitaries"
+      },
+      {
+        "nombre": "Municipios con presencia paramilitar, año 2002, base UCDP",
+        "valor": 0.062,
+        "unidad": "fracción",
+        "contexto": "Cálculo propio",
+        "donde": "UCall.tab, columna Paramilitaries"
+      },
+      {
+        "nombre": "Municipios con presencia guerrillera, año 2002, base C. López (CL)",
+        "valor": 0.553,
+        "unidad": "fracción de 1.100 municipios",
+        "contexto": "Cálculo en la verificación sobre CLall.csv (1997-2005)",
+        "donde": "CLall.csv, columna Guerrilla"
+      },
+      {
+        "nombre": "Municipios con presencia paramilitar, año 2002, base C. López (CL)",
+        "valor": 0.377,
+        "unidad": "fracción de 1.100 municipios",
+        "contexto": "Cálculo en la verificación",
+        "donde": "CLall.csv, columna Paramilitaries"
+      },
+      {
+        "nombre": "Municipios con presencia guerrillera, año 2002, base Rutas del Conflicto (RC)",
+        "valor": 0.007,
+        "unidad": "fracción de 1.100 municipios",
+        "contexto": "Cálculo en la verificación; RC se arma con masacres, por eso es mucho más baja que las demás",
+        "donde": "RCall.csv, columna Guerrilla"
+      },
+      {
+        "nombre": "Municipios con presencia paramilitar, año 2002, base Rutas del Conflicto (RC)",
+        "valor": 0.028,
+        "unidad": "fracción de 1.100 municipios",
+        "contexto": "Cálculo en la verificación",
+        "donde": "RCall.csv, columna Paramilitaries"
+      }
+    ],
+    "id": "osorio-2023-presencia-armados-siete-bases",
+    "nombre": "Osorio (2023): paneles municipio-año de presencia de guerrilla y paramilitares de siete bases (ViPAA, CEDE, C. López, Indepaz, Rutas del Conflicto, Restrepo-CERAC, UCDP)",
+    "tipo": "replicacion",
+    "productor": "Javier Osorio (Universidad de Arizona), International Interactions; datos de siete productores (ViPAA es de Osorio et al. 2019, basado en narrativas del CINEP)",
+    "url": "https://doi.org/10.7910/DVN/IBEO6B",
+    "acceso": "abierto",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 1988,
+      "hasta": 2017,
+      "huecos": "Cada base cubre un tramo distinto (medido en los archivos): REall 1988-2010; VIall 1988-2017; CDall 1993-2017; CLall 1997-2005; INall 2008-2017; RCall 1988-2013; UCall 1989-2017. En CDall la columna Paramilitaries vale 1 en el 100 % de los municipios de 1993 a 2002 y de 2011 a 2017 (en 2003-2010 baja de 38 % a 0,3 %): parece artefacto de codificación."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "mun (código DANE)",
+      "year",
+      "FARC",
+      "ELN",
+      "AUC",
+      "EPL",
+      "Guerrilla",
+      "Paramilitaries",
+      "BACRIM",
+      "Clan_Del_Golfo",
+      "Aguilas_Negras",
+      "Rastrojos",
+      "Urabenos",
+      "Disputa (CLall)"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Las siete fuentes no coinciden: en 2002 la fracción de municipios con guerrilla va de 18 % (UCDP) a 61 % (CEDE) entre las bases de presencia con datos ese año (Restrepo 55 %, ViPAA 47 %, C. López 55 %), y con paramilitares de 6 % a 48 % (Restrepo; C. López 38 %); Rutas del Conflicto, armada con masacres, da 0,7 % y 2,8 %. Para el modelo conviene tratar la presencia como variable latente con error de medida y calibrar contra el rango, no contra una sola base. Siglas del paquete (confirmadas en el artículo): IN=Indepaz, RC=Rutas del Conflicto, CD=CEDE (ataques), UC=UCDP, RE=Restrepo et al. 2004, CL=Claudia López 2010, VI=ViPAA (Violent Presence of Armed Actors, Osorio et al. 2019, a partir de narrativas del CINEP); VI no es la Vicepresidencia. El archivo dube_vargas_similarity.tab trae además el panel de ataques de Dube y Vargas (ver dube-vargas-panel-municipal-1988-2005). Col_data.tab (50,8 MB, 243 columnas; hay una segunda versión Col_data-1.tab de 45,7 MB) trae desde 1988 homicidios municipales, PIB real, precios del café, petróleo, carbón y ferroníquel, precios y pureza de cocaína, y variables de Plan Colombia (plan_colombia_mili, plan_colombia_eco, bases_military, plan_patriota): sirve al módulo externo. El paquete tiene 69 archivos y licencia CC0; el código es MIT (README).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): API de Dataverse (69 archivos, v1.0, CC0); descargados CDall, CLall, INall, RCall, REall, VIall, UCall, dube_vargas_similarity.tab, README y el PDF del artículo; leído el encabezado de Col_data.tab. Recalculadas las presencias de 2002 (RE 0,550/0,475; VI 0,467/0,113; CD 0,612/1,000; CL 0,553/0,377; UC 0,178/0,062; RC 0,007/0,028) y los rangos de años de cada base. Corregidos: Jaccard 0,287 y 0,144 (el resumen del artículo, también en OpenAlex, dice 28,7 % y 14,4 %; no 37,1 % ni 18,6 %); siete bases y no seis; VI es ViPAA y no la Vicepresidencia; el artefacto de CEDE cubre 1993-2002 y 2011-2017",
+      "fecha": "2026-12"
+    },
+    "cita": "Osorio, J. (2023). Replication Data for: Are Many Sets of Eyes Better Than One? Evaluating Multiple Databases of Armed Actors in Colombia. Harvard Dataverse, doi:10.7910/DVN/IBEO6B. International Interactions. Osorio, J. (2023). International Interactions 49(2): 268-285, doi:10.1080/03050629.2023.2180500."
+  },
+  {
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6908649",
+    "licencia": "CC0 1.0 para el paquete de Osorio; los datos originales son de Dube y Vargas",
+    "parametros": [
+      {
+        "nombre": "Ataques guerrilleros en los municipios del panel, 1988",
+        "valor": 227,
+        "unidad": "ataques/año",
+        "contexto": "Suma de 998 municipios",
+        "donde": "dube_vargas_similarity.tab, columna gueratt"
+      },
+      {
+        "nombre": "Ataques guerrilleros, 2002",
+        "valor": 858,
+        "unidad": "ataques/año",
+        "contexto": "Suma del panel",
+        "donde": "dube_vargas_similarity.tab, columna gueratt"
+      },
+      {
+        "nombre": "Ataques paramilitares, 1988",
+        "valor": 28,
+        "unidad": "ataques/año",
+        "contexto": "Suma del panel",
+        "donde": "dube_vargas_similarity.tab, columna paratt"
+      },
+      {
+        "nombre": "Ataques paramilitares, 2000",
+        "valor": 194,
+        "unidad": "ataques/año",
+        "contexto": "Suma del panel",
+        "donde": "dube_vargas_similarity.tab, columna paratt"
+      },
+      {
+        "nombre": "Ataques paramilitares, 2001 (máximo del panel)",
+        "valor": 197,
+        "unidad": "ataques/año",
+        "contexto": "Suma del panel; 2002: 119",
+        "donde": "dube_vargas_similarity.tab, columna paratt"
+      },
+      {
+        "nombre": "Muertes relacionadas con la guerra (casualties), 2002",
+        "valor": 3782,
+        "unidad": "muertes/año",
+        "contexto": "Suma del panel",
+        "donde": "dube_vargas_similarity.tab, columna casualties"
+      }
+    ],
+    "id": "dube-vargas-panel-municipal-1988-2005",
+    "nombre": "Panel municipal de conflicto 1988-2005 de Dube y Vargas (ataques guerrilleros y paramilitares, choques, muertes de la guerra, petróleo, café, coca, población)",
+    "tipo": "panel",
+    "productor": "Oeindrila Dube y Juan F. Vargas; reempaquetado en el paquete de Osorio",
+    "url": "https://doi.org/10.7910/DVN/IBEO6B",
+    "acceso": "abierto",
+    "formato": "tab",
+    "cobertura": {
+      "desde": 1988,
+      "hasta": 2005,
+      "huecos": "998 municipios, 17.964 filas (no es panel balanceado). Termina en 2005, antes de la desmovilización completa de las AUC y del acuerdo con las FARC."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "year",
+      "region",
+      "department",
+      "mun",
+      "gueratt",
+      "paratt",
+      "clashes",
+      "casualties (muertes relacionadas con la guerra)",
+      "govatt",
+      "guermass",
+      "parmass",
+      "guerkidpol",
+      "parkidpol",
+      "oilprod88",
+      "coalprod04",
+      "goldprod04",
+      "cofint",
+      "coca",
+      "coca94",
+      "lpop",
+      "rainfall",
+      "temperature",
+      "lcaprev",
+      "paramilitaries_vi/cd/cl/in/re/uc/all",
+      "guerrilla_vi/cd/cl/re/uc/all"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "calidad": "media",
+    "notas": "El archivo original es .tab de Dataverse (separado por tabuladores). Es el panel más usado para estimar elasticidades de la violencia a precios de materias primas. Un archivo hermano, Col_data.tab (50 MB, no descargado), trae homicidios municipales, PIB, precios del café, petróleo y cocaína. Verificación: el máximo anual de ataques paramilitares es 2001 (197), no 2000 (194); el de ataques guerrilleros es 2002 (858).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): descargado dube_vargas_similarity.tab (6,8 MB) y recalculado: 17.964 filas, 998 municipios, 1988-2005, 107 columnas; gueratt 1988=227 y 2002=858 (máximo), paratt 1988=28, 2000=194, 2001=197 (máximo), casualties 2002=3.782. Corregido: «2000 (máximo del panel)» era 2001",
+      "fecha": "2026-12"
+    },
+    "cita": "Dube, O. y Vargas, J. F. (2013). Commodity Price Shocks and Civil Conflict: Evidence from Colombia. Review of Economic Studies 80(4): 1384-1421. Datos vía Osorio (2023), doi:10.7910/DVN/IBEO6B."
+  },
+  {
+    "url_datos": "https://economics.mit.edu/sites/default/files/inline-files/Data_The_Monopoly_of_Violence.zip",
+    "licencia": null,
+    "parametros": [
+      {
+        "nombre": "Efecto de alta presencia paramilitar sobre el voto de terceros partidos al Senado, 2002 (columna 4, sin controles)",
+        "valor": 16.59,
+        "unidad": "puntos porcentuales",
+        "contexto": "Error estándar 1,815; municipios sobre el percentil 75 de ataques paramilitares por mil habitantes 1997-2001",
+        "donde": "Tabla 3 (p. 28), columna 4; texto, p. 30"
+      },
+      {
+        "nombre": "Mismo efecto en 2006 (columna 4)",
+        "valor": 16.18,
+        "unidad": "puntos porcentuales",
+        "contexto": "Error estándar 1,856",
+        "donde": "Tabla 3 (p. 28), columna 4; texto, p. 30"
+      },
+      {
+        "nombre": "Mismo efecto en 2002 con controles interactuados con el año (columna 5)",
+        "valor": 11.73,
+        "unidad": "puntos porcentuales",
+        "contexto": "Error estándar 1,798",
+        "donde": "Tabla 3 (p. 28), columna 5; texto, p. 30"
+      },
+      {
+        "nombre": "Mismo efecto en 2006 con controles (columna 5)",
+        "valor": 7.99,
+        "unidad": "puntos porcentuales",
+        "contexto": "Error estándar 1,604",
+        "donde": "Tabla 3 (p. 28), columna 5; texto, p. 30"
+      },
+      {
+        "nombre": "Efecto por ataque paramilitar por mil habitantes sobre voto de terceros, 2002 (columna 1)",
+        "valor": 42.22,
+        "unidad": "puntos porcentuales por unidad",
+        "contexto": "Error estándar 5,944; 2006: 38,66 (5,478)",
+        "donde": "Tabla 3 (p. 28), columna 1; texto, p. 30"
+      },
+      {
+        "nombre": "Voto promedio de terceros partidos al Senado antes de 2001",
+        "valor": 0.25,
+        "unidad": "fracción",
+        "contexto": "Referencia para la escala del efecto",
+        "donde": "Tabla 2 (24,761 %); texto, p. 30"
+      }
+    ],
+    "id": "acemoglu-robinson-santos-2013-replicacion",
+    "nombre": "Acemoglu, Robinson y Santos (2013): presencia paramilitar y guerrillera por municipio y elecciones 1991-2006",
+    "tipo": "replicacion",
+    "productor": "Daron Acemoglu, James A. Robinson y Rafael J. Santos-Villagrán (MIT, Harvard, Universidad de los Andes)",
+    "url": "https://economics.mit.edu/people/faculty/daron-acemoglu/data-archive",
+    "acceso": "abierto",
+    "formato": "dta",
+    "cobertura": {
+      "desde": 1991,
+      "hasta": 2006,
+      "huecos": "Ataques solo 1997-2005 (allguer_allauc.dta) y desplazados por actor 1997-2007 (dispar.dta, dispguer.dta) (presencia 1997-2001 como medida principal); elecciones de Senado, Cámara y presidencial 1991-2006. 1.131 municipios en presence.dta."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "cod_dane",
+      "par_9701 (ataques paramilitares por mil hab. 1997-2001)",
+      "guer_9701",
+      "par_9701d (desplazados)",
+      "p_presence",
+      "g_presence",
+      "dumpar_9701",
+      "pobav",
+      "dcoca",
+      "damapola",
+      "ginix (Gini de tierras 1985)",
+      "up86 (voto Unión Patriótica 1986)",
+      "ags",
+      "nbi",
+      "rur",
+      "altura",
+      "eficiencia (Eficiencia de la Justicia)",
+      "share_third",
+      "votos de senado/cámara/presidente por municipio"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro",
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "120 archivos en el zip (24,9 MB): paneles electorales de Senado y Cámara, presidenciales 1998-2006, presence.dta (1.131 municipios), presence_timev.dta, allguer_allauc.dta (ataques por municipio-año), dispar.dta y dispguer.dta (desplazados por actor), controls.dta. Datos de ataques tomados de CEDE, que a su vez recoge el Observatorio de DDHH de la Vicepresidencia y el DNP (prensa e informes de la Policía). Elecciones de la Registraduría. Los resultados de las tablas se leyeron del PDF; las celdas de la tabla 3 salen desordenadas en el texto extraído, por eso solo se citan las que repite el texto principal.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): descargado el zip (24,9 MB; 120 archivos y 3 carpetas) y el PDF del artículo (JEEA 11(1), con la tabla 3 en la p. 28 y el texto en la p. 30); leídos presence.dta (1.131 municipios, 35 columnas), controls.dta, presence_timev.dta (1998, 2002, 2006), allguer_allauc.dta (1997-2005, 9.684 filas), dispar.dta y dispguer.dta (1997-2007). Confirmados con el texto los valores citados de la tabla 3 (16,59 / 1,815; 16,18 / 1,856; 11,73 / 1,798; 7,99 / 1,604; 42,22 / 5,944; 38,66 / 5,478) y el 25 % de terceros antes de 2001 (24,761 en la tabla 2). El artículo confirma que los ataques vienen de CEDE, que recoge al Observatorio de la Vicepresidencia y al DNP. Corregido: desplazados hasta 2007",
+      "fecha": "2026-12"
+    },
+    "cita": "Acemoglu, D., Robinson, J. A. y Santos, R. J. (2013). The Monopoly of Violence: Evidence from Colombia. Journal of the European Economic Association, vol. 11, pp. 5-44. NBER WP 15578."
+  },
+  {
+    "url_datos": "https://cgdev.org/doc/events/1.28.09/Dube_commodities_conflict.pdf",
+    "licencia": null,
+    "parametros": [
+      {
+        "nombre": "Café: intensidad cafetera × log precio interno, ataques guerrilleros",
+        "valor": -0.141,
+        "unidad": "ataques por municipio-año por unidad de (miles de ha cafeteras × log del precio interno del café)",
+        "contexto": "Error estándar 0,077; IV; 1994-2005; N = 10.701",
+        "donde": "Tabla II, panel A, columna 1 (borrador 2008)"
+      },
+      {
+        "nombre": "Café: ataques paramilitares",
+        "valor": -0.048,
+        "unidad": "ataques por municipio-año por unidad de (miles de ha cafeteras × log del precio interno)",
+        "contexto": "Error estándar 0,021",
+        "donde": "Tabla II, panel A, columna 2"
+      },
+      {
+        "nombre": "Café: choques armados",
+        "valor": -0.261,
+        "unidad": "choques por municipio-año por unidad de (miles de ha cafeteras × log del precio interno)",
+        "contexto": "Error estándar 0,070",
+        "donde": "Tabla II, panel A, columna 3"
+      },
+      {
+        "nombre": "Café: muertes relacionadas con la guerra",
+        "valor": -0.918,
+        "unidad": "muertes por municipio-año por unidad de (miles de ha cafeteras × log del precio interno)",
+        "contexto": "Error estándar 0,309",
+        "donde": "Tabla II, panel A, columna 4"
+      },
+      {
+        "nombre": "Caída de 68 % del precio del café (1997-2003) en un municipio cafetero promedio: ataques guerrilleros",
+        "valor": 0.04,
+        "unidad": "fracción adicional",
+        "contexto": "Frente a municipios no cafeteros",
+        "donde": "Introducción del borrador"
+      },
+      {
+        "nombre": "Misma caída: ataques paramilitares",
+        "valor": 0.07,
+        "unidad": "fracción adicional",
+        "contexto": "Idem",
+        "donde": "Introducción del borrador"
+      },
+      {
+        "nombre": "Alza de 137 % del precio del petróleo (1998-2005): ataques paramilitares en municipio productor promedio",
+        "valor": 0.13,
+        "unidad": "fracción adicional",
+        "contexto": "En municipio por donde pasa el oleoducto: 0,27",
+        "donde": "Introducción del borrador"
+      },
+      {
+        "nombre": "Misma caída de 68 % del precio del café: choques armados",
+        "valor": 0.08,
+        "unidad": "fracción adicional",
+        "contexto": "Frente a municipios no cafeteros",
+        "donde": "Introducción del borrador"
+      },
+      {
+        "nombre": "Misma caída de 68 % del precio del café: muertes relacionadas con la guerra",
+        "valor": 0.06,
+        "unidad": "fracción adicional",
+        "contexto": "Frente a municipios no cafeteros",
+        "donde": "Introducción del borrador"
+      }
+    ],
+    "id": "dube-vargas-2013-estudio",
+    "nombre": "Dube y Vargas (2013): choques de precios de materias primas y conflicto (café y petróleo)",
+    "tipo": "estudio",
+    "productor": "Oeindrila Dube (Harvard) y Juan F. Vargas (Universidad del Rosario)",
+    "url": "https://ideas.repec.org/a/oup/restud/v80y2013i4p1384-1421.html",
+    "acceso": "abierto",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1988,
+      "hasta": 2005,
+      "huecos": "Los valores de abajo salen del borrador del 12-nov-2008 (CGD), no del artículo publicado, que pudo cambiar cifras. El PDF del REStud devolvió 403 a curl."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "ataques guerrilleros",
+      "ataques paramilitares",
+      "choques",
+      "muertes relacionadas con la guerra",
+      "intensidad cafetera × log del precio del café",
+      "producción petrolera × log del precio del petróleo"
+    ],
+    "modulos": [
+      "territorio",
+      "externo",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "Mecanismo: precio agrícola (intensivo en trabajo) cae, baja el costo de oportunidad de reclutarse y sube la violencia (efecto de costo de oportunidad); precio del petróleo sube, aumenta el botín por captura de rentas municipales y sube la violencia (efecto de rapacidad). Es el parámetro central para conectar el módulo externo (precios) con el territorial. Los datos del panel están en dube-vargas-panel-municipal-1988-2005. Verificación: la intensidad cafetera del borrador está en miles de hectáreas (1997), así que los coeficientes son por miles de ha × log del precio.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl 200 al PDF de cgdev.org (redirige a www.cgdev.org/sites/default/files/archive/..., 1,6 MB); pdftotext y lectura de la introducción y de la tabla II (1994-2005, panel A): -0,141 (0,077), -0,048 (0,021), -0,261 (0,070), -0,918 (0,309), N = 10.701, y las cifras de la introducción (68 %: 4 %, 7 %, 8 %, 6 %; 137 %: 13 % y 27 %), todas correctas; ideas.repec.org 200 con el resumen. El artículo publicado (REStud 80(4)) no se pudo abrir (403 a curl), de modo que los valores son del borrador de nov-2008",
+      "fecha": "2026-12"
+    },
+    "cita": "Dube, O. y Vargas, J. F. (2013). Commodity Price Shocks and Civil Conflict: Evidence from Colombia. Review of Economic Studies 80(4): 1384-1421. Borrador: Center for Global Development, 12-nov-2008."
+  },
+  {
+    "url_datos": "https://www.datos.gov.co/resource/krnc-8azs.json?$select=vigencia,cod_ciudad_muni,sum(per_ocu)&$where=fecha_corte='30/09/2026'&$group=vigencia,cod_ciudad_muni&$limit=50000",
+    "licencia": "CC BY-SA 4.0",
+    "parametros": [
+      {
+        "nombre": "Personas desplazadas por ocurrencia, 1985 (corte 30/09/2026)",
+        "valor": 31622,
+        "unidad": "personas/año",
+        "contexto": "Suma nacional de per_ocu con fecha_corte = '30/09/2026'",
+        "donde": "krnc-8azs, agregación por vigencia"
+      },
+      {
+        "nombre": "Personas desplazadas por ocurrencia, 2002 (corte 30/09/2026)",
+        "valor": 816111,
+        "unidad": "personas/año",
+        "contexto": "Pico de la serie; suma nacional de per_ocu con fecha_corte = '30/09/2026'",
+        "donde": "krnc-8azs, agregación por vigencia"
+      }
+    ],
+    "id": "ruv-desplazamiento-municipal-datos-gov-co",
+    "nombre": "RUV: víctimas de desplazamiento forzado por año y municipio (ocurrencia y llegada), Unidad para las Víctimas",
+    "tipo": "panel",
+    "productor": "Unidad para la Atención y Reparación Integral a las Víctimas (UARIV)",
+    "url": "https://www.datos.gov.co/resource/krnc-8azs.json",
+    "acceso": "abierto",
+    "formato": "json",
+    "cobertura": {
+      "desde": 1985,
+      "hasta": 2026,
+      "huecos": "La columna vigencia va de 1985 a 2026. El conjunto acumula todas las fechas de corte mensuales (27 distintas) y 24.714.332 filas: sumar sin filtrar fecha_corte multiplica los totales (en la prueba, 2002 daba 18,5 millones de personas)."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "fecha_corte",
+      "cod_ciudad_muni",
+      "ciudad_municipio",
+      "vigencia",
+      "hecho",
+      "sexo",
+      "etnia",
+      "discapacidad",
+      "ciclo_vital",
+      "per_ocu",
+      "per_llegada",
+      "eventos"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Es la única serie municipal anual que arranca en 1985 para todo el país junto con los certificados de defunción del DANE. Cuenta personas incluidas en el RUV por año de ocurrencia: los años antiguos se alimentan de declaraciones posteriores al hecho y pueden revisarse en cada corte (por verificar con la metodología de la UARIV). Hay que filtrar a una sola fecha_corte (por ejemplo 30/09/2026 en el formato dd/mm/aaaa; algunos cortes traen otro formato de fecha). Verificación: la consulta de url_datos tarda de 5 a 30 s y, sin $limit, devuelve solo 1.000 filas (el máximo por defecto de SoQL); con $limit=50000 devuelve las 41.815 combinaciones. Hay cortes más recientes que 30/09/2026 (hasta 31/10/2026). Unas 24 mil de los 10,8 millones de personas del corte tienen cod_ciudad_muni = '0' (sin municipio).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl a /api/views y /resource: 24.714.332 filas, 27 valores de fecha_corte (con formatos mezclados), vigencia 1985-2026, hecho único «Desplazamiento forzado», licencia CC BY-SA 4.0, actualizado 13-nov-2026; suma de per_ocu con corte 30/09/2026: 10,8 millones, 1985=31.622, 1995=119.850, 2002=816.111, 2010=249.682, 2016=140.219, 2025=312.621. Corregido: url_datos devolvía solo 1.000 filas por falta de $limit (y con timeout de 40 s no respondía)",
+      "fecha": "2026-12"
+    },
+    "cita": "Unidad para las Víctimas. Reporte víctimas desplazamiento anualizado ocurrencia y llegada, cifra municipal. datos.gov.co id krnc-8azs. Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://www.datos.gov.co/resource/9qih-4vkc.json?$limit=100",
+    "licencia": "CC BY-SA 4.0",
+    "parametros": [],
+    "id": "ruv-cifras-hechos-municipal-datos-gov-co",
+    "nombre": "RUV: cifras de víctimas por hecho victimizante, municipal (año en curso por corte mensual)",
+    "tipo": "panel",
+    "productor": "Unidad para la Atención y Reparación Integral a las Víctimas (UARIV)",
+    "url": "https://www.datos.gov.co/resource/9qih-4vkc.json",
+    "acceso": "abierto",
+    "formato": "json",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2026,
+      "huecos": "La descripción dice que trae solo el año en curso con actualización mensual, pero el conjunto apila 28 cortes mensuales (jul-2024 a oct-2026, unas 430 mil filas por corte; 11.566.909 en total) y no tiene columna de año de ocurrencia: sirve para el corte reciente, no para series por año. La serie histórica por hecho hay que pedirla al portal de UARIV. Hay que filtrar a una sola fecha_corte."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "fecha_corte",
+      "cod_ciudad_muni",
+      "param_hecho",
+      "hecho",
+      "etnia",
+      "sexo",
+      "ciclo_vital",
+      "per_ocu",
+      "per_decla",
+      "per_ubic",
+      "eventos"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Sirve para ver los hechos recientes por municipio. Para la serie de largo plazo usar el desplazamiento anualizado (ruv-desplazamiento-municipal-datos-gov-co). Existen además cifras nacionales, departamentales y territoriales (ids wy34-4u9y, rz2g-mxda, izf8-2qpv), no consultadas. Verificación: cod_ciudad_muni viene sin cero a la izquierda (5001, no 05001), distinto del código DANE de 5 dígitos del CNMH. En el corte 30/09/2026 hay 16 hechos (Desplazamiento forzado 142.695 filas, Homicidio 51.260, Amenaza 68.919, etc.) y las columnas incluyen per_sa.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl a /api/views y a /resource: 11.566.909 filas, 28 valores de fecha_corte, 19 columnas (incluye per_sa), CC BY-SA 4.0; conteo de hechos en el corte 30/09/2026",
+      "fecha": "2026-12"
+    },
+    "cita": "Unidad para las Víctimas. Cifras de Víctimas por Hechos Municipal. datos.gov.co id 9qih-4vkc. Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": null,
+    "licencia": null,
+    "parametros": [],
+    "id": "uariv-datospaz-portal",
+    "nombre": "DatosPaz de la Unidad para las Víctimas: visores, boletines y cifras RUV (incluye desplazamiento por municipio)",
+    "tipo": "portal",
+    "productor": "Unidad para las Víctimas",
+    "url": "https://datospaz.unidadvictimas.gov.co/",
+    "acceso": "abierto",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2026,
+      "huecos": "Los visores no ofrecen descarga masiva; los boletines y cifras son PDF mensuales."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "víctimas por hecho victimizante",
+      "ocurrencia",
+      "declaración",
+      "ubicación",
+      "sujetos de atención"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Para datos descargables a escala municipal es mejor la API de datos.gov.co.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): curl 200 (text/html) a la portada; no se enumeraron visores ni boletines",
+      "fecha": "2026-12"
+    },
+    "cita": "Unidad para las Víctimas. DatosPaz. https://datospaz.unidadvictimas.gov.co/ . Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://www.datos.gov.co/resource/m8fd-ahd9.json?$select=date_extract_y(fecha_hecho)%20as%20y,sum(cantidad)%20as%20n&$group=y&$order=y",
+    "licencia": "CC BY-SA 4.0",
+    "parametros": [
+      {
+        "nombre": "Víctimas de homicidio, 2003",
+        "valor": 22619,
+        "unidad": "víctimas/año",
+        "contexto": "Suma de cantidad",
+        "donde": "m8fd-ahd9, agregación por año"
+      },
+      {
+        "nombre": "Víctimas de homicidio, 2012",
+        "valor": 15833,
+        "unidad": "víctimas/año",
+        "contexto": "Idem",
+        "donde": "m8fd-ahd9"
+      },
+      {
+        "nombre": "Víctimas de homicidio, 2017 (mínimo de la serie completa)",
+        "valor": 11957,
+        "unidad": "víctimas/año",
+        "contexto": "Idem",
+        "donde": "m8fd-ahd9"
+      },
+      {
+        "nombre": "Víctimas de homicidio, 2024",
+        "valor": 13497,
+        "unidad": "víctimas/año",
+        "contexto": "Idem",
+        "donde": "m8fd-ahd9"
+      }
+    ],
+    "id": "mindefensa-policia-homicidio-municipal",
+    "nombre": "Homicidios por municipio y fecha, Ministerio de Defensa y Policía Nacional",
+    "tipo": "eventos",
+    "productor": "Ministerio de Defensa Nacional, con datos de la Policía Nacional (SIEDCO)",
+    "url": "https://www.datos.gov.co/resource/m8fd-ahd9.json",
+    "acceso": "abierto",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2026,
+      "huecos": "Empieza en 2003-01-01. Antes de 2003, usar los certificados de defunción del DANE (1979-2002). 346.287 filas."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "fecha_hecho",
+      "cod_depto",
+      "cod_muni",
+      "municipio",
+      "zona",
+      "sexo",
+      "arma_medio",
+      "_modalidad_presunta",
+      "cantidad"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "Los mismos tableros traen secuestro (d7zw-hpf4, 10.493 filas, 2003-2026), extorsión (q2ib-t9am, 133.833, 2003-2026) y masacres (u8eq-92tb, 456 filas, solo desde 2022-01-02). La Policía también publica en datos.gov.co delitos sexuales desde 2010 (fpe5-yrmw), amenazas (meew-mguv) y hurtos. Cifras sujetas a revisión por la Fiscalía.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl a /api/views y /resource: 346.287 filas, fecha_hecho 2003-01-01 a 2026-10-31, CC BY-SA 4.0, actualizado 17-nov-2026; suma de cantidad por año recalculada (2003=22.619, 2012=15.833, 2017=11.957, 2024=13.497, 2025=14.038; 2026 incompleto, 11.537 hasta octubre); 2017 es el mínimo de los años completos. SECUESTRO 10.493 filas (2003-2026), EXTORSIÓN 133.833 (2003-2026) y MASACRES 456 (desde 2022-01-02) confirmados; los ids fpe5-yrmw y meew-mguv existen",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional. HOMICIDIO, datos.gov.co id m8fd-ahd9. Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://www.datos.gov.co/resource/8hqm-7fdt.json",
+    "licencia": "CC BY-SA 4.0",
+    "parametros": [],
+    "id": "medicina-legal-homicidios-y-desaparecidos",
+    "nombre": "Medicina Legal: presuntos homicidios 2015-2024 (cifras definitivas) y desaparecidos históricos (SIRDEC)",
+    "tipo": "microdatos",
+    "productor": "Instituto Nacional de Medicina Legal y Ciencias Forenses",
+    "url": "https://www.datos.gov.co/resource/vtub-3de2.json",
+    "acceso": "abierto",
+    "formato": "json",
+    "cobertura": {
+      "desde": 1930,
+      "hasta": 2026,
+      "huecos": "Homicidios solo 2015-2024 (125.284 registros). Desaparecidos 1930-septiembre 2026 (215.058 registros), pero la parte antigua es mínima y los años traen valores «Sin información»."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "año del hecho",
+      "código DANE del municipio",
+      "sexo",
+      "grupo etario",
+      "pertenencia étnica",
+      "presunto agresor detallado",
+      "mecanismo causal",
+      "escenario del hecho",
+      "circunstancia"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "Los registros de homicidios traen el presunto agresor y la circunstancia, útil para separar violencia política de violencia común. La publicación Forensis completa (PDF anuales) está en medicinalegal.gov.co, que respondió 403 a curl; no se consultó. Verificación: en el campo url_datos está el conjunto de desaparecidos (8hqm-7fdt); los homicidios son vtub-3de2 (campo url). El año de desaparición máximo aparece como «Sin información».",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl a /api/views y /resource: vtub-3de2 = 125.284 registros (2015-2024; de 11.585 en 2015 a 14.260 en 2023), 8hqm-7fdt = 215.058 registros con año desde 1930; ambos CC BY-SA 4.0; columnas leídas (presunto_agresor_detallado, circunstancia_del_hecho_detallada, codigo_dane_municipio, etc.). medicinalegal.gov.co no se probó de nuevo",
+      "fecha": "2026-12"
+    },
+    "cita": "Instituto Nacional de Medicina Legal y Ciencias Forenses. Presuntos homicidios. Colombia, 2015 a 2024. Cifras definitivas, datos.gov.co id vtub-3de2. Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/396/get-microdata",
+    "licencia": "Microdatos anonimizados de uso público, con cita obligatoria; la copia y redistribución en medios electrónicos exige permiso escrito del DANE",
+    "parametros": [
+      {
+        "nombre": "Defunciones registradas en el archivo de 1985",
+        "valor": 153947,
+        "unidad": "defunciones",
+        "contexto": "Cálculo en la verificación; 1.003 municipios de ocurrencia",
+        "donde": "Defun1985.txt (zip del catálogo 396)"
+      },
+      {
+        "nombre": "Homicidios en 1985 (causa básica 96xx, CIE-9 E960-E969; igual a cau_homol = 101)",
+        "valor": 12101,
+        "unidad": "víctimas/año",
+        "contexto": "Cálculo en la verificación; para comparar con CNMH (1.229 asesinatos selectivos en 1985) y con HRDAG",
+        "donde": "Defun1985.txt, columnas c_bas1 y cau_homol"
+      }
+    ],
+    "id": "dane-eevv-defunciones-microdatos-1979-2022",
+    "nombre": "DANE: Estadísticas Vitales, certificados de defunción con municipio de ocurrencia y causa (1979-2025)",
+    "tipo": "microdatos",
+    "productor": "Departamento Administrativo Nacional de Estadística (DANE)",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/396",
+    "acceso": "abierto",
+    "formato": "zip por año con txt tabulado y sav (1979-1991: Defun1979.zip ... Defun1991.zip); BD-EEVV-Defuncionesnofetales-AAAA.zip desde 2023",
+    "cobertura": {
+      "desde": 1979,
+      "hasta": 2025,
+      "huecos": "Catálogos del DANE con defunciones: 1979-1991 (396), 1992-1996 (397), 1997 (398), 1998-2007 (366), 2008-2011 (375), 2012-2013 (377), 2014 (420), 2015 (475), 2016 (519), 2017-2018 (652), 2019 (696), 2020 (732), 2021 (775), 2022 (807), 2023 (876), 2024 (878) y 2025 (915; publicado 29-sep-2026); solo se descargó 1985, el resto sin abrir. Corregido: la lista anterior daba 2015-2018 como huecos y llegaba a 2022. El catálogo parte la serie en 1997 y 1998; la clasificación de causas pudo cambiar (CIE-9 a CIE-10; por confirmar). El subregistro y el «sin información» de causa o municipio crecen en las zonas de conflicto."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "cod_dpto y cod_munic (departamento y municipio de ocurrencia)",
+      "ano y mes",
+      "sexo",
+      "gru_ed1 (grupo de edad)",
+      "est_civil",
+      "codptore y codmunre (departamento y municipio de residencia)",
+      "sit_defun (sitio de la defunción)",
+      "c_bas1 (causa básica, 4 dígitos)",
+      "cons_exp",
+      "cau_homol (causa homologada; 101 = homicidio en 1985)",
+      "(las ediciones posteriores traen más campos, sin revisar)"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "Es la única fuente de homicidios por municipio para 1979-2002, antes de la serie de la Policía. El repositorio de HRDAG remite al catálogo 795 del DANE como fuente de microdatos. Conteo por causa externa (códigos CIE estándar: X85-Y09 en CIE-10; E960-E969 en CIE-9) da homicidios por municipio-año. Para los años 1970-1978 el catálogo probado no tiene microdatos. Verificación: los microdatos de 1979-1991 bajan sin inicio de sesión desde /catalog/396/download/<id> (por ejemplo 6344 = 1979 y 6350 = 1985), un zip por año; el de 1985 pesa 2,9 MB. La causa homologada permite contar homicidios (cau_homol = 101 en 1985) sin recodificar CIE. El catálogo 795 es el de CEV-JEP-HRDAG.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl 200 a los catálogos 396, 397, 398, 366, 375, 377, 420, 475, 519, 652, 696, 732, 775, 807, 876, 878, 915 y 795 (títulos leídos); la página get-microdata del 396 lista Defun1979 a Defun1991; descargado Defun1985.zip (2,9 MB; txt de 153.947 filas con 14 columnas y sav) y contados 12.101 homicidios (c_bas1 96xx = cau_homol 101) y 1.003 municipios. Corregido: cobertura hasta 2025 (decía 2022 y que faltaban 2015-2018), formato y variables; del resto de años no se abrió el contenido",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Estadísticas Vitales - EEVV - 1979-1991 (y siguientes), Archivo Nacional de Datos, https://microdatos.dane.gov.co/index.php/catalog/396 . Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://www.datos.gov.co/resource/sgp4-3e6k.json?$limit=100",
+    "licencia": "CC BY-SA 4.0",
+    "parametros": [],
+    "id": "presidencia-minas-antipersonal-eventos-1990-2023",
+    "nombre": "Eventos de minas antipersonal, artefactos explosivos improvisados y municiones sin explotar por municipio",
+    "tipo": "eventos",
+    "productor": "Presidencia de la República (Descontamina Colombia)",
+    "url": "https://www.datos.gov.co/resource/sgp4-3e6k.json",
+    "acceso": "abierto",
+    "formato": "json",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2023,
+      "huecos": "39.171 filas; el máximo del año en el conjunto es 2023 aunque la descripción habla de «hasta el mes anterior al corte». Las coordenadas son de la cabecera municipal, no del sitio exacto."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "tipo_evento",
+      "codigo_dane_municipio",
+      "a_o",
+      "mes",
+      "evento",
+      "tipo_lugar",
+      "tipo_area",
+      "latitud_cabecera",
+      "longitud_cabecera"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Indicador de control territorial en disputa: las minas se siembran donde el actor armado defiende un corredor. El CNMH tiene su propio conjunto de minas dentro del SIEVCAC (grup-7tjb).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl a /api/views y /resource: 39.171 filas, a_o 1990-2023, CC BY-SA 4.0",
+      "fecha": "2026-12"
+    },
+    "cita": "Presidencia de la República de Colombia. Eventos Minas Antipersonal en Colombia, datos.gov.co id sgp4-3e6k. Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://uniandes.sharepoint.com/:f:/r/sites/datos_cede/Documentos%20compartidos/Panel%20Municipal",
+    "licencia": "Catálogo CEDE: bases «públicas» para usuarios de Uniandes con su cuenta; usuarios externos deben pedirlas por correo al CEDE",
+    "parametros": [],
+    "id": "cede-panel-municipal",
+    "nombre": "Panel Municipal del CEDE (1993-2023): características generales, conflicto y violencia, buen gobierno, agricultura, educación y salud",
+    "tipo": "panel",
+    "productor": "Centro de Estudios sobre Desarrollo Económico (CEDE), Universidad de los Andes",
+    "url": "https://datoscede.uniandes.edu.co/catalogo-de-datos/",
+    "acceso": "solicitud",
+    "formato": "dta",
+    "cobertura": {
+      "desde": 1993,
+      "hasta": 2023,
+      "huecos": "Rango declarado en el catálogo (1993-2023); el rango de cada variable no se pudo verificar sin acceso. Sin datos municipales antes de 1993 en este panel."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "agricultura",
+      "buen gobierno",
+      "características generales de los municipios",
+      "conflicto y violencia",
+      "educación",
+      "salud"
+    ],
+    "modulos": [
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro",
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "Acemoglu et al. y Osorio usan datos de ataques de CEDE (verificado en sus paquetes). El enlace de descarga es una carpeta de SharePoint que pide inicio de sesión de Microsoft: acceso externo solo por solicitud al CEDE. El catálogo también lista Homicidios histórico 2003-2017 y Víctimas de lesiones personales 2003-2014 (CESED, municipal), Servicios financieros 2008-2014, los censos de 1964, 1973, 1985 y 1993 y MAPS 2019 y 2021 (encuesta en zonas PDET). El documento de metodología es Acevedo y Bornacelly (2014), ver cede-panel-municipal-documento. Verificación: el catálogo dice «Año: 1993-2023. Cobertura: Municipal» y que los usuarios externos deben pedir las bases por correo; los conjuntos adicionales citados (Homicidios histórico 2003-2017, Víctimas de lesiones personales 2003-2014, Servicios financieros 2008-2014, censos 1964, 1973, 1985 y 1993, MAPS 2019 y 2021) existen. Sin acceso no se pueden confirmar las variables de conflicto del panel.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F04 (5-dic-2026): curl 200 a la página del catálogo y lectura de su texto (Panel Municipal CEDE, 1993-2023, municipal; temas: agricultura, buen gobierno, características generales, conflicto y violencia, educación y salud; solicitud por correo para externos); el enlace de datos redirige al inicio de sesión de Microsoft; no se descargó nada; variables y años por variable sin verificar",
+      "fecha": "2026-12"
+    },
+    "cita": "CEDE, Universidad de los Andes. Panel Municipal CEDE 1993-2023, Catálogo de datos. https://datoscede.uniandes.edu.co/catalogo-de-datos/ . Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/8510/dcede2014-26.pdf",
+    "licencia": null,
+    "parametros": [],
+    "id": "cede-panel-municipal-documento",
+    "nombre": "Acevedo y Bornacelly (2014): Panel Municipal del CEDE (documento de metodología y diccionario)",
+    "tipo": "documento",
+    "productor": "Karina Acevedo e Iván Bornacelly, CEDE, Universidad de los Andes",
+    "url": "https://ideas.repec.org/p/col/000089/012223.html",
+    "acceso": "abierto",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1993,
+      "hasta": 2014,
+      "huecos": "Describe la versión 2014 del panel; el panel vigente llega a 2023."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "diccionario de variables del panel (no leído)"
+    ],
+    "modulos": [
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "calidad": "alta",
+    "notas": "El PDF de repositorio.uniandes.edu.co devuelve 403 con un desafío anti-bots a curl y no se fuerza; la ficha de RePEc sí abre. Hay que leer el diccionario para saber qué variables de conflicto trae (acciones armadas por grupo, capturas, bajas, incautaciones). Verificación: el resumen de la ficha de RePEc (Documentos CEDE 12223 en RePEc) lista características generales, variables fiscales, conflicto y violencia, sector agrícola y tierras, y educación; no menciona buen gobierno ni salud, que el catálogo actual sí lista.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): ideas.repec.org 200 (título, autores, resumen y enlace al PDF); el PDF de repositorio.uniandes.edu.co redirige a una página «challenge» anti-bots (403 con HEAD), no se forzó",
+      "fecha": "2026-12"
+    },
+    "cita": "Acevedo, K. M. y Bornacelly, I. D. (2014). Panel Municipal del CEDE. Documentos CEDE 2014-26, Universidad de los Andes."
+  },
+  {
+    "url_datos": "https://www.datos.gov.co/resource/nkjx-rsq7.json?$limit=100",
+    "licencia": "CC BY-SA 4.0",
+    "parametros": [],
+    "id": "dnp-medicion-desempeno-municipal-2016-2020",
+    "nombre": "Medición del Desempeño Municipal (MDM) del DNP, 2016-2020",
+    "tipo": "indice",
+    "productor": "Departamento Nacional de Planeación (DNP)",
+    "url": "https://www.datos.gov.co/resource/nkjx-rsq7.json",
+    "acceso": "abierto",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2020,
+      "huecos": "Solo 5 años (4.404 filas por año, unos 1.100 municipios) en este conjunto; el DNP publica ediciones más recientes en otros canales no probados."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "codigo_entidad",
+      "indicador (MDM, componente de gestión, componente de resultados, grupo de dotaciones iniciales)",
+      "dato",
+      "anio"
+    ],
+    "modulos": [
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Mide gestión y resultados municipales ajustados por dotaciones iniciales. Sirve como capacidad estatal territorial reciente. No cubre 1970-2015.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl a /api/views y /resource: 4.404 filas por año (2016-2020), 4 indicadores de 1.101 municipios cada uno (MDM, componente de gestión, de resultados y dotaciones iniciales); columnas codigo_entidad, indicador, dato, anio, mes",
+      "fecha": "2026-12"
+    },
+    "cita": "DNP. Medición del Desempeño Municipal, datos.gov.co id nkjx-rsq7. Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://www.datos.gov.co/resource/i594-3uqz.json?$limit=100",
+    "licencia": "CC BY-SA 4.0",
+    "parametros": [],
+    "id": "procuraduria-integra-2017-2018",
+    "nombre": "INTEGRA: Índice Integral de Legalidad (Procuraduría), por entidad territorial",
+    "tipo": "indice",
+    "productor": "Procuraduría General de la Nación",
+    "url": "https://www.datos.gov.co/resource/i594-3uqz.json",
+    "acceso": "abierto",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2017,
+      "hasta": 2018,
+      "huecos": "Solo dos periodos de medición (3.845 filas de 2017 y 1.518 de 2018)."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "codigo_dane_municipio",
+      "periodo_medicion",
+      "talento_humano",
+      "misional",
+      "control_interno",
+      "transparencia",
+      "gestion_documental",
+      "planeacion",
+      "contratacion",
+      "financiero",
+      "amenaza",
+      "proteccion",
+      "integra"
+    ],
+    "modulos": [
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Mide cumplimiento normativo con una dimensión de amenaza de corrupción; se solapa con el módulo estado.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl a /api/views y /resource: 3.845 filas en 2017 y 1.518 en 2018; columnas verificadas (codigo_dane_municipio, periodo_medicion, talento_humano ... integra)",
+      "fecha": "2026-12"
+    },
+    "cita": "Procuraduría General de la Nación. INTEGRA (Índice Integral de Legalidad), datos.gov.co id i594-3uqz. Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://www.datos.gov.co/resource/gdxc-w37w.json?$limit=2000",
+    "licencia": "CC BY-SA 4.0",
+    "parametros": [
+      {
+        "nombre": "Municipios y áreas no municipalizadas en DIVIPOLA",
+        "valor": 1122,
+        "unidad": "unidades",
+        "contexto": "Corte 30-dic-2024",
+        "donde": "gdxc-w37w, conteo"
+      }
+    ],
+    "id": "dane-divipola-municipios",
+    "nombre": "DIVIPOLA: códigos y coordenadas de los municipios de Colombia (corte 30-dic-2024)",
+    "tipo": "serie",
+    "productor": "Departamento Administrativo Nacional de Estadística (DANE)",
+    "url": "https://www.datos.gov.co/resource/gdxc-w37w.json",
+    "acceso": "abierto",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2024,
+      "hasta": 2024,
+      "huecos": "Solo el corte actual (1.122 municipios y áreas no municipalizadas). Los municipios creados o divididos desde 1970 obligan a un cuadro de equivalencias; el panel de Dube y Vargas marca 'multsplit' para ello."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "cod_dpto",
+      "dpto",
+      "cod_mpio",
+      "nom_mpio",
+      "tipo_municipio",
+      "longitud",
+      "latitud"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "calidad": "alta",
+    "notas": "Clave de unión de todas las bases por código DANE. Para 1970 la división era menor y cambió con la Constitución de 1991.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl a /api/views y /resource: 1.122 filas",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. DIVIPOLA - Códigos municipios, datos.gov.co id gdxc-w37w. Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://peaceaccords.nd.edu/wp-content/uploads/2025/06/Colombia_PAM_CB_ColombiaMatrix_Long-2.xlsx",
+    "licencia": null,
+    "parametros": [
+      {
+        "nombre": "Estipulaciones sin iniciar (nivel 0), dic-2016",
+        "valor": 0.853,
+        "unidad": "fracción de 578",
+        "contexto": "Cálculo propio",
+        "donde": "Colombia_PAM_CB_ColombiaMatrix_Long-2.xlsx, hoja final_data"
+      },
+      {
+        "nombre": "Estipulaciones sin iniciar (nivel 0), dic-2018",
+        "valor": 0.298,
+        "unidad": "fracción de 578",
+        "contexto": "Cálculo propio",
+        "donde": "idem"
+      },
+      {
+        "nombre": "Estipulaciones en nivel 3 (completa), dic-2018",
+        "valor": 0.235,
+        "unidad": "fracción de 578",
+        "contexto": "Cálculo propio",
+        "donde": "idem"
+      },
+      {
+        "nombre": "Estipulaciones en nivel 3 (completa), dic-2021",
+        "valor": 0.306,
+        "unidad": "fracción de 578",
+        "contexto": "Cálculo propio",
+        "donde": "idem"
+      },
+      {
+        "nombre": "Estipulaciones sin iniciar (nivel 0), nov-2024",
+        "valor": 0.092,
+        "unidad": "fracción de 578",
+        "contexto": "Cálculo propio",
+        "donde": "idem"
+      },
+      {
+        "nombre": "Estipulaciones en nivel 3 (completa), nov-2024",
+        "valor": 0.339,
+        "unidad": "fracción de 578",
+        "contexto": "Cálculo propio",
+        "donde": "idem"
+      }
+    ],
+    "id": "kroc-pam-colombia-barometer-2025",
+    "nombre": "Barómetro de Implementación del Acuerdo de Paz en Colombia (Kroc / PAM): 578 estipulaciones, nivel mensual 0-3, dic-2016 a nov-2024",
+    "tipo": "indice",
+    "productor": "Instituto Kroc de Estudios Internacionales de Paz, Universidad de Notre Dame",
+    "url": "https://peaceaccords.nd.edu/data",
+    "acceso": "abierto",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2024,
+      "huecos": "Nacional, no municipal; 96 meses (dic-2016 a nov-2024). La página no declara licencia."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "point_name",
+      "theme_name",
+      "subtheme_name",
+      "stipulation",
+      "month_year",
+      "general_imp_level (0-3)",
+      "gender_imp_level",
+      "ethnic_imp_level"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "calidad": "alta",
+    "notas": "Escala ordinal 0-3 según el libro de códigos (0 = sin avance y 3 = completa por la convención de PAM; las etiquetas intermedias no vienen en el libro de códigos leído). Aporta la velocidad de implementación de un pacto entre el Estado y un grupo armado (nivel 3 llega a un tercio en ocho años). También hay un conjunto PAM_ID 2.0 de acuerdos de paz del mundo para comparar, 130 estipulaciones de género y 80 étnicas marcadas, y informes trimestrales en peaceaccords.nd.edu/barometer/colombia-reports.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl 200 al xlsx (31,3 MB; la página /data devuelve 403 con un User-Agent de navegador y 200 con el de curl); leída la hoja final_data: 55.488 filas (578 estipulaciones × 96 meses, de dic-2016 a nov-2024; el mes se escribe «dec_2016») y recalculadas las proporciones por nivel: dic-2016 nivel 0 = 85,3 % y nivel 3 = 3,6 %; dic-2017 nivel 3 = 18,0 %; dic-2018 29,8 % y 23,5 %; dic-2021 nivel 3 = 30,6 %; nov-2024 9,2 % y 33,9 %. Hojas: final_data, general_matrix, gender_submatrix, ethnic_submatrix. Corregido: 55.488 filas, no 55.489",
+      "fecha": "2026-12"
+    },
+    "cita": "Instituto Kroc de Estudios Internacionales de Paz. Colombia Peace Accord Matrix Barometer Dataset (PAM_CB) 2025. Universidad de Notre Dame. https://peaceaccords.nd.edu/data . Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://www.datos.gov.co/resource/gmvf-t63e.json?$limit=100",
+    "licencia": "CC BY-SA 4.0",
+    "parametros": [
+      {
+        "nombre": "Municipios PDET priorizados",
+        "valor": 170,
+        "unidad": "municipios",
+        "contexto": "Decreto 893 de 2017 (según la ficha de datos.gov.co: «priorizados basados en criterios»)",
+        "donde": "idrk-ba8y, conteo"
+      },
+      {
+        "nombre": "Iniciativas PDET registradas",
+        "valor": 33007,
+        "unidad": "iniciativas",
+        "contexto": "Conjunto gmvf-t63e",
+        "donde": "conteo"
+      }
+    ],
+    "id": "art-pdet-municipios-e-iniciativas",
+    "nombre": "Municipios PDET (170) e iniciativas PDET, Agencia de Renovación del Territorio",
+    "tipo": "serie",
+    "productor": "Agencia de Renovación del Territorio (ART)",
+    "url": "https://www.datos.gov.co/resource/idrk-ba8y.json",
+    "acceso": "abierto",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2026,
+      "huecos": "Lista de 170 municipios en 16 subregiones y 33.007 iniciativas de los PATR. Las fechas de creación no vienen en el conjunto."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "cod_subreg",
+      "nom_subreg",
+      "cod_muni",
+      "nom_muni",
+      "pilar",
+      "sector",
+      "descripcion_iniciativa",
+      "en_planes_de_desarrollo_territoriales_2024_2027"
+    ],
+    "modulos": [
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "Define qué municipios reciben la oferta estatal de posconflicto; es la variable de tratamiento para evaluar presencia estatal reciente (ver Fajardo-Steinhäuser 2023). Las 16 subregiones son una agregación natural para pasar de 1.122 municipios a unas pocas decenas de regiones del modelo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl a /api/views y /resource: idrk-ba8y = 170 municipios en 16 subregiones y gmvf-t63e = 33.007 iniciativas (CC BY-SA 4.0); el año de creación no viene en los datos",
+      "fecha": "2026-12"
+    },
+    "cita": "Agencia de Renovación del Territorio. Municipios PDET e Iniciativas PDET, datos.gov.co ids idrk-ba8y y gmvf-t63e. Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://alertastempranas.defensoria.gov.co/",
+    "licencia": null,
+    "parametros": [],
+    "id": "defensoria-alertas-tempranas",
+    "nombre": "Defensoría del Pueblo: Sistema de Alertas Tempranas (alertas, informes de riesgo, mapas y reportes)",
+    "tipo": "documento",
+    "productor": "Defensoría del Pueblo, Sistema de Alertas Tempranas (SAT)",
+    "url": "https://www.defensoria.gov.co/alertas-tempranas",
+    "acceso": "abierto",
+    "formato": "html (tabla paginada) y pdf por alerta",
+    "cobertura": {
+      "desde": 2017,
+      "hasta": 2026,
+      "huecos": "El listado del SAT (alertastempranas.defensoria.gov.co) trae 380 alertas de 2017 a 2026 (001-17 hasta las de 2026), 20 por página en 19 páginas; no se probó si hay alertas anteriores a 2017 ni se descargaron los PDF. Cada alerta es un documento por municipios y veredas."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "número de alerta (nnn-aa)",
+      "tipo (Estructural, Inminencia, otros)",
+      "lugares (municipios y departamento)",
+      "tema clave (actores armados y riesgo)",
+      "fecha",
+      "ficha",
+      "infografía",
+      "PDF",
+      "informes de seguimiento"
+    ],
+    "modulos": [
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "La alerta señala presencia y disputa de actores armados por municipio, con un criterio institucional y no medible de forma homogénea. Se puede armar una tabla alerta-municipio-fecha raspando el listado del SAT; el contenido sobre actores y riesgo está en el PDF. Ejemplo reciente: alerta de inminencia 032-26 para Santa Rosa (Cauca), del 20-nov-2026, con el ELN y los Comandos de Frontera. Corregido: la página www.defensoria.gov.co/alertas-tempranas solo incrusta (iframe) el SAT y no contiene ese ejemplo; el enlace SISAT no es de uso interno sino este listado público.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl 200 a www.defensoria.gov.co/alertas-tempranas (incrusta el SAT) y a alertastempranas.defensoria.gov.co: tabla HTML con filtro de años 2017-2026, «380 alertas», 19 páginas; leída la página 19 (001-17 a 086-18) y la 2 (032-26 Santa Rosa, Cauca, Inminencia, 20/11/2026); los PDF no se descargaron. Corregido: estaba como solo_pagina y con rango sin confirmar",
+      "fecha": "2026-12"
+    },
+    "cita": "Defensoría del Pueblo. Alertas Tempranas. https://www.defensoria.gov.co/alertas-tempranas . Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": null,
+    "licencia": null,
+    "parametros": [
+      {
+        "nombre": "Líderes y defensores asesinados desde enero de 2016 (corte 9-oct-2026)",
+        "valor": 2012,
+        "unidad": "personas",
+        "contexto": "Registro propio de Indepaz",
+        "donde": "Portada de indepaz.org.co"
+      },
+      {
+        "nombre": "Masacres desde enero de 2016 (corte 9-oct-2026)",
+        "valor": 791,
+        "unidad": "masacres",
+        "contexto": "Registro propio de Indepaz",
+        "donde": "Portada"
+      },
+      {
+        "nombre": "Firmantes del acuerdo asesinados (corte 9-oct-2026)",
+        "valor": 525,
+        "unidad": "personas",
+        "contexto": "Registro propio de Indepaz",
+        "donde": "Portada"
+      }
+    ],
+    "id": "indepaz-visores-masacres-lideres-firmantes",
+    "nombre": "Indepaz: visores de masacres, líderes sociales y firmantes del acuerdo asesinados, y desplazamientos",
+    "tipo": "portal",
+    "productor": "Instituto de Estudios para el Desarrollo y la Paz (Indepaz), Observatorio de DDHH y Conflictividades",
+    "url": "https://indepaz.org.co/observatorio-de-derechos-humanos-y-conflictividades/visor-de-masacres-en-colombia/",
+    "acceso": "abierto",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2026,
+      "huecos": "Registro desde enero de 2016 (líderes) y desde 2020 en los informes de masacres. Las cifras de la portada tienen corte 9-oct-2026."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "no verificadas (los visores no se descargaron)"
+    ],
+    "modulos": [
+      "territorio",
+      "sociedad"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Contabilidad de una ONG. No se halló en su sitio un mapa descargable de presencia de grupos armados; el paquete de Osorio sí trae una base de Indepaz con presencia por municipio 2008-2017 (INall). No se encontró una base descargable de los visores.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): curl 200 a la portada y a los visores; la portada confirma las cifras (2.012 líderes y defensores, 791 masacres y 525 firmantes asesinados desde enero de 2016 hasta el 09-oct-2026; en 2026: 121, 97 y 12); los visores no se descargaron",
+      "fecha": "2026-12"
+    },
+    "cita": "Indepaz, Observatorio de Derechos Humanos y Conflictividades. https://indepaz.org.co/ . Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://moe.org.co/wp-content/uploads/2026/02/Mapa-de-riesgo-electoral-2026-Resumen-ejecutivo-MOE-1.pdf",
+    "licencia": null,
+    "parametros": [
+      {
+        "nombre": "Municipios con algún nivel de riesgo, elecciones nacionales 2026",
+        "valor": 170,
+        "unidad": "municipios",
+        "contexto": "81 en riesgo extremo; aumento de riesgo extremo de ~65 % frente a 2022",
+        "donde": "Página del mapa de riesgo 2026"
+      }
+    ],
+    "id": "moe-mapas-riesgo-electoral",
+    "nombre": "MOE: mapas y factores de riesgo electoral por municipio (fraude y violencia), elecciones 2026 y anteriores desde 2007",
+    "tipo": "indice",
+    "productor": "Misión de Observación Electoral (MOE)",
+    "url": "https://moe.org.co/mapas-y-factores-de-riesgo-electoral-elecciones-nacionales-2026/",
+    "acceso": "abierto",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "El resumen ejecutivo de 2026 (PDF de 8,7 MB) trae un gráfico consolidado de riesgo por elección 2010-2026; el portal Datos Electorales dice tener mapa de riesgo desde 2007, pero esa página no se verificó ni lista archivos descargables. Solo se leyó el mapa de 2026: 170 municipios en riesgo (81 extremo, 51 alto y 38 medio)."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "riesgo por fraude",
+      "riesgo por violencia",
+      "coincidencia de ambos",
+      "nivel de riesgo (bajo a extremo)"
+    ],
+    "modulos": [
+      "territorio",
+      "politica"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Sirve para medir captura electoral violenta por municipio; la comparación entre elecciones depende de la metodología de cada año. Las series históricas por municipio habría que pedirlas a la MOE o extraerlas de los PDF de cada elección.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): curl 200 a la página y al PDF (8,7 MB, descargado y leído con pdftotext); la página confirma 170 municipios, 81 en riesgo extremo y un aumento del 65 % frente a 2022; el PDF confirma 170 en total (81 extremos y 51 altos). Corregido: cobertura desde 2010 (verificado en el PDF) y no 2007",
+      "fecha": "2026-12"
+    },
+    "cita": "Misión de Observación Electoral. Mapas y factores de riesgo electoral, elecciones nacionales 2026. https://moe.org.co/ . Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://hrdag.org/CEV-JEP/20250306-methodological-report-ES.pdf",
+    "licencia": "CC BY-NC-SA 4.0",
+    "parametros": [
+      {
+        "nombre": "Víctimas de homicidio vinculadas al conflicto (observadas con nombre, tras imputar)",
+        "valor": 450665,
+        "unidad": "víctimas",
+        "contexto": "Intervalo de credibilidad 436.747-464.585; 1985-2018",
+        "donde": "Informe metodológico, introducción y tabla 13"
+      },
+      {
+        "nombre": "Homicidios en el conflicto estimados con subregistro",
+        "valor": 800000,
+        "unidad": "víctimas",
+        "contexto": "Intervalo 777.852-852.756",
+        "donde": "Informe metodológico, introducción (p. 5)"
+      },
+      {
+        "nombre": "Homicidios en el conflicto estimados con subregistro, valor puntual",
+        "valor": 813707,
+        "unidad": "víctimas",
+        "contexto": "Intervalo 777.852-852.756; cociente frente a lo imputado (450.666) = 1,81",
+        "donde": "Informe metodológico, tabla 2"
+      },
+      {
+        "nombre": "Parte de homicidios de paramilitares (imputada)",
+        "valor": 0.45,
+        "unidad": "fracción",
+        "contexto": "Con subregistro estimado: 0,46 (376.928 víctimas)",
+        "donde": "Tabla 13"
+      },
+      {
+        "nombre": "Parte de homicidios de las FARC-EP (imputada)",
+        "valor": 0.21,
+        "unidad": "fracción",
+        "contexto": "Con subregistro: 0,23 (185.934)",
+        "donde": "Tabla 13"
+      },
+      {
+        "nombre": "Parte de homicidios de agentes estatales (imputada)",
+        "valor": 0.12,
+        "unidad": "fracción",
+        "contexto": "Con subregistro: 0,14 (110.652)",
+        "donde": "Tabla 13"
+      },
+      {
+        "nombre": "Parte de homicidios del ELN (imputada)",
+        "valor": 0.04,
+        "unidad": "fracción",
+        "contexto": "Con subregistro: 0,03 (25.306)",
+        "donde": "Tabla 13"
+      }
+    ],
+    "id": "hrdag-jep-cev-subregistro-1985-2018",
+    "nombre": "JEP-CEV-HRDAG: estimación del subregistro de homicidios, desapariciones, secuestros y reclutamiento (1985-2018)",
+    "tipo": "estudio",
+    "productor": "Human Rights Data Analysis Group (HRDAG), Jurisdicción Especial para la Paz y Comisión de la Verdad",
+    "url": "https://hrdag.org/jep-cev-colombia/",
+    "acceso": "abierto",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 1985,
+      "hasta": 2018,
+      "huecos": "Homicidio 1985-2018; el informe cubre también desplazamiento forzado 1985-2019. Una fila por víctima; el nivel municipal existe como variable (el informe trata la imputación del municipio) pero no se abrió ningún archivo. Los datos están en IPFS: el acceso HEAD devolvió 429."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "match_group_id",
+      "año del hecho",
+      "departamento",
+      "municipio",
+      "presunto responsable",
+      "sexo",
+      "etnia",
+      "edad",
+      "si pertenece al conflicto"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "Es el ancla para calibrar el nivel absoluto: el CNMH es una cota inferior. Mezcla 44 fuentes y 24 millones de registros. Hay v1 (réplica del informe) y v2 (corrige víctimas indirectas); usar v2 para análisis nuevos. Paquete R `verdata` en CRAN y GitHub (HRDAG/verdata). Los archivos CSV y Parquet están en IPFS con nombres homicidio-v2.csv.zip (ver README del repositorio); una vez descargados hay que verificar si traen municipio. Licencia no comercial: revisar si el uso del repositorio lo permite. Verificación: el informe confirma 44 organizaciones (la integración parte de 112 conjuntos de datos) y la página del proyecto dice «44 sources and 24 million raw records». Los enlaces de datos están en IPFS (w3s.link) y las cuatro pasarelas probadas (w3s.link, ipfs.io, dweb.link y su subdominio) devolvieron 429. Licencia CC BY-NC-SA 4.0 confirmada en la página.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): curl 200 a la página del proyecto y al informe metodológico (1,3 MB), leído con pdftotext: intervalo 436.747-464.585 con 450.665 (tabla 13) y 450.666 (tabla 2), más de 800.000 (777.852-852.756; punto 813.707), y la tabla 13 completa (paramilitares 0,45/0,46; FARC-EP 0,21/0,23; agentes estatales 0,12/0,14; otros grupos 0,09/0,08; múltiple 0,06/0,05; ELN 0,04/0,03; otras guerrillas 0,02/0,02; 376.928, 185.934, 110.652 y 25.306 víctimas estimadas), todo correcto; los CSV de IPFS no se pudieron bajar (429 en cuatro pasarelas); no se sabe si traen municipio",
+      "fecha": "2026-12"
+    },
+    "cita": "JEP, Comisión de la Verdad y HRDAG (actualizado en marzo de 2025). Informe metodológico del proyecto conjunto de aprendizaje de máquina para la estimación de víctimas del conflicto armado en Colombia. https://hrdag.org/CEV-JEP/20250306-methodological-report-ES.pdf"
+  },
+  {
+    "url_datos": null,
+    "licencia": "Todos los derechos reservados (© 2021, según el pie de página)",
+    "parametros": [],
+    "id": "rutas-del-conflicto-masacres",
+    "nombre": "Rutas del Conflicto: mapa de masacres (1982-2012)",
+    "tipo": "portal",
+    "productor": "Fundación Conlupa (proyecto Rutas del Conflicto)",
+    "url": "https://rutasdelconflicto.com/",
+    "acceso": "no_disponible",
+    "formato": "shp",
+    "cobertura": {
+      "desde": 1982,
+      "hasta": 2012,
+      "huecos": "Rango tomado de la etiqueta del mapa; sin descarga masiva."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "masacres por municipio y año"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Fuente RC en el paquete de Osorio (RCall.csv, 1988-2013, 28.608 filas con 27 columnas de grupos armados). Los datos de presencia derivados están en osorio-2023-presencia-armados-siete-bases. Verificación: la portada dice «MAPA DE MASACRES (1982 - 2012)» y «Quiénes somos» dice que desde 2014 registran más de 700 masacres; el logo de Conlupa figura como «Un proyecto». No se encontró mención de la Universidad del Rosario en la portada ni en «Quiénes somos» (se quitó del productor).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): curl 200 a la portada y a /quienes-somos; el rango 1982-2012 y la autoría de Conlupa se confirman en la página; no hay descarga",
+      "fecha": "2026-12"
+    },
+    "cita": "Fundación Conlupa. Rutas del Conflicto. https://rutasdelconflicto.com/ . Consultado el 5-dic-2026."
+  },
+  {
+    "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/8857/dcede2004-16.pdf",
+    "licencia": null,
+    "parametros": [],
+    "id": "chacon-2004-la-violencia-municipal",
+    "nombre": "Chacón (2004): dinámica y determinantes de La Violencia, análisis municipal 1946-1966",
+    "tipo": "estudio",
+    "productor": "Mario Chacón, CEDE, Universidad de los Andes",
+    "url": "https://ideas.repec.org/p/col/000089/002363.html",
+    "acceso": "abierto",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1946,
+      "hasta": 1966,
+      "huecos": "Dos fases: 1946-1950 y 1958-1963. No se leyó el texto; las variables y los coeficientes están por extraer."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "violencia por municipio (fase temprana y tardía)",
+      "polarización política",
+      "condiciones económicas y geográficas previas"
+    ],
+    "modulos": [
+      "territorio",
+      "politica"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Encuentra que la violencia se difundió entre vecinos y persistió, y que se usó como intimidación donde había polarización. PDF con desafío anti-bots (403). Verificación: el resumen de la ficha de RePEc dice que la Violencia causó más de 190.000 muertes y que usa econometría espacial con difusión espacial y persistencia.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): ideas.repec.org 200 con título, autor, resumen y la cita «Documentos CEDE 2363» confirmados; el PDF de repositorio.uniandes.edu.co redirige a una página «challenge» anti-bots y no se forzó",
+      "fecha": "2026-12"
+    },
+    "cita": "Chacón, M. (2004). Dinámica y determinantes de la violencia durante La Violencia en Colombia. Documentos CEDE 2363, Universidad de los Andes."
+  },
+  {
+    "url_datos": null,
+    "licencia": null,
+    "parametros": [],
+    "id": "fergusson-ibanez-riano-la-violencia-escolaridad",
+    "nombre": "Fergusson, Ibáñez y Riaño (2020): conflicto, escolaridad y transformación estructural, La Violencia en Colombia",
+    "tipo": "estudio",
+    "productor": "Leopoldo Fergusson, Ana María Ibáñez y Juan Felipe Riaño, CEDE, Universidad de los Andes",
+    "url": "https://doi.org/10.1086/702995",
+    "acceso": "abierto",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1946,
+      "hasta": 1966,
+      "huecos": "No se leyó el texto: título, revista y resumen vienen de Crossref y OpenAlex; el PDF del repositorio de Uniandes no se pudo abrir (anti-bots) y la página de la revista da 403 a curl. No se pudo verificar la fuente de la clasificación de municipios violentos."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "exposición a la violencia por cohorte y municipio durante La Violencia (la medida exacta no se verificó)",
+      "años de escolaridad",
+      "sector de empleo (agricultura, manufactura, servicios)"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "calidad": "media",
+    "notas": "Estudia el efecto de largo plazo de la exposición a La Violencia sobre la escolaridad y la transición hacia sectores más modernos: quienes estuvieron expuestos antes y durante sus años de escuela tienen significativamente menos años de estudio. Una columna de prensa citaba una clasificación de municipios violentos o pacíficos con la Revista Criminalidad de 1958 de la Policía; no se confirmó en el artículo. Corregido: el título y el número «Documentos CEDE 2020-46» eran supuestos y no se hallaron; la versión publicada es Economic Development and Cultural Change 69(1): 335-371 (doi:10.1086/702995); hay una versión previa en SSRN (doi:10.2139/ssrn.2677410, 2015).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): Crossref (doi 10.1086/702995: título, autores, volumen 69(1), páginas 335-371) y OpenAlex (resumen) leídos; la página de la revista y el PDF de Uniandes no abren con curl. Corregido: título, revista y URL (la URL anterior del PDF de Uniandes era un supuesto)",
+      "fecha": "2026-12"
+    },
+    "cita": "Fergusson, L., Ibáñez, A. M. y Riaño, J. F. (2020). Conflict, Educational Attainment, and Structural Transformation: La Violencia in Colombia. Economic Development and Cultural Change 69(1): 335-371. doi:10.1086/702995."
+  },
+  {
+    "url_datos": null,
+    "licencia": null,
+    "parametros": [
+      {
+        "nombre": "Máximo de víctimas mortales de La Violencia estimado, 1949-1958",
+        "valor": 57737,
+        "unidad": "muertes",
+        "contexto": "Estimación demográfica a partir de censos y registros vitales",
+        "donde": "Resumen (leído en OpenAlex)"
+      },
+      {
+        "nombre": "Víctimas con supuestos más conservadores (solo causa política), 1949-1958",
+        "valor": 39142,
+        "unidad": "muertes",
+        "contexto": "El resumen contrasta con las más de 200 mil que se citan en la literatura sin soporte cuantitativo",
+        "donde": "Resumen (leído en OpenAlex)"
+      }
+    ],
+    "id": "romero-prieto-meisel-2019-la-violencia-demografia",
+    "nombre": "Romero-Prieto y Meisel-Roca (2019): análisis demográfico de La Violencia en Colombia (muertes 1949-1958)",
+    "tipo": "estudio",
+    "productor": "Banco de la República",
+    "url": "https://doi.org/10.32468/chee.50",
+    "acceso": "abierto",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1949,
+      "hasta": 1958,
+      "huecos": "El resumen cubre 1949-1958. Las cifras de 113.032 y 80.498 muertes para 1949-1966 que traía el catálogo no se pudieron confirmar y se quitaron. El texto del documento no se leyó: el repositorio del Banco de la República aplica un captcha."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "muertes violentas por periodo y escenario"
+    ],
+    "modulos": [
+      "territorio",
+      "parametros"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "calidad": "media",
+    "notas": "Cuestiona la cifra clásica de más de 200.000 muertos de La Violencia. Es un ancla nacional, no municipal. Corregido: el título real es «Análisis demográfico de la Violencia en Colombia» (Banco de la República, serie CHEE no. 50, 2019, doi:10.32468/chee.50); no se forzó el captcha del repositorio.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): Crossref (título, autores, fecha 6-feb-2019, doi 10.32468/chee.50) y OpenAlex (resumen con 57.737 y 39.142) leídos; el PDF y la página del repositorio dan un captcha de Radware y no se forzaron. Corregido: título, URL y cifras (113.032 y 80.498 quitadas por no verificadas)",
+      "fecha": "2026-12"
+    },
+    "cita": "Romero-Prieto, J. y Meisel-Roca, A. (2019). Análisis demográfico de la Violencia en Colombia. Banco de la República, Documentos de Trabajo sobre Historia Económica Regional (CHEE) no. 50. doi:10.32468/chee.50."
+  },
+  {
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/5342288",
+    "licencia": "Sin licencia declarada («disponible sin información sobre su uso»)",
+    "parametros": [],
+    "id": "daly-2021-alcaldes-vinculados-paramilitares",
+    "nombre": "Daly (2021): alcaldes vinculados a grupos paramilitares 1988-2015 y su gobierno (diseño de regresión discontinua)",
+    "tipo": "replicacion",
+    "productor": "Sarah Zukerman Daly",
+    "url": "https://doi.org/10.7910/DVN/K1A9U0",
+    "acceso": "abierto",
+    "formato": "dta",
+    "cobertura": {
+      "desde": 1988,
+      "hasta": 2015,
+      "huecos": "Solo alcaldes de municipios con elecciones cerradas. Datos construidos de unas 42.000 páginas de sentencias de la Corte Suprema."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "codmpio",
+      "ano",
+      "criminal_pact (lazos densos)",
+      "para_mov (margen de victoria del parapolítico)",
+      "treatment (1 si ganó el parapolítico)",
+      "log_FARC_control y log_AUC_control (control territorial)",
+      "log_attacks_FARC_pp y log_attacks_AUC_pp",
+      "electoral_risk",
+      "resultados: Thefts, Education, Infant, Corruption, fiscal, threats, terrorism, selective_assasin_cnmh y otros"
+    ],
+    "modulos": [
+      "territorio",
+      "politica",
+      "alianzas"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "Base de alianzas entre políticos locales y grupos armados con fundamento judicial (sentencias de la Corte Suprema). Para el modelo se usa agregada por municipio; no se transcriben nombres de personas. Estado de los procesos: son sentencias, es decir, hechos con fallo. Los 9 archivos incluyen código Stata, datos y tuits. Los valores de los coeficientes no se extrajeron. Verificación: la base trae log_FARC_control y log_AUC_control (variables de control territorial por actor), útiles para la regla control-disputa-vacío; el libro de códigos las define. Solo hechos con sentencia de la Corte Suprema; no se transcribe ningún nombre.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): API de Dataverse (9 archivos, v1.0, 15-nov-2021, sin licencia declarada); descargados el libro de códigos y los primeros bytes de Replication data.tab: 39 columnas (codmpio, ano, criminal_pact, para_mov, treatment, log_FARC_control, log_AUC_control, etc.)",
+      "fecha": "2026-12"
+    },
+    "cita": "Daly, S. Z. (2021). Replication Data for: How Do Violent Politicians Govern? The Case of Paramilitary-Tied Mayors in Colombia. Harvard Dataverse, doi:10.7910/DVN/K1A9U0."
+  },
+  {
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6574537",
+    "licencia": "CC0 1.0",
+    "parametros": [],
+    "id": "nieto-matiz-2022-colusion-criminal-capacidad-extractiva",
+    "nombre": "Nieto-Matiz (2022): alcaldes amigos de paramilitares y recaudo tributario local",
+    "tipo": "replicacion",
+    "productor": "Camilo Nieto-Matiz",
+    "url": "https://doi.org/10.7910/DVN/NRO1SV",
+    "acceso": "abierto",
+    "formato": "rda",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Datos en formato .rda (R); el periodo no se verificó. Solo elecciones locales cerradas."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "recaudo local",
+      "victoria de alcaldes amigos de paramilitares",
+      "características municipales"
+    ],
+    "modulos": [
+      "territorio",
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "calidad": "media",
+    "notas": "Estudia cómo la elección de alcaldes cercanos a paramilitares debilitó la capacidad extractiva (impuestos) municipal. Tiene libro de códigos en PDF.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): API de Dataverse (5 archivos, CC0, v1.0 de oct-2022; crimcollusion_colombia_main.rda de 204 KB); GET parcial del .rda (206); no se abrió",
+      "fecha": "2026-12"
+    },
+    "cita": "Nieto-Matiz, C. (2022). Replication Data for: When the state becomes complicit: mayors, criminal actors, and the deliberate weakening of the local state. Harvard Dataverse, doi:10.7910/DVN/NRO1SV."
+  },
+  {
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6960394",
+    "licencia": "CC0 1.0",
+    "parametros": [],
+    "id": "munoz-mora-fortou-johansson-2023-uraba-tierra",
+    "nombre": "Muñoz-Mora, Fortou y Johansson (2023): control y disputa armada y concentración de la tierra en Urabá",
+    "tipo": "replicacion",
+    "productor": "Juan Carlos Muñoz-Mora, José Antonio Fortou y Sandra Lillian Johansson",
+    "url": "https://doi.org/10.7910/DVN/QYPQAL",
+    "acceso": "abierto",
+    "formato": "tab",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2011,
+      "huecos": "Corte transversal de 610 veredas de Urabá en 2011 (columna year = 2011), no un panel municipal. Corregido: el catálogo decía municipio-anual."
+    },
+    "unidad": "vereda-corte-transversal",
+    "variables": [
+      "poly_id (vereda)",
+      "nom_mpio",
+      "gini_owner y gini_land",
+      "indice_informalidad",
+      "dens_coca",
+      "Disp_Farc, Disp_Disp_north, Disp_Disp_south y Disp_Define (control y disputa)",
+      "recibidos y expulsados (desplazamiento)",
+      "dist_carr y dist_mar",
+      "year"
+    ],
+    "modulos": [
+      "territorio",
+      "tierra"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "calidad": "media",
+    "notas": "Muestra pequeña (142 KB). Contrasta control (un actor) frente a disputa (varios) con mecanismos distintos de transferencia de tierra. Relevante para la regla de estado del modelo: control exclusivo, disputa, vacío.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): API de Dataverse (4 archivos, CC0, 8-may-2023); descargado Munoz_etal_2023-Uraba.tab (142 KB) y leído: 610 filas, 32 columnas, una fila por vereda (poly_id) y year = 2011. Corregido: unidad vereda y cobertura 2011",
+      "fecha": "2026-12"
+    },
+    "cita": "Muñoz-Mora, J. C., Fortou, J. A. y Johansson, S. L. (2023). Replication Data for: Control, Dispute, and Concentration of Land During Civil War: Evidence from Colombia. Harvard Dataverse, doi:10.7910/DVN/QYPQAL."
+  },
+  {
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/10994409",
+    "licencia": "CC0 1.0",
+    "parametros": [],
+    "id": "campos-nieto-matiz-schenoni-2025-aspersion-aerea",
+    "nombre": "Campos, Nieto-Matiz y Schenoni (2025): aspersión aérea de coca y violencia armada, panel municipal 2000-2015",
+    "tipo": "replicacion",
+    "productor": "Juan Felipe Campos, Camilo Nieto-Matiz y Luis Schenoni",
+    "url": "https://doi.org/10.7910/DVN/S2K8HA",
+    "acceso": "abierto",
+    "formato": "tab",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2015,
+      "huecos": "Datos municipales anuales; 7,7 MB."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "codmpio",
+      "year",
+      "errad_aerea (aspersión aérea) y errad_manual",
+      "coca_hist_2000_2015",
+      "turf_violence",
+      "insur_statev, param_crimorg_statev y total_statev (violencia con el Estado)",
+      "insur_mulhom, param_crimorg_mulhom y total_mulhom (homicidios múltiples)",
+      "pop_tot, area_total, MPI_2005 y otros controles"
+    ],
+    "modulos": [
+      "territorio",
+      "ilegal"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "La aspersión aérea de coca empeora la violencia al alterar la distribución local del poder entre actores armados, civiles y Estado. Conecta los módulos territorio e ilegal.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): API de Dataverse (2 archivos, CC0, 14-jul-2025); descargado bjps25_main_data.tab (7,7 MB) y leído: 17.952 filas = 1.122 municipios × 16 años (2000-2015), 82 columnas",
+      "fecha": "2026-12"
+    },
+    "cita": "Campos, J. F., Nieto-Matiz, C. y Schenoni, L. (2025). Replication Data for: Spraying Conflict: Aerial Drug Eradication and Armed Violence in Colombia. Harvard Dataverse, doi:10.7910/DVN/S2K8HA."
+  },
+  {
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/10858481",
+    "licencia": "CC0 1.0",
+    "parametros": [],
+    "id": "ahmed-johnson-vasquez-cortes-2025-titulacion-violencia",
+    "nombre": "Ahmed, Johnson y Vásquez-Cortés (2025): titulación colectiva de tierras, raza y violencia política",
+    "tipo": "replicacion",
+    "productor": "Ali Ahmed, Marcus Johnson y Mateo Vásquez-Cortés",
+    "url": "https://doi.org/10.7910/DVN/R86PKT",
+    "acceso": "abierto",
+    "formato": "tab (master_violence_landtitle_caracteristicas.tab), shp, R y Stata",
+    "cobertura": {
+      "desde": 1980,
+      "hasta": 2012,
+      "huecos": "El panel master_violence_landtitle_caracteristicas.tab (13,9 MB) cubre 1.122 municipios y 33 años (1980-2012), 101 columnas. Los ataques de 1980-1987 son muy bajos (guerrilleros: 0 en 1980 y 7 en 1984, contra 1.686 en 1988), señal de subregistro y no de paz. RDD_all_attacks.tab pesa 75 MB y no se descargó."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "Año",
+      "coddepto y codmpio",
+      "landtitle y total_land_title (titulación colectiva)",
+      "sumattacks_public, sumattacks_guerrilla y sumattacks_paramilitary",
+      "ColStatePresenceIdx (índice de presencia estatal colonial)",
+      "police_posts, courts, notary, hospital, schools y otros indicadores de presencia estatal",
+      "pop95, landgini02, rainfall, dist_coast y otros controles"
+    ],
+    "modulos": [
+      "territorio",
+      "tierra",
+      "sociedad"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Pregunta cuándo las reformas agrarias provocan violencia contrarreforma de las élites. Útil para el módulo sociedad (movimientos étnicos) y tierra. Verificación: el panel trae ataques por actor por municipio-año desde 1980, la serie municipal de ataques más temprana hallada; su fuente de datos de ataques no se verificó.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): API de Dataverse (64 archivos, CC0, 11-oct-2025); descargado master_violence_landtitle_caracteristicas.tab (13,9 MB): 37.026 filas, 1.122 municipios, años 1980-2012, 101 columnas. Corregido: periodo, variables y url_datos",
+      "fecha": "2026-12"
+    },
+    "cita": "Ahmed, A., Johnson, M. y Vásquez-Cortés, M. (2025). Replication Data for: Land Titling, Race, and Political Violence: Theory and Evidence from Colombia. Harvard Dataverse, doi:10.7910/DVN/R86PKT."
+  },
+  {
+    "url_datos": null,
+    "licencia": "Sin licencia declarada (limitada)",
+    "parametros": [],
+    "id": "fergusson-querubin-ruiz-2019-real-winners-curse",
+    "nombre": "Fergusson, Querubin, Ruiz y Vargas: «The Real Winner's Curse» (violencia de élites ante nuevos actores políticos)",
+    "tipo": "replicacion",
+    "productor": "Leopoldo Fergusson, Pablo Querubin, Nelson A. Ruiz y Juan F. Vargas",
+    "url": "https://doi.org/10.7910/DVN/KQU3RR",
+    "acceso": "abierto",
+    "formato": "do/dta (por confirmar)",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "38 archivos (dofiles de las tablas B3-B13, figuras y datos); sin verificar los años."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "representación política de grupos nuevos",
+      "violencia contra ellos",
+      "controles municipales"
+    ],
+    "modulos": [
+      "territorio",
+      "politica"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "calidad": "alta",
+    "notas": "Muestra la respuesta violenta de élites con ventaja comparativa en violencia cuando un grupo antes excluido gana representación. Mecanismo directo para el juego Estado-oposición-armados del modelo. Los coeficientes no se extrajeron.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): API de Dataverse (38 archivos, v1.2 de dic-2021, sin licencia declarada; términos limitados, codebooks en PDF, Readme.txt); no se descargó nada",
+      "fecha": "2026-12"
+    },
+    "cita": "Fergusson, L., Querubin, P., Ruiz, N. A. y Vargas, J. F. (2021). The Real Winner's Curse. American Journal of Political Science. Datos: Harvard Dataverse, doi:10.7910/DVN/KQU3RR."
+  },
+  {
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/11036971",
+    "licencia": "CC0 1.0",
+    "parametros": [],
+    "id": "sharif-carranza-franco-2025-asesinatos-lideres",
+    "nombre": "Sharif y Carranza-Franco (2025): asesinatos de líderes sociales y comunitarios 2014-2020 y datos municipales",
+    "tipo": "replicacion",
+    "productor": "Sally Sharif y Francy Carranza-Franco",
+    "url": "https://doi.org/10.7910/DVN/9XQH2V",
+    "acceso": "abierto",
+    "formato": "RData",
+    "cobertura": {
+      "desde": 2014,
+      "hasta": 2020,
+      "huecos": "Archivo de asesinatos individuales (assassinations_2014_2020.RData) y de datos municipales (municipal_data.RData); sin verificar el contenido."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "asesinatos de líderes sociales",
+      "variables municipales"
+    ],
+    "modulos": [
+      "territorio",
+      "sociedad"
+    ],
+    "usos": [
+      "validacion",
+      "parametro"
+    ],
+    "calidad": "media",
+    "notas": "Los registros son individuos asesinados; para el modelo solo se agregan por municipio.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): API de Dataverse (3 archivos, CC0, 29-mar-2025; assassinations_2014_2020.RData de 71 KB y municipal_data.RData de 205 KB); GET parcial de los .RData (206); no se abrieron",
+      "fecha": "2026-12"
+    },
+    "cita": "Sharif, S. y Carranza-Franco, F. (2025). Replication Data for Delegative Peacebuilding: Explaining Post-Conflict Selective Violence. Harvard Dataverse, doi:10.7910/DVN/9XQH2V."
+  },
+  {
+    "url_datos": null,
+    "licencia": null,
+    "parametros": [],
+    "id": "galindo-silva-2021-concejos-apertura-politica-violencia",
+    "nombre": "Galindo-Silva (2021): apertura política (tamaño de los concejos municipales) y violencia armada contra civiles",
+    "tipo": "estudio",
+    "productor": "Hector Galindo-Silva",
+    "url": "https://arxiv.org/abs/1910.03712",
+    "acceso": "abierto",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "El resumen no da coeficientes ni años; la página de arXiv no declara datos ni código."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "número de concejales",
+      "partidos con representante",
+      "violencia contra civiles no combatientes"
+    ],
+    "modulos": [
+      "territorio",
+      "politica"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "calidad": "media",
+    "notas": "Diseño de regresión discontinua en los umbrales de población que cambian el número de concejales: más concejales, más partidos no tradicionales y menos violencia contra civiles. Atribuye la baja a la disuasión de grupos armados menos poderosos. Publicado en European Journal of Political Economy 67 (2021) 101984.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): arXiv 200 y API de arXiv: título, autor, resumen (regresión discontinua en el número de concejales; más partidos no tradicionales y menos asesinatos de civiles no combatientes) y referencia Eur. J. Polit. Econ. 67 (2021) 101984 confirmados; no se leyó el texto",
+      "fecha": "2026-12"
+    },
+    "cita": "Galindo-Silva, H. (2021). Political Openness and Armed Conflict: Evidence from Local Councils in Colombia. European Journal of Political Economy 67: 101984. arXiv:1910.03712."
+  },
+  {
+    "url_datos": null,
+    "licencia": null,
+    "parametros": [],
+    "id": "galindo-silva-tchuente-2021-competencia-religiosa-conflicto",
+    "nombre": "Galindo-Silva y Tchuente (2021): llegada de la primera iglesia no católica y violencia del conflicto",
+    "tipo": "estudio",
+    "productor": "Hector Galindo-Silva y Guy Tchuente",
+    "url": "https://arxiv.org/abs/1910.07707",
+    "acceso": "abierto",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "El resumen no da coeficientes; la página no declara datos ni código."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "llegada de la primera iglesia no católica",
+      "violencia relacionada con el conflicto",
+      "violencia guerrillera"
+    ],
+    "modulos": [
+      "territorio",
+      "religion"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "calidad": "media",
+    "notas": "La llegada de la primera iglesia no católica a un municipio aumenta la probabilidad de violencia del conflicto, más la guerrillera. Los autores lo interpretan como respuesta de las guerrillas que esperaban perder miembros. Único estudio hallado que une religión y conflicto armado a escala municipal. Publicado en Journal of Economic Behavior & Organization 191 (2021): 127-152.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F04 (5-dic-2026): arXiv 200 y API de arXiv: título, autores, resumen (la primera iglesia no católica aumenta la probabilidad de violencia, más la guerrillera) y referencia J. Econ. Behav. Organ. 191 (2021): 127-152 confirmados; no se leyó el texto",
+      "fecha": "2026-12"
+    },
+    "cita": "Galindo-Silva, H. y Tchuente, G. (2021). Fighting for Not-So-Religious Souls: The Role of Religious Competition in Secular Conflicts. Journal of Economic Behavior & Organization 191: 127-152. arXiv:1910.07707."
+  },
+  {
+    "url_datos": null,
+    "licencia": null,
+    "parametros": [],
+    "id": "fajardo-steinhauser-2023-dividendos-de-paz",
+    "nombre": "Fajardo-Steinhäuser (2023): efectos económicos del acuerdo con las FARC en municipios con presencia histórica de las FARC",
+    "tipo": "estudio",
+    "productor": "Miguel Fajardo-Steinhäuser",
+    "url": "https://arxiv.org/abs/2301.01843",
+    "acceso": "abierto",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Los coeficientes están en la Tabla 3 de la versión 2 (brecha 03); la página no declara datos ni código."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "presencia histórica de las FARC frente al ELN",
+      "indicadores de violencia",
+      "indicadores económicos"
+    ],
+    "modulos": [
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "validacion",
+      "parametro"
+    ],
+    "calidad": "media",
+    "notas": "Diferencias en diferencias: la violencia cayó mucho en municipios con FARC histórica y no hubo ganancia económica medible; el autor atribuye el resultado a la debilidad estatal (baja presencia y capacidad inicial). Resultado nulo útil como prueba de que la paz sin capacidad estatal no produce dividendo, que el modelo debe reproducir. [Integración de brechas, 5-dic-2026] Brecha 03 leyó la versión 2 (dic-2024), Tabla 3: luces nocturnas −0,007 DE y ceros precisos en valor agregado, empleo formal y número de firmas; grupo de comparación: municipios con el ELN. Con todos los demás municipios como comparación, De Roux y Martínez (2021) hallan +0,14 log de luces: el signo depende del grupo de comparación.",
+    "verificado": {
+      "estado": "leido",
+      "como": "verif-F04 (5-dic-2026): arXiv 200 y API de arXiv: título, autor, resumen (diferencias en diferencias FARC contra ELN: menos violencia y efectos nulos en indicadores económicos por baja capacidad estatal) confirmados; v2; no se leyó el texto | Brecha 03 (5-dic-2026): texto de la versión 2 leído (Tabla 3).",
+      "fecha": "2026-12"
+    },
+    "cita": "Fajardo-Steinhäuser, M. (2023, v2 2024). Peace Dividends: The Economic Effects of Colombia's Peace Agreement. arXiv:2301.01843."
+  },
+  {
+    "url_datos": "https://economics.mit.edu/sites/default/files/publications/AK2008_corrected.pdf",
+    "licencia": null,
+    "parametros": [],
+    "id": "angrist-kugler-2008-coca-conflicto",
+    "nombre": "Angrist y Kugler (2008): auge de la coca, ingresos y conflicto civil en Colombia",
+    "tipo": "estudio",
+    "productor": "Joshua D. Angrist y Adriana D. Kugler",
+    "url": "https://economics.mit.edu/research/publications/rural-windfall-or-new-resource-curse-coca-income-and-civil-conflict-colombia",
+    "acceso": "abierto",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1993,
+      "hasta": 2000,
+      "huecos": "Análisis departamental (14 departamentos cocaleros y la zona de distensión), no municipal. No se encontró paquete de replicación."
+    },
+    "unidad": "departamento-anual",
+    "variables": [
+      "hectáreas de coca por departamento",
+      "tasa de muertes violentas de hombres 15-64 años",
+      "empleo rural",
+      "datos de las FARC (G. Suárez)"
+    ],
+    "modulos": [
+      "territorio",
+      "ilegal",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Identificación: el cierre del puente aéreo andino (1994) desplazó el cultivo de coca a Colombia. Resultado: ganancias rurales modestas y más violencia en regiones con más coca, sobre todo en la zona de distensión de las FARC. La tabla 7 trae las estimaciones de mortalidad pero el texto extraído sale desordenado, por lo que no se citan coeficientes.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F04 (5-dic-2026): curl 200 al PDF del MIT (840 KB), pdftotext: resumen, cierre del puente aéreo en 1994, 33 departamentos y 14 departamentos cocaleros, tabla 7 de mortalidad (hombres de 15 a 64 años) y la referencia RESTAT 90(2) confirmados; la tabla 7 sale desordenada y no se extrajeron coeficientes",
+      "fecha": "2026-12"
+    },
+    "cita": "Angrist, J. D. y Kugler, A. D. (2008). Rural Windfall or a New Resource Curse? Coca, Income, and Civil Conflict in Colombia. Review of Economics and Statistics 90(2): 191-215."
+  }
+]

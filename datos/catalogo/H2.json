@@ -1,0 +1,726 @@
+[
+ {
+  "id": "h2-ead-3-0-aprobacion-presidencial-colombia-1993-2021",
+  "nombre": "Executive Approval Database 3.0: aprobación presidencial de Colombia, mensual, trimestral y anual, 1993-2021",
+  "tipo": "serie",
+  "productor": "Executive Approval Project (R. E. Carlin, J. Hartlyn, T. Hellwig, W. Horne, G. J. Love, C. Martínez-Gallardo, M. Singer, J. S. Gómez-Cruces, H. Sert)",
+  "url": "https://osf.io/84mjx/",
+  "url_datos": "https://osf.io/download/u2t7z/",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "csv y dta (trimestral 898 KB, mensual 1,4 MB, anual 305 KB) más libro de códigos en PDF (8 páginas)",
+  "cobertura": {
+   "desde": 1993,
+   "hasta": 2021,
+   "huecos": "Colombia: 113 trimestres (1993T4-2021T4), 337 meses (1993m12-2021m12) y 29 años. De los 337 meses, 67 no tienen ninguna encuesta (20 %) y de los 113 trimestres, 6: el algoritmo interpola. No hay nada de 2022 en adelante ni antes de diciembre de 1993."
+  },
+  "unidad": "nacional-mensual",
+  "variables": [
+   "Approval_Smoothed",
+   "Approval_Not_Smoothed",
+   "Disapproval_Smoothed",
+   "Disapproval_Not_Smoothed",
+   "app_marginals_obs",
+   "neg_marginals_obs",
+   "monthly | qtr | year",
+   "ccodecow",
+   "wb_code"
+  ],
+  "modulos": [
+   "politica",
+   "opinion"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "aprobación mínima de 2019-2021, mensual sin suavizar",
+    "valor": 25.72,
+    "unidad": "% de aprobación",
+    "contexto": "Mayo de 2021 (paro nacional), 4 encuestas ese mes; suavizada 27,03. Es la cifra que sustituye al «18 %» del patrón 29",
+    "donde": "EAD 3.0 Monthly, Colombia, 2021m5, columna Approval_Not_Smoothed"
+   },
+   {
+    "nombre": "aprobación mínima trimestral de toda la serie, sin suavizar",
+    "valor": 26.03,
+    "unidad": "% de aprobación",
+    "contexto": "2021T2, 9 encuestas; suavizada 26,26",
+    "donde": "EAD 3.0 Quarterly, Colombia, 2021q2"
+   },
+   {
+    "nombre": "aprobación mínima mensual de toda la serie, sin suavizar",
+    "valor": 21.72,
+    "unidad": "% de aprobación",
+    "contexto": "Mayo de 2018 con una sola encuesta (junio de 2002: 21,77, también con una). Con 4 o más encuestas el mínimo es 24,94 (enero de 2018, 6 encuestas). Ningún mes baja de 21,7: el 18 % no sale de esta base",
+    "donde": "EAD 3.0 Monthly, Colombia, 2018m5"
+   },
+   {
+    "nombre": "aprobación máxima mensual, sin suavizar",
+    "valor": 74.75,
+    "unidad": "% de aprobación",
+    "contexto": "Mayo de 2008 (Uribe II); trimestral: 71,14 en 2008T3",
+    "donde": "EAD 3.0 Monthly, Colombia, 2008m5"
+   },
+   {
+    "nombre": "caída en el paro nacional de 2019 (octubre a noviembre)",
+    "valor": -6.78,
+    "unidad": "puntos de aprobación",
+    "contexto": "De 34,58 (2019m10) a 27,80 (2019m11), con solo 2 encuestas en noviembre; diciembre sube a 31,68. Trimestral: 34,50 (2019T3) a 30,93 (2019T4)",
+    "donde": "EAD 3.0 Monthly, columnas sin suavizar"
+   },
+   {
+    "nombre": "caída antes y durante el paro de 2021 (marzo a mayo)",
+    "valor": -13.74,
+    "unidad": "puntos de aprobación",
+    "contexto": "De 39,46 (2021m3) a 30,86 (abril) y 25,72 (mayo); junio 27,84. Trimestral: 37,91 (2021T1) a 26,03 (2021T2)",
+    "donde": "EAD 3.0 Monthly, columnas sin suavizar"
+   },
+   {
+    "nombre": "salto de aprobación al inicio de la pandemia (marzo a abril de 2020)",
+    "valor": 18.31,
+    "unidad": "puntos de aprobación",
+    "contexto": "De 29,00 a 47,31 (48,50 en mayo); vuelve a 37-38 hacia octubre-diciembre. Efecto de agrupación («rally») de corta vida",
+    "donde": "EAD 3.0 Monthly, 2020m3 a 2020m5"
+   },
+   {
+    "nombre": "aprobación media trimestral suavizada, 1993T4-2021T4",
+    "valor": 47.47,
+    "unidad": "% de aprobación",
+    "contexto": "n = 113 trimestres. Por gobierno (media trimestral sin suavizar): Uribe II 63,6; Uribe I 62,3; Santos I 53,6; Samper 45,9; Duque 36,1 (2018T3-2021T4); Santos II 35,0; Pastrana 33,1",
+    "donde": "cálculo propio sobre EAD 3.0 Quarterly"
+   },
+   {
+    "nombre": "persistencia de la aprobación, AR(1) trimestral sin suavizar",
+    "valor": 0.943,
+    "unidad": "coeficiente",
+    "contexto": "1993T4-2021T4 (n = 112). Mensual sin suavizar: 0,954. En 2015-2021 baja a 0,35 (trimestral, n = 27) y 0,67 (mensual): la ventana tiene poca varianza (26-45 %) y el coeficiente no es estable",
+    "donde": "cálculo propio, mínimos cuadrados sin controles"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Es la versión 3.0 (archivos del 28-nov-2023; libro de códigos actualizado en 2025). La ficha `ead-aprobacion-presidencial-colombia-1994-2018` (F07) es la 2.0: cuatro observaciones por año y termina en 2018; esta la reemplaza para 2019-2021 y trae meses y años. Otras descargas del mismo proyecto OSF: mensual https://osf.io/download/ub8rx/ ; anual https://osf.io/download/t7d82/ ; libro de códigos https://osf.io/download/dczj9/ ; versiones dta: trimestral y2mg4, mensual q8x2w, anual p2zuk. Cuidado con el número de países: «113» es el del archivo anual; el libro de códigos dice 70 países en el trimestral y 36 en el mensual. Para Colombia, el libro da 282 series de entrada y 988 marginales para la aprobación, y 27 series y 895 marginales para la desaprobación. Mezcla muchas casas encuestadoras (incluido el Gallup World Poll, que el sitio no muestra por licencia), así que los niveles no son los de Invamer: la ficha F20 da 23 % de Invamer en febrero de 2020 y esta serie da 34,1 ese mes. El trimestre promedia meses y suaviza los mínimos (2021T2: 26,0 frente a 25,7 del mes de mayo). Noviembre de 2019 tiene solo 2 encuestas. La licencia no está declarada en el proyecto OSF (node_license nulo) ni en el libro de códigos. El sitio executiveapproval.org genera sus páginas con JavaScript y su descarga llama a una función de pruebas en Netlify (eap-test): no se usa.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-hueco-2: curl -sIL a osf.io/download/u2t7z/ y ub8rx/ da 200 (redirigen a files.osf.io y a un almacenamiento de objetos); descargados trimestral (898.433 bytes; md5 11637e9d3535078a07f88bb08b47140d, igual al ETag), mensual (1.406.921), anual (304.944) y libro de códigos (236.356 bytes, 8 páginas, leído con pdftotext). Colombia extraída y recalculada: 113 trimestres, 337 meses, 29 años; mínimos, máximos, caídas y AR(1) de la lista de parámetros. API de OSF: carpeta «Executive Approval Dataset 3.0» con los 8 archivos.",
+   "fecha": "2026-12"
+  },
+  "cita": "Carlin, R. E., Hartlyn, J., Hellwig, T., Horne, W., Love, G. J., Martínez-Gallardo, C., Singer, M., Gómez-Cruces, J. S. y Sert, H. (2025). Executive Approval Database 3.0. OSF, 13 de mayo, doi:10.17605/OSF.IO/84MJX. Archivos del 28-nov-2023."
+ },
+ {
+  "id": "h2-whogov-4-0-gabinetes-1966-2025",
+  "nombre": "WhoGov 4.0: miembros del gabinete por país y año (julio), con partido y cartera, 1966-2025",
+  "tipo": "panel",
+  "productor": "Jacob Nyrup (Universidad de Oslo) y Stuart Bramwell (LSE); Nuffield Politics Research Centre y proyecto GETGOV (Universidad de Oslo)",
+  "url": "https://politicscentre.nuffield.ox.ac.uk/whogov-dataset/",
+  "url_datos": "https://www.sv.uio.no/isv/english/research/projects/getgov/whogov-4.0/whogov_within_v4.0.csv",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "csv, rds y xlsx. Individual (within): 82 MB en csv. País-año (cross-sectional): 3,7 MB: https://www.sv.uio.no/isv/english/research/projects/getgov/whogov-4.0/whogov_crosssectional_v4.0.csv",
+  "cobertura": {
+   "desde": 1966,
+   "hasta": 2025,
+   "huecos": "Una foto por año, en julio (1966: septiembre; 1970: enero). Colombia: 60 años seguidos, 1.163 filas individuales, 99 % de las filas con partido codificado. Solo países de más de 400.000 habitantes. No capta nada que pase entre dos julios."
+  },
+  "unidad": "ministro-año (within) y país-año (cross-sectional)",
+  "variables": [
+   "year",
+   "country_isocode",
+   "position",
+   "name",
+   "party",
+   "party_english",
+   "whogov_partyid",
+   "partyfacts_id",
+   "core",
+   "minister",
+   "leader",
+   "classification",
+   "portfolio_1 a portfolio_4",
+   "prestige_1 a prestige_4",
+   "m_finance",
+   "m_defense",
+   "m_agriculture",
+   "m_foreignaffairs",
+   "n_total",
+   "n_minister",
+   "n_party",
+   "party_share",
+   "retention_rate_*",
+   "leader_party",
+   "govern_name",
+   "system_category"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "participación de ministros «independientes» (sin partido) en el gabinete de julio, 1966-1990",
+    "valor": 0.212,
+    "unidad": "fracción de filas con minister = 1",
+    "contexto": "Colombia. 1991-2002: 0,245; 2003-2010: 0,615; 2011-2018: 0,306; 2019-2025: 0,523. «Independiente» cuenta como partido codificado: por eso party_share dice 0,99",
+    "donde": "cálculo propio sobre whogov_within_v4.0.csv, país COL, minister = 1 (883 filas)"
+   },
+   {
+    "nombre": "número de partidos con ministro (n_party), mínimo y máximo en Colombia",
+    "valor": 9,
+    "unidad": "partidos",
+    "contexto": "Máximo en julio de 2025 (gabinete de Petro). Mínimo 1 (1987, gabinete liberal). Entre 1966 y 1990 vale 2 casi siempre",
+    "donde": "whogov_crosssectional_v4.0.csv, COL, columna n_party"
+   },
+   {
+    "nombre": "entradas y salidas de partidos (sin independientes) entre fotos de julio, 2013-2025",
+    "valor": 33,
+    "unidad": "eventos",
+    "contexto": "19 entradas y 14 salidas. Concentradas en 2019 (5), 2023 (9), 2024 (4) y 2025 (6); 2013-2014 y 2022: ninguna",
+    "donde": "cálculo propio, minister = 1, party distinto de independent, unknown y NA"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Corrige el encargo: la descarga NO exige el formulario. El formulario del Nuffield (nombre, apellido, institución, correo, país, uso previsto, comentario y un captcha) existe, pero la Universidad de Oslo sirve los mismos archivos de la versión 4.0 por enlace directo y sin sesión (csv, rds y xlsx; HTTP 200). Se funda en el directorio «Chiefs of State and Cabinet Members of Foreign Governments» de la CIA, que la nota de la versión 4.0 reconoce menos preciso desde 2016, y cada fila se contrastó con una fuente secundaria (Wikipedia, sitios de gobierno, Peppercat, Europa Regional Surveys, Political Handbook of the World, prensa). El partido se codificó persona por persona con asistentes: la nota no dice cuántos ministros colombianos quedaron sin dato. Defectos para el motor: (1) la foto de julio pierde remodelaciones y entradas y salidas dentro del año; (2) «independent» es una categoría real (21 % a 62 % de los ministros según la época) y esconde partidos que apoyan al gobierno sin ministerio; (3) una coalición legislativa no es lo mismo que un gabinete: en julio de 2019 aparecen como «salidas» el Liberal, el Conservador y La U, aunque pueden haber seguido apoyando al gobierno en el Congreso (T06 supone para Duque una coalición de hasta 58 % con CD, Conservador, La U y Cambio Radical, sin verificar). El archivo trae partyfacts_id: sirve para unir con CEDE, V-Party y Party Facts. El servidor de Oslo declara content-usage: train-ai=n y tdm-reservation: 1 (reserva de minería de datos para entrenar IA); no se estima que afecte el uso estadístico de este proyecto, pero se anota. La página dice 60.458 miembros de gabinete y la nota de la versión 4.0 dice 60.348. Versión antigua en Dataverse: doi:10.7910/DVN/YTRCQE (v1.0).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-hueco-2: página del Nuffield, página de descarga y formulario 200; codebook (6 páginas), research note de la 4.0 (PDF) y apéndice (71 páginas) descargados y leídos; csv individual (81.988.672 bytes; 272.402 filas y 32 columnas, igual a la nota) y csv país-año (3.720.647 bytes; 9.495 filas, 177 países) descargados por enlace directo de Oslo; rds y xlsx responden 200. Colombia: 60 años 1966-2025, 1.163 filas, extraídas y recalculadas. El csv de 82 MB se borró después de extraer Colombia.",
+   "fecha": "2026-12"
+  },
+  "cita": "Nyrup, J. y Bramwell, S. (2020). Who Governs? A New Global Dataset on Members of Cabinets. American Political Science Review 114(4): 1366-1374. Datos: WhoGov versión 4.0 (mayo de 2026; Nyrup, Bramwell y un tercer autor), Universidad de Oslo y Nuffield College. https://politicscentre.nuffield.ox.ac.uk/whogov-dataset/"
+ },
+ {
+  "id": "h2-prescab-colombia-gabinetes-1958-2018",
+  "nombre": "PresCab_BASIC_Colombia: ministros, carteras, partido y fechas de cada nombramiento, 1958-2018 (Presidential Cabinets Project)",
+  "tipo": "eventos",
+  "productor": "Luis Bernardo Mejía Guinand y Felipe Botero (Universidad de los Andes), para el Presidential Cabinets Project",
+  "url": "https://doi.org/10.7910/DVN/QPC6IV",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3595530",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "xlsx (35,6 KB) y objeto R (13 KB, comprimido)",
+  "cobertura": {
+   "desde": 1958,
+   "hasta": 2018,
+   "huecos": "16 gobiernos, del de Alberto Lleras Camargo (7-ago-1958) al de Duque (agosto a diciembre de 2018; la fecha de salida de los nombramientos vigentes es un 1-ene-2020 de relleno). No hay nada de 2019 en adelante."
+  },
+  "unidad": "nombramiento (ministro, cartera, fecha de entrada y de salida)",
+  "variables": [
+   "country_ch",
+   "gov_ch",
+   "name",
+   "port_ch",
+   "begin",
+   "exit_port",
+   "port_type (M o HoG)",
+   "partyMin",
+   "sex",
+   "age"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "correlación entre la cuota liberal de PresCab y la de WhoGov, 1970-2018",
+    "valor": 0.877,
+    "unidad": "coeficiente de Pearson",
+    "contexto": "49 años, foto del 1 de julio contra la foto de WhoGov. El conteo de ministros conservadores coincide en 25 de 49 años y difiere en 1 o menos en 44; el de liberales coincide en 5 y difiere en 1 o menos en 32. Sin partido: 23 % (PresCab) frente a 33 % (WhoGov)",
+    "donde": "cálculo propio"
+   },
+   {
+    "nombre": "ministro-años cubiertos por gobierno frente a carteras por años",
+    "valor": 52.0,
+    "unidad": "ministro-años",
+    "contexto": "Ocho gobiernos suman exactamente 13 carteras por 4 años = 52,0 (Lleras Camargo, Valencia, Lleras Restrepo, Pastrana B., López, Turbay, Betancur, Uribe I) y dos suman 51,8 (Barco y Uribe II: unos 70 días de cartera sin cubrir). El archivo casi no deja huecos",
+    "donde": "cálculo propio con begin y exit_port"
+   },
+   {
+    "nombre": "participación de ministro-días sin partido: Uribe I",
+    "valor": 75.5,
+    "unidad": "% de ministro-días",
+    "contexto": "Uribe II 64,1; Duque (ago-dic de 2018) 75,0; Betancur 17,3; Pastrana (A.) 23,3; Santos I 7,2; Santos II 13,4. Los ministros sin partido son una categoría real de la fuente",
+    "donde": "cálculo propio, columna partyMin = «no party»"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Es la fuente primaria de gabinetes con fechas exactas, mejor que WhoGov para 1958-2018 porque no es una foto de julio: permite reconstruir el conjunto de partidos con ministro en cualquier día y los ministro-días por partido y gobierno (serie derivada en la carpeta de descargas: COL_cuota_ministerial_por_gobierno.csv). Las fechas vienen como número de serie de Excel (21404 = 7-ago-1958). El archivo xlsx está mal empaquetado: openpyxl falla porque falta xl/drawings/drawing1.xml; se leyó el XML de la hoja directamente. Partido: «Liberal», «Conservador», «no party», «Partido de la U», «Cambio Radical», «Centro Democrático», y algunas variantes («Liberal (MRL)», «Conservador (Nueva Fuerza Democratica)», «ADM-19»). El nombre «PresCab BASIC» sugiere una versión reducida del proyecto: no se halló el libro de códigos ni las variables restantes. Estudio asociado, no leído: Mejía Guinand y Botero (2018), «Bait and Switch? Portfolio Allocation in Colombia (1958-2014)», en Camerlo y Martínez-Gallardo (eds.), Government Formation and Minister Turnover in Presidential Cabinets (Routledge). Es la base de la hoja «CO» del trabajo de Bittencourt (2025).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-hueco-2: API de Dataverse (doi:10.7910/DVN/QPC6IV, versión 2.0 del 30-sep-2019, licencia CC0 1.0) con dos archivos; xlsx descargado (35.581 bytes) y leído por XML: 598 filas (582 ministros y 16 jefes de gobierno), 16 gobiernos, sin fechas faltantes; recalculados los ministro-años, las cuotas por gobierno y el contraste con WhoGov.",
+   "fecha": "2026-12"
+  },
+  "cita": "Mejía Guinand, L. B. y Botero, F. (2019). PresCab_BASIC_Colombia (2019) - Presidential Cabinets Project. Harvard Dataverse, V2, doi:10.7910/DVN/QPC6IV. Publicación asociada: Mejía Guinand y Botero (2018), en Camerlo y Martínez-Gallardo (eds.), Government Formation and Minister Turnover in Presidential Cabinets, Routledge."
+ },
+ {
+  "id": "h2-bittencourt-2025-gabinetes-y-parlamentos-america-latina",
+  "nombre": "Gabinetes y parlamentos en América Latina: cuota ministerial y cuota de curules por partido y año (tesis de Bittencourt, 2025)",
+  "tipo": "panel",
+  "productor": "Fernando Moutinho Ramalho Bittencourt (Universidade de Brasília)",
+  "url": "https://doi.org/10.7910/DVN/ZUH4AT",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/11909981",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "xls (1,2 MB, una hoja de 5.959 filas) y xlsx de armado manual (870 KB, hoja «CO» con 943 filas)",
+  "cobertura": {
+   "desde": 1978,
+   "hasta": 2018,
+   "huecos": "15 países de América Latina. Colombia: 1978-2018, 1.669 filas partido-año, sin el año 1991. Un gabinete por año-país (el de más duración)."
+  },
+  "unidad": "partido-año",
+  "variables": [
+   "CTRY",
+   "YR",
+   "PARTY",
+   "CABINET_SEATS",
+   "CABINET_SHARE",
+   "SEAT_LOW_CHAMBER",
+   "SEAT_SHARE_LOW_CHAMBER",
+   "LOW_CHAMBER-SIZE",
+   "SEAT_HIGH_CHAMBER",
+   "SEAT_SHARE_HIGH_CHAMBER",
+   "HIGH_CHAMBER-SIZE"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "razón de Gamson media (cuota ministerial entre cuota de curules, partidos con ministro): Barco, 1987",
+    "valor": 1.56,
+    "unidad": "razón",
+    "contexto": "1,56 con 10 de 13 ministros liberales (76,9 %; los otros 3 sin partido) frente a 49,2 % de la Cámara. Otros años: 1994: 0,99; 2012: 1,19; 2018: 1,15. Cuota de ministros con partido: 2004, 15 %; 2012, 100 %",
+    "donde": "cálculo propio sobre COL_gabinetes_parlamento.csv (Cámara)"
+   },
+   {
+    "nombre": "coincidencia con Freudenreich en la cuota de curules de la coalición",
+    "valor": 4,
+    "unidad": "cortes de 10 con diferencia de 0,10 o menos",
+    "contexto": "1978, 1982, 1992 y 1994 coinciden; 1998 difiere 0,13; 1986, 1990, 2002, 2006 y 2010 difieren entre 0,30 y 0,49 (desfase de legislatura y gabinete elegido por duración). Las dos medidas no son idénticas: aquí la coalición son los partidos con ministro en el gabinete del año",
+    "donde": "cálculo propio"
+   }
+  ],
+  "calidad": "baja",
+  "notas": "Es el único panel abierto que ya pone, en la misma fila, la cuota de ministerios y la cuota de curules (Cámara y Senado) de cada partido: la «primera medida de las cuotas». Pero hay que limpiarlo antes de usarlo: (1) los tamaños de cámara están inflados en varios años: Cámara 332 en 1999-2002 (161 legales; el DPI da 161), 291 en 2003-2006, 201 en 2007-2010, 171 en 2011-2014; Senado 223 y 208 en esos años (102 legales); las cuotas parecen calculadas con membresías sumadas, no con el tamaño de la cámara; (2) las curules del año son las de la legislatura vigente al 1 de enero, no las de la elección que antecede al gobierno (en 1986, 99 % liberal-conservador de la legislatura anterior frente al 50,2 % de Freudenreich); (3) el gabinete del año es el de más duración (1990: el de Barco y no el de Gaviria); (4) «no party» pesa 54 %-85 % del gabinete en 2003-2010 y no se asigna a ningún partido, así que la cuota ministerial de los partidos queda subestimada (2004: 15 %). La hoja «CO» del xlsx de armado manual guarda las fechas de cada gabinete y su fuente (PresCab). Se recomienda rehacer la cuota de curules con CEDE (F07) y la ministerial con PresCab; este panel sirve para contrastar.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-hueco-2: API de Dataverse (doi:10.7910/DVN/ZUH4AT, publicado 13-ago-2025, CC0 1.0, 18 archivos); descargados gabinetes.e.parlamentos.xls (1.156.608 bytes; md5 e89597ffe94888668e64ad34842a9a90) y montagem manual dos gabinetes.xlsx (870.259 bytes); leídas las hojas «CO» y «CO - Observações»; Colombia extraída (1.669 filas, 1978-2018) y contrastada con DPI y Freudenreich.",
+   "fecha": "2026-12"
+  },
+  "cita": "Moutinho Ramalho Bittencourt, F. (2025). Minority presidential governments on manifolds: theoretical expectations, Latin American reality and policy results on the ground (tesis de doctorado, Universidade de Brasília). Datos: Harvard Dataverse, doi:10.7910/DVN/ZUH4AT (1.1 Raw data sources) y doi:10.7910/DVN/9CXOTO (texto y guía)."
+ },
+ {
+  "id": "h2-freudenreich-2016-formacion-de-gabinetes-presidenciales",
+  "nombre": "The Formation of Cabinet Coalitions in Presidential Systems: 146 gabinetes de 13 democracias de América Latina, con alternativas de coalición (replicación)",
+  "tipo": "replicacion",
+  "productor": "Johannes Freudenreich",
+  "url": "https://doi.org/10.7910/DVN/TODMSS",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/2903252",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "tab (14,4 MB) más tres do-files de Stata",
+  "cobertura": {
+   "desde": 1978,
+   "hasta": 2010,
+   "huecos": "Colombia: 12 gabinetes (1978-08-07, 1982, 1986, 1990, 1991-11-09, 1992-06-05, 1992-11-28, 1994, 1998, 2002-03-10, 2006-07-20 y 2010-08-07). Las fechas de 2002 (10 de marzo, elección legislativa) y 2006 (20 de julio, instalación del Congreso) no son las de posesión presidencial. No incluye 2014 ni 2018."
+  },
+  "unidad": "gabinete-alternativa de coalición (91.820 filas, 146 gabinetes)",
+  "variables": [
+   "country_name_short",
+   "cab_id",
+   "start_date",
+   "empgov (la coalición que se formó)",
+   "numpar",
+   "seatscoal (cuota de curules de la coalición)",
+   "minority",
+   "uppermin",
+   "minwin",
+   "medianparty",
+   "extremeparties",
+   "ENPP",
+   "connected",
+   "division",
+   "pecpar",
+   "pecext",
+   "majsit",
+   "compcan",
+   "secfin"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "efecto de pecpar (compromiso preelectoral), logit condicional, modelo 3",
+    "valor": 3.619,
+    "unidad": "coeficiente (logit)",
+    "contexto": "Error estándar 0,464. Pecext: 2,993 (ee 0,494). La definición exacta de ambas variables no se leyó; el resumen del artículo dice que la composición del gabinete está en buena parte predeterminada por compromisos previos a la elección. Muestra: 107 gabinetes sin mayoría de un solo partido (majsit = 0), 13 democracias",
+    "donde": "reestimación propia con la especificación de la Tabla 1 del artículo, sin leer esa tabla"
+   },
+   {
+    "nombre": "efecto del número de partidos de la coalición (numpar), modelo 3",
+    "valor": -1.318,
+    "unidad": "coeficiente (logit)",
+    "contexto": "ee 0,150. En el modelo 1: -1,050 (ee 0,130). Cada partido extra baja la probabilidad de esa alternativa",
+    "donde": "reestimación propia"
+   },
+   {
+    "nombre": "efecto de la minoría en la cámara alta (uppermin), modelo 3",
+    "valor": -1.559,
+    "unidad": "coeficiente (logit)",
+    "contexto": "ee 0,400. Minority: -0,684 (ee 0,364). Medianparty: 0,920 (ee 0,338). Division: -0,637 (ee 0,169). Secfin (variable de la segunda vuelta, definición no leída): -1,693 (ee 0,455). Compcan (coaliciones con partidos de competidores presidenciales, según el comentario del do-file): -0,606 (ee 0,327). Connected: 0,153 (ee 0,334); extremeparties: 0,700 (ee 0,392)",
+    "donde": "reestimación propia; log-verosimilitud -303,98 (modelo 3) y -357,33 (modelo 1)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Da dos cosas distintas. (1) Para Colombia, la cuota de curules de la coalición al inicio de cada gabinete (seatscoal: 0,974 en 1978; 0,934 en 1982; 0,502 en 1986; 0,909 en 1990; 0,850, 0,788 y 0,708 en 1991-92; 0,785 en 1994; 0,708 en 1998; 0,509 en 2002; 0,598 en 2006; 0,835 en 2010), con el número de partidos (numpar 1 a 7) y el ENPP: 12 datos independientes para contrastar T06, con el defecto de que el do-file no dice si la cuota es de una cámara o de ambas y de que la coalición es la que el autor codificó. (2) Una estructura y parámetros para M8: el gobierno escoge la coalición entre todas las posibles con un logit condicional (McFadden): P(C) = exp(x_C·β) / Σ exp(x_k·β). La reestimación se hizo sin Stata, con un logit condicional propio por máxima verosimilitud (BFGS y Hessiano analítico); el número de gabinetes (107) coincide con el que da la descripción del conjunto. No se comparó con la Tabla 1 del artículo (la página de la revista no se abrió). El logit condicional de statsmodels falla con grupos de cientos de alternativas (límite de recursión). Los valores de la lista de parámetros son de América Latina entera, no de Colombia.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-hueco-2: API de Dataverse (doi:10.7910/DVN/TODMSS, publicado 18-oct-2016, CC0 1.0, 4 archivos); tab descargado (14.372.060 bytes; md5 5dfc723ba76f549e4a89afdf5fe9c6aa), 91.820 filas y 146 gabinetes con un positivo cada uno; 12 de Colombia leídos; do-file leído (modelos 1 a 3 de la Tabla 1); modelos 1 y 3 reestimados (107 grupos, converge).",
+   "fecha": "2026-12"
+  },
+  "cita": "Freudenreich, J. (2016). The Formation of Cabinet Coalitions in Presidential Systems. Latin American Politics and Society (2016). Datos y código de replicación: Harvard Dataverse, doi:10.7910/DVN/TODMSS."
+ },
+ {
+  "id": "h2-dpi-2023-database-of-political-institutions",
+  "nombre": "Database of Political Institutions (DPI) 2023: escaños del gobierno y de la oposición por partido, 1975-2023",
+  "tipo": "panel",
+  "productor": "Banco Interamericano de Desarrollo",
+  "url": "https://data.iadb.org/dataset/the-database-of-political-institutions-dpi-2023",
+  "url_datos": "https://data.iadb.org/files/download/30f45628-8608-4c0c-ad55-bc4c870dd62d",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution 4.0 International (según el catálogo CKAN del BID)",
+  "formato": "csv (5,6 MB), xlsx y libro de códigos en PDF",
+  "cobertura": {
+   "desde": 1975,
+   "hasta": 2023,
+   "huecos": "Colombia: 49 años (1975-2023). Extiende en tres años la ficha `dpi-2020-database-of-political-institutions` (F07). Fila de 2023 con error: totalseats = 85 (igual a numgov); la Cámara no tiene 85 curules."
+  },
+  "unidad": "país-año",
+  "variables": [
+   "gov1me",
+   "gov1seat",
+   "gov2me",
+   "gov2seat",
+   "gov3me",
+   "gov3seat",
+   "govoth",
+   "govothst",
+   "opp1me",
+   "opp1seat",
+   "opp2seat",
+   "opp3seat",
+   "oppoth",
+   "oppothst",
+   "totalseats",
+   "numgov",
+   "govfrac",
+   "oppfrac",
+   "allhouse",
+   "execrlc",
+   "checks"
+  ],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "escaños de los tres primeros partidos de gobierno, Duque (2019-2022)",
+    "valor": 131,
+    "unidad": "curules de la Cámara",
+    "contexto": "Liberal 35, Centro Democrático 32, Cambio Radical 30 y otros 34 de un total de 172 (76 %). Gobierno de 2015-2018: PSUN 37, Liberal 39, Conservador 27 y otros 16 de 166 (119 curules)",
+    "donde": "DPI 2023, Colombia, columnas govoth, gov1seat a gov3seat, totalseats, numgov"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Sirve de contraste de curules (cámara baja) con la composición por partido del gobierno que codifica el propio DPI, no con los ministerios. El DPI define gobierno como los partidos de la coalición del Ejecutivo según su regla, que no coincide con los partidos con ministro: en 1999-2002 solo trae al Conservador (28 curules, 17,4 %) aunque PresCab muestra 12 nombramientos liberales en el gabinete de Pastrana. En 2003-2006 deja en -999 allhouse y oppfrac. La fila de 2023 (Pacto Histórico 28, Liberal 32, Conservador 25 = 85) parece una coalición plausible pero con totalseats mal copiado.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-hueco-2: CKAN de data.iadb.org (paquete the-database-of-political-institutions-dpi-2023, modificado 5-nov-2026, 3 recursos); CSV descargado (5.626.170 bytes; md5 867383b1ea6a23caf4a2e6380178e49b) y libro de códigos (535.111 bytes); Colombia: 49 años, 1975-2023, columnas de gobierno leídas. DPI 2020 (dta, 5.375.373 bytes) también descargado y leído para 1975-2020.",
+   "fecha": "2026-12"
+  },
+  "cita": "Banco Interamericano de Desarrollo (2026). The Database of Political Institutions (DPI): 2023. IDB Open Data. https://data.iadb.org/dataset/the-database-of-political-institutions-dpi-2023"
+ },
+ {
+  "id": "h2-party-facts-2023",
+  "nombre": "Party Facts, versión 2023: identificador común de partidos políticos (core-parties, con 41 partidos de Colombia)",
+  "tipo": "documento",
+  "productor": "P. Bederke (Universidad de Constanza), H. Döring (GESIS) y S. Regel",
+  "url": "https://partyfacts.herokuapp.com/",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/7675615",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "tab (1,6 MB, 7.206 partidos), csv de partidos externos (9 MB) y libro de códigos html",
+  "cobertura": {
+   "desde": 1848,
+   "hasta": 2023,
+   "huecos": "Colombia: 41 partidos en core-parties (año de primera y última aparición)."
+  },
+  "unidad": "partido",
+  "variables": [
+   "country",
+   "partyfacts_id",
+   "name_short",
+   "name",
+   "name_english",
+   "year_first",
+   "year_last",
+   "wikipedia"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "No trae datos de política: sirve de llave. El campo partyfacts_id de WhoGov (362 liberal, 1577 conservador, 759 La U, 561 Cambio Radical, 5879 Centro Democrático, 5926 Alianza Verde, 218 Polo, 4852 AD M-19, 6062 Nuevo Liberalismo, 5115 UP) coincide con los de este archivo, así que une WhoGov con V-Party y con otros conjuntos que usen la misma llave. WhoGov no trae identificador para Colombia Humana (Pacto Histórico), Soy Porque Somos, Comunes, Colombia Renaciente ni MAIS.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-hueco-2: API de Dataverse (doi:10.7910/DVN/TJINLQ, versión 1.1 del 15-dic-2023, CC0 1.0); core-parties.tab descargado (1.639.902 bytes; md5 879d3fe33c37ea407f1429373adab5fe), 7.206 partidos, 41 de Colombia; cotejados los 14 identificadores de WhoGov. La página del sitio responde 200.",
+   "fecha": "2026-12"
+  },
+  "cita": "Bederke, P., Döring, H. y Regel, S. (2023). Party Facts - Version 2023. Harvard Dataverse, V1.1, doi:10.7910/DVN/TJINLQ."
+ },
+ {
+  "id": "h2-lapop-m1-aprobacion-del-ejecutivo-colombia-2021-2023",
+  "nombre": "Barómetro de las Américas, Colombia 2021 y 2023: aprobación del trabajo del ejecutivo (ítem m1), dos puntos después de 2018",
+  "tipo": "encuesta",
+  "productor": "LAPOP Lab, Center for Global Democracy, Universidad de Vanderbilt (con el Observatorio de la Democracia, Universidad de los Andes)",
+  "url": "https://lapop.app.vanderbilt.edu/datasets/",
+  "url_datos": "http://datasets.americasbarometer.org/database/files/COL_2023_LAPOP_AmericasBarometer_v1.0_w.dta",
+  "acceso": "abierto",
+  "licencia": "Acuerdo de uso de LAPOP: solo investigación, sin uso comercial; no redistribuir los conjuntos completos (ver ficha `lapop-americasbarometer-colombia`, F11)",
+  "formato": "dta (Stata 118)",
+  "cobertura": {
+   "desde": 2021,
+   "hasta": 2023,
+   "huecos": "Dos puntos: 19-mar a 26-may de 2021 (Duque) y 16-may a 12-jul de 2023 (Petro). En 2021 el ítem m1 solo se aplicó a la mitad de la muestra (1.436 de 2.993). La ronda de 2018 no se halló en la misma ruta (404). Escala de 5 niveles, no «aprueba / desaprueba»."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "m1 (aprobación del trabajo del ejecutivo, 1 muy bueno a 5 muy malo)",
+   "fecha",
+   "wt",
+   "estratopri"
+  ],
+  "modulos": [
+   "politica",
+   "opinion"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "muy bueno o bueno el trabajo del ejecutivo, Colombia 2021",
+    "valor": 25.1,
+    "unidad": "% ponderado",
+    "contexto": "Malo o muy malo: 44,7 %; regular: 30,3 %; entre quienes opinan (sin «regular»), 35,9 % aprueba; n = 1.436; trabajo de campo 19-mar a 26-may-2021. La serie EAD da 30,9 (abril) y 25,7 (mayo) de aprobación en esos meses",
+    "donde": "cálculo propio, COL_2021_LAPOP_AmericasBarometer_v1.2_w.dta, variable m1, peso wt"
+   },
+   {
+    "nombre": "muy bueno o bueno el trabajo del ejecutivo, Colombia 2023",
+    "valor": 24.6,
+    "unidad": "% ponderado",
+    "contexto": "Malo o muy malo: 36,4 %; regular: 39,0 %; n = 1.473; trabajo de campo 16-may a 12-jul-2023 (Petro). Excluyendo el término medio, 40,4 % de aprobación entre quienes opinan",
+    "donde": "cálculo propio, COL_2023_LAPOP_AmericasBarometer_v1.0_w.dta, variable m1, peso wt"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Es la única medida abierta y verificada de aprobación del ejecutivo después de 2021: dos encuestas de probabilidad con microdatos. Su escala (con «regular» como opción) hace que los porcentajes no sean comparables con los de aprobación de EAD: 25,1 % en 2021 con 44,7 % negativo, frente a la EAD con 60-65 % de desaprobación en abril-junio de 2021. Sirve para anclar el nivel de 2023, no para trazar una serie. La ficha F11 describe el conjunto completo del Barómetro; esta ficha solo guarda el cálculo de m1.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-hueco-2: descargados COL_2021 v1.2 (1.706.769 bytes; md5 b696dae6be09a133193c49156e5024ca) y COL_2023 v1.0 (1.171.761 bytes; md5 40e8fc1d6c50f8c562404468cb53b6a0) sin sesión; leídos con pandas; etiquetas de m1 comprobadas (1 Muy bueno, 2 Bueno, 3 Ni bueno ni malo, 4 Malo, 5 Muy malo); fechas de campo de la variable fecha. La ruta de 2018 devolvió 404.",
+   "fecha": "2026-12"
+  },
+  "cita": "LAPOP Lab (2021, 2023). AmericasBarometer, Colombia. Center for Global Democracy, Vanderbilt University. https://lapop.app.vanderbilt.edu/datasets/"
+ },
+ {
+  "id": "h2-dnp-proyectos-datos-basicos-datosgov",
+  "nombre": "DNP: datos básicos de los proyectos de inversión pública (Mapa Inversiones), 531.991 proyectos",
+  "tipo": "panel",
+  "productor": "Departamento Nacional de Planeación (DNP)",
+  "url": "https://www.datos.gov.co/d/cf9k-55fw",
+  "url_datos": "https://www.datos.gov.co/resource/cf9k-55fw.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json (API Socrata), csv",
+  "cobertura": {
+   "desde": null,
+   "hasta": 2026,
+   "huecos": "Sin año por fila: cada proyecto trae su horizonte (por ejemplo «2021-2021» o «2024-2028»). Actualizado el 3-dic-2026. No trae el patrocinador ni el congresista, ni el municipio: la «entidad responsable» es la entidad ejecutora (departamento, municipio, ministerio) con el nombre pegado."
+  },
+  "unidad": "proyecto",
+  "variables": [
+   "bpin",
+   "nombreproyecto",
+   "objetivogeneral",
+   "estadoproyecto",
+   "horizonte",
+   "sector",
+   "entidadresponsable",
+   "programapresupuestal",
+   "tipoproyecto",
+   "plandesarrollonacional",
+   "valortotalproyecto",
+   "valorvigenteproyecto",
+   "valorobligacionproyecto",
+   "valorpagoproyecto",
+   "subestadoproyecto",
+   "codigoentidadresponsable",
+   "totalbeneficiario"
+  ],
+  "modulos": [
+   "estado",
+   "politica"
+  ],
+  "usos": [
+   "estructura",
+   "calibracion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Es lo más cercano a un registro público de proyectos de inversión por entidad, pero NO mide la «mermelada»: no hay campo de cupo indicativo, auxilio ni congresista patrocinador. Con él se puede medir cuánta inversión llega a cada entidad territorial y cruzarla, por conteo y por valor, con los partidos del gobernador, el alcalde o la bancada de la región (CEDE, F07), que es una medida indirecta y no causal. El campo tipoproyecto distingue «Sgr» (regalías) y «Territorial». Los valores vienen como texto.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-hueco-2: la API devuelve 200; metadatos (17 columnas, licencia CC BY-SA 4.0) y dos filas leídas; consulta de conteo: 531.991 filas. No se descargó la tabla completa.",
+   "fecha": "2026-12"
+  },
+  "cita": "Departamento Nacional de Planeación (2026). DNP-proyectos_datos_basicos (Mapa Inversiones). Portal de datos abiertos de Colombia, datos.gov.co, cf9k-55fw."
+ },
+ {
+  "id": "h2-cne-declaraciones-politicas-estatuto-de-oposicion",
+  "nombre": "Consejo Nacional Electoral: declaraciones de los partidos como de gobierno, independientes u oposición (Ley 1909 de 2018)",
+  "tipo": "portal",
+  "productor": "Consejo Nacional Electoral",
+  "url": "https://www.cne.gov.co/elecciones/estatuto-de-la-oposicion-en-colombia",
+  "url_datos": null,
+  "acceso": "solicitud",
+  "licencia": null,
+  "formato": "pdf (por confirmar)",
+  "cobertura": {
+   "desde": 2018,
+   "hasta": null,
+   "huecos": "No se vio ninguna declaración: la página del estatuto solo muestra imágenes y dos carpetas de SharePoint («Normatividad» e «Informes») cuyo contenido no se pudo abrir."
+  },
+  "unidad": "partido-declaración",
+  "variables": [],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "baja",
+  "notas": "Es la fuente formal de «quién es gobierno, independiente u oposición» desde agosto de 2018: cada partido declara su postura ante el CNE dentro del mes siguiente al inicio del gobierno, y los que inscribieron al elegido quedan como de gobierno por defecto (Ley 1909, art. 6, ver ficha `ley-1909-2018-estatuto-de-la-oposicion`, F07). Esa regla ya da, sin ninguna declaración, un punto de partida para 2018 y 2022: los partidos que avalaron al presidente electo (CEDE, F07). Sería el reemplazo exacto de la «composición supuesta de la coalición» de T06 y cubre justo los años en que el gabinete tiene 52 %-76 % de ministros sin partido. Pendiente: abrir las dos carpetas de SharePoint con un navegador, o pedir las resoluciones al CNE.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "verif-hueco-2: curl con HEAD da 403 a la página del estatuto y con GET de rango da 200; WebFetch la lee y no encuentra declaraciones ni resoluciones; enlaces de SharePoint no abiertos.",
+   "fecha": "2026-12"
+  },
+  "cita": "Consejo Nacional Electoral de Colombia. Estatuto de la Oposición en Colombia. https://www.cne.gov.co/elecciones/estatuto-de-la-oposicion-en-colombia (consultado el 5-dic-2026)."
+ },
+ {
+  "id": "h2-mejia-botero-2018-bait-and-switch-asignacion-de-carteras",
+  "nombre": "Bait and Switch? Portfolio Allocation in Colombia (1958-2014), capítulo en Government Formation and Minister Turnover in Presidential Cabinets (Routledge)",
+  "tipo": "estudio",
+  "productor": "Luis Bernardo Mejía Guinand y Felipe Botero (Universidad de los Andes)",
+  "url": "https://doi.org/10.7910/DVN/QPC6IV",
+  "url_datos": null,
+  "acceso": "pago",
+  "licencia": null,
+  "formato": "capítulo de libro",
+  "cobertura": {
+   "desde": 1958,
+   "hasta": 2014,
+   "huecos": "El capítulo no se abrió. Los datos de Colombia 1958-2018 son los de `h2-prescab-colombia-gabinetes-1958-2018`."
+  },
+  "unidad": "gobierno (cartera por partido)",
+  "variables": [],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "estructura",
+   "parametro"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Lo cita la ficha de Dataverse de PresCab como publicación asociada: es el análisis, hecho por los autores de los datos, de cómo se reparten las carteras entre los partidos de la coalición de gobierno de Colombia entre 1958 y 2014. El título sugiere que contrasta lo que el presidente ofrece antes de la elección con lo que reparte después. No se vio ninguna cifra, así que no hay parámetros. Habría que leerlo antes de fijar el rango de la razón de Gamson en M3.",
+  "verificado": {
+   "estado": "pendiente",
+   "como": "verif-hueco-2: la cita sale de los metadatos de Dataverse de PresCab_BASIC_Colombia (publicationCitation); no se ubicó una URL del capítulo ni se abrió el texto.",
+   "fecha": "2026-12"
+  },
+  "cita": "Mejía Guinand, L. B. y Botero, F. (2018). Bait and Switch? Portfolio Allocation in Colombia (1958-2014). En M. Camerlo y C. Martínez-Gallardo (eds.), Government Formation and Minister Turnover in Presidential Cabinets: Comparative Analysis in the Americas. Routledge."
+ },
+ {
+  "id": "h2-morning-consult-global-leader-approval",
+  "nombre": "Morning Consult: Global Leader Approval (promedio móvil de siete días, 43 países)",
+  "tipo": "serie",
+  "productor": "Morning Consult",
+  "url": "https://pro.morningconsult.com/trackers/global-leader-approval",
+  "url_datos": null,
+  "acceso": "pago",
+  "licencia": null,
+  "formato": "gráfico web y paquete de gráficos en PDF; conjunto de datos para suscriptores Pro+",
+  "cobertura": {
+   "desde": null,
+   "hasta": 2026,
+   "huecos": "La página (actualizada el 8-abr-2026) no nombra a Colombia ni a su presidente en el texto leído; el inicio de la serie no está dicho."
+  },
+  "unidad": "nacional-diario",
+  "variables": [
+   "aprobación de la gestión del líder (promedio de 7 días)"
+  ],
+  "modulos": [
+   "politica",
+   "opinion"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "baja",
+  "notas": "Candidata para 2022-2026 si Colombia está en la lista y se compra el acceso. Las encuestas son en línea y ponderadas a la población adulta. Sin Colombia verificada y sin descarga abierta, queda como pista.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "verif-hueco-2: curl da 200 y redirige a intel.morningconsult.com; WebFetch lee la página: sin Colombia, sin CSV abierto («Pro+ subscribers are able to download the datasets»).",
+   "fecha": "2026-12"
+  },
+  "cita": "Morning Consult. Global Leader Approval. https://pro.morningconsult.com/trackers/global-leader-approval (consultado el 5-dic-2026)."
+ }
+]

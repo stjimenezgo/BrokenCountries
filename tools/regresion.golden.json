@@ -1,0 +1,171 @@
+{
+  "claves": [
+    "t",
+    "gdp",
+    "growth",
+    "u",
+    "informality",
+    "poverty",
+    "inflation",
+    "fx",
+    "debtGDP",
+    "spread",
+    "pDefault",
+    "cushion",
+    "cushionDown",
+    "bridgeQ",
+    "grievance",
+    "rating",
+    "status",
+    "revenue",
+    "corp",
+    "vat",
+    "payroll",
+    "royalty",
+    "tariff",
+    "other",
+    "spending",
+    "interest",
+    "deficit",
+    "monet",
+    "approval",
+    "firms",
+    "bySector",
+    "entries",
+    "exits",
+    "relocations",
+    "relocatedTotal",
+    "lerner",
+    "hhi",
+    "barrier",
+    "importShare",
+    "lenders",
+    "commodity",
+    "rcap",
+    "policyVol",
+    "austerity",
+    "crime",
+    "strike",
+    "fires",
+    "sick"
+  ],
+  "partidas": {
+    "1": {
+      "hist": "a8ac497e176e4b8f",
+      "eventos": "ac5060a2759ec080",
+      "final": {
+        "gdp": 1635.36287245197,
+        "deuda": 0.7019895835136992,
+        "rating": "B",
+        "firmas": 82
+      }
+    },
+    "2": {
+      "hist": "5de088e539c087f0",
+      "eventos": "ace819be9832bfd0",
+      "final": {
+        "gdp": 1974.4477413236402,
+        "deuda": 0.7727648185954823,
+        "rating": "B",
+        "firmas": 114
+      }
+    },
+    "3": {
+      "hist": "7f500121fa3d77ef",
+      "eventos": "229cfd21e9b61156",
+      "final": {
+        "gdp": 2049.5169877678077,
+        "deuda": 0.5067354921816029,
+        "rating": "B",
+        "firmas": 98
+      }
+    },
+    "7": {
+      "hist": "f6fa8305ca47edd4",
+      "eventos": "73ca5c258a9c20fe",
+      "final": {
+        "gdp": 2170.0016966439366,
+        "deuda": 0.3775844704048308,
+        "rating": "BBB",
+        "firmas": 123
+      }
+    },
+    "42": {
+      "hist": "0444a10f0555540d",
+      "eventos": "e0f26200be712a55",
+      "final": {
+        "gdp": 1847.3092457218606,
+        "deuda": 0.5572826280129347,
+        "rating": "B",
+        "firmas": 100
+      }
+    }
+  },
+  "mc": [
+    {
+      "id": "statu_quo",
+      "default": 0.16666666666666666,
+      "pierde": 0.7666666666666667,
+      "estallido": 0.38333333333333336,
+      "deuda": 0.6174416455126136,
+      "pobreza": 0.3466966335810154
+    },
+    {
+      "id": "estado_grande",
+      "default": 1,
+      "pierde": 0.9166666666666666,
+      "estallido": 1,
+      "deuda": 0.6453707669416043,
+      "pobreza": 0.38485793775869964
+    },
+    {
+      "id": "estado_formal",
+      "default": 0.18333333333333332,
+      "pierde": 0.4,
+      "estallido": 0.18333333333333332,
+      "deuda": 0.6628623301508826,
+      "pobreza": 0.2951335923883945
+    },
+    {
+      "id": "estado_minimo",
+      "default": 0,
+      "pierde": 0.8166666666666667,
+      "estallido": 0.2,
+      "deuda": 0.28736657779109787,
+      "pobreza": 0.36493389003714827
+    },
+    {
+      "id": "populismo",
+      "default": 1,
+      "pierde": 1,
+      "estallido": 1,
+      "deuda": 0.8334408599009681,
+      "pobreza": 0.4357391894323139
+    },
+    {
+      "id": "ortodoxo",
+      "default": 0,
+      "pierde": 0.9833333333333333,
+      "estallido": 0.45,
+      "deuda": 0.35687974651317605,
+      "pobreza": 0.37242425879173585
+    },
+    {
+      "id": "pro_inversion",
+      "default": 0,
+      "pierde": 0.4,
+      "estallido": 0.11666666666666667,
+      "deuda": 0.4623832714695796,
+      "pobreza": 0.3262534578021427
+    },
+    {
+      "id": "reformista",
+      "default": 0.75,
+      "pierde": 1,
+      "estallido": 1,
+      "deuda": 0.5692889029806782,
+      "pobreza": 0.4083155209430771
+    }
+  ],
+  "laffer": "88e0da40a3047ed6"
+}

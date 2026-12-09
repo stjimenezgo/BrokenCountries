@@ -1,0 +1,2931 @@
+{
+ "id": "M4",
+ "nombre": "Territorio: control y favorabilidad",
+ "que_resuelve": "Responde Q8a: quién disputa el control de cada departamento (E1) o municipio (E3) y cómo lo mueven las tendencias y los choques, con mapas por subregión de la probabilidad de dominio estatal, disputa y dominio armado por tipo, y la favorabilidad de controlar de cada actor, que es lo que pidió Edwin. Aporta a Q2a (cuánto pesaron los precios, la ayuda de EE. UU., Venezuela, el clima y la tecnología en la violencia y la coca), a Q2b (los armados como grupo que presiona), a Q3 (cómo la capacidad estatal, que M3 calcula con su red de municipios, cambia el control) y a Q7 (una medida no es robusta si sube la violencia). Lo hace con una cadena oculta de tres estados de control, con el tipo de armado en la disputa y el dominio, cuyas transiciones dependen de la favorabilidad neta de cada armado frente al Estado; de los estados salen la violencia por responsable, la coca, el desplazamiento, la tierra abandonada, el recaudo local y los votos coaccionables. Calidad esperada: baja a media, porque no hay verdad externa del control.",
+ "escala": "33 departamentos con 2 o 3 estados en E1; unos 1.100 municipios con los límites de 1993 en E3, solo si pasa el control de datos de la semana 4; salida pública por las 16 subregiones PDET y el resto; acople con las 6 regiones del zoom",
+ "paso": "Anual. Es el séptimo del paso anual: lee lo que ese año ya calcularon M1, M7, M5, M8, M3 y M6, y corre antes de M2. Municipal desde 1993 (versión departamental desde 1970, decisión D6). Estima con 1993-2012 y valida con 2013-2024.",
+ "corregido": "Corregido el 5-dic-2026 con los hallazgos de tres verificaciones independientes (matemática; evidencia; choques y acople). La sección «Verificación», al final, dice qué se hizo con cada uno. Lo que cambió de fondo: la cadena estima solo la favorabilidad neta de cada armado frente al Estado, con su escala fija; cada choque entra por un solo canal; los arranques son los de la cadena de 7 estados; la salida de un armado quita masa antes de las transiciones; el contrafactual no da valores negativos; la red de capacidad la calcula M3; M4 da el precio de la coca en escenarios; y el contrato dice qué entradas no tienen productor.",
+ "notacion": "Notación: i es la unidad (departamento en E1, municipio con los límites de 1993 en E3); t, el año; s ∈ {E, D, A} el estado de control; k, j ∈ {I, C, O} el tipo de armado (insurgente, contrainsurgente o sucesor, criminal); a, el actor (E es el Estado). Los estados conjuntos son E, D_k y A_k. Glosario de símbolos que podrían confundirse: π_{i,t}(·) es la probabilidad de cada estado y π^arm_{i,t} = 1 − π_{i,t}(E) la de disputa o dominio armado; π⋆_{i,t}(v) es la probabilidad suavizada del EM; Vac es el vacío (no la violencia); V_{p,i,t} es la violencia letal del responsable p e ι_p su intensidad; Dsp son las personas desplazadas (no el estado D); m es solo el multiplicador de M8; Π^apt_t es la fracción del territorio apto para la coca en disputa o dominio armado (nacional) y Π^s_{r,t} la fracción de la población de la región r del zoom en el estado s; una Δ de un contrafactual es siempre la diferencia con la corrida base de la misma semilla.",
+ "estado": [
+  {
+   "simbolo": "Z_{i,t}",
+   "latex": "Z_{i,t}",
+   "que": "Estado de control coercitivo latente de la unidad i: Estado dominante (E), disputa (D) o armado dominante (A). En D y A lleva el tipo del armado que encabeza: insurgente (I), contrainsurgente o sucesor (C) o criminal (O)",
+   "unidad": "categórico (7 estados conjuntos)",
+   "rango": "E, D_I, D_C, D_O, A_I, A_C, A_O",
+   "inicial": "No se observa: se infiere con la ecuación M4.14"
+  },
+  {
+   "simbolo": "π_{i,t}(s,k)",
+   "latex": "\\pi_{i,t}(s,k)",
+   "que": "Probabilidad filtrada (en la historia) o propagada (en un escenario) de cada estado conjunto; π^arm = 1 − π(E) es la de disputa o dominio armado",
+   "unidad": "fracción",
+   "rango": "[0, 1]; suman 1",
+   "inicial": "1988-1992 filtrada con las bases de presencia (`osorio-2023-presencia-armados-siete-bases`) y las acciones bélicas del CNMH (`cnmh-sievcac-datos-gov-co-api`). La versión departamental arranca en 1970 con los eventos del CNMH, que tienen subregistro fuerte en los setenta (54 masacres en toda la década)"
+  },
+  {
+   "simbolo": "Vac_{k,i,t}",
+   "latex": "\\text{Vac}_{k,i,t}",
+   "que": "Vacío: parte de la unidad que dejaron, en los últimos L_V años, los armados distintos de k y que el Estado no ocupó",
+   "unidad": "fracción de la unidad",
+   "rango": "[0, 1]",
+   "inicial": "0 en el arranque"
+  },
+  {
+   "simbolo": "H_{i,t}",
+   "latex": "H_{i,t}",
+   "que": "Hectáreas de coca (con tope en el área apta de la unidad)",
+   "unidad": "ha",
+   "rango": "0 a 261.386 en el total nacional (2024)",
+   "inicial": "136.918 ha en 164 municipios en 2001 (`simci-coca-municipal-2001-2024`, serie revisada; el informe de 2003 publicó 144.800). Antes de 2001 solo hay series nacionales de EE. UU. (`incsr-colombia-estadisticas-1992-2000`), con un corte de método en 1999 que no se encadena sin factor de enlace"
+  },
+  {
+   "simbolo": "q_t",
+   "latex": "q_t",
+   "que": "Fracción de la tierra cultivable que controlan los productores de coca (submódulo de Mejía y Restrepo); se deriva del área y de L, que no tiene respaldo directo",
+   "unidad": "fracción",
+   "rango": "0,23 a 0,34 (1999-2000) y 0,12 a 0,17 (2005-2006) según L; 0,52 en 2024 con L = 500.000 es extrapolación fuera del estudio (cálculo propio); tope 0,6",
+   "inicial": "0,323 en 1999-2000 y 0,164 en 2005-2006 con L = 500.000 (Mejía y Restrepo, Tabla 1, p. 52, con el área de UNODC en su versión de 2009: 161.700 y 82.000 ha; `mejia-restrepo-2008-cede-2008-19-calibracion`)"
+  },
+  {
+   "simbolo": "Aoro_{i,t}",
+   "latex": "A^{oro}_{i,t}",
+   "que": "Área de explotación de oro de aluvión sin autorización: dato, no lo genera M4; sirve para validar el signo de la violencia en las unidades auríferas desde 2018",
+   "unidad": "ha",
+   "rango": "59.255 a 69.198 ha ilícitas en 2018-2020 (EVOA); 88.860 en 2025 según las Bases del PND 2026 (DNP, otra fuente)",
+   "inicial": "59.255 ha ilícitas en 2018 (EVOA, `minenergia-evoa-oro-aluvion`, que solo cubre 2018-2020); antes de 2018 solo la exposición aurífera fija de M1"
+  },
+  {
+   "simbolo": "Tab_{i,t}",
+   "latex": "T^{ab}_{i,t}",
+   "que": "Tierra abandonada o despojada acumulada, neta de la restitución",
+   "unidad": "ha",
+   "rango": "1,2 a 10 millones en el total nacional según la estimación (ocho bases y métodos distintos, no un intervalo estadístico)",
+   "inicial": "0 en 1985; se acumula con la ecuación M4.28. Ocho estimaciones del total en CNMH (2016), Tabla 49, p. 329 (`cnmh-2016-tierras-y-conflictos-rurales`)"
+  },
+  {
+   "simbolo": "w^y_{i,t}",
+   "latex": "w^{y}_{i,t}",
+   "que": "Cuña de cada salida y (violencia, coca, desplazamiento, recaudo local): la parte que el modelo no explica; para el control, la innovación del filtro ν (M4.31)",
+   "unidad": "la de cada salida",
+   "rango": "sin tope (ν suma 0)",
+   "inicial": "Lo observado menos lo modelado en la corrida base (regla 1 de la arquitectura); en la prueba de estructura se congela en su promedio de 1993-2012"
+  }
+ ],
+ "estado_nota": "La favorabilidad no es un acervo: se recalcula cada año con M4.1 a M4.5 a partir de los componentes de la tabla que va con M4.3. La capacidad estatal tampoco es un estado de M4 por ahora: la propia la calcula M3 (M3.18) y M4 la lee (M4.16); la red de AGJR entre municipios queda asignada a M4 y está por restaurar (integración del 5-dic). Las dimensiones administrativa (desempeño municipal, desempeño fiscal, predial, ejecución) y electoral (quién gobierna) del vector de control son datos observados, no estados del modelo; las banderas de autoridad étnica y zona de silencio son datos fijos o lentos.",
+ "componentes": [
+  {
+   "actor": "Estado",
+   "le_da": "Recaudo potencial (base del predial y valor agregado, con el índice de cumplimiento local de M6), votos de la coalición, infraestructura que proteger (oleoductos, vías), legitimidad (de M6)",
+   "le_cuesta": "Despliegue: distancia a la capital, rugosidad del terreno y área",
+   "datos": "FUT y CHIP, IGAC, Registraduría, MinDefensa; presencia y capacidad de M3"
+  },
+  {
+   "actor": "Gobierno local y maquinarias",
+   "le_da": "Presupuesto capturable (SGP, SGR, regalías), contratos, votos",
+   "le_cuesta": "Competencia electoral y control fiscal",
+   "datos": "FUT, CHIP, SECOP, Registraduría (`cede-panel-municipal`)"
+  },
+  {
+   "actor": "Oposición (un rol, no una ideología)",
+   "le_da": "Votos y alcaldías alcanzables",
+   "le_cuesta": "Riesgo de violencia política",
+   "datos": "Registraduría, MOE (`moe-mapas-riesgo-electoral`)"
+  },
+  {
+   "actor": "Organizaciones civiles y étnicas",
+   "le_da": "Tierra, autonomía (resguardos y consejos comunitarios), servicios",
+   "le_cuesta": "Violencia selectiva y cooptación",
+   "datos": "ANT, CINEP, Somos Defensores; titulación colectiva 1980-2012 (`f14-ahmed-johnson-vasquez-cortes-2025-titulacion-colectiva-y-ataques-1980-2012`)"
+  },
+  {
+   "actor": "Medios",
+   "le_da": "Audiencia (población conectada)",
+   "le_cuesta": "Amenaza armada y mercado",
+   "datos": "FLIP, MinTIC, Media Ownership Monitor"
+  },
+  {
+   "actor": "Iglesias",
+   "le_da": "Fieles y mediación",
+   "le_cuesta": "Competencia religiosa",
+   "datos": "Latinobarómetro, Pew, sacerdotes por diócesis (H8)"
+  },
+  {
+   "actor": "Armados I, C y O (los mismos componentes para los tres; los pesos se estiman por tipo en E3)",
+   "le_da": "Renta potencial de la coca (aptitud × rendimiento × conversión a cocaína × precio en finca; sin el área sembrada, para no cerrar un lazo que la estimación no ve), oro (exposición × precio), presupuesto capturable (SGP), base de extorsión (valor agregado o luces), corredores (frontera, ríos, costa), votos coaccionables en año electoral, cambio político local (gana la alcaldía por margen estrecho una fuerza antes excluida: sin alcaldías previas en el municipio y nunca en la coalición de gobierno nacional; el peso se estima por tipo con signo libre y el patrón reservado 28 lo prueba)",
+   "le_cuesta": "Presencia y capacidad del Estado (de M3), educación (costo de reclutar, de M7), resistencia civil (protestas contra armados; sin productor todavía)",
+   "datos": "`simci-coca-municipal-2001-2024`, `f16-bm-pink-sheet-commodities-1960-2026`, `h4-dane-valor-agregado-municipal-2011-2024p`, `h4-li-2020-ntl-armonizada-dmsp-viirs-1992-2024`, Registraduría; aptitud de M1; M3 y M7"
+  }
+ ],
+ "componentes_nota": "Solo el Estado y los tres tipos armados disputan el control en la cadena (M4.6 a M4.9). Para los demás actores la favorabilidad es una salida descriptiva (M4.2) y la utilidad que usan los agentes de M8. Las organizaciones civiles y étnicas entran además como costo de los armados, por la protesta y las autonomías (choque de ideas y movimientos). Los vecinos no son un componente: entran una sola vez, por el rezago espacial (M4.10). Cada variable tiene un solo canal: si es componente, su choque la mueve con el mismo peso y no lleva otro coeficiente.",
+ "ecuaciones": [
+  {
+   "id": "M4.1",
+   "nombre": "Componentes en unidades comparables",
+   "latex": "z_{c,i,t} = \\frac{x_{c,i,t} - \\bar{x}_{c}}{\\max\\big(s_{c},\\ \\varepsilon\\big)}, \\qquad \\bar{x}_{c},\\ s_{c}\\ \\text{agrupados en unidades y años de 1993-2012}",
+   "explicacion": "Cada componente de la favorabilidad (renta potencial de la coca, presupuesto, presencia del Estado…) se pasa a unidades comparables: se le resta su promedio y se divide por su desviación, calculados juntando todas las unidades y todos los años de 1993-2012 (así los componentes fijos, como la rugosidad, tienen desviación). Un componente sin datos en esa ventana (drones, desde 2018; cobertura de MinTIC, desde 2015) no se estandariza: entra como exploración con su escala declarada. La coca municipal de 1993-2000 se enlaza con la departamental con un factor explícito. En escenarios, z se recorta a ±4.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M4.2",
+   "nombre": "Favorabilidad descriptiva de cada actor",
+   "latex": "\\tilde{F}_{a,i,t} = \\frac{1}{\\lvert B_a \\rvert}\\sum_{c \\in B_a} z_{c,i,t} \\;-\\; \\frac{1}{\\lvert K_a \\rvert}\\sum_{c \\in K_a} z_{c,i,t}, \\qquad \\tilde{F}^{pub}_{a,i,t} = \\frac{\\tilde{F}_{a,i,t} - \\text{media}(\\tilde{F}_{a})}{\\text{de}(\\tilde{F}_{a})}",
+   "explicacion": "Para cada actor se promedia lo que le da controlar la unidad (B_a) y se resta el promedio de lo que le cuesta (K_a), con pesos iguales fijados por regla. Como la diferencia de dos promedios tiene una desviación menor que 1, el mapa se publica reestandarizado (media 0 y desviación 1 entre unidades y años): está en desviaciones estándar. Es el mapa por actor que pidió Edwin, también el del Estado, y es la favorabilidad que reciben M8 y el atlas: no estima nada.",
+   "tipo": "regla",
+   "peldano": 1
+  },
+  {
+   "id": "M4.3",
+   "nombre": "Favorabilidad de los que disputan el control",
+   "latex": "F_{a,i,t} = \\sum_{c} \\beta_{a,c}\\, z_{c,i,t} + G_{a,i,t}, \\qquad a \\in \\{E, I, C, O\\}",
+   "explicacion": "Para el Estado y los tres tipos armados, la favorabilidad es la suma pesada de sus componentes más los términos de los choques externos (G): así, cada choque cambia lo que le conviene a cada actor. La cadena solo ve la diferencia entre cada armado y el Estado (M4.5), así que la F de cada actor no se estima por separado: se estiman los pesos de esa diferencia.",
+   "tipo": "dinámica",
+   "peldano": 2
+  },
+  {
+   "id": "M4.4",
+   "nombre": "Suma de los choques",
+   "latex": "G_{a,i,t} = G^{tec}_{a,i,t} + G^{ter}_{a,i,t} + G^{ide}_{a,i,t} + G^{nat}_{a,i,t} + G^{mig}_{a,i,t} + G^{eco}_{a,i,t}",
+   "explicacion": "Seis familias de choque entran por la favorabilidad, cada una con su término en la sección de choques. La sanitaria no: actúa solo en la salida del dominio armado (M4.8) y en el precio en finca (M4.24), porque su mecanismo es propio del estado de dominio. Ningún choque mueve a la vez un componente z y un término G: un efecto, un canal. Un término apagado vale cero; uno sin evidencia entra como intervalo marcado o como exploración sin cifra. Cada término lleva su propio peldaño.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M4.5",
+   "nombre": "Favorabilidad neta: lo que la cadena identifica",
+   "latex": "N_{k,i,t} = F_{k,i,t} - F_{E,i,t} = \\sum_{c} \\delta_{k,c}\\, z_{c,i,t} + G_{k,i,t} - G_{E,i,t}, \\qquad \\delta_{k,c} = \\beta_{k,c} - \\beta_{E,c}, \\qquad k \\in \\{I, C, O\\}",
+   "explicacion": "Cuánto más le conviene controlar la unidad al armado de tipo k que al Estado. Es lo único que entra a las transiciones, así que la cadena estima los δ (tres por componente) y fija F_E = 0: la favorabilidad estimada de cada armado es relativa al Estado, y un efecto común a todos los actores se cancela.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M4.6",
+   "nombre": "Transiciones entre estados vecinos",
+   "latex": "\\Pr\\big(Z_{i,t}=v \\mid Z_{i,t-1}=u\\big) = \\frac{\\exp(\\eta_{u \\to v,i,t})}{\\sum_{w \\in \\mathcal{V}(u)} \\exp(\\eta_{u \\to w,i,t})}, \\quad \\eta_{u \\to u}=0, \\quad \\mathcal{V}(E)=\\{E, D_k\\},\\ \\mathcal{V}(D_k)=\\{E, D_k, A_k, D_j\\},\\ \\mathcal{V}(A_k)=\\{D_k, A_k\\}",
+   "explicacion": "Cada año una unidad solo puede pasar a un estado vecino: del dominio estatal a la disputa, de la disputa a uno de los dos dominios o a otro armado en disputa, y del dominio armado a la disputa. La probabilidad es un logit multinomial; quedarse es la referencia. Se aplica a la probabilidad que queda después de las salidas de los armados (M4.11).",
+   "tipo": "decisión",
+   "peldano": 2
+  },
+  {
+   "id": "M4.7",
+   "nombre": "Índices hacia el armado",
+   "latex": "\\eta_{E \\to D_k} = \\alpha_{ED} + \\gamma_k + N_{k,i,t} + \\rho^{+}\\big(\\bar{W}^{arm}_{i,t-1} - \\bar{W}^{arm}_{\\circ}\\big) + \\beta_V\\,\\text{Vac}_{k,i,t}, \\qquad \\eta_{D_k \\to A_k} = \\alpha_{DA} + N_{k,i,t} + \\rho^{+}\\big(\\bar{W}^{arm}_{i,t-1} - \\bar{W}^{arm}_{\\circ}\\big)",
+   "explicacion": "La entrada de un armado y su paso a dominio comparten el efecto de la favorabilidad neta, con coeficiente fijo en 1 (β⁺ ≡ 1 fija la escala: N y sus pesos solo se identifican juntos), y el del contagio de los vecinos (ρ⁺), medido como desvío frente a la fracción media de vecinos armados de 1993-2012 (W̄°), para que apagar el contagio no cambie el nivel. El vacío solo empuja la entrada. El multiplicador de M8 no entra aquí: actúa en la pérdida del dominio (M4.8).",
+   "tipo": "dinámica",
+   "peldano": 2
+  },
+  {
+   "id": "M4.8",
+   "nombre": "Índices hacia el Estado",
+   "latex": "\\eta_{D_k \\to E} = \\alpha_{DE} - \\beta^{-} N_{k,i,t} - \\rho^{-}\\big(\\bar{W}^{arm}_{i,t-1} - \\bar{W}^{arm}_{\\circ}\\big), \\qquad \\eta_{A_k \\to D_k} = \\alpha_{AD} - \\beta^{-} N_{k,i,t} - \\rho^{-}\\big(\\bar{W}^{arm}_{i,t-1} - \\bar{W}^{arm}_{\\circ}\\big) - \\beta_S\\,\\overline{\\text{Rig}}_t - \\ln m^{T}_{k,i,t}",
+   "explicacion": "El Estado recupera una unidad en disputa, o abre la disputa donde domina un armado, con más probabilidad cuanto menor sea la favorabilidad neta del armado (β⁻ ≥ 0 se estima) y cuanto menos armados estén los vecinos. Durante una pandemia, las reglas sanitarias que imponen los armados donde dominan bajan la salida del dominio (β_S, con el rigor medio del año; exploración). ln m^T es el multiplicador de M8 (M8.20), en log de momios: resta en la pérdida del dominio, así que con μ_T > 0 el armado contrainsurgente aliado con un actor político local pierde menos el dominio, que es el sentido que le da M8 (integración del 5-dic: antes sumaba, con el signo contrario). Existe solo con M8 prendido, se acota en ±2,303 (m entre 0,1 y 10), actúa sobre los momios frente a quedarse y solo corre en exploración.",
+   "tipo": "dinámica",
+   "peldano": 2
+  },
+  {
+   "id": "M4.9",
+   "nombre": "Reemplazo del armado en la disputa",
+   "latex": "\\eta_{D_k \\to D_j} = \\alpha_{rep} + \\gamma_j - \\gamma_k + N_{j,i,t} - N_{k,i,t}, \\qquad j \\neq k",
+   "explicacion": "En una unidad en disputa, el tipo armado que encabeza puede cambiar por un rival, más si al rival le conviene más la unidad (F_j − F_k = N_j − N_k). Así entran las guerras entre armados sin una ecuación aparte. α_rep tiene un previo N(−3, 1), porque el reemplazo es raro; su neutro es «sin reemplazo» (α_rep → −∞), y esa variante se publica.",
+   "tipo": "dinámica",
+   "peldano": 2
+  },
+  {
+   "id": "M4.10",
+   "nombre": "Rezago espacial",
+   "latex": "\\bar{W}^{arm}_{i,t-1} = \\sum_{j} w_{ij}\\,\\pi^{arm}_{j,t-1}, \\qquad \\pi^{arm}_{j,t-1} = 1 - \\pi_{j,t-1}(E), \\qquad \\sum_{j} w_{ij} = 1, \\qquad \\bar{W}^{E}_{i,t-1} = 1 - \\bar{W}^{arm}_{i,t-1}",
+   "explicacion": "Fracción de los vecinos (por límites y corredores: ríos, vías, fronteras y costas) que el año anterior estaba en disputa o bajo dominio armado; la del Estado es su complemento, así que es un solo regresor, y ρ⁺ y ρ⁻ se distinguen porque actúan en filas distintas de la matriz de transición. Una unidad sin vecinos (isla) toma el valor de su departamento. El contagio no distingue el tipo de armado: la versión por tipo (vecinos del mismo k) es una variante.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M4.11",
+   "nombre": "Salida de un armado y vacío",
+   "latex": "\\text{Sal}_{j,i,t} = X_{j,t}\\big[\\pi_{i,t-1}(D_j) + \\pi_{i,t-1}(A_j)\\big], \\qquad \\pi^{pre}_{i,t}(E) = \\pi_{i,t-1}(E) + \\sum_{j}\\text{Sal}_{j,i,t}, \\qquad \\pi^{pre}_{i,t}(D_k) = (1 - X_{k,t})\\,\\pi_{i,t-1}(D_k), \\qquad \\pi^{pre}_{i,t}(A_k) = (1 - X_{k,t})\\,\\pi_{i,t-1}(A_k), \\qquad \\text{Vac}_{k,i,t} = \\big(1 - p^{Est}_{i,t}\\big)\\min\\Big(1,\\ \\sum_{\\ell=1}^{L_V}\\sum_{j \\neq k}\\text{Sal}_{j,i,t-\\ell}\\Big)",
+   "explicacion": "Cuando un tipo armado se desmoviliza (X_j es la fracción que sale ese año, según los registros de la ARN), su masa sale de la disputa y del dominio antes de las transiciones y la unidad queda sin armado (estado E). Durante los L_V años siguientes sube el riesgo de que entre un rival, salvo en la medida en que llegue el Estado (p^Est, de M3, de 0 a 1): el vacío es la parte vaciada que el Estado no ocupó, con tope 1, y β_V es el aumento de los momios de entrada de un rival por cada año que dura. La masa no se reparte de una vez entre el Estado y los rivales, porque esa entrada es justo la que mide el vacío: se contaría dos veces. Con L_V = 0 la suma está vacía y no hay vacío.",
+   "tipo": "regla",
+   "peldano": 2
+  },
+  {
+   "id": "M4.12",
+   "nombre": "Observación con tasa de registro y atribución",
+   "latex": "y_{f,k',i,t} \\mid (s,k) \\sim \\text{BN}\\Big(r_{f,\\tau(t)}\\,\\max\\big(\\mu_{f,s},\\ \\varepsilon\\big)\\,A_f(k' \\mid k)\\,e_{f,i,t},\\ \\kappa_f\\Big), \\qquad \\sum_{k'} A_f(k' \\mid k) = 1, \\qquad \\Pr\\big(y^{bin}_{f,i,t}=1 \\mid s,k\\big) = 1 - \\exp\\big(-r_{f,\\tau(t)}\\,\\mu_{f,s}\\,e_{f,i,t}\\big)",
+   "explicacion": "Lo que registra cada fuente de inferencia depende del estado latente, de cuánto registra esa fuente en ese periodo (r), del tamaño de la unidad (e: el área para los conteos de acciones bélicas y 1 para las bases de presencia) y, cuando la fuente nombra al responsable, de una matriz de atribución con error (A_f: la fila de cada tipo verdadero suma 1, con un previo concentrado en la diagonal fijado en `patrones.json`). Los conteos son binomiales negativos (BN, con dispersión κ_f), no Poisson; las bases binarias se leen como «al menos un reporte». En 1993-2012 hay dos clases de observable: acciones bélicas del CNMH y bases de presencia, más las anomalías de la MOE de 2010-2012 si se consiguen. Las alertas de la Defensoría empiezan en 2017: solo sirven para propagar y validar.",
+   "tipo": "observación",
+   "peldano": 1
+  },
+  {
+   "id": "M4.13",
+   "nombre": "Previo de las tasas de registro",
+   "latex": "\\ln r_{f,\\tau} \\sim \\mathcal{N}\\big(\\ln \\bar{r}_{f,\\tau},\\ \\sigma_r^{2}\\big), \\qquad r_{f,\\tau_{ref}} \\equiv 1",
+   "explicacion": "Solo el producto de la tasa de registro por la emisión se identifica: por eso la tasa del periodo de referencia de cada fuente vale 1 y las demás se miden contra ella, con un previo fuerte cuyo centro (la razón entre periodos) se fija antes de estimar según lo que se sabe de cada fuente (el corte de método de ViPAA en 1998, el cambio de cobertura de UCDP en 1999). Sin ese previo, la cadena reproduciría cualquier mapa cambiando la tasa.",
+   "tipo": "regla",
+   "peldano": 1
+  },
+  {
+   "id": "M4.14",
+   "nombre": "Filtro (historia) y propagación (escenario)",
+   "latex": "\\pi_{i,t} \\propto \\big(\\pi^{pre}_{i,t} P_{i,t}\\big) \\odot \\Lambda_{i,t}, \\qquad \\Lambda_{i,t}(s,k) = \\prod_{g}\\Big(\\prod_{f \\in g} p\\big(y_{f,i,t} \\mid s,k\\big)\\Big)^{\\omega_g}; \\qquad \\text{escenario: } \\pi_{i,t} = \\pi^{pre}_{i,t} P_{i,t}",
+   "explicacion": "En la historia, la probabilidad de cada estado se actualiza con lo que registran las fuentes ese año (Λ es la verosimilitud de esos registros en cada estado). Las fuentes comparten sesgos de registro (las zonas de silencio): por eso se agrupan, y cada grupo g pesa con un exponente ω_g = 1/n_g, con n_g el número efectivo de fuentes del grupo fijado en `patrones.json`, para no contar varias veces la misma información. En un escenario o en un contrafactual no hay registros: la probabilidad solo se propaga con las transiciones del año (P).",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M4.15",
+   "nombre": "Estimación por EM con campo medio",
+   "latex": "\\mathcal{Q}(\\Theta) = \\sum_{i,t}\\sum_{u,v}\\xi_{i,t}(u,v)\\ln P_{\\Theta}\\big(v \\mid u, X_{i,t}\\big) + \\sum_{i,t}\\sum_{v}\\pi^{\\star}_{i,t}(v)\\sum_{f}\\omega_{g(f)}\\ln p_{\\Theta}\\big(y_{f,i,t} \\mid v\\big) + \\ln p(\\Theta)",
+   "explicacion": "El algoritmo alterna dos pasos: con los parámetros del momento calcula, para cada unidad y año, la probabilidad suavizada de cada estado (π⋆) y de cada transición (ξ) usando todo el periodo; después elige los parámetros que mejor explican esas probabilidades, sumando los previos de todos (p(Θ): tasas de registro, α_rep, β_V, ρ± y pesos δ). El rezago espacial usa las probabilidades de la iteración anterior (campo medio), así que no es un EM exacto: se registra la verosimilitud de cada iteración para ver si deja de subir. En el paso M se impone el orden de las emisiones (presencia: μ_E ≤ μ_D ≤ μ_A; combates máximos en D) para anclar los nombres de los estados.",
+   "tipo": "regla",
+   "peldano": 2
+  },
+  {
+   "id": "M4.16",
+   "nombre": "Capacidad estatal: la lee de M3",
+   "latex": "c_{i,t} = s^{M3}_{i,t}, \\qquad \\mathbf{p}^{Est}_{i,t} = \\mathbf{PE}^{M3}_{i,t} = \\Big(\\frac{s_{i,t}}{100},\\ \\frac{I^{\\text{ef}}_{i,t}}{\\text{pob}_{i,t}}\\Big)",
+   "explicacion": "M4 lee la capacidad propia y la presencia efectiva de M3 (M3.20), que ya llegan en fracción: cada una de sus dos partes entra como un componente de la favorabilidad del Estado, con su peso estimado (M4.1 estandariza cada componente). Integración del 5-dic: la red de Acemoglu, García-Jimeno y Robinson no la calcula hoy ningún motor, porque M3.18 la dejó para M4 y esta ecuación la dejaba para M3. Queda asignada a M4, porque la pendiente (0,016 a 0,022 por vecino) está medida en agencias: hay que restaurar la versión anterior, ln c = a + φ·Ω·ln c, con la matriz de vecinos del paquete de AGJR declarada, su radio espectral publicado, φ·ρ(Ω) ≤ 0,9 en cada corrida y un puente fijado por M0 entre la capacidad de M3 y las agencias. Hasta entonces corre con φ = 0 (neutro), y M2 no tiene de dónde leer su capacidad en red.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M4.17",
+   "nombre": "Violencia letal por responsable",
+   "latex": "\\mathbb{E}\\big[V_{k,i,t}\\big] = \\psi_V\\,\\iota_k\\,\\frac{\\text{pob}_{i,t}}{10^{5}}\\big[\\pi_{i,t}(D_k) + \\omega_A\\,\\pi_{i,t}(A_k)\\big]\\big(1 + \\lambda_d\\,A^{dr}_t\\big), \\qquad \\mathbb{E}\\big[V_{E,i,t}\\big] = \\psi_V\\,\\iota_E\\,\\frac{\\text{pob}_{i,t}}{10^{5}}\\sum_{k}\\pi_{i,t}(D_k)",
+   "explicacion": "Las muertes que causa cada tipo armado salen de la probabilidad de que dispute o domine la unidad, y las de agentes del Estado, de la disputa. ψ_V fija el nivel e ι es la intensidad de cada responsable: no es su parte del total, sino la intensidad por unidad de ocupación que reproduce el reparto de HRDAG (ι_k proporcional a la parte de k entre su ocupación media de 1985-2012 ponderada por población, normalizado para que la suma de ι por la ocupación sea 1). Los drones suben la letalidad de los armados según su adopción (λ_d, exploración; A^dr de M1). Los demás choques llegan aquí solo a través de los estados.",
+   "tipo": "dinámica",
+   "peldano": 4
+  },
+  {
+   "id": "M4.18",
+   "nombre": "Homicidios totales y violencia documentada",
+   "latex": "h_{i,t} = \\frac{10^{5}}{\\text{pob}_{i,t}}\\sum_{p \\in \\{E,I,C,O\\}} V_{p,i,t} + h^{fondo}_{i,t}, \\qquad V^{doc}_{p,i,t} = \\bar{r}^{doc}\\,V_{p,i,t}, \\qquad V^{CNMH}_{p,i,t} = \\bar{r}^{CNMH}\\,V_{p,i,t}",
+   "explicacion": "La tasa de homicidios es la violencia del conflicto más un fondo que no viene de él (delincuencia y diferencias de registro), que es la cuña de esta salida: los picos de 1991 y 2002 del patrón 15 la prueban (si la cuña explica más de la mitad de la variación, la violencia baja de calidad). r̄^doc es lo que documenta la integración de 44 fuentes de HRDAG (0,554 de lo estimado); el CNMH solo documenta menos (r̄^CNMH, de 0,2 a 0,3, intervalo marcado), y con ese factor se compara el modelo con el CNMH.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M4.19",
+   "nombre": "Desplazamiento",
+   "latex": "\\mathbb{E}\\big[\\text{Dsp}_{i,t}\\big] = \\min\\!\\left(\\text{pob}_{i,t},\\ \\psi_D\\,\\text{pob}_{i,t}\\left(\\frac{v^{arm}_{i,t}}{\\bar{v}^{arm}}\\right)^{\\varepsilon_D}\\right), \\qquad v^{arm}_{i,t} = \\frac{10^{5}}{\\text{pob}_{i,t}}\\sum_{p} V_{p,i,t}, \\qquad \\text{Dsp}_{i,t} = 0\\ \\text{si}\\ \\bar{v}^{arm} = 0",
+   "explicacion": "El desplazamiento sale de la violencia armada de la unidad y no de un pulso aparte: con ε_D = 0,63, duplicar la violencia multiplica el desplazamiento por 1,55. v̄^arm es una constante de la corrida base (la violencia media de 1993-2012), que no se recalcula en cada corrida; si vale 0 no hay desplazamiento, y el desplazamiento nunca pasa de la población. ψ_D fija el nivel con el RUV (patrón 20).",
+   "tipo": "dinámica",
+   "peldano": 4
+  },
+  {
+   "id": "M4.20",
+   "nombre": "Producción de coca",
+   "latex": "Q_t = c_t\\,y_t \\sum_{i} H_{i,t}",
+   "explicacion": "La producción potencial de cocaína es el área por el rendimiento de la hoja (y, en toneladas de hoja por hectárea y año) por la conversión de hoja a cocaína (c, en kilos por tonelada de hoja); las dos son tecnología que da M1, no parámetros fijos. Entre 2000 y 2006 el área cayó a la mitad y la producción solo 11 %, porque subió el rendimiento.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M4.21",
+   "nombre": "Contienda por la tierra cultivable",
+   "latex": "q_t = \\min\\!\\left(q_{max},\\ \\frac{\\theta_L\\, n_p\\, z_t}{\\theta_L\\, n_p\\, z_t + \\Gamma^{er,ef}_t}\\right), \\qquad \\Gamma^{er,ef}_t = \\max\\!\\Big(\\varepsilon,\\ \\Gamma^{er}_t - 10^{-6}\\,c_{asp}\\big(\\text{Asp}^{base}_t - \\text{Asp}_t\\big)\\Big)\\exp\\!\\big(-\\phi_{coc}\\,\\text{Mov}^{coc}_t\\big), \\qquad \\sum_{i} H_{i,t} = q_t L",
+   "explicacion": "La fracción de la tierra cultivable que controlan los productores sale de una contienda entre el gasto de los n_p productores (z cada uno) y el del Estado contra la producción (Γ^er, de Colombia y EE. UU.), en la que el productor es 3,36 veces más eficiente. Con n_p ≈ 2,3 la forma reproduce las dos fotos del estudio (cálculo propio: 2,29 antes y 2,32 después del Plan Colombia). En un contrafactual, un cambio de la aspersión cambia el gasto por su costo (2.400 USD por hectárea; el 10⁻⁶ pasa a millones de USD, la unidad de Γ), y la movilización cocalera baja la erradicación efectiva. q tiene tope (0,6) y el gasto, piso. La forma de razón es la de Grossman y Mejía; la exacta se porta de Mejía y Restrepo (2016) antes de usarla.",
+   "tipo": "dinámica",
+   "peldano": 4
+  },
+  {
+   "id": "M4.22",
+   "nombre": "Gasto de los productores y control armado",
+   "latex": "z_t = \\bar{z}\\left(\\frac{\\Pi^{apt}_t}{\\bar{\\Pi}^{apt}}\\right)^{\\phi_q}\\big(1 + \\theta_{an}\\,\\text{An}_t\\big)\\exp\\!\\big(s_{and}\\,(S^{and}_t - 1)\\big), \\qquad \\Pi^{apt}_t = \\frac{\\sum_{i} \\text{apt}_i\\,\\pi^{arm}_{i,t}}{\\sum_{i} \\text{apt}_i}, \\qquad \\text{An}_t = \\sum_{\\ell=1}^{3}\\mathbf{1}\\big[\\text{anuncio en } t-\\ell\\big]",
+   "explicacion": "El gasto de los productores en la contienda crece con el territorio apto para la coca que los armados disputan o dominan (φ_q, el libre de la coca; Π̄^apt es su promedio de 1993-2012 en la corrida base). El anuncio de 2014 (una decisión propia) sube el gasto durante los tres años siguientes, sin acumularse (θ_an, exploración): entra aquí y no en la aptitud, porque el reparto municipal se normaliza y ahí no movería el total. El cierre de la oferta andina sube el gasto desde 1994 en un escalón permanente (S^and vale 1 desde 1994 en la historia): s_and se fija para que la contienda reproduzca el salto del área de 1993 a 1994; en la historia ya está dentro de z̄ y solo pesa en el contrafactual «sin cierre del puente aéreo». z no depende directamente del precio de la coca: el precio llega por la renta armada (M4.25, M4.3 y Π^apt); un canal directo sería una variante sin evidencia.",
+   "tipo": "dinámica",
+   "peldano": 4
+  },
+  {
+   "id": "M4.23",
+   "nombre": "Reparto municipal y aspersión",
+   "latex": "H^{0}_{i,t} = q_t L\\,\\frac{\\text{apt}_i\\,\\pi^{arm}_{i,t}\\,u_{i,t}}{\\sum_{j} \\text{apt}_j\\,\\pi^{arm}_{j,t}\\,u_{j,t}}, \\qquad u_{i,t} = \\exp\\!\\big(-B^{nm}_{r(i),t} - \\beta_{dev}\\,\\tilde{x}^{dev}_{i,t} + \\beta_{M,c}\\,\\tilde{x}^{M}_{i,t}\\big), \\qquad H_{i,t} = \\min\\!\\left(\\bar{H}_i,\\ q_t L\\,\\frac{\\max\\big(0,\\ H^{0}_{i,t} - \\kappa_{asp}\\,\\text{Asp}_{i,t}\\big)}{\\sum_{j}\\max\\big(0,\\ H^{0}_{j,t} - \\kappa_{asp}\\,\\text{Asp}_{j,t}\\big)}\\right)",
+   "explicacion": "Las hectáreas de cada unidad salen del total nacional, repartido según la aptitud, el control armado (π^arm = 1 − π(E)) y la disposición a sembrar (u): el freno no monetario de M6 (B^nm, en logit, por región del zoom; con B^nm = 0 no cambia nada), los proyectos de desarrollo alternativo (β_dev, exploración) y los migrantes (β_M,c, intervalo sin evidencia). Estos términos y la aspersión solo reubican la coca: el total lo fija la contienda (M4.21). La aspersión resta localmente de 0,02 a 0,065 ha por hectárea asperjada, y lo asperjado se desplaza a otra parte (Dion y Russler, `dion-russler-2008-replicacion-coca-departamental`). Ninguna unidad pasa de su área apta (H̄_i); si el denominador es casi 0, H vale 0 y se avisa.",
+   "tipo": "regla",
+   "peldano": 2
+  },
+  {
+   "id": "M4.24",
+   "nombre": "Cocaína al consumidor y precios de la coca",
+   "latex": "\\Delta \\ln Q^{cons}_t = \\epsilon_{er}\\,\\Delta \\ln\\big(\\Gamma^{er,EEUU}_t + \\varepsilon\\big) + \\epsilon_{in}\\,\\Delta \\ln\\big(\\Gamma^{in,EEUU}_t + \\varepsilon\\big), \\qquad p^{may}_t = p^{may}_{ref}\\left(\\frac{Q_t}{Q_{ref}}\\right)^{-1/b} e^{S^{dem}_t}, \\qquad p^{finca}_t = s_f\\,p^{may}_t\\,\\exp\\!\\big(-\\beta_{S,c}\\,\\overline{\\text{Rig}}_t/100\\big)",
+   "explicacion": "Cuánto baja la cocaína que llega a los países consumidores cuando sube 1 % el gasto de EE. UU. contra la producción (erradicación) o contra el tráfico (interdicción): 0,007 % y 0,296 % en la versión CEDE de 2009 (con la cofinanciación fija del estudio, 1 % más de ayuda es 1 % más de gasto total). En escenarios M4 es dueño del precio: el mayorista sigue a la producción con la elasticidad de la demanda b (supone que la incautación es una fracción constante de la producción) y a un choque de demanda externa (S^dem, exploración); el de la finca es una fracción fija del mayorista (s_f), que en una pandemia cae con el rigor y se recupera cuando el rigor baja (β_S,c, exploración). ref es el último año observado; en la historia los precios son los que transmite M1.",
+   "tipo": "dinámica",
+   "peldano": 4
+  },
+  {
+   "id": "M4.25",
+   "nombre": "Rentas ilegales",
+   "latex": "R^{coca,pot}_{i,t} = \\text{apt}_i\\,y_t\\,c_t\\,p^{finca}_t, \\qquad R^{coca}_{i,t} = H_{i,t-1}\\,y_t\\,c_t\\,p^{finca}_t, \\qquad R^{oro}_{i,t} = \\text{oro}_i\\,p^{oro}_t\\,\\exp\\!\\big(\\theta_{oro}\\,T^{oro}_t\\big)",
+   "explicacion": "La renta potencial de la coca (aptitud × rendimiento × conversión × precio en la finca) es el componente de la favorabilidad armada: no usa el área sembrada, que depende del control, para no cerrar un lazo que la estimación no ve (la aptitud y el precio no dependen del control). La renta realizada, con el área del año anterior, es una salida para M2 y M8. La del oro es la exposición aurífera fija por el precio internacional; la técnica de la minería mecanizada (T^oro) no tiene serie ni efecto medido (θ_oro, exploración). Entran a la favorabilidad en logaritmo, ln(1 + R).",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M4.26",
+   "nombre": "Recaudo local en el contrafactual",
+   "latex": "R^{loc,cf}_{i,t} = R^{loc,obs}_{i,t}\\,\\exp\\Big(\\zeta\\,\\Delta\\pi^{arm}_{i,t} + \\sum_{k}\\zeta_k\\,\\Delta\\pi_{i,t}(A_k)\\Big), \\qquad \\Delta\\pi = \\pi^{cf} - \\pi^{base}",
+   "explicacion": "Si en un contrafactual sube la probabilidad de disputa o dominio armado frente a la corrida base de la misma semilla, el recaudo local cae cerca de 9,8 % por unidad de probabilidad (−10,3 puntos de log; dato de La Violencia, 1940-1953, con otra variable de tratamiento: pasar de un indicador de violencia a una probabilidad de control es un supuesto). La diferencia por tipo (ζ_k) no tiene estudio fuera del patrón reservado 26 y entra como intervalo; con ese intervalo ζ + ζ_C ≤ 0, así que esta ecuación no puede dar el signo positivo que el patrón 26 pide para el dominio contrainsurgente. En escenarios, el recaudo observado es la trayectoria base que fija el escenario.",
+   "tipo": "dinámica",
+   "peldano": 2
+  },
+  {
+   "id": "M4.27",
+   "nombre": "Exposición electoral y presupuestal",
+   "latex": "\\text{VC}_{k,d,t} = \\sum_{i \\in d}\\pi_{i,t}(A_k)\\,\\text{Elec}_{i,t}, \\qquad \\text{VD}_{k,d,t} = \\sum_{i \\in d}\\pi_{i,t}(D_k)\\,\\text{Elec}_{i,t}, \\qquad B^{cap}_{k,g,t} = \\sum_{i \\in g}\\pi_{i,t}(A_k)\\,B_{i,t}",
+   "explicacion": "Cuántos electores y cuánto presupuesto territorial quedan en unidades bajo dominio (o en disputa) de cada tipo armado, por departamento d (M5 lo lee como fracción del voto: VC sobre el total de electores del departamento) y por grupo de municipios g (para M3). Es una exposición, no un efecto: lo que hace en el voto lo mide M8 (patrón 25) y lo que hace en la plata, M3 (la fuga armada como cota). Elec es el censo electoral de la Registraduría en la historia y la población en edad de votar de M7 en escenarios.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M4.28",
+   "nombre": "Tierra abandonada",
+   "latex": "T^{ab}_{i,t} = T^{ab}_{i,t-1} + f_{sub}\\,\\kappa_{ab}\\,\\bar{h}\\,\\text{Dsp}_{i,t} + \\big(\\beta_{inu}\\,\\text{Inu}_{i,t} + \\beta_{bon}\\,\\tilde{B}_{i,t}\\big)\\big(1 - \\text{tit}_i\\big) - \\text{Rest}_{i,t}",
+   "explicacion": "Cada persona desplazada declara abandono de tierra con probabilidad 0,0054, y el predio medio de quien tenía tierra es de 13,2 ha (supone un predio por declarante). Esa cuenta da un piso declarado: 0,77 millones de ha en 1985-2026, por debajo de la estimación más baja del total (1,2 millones). El subregistro (f_sub) no tiene medición: entra como intervalo, de 1,57 a 13,1, lo que va del piso a las ocho estimaciones del CNMH. La restitución (Rest: hectáreas con orden de restitución, dato de la URT y decisión propia) resta. Las inundaciones donde no hay título (β_inu) y las bonanzas de precios (β_bon) podrían empujar el despojo: son exploración sin cifra.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M4.29",
+   "nombre": "Seguridad, crimen y extorsión para el zoom",
+   "latex": "S_{r,0} = \\min\\!\\Big(1{,}2,\\ \\max\\big(0{,}05,\\ \\text{sec}^{cfg}_r + \\kappa_s\\,(\\Pi^{E}_{r,t_a} - \\Pi^{E}_{r,2010})\\big)\\Big), \\qquad K_{r,0} = 1{,}3 - S_{r,0}, \\qquad X_{r,t} = \\chi\\,\\max\\big(0,\\ \\Pi^{arm}_{r,t} - \\Pi^{arm}_{r,2010}\\big), \\qquad \\Pi^{s}_{r,t} = \\frac{\\sum_{i \\in r}\\text{pob}_{i,t}\\,\\pi_{i,t}(s)}{\\sum_{i \\in r}\\text{pob}_{i,t}}",
+   "explicacion": "El ancla de seguridad de cada región del zoom en el año de arranque t_a parte del valor de Steven (`sec` de `src/config.js`, de 0,45 a 0,80) y suma un término aditivo con el cambio de la fracción de la población bajo dominio estatal frente a 2010, dentro de los límites de `src/model.js` (0,05 a 1,2). M4 no reemplaza la dinámica del zoom: solo cambia su ancla (sec₀), hacia la que el zoom sigue moviendo la seguridad con su propio gasto. El crimen inicial sigue la regla de Steven (1,3 menos la seguridad). La extorsión suma un costo a las empresas proporcional al aumento del dominio o la disputa armada. κ_s y χ no tienen medición: en neutro valen 0, y con el ancla en 2010 el zoom queda idéntico.",
+   "tipo": "regla",
+   "peldano": 5
+  },
+  {
+   "id": "M4.30",
+   "nombre": "Agregación",
+   "latex": "Y_{g,t} = \\frac{\\sum_{i \\in g}\\text{pob}_{i,t}\\,y_{i,t}}{\\sum_{i \\in g}\\text{pob}_{i,t}}, \\qquad g \\in \\{\\text{subregión PDET},\\ \\text{departamento},\\ \\text{región del zoom}\\}",
+   "explicacion": "Las salidas municipales se promedian con pesos de población (o se suman, si son conteos) a las 16 subregiones PDET y el resto (salida pública), a los 33 departamentos (validación) y a las 6 regiones del zoom (acople).",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M4.31",
+   "nombre": "Historia más diferencia",
+   "latex": "y^{cf}_{i,t} = y^{obs}_{i,t}\\,\\frac{\\hat{y}_{i,t}(\\Theta,\\ \\text{palanca}') + \\varepsilon}{\\hat{y}_{i,t}(\\Theta,\\ \\text{palanca}) + \\varepsilon}, \\qquad y^{cf,ad}_{i,t} = \\max\\Big(0,\\ y^{obs}_{i,t} + \\hat{y}_{i,t}(\\Theta,\\ \\text{palanca}') - \\hat{y}_{i,t}(\\Theta,\\ \\text{palanca})\\Big), \\qquad \\pi^{cf}_{i,t} \\propto \\max\\big(0,\\ \\pi^{cf,pre}_{i,t} P^{cf}_{i,t} + \\nu_{i,t}\\big), \\qquad \\nu_{i,t} = \\pi_{i,t} - \\pi^{pre}_{i,t} P_{i,t}",
+   "explicacion": "La respuesta a «¿y si…?» es lo observado más la diferencia entre dos corridas con los mismos parámetros, las mismas cuñas y la misma semilla: una con la palanca cambiada y otra sin cambiarla. Para conteos y hectáreas (violencia, desplazamiento, coca, tierra) la forma principal es proporcional, que no da valores negativos; la aditiva, recortada en 0, se publica como sensibilidad, y si el Δ cambia de signo entre las dos no se publica cifra (regla 1 de la arquitectura). Después de aplicar el Δ, las hectáreas se reescalan para que sumen q·L. Para el control, la cuña es la innovación del filtro (ν: cuánto movieron las fuentes la probabilidad ese año; suma 0): el contrafactual propaga con sus propias transiciones, suma ν, recorta en 0 y renormaliza; en la corrida base reproduce la historia filtrada.",
+   "tipo": "identidad",
+   "peldano": 1
+  }
+ ],
+ "choques_intro": "La forma general es la de `docs/CHOQUES-MOTOR.md` (sección 1.1): cada choque suma un término con su canal, su exposición local y su rezago. En M4 la variable que reacciona es la favorabilidad neta de cada armado frente al Estado (M4.5), así que un choque cambia primero lo que le conviene a cada actor y de ahí las transiciones, la violencia, la coca y lo demás. Hay tres maneras de entrar, y cada variable usa una sola: como término G con su coeficiente; moviendo un componente z que ya está en la favorabilidad (renta de la coca, oro, protesta, educación, legitimidad), con el peso de ese componente; o, si el mecanismo no es de favorabilidad, en su propia ecuación (el sanitario en la salida del dominio; la ayuda, la aspersión, el anuncio y el choque andino en la contienda de la coca; la demanda en el precio).",
+ "choques_forma_latex": "N_{k,i,t} = \\sum_{c}\\delta_{k,c}\\,z_{c,i,t}\\big(S_{t-\\ell}\\big) + \\sum_{q}\\sum_{c}\\beta_{k,q,c}\\;g_{c}\\big(S_{q,t-\\ell},\\ \\text{exposición}_i\\big)",
+ "choques_forma_nota": "S es el estado del choque (precio, ayuda, adopción de una tecnología, protesta, fase de El Niño, flujo migratorio), g el canal y ℓ el rezago. Sin estudio, el término no es cero (regla 5): entra como intervalo simétrico tan ancho como el mayor efecto medido de su clase, o, si ninguna fuente mide un efecto de esa clase, como exploración sin cifra. Un ancho medido en la violencia se traduce al coeficiente por inversión numérica con la cadena (no se copia como si fuera un logit). El valor neutro, que apaga el término, solo se usa para la huella y la prueba de neutralidad. Las siete familias le llegan a M4. La clase de cada término importa: la separación de factores de Q2a apaga solo los exógenos; los propios (anuncio de 2014, aspersión, restitución) se mueven con las palancas.",
+ "choques_familias": [
+  {
+   "familia": "Tecnología",
+   "cruces": "`tecnologia.ilegal` (alta), `tecnologia.territorio` (baja), `tecnologia.tierra` (baja, fuera de M4)",
+   "con_cifra": "Renta potencial de la coca con el rendimiento y la conversión de M1 (estimado)",
+   "sin_cifra": "Drones en el control y en la letalidad, cobertura celular, técnica minera (exploración)",
+   "clase": "exógeno en la llegada; semiendógeno en la adopción"
+  },
+  {
+   "familia": "Terceros",
+   "cruces": "`terceros.territorio` (alta), `terceros.ilegal` (alta), `terceros.tierra` (baja), `terceros.estado` (alta, por M3)",
+   "con_cifra": "Ayuda × base, tres coeficientes (estimado); aspersión local y su costo, erradicación e interdicción (anclas); escalón andino (derivado)",
+   "sin_cifra": "Anuncio de 2014, refugio en Venezuela, desarrollo alternativo (exploración)",
+   "clase": "semiendógeno; propio el anuncio y la aspersión; exógeno el choque andino"
+  },
+  {
+   "familia": "Ideas y movimientos",
+   "cruces": "`ideas_movimientos.territorio` e `.ilegal` (baja); `.tierra` (baja, fuera de M4)",
+   "con_cifra": "Educación, autonomías por grupo y momento, cambio político local (estimados); legitimidad (si hay serie)",
+   "sin_cifra": "Protesta contra armados (hasta tener los microdatos del CINEP), movilización cocalera (exploración)",
+   "clase": "semiendógeno"
+  },
+  {
+   "familia": "Natural",
+   "cruces": "`natural.territorio` (media), `natural.ilegal` (baja), `natural.tierra` (baja)",
+   "con_cifra": "El Niño y La Niña × exposición local (estimable; si no, intervalo)",
+   "sin_cifra": "Desastres súbitos, rentas de la sequía, despojo por inundación (exploración)",
+   "clase": "exógeno"
+  },
+  {
+   "familia": "Sanitario",
+   "cruces": "`sanitario.territorio` (media), `sanitario.ilegal` (baja)",
+   "con_cifra": "—",
+   "sin_cifra": "Reglas armadas en la pandemia, precio de la coca en el aislamiento (exploración)",
+   "clase": "exógeno"
+  },
+  {
+   "familia": "Migratorio",
+   "cruces": "`migratorio.territorio` (media), `migratorio.tierra` (media); migratorio × ilegal sin entrada",
+   "con_cifra": "Exposición por enclave (dato de M1); tierra del desplazamiento interno (contable, que genera M4)",
+   "sin_cifra": "Efecto en el control y en la coca (intervalos); subregistro de la tierra (intervalo)",
+   "clase": "exógeno; semiendógeno el desplazamiento interno; propia la restitución"
+  },
+  {
+   "familia": "Económico externo",
+   "cruces": "`economico_externo.territorio` (alta), `economico_externo.ilegal` (media); económico externo × tierra sin entrada",
+   "con_cifra": "Café y petróleo (libres, patrón 18), oro (estimado), precio de la cocaína con la elasticidad b (ancla)",
+   "sin_cifra": "Demanda externa de cocaína, bonanza en el despojo (exploración)",
+   "clase": "exógeno; semiendógena la cocaína"
+  }
+ ],
+ "choques_cuenta": "En total son 34 términos de choque en las 7 familias (la lista sale de las secciones de abajo). Con cifra o estimables en la cadena, 16: renta potencial de la coca, ayuda × base, aspersión local, costo de la aspersión en la contienda, erradicación e interdicción, escalón andino, educación, autonomías, legitimidad (si hay serie), cambio político local, El Niño y La Niña, tierra del desplazamiento, café, petróleo, oro y precio de la cocaína. Con intervalo marcado, 2: migración en el control (β_M) y en la coca (β_M,c); además pasan a intervalo β_N si la cadena no lo identifica y, dentro del término de la tierra, el subregistro (f_sub). Exploración sin cifra, 16: drones en el control y en la letalidad, cobertura, técnica minera, anuncio de 2014, refugio en Venezuela, desarrollo alternativo, protesta contra armados, movilización cocalera, desastres, rentas de la sequía, despojo por inundación, las dos de la pandemia, demanda externa de cocaína y bonanza en el despojo.",
+ "cruces_sin_termino": [
+  {
+   "cruce": "`tecnologia.tierra` (baja)",
+   "que_se_hizo": "Fuera de M4: la tecnificación y el uso de la tierra son de M2 (salto agrícola de M1.21); M4 no tiene variable de uso de la tierra."
+  },
+  {
+   "cruce": "`tecnologia.ilegal`, oro (alta en la coca)",
+   "que_se_hizo": "θ_oro en la renta del oro (M4.25), exploración; el área de oro ilegal es dato (EVOA, 2018-2020) y M4 no la genera."
+  },
+  {
+   "cruce": "`terceros.tierra` (baja)",
+   "que_se_hizo": "β_dev en la disposición a sembrar (M4.23), exploración; la verificación externa de la reforma rural no tiene término en M4 (iría a M3 y M6)."
+  },
+  {
+   "cruce": "`ideas_movimientos.tierra` (baja)",
+   "que_se_hizo": "Fuera de M4: las tomas de tierras son protesta (M5) y la respuesta agraria es una regla (M1); en M4 solo mueven la favorabilidad descriptiva de las organizaciones campesinas (M4.2)."
+  },
+  {
+   "cruce": "`natural.tierra` (baja)",
+   "que_se_hizo": "β_inu en la tierra abandonada (M4.28), exploración."
+  },
+  {
+   "cruce": "`natural.ilegal` (baja)",
+   "que_se_hizo": "β_seq en la favorabilidad armada (rentas de la sequía), exploración; el clima en el rendimiento de la coca sería de M1."
+  },
+  {
+   "cruce": "`migratorio.tierra`, restitución (media)",
+   "que_se_hizo": "La restitución entra como dato observado de la URT (decisión propia) en M4.28; M4 no la genera, así que ya no la valida."
+  },
+  {
+   "cruce": "sanitario × tierra (sin entrada en la matriz)",
+   "que_se_hizo": "Sin término: la pandemia movería la titulación y la restitución, que en M4 son dato o palanca (M10); exploración sin cifra."
+  },
+  {
+   "cruce": "migratorio × ilegal (sin entrada)",
+   "que_se_hizo": "β_M,c en el reparto de la coca (M4.23), intervalo de ±0,50 (CHOQUES 5.2)."
+  },
+  {
+   "cruce": "económico externo × tierra (sin entrada)",
+   "que_se_hizo": "β_bon en la tierra abandonada (M4.28), exploración."
+  }
+ ],
+ "choques": [
+  {
+   "familia": "tecnología",
+   "cruce": "tecnologia.ilegal, tecnologia.territorio, tecnologia.tierra (fuera de M4: la lleva M2)",
+   "termino_latex": "G^{tec}_{k,i,t} = \\beta_{dr}\\,A^{dr}_t\\,\\pi^{arm}_{i,t-1} + \\beta_{cob}\\,\\text{cob}_{i,t}; \\qquad y_t,\\ c_t \\to R^{coca,pot}_{i,t}\\ (\\text{M4.25}); \\qquad \\lambda_d \\to V\\ (\\text{M4.17}); \\qquad \\theta_{oro} \\to R^{oro}\\ (\\text{M4.25})",
+   "canal": "El rendimiento de la hoja y su conversión a cocaína (tecnología que da M1, dueño de su ley) suben la producción y la renta potencial con la misma área; la renta potencial es un componente de la favorabilidad armada y usa su peso (δ_k,coca), sin coeficiente aparte. Los drones bajan el costo de controlar donde ya hay armados (β_dr, con la adopción de M1 entre 0 y 1 y la presencia armada del año anterior como exposición local) y suben la letalidad (λ_d, en M4.17). La cobertura celular puede subir o bajar la violencia según quién coordine mejor. La técnica de la minería mecanizada podría subir la renta del oro (θ_oro). La tecnificación agrícola no tiene término en M4: es del uso de la tierra, que lleva M2.",
+   "clase": "exógeno en la llegada (rendimiento, drones, cobertura, técnica minera); semiendógeno en la adopción por los armados",
+   "rezago": "mismo año",
+   "parametros": [
+    {
+     "simbolo": "y_t, c_t (de M1)",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "t de hoja por ha y año; kg de cocaína por t de hoja",
+     "estado": "entrada de M1: g_y = 0,039 por año en 2014-2022 sin el salto, Δ_y = 0,284 en 2023 y c de 1,22 a 1,26 (ver la tabla de parámetros)"
+    },
+    {
+     "simbolo": "δ_k,coca",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por desviación estándar de ln(1 + renta potencial)",
+     "estado": "estimado en la cadena (coca municipal desde 2001; departamental en 1993-2000, con factor de enlace)"
+    },
+    {
+     "simbolo": "β_dr",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por (adopción × presencia armada del año anterior)",
+     "estado": "sin evidencia: exploración (61 ataques efectivos en 2024 y 333 en 2025, UNMAS, `unmas-colombia-drones-2026`; datos solo desde 2018)"
+    },
+    {
+     "simbolo": "λ_d",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "aumento relativo de la letalidad por unidad de adopción",
+     "estado": "sin evidencia: exploración (forma de la matriz `tecnologia.territorio`)"
+    },
+    {
+     "simbolo": "β_cob",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por fracción de cobertura",
+     "estado": "sin evidencia: exploración, signo desconocido (más violencia en África, Pierskalla y Hollenbach 2013; signo contrario en Irak). Sin la magnitud extraída no se puede fijar el ancho; al extraerla pasa a intervalo simétrico con el rango duplicado (peldaño 3), como pide la matriz"
+    },
+    {
+     "simbolo": "θ_oro",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "log de la renta por unidad del índice de técnica",
+     "estado": "sin evidencia: exploración (EVOA: +16,8 % de área ilícita en 2018-2020, sin separar la técnica del precio)"
+    }
+   ],
+   "solidez": "alta en la coca (rendimiento en peldaño 1); baja en drones, cobertura y técnica minera",
+   "valida_con": [
+    "tec-coca-rendimiento-2014-2023 (la producción reproduce de 4,7 a 8,5 t/ha con la serie de M1)",
+    "tec-drones-armados-2018-2025 (solo el signo, cuando el canal tenga cifra)"
+   ],
+   "calibra_con": [
+    "2000-2006: área −50 % y producción −11 % (UNODC, citado por Mejía y Restrepo): es la foto que ancla el submódulo de coca, no una prueba",
+    "ter-plan-colombia-1999-2008 (calibración, según la matriz)"
+   ]
+  },
+  {
+   "familia": "terceros",
+   "cruce": "terceros.territorio, terceros.ilegal, terceros.tierra, terceros.estado (llega por M3)",
+   "termino_latex": "G^{ter}_{k,i,t} = \\beta^{A}_{k}\\Big[\\ln\\Big(1 + \\frac{A_t}{\\bar{A}}\\Big) - \\ln 2\\Big]\\text{base}_i + \\beta_{ven,k}\\,\\text{front}_i\\,\\big(1 - K_t\\big), \\quad k \\in \\{I, C, O\\}; \\qquad \\Gamma^{er},\\ \\text{Asp} \\to q\\ (\\text{M4.21}); \\qquad s_{and},\\ \\theta_{an} \\to z\\ (\\text{M4.22}); \\qquad \\beta_{dev} \\to u\\ (\\text{M4.23})",
+   "canal": "La ayuda militar y antinarcótica de EE. UU. cambia la favorabilidad de cada tipo armado frente al Estado cerca de las bases: tres coeficientes, uno por tipo, relativos al Estado, porque un efecto común a los cuatro actores no se identifica. Es el efecto directo dada la presencia estatal; el que pasa por M3 va aparte, y el patrón 24 compara el efecto total simulado. La ayuda entra centrada en su media de 1993-2012 (Ā), y una ayuda de cero no da un logaritmo infinito. El gasto contra la producción entra a la contienda de la coca, y la aspersión la mueve por su costo; el cierre de la oferta andina (1993-1994) sube el gasto de los productores en un escalón; el anuncio de 2014 (decisión propia que la matriz pone aquí porque salió de la mesa con garantes) lo sube durante tres años; los proyectos de desarrollo alternativo podrían bajar la disposición a sembrar (cruce terceros.tierra). El refugio en Venezuela sube la favorabilidad en la frontera mientras está abierta (1 − K, con K el cierre de M1). La certificación no tiene término propio: las cuatro determinaciones de incumplimiento (1996, 1997, 2025 y 2026) vinieron con exención de interés nacional (4 de 4; IC 95 %: 0,40 a 1,00) y la ayuda antinarcótica está exenta por ley.",
+   "clase": "semiendógeno (ayuda, gasto contra la droga, refugio, desarrollo alternativo); exógeno para Colombia (choque andino); propio (anuncio de 2014 y aspersión): los propios se apagan con las palancas, no en la separación de factores de Q2a",
+   "rezago": "mismo año (ayuda y aspersión); escalón desde 1994 (choque andino); de 1 a 3 años, sin acumularse (anuncio de 2014)",
+   "parametros": [
+    {
+     "simbolo": "β^A_k",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por (desvío del log de la ayuda × base)",
+     "estado": "estimado en la cadena, tres coeficientes relativos al Estado; Dube y Naidu (2015, versión NBER) solo valida (patrón 24): 0,150 (e.e. 0,060) con MCO y 0,315 (0,121) con VI en ataques paramilitares, sin efecto en guerrilla"
+    },
+    {
+     "simbolo": "κ_asp",
+     "bajo": 0.02,
+     "central": 0.026,
+     "alto": 0.065,
+     "unidad": "ha de coca por ha asperjada",
+     "estado": "ancla (Mejía, Restrepo y Rozo 2017): extremos de la versión de trabajo; 0,026 es el punto medio del rango publicado (0,022-0,03), no un valor del estudio; identificación local a 10 km de la frontera con Ecuador"
+    },
+    {
+     "simbolo": "c_asp",
+     "bajo": null,
+     "central": 2400,
+     "alto": null,
+     "unidad": "USD por ha asperjada",
+     "estado": "ancla (Mejía 2016, Brookings, pp. 8-9; igual a 750 USD de EE. UU. por 1 + 2,2 de Colombia en Mejía, Restrepo y Rozo)"
+    },
+    {
+     "simbolo": "ε_er",
+     "bajo": -0.019,
+     "central": -0.007,
+     "alto": -0.001,
+     "unidad": "% de cocaína por % del gasto de EE. UU. (erradicación)",
+     "estado": "ancla (Mejía y Restrepo, versión CEDE de 2009); bajo = media de 238 comprobaciones más una desviación; alto con la razón de costos de la versión de revista"
+    },
+    {
+     "simbolo": "ε_in",
+     "bajo": -0.42,
+     "central": -0.296,
+     "alto": -0.006,
+     "unidad": "% de cocaína por % del gasto de EE. UU. (interdicción)",
+     "estado": "ancla (Mejía y Restrepo, versión CEDE de 2009); bajo = media de 238 comprobaciones más una desviación; alto con la razón de costos de la versión de revista"
+    },
+    {
+     "simbolo": "s_and",
+     "bajo": 0.056,
+     "central": 0.13,
+     "alto": 0.45,
+     "unidad": "log del gasto de los productores",
+     "estado": "derivado (cálculo propio con la contienda): reproduce el exceso del área sobre la tendencia en 1994, el salto del área del INCSR (+12,6 %) o el +50 % de hoja de Angrist y Kugler si todo fuera área"
+    },
+    {
+     "simbolo": "θ_an",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "fracción de gasto adicional por año de anuncio",
+     "estado": "sin evidencia: exploración. El anuncio es de 2014, después del corte: no se puede estimar sin gastar la bóveda, y su único estudio (Mejía, Prem y Vargas 2023) es el patrón reservado 23, que solo prueba el signo y la interacción con los armados"
+    },
+    {
+     "simbolo": "β_ven,k",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por (frontera × apertura)",
+     "estado": "sin evidencia: exploración, un coeficiente por tipo (el ELN tiene de 6.000 a 8.000 combatientes en la frontera en 2026, `venezuela-armados-documentos`)"
+    },
+    {
+     "simbolo": "β_dev",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "log del peso de la unidad por (proyectos de desarrollo alternativo normalizados)",
+     "estado": "sin evidencia: exploración (665 proyectos geocodificados de AidData en 1994-2014, `aiddata-colombia-aims-geocodificada`; sin efecto medido)"
+    }
+   ],
+   "solidez": "alta",
+   "valida_con": [
+    "patrón 24 (Dube y Naidu 2015; efecto total simulado)",
+    "patrón 23 y ter-anuncio-sustitucion-coca-2014 (el mismo episodio: signo y orden de magnitud)",
+    "ter-glifosato-2015-2026 (signo)",
+    "ter-cierre-usaid-2025 (signo)"
+   ],
+   "calibra_con": [
+    "ter-plan-colombia-1999-2008 y ter-puente-aereo-peru-1994 (anclaje del submódulo de coca y del escalón andino, según la matriz)"
+   ]
+  },
+  {
+   "familia": "ideas y movimientos",
+   "cruce": "ideas_movimientos.territorio, ideas_movimientos.ilegal, ideas_movimientos.tierra (fuera de M4: la lleva M5)",
+   "termino_latex": "G^{ide}_{k,i,t} = -\\sum_{g,m}\\beta_{et,g,m}\\,\\text{aut}^{g,m}_{i,t}; \\qquad \\text{protesta, educación, legitimidad y cambio político local: componentes de } N \\text{ con su peso } \\delta; \\qquad \\Gamma^{er,ef}_t \\propto \\exp\\big(-\\phi_{coc}\\,\\text{Mov}^{coc}_t\\big)\\ (\\text{M4.21})",
+   "canal": "Los movimientos nuevos llegan al territorio por cuatro vías, cada una una sola vez. (1) La protesta contra los armados, la educación (de M7) y la legitimidad del Estado son componentes de la favorabilidad, con su peso: por tipo y con signo libre en la protesta y la educación (la protesta contra un armado puede proteger de su rival, Moreno León 2017), y común a los tres tipos en la legitimidad, que es un componente del Estado. (2) Las autonomías étnicas reconocidas entran por grupo (comunidades negras e indígenas) y por momento (solicitud y reconocimiento del título colectivo), con signo libre: la titulación colectiva subió los ataques paramilitares donde se solicitó para comunidades negras, y donde se reconoció a indígenas y campesinos hubo menos ataques (Ahmed, Johnson y Vásquez-Cortés). Es el efecto directo dada la protesta. (3) El cambio político local (una fuerza antes excluida gana la alcaldía por poco) es un componente de los armados. (4) La movilización cocalera baja la erradicación efectiva. Ninguna de estas entradas tiene hoy productor en el contrato (ver Entradas): sin ellas, el canal no corre en escenarios.",
+   "clase": "semiendógeno (la idea llega de afuera; su adopción depende del país)",
+   "rezago": "mismo año (protesta, autonomías y elecciones locales); año anterior (legitimidad); meses, dentro del año (movilización cocalera)",
+   "parametros": [
+    {
+     "simbolo": "δ_k,prot",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por desviación estándar de ln(1 + protestas)",
+     "estado": "exploración sin cifra hasta tener los microdatos del CINEP de 1988-2010 (4.106 protestas contra armados en 714 municipios); signo libre por tipo"
+    },
+    {
+     "simbolo": "δ_k,edu",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por desviación estándar",
+     "estado": "estimado en la cadena (escolaridad de M7)"
+    },
+    {
+     "simbolo": "β_et,g,m",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por autonomía",
+     "estado": "estimados en la cadena (titulación colectiva de 1980-2012), cuatro coeficientes con signo libre"
+    },
+    {
+     "simbolo": "δ_leg",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por desviación estándar",
+     "estado": "estimable si el dueño de la legitimidad (M6 o M7) da serie desde 1993; si no, exploración sin cifra (no cero)"
+    },
+    {
+     "simbolo": "δ_k,cpl",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por victoria estrecha",
+     "estado": "estimado por tipo con signo libre; el patrón reservado 28 lo prueba"
+    },
+    {
+     "simbolo": "φ_coc",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "log de la erradicación efectiva por unidad de movilización (de 0 a 1)",
+     "estado": "sin evidencia: exploración (marchas cocaleras de 1996, de 50.000 a 200.000 personas según la fuente; no hay serie)"
+    }
+   ],
+   "solidez": "baja",
+   "valida_con": [
+    "ide-minga-2020 (signo)",
+    "ide-paros-2013 (signo en la erradicación efectiva)",
+    "patrón 28 (reservado)"
+   ],
+   "calibra_con": [
+    "ide-marcha-contra-farc-2008 e ide-marchas-cocaleras-1996: la matriz los pone como calibración, pero con δ_prot y φ_coc en exploración no calibran nada en M4; quedan como eventos descriptivos"
+   ]
+  },
+  {
+   "familia": "natural",
+   "cruce": "natural.territorio, natural.ilegal, natural.tierra",
+   "termino_latex": "G^{nat}_{k,i,t} = \\beta_{N}\\,\\text{ONI}_t\\,\\widetilde{\\text{ex}}_i + \\beta_{seq}\\,\\text{ONI}^{+}_t\\,\\text{am}_i, \\qquad G^{nat}_{E,i,t} = \\beta_{des}\\,\\text{Des}_{i,t}, \\qquad \\beta_{inu} \\to T^{ab}\\ (\\text{M4.28})",
+   "canal": "El Niño y La Niña cambian la lluvia y el ingreso agrícola local (un costo de oportunidad, como el café); la exposición se normaliza (1 en la unidad más sensible) y se fija con CHIRPS de 1981-2012, sin tocar la bóveda. La sequía de El Niño (ONI⁺, la parte positiva) abre rentas armadas de la deforestación en la Amazonia (β_seq; am es la exposición amazónica). Los desastres súbitos destruyen infraestructura del Estado y bajan su favorabilidad (β_des, en la del Estado). Donde no hay título, la inundación puede empujar el despojo (β_inu). El efecto del clima en el rendimiento de la coca sería de M1 (Wright 2017, sin coeficiente extraído). La firma de eventos por fase de ENSO la da M1 (emergencias por municipio); en M4 entra por Des e Inu.",
+   "clase": "exógeno",
+   "rezago": "mismo año",
+   "parametros": [
+    {
+     "simbolo": "β_N",
+     "bajo": -0.75,
+     "central": null,
+     "alto": 0.85,
+     "unidad": "logit por °C del ONI en la unidad más expuesta",
+     "estado": "estimable en la cadena con CHIRPS y el ONI; si no se identifica, intervalo sin evidencia derivado de ±0,24 log de violencia en el primer año con un evento fuerte (1,5 °C), el mayor efecto medido de un choque de oferta en Colombia (Angrist y Kugler)"
+    },
+    {
+     "simbolo": "β_seq",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por (°C positivos del ONI × exposición amazónica)",
+     "estado": "sin evidencia: exploración (deforestación amazónica de 98.256 a 138.176 ha en 2018-2019, `unidir-2025-farc-nino-amazonia`)"
+    },
+    {
+     "simbolo": "β_des",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por desastre, en la favorabilidad del Estado",
+     "estado": "sin evidencia: exploración (`ungrd-emergencias-2019-2022`)"
+    },
+    {
+     "simbolo": "β_inu",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "ha por (emergencia por inundación × fracción sin título)",
+     "estado": "sin evidencia: exploración (supuesto de la matriz `natural.tierra`; López-Uribe y Sánchez 2024 solo para 1914-1946)"
+    }
+   ],
+   "solidez": "media",
+   "valida_con": [
+    "nat-nina-2021-2023",
+    "nat-nino-2023-2024",
+    "nat-avalancha-mocoa-2017",
+    "nat-avalancha-salgar-2015",
+    "todavía no: nat-nino-2026 y nat-sismo-choco-2026 esperan a que cierre el año (un evento del año en curso no valida)"
+   ],
+   "calibra_con": []
+  },
+  {
+   "familia": "sanitario",
+   "cruce": "sanitario.territorio, sanitario.ilegal (sanitario × tierra: sin término propio; ver los cruces sin término)",
+   "termino_latex": "\\eta_{A_k \\to D_k} = \\dots - \\beta_{S}\\,\\overline{\\text{Rig}}_t\\ (\\text{M4.8}), \\qquad p^{finca}_t = s_f\\,p^{may}_t\\,\\exp\\!\\big(-\\beta_{S,c}\\,\\overline{\\text{Rig}}_t/100\\big)\\ (\\text{M4.24})",
+   "canal": "Donde dominan, los armados imponen sus propias reglas sanitarias, y eso baja la salida del dominio armado durante la emergencia: entra en esa transición y no en la favorabilidad, porque solo vale en el estado de dominio. El mercado de la coca podría caer durante el aislamiento y recuperarse cuando baja el rigor; eso no está verificado (el resumen de la UNODC de 2021 cita el deterioro por la pandemia entre los factores del aumento de 2021 sin cuantificarlo, y la cifra de área de 2020-2021 no mide precios), así que es exploración. Rig es el promedio anual del rigor semanal; se prueba su sensibilidad a correrlo una o dos semanas.",
+   "clase": "exógeno",
+   "rezago": "dentro del año (promedio anual del rigor semanal)",
+   "parametros": [
+    {
+     "simbolo": "β_S",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por punto de rigor",
+     "estado": "sin evidencia: exploración (reglas armadas contra la COVID en 11 de 32 departamentos, HRW 2020)"
+    },
+    {
+     "simbolo": "β_S,c",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "log del precio en finca por 100 puntos de rigor",
+     "estado": "sin evidencia: exploración; la parálisis del mercado está sin verificar"
+    }
+   ],
+   "solidez": "media en el territorio; baja en la coca",
+   "valida_con": [
+    "san-covid-19-2020-2022 (signo)"
+   ],
+   "calibra_con": []
+  },
+  {
+   "familia": "migratorio",
+   "cruce": "migratorio.territorio, migratorio.tierra; migratorio × ilegal sin entrada en la matriz, con intervalo (β_M,c)",
+   "termino_latex": "G^{mig}_{k,i,t} = \\beta_{M}\\,\\tilde{x}^{M}_{i,t}, \\qquad \\tilde{x}^{M}_{i,t} = \\frac{F^{V}_{i,t}/\\text{pob}_{i,t}}{\\max_{j,\\tau}\\big(F^{V}_{j,\\tau}/\\text{pob}_{j,\\tau}\\big)}; \\qquad \\beta_{M,c} \\to u\\ (\\text{M4.23}); \\qquad \\text{Dsp} \\to T^{ab}\\ (\\text{M4.28})",
+   "canal": "La llegada de venezolanos por municipio la da M1 (F^V_m,t, con su pulso de subida y de bajada); M4 solo la normaliza (1 en la unidad y el año más expuestos) y no recalcula el flujo. Su efecto en el control y el reclutamiento no tiene evidencia y entra como intervalo; también su efecto en la coca (reclutamiento de migrantes por economías ilegales), que solo reubica la coca porque el total lo fija la contienda. El desplazamiento interno no es un choque: lo genera M4 con la violencia (M4.19) y su tierra se cuenta en M4.28, para no contar la violencia dos veces.",
+   "clase": "exógeno (flujo venezolano); semiendógeno (desplazamiento interno); propio (restitución)",
+   "rezago": "mismo año",
+   "parametros": [
+    {
+     "simbolo": "β_M",
+     "bajo": -1.13,
+     "central": 0,
+     "alto": 1.28,
+     "unidad": "logit en la unidad más expuesta (exposición normalizada = 1)",
+     "estado": "sin evidencia: intervalo derivado de ±0,24 log de violencia en el primer año (el mayor efecto de un choque de oferta medido en Colombia, Angrist y Kugler, como fija CHOQUES 5.2), por inversión numérica con los arranques de la cadena"
+    },
+    {
+     "simbolo": "β_M,c",
+     "bajo": -0.5,
+     "central": 0,
+     "alto": 0.5,
+     "unidad": "log del peso de la unidad en el reparto de la coca",
+     "estado": "sin evidencia: intervalo de ±0,50, el ancho que fija CHOQUES 5.2 para migratorio × ilegal (Angrist y Kugler)"
+    },
+    {
+     "simbolo": "f_sub",
+     "bajo": 1.57,
+     "central": null,
+     "alto": 13.1,
+     "unidad": "razón",
+     "estado": "sin evidencia: intervalo del subregistro de la tierra abandonada, del piso declarado a las ocho estimaciones del CNMH (2016), Tabla 49"
+    }
+   ],
+   "solidez": "media",
+   "valida_con": [
+    "ter-venezuela-frontera-2015-2022 (signo)",
+    "RUV 2013-2024: el rebrote del desplazamiento (con las cuñas congeladas)"
+   ],
+   "calibra_con": [
+    "mig-desplazamiento-interno-1985-2026 y mig-exodo-venezolano-2015-2024 (anclaje en la matriz; en M4 el desplazamiento sale de la violencia)"
+   ]
+  },
+  {
+   "familia": "económico externo",
+   "cruce": "economico_externo.territorio, economico_externo.ilegal; económico externo × tierra sin entrada en la matriz, como exploración (β_bon)",
+   "termino_latex": "G^{eco}_{k,i,t} = -\\beta_c\\,\\widetilde{\\ln p}^{\\,caf}_t\\,\\text{caf}_i + \\beta_p\\,\\widetilde{\\ln p}^{\\,pet}_t\\,\\big(\\text{prod}_i + \\kappa_{ol}\\,\\text{ole}_i\\big); \\qquad p^{oro}_t \\to R^{oro}\\ (\\text{componente}); \\qquad S^{dem}_t \\to p^{may}\\ (\\text{M4.24}); \\qquad \\beta_{bon} \\to T^{ab}\\ (\\text{M4.28})",
+   "canal": "Costo de oportunidad (si cae el café, cae el salario rural y reclutar sale más barato) y rapacidad (si sube el petróleo, hay más renta que capturar), con el mismo coeficiente para los tres tipos armados. La tilde indica el logaritmo del precio menos su promedio de 1993-2012; prod va en cien mil barriles diarios y ole en cientos de km, las unidades de Dube y Vargas. El oro (exposición × precio) es un componente de la favorabilidad armada con su peso: su choque de precio lo mueve, sin otro coeficiente. La cocaína entra por la renta de la coca y por su precio, que en escenarios es de M4 (M4.24), con un choque de demanda externa sin evidencia. Una bonanza podría subir el precio de la tierra y el despojo (β_bon).",
+   "clase": "exógeno (café, petróleo, oro); semiendógeno (cocaína)",
+   "rezago": "mismo año",
+   "parametros": [
+    {
+     "simbolo": "β_c",
+     "bajo": 0,
+     "central": null,
+     "alto": 0.25,
+     "unidad": "logit por (log del precio × mil ha)",
+     "estado": "libre, patrón de calibración 18"
+    },
+    {
+     "simbolo": "β_p",
+     "bajo": 0,
+     "central": null,
+     "alto": 0.84,
+     "unidad": "logit por (log del precio × unidad de exposición)",
+     "estado": "libre, patrón de calibración 18, si el patrón llega a tres criterios independientes por libre; si no, rango de sensibilidad"
+    },
+    {
+     "simbolo": "κ_ol",
+     "bajo": null,
+     "central": 0.349,
+     "alto": null,
+     "unidad": "razón (cien mil barriles diarios por cien km)",
+     "estado": "cálculo propio con Dube y Vargas, Tabla IV A (0,281 / 0,805)"
+    },
+    {
+     "simbolo": "δ_k,oro",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "logit por desviación estándar de ln(1 + renta del oro)",
+     "estado": "estimado en la cadena; prueba de signo con Idrobo, Mejía y Tribín-Uribe (2014), que no está en el catálogo"
+    },
+    {
+     "simbolo": "S^dem",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "log del precio mayorista",
+     "estado": "sin evidencia: exploración (0 en la base; en escenarios lo fija M10)"
+    },
+    {
+     "simbolo": "β_bon",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "ha por (índice de bonanza × fracción sin título)",
+     "estado": "sin evidencia: exploración (CHOQUES 5.2: sin efecto de la clase)"
+    }
+   ],
+   "solidez": "alta en el territorio; media en la coca y el oro",
+   "valida_con": [
+    "patrón 18 después de 2012: eco-caida-petroleo-2014-2016 (signo)",
+    "eco-precio-oro-2024-2025 y tec-oro-aluvion-2018-2020 (solo el signo de la violencia en las unidades auríferas)",
+    "todavía no: eco-petroleo-ormuz-2026 espera a que cierre el año"
+   ],
+   "calibra_con": [
+    "eco-caida-cafe-1997-2003 y eco-auge-petrolero-2002-2008 (los episodios de Dube y Vargas)",
+    "eco-ruptura-pacto-cafetero-1989 y eco-bonanza-petrolera-2010-2014 hasta 2012: con la misma regresión sobre los datos observados, son los criterios independientes que el patrón 18 necesita (se agregan a `patrones.json` antes de sellar)"
+   ]
+  }
+ ],
+ "parametros": [
+  {
+   "simbolo": "β_c",
+   "latex": "\\beta_c",
+   "que": "Costo de oportunidad: precio del café × intensidad cafetera en la favorabilidad de los tres tipos armados (un solo coeficiente)",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 0.25,
+   "unidad": "logit por (log del precio × mil ha de café)",
+   "fuente": "Objetivo, con la misma regresión de efectos fijos sobre el panel simulado: Dube y Vargas (2013; cifras del borrador de 2008, marcadas «borrador» hasta cotejar la versión de revista; `f13-dube-vargas-2013-commodities-conflicto`). Con el panel de 1988-2005, Tabla IV B (con VI): −0,198 (e.e. 0,073) ataques guerrilleros, −0,057 (0,022) paramilitares, −0,285 (0,086) choques y −0,868 (0,364) muertes por municipio-año por (mil ha × log del precio); con un panel de 1994-2005, Tabla II: −0,141 (0,077), −0,048 (0,021), −0,261 (0,070) y −0,918 (0,309); no se mezclan. La columna de muertes cuenta solo si es significativa en la versión de revista (en la Tabla III del borrador, con VI, no lo es). +4 % a +9 % en el municipio cafetero medio con la caída de 0,68 log de 1997-2003. Rango previo por regla: de 0 al doble del mayor valor piloto del modelo de juguete (0,125, con β⁺ = 1)",
+   "peldano": 4,
+   "rol": "libre · patrón de calibración 18"
+  },
+  {
+   "simbolo": "β_p",
+   "latex": "\\beta_p",
+   "que": "Rapacidad: precio del petróleo × exposición petrolera compuesta (producción + κ_ol × oleoducto) en la favorabilidad de los tres tipos armados",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 0.84,
+   "unidad": "logit por (log del precio × cien mil barriles diarios)",
+   "fuente": "Objetivo: Dube y Vargas, Tabla IV A (panel de 1988-2005): producción (cien mil barriles diarios) × log del precio 0,805 (e.e. 0,139) y oleoducto (cientos de km) × log del precio 0,281 (0,113); +13 % (municipio productor medio) y +27 % (con oleoducto) de ataques paramilitares con el alza de 1,37 log de 1998-2005. Con κ_ol fijado con su cociente, el petróleo deja un solo criterio: β_p sigue libre solo si el patrón 18 llega a tres criterios independientes por libre (con la misma regresión sobre los datos observados de 2006-2012); si no, pasa a rango de sensibilidad de 0 a 0,84. Rango previo por regla: hasta el doble del mayor valor piloto (0,418)",
+   "peldano": 4,
+   "rol": "libre · patrón de calibración 18 (condicionado: ver la cuenta)"
+  },
+  {
+   "simbolo": "ψ_V",
+   "latex": "\\psi_V",
+   "que": "Escala de la violencia letal del conflicto por unidad de ocupación (disputa o dominio) ponderada por intensidad",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "muertes por 100.000 habitantes por unidad de ocupación ponderada",
+   "fuente": "Se calibra para que el total y la forma de la serie anual de HRDAG de 1985-2012 cuadren (`hrdag-jep-cev-subregistro-1985-2018`; el total publicado, 813.707 muertes de 777.852 a 852.756, es de 1985-2018 y toca la bóveda: se recalcula con 1985-2012 con la serie anual del paquete verdata, por descargar). Los picos de homicidios del patrón 15 (85,9 por 100.000 en 1991 y 70,4 en 2002) no lo calibran: prueban la cuña del fondo. Sin neutro: en el modo neutro M4 entrega la historia observada con sus cuñas",
+   "peldano": 4,
+   "rol": "libre · patrón de calibración 15 (HRDAG)"
+  },
+  {
+   "simbolo": "ψ_D",
+   "latex": "\\psi_D",
+   "que": "Escala del desplazamiento a violencia armada media",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "personas desplazadas por habitante y año",
+   "fuente": "Se calibra con el RUV de 1994-2012 con un solo corte (31-oct-2026): año del pico (2002) ±2, su concentración en las zonas de expansión contrainsurgente y el nivel del pico, 810.350 en la tabla nacional e29y-pi4y (que no está en el catálogo; la suma municipal de `ruv-desplazamiento-municipal-datos-gov-co` da 816.111 con el corte de 30-sep-2026), con tolerancia de ±10 %, mayor que la revisión entre cortes (765.738 en el corte de oct-2018: +5,8 %). El criterio de nivel se agrega al patrón 20 en `patrones.json`. Sin neutro: en el modo neutro M4 entrega la historia observada con sus cuñas",
+   "peldano": 4,
+   "rol": "libre · patrón de calibración 20"
+  },
+  {
+   "simbolo": "φ_q",
+   "latex": "\\phi_q",
+   "que": "Elasticidad del gasto de los productores de coca al territorio apto que los armados disputan o dominan",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 2,
+   "unidad": "adimensional",
+   "fuente": "Sin evidencia previa: rango por regla. Objetivo: los giros de la coca de 1994-2012 (año y nivel del pico hacia 2000; mínimo de 2012) con la misma serie con que se calcula q (INCSR de 1992-2000 y SIMCI revisada desde 2001, con factor de enlace en 1999; `incsr-colombia-estadisticas-1992-2000`, `simci-coca-municipal-2001-2024`). Exige una serie anual de Γ^er de 1994-2012, que hoy no está (solo dos fotos): sin ella, φ_q vuelve a su neutro (regla 3 de la sección 4.5)",
+   "peldano": 4,
+   "rol": "libre · patrón de calibración 19"
+  },
+  {
+   "simbolo": "κ_ol",
+   "latex": "\\kappa_{ol}",
+   "que": "Peso del oleoducto frente a la producción en la exposición petrolera compuesta",
+   "neutro": null,
+   "bajo": null,
+   "central": 0.349,
+   "alto": null,
+   "unidad": "razón (cien mil barriles diarios por cien km)",
+   "fuente": "Cálculo propio: 0,281 / 0,805 (Dube y Vargas, Tabla IV A); vale con la producción en cien mil barriles diarios y el oleoducto en cientos de km (con km el oleoducto pesaría 100 veces más). Al fijarlo con el cociente de los dos coeficientes que el patrón quiere reproducir, el petróleo deja un solo criterio",
+   "peldano": 2,
+   "rol": "parte del patrón 18 (mismo estudio, mismo rol)"
+  },
+  {
+   "simbolo": "α_ED",
+   "latex": "\\alpha_{ED}",
+   "que": "Intercepto de la entrada de un armado de cada tipo desde el dominio estatal",
+   "neutro": null,
+   "bajo": -4.04,
+   "central": -2.76,
+   "alto": -2.25,
+   "unidad": "logit (por tipo)",
+   "fuente": "Arranque del EM, no previo: probabilidad anual de entrada de 0,05 a 0,24 (mediana 0,16) entre bases y grupos (cálculo propio de T12 con `osorio-2023-presencia-armados-siete-bases`), repartida entre los tres tipos: α_ED = ln[(p/3)/(1 − p)]. Incluye error de medida, así que sobrestima la entrada latente. Esas tasas usan ViPAA de 1988-2017 e Indepaz de 2008-2017, que tocan la bóveda: se recalculan con 1993-2012 antes de estimar",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "α_DE, α_DA",
+   "latex": "\\alpha_{DE},\\ \\alpha_{DA}",
+   "que": "Interceptos de salida de la disputa hacia el Estado y hacia el dominio armado",
+   "neutro": null,
+   "bajo": null,
+   "central": -0.48,
+   "alto": null,
+   "unidad": "logit",
+   "fuente": "Arranque: la «disputa» de la base de López persiste 0,47 al año (cálculo propio de T12); como esa base no distingue qué armado encabeza, seguir en disputa incluye el reemplazo, y el resto se reparte por igual entre las dos salidas (regla de arranque, sin evidencia). Con α_rep = −3 da −0,48 y la fracción estacionaria en disputa o dominio armado es 0,54; si 0,47 fuera la permanencia con el mismo tipo, −0,67 y 0,55 (cálculo propio, `recalculo.py`)",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "α_AD",
+   "latex": "\\alpha_{AD}",
+   "que": "Intercepto de la salida del dominio armado hacia la disputa",
+   "neutro": null,
+   "bajo": null,
+   "central": -0.94,
+   "alto": null,
+   "unidad": "logit",
+   "fuente": "Sin evidencia directa: las bases miden presencia, no dominio. Arranque: la persistencia de la presencia guerrillera en CERAC-Restrepo (0,72; cálculo propio de T12) como cota inferior de la permanencia en dominio, es decir, P(A→D) = 0,28",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "α_rep",
+   "latex": "\\alpha_{rep}",
+   "que": "Intercepto del reemplazo del tipo armado dentro de la disputa",
+   "neutro": null,
+   "bajo": -4,
+   "central": -3,
+   "alto": -2,
+   "unidad": "logit",
+   "fuente": "Previo N(−3, 1), supuesto de diseño: el reemplazo es raro (38 díadas-año de combate entre armados en UCDP no estatal, `h6-ucdp-nonstate-conflict-261`, y los cambios de responsable en el CNMH). Con −3 el reemplazo es de 4 % al año. Bajo y alto son ±1 desviación del previo. Neutro: sin reemplazo (α_rep → −∞), una variante que se publica",
+   "peldano": 2,
+   "rol": "estimado (EM) con previo de diseño"
+  },
+  {
+   "simbolo": "γ_C, γ_O",
+   "latex": "\\gamma_C,\\ \\gamma_O",
+   "que": "Interceptos de los tipos contrainsurgente y criminal frente al insurgente (γ_I = 0)",
+   "neutro": 0,
+   "bajo": null,
+   "central": 0,
+   "alto": null,
+   "unidad": "logit",
+   "fuente": "Arranque en 0",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "β⁺",
+   "latex": "\\beta^{+}",
+   "que": "Efecto de la favorabilidad neta en las transiciones hacia el armado",
+   "neutro": null,
+   "bajo": null,
+   "central": 1,
+   "alto": null,
+   "unidad": "fijo (escala)",
+   "fuente": "Fijo en 1 para identificar la escala: la favorabilidad neta y sus pesos solo se identifican juntos (con β⁺·s y δ/s la verosimilitud no cambia). Los coeficientes de choque quedan así en logit de la transición hacia el armado",
+   "peldano": 2,
+   "rol": "fijo (normalización)"
+  },
+  {
+   "simbolo": "β⁻",
+   "latex": "\\beta^{-}",
+   "que": "Efecto de la favorabilidad neta en las transiciones hacia el Estado, relativo al de las transiciones hacia el armado",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "razón (β⁻/β⁺, con β⁺ = 1)",
+   "fuente": "Estimado, con β⁻ ≥ 0; arranque en 1. Un choque que entra por la favorabilidad actúa hacia el Estado multiplicado por β⁻",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "ρ⁺",
+   "latex": "\\rho^{+}",
+   "que": "Contagio de los vecinos hacia el armado (desvío frente a la fracción media de vecinos armados)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por fracción de vecinos",
+   "fuente": "Estimado con previo semi-normal N⁺(0, 1), supuesto de diseño. No se usa a Sánchez y Chacón (2005) como previo: es el patrón reservado 17. Con ρ⁺ = ρ⁻ ≥ 2 la cadena de campo medio tiene dos equilibrios (casi todo Estado o casi todo armado; desde 1,5 con la entrada baja; cálculo propio): se publica el ρ crítico de cada corrida y se prueba la estabilidad antes de cada contrafactual",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012) con previo de diseño"
+  },
+  {
+   "simbolo": "ρ⁻",
+   "latex": "\\rho^{-}",
+   "que": "Consolidación de los vecinos hacia el Estado",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por fracción de vecinos",
+   "fuente": "Estimado con previo semi-normal N⁺(0, 1), como ρ⁺. Se distingue de ρ⁺ porque actúa en otras filas de la matriz de transición",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012) con previo de diseño"
+  },
+  {
+   "simbolo": "β_V",
+   "latex": "\\beta_V",
+   "que": "Vacío: riesgo extra de entrada de un rival por cada año de vacío completo",
+   "neutro": 0,
+   "bajo": 0.59,
+   "central": 1.08,
+   "alto": 1.57,
+   "unidad": "logit por año de vacío completo",
+   "fuente": "Previo descriptivo: logaritmo de las razones de riesgo de entrada de un rival tras la salida de las AUC: 1,8 (CERAC-Restrepo) y 4,8 (ViPAA), entrada de las FARC en 2008 donde no estaban en 2005 (cálculo propio de T12); central, su media geométrica (2,94). Se excluyen las razones de los sucesores (2,1 y 4,7), que miden la reentrada del mismo tipo (contrainsurgente o sucesor), no un rival, y las de la salida de las FARC (2014-2017), que caen en la bóveda. Con la entrada de 0,16 repartida en tres tipos, ln 2,94 da una razón de 2,66 por año y de 2,43 en tres años (el logit no es proporcional). Prem y otros (2022, versión de trabajo) solo valida (patrón 22)",
+   "peldano": 4,
+   "rol": "estimado (EM) con previo descriptivo"
+  },
+  {
+   "simbolo": "L_V",
+   "latex": "L_V",
+   "que": "Ventana del vacío",
+   "neutro": 0,
+   "bajo": 2,
+   "central": 3,
+   "alto": 5,
+   "unidad": "años",
+   "fuente": "Regla: las ventanas de la tabla de vacíos de T12 (2005 → 2008 y 2014 → 2017, tres años; 2005 → 2010, cinco). El 2 no sale de ninguna ventana: es el bajo por regla. Con L_V = 0 no hay vacío",
+   "peldano": 5,
+   "rol": "supuesto · rango de sensibilidad"
+  },
+  {
+   "simbolo": "β^A_k",
+   "latex": "\\beta^{A}_{k}",
+   "que": "Ayuda de EE. UU. × base militar en la favorabilidad de cada tipo armado, relativa al Estado (tres coeficientes)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por (desvío del log de la ayuda × base)",
+   "fuente": "Estimado en la cadena con las tres versiones de la serie de ayuda (obligaciones, mixta y asignado; `h5-serie-derivada-ayuda-colombia-por-grupo`): tres coeficientes, uno por tipo armado, relativos al Estado, porque un efecto común a los cuatro actores se cancela. La ayuda entra como ln(1 + A/Ā) − ln 2, con Ā la media de 1993-2012: vale 0 en la media y es finita con ayuda cero. Es el efecto directo dada la presencia estatal. Dube y Naidu (2015; cifras de la versión NBER WP 20213, por cotejar con la publicada) solo valida (patrón 24): 0,150 (e.e. 0,060) con MCO y 0,315 (0,121) con VI en ataques paramilitares, sin efecto en guerrilla (`dube-naidu-2015-bases-bullets-ballots`)",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "δ_k,c",
+   "latex": "\\delta_{k,c}",
+   "que": "Pesos de los componentes en la favorabilidad neta de cada tipo armado frente al Estado (δ = β_k,c − β_E,c; los β_a,c de M4.3 no se identifican por separado)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por desviación estándar del componente",
+   "fuente": "E3: tres pesos por componente, estimados en la cadena con previo N(0, 1) (supuesto de diseño); F_E se fija en 0. E1: pesos iguales de la regla M4.2 con una sola escala estimada. El número efectivo de coeficientes se reporta después de estos recortes",
+   "peldano": 2,
+   "rol": "estimado (E3) · regla con escala (E1)"
+  },
+  {
+   "simbolo": "δ_k,coca",
+   "latex": "\\delta_{k,coca}",
+   "que": "Peso de la renta potencial de la coca (aptitud × rendimiento × conversión × precio en finca) en la favorabilidad neta armada",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por desviación estándar de ln(1 + renta potencial)",
+   "fuente": "Es uno de los δ. Estimado en la cadena con la coca municipal desde 2001 (`simci-coca-municipal-2001-2024`) y la departamental en 1993-2000. Con la renta potencial, que no depende del control (aptitud × precio), ni la estimación ni la simulación cierran el lazo control → coca → control; la variante con la renta realizada se estima con el área predicha y publica la ganancia del lazo",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "δ_k,oro",
+   "latex": "\\delta_{k,oro}",
+   "que": "Peso de la renta del oro (exposición × precio) en la favorabilidad neta armada",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por desviación estándar de ln(1 + renta del oro)",
+   "fuente": "Es uno de los δ. Estimado en la cadena (el oro se multiplicó por 4,4 entre 2000 y 2010). Idrobo, Mejía y Tribín-Uribe (2014), Peace Economics, Peace Science and Public Policy 20(1), queda como prueba de signo (más homicidios y masacres); solo se leyó el resumen y no está en el catálogo: hay que darlo de alta o quitar la cita",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "β_N",
+   "latex": "\\beta_N",
+   "que": "El Niño y La Niña × sensibilidad local de la lluvia (normalizada) en la favorabilidad armada",
+   "neutro": 0,
+   "bajo": -0.75,
+   "central": null,
+   "alto": 0.85,
+   "unidad": "logit por °C del ONI en la unidad más expuesta",
+   "fuente": "Estimable con CHIRPS (`h4-chirps-v3-latam-mensual-1981-2026`; la exposición se fija con 1981-2012) y el ONI (`noaa-oni-enso`). Si la cadena no lo identifica, intervalo sin evidencia (bajo y alto): el que mueve ±0,24 log la violencia de la unidad más expuesta el primer año con un evento fuerte (1,5 °C), por inversión numérica con los arranques de la cadena (−1,13 a +1,28 logit; cálculo propio que se repite con los parámetros estimados). El 0,24 es el mayor efecto medido en Colombia de un choque de oferta en toda la población (Angrist y Kugler, Tabla 7, 1995); el 0,40 de su Tabla 8 es solo rural. Dube y Vargas no fija el ancho: es patrón de calibración",
+   "peldano": 2,
+   "rol": "estimado; si no se identifica, sin evidencia (intervalo)"
+  },
+  {
+   "simbolo": "δ_k,prot",
+   "latex": "\\delta_{k,prot}",
+   "que": "Peso de la protesta contra los armados en el costo de controlar",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por desviación estándar de ln(1 + protestas)",
+   "fuente": "Es uno de los δ. Estimable con las protestas contra armados de 1988-2010 (4.106 en 714 municipios; Moreno León 2021, `moreno-leon-2021-protesta-contra-armados`) si llegan los microdatos del CINEP; mientras tanto, exploración sin cifra. Signo libre por tipo: en 1988-2005 los combatientes atacan menos a quien protesta contra su enemigo (Moreno León 2017, Latin American Politics and Society 59(4): 3-25, citado en la nota de ese id). Hoy ningún motor produce la protesta contra armados por unidad",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración) hasta estimarlo"
+  },
+  {
+   "simbolo": "δ_k,edu",
+   "latex": "\\delta_{k,edu}",
+   "que": "Peso de la escolaridad (costo de reclutar) en la favorabilidad neta armada",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por desviación estándar",
+   "fuente": "Es uno de los δ. Estimado en la cadena con la escolaridad por cohorte y departamento de M7",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "β_et,g,m",
+   "latex": "\\beta_{et,g,m}",
+   "que": "Autonomías étnicas reconocidas, por grupo (comunidades negras e indígenas) y momento (solicitud y reconocimiento del título colectivo)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por autonomía",
+   "fuente": "Cuatro coeficientes con signo libre, estimados en la cadena con la titulación colectiva de 1980-2012: la de comunidades negras subió los ataques paramilitares donde se solicitó, y donde se reconoció a indígenas y campesinos hubo menos ataques (`f14-ahmed-johnson-vasquez-cortes-2025-titulacion-colectiva-y-ataques-1980-2012`). Es el efecto directo dada la protesta (que la autonomía también sube, +1,9 % por autonomía según Moreno León 2021). El registro de títulos no tiene productor en el contrato (propuesta: M1 lo transmite)",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "δ_leg",
+   "latex": "\\delta_{leg}",
+   "que": "Peso de la legitimidad del Estado en la favorabilidad neta (común a los tres tipos)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por desviación estándar",
+   "fuente": "Estimable si el dueño de la legitimidad (M6 o M7) da serie desde 1993 (antes de 1996 no hay encuestas abiertas); si no, exploración sin cifra, no cero (regla 5)",
+   "peldano": 2,
+   "rol": "estimado si hay serie; si no, exploración"
+  },
+  {
+   "simbolo": "δ_k,cpl",
+   "latex": "\\delta_{k,cpl}",
+   "que": "Cambio político local: victoria por margen estrecho de una fuerza antes excluida",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por victoria estrecha",
+   "fuente": "Exposición por función: gana la alcaldía por margen estrecho una fuerza sin alcaldías previas en el municipio que nunca ha estado en la coalición de gobierno nacional, medida con la Registraduría y los datos de coaliciones, no con la codificación de Fergusson, Querubín, Ruiz y Vargas (2021), que es el patrón reservado 28. Peso por tipo con signo libre: limitarlo al tipo contrainsurgente con ese estudio haría que un patrón reservado fije la estructura",
+   "peldano": 2,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "μ_{f,s}",
+   "latex": "\\mu_{f,s}",
+   "que": "Tasa de emisión de cada fuente de inferencia en cada estado",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "eventos por unidad de exposición",
+   "fuente": "Estimadas, con piso ε y con el orden de las emisiones impuesto en el paso M (presencia: μ_E ≤ μ_D ≤ μ_A; combates máximos en D) para anclar los nombres de los estados",
+   "peldano": 1,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "A_f",
+   "latex": "A_f(k' \\mid k)",
+   "que": "Matriz de atribución con error de cada fuente que nombra al responsable (cada fila suma 1)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "probabilidad",
+   "fuente": "Previo de Dirichlet concentrado en la diagonal, fijado en `patrones.json` antes de estimar (supuesto de diseño, sin evidencia numérica). El sesgo de atribución (en el catálogo de alianzas, 33 episodios con fallo involucran paramilitares y 5 guerrillas) solo lo absorbe en parte",
+   "peldano": 5,
+   "rol": "estimado con previo de diseño"
+  },
+  {
+   "simbolo": "κ_f",
+   "latex": "\\kappa_f",
+   "que": "Dispersión de la binomial negativa de cada fuente de conteo",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "inverso de la sobredispersión",
+   "fuente": "Estimada en la cadena; con κ → ∞ vuelve a Poisson",
+   "peldano": 1,
+   "rol": "estimado (EM, 1993-2012)"
+  },
+  {
+   "simbolo": "ω_g",
+   "latex": "\\omega_g",
+   "que": "Peso de cada grupo de fuentes correlacionadas en la verosimilitud",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "exponente (1/n_g)",
+   "fuente": "Supuesto de diseño sin evidencia numérica: 1/n_g, con n_g el número efectivo de fuentes del grupo, fijado en `patrones.json` antes de estimar; se recorre entre 1/n (fuentes que repiten la misma información) y 1 (independientes)",
+   "peldano": 5,
+   "rol": "supuesto · rango de sensibilidad"
+  },
+  {
+   "simbolo": "r̄_doc",
+   "latex": "\\bar{r}^{doc}",
+   "que": "Fracción de la violencia letal del conflicto que documenta la integración de fuentes de HRDAG",
+   "neutro": null,
+   "bajo": 0.512,
+   "central": 0.554,
+   "alto": 0.597,
+   "unidad": "fracción registrada",
+   "fuente": "Cálculo propio con HRDAG: 450.665 muertes documentadas e imputadas frente a 813.707 estimadas en 1985-2018 (`hrdag-jep-cev-subregistro-1985-2018`, introducción y Tabla 2); el rango combina el intervalo del numerador (436.747-464.585) y el del denominador (777.852-852.756). No es la fracción del CNMH. Se recalcula con 1985-2012 para no tocar la bóveda",
+   "peldano": 1,
+   "rol": "patrón de calibración 15 (HRDAG; el mismo rol que con ψ_V e ι)"
+  },
+  {
+   "simbolo": "r̄_CNMH",
+   "latex": "\\bar{r}^{CNMH}",
+   "que": "Fracción de la violencia letal del conflicto que documenta el CNMH",
+   "neutro": null,
+   "bajo": 0.2,
+   "central": null,
+   "alto": 0.3,
+   "unidad": "fracción registrada",
+   "fuente": "Sin evidencia directa: el CNMH (¡Basta Ya!, 2013) contó 220.000 muertes en 1958-2012, 0,27 de las 813.707 de HRDAG en 1985-2018, con periodos distintos (T12). Intervalo marcado; se recalcula con el SIEVCAC de 1985-2012 (`cnmh-sievcac-datos-gov-co-api`) frente a HRDAG del mismo periodo",
+   "peldano": 5,
+   "rol": "sin evidencia (intervalo)"
+  },
+  {
+   "simbolo": "r̄_otras",
+   "latex": "\\bar{r}_{f,\\tau}",
+   "que": "Centro del previo de la tasa de registro de cada fuente de inferencia y periodo, relativo al periodo de referencia",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "razón frente al periodo de referencia (que vale 1)",
+   "fuente": "Sin evidencia numérica todavía. Se fija en `patrones.json` antes de estimar, con la documentación de cada fuente: corte de ViPAA en 1998, cambio de cobertura de UCDP en 1999, la columna paramilitar del CEDE se excluye (vale 1 en todos los municipios en 1993-2002 y 2011-2017). Solo cuenta la razón entre periodos: el nivel lo absorbe μ",
+   "peldano": 5,
+   "rol": "supuesto de diseño"
+  },
+  {
+   "simbolo": "σ_r",
+   "latex": "\\sigma_r",
+   "que": "Ancho del previo de las tasas de registro",
+   "neutro": null,
+   "bajo": 0.1,
+   "central": 0.25,
+   "alto": 0.5,
+   "unidad": "desviación estándar del logaritmo",
+   "fuente": "Supuesto de diseño, sin evidencia: la arquitectura pide un previo fuerte sin dar la cifra",
+   "peldano": 5,
+   "rol": "supuesto · rango de sensibilidad"
+  },
+  {
+   "simbolo": "θ_L",
+   "latex": "\\theta_L",
+   "que": "Eficiencia relativa del productor frente al Estado en la contienda por la tierra",
+   "neutro": null,
+   "bajo": 2.2,
+   "central": 3.36,
+   "alto": 3.7,
+   "unidad": "adimensional",
+   "fuente": "Mejía y Restrepo (2016), JEBO 126(A): 255-275; cifras de la versión CEDE 2008-19 (dic-2009): Tabla 2 (3,36) y Tabla 5 (2,95 ± 0,75; rango = ±1 DE entre 238 comprobaciones, no IC de 95 %) (`mejia-restrepo-2008-cede-2008-19-calibracion`)",
+   "peldano": 4,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "b",
+   "latex": "b",
+   "que": "Elasticidad-precio de la demanda mayorista de cocaína",
+   "neutro": null,
+   "bajo": 0.475,
+   "central": 0.64,
+   "alto": 0.765,
+   "unidad": "elasticidad (valor absoluto)",
+   "fuente": "Mejía y Restrepo, Tabla 2 (0,64) y Tabla 5 (0,62 ± 0,145; ±1 DE entre 238 comprobaciones). Entra en el precio mayorista de M4.24",
+   "peldano": 4,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "ε_er",
+   "latex": "\\epsilon_{er}",
+   "que": "Elasticidad de la cocaína que llega al consumidor al gasto de EE. UU. contra la producción (erradicación)",
+   "neutro": 0,
+   "bajo": -0.019,
+   "central": -0.007,
+   "alto": -0.001,
+   "unidad": "% de cocaína por % del gasto de EE. UU. (erradicación)",
+   "fuente": "Mejía y Restrepo, Tablas 3 y 6 de la versión CEDE de 2009 (0,007; 0,011 ± 0,008 entre 238 comprobaciones: el bajo es la media más una desviación): la fuente la da por 1 % más de ayuda de EE. UU. (unos 4,6 millones de USD al año); con la cofinanciación fija del estudio (Colombia paga 0,586 de la erradicación), es lo mismo que 1 % más de gasto total. La versión de revista (JEBO 2016) cambia el costo por kilo de 163.000 a 940.000 USD; el alto (−0,001) sale de esa razón de costos (cálculo propio, que supone igual línea base). Peldaño 4 (modelo calibrado, como en T12); la matriz dice 2",
+   "peldano": 4,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "ε_in",
+   "latex": "\\epsilon_{in}",
+   "que": "Elasticidad de la cocaína que llega al consumidor al gasto de EE. UU. contra el tráfico (interdicción)",
+   "neutro": 0,
+   "bajo": -0.42,
+   "central": -0.296,
+   "alto": -0.006,
+   "unidad": "% de cocaína por % del gasto de EE. UU. (interdicción)",
+   "fuente": "Mejía y Restrepo, Tablas 3 y 6 de la versión CEDE de 2009 (0,296; 0,25 ± 0,17 entre 238 comprobaciones: el bajo es la media más una desviación), por 1 % más de ayuda de EE. UU. (Colombia paga 0,329 de la interdicción). La versión de revista cambia el costo por kilo de 3.700 a 175.000 USD; el alto (−0,006) sale de esa razón de costos (cálculo propio). Peldaño 4 (como en T12); la matriz dice 2",
+   "peldano": 4,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "L",
+   "latex": "L",
+   "que": "Tierra potencialmente cultivable de coca",
+   "neutro": null,
+   "bajo": 475000,
+   "central": 500000,
+   "alto": 700000,
+   "unidad": "ha",
+   "fuente": "Mejía y Restrepo (rango de sus comprobaciones); viene de Grossman y Mejía, sin respaldo directo",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "z̄",
+   "latex": "\\bar{z}",
+   "que": "Gasto de cada productor contra el Gobierno en la línea base",
+   "neutro": null,
+   "bajo": null,
+   "central": 26,
+   "alto": null,
+   "unidad": "millones de USD por año",
+   "fuente": "Mejía y Restrepo, pp. 22-25 (Tablas 3 y 6), según T12 P9.1; el periodo exacto no está en la nota. Como la línea base es posterior a 1994, ya incluye el escalón andino",
+   "peldano": 4,
+   "rol": "ancla (referencia)"
+  },
+  {
+   "simbolo": "n_p",
+   "latex": "n_p",
+   "que": "Número de productores que compiten con el Estado en la contienda",
+   "neutro": null,
+   "bajo": 1,
+   "central": 2.3,
+   "alto": null,
+   "unidad": "productores",
+   "fuente": "Derivado (cálculo propio): con θ_L = 3,36, z̄ = 26 y el gasto del Plan Colombia de la Tabla 1, la contienda reproduce q con 2,29 productores en 1999-2000 (gasto de 420 millones de USD) y 2,32 en 2005-2006 (567 + 465). El 1 es la lectura de un solo productor de T12. Las fotos usan el área de UNODC en su versión de 2009; antes de calibrar φ_q, n_p se recalcula con la serie revisada que usa φ_q (INCSR y SIMCI), para que q y φ_q salgan de la misma serie. Por verificar en Mejía y Restrepo (2016), cuya forma exacta no está en el repositorio",
+   "peldano": 4,
+   "rol": "rango de sensibilidad (derivado)"
+  },
+  {
+   "simbolo": "q_max",
+   "latex": "q_{max}",
+   "que": "Tope de la fracción de la tierra cultivable que controlan los productores",
+   "neutro": null,
+   "bajo": null,
+   "central": 0.6,
+   "alto": null,
+   "unidad": "fracción",
+   "fuente": "Supuesto de seguridad sin evidencia: por encima del 0,55 que da el área máxima observada (261.386 ha, 2024) con L bajo",
+   "peldano": 5,
+   "rol": "supuesto"
+  },
+  {
+   "simbolo": "s_f",
+   "latex": "s_f",
+   "que": "Parte del precio mayorista que recibe la finca",
+   "neutro": null,
+   "bajo": 0.04,
+   "central": null,
+   "alto": 0.053,
+   "unidad": "fracción",
+   "fuente": "Mejía y Restrepo, calibración con UNODC: precio en la finca de 1.540 y 1.811 USD/kg frente al mayorista de 38.250 y 34.290 USD/kg en los países consumidores, antes y después del Plan Colombia (cálculo propio de la razón; `mejia-restrepo-2008-cede-2008-19-calibracion`)",
+   "peldano": 1,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "s_and",
+   "latex": "s_{and}",
+   "que": "Escalón andino: aumento del gasto de los productores colombianos desde el cierre del puente aéreo (1994)",
+   "neutro": 0,
+   "bajo": 0.056,
+   "central": 0.13,
+   "alto": 0.45,
+   "unidad": "log del gasto",
+   "fuente": "Derivado (cálculo propio con la contienda y q de 1993 = 39.700/500.000): el gasto que reproduce el exceso del área sobre su tendencia en 1994 (+5,2 %), el salto del área del INCSR de 1993 a 1994 (+12,6 %, de 39.700 a 44.700 ha) o, si todo fuera área, el +50 % de producción de hoja de Angrist y Kugler (2008, Figura 1 y pp. 4-5; `f13-angrist-kugler-2008-coca-ingreso-conflicto`). El +50 % es de hoja y no de área: por eso no es el central. Peldaño 4 porque sale de la contienda calibrada",
+   "peldano": 4,
+   "rol": "entrada (derivada)"
+  },
+  {
+   "simbolo": "κ_asp",
+   "latex": "\\kappa_{asp}",
+   "que": "Hectáreas de coca menos por hectárea asperjada en la misma unidad",
+   "neutro": 0,
+   "bajo": 0.02,
+   "central": 0.026,
+   "alto": 0.065,
+   "unidad": "ha por ha asperjada",
+   "fuente": "Mejía, Restrepo y Rozo (2017), World Bank Economic Review 31(2): 0,022 a 0,03 en la versión publicada (resumen) y 0,02 a 0,065 en la de trabajo, que da los extremos (`mejia-restrepo-rozo-2017-wber-aspersion`). El central (0,026) es el punto medio del rango publicado, no un valor del estudio. La identificación es local, a 10 km de la frontera con Ecuador",
+   "peldano": 2,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "c_asp",
+   "latex": "c_{asp}",
+   "que": "Costo de una hectárea asperjada (Colombia y EE. UU.)",
+   "neutro": null,
+   "bajo": null,
+   "central": 2400,
+   "alto": null,
+   "unidad": "USD por ha asperjada",
+   "fuente": "Mejía (2016), Brookings, pp. 8-9 (`mejia-2016-brookings-plan-colombia-costos`); igual a 750 USD de EE. UU. por 1 + 2,2 dólares de Colombia por dólar de EE. UU. en Mejía, Restrepo y Rozo. Mueve el gasto de la contienda cuando un contrafactual cambia la aspersión",
+   "peldano": 1,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "ζ",
+   "latex": "\\zeta",
+   "que": "Caída del recaudo local por unidad de probabilidad de disputa o dominio armado",
+   "neutro": 0,
+   "bajo": -0.205,
+   "central": -0.103,
+   "alto": -0.001,
+   "unidad": "log del recaudo",
+   "fuente": "Ricciulli (2020), Documento CEDE, Tabla 3, p. 16 (coeficiente −0,103, e.e. 0,052, que es −9,8 % y no −10,3 %; La Violencia, 1940-1953, 108 municipios tratados de 738) (`f16-ricciulli-costo-fiscal-conflicto-la-violencia`). Otro conflicto, otra época y otra variable de tratamiento: se publica con la marca de época",
+   "peldano": 2,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "ζ_k",
+   "latex": "\\zeta_k",
+   "que": "Diferencia por tipo armado en el recaudo local",
+   "neutro": 0,
+   "bajo": -0.103,
+   "central": 0,
+   "alto": 0.103,
+   "unidad": "log del recaudo",
+   "fuente": "Sin evidencia: el único estudio por tipo (Ch, Shapiro, Steele y Vargas 2018) es el patrón reservado 26. Ancho = ζ. Con este intervalo ζ + ζ_C ≤ 0: M4.26 no puede dar el signo positivo que pide el patrón 26 (fallo previsto, que se reporta)",
+   "peldano": 5,
+   "rol": "sin evidencia (intervalo)"
+  },
+  {
+   "simbolo": "ε_D",
+   "latex": "\\varepsilon_D",
+   "que": "Elasticidad del desplazamiento a la violencia armada",
+   "neutro": 0,
+   "bajo": 0.31,
+   "central": 0.63,
+   "alto": 0.72,
+   "unidad": "log por log",
+   "fuente": "Cálculo propio sobre la UARIV dentro de departamento y año (tabla departamental dyjp-uwwh, que no está en el catálogo): 0,63 en 1990-2008 (e.e. 0,047; alto = su IC de 95 %); el bajo es 0,31 de 2009-2019 (e.e. 0,041), que muestra el desacople desde 2009 pero toca la bóveda: se reemplaza por la estimación de 2009-2012. Desplazamiento y homicidios salen del mismo registro de declaraciones: hay sesgo al alza. Descriptivo, no causal (matriz `migratorio.territorio`)",
+   "peldano": 4,
+   "rol": "rango de sensibilidad (cálculo propio descriptivo)"
+  },
+  {
+   "simbolo": "κ_ab",
+   "latex": "\\kappa_{ab}",
+   "que": "Personas con abandono de tierra declarado por persona desplazada",
+   "neutro": 0,
+   "bajo": null,
+   "central": 0.00538,
+   "alto": null,
+   "unidad": "personas por persona",
+   "fuente": "Cálculo propio: 58.040 / 10.784.227, con las tablas nacionales de la UARIV asax-zfyb (hecho 11) y e29y-pi4y (corte 31-oct-2026), que no están en el catálogo (el id municipal `uariv-ruv-cifras-victimas-por-hechos-municipal` da 52.445 y 9.967.220). Por año va de 0 a 0,0177 (1999). Está subregistrado: el subregistro va en f_sub",
+   "peldano": 1,
+   "rol": "estimado (cálculo propio, contable)"
+  },
+  {
+   "simbolo": "f_sub",
+   "latex": "f_{sub}",
+   "que": "Subregistro de la tierra abandonada declarada",
+   "neutro": 1,
+   "bajo": 1.57,
+   "central": null,
+   "alto": 13.1,
+   "unidad": "razón",
+   "fuente": "Sin evidencia: lo que va del piso declarado (0,77 millones de ha en 1985-2026) a las ocho estimaciones del total (1,2 a 10 millones de ha; mediana de 4,45, que daría 5,8) en CNMH (2016), Tabla 49, p. 329 (`cnmh-2016-tierras-y-conflictos-rurales`). La Tabla 49 fija el ancho del intervalo, así que no se usa para validar",
+   "peldano": 5,
+   "rol": "sin evidencia (intervalo)"
+  },
+  {
+   "simbolo": "h̄",
+   "latex": "\\bar{h}",
+   "que": "Predio medio de los desplazados que tenían tierra",
+   "neutro": null,
+   "bajo": null,
+   "central": 13.2,
+   "alto": null,
+   "unidad": "ha por predio",
+   "fuente": "Ibáñez y Muñoz (2011), apartado 1 (`ibanez-munoz-2011-persistencia-concentracion-tierra`); supone un predio por persona declarante",
+   "peldano": 1,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "ι_C, ι_I, ι_E, ι_O",
+   "latex": "\\iota_C,\\ \\iota_I,\\ \\iota_E,\\ \\iota_O",
+   "que": "Intensidad de la violencia letal de cada responsable por unidad de ocupación",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "razón (normalizada)",
+   "fuente": "Se calibran para que el reparto nacional de la corrida base reproduzca el de HRDAG de 1985-2012 (ι_k = parte_k / ocupación media_k, normalizado). Arranque, con ocupaciones iguales: las partes de la Tabla 13 con subregistro, con los «múltiples» (0,05) repartidos en proporción: contrainsurgentes 0,479 (paramilitares 0,46), insurgentes 0,292 (FARC-EP 0,23, ELN 0,03 y otras guerrillas 0,02), agentes del Estado 0,146 (0,14) y criminales 0,083 (otros grupos 0,08). Las de 1985-2018 tocan la bóveda: se recalculan con 1985-2012",
+   "peldano": 1,
+   "rol": "patrón de calibración 15 (HRDAG)"
+  },
+  {
+   "simbolo": "ω_A",
+   "latex": "\\omega_A",
+   "que": "Violencia en el dominio armado frente a la disputa",
+   "neutro": 1,
+   "bajo": 0,
+   "central": 1,
+   "alto": 2,
+   "unidad": "razón",
+   "fuente": "Sin evidencia: el patrón 21 no cuenta y no hay otro estudio. El central es el neutro (sin diferencia)",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "χ",
+   "latex": "\\chi",
+   "que": "Costo de extorsión para las empresas del zoom por unidad de aumento del dominio o la disputa armada",
+   "neutro": 0,
+   "bajo": 0,
+   "central": null,
+   "alto": 0.015,
+   "unidad": "costo por unidad de producto",
+   "fuente": "Sin evidencia. El tope es el costo del robo que Steven supuso en `src/config.js` (crime.theft = 0,015), que tampoco es medido",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "κ_s",
+   "latex": "\\kappa_s",
+   "que": "Respuesta del ancla de seguridad del zoom al cambio de la población bajo dominio estatal",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "índice de seguridad por fracción de la población",
+   "fuente": "Sin evidencia: exploración. La regla anterior (seguridad proporcional a la fracción bajo dominio estatal) equivale, cerca de 2010, a κ_s = sec_r / Π^E_r,2010; se usa solo como referencia de escala, no como cifra",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "β_M",
+   "latex": "\\beta_M",
+   "que": "Migración venezolana por enclave en la favorabilidad armada",
+   "neutro": 0,
+   "bajo": -1.13,
+   "central": 0,
+   "alto": 1.28,
+   "unidad": "logit en la unidad más expuesta (exposición normalizada = 1)",
+   "fuente": "Sin evidencia: intervalo derivado de ±0,24 log de violencia en la unidad más expuesta el primer año (el mayor efecto de un choque de oferta medido en Colombia, Angrist y Kugler, como fija CHOQUES 5.2), por inversión numérica con los arranques de la cadena; en logit no es simétrico. Por este canal la violencia no puede subir más de 0,8 log (cálculo propio). Se recalcula con los parámetros estimados",
+   "peldano": 5,
+   "rol": "sin evidencia (intervalo)"
+  },
+  {
+   "simbolo": "β_M,c",
+   "latex": "\\beta_{M,c}",
+   "que": "Migración venezolana en la disposición a sembrar coca (reclutamiento por economías ilegales)",
+   "neutro": 0,
+   "bajo": -0.5,
+   "central": 0,
+   "alto": 0.5,
+   "unidad": "log del peso de la unidad en el reparto de la coca",
+   "fuente": "Sin evidencia: intervalo de ±0,50, el ancho que fija CHOQUES 5.2 para migratorio × ilegal (Angrist y Kugler). Solo reubica la coca",
+   "peldano": 5,
+   "rol": "sin evidencia (intervalo)"
+  },
+  {
+   "simbolo": "g_y",
+   "latex": "g_y",
+   "que": "Crecimiento del rendimiento de la hoja de coca sin saltos",
+   "neutro": 0,
+   "bajo": 0,
+   "central": 0.039,
+   "alto": 0.066,
+   "unidad": "log por año",
+   "fuente": "Historia: ln(6,4/4,7)/8 = 0,039 en 2014-2022, sin el salto de 2023 (cálculo propio; 4,7 t/ha en 2014 de `unodc-simci-coca-2020-2021` y 6,4 en 2022 de `unodc-simci-coca-2023`). El 0,066 de antes era la media de 2014-2023 y ya traía el salto: sumarle Δ_y daba 11,8 t/ha en 2023 frente a 8,5. Hacia adelante, sin evidencia: de 0 a 0,066. La ley y su techo son de M1 (dueño del rendimiento), que debe adoptar esta separación",
+   "peldano": 1,
+   "rol": "entrada (de M1)"
+  },
+  {
+   "simbolo": "Δ_y",
+   "latex": "\\Delta_y",
+   "que": "Salto del rendimiento de la hoja en 2023",
+   "neutro": 0,
+   "bajo": null,
+   "central": 0.284,
+   "alto": null,
+   "unidad": "log",
+   "fuente": "ln(8,5/6,4) en 2022-2023 (`unodc-simci-coca-2023`; el +33 % es 0,284 en logaritmo, no 0,33). La UNODC lo tiene en revisión. El salto de la cocaína potencial por hectárea cosechada fue de +37 % (7,8 a 10,7 kg/ha)",
+   "peldano": 1,
+   "rol": "entrada (de M1)"
+  },
+  {
+   "simbolo": "c_t",
+   "latex": "c_t",
+   "que": "Conversión de hoja a cocaína",
+   "neutro": null,
+   "bajo": 1.22,
+   "central": null,
+   "alto": 1.26,
+   "unidad": "kg de cocaína por t de hoja",
+   "fuente": "Cálculo propio: 7,8/6,4 (2022) y 10,7/8,5 (2023) con `unodc-simci-coca-2023`; los factores de conversión de la UNODC son de 2003-2004, así que el salto medido es de hoja. Tecnología de M1",
+   "peldano": 1,
+   "rol": "entrada (de M1)"
+  },
+  {
+   "simbolo": "β_dr",
+   "latex": "\\beta_{dr}",
+   "que": "Drones armados en la favorabilidad armada, con la adopción de M1 por la presencia armada del año anterior",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por (adopción × presencia armada)",
+   "fuente": "Sin evidencia: exploración. Datos solo desde 2018: 61 ataques efectivos en 2024 y 333 en 2025, 63 % en Nariño, Cauca y Valle (`unmas-colombia-drones-2026`). La adopción (de 0 a 1) es una curva de Bass de M1",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "λ_d",
+   "latex": "\\lambda_d",
+   "que": "Drones armados en la letalidad del dominio y la disputa",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "aumento relativo de la letalidad por unidad de adopción",
+   "fuente": "Sin evidencia: exploración (forma de la matriz `tecnologia.territorio`; las víctimas de las fuerzas militares por toda hostilidad subieron de 464 en 2023 a 938 en 2025, una correlación que no se lee como efecto del dron)",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "β_cob",
+   "latex": "\\beta_{cob}",
+   "que": "Cobertura celular en la violencia y el control",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por fracción de cobertura",
+   "fuente": "Sin evidencia: exploración, signo desconocido. Pierskalla y Hollenbach (2013) hallan más violencia en África, sin magnitud extraída (`pierskalla-hollenbach-2013`); en Irak el signo es el contrario. Al extraer la magnitud pasa a intervalo simétrico con el rango duplicado (peldaño 3), como pide la matriz; el panel de MinTIC empieza en 2015 (`mintic-cobertura-movil-centro-poblado-2015-2023`)",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "θ_oro",
+   "latex": "\\theta_{oro}",
+   "que": "Técnica de la minería mecanizada de aluvión en la renta del oro",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "log de la renta por unidad del índice de técnica",
+   "fuente": "Sin evidencia: exploración. EVOA da +16,8 % de área ilícita en 2018-2020 (`minenergia-evoa-oro-aluvion`), sin separar la técnica del precio; no hay serie de la técnica",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "θ_an",
+   "latex": "\\theta_{an}",
+   "que": "Anuncio de 2014: aumento del gasto de los productores de coca en los tres años siguientes",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción de gasto adicional por año de anuncio",
+   "fuente": "Sin evidencia: exploración. El anuncio es posterior al corte de 2012 y su único estudio (Mejía, Prem y Vargas 2023) es el patrón reservado 23: no puede fijar el ancho del intervalo. El patrón 23 solo prueba el signo y la interacción con los armados",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "β_ven,k",
+   "latex": "\\beta_{ven,k}",
+   "que": "Refugio en Venezuela: frontera × apertura, por tipo armado",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por (frontera × apertura)",
+   "fuente": "Sin evidencia: exploración (`venezuela-armados-documentos`); la apertura es 1 − K, con K el cierre de la frontera de M1",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "β_dev",
+   "latex": "\\beta_{dev}",
+   "que": "Proyectos de desarrollo alternativo en la disposición a sembrar coca",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "log del peso de la unidad por unidad de exposición normalizada",
+   "fuente": "Sin evidencia: exploración (665 proyectos geocodificados en 1994-2014, AidData, `aiddata-colombia-aims-geocodificada`; sin efecto medido)",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "β_S",
+   "latex": "\\beta_S",
+   "que": "Pandemia: menos salida del dominio armado durante la emergencia",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por punto de rigor (promedio anual)",
+   "fuente": "Sin evidencia: exploración (`hrw-2020-covid-grupos-armados`: reglas armadas en 11 de 32 departamentos)",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "β_S,c",
+   "latex": "\\beta_{S,c}",
+   "que": "Pandemia: caída del precio de la coca en la finca durante el aislamiento",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "log del precio por 100 puntos de rigor",
+   "fuente": "Sin evidencia: exploración. La parálisis del mercado está sin verificar: la cifra de `unodc-simci-coca-2020-2021` (143.000 ha en 2020 y 204.000 en 2021) es de área, no de precio, y ese resumen cita el deterioro por la pandemia entre los factores del aumento de 2021 sin cuantificarlo",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "φ_coc",
+   "latex": "\\phi_{coc}",
+   "que": "Movilización cocalera en la erradicación efectiva",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "log de la erradicación por unidad de movilización (de 0 a 1)",
+   "fuente": "Sin evidencia: exploración. Mov^coc = asistentes sobre la población de los municipios con coca, sin serie (marchas cocaleras de 1996: de 50.000 a 200.000 personas según la fuente, nota F19)",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "β_des",
+   "latex": "\\beta_{des}",
+   "que": "Desastres súbitos en la favorabilidad del Estado",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por desastre",
+   "fuente": "Sin evidencia: exploración (`ungrd-emergencias-2019-2022`)",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "β_seq",
+   "latex": "\\beta_{seq}",
+   "que": "Rentas de la sequía: El Niño × exposición amazónica en la favorabilidad armada",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "logit por (°C positivos del ONI × exposición)",
+   "fuente": "Sin evidencia: exploración (deforestación amazónica de 138.176 ha en 2018 y 98.256 en 2019, `unidir-2025-farc-nino-amazonia`; Wright 2017 e Ibáñez y otros 2019 subirían el cruce a media)",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "β_inu",
+   "latex": "\\beta_{inu}",
+   "que": "Despojo por inundación donde no hay título",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "ha por (emergencia por inundación × fracción sin título)",
+   "fuente": "Sin evidencia: exploración (supuesto de la matriz `natural.tierra`; López-Uribe y Sánchez 2024 lo miden solo para 1914-1946)",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "β_bon",
+   "latex": "\\beta_{bon}",
+   "que": "Despojo por bonanza de precios donde no hay título",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "ha por (índice de bonanza × fracción sin título)",
+   "fuente": "Sin evidencia: exploración (CHOQUES 5.2: económico externo × tierra, sin efecto de la clase)",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  },
+  {
+   "simbolo": "S^dem",
+   "latex": "S^{dem}",
+   "que": "Choque de demanda externa de cocaína en el precio mayorista",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "log del precio",
+   "fuente": "Sin evidencia: exploración. Vale 0 en la base; en escenarios lo fija M10",
+   "peldano": 5,
+   "rol": "sin evidencia (exploración)"
+  }
+ ],
+ "cuenta_parametros": "**Cuenta:** 5 libres (β_c, β_p, ψ_V, ψ_D, φ_q), dentro del tope de 5, con dos condiciones. (1) Regla 1 de la sección 4.5 (a lo sumo un libre por cada tres criterios independientes): el patrón 18 cuenta como un patrón; sus cuatro coeficientes del café salen de una misma regresión con un mismo choque, y con κ_ol fijado con el cociente de los dos del petróleo queda un solo criterio del petróleo, así que no llega a seis criterios independientes para β_c y β_p. Antes de sellar `patrones.json` se le agregan criterios independientes con la misma regresión sobre los datos observados de otros episodios (ruptura del pacto cafetero de 1989, con 1988-1993; bonanza petrolera de 2010-2012), que la matriz ya lista como eventos de calibración; si no se llega a tres por libre, β_p pasa a rango de sensibilidad y solo se ajusta β_c. ψ_V tiene la serie anual de HRDAG de 1985-2012 (el total y dos picos en años no vecinos); ψ_D, el año del pico, su concentración en las zonas de expansión contrainsurgente y el nivel del pico; φ_q, el año y el nivel del pico de la coca y el mínimo de 2012, si llega la serie anual de Γ^er. (2) Identificación: si más de un tercio de los libres no se identifica, vuelven al neutro. Los coeficientes estimados de la cadena son unos 60 a 80 en la versión municipal (unos 18 son tasas de registro atadas a su previo) y unos 10 en la departamental; con β⁺ fijo en 1 y la favorabilidad neta parametrizada por diferencias (δ, tres por componente), el número efectivo se publica después de esos recortes.",
+ "entradas": [
+  {
+   "variable": "Precios reales del café, el petróleo y el oro, y precio por exposición",
+   "unidad": "log del índice real (2000 = 100, deflactado con el MUV, como lo da M1); log por unidad de exposición",
+   "de": "M1",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Precio interno del café",
+   "unidad": "log de pesos constantes por carga de 125 kg (como lo da M1)",
+   "de": "M1",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Precios de la coca en finca y de la cocaína mayorista (solo en la historia; en escenarios los calcula M4.24)",
+   "unidad": "USD por kg",
+   "de": "M1",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Exposición fija por unidad: café (mil ha), producción de petróleo (cien mil barriles diarios) y oleoducto (cientos de km), oro, base militar, frontera, sensibilidad de la lluvia al ONI, exposición amazónica, aptitud para la coca, enclave migratorio",
+   "unidad": "varias",
+   "de": "M1",
+   "cuando": "fija"
+  },
+  {
+   "variable": "Ayuda militar y antinarcótica de EE. UU. (A)",
+   "unidad": "millones de USD constantes",
+   "de": "M1",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Cierre de la frontera con Venezuela (K: la apertura del refugio es 1 − K); M1 manda también las exportaciones a Venezuela, que M4 no usa",
+   "unidad": "0 o 1",
+   "de": "M1",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Certificación y exención (M1 las manda; M4 no las usa: no tienen término propio)",
+   "unidad": "0 o 1",
+   "de": "M1",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "ONI y emergencias por municipio (desastres e inundaciones)",
+   "unidad": "°C; conteo",
+   "de": "M1",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Rendimiento de la hoja (y) y conversión a cocaína (c)",
+   "unidad": "t de hoja por ha y año; kg por t de hoja",
+   "de": "M1 (M1.32, el rendimiento); la conversión c no la entrega M1: queda como parámetro de M4",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Adopción de drones por los armados y cobertura móvil",
+   "unidad": "fracción",
+   "de": "M1",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Migración venezolana por municipio (F^V_m)",
+   "unidad": "personas",
+   "de": "M7 (dueño del total por departamento), repartido dentro de cada departamento con la exposición fija del enclave de M1 (s^V_m)",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Rigor de las medidas sanitarias (promedio anual)",
+   "unidad": "índice de 0 a 100",
+   "de": "M1 (ya lo declara a M4)",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Eventos y calendario: fracción desmovilizada por tipo (X), anuncio de 2014, elecciones locales",
+   "unidad": "fracción; fechas",
+   "de": "M1 (ya lista a M4)",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Palancas antidrogas por unidad (hectáreas asperjadas y erradicadas) y restitución de tierras",
+   "unidad": "ha",
+   "de": "M1 (decisiones observadas) en la historia; M10 en escenarios",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Gasto contra la producción y contra el tráfico, Γ^er y Γ^in (Colombia y EE. UU.)",
+   "unidad": "millones de USD",
+   "de": "sin dueño (propuesta: M3, que hoy no lo calcula); dato de dos fotos (1999-2000 y 2005-2006)",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Presencia estatal efectiva y capacidad propia (M3.18 y M3.20) y fuga armada contable (una cota: M4 no la usa en la favorabilidad, que lleva el presupuesto capturable)",
+   "unidad": "índice de 0 a 1 (s/100, como lo entrega M3); pesos de 2015 por habitante",
+   "de": "M3",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Transferencias por unidad (SGP, SGR, regalías)",
+   "unidad": "pesos por habitante",
+   "de": "M3 (M3.4; ya las entrega a M4); en la historia, el dato observado (FUT, CHIP)",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Disposición a incumplir de los cultivadores (inc, M6.19), que M4 pasa a su freno B^nm = logit inc_0 − logit inc_t por región del zoom; el índice de cumplimiento local no tiene productor",
+   "unidad": "fracción (M4 la pasa a logit)",
+   "de": "M6",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Legitimidad del Estado",
+   "unidad": "fracción",
+   "de": "M6 (dueño de la legitimidad; ya lista a M4)",
+   "cuando": "año anterior"
+  },
+  {
+   "variable": "Población por municipio, escolaridad, urbanización y población en edad de votar",
+   "unidad": "personas; años; fracción",
+   "de": "M7",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Autonomías étnicas: solicitudes y reconocimientos de títulos colectivos por grupo",
+   "unidad": "número",
+   "de": "sin productor (M7 no las lleva; propuesta: M1 transmite el registro de la ANT)",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Multiplicador del riesgo de perder el dominio (M8.20; solo el tipo contrainsurgente aliado)",
+   "unidad": "log de momios, ln m^T de M8.20 (solo exploración; en lo publicado no llega)",
+   "de": "M8",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Protestas contra actores armados por unidad",
+   "unidad": "conteo",
+   "de": "sin productor (M5 no la modela; propuesta: M5, con la forma de Moreno León 2021)",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Resultados electorales locales y censo electoral (quién gana y si es una fuerza antes excluida)",
+   "unidad": "categorías; electores",
+   "de": "dato que M4 lee (Registraduría) en la historia, porque M5 dice que la alineación local es de M4; M10 en escenarios",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Valor agregado de la unidad (base de extorsión)",
+   "unidad": "log del valor agregado",
+   "de": "M2 da el nacional y por sector; el reparto por unidad es dato (DANE municipal desde 2011, luces antes)",
+   "cuando": "año anterior"
+  },
+  {
+   "variable": "Recaudo propio territorial observado (base de M4.26)",
+   "unidad": "pesos",
+   "de": "dato (FUT, CHIP); en escenarios, la trayectoria base del escenario (M10)",
+   "cuando": "mismo año"
+  },
+  {
+   "variable": "Magnitudes, rangos, peldaño y procedencia",
+   "unidad": "—",
+   "de": "M0",
+   "cuando": "fuera del paso"
+  },
+  {
+   "variable": "Contrato, modos, escenarios y experimentos",
+   "unidad": "—",
+   "de": "M10",
+   "cuando": "fuera del paso"
+  }
+ ],
+ "salidas": [
+  {
+   "variable": "Probabilidad de cada estado de control por unidad y tipo (π)",
+   "unidad": "fracción",
+   "a": [
+    "M8 · año siguiente (por subregión)",
+    "M10 · mapas por subregión"
+   ]
+  },
+  {
+   "variable": "Población bajo dominio armado por tipo",
+   "unidad": "fracción",
+   "a": [
+    "M6 · año siguiente"
+   ]
+  },
+  {
+   "variable": "Dominio armado por grupo de municipios",
+   "unidad": "fracción de municipios",
+   "a": [
+    "M3 · año siguiente"
+   ]
+  },
+  {
+   "variable": "Tasa de homicidios",
+   "unidad": "por 100.000 habitantes",
+   "a": [
+    "M2 · mismo año",
+    "M5 · mismo año (cierre, paso 9)",
+    "M10 · mismo año (paso 9)"
+   ]
+  },
+  {
+   "variable": "Violencia letal por responsable (victimización armada) por departamento",
+   "unidad": "por 100.000 habitantes",
+   "a": [
+    "M7 · año siguiente"
+   ]
+  },
+  {
+   "variable": "Favorabilidad por actor: descriptiva (todos los actores, reestandarizada) y neta de cada armado frente al Estado",
+   "unidad": "desviaciones estándar (descriptiva); logit (neta)",
+   "a": [
+    "M8 · año siguiente (por subregión; M8 declara cuál usa)",
+    "M10 · mapas"
+   ]
+  },
+  {
+   "variable": "Coca: hectáreas y producción potencial; renta realizada",
+   "unidad": "ha; t de cocaína; USD",
+   "a": [
+    "M2 · mismo año (renta, que M2 pasa a % del PIB)",
+    "M1 · año siguiente (hectáreas, para la certificación)",
+    "M8 · año siguiente (renta)"
+   ]
+  },
+  {
+   "variable": "Renta del oro",
+   "unidad": "índice (exposición × precio), no pesos",
+   "a": [
+    "M8 · año siguiente"
+   ]
+  },
+  {
+   "variable": "Precios de la coca en finca y de la cocaína (escenarios) y cocaína que llega al consumidor",
+   "unidad": "USD por kg; % de cambio",
+   "a": [
+    "M10 · escenarios y Q2b"
+   ]
+  },
+  {
+   "variable": "Desplazamiento por municipio de origen",
+   "unidad": "personas",
+   "a": [
+    "M2 · año siguiente",
+    "M3 · año siguiente",
+    "M7 · año siguiente (pide origen y llegada: la llegada no la modela M4)"
+   ]
+  },
+  {
+   "variable": "Tierra abandonada acumulada",
+   "unidad": "ha",
+   "a": [
+    "M2 · año siguiente"
+   ]
+  },
+  {
+   "variable": "Recaudo propio territorial (observado en la historia; con su Δ en un contrafactual)",
+   "unidad": "pesos",
+   "a": [
+    "M3 · año siguiente"
+   ]
+  },
+  {
+   "variable": "Presupuesto territorial bajo dominio armado, por tipo y grupo de municipios",
+   "unidad": "pesos",
+   "a": [
+    "M3 · año siguiente"
+   ]
+  },
+  {
+   "variable": "Electores bajo dominio y en disputa, por tipo y departamento",
+   "unidad": "electores y fracción del voto",
+   "a": [
+    "M5 · año siguiente",
+    "M8 · año siguiente"
+   ]
+  },
+  {
+   "variable": "Seguridad S_r0, crimen K_r0 y extorsión X_r por región del zoom",
+   "unidad": "índices; costo por unidad de producto",
+   "a": [
+    "M9 · mismo año"
+   ]
+  }
+ ],
+ "como_se_estima": [
+  "**Se estima** la cadena oculta (M4.6 a M4.15) por EM con 1993-2012, solo con los observables de inferencia que cubren esa ventana: acciones bélicas y combates del CNMH, reportes de presencia de las bases y, si se consiguen, las anomalías electorales de la MOE de 2010-2012. Las alertas de la Defensoría empiezan en 2017: solo sirven para propagar y validar. Los de prueba (asesinatos selectivos y masacres, homicidios, desplazamiento, predial y formalización, coca) nunca entran a la estimación.",
+  "**Se calibran** los cinco libres, cada uno con su patrón y sus datos hasta 2012 (el corte de M4). Un criterio con fecha posterior al corte es de validación aunque su patrón sea de calibración. Las cifras que vienen de borradores (Dube y Vargas, Dube y Naidu, Prem y otros) llevan la marca «borrador» hasta cotejar la versión de revista.",
+  "**Se reservan** los patrones 17, 22, 23, 24, 26 y 28, la bóveda de 2013-2024 y la prospectiva de 2027-2028. Los previos de las tasas de registro, de la atribución y de los pesos de las fuentes, y los nulos, se fijan en `patrones.json`, y su huella la guarda un tercero antes de estimar (regla 7). Los arranques y las exposiciones que hoy tocan la bóveda (α_ED, ι, r̄_doc, exENSO) se recalculan con datos hasta 2012 antes de sellar."
+ ],
+ "calibracion": [
+  {
+   "patron": "Cadena oculta (estimación por EM, no calibración)",
+   "serie": "Acciones bélicas del CNMH (`cnmh-sievcac-datos-gov-co-api`; cobertura por confirmar); presencia de las bases de Osorio (`osorio-2023-presencia-armados-siete-bases`: ViPAA desde 1998, CERAC-Restrepo, López en 1997-2005, CEDE solo guerrilla, UCDP estatal de `ucdp-ged-26-1` con su cambio de cobertura en 1999); anomalías de la MOE solo en 2010-2012 y si se consiguen (`moe-mapas-riesgo-electoral`: las series anteriores no se verificaron). Las alertas de la Defensoría (desde 2017) quedan fuera de la estimación",
+   "periodo": "1993-2012 municipal (1988-2012 para el patrón 18); departamental desde 1970. En 1993-2009 hay solo dos clases de observable: se publica cómo separan la disputa del dominio"
+  },
+  {
+   "patron": "Patrón 18 (β_c, β_p)",
+   "serie": "Dube y Vargas (2013; borrador de 2008, marcado hasta cotejar la versión de revista; `f13-dube-vargas-2013-commodities-conflicto`): Tabla IV (A, petróleo; B, café con VI) con la misma regresión de efectos fijos sobre el panel simulado de 1988-2005 (en el paquete de Osorio); la Tabla II solo con un panel de 1994-2005. Criterios independientes que se agregan antes de sellar: la misma regresión sobre los datos observados de 1988-1993 (ruptura del pacto cafetero de 1989) y de 2006-2012 (petróleo)",
+   "periodo": "1988-2012"
+  },
+  {
+   "patron": "Patrón 15 (ψ_V e ι)",
+   "serie": "Serie anual de HRDAG de 1985-2012: total y reparto por responsable, recalculados sin 2013-2018 (`hrdag-jep-cev-subregistro-1985-2018`). Los homicidios del DANE (`dane-eevv-defunciones-microdatos-1979-2022`) y de UNODC vía WDI prueban la cuña del fondo en la prueba de estructura (picos de 1991 y 2002)",
+   "periodo": "1985-2012 (homicidios desde 1979)"
+  },
+  {
+   "patron": "Patrón 20 (ψ_D)",
+   "serie": "RUV por año de ocurrencia, un solo corte (31-oct-2026): tabla nacional e29y-pi4y, fuera del catálogo; la municipal es `ruv-desplazamiento-municipal-datos-gov-co`. Criterios: año del pico ±2, concentración en las zonas de expansión contrainsurgente y nivel del pico ±10 % (se agrega)",
+   "periodo": "1994-2012"
+  },
+  {
+   "patron": "Patrón 19 (φ_q)",
+   "serie": "Coca SIMCI revisada (`simci-coca-municipal-2001-2024`) e INCSR (`incsr-colombia-estadisticas-1992-2000`), con factor de enlace en 1999; la misma serie para q. Requiere la serie anual de Γ^er, que hoy no está",
+   "periodo": "1994-2012"
+  },
+  {
+   "patron": "Patrón 16 (sin libre: lo reproduce la cadena)",
+   "serie": "Fracción de municipios con actividad o presencia armada (bases de Osorio; CNMH)",
+   "periodo": "1988-2012 municipal; 1974-1992 departamental como prueba de estructura con cuñas congeladas"
+  }
+ ],
+ "validacion": [
+  {
+   "patron": "Patrón 17 (reservado)",
+   "serie": "Sánchez y Chacón (2005), Cuadro 3 (`f16-sanchez-chacon-conflicto-estado-descentralizacion-1974-2002`)",
+   "periodo": "1985-2002",
+   "criterio": "El mismo probit espacial sobre la presencia simulada da rezago espacial (0,39 FARC; 0,31 ELN) y temporal (0,19; 0,13) dentro del intervalo publicado"
+  },
+  {
+   "patron": "Patrón 22 (reservado)",
+   "serie": "Prem, Rivera, Romero y Vargas (2022) (`prem-et-al-matanza-lideres-sociales`; versión de trabajo, por cotejar con la publicada)",
+   "periodo": "2011-2017",
+   "criterio": "Signo y orden de magnitud: más asesinatos de líderes donde salieron las FARC (+0,11 por 100.000 por desviación de exposición) y menos donde hay capacidad estatal"
+  },
+  {
+   "patron": "Patrón 23 (reservado)",
+   "serie": "Mejía, Prem y Vargas (2023) (`prem-vargas-mejia-2023-anuncio-coca`)",
+   "periodo": "2014-2018",
+   "criterio": "Signo y orden de magnitud: tras el anuncio de 2014, +0,30 ha de coca por 1.000 ha por desviación de aptitud (109 % de la media previa), más donde había armados"
+  },
+  {
+   "patron": "Patrón 24 (reservado)",
+   "serie": "Dube y Naidu (2015) (`dube-naidu-2015-bases-bullets-ballots`; versión NBER), con las tres versiones de la serie de ayuda",
+   "periodo": "1988-2005",
+   "criterio": "Signo del efecto total simulado (directo y por M3, con M3 acoplado): la ayuda sube los ataques paramilitares en los municipios con base y no mueve los guerrilleros"
+  },
+  {
+   "patron": "Patrón 26 (reservado)",
+   "serie": "Ch, Shapiro, Steele y Vargas (2018) (`f14-ch-shapiro-steele-vargas-2018-impuestos-y-conflicto-municipal`)",
+   "periodo": "1988-2013",
+   "criterio": "Signo: predial y formalización suben con dominio contrainsurgente y bajan con dominio insurgente. Con el intervalo de ζ_k, M4.26 no puede dar el primer signo: fallo previsto, que se reporta sin agregar parámetros"
+  },
+  {
+   "patron": "Patrón 28 (reservado)",
+   "serie": "Fergusson, Querubín, Ruiz y Vargas (2021) (`fergusson-querubin-ruiz-vargas-2021-real-winners-curse`)",
+   "periodo": "1997-2011",
+   "criterio": "Signo y orden de magnitud: cerca de una desviación estándar más de violencia contrainsurgente tras la victoria estrecha de una fuerza antes excluida, y nada en la guerrilla ni con otras fuerzas nuevas. La exposición se construye con la Registraduría y los datos de coaliciones, no con la codificación del estudio, y la tabla se extrae antes de sellar el criterio"
+  },
+  {
+   "patron": "Bóveda de transiciones",
+   "serie": "Transiciones inferidas con fuentes de 2013-2024",
+   "periodo": "2013-2024",
+   "criterio": "Mejor puntaje de Brier que la persistencia y que la difusión espacial pura. Si no, M4 no se usa para Q8a"
+  },
+  {
+   "patron": "Fuente dejada fuera",
+   "serie": "Presencia armada de una fuente que no entró a la estimación",
+   "periodo": "2013-2024",
+   "criterio": "AUC de al menos 0,75 y al menos 0,05 sobre el mejor nulo (persistencia, difusión, regresión espacial tipo Sánchez-Chacón, bosque aleatorio tipo `f14-bazzi-et-al-2022-panel-conflicto-municipal`)"
+  },
+  {
+   "patron": "Verdad de campo",
+   "serie": "Eventos verificables e informes regionales de la Comisión de la Verdad, la JEP y el CNMH en dos departamentos, fuera de la estimación",
+   "periodo": "1993-2024",
+   "criterio": "Acierto en los dos departamentos"
+  },
+  {
+   "patron": "Validación espacial",
+   "serie": "Cinco pliegues por bloques de departamentos estratificados por región",
+   "periodo": "1993-2012",
+   "criterio": "Brier y AUC fuera del pliegue no peores que dentro en más que el error de bootstrap"
+  },
+  {
+   "patron": "Patrones 15, 19 y 20 después del corte",
+   "serie": "Homicidios cerca de 25 por 100.000 desde 2017; coca de 204, 230 y 253 mil ha en 2021-2023; rebrote del desplazamiento en 2018-2024",
+   "periodo": "2013-2024",
+   "criterio": "Dentro de la tolerancia de cada patrón, con las cuñas congeladas (el pulso aislado falla: 1,9 y 3,9 veces en 2021 y 2025)"
+  },
+  {
+   "patron": "Eventos de choque de la matriz",
+   "serie": "eco-caida-petroleo-2014-2016, ter-glifosato-2015-2026, ter-cierre-usaid-2025, ter-venezuela-frontera-2015-2022, san-covid-19-2020-2022, ide-minga-2020, nat-nina-2021-2023, nat-nino-2023-2024, tec-coca-rendimiento-2014-2023, eco-precio-oro-2024-2025 (solo el signo de la violencia en las unidades auríferas)",
+   "periodo": "2013-2025",
+   "criterio": "Signo del cambio en el canal de cada choque. Los de 2026 (Ormuz, El Niño, sismo del Chocó, captura del gobernante venezolano) esperan a que cierre el año"
+  },
+  {
+   "patron": "Prospectiva",
+   "serie": "Zonas en disputa por subregión, registradas con huella al cerrar E3",
+   "periodo": "2027-2028",
+   "criterio": "Se compara con datos oficiales, alertas de la Defensoría y mapas de la MOE; se publica el resultado"
+  },
+  {
+   "patron": "Propuestos (decide el arquitecto)",
+   "serie": "Mejía y Restrepo (2013), «Bushes and Bullets» (`mejia-restrepo-2013-bushes-and-bullets`): elasticidades de 0,125 (homicidios), 0,30 (desplazamiento) y 0,20 (ataques insurgentes) al valor de la coca",
+   "periodo": "1994-2008",
+   "criterio": "Signo y orden de magnitud, como patrón reservado nuevo"
+  }
+ ],
+ "rechazo": [
+  "En E1 (por departamento): si no le gana a la persistencia en el puntaje de Brier de las transiciones de la bóveda, M4 no se usa para Q8a y Q8a se queda en el atlas descriptivo (compuerta 1).",
+  "En E3 (por municipio): si no les gana a los nulos fuera de muestra, si el AUC contra la fuente dejada fuera es menor de 0,75 o de 0,05 sobre el mejor nulo, si falla la verdad de campo en uno de los dos departamentos o si no recupera los 6 reservados (con 6, el umbral binomial pide los 6), el territorio se queda en la versión departamental y Q8a en calidad baja (compuerta 3).",
+  "Si después de calibrar el patrón 18 sale con el signo equivocado, el canal de precios no da cifra y queda como exploración. Si al sellar el patrón no tiene tres criterios independientes por libre, β_p pasa a rango de sensibilidad.",
+  "Si una cuña explica más de la mitad de la variación de su salida o tiene tendencia, los contrafactuales de esa salida bajan un nivel de calidad.",
+  "Si más de un tercio de los libres no se identifica (intervalo posterior de 90 % mayor que la mitad del rango previo), esos libres vuelven al neutro. φ_q vuelve al neutro si no llega la serie anual de Γ^er.",
+  "Si los nombres de los estados cambian entre arranques o con el etiquetado más que lo que se fije en `patrones.json`, se publica la versión de 2 estados.",
+  "Si un contrafactual cae en una zona con dos equilibrios (la prueba de estabilidad del campo medio), su resultado se marca «sujeto a histéresis» y no se publica como cifra para decidir."
+ ],
+ "neutro": "Neutro para la huella y la prueba de neutralidad: todos los términos de choque en 0 (los de G, los coeficientes de choque de la contienda y del precio, el sanitario en la salida del dominio y los de exploración), sin multiplicador de M8 (m = 1), el recaudo local sin respuesta (ζ = ζ_k = 0) y el zoom sin cambio (κ_s = 0 y χ = 0). La estructura estimada de la historia (interceptos, pesos δ, contagio ρ±, vacío β_V) se queda en sus valores, porque no es un choque: sus neutros (ρ± = 0, β_V = 0, sin reemplazo) son para las pruebas de parsimonia, no para la huella. ψ_V y ψ_D no se apagan. En ese modo M4 entrega a M2, M3, M5, M6 y M7 la historia observada de cada año (violencia, coca, desplazamiento, tierra, recaudo local), con las cuñas año a año: no es cero violencia. A M8 no le entrega favorabilidad (M8 apagado) y al zoom no le cambia nada: el enganche 4 de `model.js` queda con la dinámica de seguridad propia de Steven y extorsión 0, así que `node tools/regresion.js` da idéntico. Las probabilidades de control π se siguen calculando como salida descriptiva (atlas).",
+ "artificios": [
+  "EM (Baum-Welch) para una cadena oculta no homogénea de 7 estados conjuntos, con covariables en las transiciones, binomial negativa en las observaciones y previos en las tasas de registro, los pesos y el contagio (máximo a posteriori). Con el rezago espacial por campo medio es un pseudo-EM: se registra la verosimilitud de cada iteración y se avisa si deja de subir. Paso E con avance y retroceso: N × T × S² ≈ 1.100 × 25 × 49 ≈ 1,3 millones de operaciones por fuente. Paso M: logit multinomial ponderado por Newton (IRLS) con unos 60 a 80 coeficientes y unas 200.000 filas, con el orden de las emisiones impuesto. Estimado: segundos por iteración en Node y horas para 20 arranques de 200 a 500 iteraciones; se mide en E0. En la versión departamental (33 unidades), milisegundos por iteración.",
+  "Rezago espacial por campo medio: la cadena acoplada exacta tiene 7^N estados y no se puede calcular. Los vecinos entran con sus probabilidades suavizadas de la iteración anterior. Antes de usarlo se corre la prueba de recuperación con datos sintéticos de parámetros conocidos.",
+  "Estabilidad del campo medio antes de cada contrafactual: se itera desde «todo Estado» y desde «todo armado»; si llegan a equilibrios distintos, la salida se marca «sujeta a histéresis» y se publica el ρ crítico de la corrida. Con los arranques corregidos y W̄ centrado hay dos equilibrios desde ρ⁺ = ρ⁻ = 2 (1,5 con la entrada baja); sin centrar, la entrada baja da dos equilibrios desde 3 y la central lleva la disputa o el dominio armado a 0,94 con 2 (cálculo propio, `recalculo.py`).",
+  "Arranques múltiples y nombres de los estados anclados por el orden de las emisiones (presencia E < D < A; combates máximos en D). Se publica cuánto cambian los mapas entre arranques y con otro etiquetado.",
+  "Incertidumbre con la matriz de información de Louis (1982) y, para las conclusiones finales, 50 réplicas de bootstrap paramétrico.",
+  "Inferencia indirecta para β_c y β_p: se simula el panel de 1988-2005, se corre la regresión de efectos fijos de Dube y Vargas sobre lo simulado y se minimiza la distancia a sus coeficientes (Tabla IV), ponderada por sus errores estándar (Nelder-Mead en dos dimensiones; unas 200 evaluaciones × 20 semillas; minutos). Con β⁺ fijo en 1, la escala con que se calibran es la misma con que se usan.",
+  "Calibración de ψ_V (con ι), ψ_D y φ_q por mínimos cuadrados contra las series nacionales (búsqueda en una dimensión cada uno; segundos).",
+  "Contienda de la coca en forma cerrada, con z dado (M4.22). Prueba de coherencia, no de validación: la respuesta simulada de la cocaína al consumidor a 1 % más de gasto de EE. UU. debe caer en el intervalo de ε_er y ε_in. Con z fijo, el área responde al gasto con elasticidad −(1 − q), de −0,68 a −0,84: si la prueba falla, z pasa a ser la mejor respuesta de los productores de Mejía y Restrepo (2016) al portar su forma exacta.",
+  "Lazo coca–control: con la renta potencial en la favorabilidad, el lazo queda abierto en la estimación y en la simulación. La variante con la renta realizada se estima con el área predicha y publica la ganancia del lazo (radio espectral del jacobiano) en cada corrida.",
+  "Filtro hacia adelante (historia) y propagación (escenarios): N × S² por año, más el paso de las salidas. Una corrida municipal de 1993 a 2040 debería tardar menos de 50 ms (estimado, por medir).",
+  "Binomial negativa (Poisson-gamma) para las fuentes de conteo, la violencia y el desplazamiento, que tienen sobredispersión.",
+  "Pruebas: puntaje de Brier, AUC, validación cruzada espacial en 5 pliegues, umbral binomial de los reservados (con 6 reservados hacen falta los 6).",
+  "Variantes de estructura, todas publicadas: 2 o 5 estados (zonas de Kalyvas), logit anidado frente a plano, sin reemplazo entre armados, contagio por tipo, renta realizada en la favorabilidad, Tullock frente a Hirshleifer en la contienda, cuña aditiva o proporcional.",
+  "Simulación de juguete (scripts `sim_m4.py`, `sim_m4b.py` y `sim_m4c.py` de la especificación, y `recalculo.py` de la corrección, en la carpeta de trabajo): con los arranques corregidos de la cadena de 7 estados (α_ED = −2,76; α_DE = α_DA = −0,48 con α_rep = −3; α_AD = −0,94) la fracción estacionaria en disputa o dominio armado es 0,54, la misma de la cadena de 3 estados con que se hicieron las primeras cuentas (0,27 y 0,64 con los extremos de la entrada); la memoria de la condición inicial cae a 5 % en unos 23 años (|λ₂| = 0,88); +4 % a +9 % de violencia en el municipio cafetero medio piden β_c de 0,035 a 0,125, y +13 % a +27 % en el petrolero piden β_p de 0,11 a 0,42, según la presencia de base (0,54 o 0,19); con la entrada de 0,16 repartida en tres tipos, β_V = ln 2,94 da una razón de entrada de 2,66 por año; para mover ±0,24 log la violencia de la unidad más expuesta el primer año, la favorabilidad neta tiene que moverse de −1,13 a +1,28 logit (de −0,20 a +0,28 en el equilibrio), y por ese canal la violencia no puede subir más de 0,8 log; con θ_L = 3,36, USD 26 millones por productor y n_p ≈ 2,3 la contienda reproduce las dos fotos de Mejía y Restrepo (un chequeo de coherencia, no una prueba: es la misma calibración); duplicar la violencia multiplica el desplazamiento por 1,55."
+ ],
+ "debilidades": [
+  "No hay verdad externa del control: los estados se nombran por su perfil de emisión, y los observables de inferencia y de prueba comparten sesgos de registro (zonas de silencio). Mitigación: fuente dejada fuera, verdad de campo, pesos de los grupos de fuentes y sensibilidad al etiquetado. Alternativa: 2 estados (presencia o no) si los 3 no son estables entre arranques. En 1993-2009 solo hay dos clases de observable para separar la disputa del dominio.",
+  "La versión departamental de E1 es gruesa: un departamento rara vez está dominado entero, y con unos 660 departamento-años solo caben unos 10 coeficientes. Con 2 o 3 estados y sin tipos de armado, son una escala para los pesos por regla de M4.2, los interceptos, β⁻, ρ y un coeficiente por término de choque con cifra (ayuda, renta de la coca y El Niño); café y petróleo son los libres, y lo demás queda en neutro o en exploración. Los patrones 18, 24 y 28 no se pueden probar por departamento: allí el 18 solo se pide en signo.",
+  "El campo medio del rezago espacial puede sesgar el contagio y la persistencia, y con contagio fuerte (ρ ≥ 2) hay dos equilibrios: un choque transitorio puede dejar una zona en el otro régimen. Mitigación: previo de ρ, prueba de estabilidad y marca de histéresis. Alternativa: muestreo de Gibbs por bloques (mucho más caro).",
+  "La atribución del tipo armado tiene sesgo: lo que se registra y llega a fallo depende de lo que se investigó (en el catálogo de alianzas, 33 episodios con fallo involucran paramilitares y 5 guerrillas). La matriz de atribución con error lo absorbe solo en parte.",
+  "Lo que Edwin pidió sobre tecnología, terceros y movimientos sociales sale en buena parte sin cifra: drones, cobertura, técnica minera, pandemia, refugio en Venezuela, migración, el anuncio de 2014, el desarrollo alternativo y, sin los microdatos del CINEP, la protesta contra armados. Los canales cuyos datos empiezan después de 2012 no se pueden estimar sin gastar la bóveda (pregunta 1). Además, varias entradas de los movimientos (protesta contra armados, autonomías, legitimidad) no tienen hoy productor en el contrato: sin él, el canal no corre en escenarios.",
+  "El submódulo de coca está calibrado con dos fotos (1999-2000 y 2005-2006); las versiones CEDE (2009) y JEBO (2016) difieren en los costos por kilo; la forma exacta de la contienda no está en el repositorio (la extracción perdió los símbolos griegos), n_p es derivado y L no tiene respaldo directo. Γ^er no tiene dueño ni serie anual, y la contienda por las rutas no se modela: la interdicción solo entra por la elasticidad reducida ε_in. El precio de la coca en escenarios supone una incautación constante, y z no responde al precio directamente.",
+  "El vacío se identifica casi con un solo episodio (la salida de las AUC en 2003-2006) y con selección: los armados estaban en zonas valiosas. La reentrada del mismo tipo (los sucesores) no es vacío en la cadena (j ≠ k) y no se modela aparte.",
+  "La ayuda de EE. UU. se identifica con 34 municipios con base, y el crecimiento de 92 % anual de la ayuda en Dube y Naidu no se reproduce con la serie oficial (72 %).",
+  "El patrón 26 (predial por tipo) no se puede pasar con M4.26: con el intervalo de ζ_k el dominio contrainsurgente no sube el recaudo. Se reporta como fallo previsto, sin agregar parámetros. El patrón 16 no mueve ningún libre: lo reproduce la cadena, y antes de 1993 es solo una prueba de estructura.",
+  "El desplazamiento se desacopla de los homicidios desde 2009 (la elasticidad cae de 0,63 a 0,31): sin un canal de confinamiento y amenazas, el modelo puede quedarse corto en el rebrote de 2018-2025.",
+  "Roles por revisar en la procedencia (decide el arquitecto): HRDAG queda con un solo rol, patrón de calibración 15 (ψ_V, ι y r̄_doc), y hay que agregarlo a la fila del patrón 15 en la arquitectura; Mejía y Restrepo es solo ancla (la foto de 2000-2006 sale de la validación); la Tabla 49 del CNMH fija el ancho de f_sub (la matriz la marca como calibración); Moreno León (2021) figura como calibración, pero sus coeficientes serían la forma del conteo de protestas en M5 (ancla); Angrist y Kugler fija el ancho de β_M, β_M,c y β_N y la entrada del escalón andino; «Bushes and Bullets» no tiene rol y se propone como patrón reservado nuevo; Idrobo, Mejía y Tribín-Uribe (2014) no está en el catálogo; ε_er y ε_in son peldaño 4 aquí (modelo calibrado, como en T12) y 2 en la matriz.",
+  "Contrato pendiente (lo cierra el coordinador en `src/acople/contrato.js`): dueño de la red de capacidad (se propone M3, como propone M3; M4 la lee y deja de entregarla a M2, que debe leer de M3 la capacidad y la fracción del experimento de la red, f^AG); dueño de Γ^er y Γ^in (propuesta: M3, con la cofinanciación de Mejía y Restrepo, 0,586 y 0,329); productor de la protesta contra armados por unidad (propuesta: M5) y del registro de autonomías étnicas (propuesta: M1); dueño de la legitimidad (M6 o M7) con M4 como lector; M1 debe agregar a M4 como lector del rigor, de los eventos y del calendario local, y una fila para el rendimiento y la conversión de la coca; un solo dueño del reparto de los migrantes (M1 o M7). M7 lista a M4 como lector de la capacidad de los medios, que M4 no usa. Lo que otros motores esperan de M4 y M4 no produce: combatientes por grupo (M8; propuesta: M8 los lee de datos, en banda), extorsión en pesos (M8), violencia contra la prensa (M7; es dato de la FLIP) y desplazamiento por municipio de llegada (M7; propuesta: M7 lo reparte con la matriz de origen y destino observada del RUV). El índice «conflicto» (homicidios / 90) no tiene lector y salió de las salidas.",
+  "Faltan aristas en el diagrama: M5 → M4 (protestas contra armados; mismo año), M2 → M4 (valor agregado; año anterior), M4 → M1 (hectáreas de coca para la certificación; año siguiente), M4 → M7 (desplazamiento y victimización; año siguiente) y M4 → M10 (mapas). La arista M7 → M4 dice «frontera», pero la frontera es exposición fija de M1: M7 da población, escolaridad y migrantes por departamento. CHOQUES-MOTOR.md dice 66 cruces con evidencia y 18 sin ninguna; la matriz tiene 73 entradas al 5-dic y la página lista 11 cruces sin entrada (3 de M4).",
+  "Alternativas que se publican como variantes y no como modelo: 2 o 5 estados (Kalyvas); logit anidado; sin reemplazo; contagio por tipo; Hirshleifer en la contienda; control continuo con un modelo de espacio de estados (filtro de Kalman) en vez de estados discretos; el bosque aleatorio de Bazzi y otros como rival, no como modelo."
+ ],
+ "preguntas_para_edwin": [
+  {
+   "pregunta": "¿Medimos ya con datos colombianos el efecto de la cobertura celular en la violencia, o lo dejamos sin cifra hasta abrir la bóveda?",
+   "ejemplo": "hoy la tecnología no mueve el control con cifra: los drones (61 ataques en 2024 y 333 en 2025) y la cobertura entran como exploración. El panel de MinTIC por centro poblado empieza en 2015, dentro de la bóveda (2013-2024): estimarlo ya obliga a reservar, por ejemplo, 2021-2024 para validar ese canal, y deja 2015-2020 para estimar.",
+   "opciones": [
+    "(a) estimarlo ya con 2015-2020 y validar con 2021-2024",
+    "(b) dejarlo como exploración y estimarlo después de abrir la bóveda, solo para escenarios hacia 2040",
+    "(c) no estimarlo"
+   ],
+   "recomendacion": "(b): la bóveda queda limpia para todo M4; mientras tanto el canal se muestra marcado y sin cifra. Si Edwin necesita el canal antes de E3, (a)."
+  },
+  {
+   "pregunta": "¿El mapa de favorabilidad de los armados se publica por subregión o solo queda en el laboratorio?",
+   "ejemplo": "una subregión con coca, oro y frontera y poca presencia estatal saldría en el percentil 90 de favorabilidad armada. El dato de cada componente es público; el índice armado es una inferencia que puede leerse como «dónde le conviene a un armado» y estigmatizar, como los mapas municipales de la decisión D7.",
+   "opciones": [
+    "(a) publicar por subregión el índice de todos los actores, como el mapa de control",
+    "(b) publicar por subregión los componentes (coca, oro, frontera, presencia del Estado) y dejar el índice armado en el laboratorio",
+    "(c) solo laboratorio"
+   ],
+   "recomendacion": "(b): da lo que Edwin pidió sin publicar un ranking de dónde conviene ser armado."
+  }
+ ],
+ "verificacion_intro": "Tres verificadores independientes revisaron esta especificación el 5-dic-2026: uno de la matemática (con simulaciones de la cadena de 7 estados, del mapeo de los choques, de la biestabilidad y de la red), uno de la evidencia (los 62 parámetros contra el catálogo, T12, F04, F13, F14 y la matriz) y uno de los choques y el acople (los 18 cruces de la matriz y el contrato con M1 a M10). Hallaron 91 problemas, con repeticiones entre ellos: 14 de gravedad alta, 53 de gravedad media y 24 de gravedad baja. Las cifras nuevas se recalcularon con `recalculo.py` en la carpeta de trabajo de la corrección. Donde dice «aplicado en parte» o «trasladado», la fila dice por qué.",
+ "verificacion": [
+  {
+   "hallazgo": "El anuncio de 2014 no tiene efecto: An_t es común y se cancela en Π^arm y en el reparto; la recursión compone la aptitud",
+   "lente": "matemática",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: el anuncio entra en el gasto de los productores (M4.22) como pulso de 1 a 3 años que no se acumula; se documenta que la disposición a sembrar y la aspersión solo reubican la coca."
+  },
+  {
+   "hallazgo": "El flujo migratorio diverge antes del pico",
+   "lente": "matemática",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: M4 ya no calcula el flujo; lee la llegada por municipio de M1, que tiene la subida, y la normaliza a [0, 1]. F_pico y λ_M salen de la tabla."
+  },
+  {
+   "hallazgo": "La Δ aditiva (M4.31) da hectáreas o conteos negativos y π que no suma 1",
+   "lente": "matemática",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: forma proporcional para magnitudes no negativas y aditiva recortada como sensibilidad, con la regla de signo de la arquitectura y el reescalado a q·L; para π, cuña de innovación ν que suma 0, recorte y renormalización."
+  },
+  {
+   "hallazgo": "Factores lineales (1 − β·Rig) y (1 − φ·Mov) pueden volverse negativos; Γ^er,ef no se usaba",
+   "lente": "matemática",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: formas exponenciales, movilización normalizada a [0, 1] y Γ^er,ef dentro de la contienda (M4.21)."
+  },
+  {
+   "hallazgo": "Solo se identifican diferencias: F_E y la escala de β⁺, β⁻ y β_a,c no",
+   "lente": "matemática",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: β⁺ fijo en 1, β⁻ ≥ 0 estimado, δ_k,c = β_k,c − β_E,c con F_E = 0 (M4.5) y ayuda con tres coeficientes relativos al Estado; la favorabilidad del Estado para M8 sale de M4.2."
+  },
+  {
+   "hallazgo": "El vacío llega a 3 con un previo por ventana; etiqueta, rango y L_V inconsistentes",
+   "lente": "matemática",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado con otra forma: vacío con tope 1 sobre la suma de las salidas de los últimos L_V años, y la salida quita masa, así que no se repite. No se usó el promedio de la ventana porque dividiría por L_V el efecto anual y subestimaría la razón medida en la ventana."
+  },
+  {
+   "hallazgo": "Arranques de una cadena de 3 estados puestos en una de 7",
+   "lente": "matemática",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: α_ED = ln[(p/3)/(1 − p)] (−4,04 · −2,76 · −2,25); α_rep = −3 y α_DE = α_DA = −0,48 para que la disputa persista 0,47 contando el reemplazo (−0,67 si 0,47 fuera solo el mismo tipo); la estacionaria de 0,54 se recalculó con la cadena de 7 estados."
+  },
+  {
+   "hallazgo": "Coca, oro, educación, protesta, legitimidad y vecinos entran dos veces en F",
+   "lente": "matemática",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: un solo canal por variable; el choque mueve el componente con su peso δ y salen β_coca, β_o, β_edu, β_R y β_leg como coeficientes aparte; los vecinos solo por ρ."
+  },
+  {
+   "hallazgo": "Las unidades de los coeficientes de choque dependen de β⁺",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado con β⁺ fijo en 1; se declara que hacia el Estado el choque actúa multiplicado por β⁻ y que β_c y β_p se calibran con esa misma escala."
+  },
+  {
+   "hallazgo": "El ancho de ±0,24 log de violencia se usó como si fuera un logit",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: intervalo del coeficiente por inversión numérica en el primer año (como el 1995 de Angrist y Kugler): −1,13 a +1,28 logit en la unidad más expuesta, techo de 0,8 log por ese canal; se repite con los parámetros estimados."
+  },
+  {
+   "hallazgo": "Biestabilidad del campo medio con ρ grande y ρ sin rango",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: previo N⁺(0, 1) para ρ±, ρ crítico por corrida, prueba de estabilidad antes de cada contrafactual y marca de histéresis. Recalculado: con W̄ centrado hay dos equilibrios desde ρ = 2 (1,5 con la entrada baja)."
+  },
+  {
+   "hallazgo": "W̄ sin centrar; el neutro apaga estructura; 0/0 en M4.19",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: W̄ centrado en su media de 1993-2012; el modo neutro apaga los choques y deja la estructura estimada; v̄ es constante de la corrida base y el desplazamiento vale 0 si v̄ = 0."
+  },
+  {
+   "hallazgo": "La salida de un armado (X) no quita masa de π",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado con una variante: paso previo π^pre (M4.11 y M4.14) que retira la masa que sale y deja la unidad sin armado (E); el vacío sube después la entrada de rivales sobre esa masa. No se repartió de una vez entre el Estado y la disputa de los rivales, como sugiere el hallazgo, porque esa entrada es la que mide el vacío y se contaría dos veces."
+  },
+  {
+   "hallazgo": "Red de capacidad: Ω sin definir, margen de estabilidad corto, unidades",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Trasladado al dueño: la red la calcula M3 (M3.18) y M4 la lee (M4.16); Ω de AGJR con su radio, φ·ρ(Ω) ≤ 0,9 y las unidades quedan como condiciones para quien la tenga."
+  },
+  {
+   "hallazgo": "La contienda no tiene número de productores; con Γ = 0, q = 1",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: n_p ≈ 2,3 (2,29 y 2,32 en las dos fotos, recalculado), tope q_max = 0,6 y piso del gasto; la forma se verifica en Mejía y Restrepo (2016) antes de usarla."
+  },
+  {
+   "hallazgo": "S^and fraccional como exponente, sin forma temporal, al inicio de la ventana; Π̄ sin definir",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado en parte: escalón permanente desde 1994 con s_and derivado de la contienda (0,056 · 0,13 · 0,45), dentro de z̄ en la historia; Π̄^apt definido. No se impuso +50 % al área: es producción de hoja, y el área del INCSR sube 12,6 % de 1993 a 1994."
+  },
+  {
+   "hallazgo": "g_y cuenta dos veces el salto; Δ_y en fracción; deriva sin tope",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: g_y = 0,039 en 2014-2022 (8 intervalos; el 0,034 del hallazgo divide por 9) y Δ_y = ln(8,5/6,4) = 0,284; la ley y su techo hacia adelante son de M1, de 0 a 0,066."
+  },
+  {
+   "hallazgo": "ln A_t falla con ayuda cero y depende de la unidad",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: ln(1 + A/Ā) − ln 2, con Ā la media de 1993-2012; base en [0, 1]."
+  },
+  {
+   "hallazgo": "Observación: independencia de las fuentes, Poisson, atribución sin símbolo, ln 0, r no identificada, e sin definir, Defensoría desde 2017",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: matriz de atribución A_f, binomial negativa, exponentes ω_g por grupo de fuentes, piso de μ, tasa de referencia = 1, e definido y la Defensoría fuera de la inferencia."
+  },
+  {
+   "hallazgo": "m_k son partes nacionales usadas como intensidades y suman 0,96",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: intensidades ι_k calibradas al reparto de HRDAG con la ocupación media; arranque con las partes repartidas (suman 1); m queda solo para M8."
+  },
+  {
+   "hallazgo": "La estandarización z es ambigua y falla sin datos en la ventana",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: media y desviación agrupadas de 1993-2012 con piso; los componentes sin ventana no se estandarizan; enlace explícito de la coca municipal; recorte a ±4 en escenarios."
+  },
+  {
+   "hallazgo": "Tierra abandonada por debajo de su contraste, sin salida y con un predio por declarante implícito",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: f_sub de 1,57 a 13,1 (sin evidencia), restitución observada que resta y la hipótesis declarada."
+  },
+  {
+   "hallazgo": "Seguridad del zoom: cociente sin cota y relación con la dinámica de Steven",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: ancla aditiva y acotada S_r0 con κ_s (exploración), K_r0 = 1,3 − S_r0 como en `src/model.js`; M4 solo cambia el ancla y en neutro el zoom no cambia."
+  },
+  {
+   "hallazgo": "ψ_V con dos objetivos distintos y con la cifra de 1985-2018",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: ψ_V solo con la serie anual de HRDAG de 1985-2012; los picos de homicidios prueban la cuña del fondo."
+  },
+  {
+   "hallazgo": "El lazo renta de la coca ↔ control se estima abierto y se simula cerrado",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: la favorabilidad usa la renta potencial (aptitud × rendimiento × conversión × precio, que no depende del control); la realizada es salida; la variante con lazo se estima con el área predicha y publica su ganancia."
+  },
+  {
+   "hallazgo": "Aspersión y Γ^er sin conexión; Δ ln Γ con cero; b y θ_R sin ecuación",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado en parte: en un contrafactual la aspersión mueve Γ^er por su costo (2.400 USD/ha) y se usa ln(Γ + ε); b entra en el precio (M4.24) y θ_R sale. No se escribió Γ^er = c_asp·Asp + c_man·Erad en nivel: el costo de la erradicación manual no tiene fuente y las anclas se calibraron con el gasto total del Plan Colombia."
+  },
+  {
+   "hallazgo": "El término sanitario no es parte de G y β_des está mal asignado; rezago de semanas",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: el sanitario actúa solo en la salida del dominio y en el precio (excepción declarada en M4.4); β_des en la favorabilidad del Estado; rigor como promedio anual con prueba de desfase."
+  },
+  {
+   "hallazgo": "Drones: conteo nacional, lineal y sin exposición local",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: adopción de M1 entre 0 y 1 por la presencia armada del año anterior; sigue como exploración."
+  },
+  {
+   "hallazgo": "El EM no incluye los previos ni garantiza monotonía",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: Q suma ln p(Θ); se declara pseudo-EM con campo medio y se registra la verosimilitud; orden de las emisiones impuesto."
+  },
+  {
+   "hallazgo": "ln m en dos etapas, sobre momios y con m = 0 posible",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: una sola etapa (la salida del dominio, como M8.20), m entre 0,1 y 10, declarado sobre los momios."
+  },
+  {
+   "hallazgo": "W̄^arm + W̄^E = 1; contagio sin tipo; islas",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: un solo regresor, variante por tipo y valor del departamento para las islas."
+  },
+  {
+   "hallazgo": "División por cero en M4.23 y sin tope por unidad",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: H = 0 con aviso si el denominador es casi 0, y tope en el área apta."
+  },
+  {
+   "hallazgo": "Símbolos con dos significados y π^arm sin definir",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: ι (intensidad), π⋆ (suavizada), Dsp, Vac, Π^apt, π^arm = 1 − π(E), Δ contra la corrida base, con glosario."
+  },
+  {
+   "hallazgo": "ζ: la caída es 9,8 %, no 10,3 %",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado, con el supuesto de traslado declarado."
+  },
+  {
+   "hallazgo": "Escalas de F̃ y F mezcladas",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: F̃ reestandarizada en desviaciones estándar; la neta en logit."
+  },
+  {
+   "hallazgo": "α_rep sin previo ni neutro",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: previo N(−3, 1), neutro «sin reemplazo» y variante publicada."
+  },
+  {
+   "hallazgo": "g_y y Δ_y cuentan dos veces el salto de la hoja",
+   "lente": "evidencia",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado (ver la fila de matemática); se citan los dos ids (el 4,7 de 2014 es de `unodc-simci-coca-2020-2021`) y se agrega la conversión de hoja a cocaína."
+  },
+  {
+   "hallazgo": "Mejía y Restrepo es ancla y también criterio de validación",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: la foto de 2000-2006 pasa a anclaje; el chequeo de la erradicación implícita se rotula como coherencia, no como prueba."
+  },
+  {
+   "hallazgo": "El conteo de criterios del patrón 18 contradice la regla 1",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: el patrón cuenta como uno; se agregan criterios independientes antes de sellar, y si no llegan a tres por libre, β_p pasa a rango de sensibilidad. Conteo hecho también para ψ_V, ψ_D y φ_q."
+  },
+  {
+   "hallazgo": "HRDAG con dos roles (calibración y contable)",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado (opción A): HRDAG es patrón de calibración 15 para ψ_V, ι y r̄_doc, recalculado con 1985-2012; falta agregarlo a la fila del patrón 15 en la arquitectura."
+  },
+  {
+   "hallazgo": "m_k es fracción nacional usada como multiplicador por unidad; suma 0,96",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado (ver la fila de matemática)."
+  },
+  {
+   "hallazgo": "r̄_doc es la fracción de HRDAG, no la del CNMH",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: r̄_doc de la integración de HRDAG con el rango ampliado (0,512 a 0,597) y r̄_CNMH nuevo, de 0,2 a 0,3, marcado sin evidencia."
+  },
+  {
+   "hallazgo": "ε_er y ε_in son por 1 % de ayuda de EE. UU. y de la versión CEDE",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado en parte: M4.24 se escribe con el gasto de EE. UU., como la fuente; con la cofinanciación fija del estudio, 1 % más de ayuda es 1 % más de gasto total, así que no se pierde el factor 2 que dice el hallazgo. Versión CEDE marcada, rango ±1 DE y alto con la razón de costos de JEBO."
+  },
+  {
+   "hallazgo": "κ_ol solo vale con cien mil barriles y cien km",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: unidades escritas en κ_ol, β_p y la exposición; el petróleo deja un solo criterio."
+  },
+  {
+   "hallazgo": "±0,24 en log de violencia usado como logit; 0,24 frente a 0,40",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: inversión numérica (ver matemática); bajo y alto de β_N en el JSON; el 0,40 es solo rural (daría +2,29 logit)."
+  },
+  {
+   "hallazgo": "φ con una Ω de 6 vecinos no da la razón 3,7 de AGJR",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Trasladado al dueño (M3), con la cita de la Tabla 3 del NBER w19813 (p. 41) hasta cotejar el AER."
+  },
+  {
+   "hallazgo": "ε_D excluye la ruptura de 2009-2012 y está en el peldaño 1",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: bajo de 0,31 (por reemplazar con 2009-2012), peldaño 4 y la tabla dyjp-uwwh citada como fuera del catálogo."
+  },
+  {
+   "hallazgo": "κ_ab: id que no trae las cifras, sin intervalo, contraste perdido",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado en parte: se citan asax-zfyb y e29y-pi4y (fuera del catálogo), rol estimado y su dispersión anual; el subregistro va en f_sub. No se movió la Tabla 49 a validación: ahora fija el ancho de f_sub (un estudio, un rol)."
+  },
+  {
+   "hallazgo": "ψ_D no se identifica con la fecha del pico; id equivocado",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: nivel del pico ±10 % que se agrega al patrón 20, un solo corte y la tabla nacional e29y-pi4y."
+  },
+  {
+   "hallazgo": "Patrón 28: el efecto es de una fuerza excluida, no de cualquier oposición nueva",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado en parte: exposición por función (sin alcaldías previas y nunca en la coalición de gobierno nacional), construida sin el estudio; tabla por extraer. No se limitó al tipo contrainsurgente: el peso se estima por tipo con signo libre, porque limitarlo con el estudio haría que un patrón reservado fije la estructura."
+  },
+  {
+   "hallazgo": "β_et cambia de signo por grupo y puede contar dos veces con la protesta",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: cuatro coeficientes por grupo y momento con signo libre; efecto directo dada la protesta."
+  },
+  {
+   "hallazgo": "MOE y Defensoría no cubren la ventana de estimación",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: periodo real por observable, Defensoría solo para propagar y validar, y se publica cómo se separa la disputa del dominio con dos clases de observable."
+  },
+  {
+   "hallazgo": "Criterios de borradores (Dube y Vargas, Dube y Naidu, Prem y otros)",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: marca «borrador»; panel de 1988-2005 con la Tabla IV o de 1994-2005 con la II, sin mezclar; la columna de muertes solo si es significativa en la versión de revista."
+  },
+  {
+   "hallazgo": "κ_asp deja fuera la versión de trabajo; central sin respaldo",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: 0,02 · 0,026 · 0,065; el central no es valor del estudio; identificación local a la frontera."
+  },
+  {
+   "hallazgo": "q depende de L sin respaldo; vintages distintas; 0,52 de 2024",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: q derivado según L, 2024 marcado como extrapolación, vintage de cada serie declarada (las fotos son de UNODC 2009; n_p se recalcula con la serie revisada de φ_q), L en el peldaño 5."
+  },
+  {
+   "hallazgo": "β_cob: la regla 5.1 pide intervalo, no solo exploración",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado como explicación: sin la magnitud de Pierskalla y Hollenbach no hay ancho; queda en exploración y pasa a intervalo con rango duplicado (peldaño 3) al extraerla."
+  },
+  {
+   "hallazgo": "β_leg en 0 si M6 no da serie",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: exploración, no cero."
+  },
+  {
+   "hallazgo": "A^oro mezcla EVOA con otra fuente y empieza en 2018",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado."
+  },
+  {
+   "hallazgo": "La parálisis del mercado de la coca se da como hecho",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: «sin verificar»; la cifra de área no se usa como evidencia."
+  },
+  {
+   "hallazgo": "θ_R, b y L_V sin ecuación; rangos ±1 DE sin declarar",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: b en el precio, θ_R fuera, L_V en la suma y «±1 DE entre 238 comprobaciones» escrito."
+  },
+  {
+   "hallazgo": "S^and = 0,5 entra como exponente",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado (ver la fila de matemática)."
+  },
+  {
+   "hallazgo": "ζ: 9,8 %, otra época; el patrón 26 no se puede pasar",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: cifra, época y fallo previsto del patrón 26 declarados."
+  },
+  {
+   "hallazgo": "F_pico es la migración neta total del WDI",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado como nota: el flujo ya no está en M4; lo corrige M1, su dueño."
+  },
+  {
+   "hallazgo": "«4 de 4» junta exenciones y ayuda exenta por ley",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado, con el IC de 0,40 a 1,00."
+  },
+  {
+   "hallazgo": "Idrobo no está en el catálogo; Dion y Russler sin id",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: Idrobo marcado fuera del catálogo; id de Dion y Russler en M4.23."
+  },
+  {
+   "hallazgo": "β_R con el mismo signo para los tres armados",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: peso de la protesta por tipo con signo libre; se cita Moreno León (2017)."
+  },
+  {
+   "hallazgo": "El previo de β_V es descriptivo (peldaño 4); la razón 4,7 es de sucesores",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: peldaño 4. La 4,7 ya no estaba en el previo; por la misma razón se quitó la de 2,1 (también de sucesores: reentrada del mismo tipo, que el vacío excluye). Previo nuevo: 0,59 · 1,08 · 1,57."
+  },
+  {
+   "hallazgo": "Arranques y exposiciones que tocan la bóveda",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: marcados y por recalcular con datos hasta 2012; exENSO con 1981-2012."
+  },
+  {
+   "hallazgo": "El precio de la coca tiene dos dueños y ninguna ecuación; b y θ_R huérfanos",
+   "lente": "choques y acople",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: M4.24 da el precio en escenarios (b y la parte de la finca, s_f) y M1 lo transmite en la historia; se escribe por qué z no depende del precio directamente."
+  },
+  {
+   "hallazgo": "Γ^er y Γ^in no los entrega M3 ni nadie",
+   "lente": "choques y acople",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado en lo que toca a M4: sin dueño (propuesta: M3), dato de dos fotos; φ_q depende de la serie anual y vuelve al neutro sin ella; en un contrafactual la aspersión mueve el gasto por su costo."
+  },
+  {
+   "hallazgo": "El salto de la hoja se cuenta dos veces y M4 reescribe la ley de M1",
+   "lente": "choques y acople",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: y_t y c_t son entradas de M1, dueño de la ley; los valores corregidos van como entrada que M1 debe adoptar."
+  },
+  {
+   "hallazgo": "La red de capacidad tiene dos dueños y se aplica dos veces",
+   "lente": "choques y acople",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: M4 deja de calcularla y la lee de M3 (M4.16), como propone M3; M2 debe leer de M3 la capacidad y f^AG."
+  },
+  {
+   "hallazgo": "Las entradas de ideas y movimientos no tienen productor",
+   "lente": "choques y acople",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado en lo que toca a M4: declaradas sin productor, con propuestas (protesta en M5; autonomías en M1); los resultados electorales locales los lee M4 como dato, porque M5 dice que son de M4, y en escenarios los fija M10."
+  },
+  {
+   "hallazgo": "Legitimidad, autonomías, Mov^coc e inc sin dueño, sin definir o sin regla de paso",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: M4 como lector de la legitimidad (M6 o M7), autonomías por grupo y momento, Mov^coc en [0, 1], Γ^er,ef conectada y disposición a sembrar = exp(−B^nm) por región."
+  },
+  {
+   "hallazgo": "G^mig duplica la ley de M1 y hay tres fuentes del reparto",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: M4 lee el reparto de M1 y pide un solo dueño del reparto (M1 o M7)."
+  },
+  {
+   "hallazgo": "Cruces de la matriz sin término ni marca",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado en parte: tabla de cruces sin término; exploración (β_dev, β_inu, β_seq, θ_oro, β_bon), intervalo (β_M,c), restitución como dato y los demás fuera de M4 con su motor. No se agregó la ecuación de solicitudes de restitución: sus cifras son patrones de validación en la matriz."
+  },
+  {
+   "hallazgo": "G^san sin definir; rebote ausente; G^nat_E sin término",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: sanitario en la salida del dominio y en el precio, que se recupera cuando baja el rigor (sin un rebote por encima del nivel previo, que no tiene evidencia: la parálisis misma está sin verificar); β_des en la favorabilidad del Estado; G^ter separa lo que es de F de lo que es de otras ecuaciones."
+  },
+  {
+   "hallazgo": "Doble entrada del mismo mecanismo en F",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado (ver la fila de matemática)."
+  },
+  {
+   "hallazgo": "β^A con cuatro coeficientes y β⁺ con la escala de β_a,c",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado (ver la fila de matemática)."
+  },
+  {
+   "hallazgo": "β_N y β_M no ejecutables: sin bajo y alto, sin conversión, descripción distinta; falta la coca de migratorio × ilegal",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: bajo y alto en el JSON, conversión por inversión, una sola descripción (mortalidad ante un choque de oferta) e intervalo de la coca (β_M,c)."
+  },
+  {
+   "hallazgo": "ln m en la entrada, cuando M8.20 lo define en la pérdida del control",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: m pasa a la salida del dominio (M4.8), con el paso de subregión a unidad."
+  },
+  {
+   "hallazgo": "Entradas que su productor no declara (rigor, eventos, X, anuncio, ap, Elec, valor agregado, recaudo)",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: tabla de entradas reescrita con el productor real y lo que cada uno debe agregar; apertura = 1 − K; censo electoral; reparto del valor agregado; recaudo base."
+  },
+  {
+   "hallazgo": "Salidas que no calzan con sus lectores",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: tabla reescrita (M7 agregado; M6 solo la población bajo dominio; índice «conflicto» fuera; capacidad a M3; votos por departamento y como fracción; dominio por grupo para M3; renta en USD para M2); lo que M4 no produce queda declarado."
+  },
+  {
+   "hallazgo": "Eventos que no pueden validar",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: campo «calibra o ancla» aparte; fuera los de 2026, el escudo antidrones, el oro como validación del área, la captura en Venezuela y la restitución."
+  },
+  {
+   "hallazgo": "Falta la conversión de hoja a cocaína; unidades del rendimiento y del precio",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: c_t en M4.20 y M4.25, y unidades declaradas."
+  },
+  {
+   "hallazgo": "Drones: la letalidad no tiene dónde entrar; sin exposición local",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: λ_d en M4.17 (exploración) y exposición local en G^tec."
+  },
+  {
+   "hallazgo": "Rezagos de la matriz que no están en las ecuaciones",
+   "lente": "choques y acople",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado en parte: escalón andino, pulso del anuncio y actor en β_ven. No se alinea el rezago de la ayuda: M4 usa el mismo año (matriz `terceros.territorio`) y M3 el anterior (`terceros.estado`, un año presupuestal); son canales distintos con rezagos distintos."
+  },
+  {
+   "hallazgo": "Neutros incompletos y ψ con neutro 0",
+   "lente": "choques y acople",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: neutro en g_y y Δ_y, lista completa del modo neutro y ψ_V, ψ_D sin neutro."
+  },
+  {
+   "hallazgo": "L_V fuera de la suma; 9,8 %; ε_er frente a la contienda",
+   "lente": "choques y acople",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: L_V en la suma, 9,8 % y prueba de coherencia de la contienda en los artificios."
+  },
+  {
+   "hallazgo": "Clase por término, efecto directo o total de la ayuda, términos en E1",
+   "lente": "choques y acople",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: clase por término en cada familia, efecto directo dado p^Est con el patrón 24 sobre el total, y términos de E1 en las debilidades."
+  },
+  {
+   "hallazgo": "Cuentas y referencias desactualizadas; aristas que faltan",
+   "lente": "choques y acople",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: cuenta explícita de 34 términos, peldaño de ε para el arquitecto, conteos de CHOQUES con fecha y las cinco aristas que faltan."
+  }
+ ],
+ "integracion": {
+  "fecha": "2026-12-05",
+  "quien": "integración de los motores (contrato, roles y conteo)",
+  "cambios": [
+   "Unidades de los precios como las da M1.",
+   "Rendimiento de la hoja: ya está en M1; la conversión a cocaína queda en M4.",
+   "Migración por municipio: total de M7 por departamento repartido con el enclave de M1.",
+   "M1 ya declara el rigor y los eventos a M4.",
+   "La presencia de M3 ya llega en 0-1; las transferencias ya las entrega M3.",
+   "El freno de la coca sale de la disposición a incumplir de M6; el índice de cumplimiento local no tiene productor.",
+   "La legitimidad es de M6.",
+   "El multiplicador de M8 llega en log de momios y resta en la pérdida del dominio (M4.8).",
+   "M4.16: la presencia de M3 entra por sus dos partes (sin dividir otra vez por 100) y la red de AGJR queda asignada a M4, por restaurar.",
+   "M10 lee los homicidios."
+  ],
+  "detalle": "docs/ECUACIONES-MOTORES.md y datos/ecuaciones_motores.json"
+ }
+}

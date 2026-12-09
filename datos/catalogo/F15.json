@@ -1,0 +1,1456 @@
+[
+ {
+  "parametros": [
+   {
+    "nombre": "conjuntos de datos publicados",
+    "valor": 8470,
+    "unidad": "conjuntos",
+    "contexto": "consulta al catálogo el 5-dic-2026, solo tipo dataset",
+    "donde": "resultSetSize del catálogo"
+   },
+   {
+    "nombre": "conjuntos en la categoría Función pública",
+    "valor": 3047,
+    "unidad": "conjuntos",
+    "contexto": "mayor categoría; muchos son de alcaldías pequeñas",
+    "donde": "facets del dominio"
+   },
+   {
+    "nombre": "conjuntos en la categoría Educación",
+    "valor": 1392,
+    "unidad": "conjuntos",
+    "contexto": "incluye MEN e ICFES",
+    "donde": "facets del dominio"
+   },
+   {
+    "nombre": "conjuntos en la categoría Salud y Protección Social",
+    "valor": 1349,
+    "unidad": "conjuntos",
+    "contexto": "casi todo es de entes territoriales; lo nacional es escaso",
+    "donde": "facets del dominio"
+   },
+   {
+    "nombre": "conjuntos en la categoría Seguridad y Defensa",
+    "valor": 245,
+    "unidad": "conjuntos",
+    "contexto": "incluye la serie municipal de MinDefensa desde 2003",
+    "donde": "facets del dominio"
+   },
+   {
+    "nombre": "conjuntos en la categoría Resultados Electorales",
+    "valor": 10,
+    "unidad": "conjuntos",
+    "contexto": "solo Registraduría 2018 y algunas alcaldías; no hay serie histórica nacional",
+    "donde": "facets del dominio"
+   }
+  ],
+  "licencia": "Por conjunto, campo license del metadato. Los más de 40 que revisé son CC BY-SA 4.0 (MinDefensa, MEN, ICFES, DNP, Superfinanciera, DANE, UARIV, CNMH, ADRES) salvo Emergencias UNGRD V2 (CC BY 4.0)",
+  "url_datos": "https://api.us.socrata.com/api/catalog/v1?domains=www.datos.gov.co&search_context=www.datos.gov.co&only=datasets&q=homicidios&limit=5",
+  "id": "f15-datos-gov-co-socrata-api",
+  "nombre": "datos.gov.co: portal de datos abiertos del Estado (Socrata), catálogo y API SODA",
+  "tipo": "api",
+  "productor": "Gobierno de Colombia, plataforma datos.gov.co (Socrata); cada conjunto lo publica su entidad",
+  "url": "https://www.datos.gov.co/",
+  "acceso": "abierto",
+  "formato": "api",
+  "cobertura": {
+   "desde": 1944,
+   "hasta": 2026,
+   "huecos": "Varía por conjunto: SIEVCAC del CNMH desde 1944, MinDefensa desde 2003, MEN desde 2010, Superfinanciera desde 2021. Casi todo lo útil es posterior a 2000"
+  },
+  "unidad": "variable por conjunto: municipio-día (MinDefensa), evento georreferenciado (CNMH), persona (ICFES), municipio-año (MEN)",
+  "variables": [
+   "Catálogo: id, nombre, categoría, entidad, fecha de actualización, columnas",
+   "SODA: $select, $where, $group, $order, $limit, $offset sobre /resource/<id>.json y .csv",
+   "Descarga completa: /api/views/<id>/rows.csv?accessType=DOWNLOAD",
+   "Metadatos de un conjunto: /api/views/<id>.json (licencia, columnas, descripción)"
+  ],
+  "modulos": [
+   "estado",
+   "territorio",
+   "ilegal",
+   "sociedad",
+   "economia",
+   "politica",
+   "fiscal"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion",
+   "estructura"
+  ],
+  "calidad": "alta",
+  "notas": "Es la puerta de entrada a casi todo lo de MinDefensa, UARIV, CNMH (SIEVCAC), MEN, ICFES, DNP, Superfinanciera y UNGRD. Las pruebas se hicieron sin token de aplicación. Los códigos de municipio vienen como texto de 5 dígitos con cero a la izquierda (por ejemplo 08433); en SODA los números pueden llegar como texto y hay que convertirlos. rowsUpdatedAt es la fecha del último cargue, no la del último dato. El catálogo mezcla entidades nacionales con alcaldías: filtrar por attribution antes de usar un conjunto. Verificado por verif-F15: las cinco categorías citadas en los parámetros coinciden con el endpoint de facets (3.047, 1.392, 1.349, 245 y 10). Trampas al usar curl: en bash hay que escapar o poner entre comillas simples el signo de dólar de $select, $where y $limit (sin eso llega «?=1000» y responde 400); rows.csv trae las fechas como DD/MM/AAAA, mientras el JSON las trae ISO (2026-10-31T00:00:00.000).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET al catálogo api.us.socrata.com (200 application/json; HEAD da 405) con resultSetSize 8.470; endpoint de facets del dominio con las cinco categorías de los parámetros; /api/views/<id>.json y /resource/<id>.json con count(*) y min/max en 18 conjuntos, todos 200; rows.csv de m98b-cdys (200); licencia CC_40_BY_SA en los 18.",
+   "fecha": "2026-12"
+  },
+  "cita": "Gobierno de Colombia. datos.gov.co, catálogo de datos abiertos y API SODA. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [
+   {
+    "nombre": "estudios en el catálogo",
+    "valor": 582,
+    "unidad": "estudios",
+    "contexto": "la búsqueda sin filtro devolvió found=582 y total=582",
+    "donde": "respuesta JSON de api/catalog/search"
+   }
+  ],
+  "licencia": null,
+  "url_datos": "https://microdatos.dane.gov.co/index.php/api/catalog/search?format=json&ps=700",
+  "id": "f15-dane-anda-nada-api",
+  "nombre": "DANE, Archivo Nacional de Datos (ANDA): catálogo central de microdatos con API de metadatos",
+  "tipo": "api",
+  "productor": "DANE (Departamento Administrativo Nacional de Estadística)",
+  "url": "https://microdatos.dane.gov.co/",
+  "acceso": "abierto",
+  "formato": "api",
+  "cobertura": {
+   "desde": 1970,
+   "hasta": 2026,
+   "huecos": "Cada estudio trae su propio período. Lo más antiguo con microdatos son EXPO e IMPO 1970-1990 y el censo de 1993. Los censos de 1973 y 1985 figuran en el catálogo pero con acceso data_na (solo metadatos y estructura de variables, sin microdatos). Varios estudios dicen Data Access Not Available (RESOP 440, secuestro y extorsión 432, conductas de policía 430, Armada 496 y FAC 497): solo traen metodología"
+  },
+  "unidad": "variable por estudio: persona, hogar, empresa, transacción aduanera, sede educativa",
+  "variables": [
+   "Búsqueda: /index.php/api/catalog/search?sk=<texto>&format=json&ps=<n>",
+   "Ficha: /index.php/api/catalog/<idno> (por ejemplo DANE-DIMPE-EXPO-1970-1990)",
+   "Archivos: /index.php/api/catalog/<idno>/data_files",
+   "Descarga: /index.php/catalog/<id>/download/<id_archivo>"
+  ],
+  "modulos": [
+   "economia",
+   "sociedad",
+   "territorio",
+   "externo",
+   "estado"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion",
+   "estructura"
+  ],
+  "calidad": "alta",
+  "notas": "Las descargas se probaron con HEAD sin cookie ni registro y respondieron 200 con Content-Length. Los zip pueden ser enormes (el censo de 2005 básico pesa 2,6 GB; IMPO 2008 pesa 404 MB). El id numérico del catálogo no sirve en api/catalog/<id>: hay que usar el idno. EXPO 1970-1990 trae cada año en .txt, .csv y .dta. No leí la sección de derechos de autor de cada estudio, por eso la licencia queda en null. Verificado por verif-F15: la búsqueda con ps=700 devuelve found=582 y total=582; 461 estudios tienen acceso direct y 121 data_na (campo form_model de la búsqueda y data_access_type de la ficha). Hay microdatos directos de los censos de 1993, 2005 y 2018 (estudios 113, 421 y 643); los de 1973 (117) y 1985 (115) son data_na.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a api/catalog/search?format=json&ps=700 (200 JSON; HEAD da 405; 582 estudios); fichas por idno de 12 estudios con su data_access_type; api/catalog/556 responde IDNO-NOT-FOUND (confirma que hay que usar el idno); descargué EXPO_1970_1990.zip (12.958.252 bytes) y recalculé cinco años.",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE. Archivo Nacional de Datos (ANDA), Catálogo Central de Microdatos. https://microdatos.dane.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [
+   {
+    "nombre": "TRM, primera observación",
+    "valor": 693.32,
+    "unidad": "COP por USD",
+    "contexto": "27-nov-1991",
+    "donde": "idSerie=1, data[0]"
+   },
+   {
+    "nombre": "TRM, último valor servido",
+    "valor": 3523.12,
+    "unidad": "COP por USD",
+    "contexto": "7-dic-2026, publicada por anticipado: la ficha de la serie dice fechaUltimoCargue 4-dic-2026",
+    "donde": "idSerie=1, campo valor"
+   },
+   {
+    "nombre": "tasa de política monetaria, primera observación",
+    "valor": 27.0,
+    "unidad": "% efectivo anual",
+    "contexto": "13-feb-1998",
+    "donde": "idSerie=59, data[0]"
+   },
+   {
+    "nombre": "tasa de política monetaria, último valor servido",
+    "valor": 12.25,
+    "unidad": "% efectivo anual",
+    "contexto": "6-dic-2026 (fechaFinal de la serie; cargada el 4-dic-2026)",
+    "donde": "idSerie=59, último elemento de data"
+   },
+   {
+    "nombre": "IBR overnight nominal, primera observación",
+    "valor": 8.95,
+    "unidad": "% nominal base 360",
+    "contexto": "2-ene-2008",
+    "donde": "idSerie=241, data[0]"
+   }
+  ],
+  "licencia": null,
+  "url_datos": "https://suameca.banrep.gov.co/estadisticas-economicas-back/rest/estadisticaEconomicaRestService/consultaInformacionSerie?idSerie=1",
+  "id": "f15-banrep-suameca-api-rest",
+  "nombre": "Banco de la República, SUAMECA: API REST de series estadísticas y dataflows SDMX",
+  "tipo": "api",
+  "productor": "Banco de la República",
+  "url": "https://suameca.banrep.gov.co/estadisticas-economicas/",
+  "acceso": "abierto",
+  "formato": "json",
+  "cobertura": {
+   "desde": 1991,
+   "hasta": 2026,
+   "huecos": "Cada serie tiene su inicio: TRM desde el 27-nov-1991, tasa de política desde el 13-feb-1998, IBR desde el 2-ene-2008. Las series históricas largas (PIB 1905-) están en otra página: ver F01 banrep-series-historicas-pib-greco"
+  },
+  "unidad": "nacional-diario (TRM, TPM, IBR) y mensual (IPP); cada serie trae su periodicidad",
+  "variables": [
+   "consultaInformacionSerie?idSerie=<id>: metadatos, ficha técnica y vector data [[ms, valor], ...]",
+   "consultaInformacionBasicaSerie?idSerie=<id>: metadatos sin datos",
+   "consultaMetadataSerie?idSerie=<id>: notas y series hijas",
+   "SDMX: https://totoro.banrep.gov.co/sdmx/rest/dataflow lista 11 dataflows: DF_COLCAP, DF_DTF, DF_DTF_TRIM_ANT, DF_HEALTH, DF_IBR, DF_MON_AGG, DF_TES, DF_TIB, DF_TPM, DF_TRM, DF_UVR"
+  ],
+  "modulos": [
+   "economia",
+   "fiscal",
+   "externo"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion"
+  ],
+  "calidad": "alta",
+  "notas": "Series verificadas: 1 (TRM), 59 (tasa de política), 241 (IBR overnight), 3 (IPP, base dic-2014=100), 25 (COP/CAD). El idSerie 100001, que la interfaz usa para la inflación anual, devuelve una lista vacía; la inflación se publica con otro identificador que no ubiqué. La dirección que sirve es la de estadisticas-economicas-back/rest/...; la de estadisticas-economicas/rest/... devuelve la página HTML. Las marcas de tiempo vienen en milisegundos UTC a las 05:00 (medianoche de Bogotá). El endpoint SDMX /data respondió 500 y 'Unauthorized Request Blocked' a mis pruebas: solo la lista de dataflows abrió. Hay una entrada hermana más general en F02 (f02-suameca-banrep-portal-series-economicas).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a consultaInformacionSerie de los idSerie 1, 59 y 241 (200 application/json; 12.795, 10.523 y 4.615 observaciones) y recálculo de la primera y la última observación (693,32 el 27-nov-1991; 27,0 el 13-feb-1998; 8,95 el 2-ene-2008; 3.523,12; 12,25; 11,426); consultaInformacionBasicaSerie de 1, 3, 25, 59 y 241; idSerie=100001 devuelve [] y la ruta sin «-back» devuelve HTML; SDMX /dataflow lista los 11 dataflows y /data/DF_TRM da 500.",
+   "fecha": "2026-12"
+  },
+  "cita": "Banco de la República. SUAMECA, Servicios web API. https://suameca.banrep.gov.co/estadisticas-economicas/webService. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [
+   {
+    "nombre": "indicadores con avance del cuatrienio de 100 % o más",
+    "valor": 57.1,
+    "unidad": "% de 3.381 indicadores",
+    "contexto": "PND 2014-2018; mediana 100; 12,1 % quedó por debajo de 50 %",
+    "donde": "porcentajeavancecuatrenio, cálculo propio sobre el JSON descargado"
+   },
+   {
+    "nombre": "indicadores con avance del cuatrienio de 100 % o más",
+    "valor": 55.5,
+    "unidad": "% de 155 indicadores",
+    "contexto": "PND 2018-2022; solo 155 de 4.882 filas traen el campo, no es representativo",
+    "donde": "porcentajeavancecuatrenio, cálculo propio"
+   }
+  ],
+  "licencia": "CC BY-SA 4.0 (campo license de datos.gov.co)",
+  "url_datos": "https://www.datos.gov.co/resource/dwc2-8ut7.json?$limit=30000",
+  "id": "f15-dnp-planes-desarrollo-nacionales-2002-2022-indicadores",
+  "nombre": "DNP, Mapa Inversiones: indicadores y avance de los cinco Planes Nacionales de Desarrollo 2002-2022",
+  "tipo": "panel",
+  "productor": "Departamento Nacional de Planeación (DNP), vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/dwc2-8ut7",
+  "acceso": "abierto",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2002,
+   "hasta": 2022,
+   "huecos": "Cinco planes: Hacia un Estado Comunitario (2002-2006), Desarrollo para todos (2006-2010), Prosperidad para Todos (2010-2014), Todos por un nuevo país (2014-2018) y Pacto por Colombia (2018-2022). Nada de los planes anteriores a 2002"
+  },
+  "unidad": "indicador-plan (22.740 filas); nivel nacional",
+  "variables": [
+   "nombreplandesarrollo",
+   "tipoindicador (Producto, Resultado, Gestión, Impacto, Proceso o Desconocido)",
+   "nivelplandesarrollo y descripcionnivelplandesarrollo (línea, programa)",
+   "nombreindicador",
+   "unidadmedida",
+   "valormeta",
+   "avance",
+   "porcentajeavance",
+   "avancecuatrenio",
+   "porcentajeavancecuatrenio"
+  ],
+  "modulos": [
+   "estado",
+   "parametros",
+   "fiscal"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "estructura"
+  ],
+  "calidad": "media",
+  "notas": "Es lo más cercano a un registro oficial de metas contra avance de los planes, y sirve para calibrar qué tan bien se cumple lo prometido. Pero está autorreportado por las entidades y las metas las fijan ellas mismas: un cumplimiento alto no prueba efecto. Solo el plan 2014-2018 trae el porcentaje del cuatrienio de forma completa (3.381 de 3.396 filas); los planes 2002-2006, 2006-2010 y 2010-2014 no tienen ese campo (0 filas) y solo traen porcentajeavance, cuya definición exacta no verifiqué. En el plan 2002-2006 el tipo de indicador es Desconocido en 2.734 de 4.956 filas. El nombre del plan 2002-2006 viene mal escrito en la fuente como 2022-2006. Las metas están en la serie hermana uds4-jdij (22.740 filas, los mismos cinco planes). Verificado por verif-F15: en la fuente el último plan se llama «Pacto Por Colombia, Pacto por la Equidad (2019-2022)»; 3.536 filas traen porcentajeavancecuatrenio (3.381 del plan 2014-2018 y 155 del 2018-2022); 2.742 filas son tipo Desconocido en total (2.734 del plan 2002-2006 y 8 del último).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): descargué /resource/dwc2-8ut7.json?$limit=30000 (10,5 MB, 22.740 filas, cinco planes) y recalculé: plan 2014-2018 con 3.381 valores, 57,1 % en 100 o más, 12,1 % bajo 50, mediana 100; plan 2018-2022 con 155 valores y 55,5 %; count(*) de uds4-jdij = 22.740; licencia CC_40_BY_SA.",
+   "fecha": "2026-12"
+  },
+  "cita": "DNP. Mapa Inversiones: planes de desarrollo con los avances de los indicadores de seguimiento (dwc2-8ut7) y con sus metas (uds4-jdij). datos.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [
+   {
+    "nombre": "mediana del avance sobre la meta del cuatrienio",
+    "valor": 40.0,
+    "unidad": "% de la meta",
+    "contexto": "468 de 494 indicadores con dato, al último corte de cada uno: 30-jun-2025 en 159, 31-dic-2024 en 132, 30-sep-2025 en 48, 30-nov-2025 en 41 y el resto en cortes anteriores o de octubre de 2025",
+    "donde": "porcentajeavancecuatrien, cálculo propio sobre el JSON"
+   },
+   {
+    "nombre": "indicadores con avance de 100 % o más",
+    "valor": 13.7,
+    "unidad": "% de 468",
+    "contexto": "el 53,6 % va por debajo de 50 %",
+    "donde": "porcentajeavancecuatrien, cálculo propio"
+   }
+  ],
+  "licencia": "CC BY-SA 4.0 (campo license de datos.gov.co)",
+  "url_datos": "https://www.datos.gov.co/resource/erzn-xnx6.json?$limit=1000",
+  "id": "f15-dnp-sinergia-seguimiento-pnd-2022-2026",
+  "nombre": "DNP, SINERGIA: seguimiento a los indicadores del Plan Nacional de Desarrollo 2022-2026",
+  "tipo": "panel",
+  "productor": "Departamento Nacional de Planeación (DNP), Sinergia, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/erzn-xnx6",
+  "acceso": "abierto",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2023,
+   "hasta": 2025,
+   "huecos": "Cortes al 31-dic-2023 (365 indicadores con dato) y 31-dic-2024 (401). En 2025 los cortes se reparten: 30-jun-2025 (164 indicadores), 30-sep-2025 (48), 30-nov-2025 (41), 31-oct-2025 (17) y 31-mar-2025 (7); 282 indicadores traen avance2025. El conjunto se actualizó el 29-dic-2025. El plan termina en 2026"
+  },
+  "unidad": "indicador sectorial o étnico (494 filas); nivel nacional",
+  "variables": [
+   "transformación y catalizador del plan",
+   "sector y entidadresponsable",
+   "indicador, tipoindicador, unidadmedida, formulacalculo, fuentesinformacion",
+   "lineabase y fechalineabase",
+   "meta2023 a meta2026 y metacuatrienio",
+   "avance2023 a avance2025 y porcentajeavancecuatrien"
+  ],
+  "modulos": [
+   "estado",
+   "parametros"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "calidad": "media",
+  "notas": "Es el único corte abierto de un plan en ejecución con metas anuales por indicador. 396 de 494 son de producto y 97 de resultado; 225 son sectoriales y 268 étnicos. Es autorreportado por las entidades. La portada de SINERGIA (sinergiapp.dnp.gov.co) pide inicio de sesión, por eso la fuente útil es el conjunto de datos.gov.co.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): descargué /resource/erzn-xnx6.json?$limit=1000 (494 filas, 1 MB) y recalculé: 468 con porcentajeavancecuatrien, mediana 40,0, media 44,6, 13,7 % en 100 o más y 53,6 % bajo 50; distribución de los cortes por año; GET a sinergiapp.dnp.gov.co (200).",
+   "fecha": "2026-12"
+  },
+  "cita": "DNP. Seguimiento al Plan Nacional de Desarrollo (erzn-xnx6). datos.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": null,
+  "id": "f15-chip-contaduria-portal",
+  "nombre": "CHIP de la Contaduría General de la Nación: consolidador de información fiscal y contable de las entidades públicas",
+  "tipo": "portal",
+  "productor": "Contaduría General de la Nación",
+  "url": "https://www.chip.gov.co/schip_rt/index.jsf",
+  "acceso": "abierto",
+  "formato": "html",
+  "cobertura": {
+   "desde": null,
+   "hasta": 2026,
+   "huecos": "Sin API. Las consultas son interactivas (Bodega de Datos, Consulta Estados Financieros, Informe al Ciudadano) y reportar exige usuario de entidad"
+  },
+  "unidad": "entidad pública-año o trimestre (FUT, CUIPO, contabilidad)",
+  "variables": [
+   "FUT: ingresos, gastos e inversión de entes territoriales",
+   "CUIPO: programación y ejecución de ingresos y gastos",
+   "estados financieros por entidad",
+   "listado de entidades registradas"
+  ],
+  "modulos": [
+   "fiscal",
+   "estado",
+   "territorio"
+  ],
+  "usos": [
+   "estructura",
+   "calibracion"
+  ],
+  "calidad": "media",
+  "notas": "No encontré una forma de bajar el CHIP por programa. El mismo contenido llega por tres vías abiertas: los conjuntos OVCF-CUIPO de la Contraloría en datos.gov.co (d9mu-h6ar, 22ah-ddsj, 4f7r-epif, 9axr-9gnb), el listado de entidades registradas en el CHIP (5c7g-ptic) y los archivos FUT del DNP (ver F02 y F03). La URL contaduria.gov.co solo abrió con --ssl-no-revoke.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "verif-F15 (5-dic-2026): GET a chip.gov.co/schip_rt/index.jsf (200 text/html, 54 KB) con menú Consultas (Datos de Entidad, Consulta Estados Financieros, Bodega de Datos); contaduria.gov.co responde 200 con --ssl-no-revoke y 000 sin esa bandera. Sin datos descargados.",
+   "fecha": "2026-12"
+  },
+  "cita": "Contaduría General de la Nación. CHIP, Consolidador de Hacienda e Información Pública. https://www.chip.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": null,
+  "id": "f15-igac-geoportal-datos-abiertos",
+  "nombre": "IGAC, Geoportal: datos abiertos de cartografía y geografía, catastro y mapas históricos",
+  "tipo": "portal",
+  "productor": "Instituto Geográfico Agustín Codazzi (IGAC)",
+  "url": "https://geoportal.igac.gov.co/contenido/datos-abiertos-cartografia-y-geografia",
+  "acceso": "abierto",
+  "formato": "shp",
+  "cobertura": {
+   "desde": null,
+   "hasta": 2026,
+   "huecos": "No lo verifiqué por producto: la página lista servicios en Colombia en Mapas y mapas históricos y temáticos, y algunos enlaces apuntan a un gateway de pruebas con una clave dentro de la URL, que no reproduzco"
+  },
+  "unidad": "capa geográfica (límites, planchas, vuelos, imágenes); predio para catastro",
+  "variables": [
+   "cartografía básica y planchas",
+   "índice de líneas de vuelo de aerofotografías blanco y negro",
+   "imágenes PlanetScope adquiridas por el IGAC",
+   "consulta catastral",
+   "mapas históricos nacionales y temáticos"
+  ],
+  "modulos": [
+   "territorio",
+   "tierra",
+   "estado"
+  ],
+  "usos": [
+   "estructura",
+   "entrada"
+  ],
+  "calidad": "media",
+  "notas": "Sirve como mapa base municipal y para ubicar capas. El catastro por municipio (áreas y predios) no lo hallé como serie en datos.gov.co: el único conjunto del IGAC que encontré fue Gestores Catastrales (bhcx-bx97). Para tierra rural ver F06 (UPRA, IGAC fragmentación). No existe en lo que revisé una tabla oficial abierta de creación y cambios de códigos de municipio entre 1970 y 2025: DIVIPOLA (F04, dane-divipola-municipios) solo trae el corte de dic-2024 con 1.122 filas.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "verif-F15 (5-dic-2026): GET a geoportal.igac.gov.co/contenido/datos-abiertos-cartografia-y-geografia (200 text/html, 40 KB); la página trae el menú Datos Abiertos, Consulta Catastral y capas; no descargué capas.",
+   "fecha": "2026-12"
+  },
+  "cita": "IGAC. Geoportal, Datos Abiertos Cartografía y Geografía. https://geoportal.igac.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": null,
+  "id": "f15-sispro-minsalud-portal",
+  "nombre": "SISPRO (MinSalud): bodega de datos, cubos de consulta y observatorios de salud",
+  "tipo": "portal",
+  "productor": "Ministerio de Salud y Protección Social",
+  "url": "https://www.sispro.gov.co/Pages/Home.aspx",
+  "acceso": "abierto",
+  "formato": "html",
+  "cobertura": {
+   "desde": null,
+   "hasta": 2026,
+   "huecos": "Consultas interactivas sin API: Construya su consulta de afiliaciones y de vacunación, consultas predefinidas, observatorios de cáncer, migración y salud, salud mental, talento humano, violencias de género, envejecimiento. Los cubos de RIPS, RUAF y PILA no los abrí"
+  },
+  "unidad": "municipio-año o departamento-año según el cubo",
+  "variables": [
+   "afiliaciones (BDUA)",
+   "vacunación",
+   "observatorios temáticos",
+   "catálogos de información y de datos"
+  ],
+  "modulos": [
+   "sociedad",
+   "estado",
+   "territorio"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "estructura"
+  ],
+  "calidad": "media",
+  "notas": "Los cubos son consulta en pantalla con exportación al correo; no hay API que yo haya hallado. Para estadísticas vitales hay vías abiertas más cómodas: DANE EEVV por ANDA (F04) y los conjuntos del INS (F20). Una instantánea de la BDUA contributiva por municipio está en datos.gov.co (ver f15-adres-bdua-contributivo-municipio-instantanea).",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "verif-F15 (5-dic-2026): GET a sispro.gov.co/Pages/Home.aspx (200 text/html, 153 KB) con el menú Centrales de Información, Catálogo de datos y Servicios digitales; sin datos descargados.",
+   "fecha": "2026-12"
+  },
+  "cita": "Ministerio de Salud y Protección Social. SISPRO, Sistema Integrado de Información de la Protección Social. https://www.sispro.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": "CC BY-SA 4.0 (campo license de datos.gov.co)",
+  "url_datos": "https://www.datos.gov.co/resource/tq4m-hmg2.json?$limit=1000",
+  "id": "f15-adres-bdua-contributivo-municipio-instantanea",
+  "nombre": "ADRES: población activa afiliada al régimen contributivo (BDUA), agregada por municipio, sexo y grupo de edad",
+  "tipo": "panel",
+  "productor": "ADRES (Administradora de los Recursos del Sistema General de Seguridad Social en Salud), vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/tq4m-hmg2",
+  "acceso": "abierto",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2026,
+   "hasta": 2026,
+   "huecos": "Es una instantánea (640.875 filas) sin columna de fecha; la fecha de cargue es noviembre de 2026"
+  },
+  "unidad": "municipio × EPS × sexo × grupo de edad × zona",
+  "variables": [
+   "ent_nombre",
+   "tps_rgm_nombre",
+   "dpr_nombre",
+   "mnc_nombre",
+   "zns_nombre",
+   "tps_gnr_nombre",
+   "tps_grp_etr_id",
+   "cantidad"
+  ],
+  "modulos": [
+   "sociedad",
+   "estado",
+   "economia"
+  ],
+  "usos": [
+   "calibracion"
+  ],
+  "calidad": "media",
+  "notas": "La afiliación contributiva por municipio es una aproximación de empleo formal y de cobertura. Sin serie de tiempo, solo sirve de corte transversal. La búsqueda en el catálogo no mostró el equivalente subsidiado con la misma desagregación. Verificado por verif-F15: el municipio (mnc_nombre) y el departamento (dpr_nombre) llegan como nombre, no como código DANE: hay que cruzarlos con DIVIPOLA (gdxc-w37w, 1.122 filas) normalizando mayúsculas y tildes. Última carga: 28-nov-2026 (rowsUpdatedAt).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a /resource/tq4m-hmg2.json con $limit=2 y count(*) = 640.875; lectura de las 14 columnas de /api/views/tq4m-hmg2.json y de dos filas; licencia CC_40_BY_SA.",
+   "fecha": "2026-12"
+  },
+  "cita": "ADRES. Población BDUA del régimen contributivo (tq4m-hmg2). datos.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": "CC BY-SA 4.0 (campo license de datos.gov.co)",
+  "url_datos": "https://www.datos.gov.co/resource/kgxf-xxbe.json?$limit=1000",
+  "id": "f15-icfes-saber-11-2010-2022",
+  "nombre": "ICFES: resultados únicos de Saber 11 (puntajes por estudiante, colegio y municipio, con estrato y educación de los padres)",
+  "tipo": "microdatos",
+  "productor": "ICFES, vía datos.gov.co",
+  "url": "https://www.icfes.gov.co/investigaciones/data-icfes/",
+  "acceso": "abierto",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2022,
+   "huecos": "Períodos 20101 a 20224. La página del ICFES anuncia bases nuevas posteriores a 2022 que no abrí. Sin Saber 11 anterior a 2010 en datos abiertos"
+  },
+  "unidad": "individuo (7.109.704 filas), con código DANE de colegio y de municipio",
+  "variables": [
+   "periodo",
+   "cole_cod_mcpio_ubicacion",
+   "cole_naturaleza",
+   "cole_area_ubicacion",
+   "estu_genero",
+   "fami_estratovivienda",
+   "fami_educacionmadre",
+   "fami_educacionpadre",
+   "fami_tieneinternet",
+   "fami_tienecomputador",
+   "punt_global",
+   "punt_matematicas",
+   "punt_lectura_critica"
+  ],
+  "modulos": [
+   "sociedad",
+   "territorio",
+   "estado",
+   "opinion"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "calidad": "alta",
+  "notas": "Sirve como medida de capital humano por municipio y de brechas urbano-rural y público-privado, y trae internet y computador en el hogar, que dan la difusión de lo digital por municipio desde 2010. No es representativo de todos los jóvenes: solo quien presenta el examen. Las columnas llegan como texto. Para series largas usar la cobertura de matrícula del MEN (f15-men-estadisticas-educacion-municipio-2011-2024).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a /resource/kgxf-xxbe.json (200): count(*) = 7.109.704, periodo de 20101 a 20224, las 13 variables citadas existen en las 51 columnas; GET a la página data-icfes (200).",
+   "fecha": "2026-12"
+  },
+  "cita": "ICFES. Resultados únicos Saber 11 (kgxf-xxbe). datos.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": "CC BY-SA 4.0 (campo license de datos.gov.co)",
+  "url_datos": "https://www.datos.gov.co/resource/u37r-hjmu.json?$limit=1000",
+  "id": "f15-icfes-saber-pro-2018-2022",
+  "nombre": "ICFES: resultados únicos de Saber Pro (educación superior)",
+  "tipo": "microdatos",
+  "productor": "ICFES, vía datos.gov.co",
+  "url": "https://www.icfes.gov.co/investigaciones/data-icfes/",
+  "acceso": "abierto",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2018,
+   "hasta": 2022,
+   "huecos": "Períodos 20183 a 20226; hay un conjunto hermano de Saber TyT (iwgf-bkfk)"
+  },
+  "unidad": "individuo (1.217.482 filas)",
+  "variables": [
+   "periodo",
+   "estu_cod_reside_mcpio",
+   "puntajes por competencia",
+   "programa y institución"
+  ],
+  "modulos": [
+   "sociedad",
+   "economia"
+  ],
+  "usos": [
+   "calibracion"
+  ],
+  "calidad": "media",
+  "notas": "Cubre solo cinco años y a quien llega a la educación superior; de uso secundario frente a Saber 11.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a /resource/u37r-hjmu.json (200): count(*) = 1.217.482, periodo de 20183 a 20226; existe estu_cod_reside_mcpio entre las 57 columnas.",
+   "fecha": "2026-12"
+  },
+  "cita": "ICFES. Resultados únicos Saber Pro (u37r-hjmu). datos.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": "CC BY-SA 4.0 (campo license de datos.gov.co)",
+  "url_datos": "https://www.datos.gov.co/resource/nudc-7mev.json?$limit=2000",
+  "id": "f15-men-estadisticas-educacion-municipio-2011-2024",
+  "nombre": "MEN: estadísticas de educación preescolar, básica y media por municipio (cobertura, deserción, aprobación, repitencia)",
+  "tipo": "panel",
+  "productor": "Ministerio de Educación Nacional, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/nudc-7mev",
+  "acceso": "abierto",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2011,
+   "hasta": 2024,
+   "huecos": "15.707 filas, unos 1.120 municipios por año (14 años). Hay conjuntos hermanos por departamento (ji8i-4anb) y por entidad territorial certificada (sras-4t5p). La cobertura de 2018 y 2019 se recalculó con proyecciones del censo 2018"
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "poblaci_n_5_16",
+   "tasa_matriculaci_n_5_16",
+   "cobertura_neta y cobertura_bruta (total y por nivel)",
+   "deserci_n (total y por nivel)",
+   "aprobaci_n",
+   "reprobaci_n",
+   "repitencia",
+   "sedes_conectadas_a_internet",
+   "tama_o_promedio_de_grupo"
+  ],
+  "modulos": [
+   "sociedad",
+   "territorio",
+   "estado",
+   "opinion"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion"
+  ],
+  "calidad": "alta",
+  "notas": "La serie municipal de educación más fácil de usar; trae además el número de sedes conectadas a internet. Según la descripción del conjunto, son cifras 'sin atípicos' (depuración del MEN). Antes de 2011 la matrícula municipal está en C-600 del DANE (f15-dane-educacion-formal-c600-2004-2025). Verificado por verif-F15: el año está en la columna a_o y el municipio en c_digo_municipio (texto de 5 dígitos con cero a la izquierda); los indicadores vienen ya en porcentaje (cobertura_neta 108,5 y deserci_n 3,69 en Medellín 2011) y la cobertura neta puede pasar de 100 por el denominador de las proyecciones de población.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a /resource/nudc-7mev.json: count(*) = 15.707; conteo por año (1.121 a 1.123 municipios en cada uno de los 14 años de 2011 a 2024); 41 columnas leídas de /api/views/nudc-7mev.json; muestra de Medellín 2011-2013.",
+   "fecha": "2026-12"
+  },
+  "cita": "Ministerio de Educación Nacional. Estadísticas en educación en preescolar, básica y media por municipio (nudc-7mev). datos.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [
+   {
+    "nombre": "matrícula total de educación preescolar, básica y media",
+    "valor": 11122874,
+    "unidad": "estudiantes",
+    "contexto": "2010; baja a 10.159.214 en 2019, 9.966.211 en 2022 y 9.311.478 en 2025",
+    "donde": "suma de total_matricula por anno_inf, consulta SODA con $group"
+   }
+  ],
+  "licencia": "CC BY-SA 4.0 (campo license de datos.gov.co)",
+  "url_datos": "https://www.datos.gov.co/resource/ngw5-c5nw.json?$limit=1000",
+  "id": "f15-men-matricula-educacion-basica-2010-2025",
+  "nombre": "MEN: matrícula en educación preescolar, básica y media, por sede, grado, edad, género y grupo étnico",
+  "tipo": "microdatos",
+  "productor": "Ministerio de Educación Nacional, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/ngw5-c5nw",
+  "acceso": "abierto",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2025,
+   "huecos": "No hay datos de 2018 (la agregación por año salta de 2017 a 2019). 37.993.250 filas, demasiado para el navegador: hay que agregar con $select y $group antes de bajar"
+  },
+  "unidad": "sede educativa × grado × edad × género × grupo étnico × año",
+  "variables": [
+   "anno_inf",
+   "cod_dane_municipio",
+   "sector (oficial o no oficial)",
+   "zona",
+   "grado",
+   "edad",
+   "genero",
+   "grupo_etnico_2",
+   "total_matricula"
+  ],
+  "modulos": [
+   "sociedad",
+   "territorio",
+   "estado"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion"
+  ],
+  "calidad": "alta",
+  "notas": "Permite pirámides de matrícula por edad y municipio y la presencia de la educación pública en zonas rurales. Agregar siempre en el servidor (SODA con $select=anno_inf,sum(total_matricula)&$group=anno_inf devolvió 15 años en una sola respuesta). La matrícula total baja 16,3 % entre 2010 y 2025; puede reflejar la caída de la natalidad, pero no lo verifiqué (también cambia la cobertura de los programas de adultos).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a /resource/ngw5-c5nw.json: count(*) = 37.993.250; $group por anno_inf devuelve 15 años (2010-2017 y 2019-2025, sin 2018) con 11.122.874 (2010), 10.159.214 (2019), 9.966.211 (2022) y 9.311.478 (2025); la caída de 16,3 % se recalculó; 35 columnas leídas.",
+   "fecha": "2026-12"
+  },
+  "cita": "Ministerio de Educación Nacional. Matrícula en educación en preescolar, básica y media (ngw5-c5nw). datos.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": null,
+  "id": "f15-snies-educacion-superior-portal",
+  "nombre": "SNIES (MEN): Sistema Nacional de Información de la Educación Superior",
+  "tipo": "portal",
+  "productor": "Ministerio de Educación Nacional",
+  "url": "https://snies.mineducacion.gov.co/portal/",
+  "acceso": "abierto",
+  "formato": "xlsx",
+  "cobertura": {
+   "desde": null,
+   "hasta": 2026,
+   "huecos": "No bajé ningún archivo. En datos.gov.co solo hallé el directorio de instituciones (n5yy-8nav, 361 filas) y reportes sueltos de universidades. En ANDA hay un estudio SNIES 2011 (catálogo 308)"
+  },
+  "unidad": "programa o institución-año",
+  "variables": [
+   "matriculados",
+   "admitidos",
+   "graduados",
+   "docentes",
+   "programas e instituciones"
+  ],
+  "modulos": [
+   "sociedad",
+   "economia"
+  ],
+  "usos": [
+   "calibracion"
+  ],
+  "calidad": "media",
+  "notas": "Pendiente: localizar las series de matrícula y graduados por departamento. La portada abre, pero las bases estadísticas están en secciones que no recorrí.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "verif-F15 (5-dic-2026): GET a snies.mineducacion.gov.co/portal/ (200 text/html, 69 KB) con las secciones Estadísticas (Bases consolidadas, Datos abiertos); ANDA tiene el estudio 308 (SNIES) y datos.gov.co el conjunto n5yy-8nav con 361 filas; no descargué series.",
+   "fecha": "2026-12"
+  },
+  "cita": "Ministerio de Educación Nacional. SNIES. https://snies.mineducacion.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/379/get-microdata",
+  "id": "f15-dane-educacion-formal-c600-2004-2025",
+  "nombre": "DANE: Investigación de Educación Formal (C-600), matrícula y sedes por municipio 2004-2025",
+  "tipo": "microdatos",
+  "productor": "DANE",
+  "url": "https://microdatos.dane.gov.co/index.php/catalog/379",
+  "acceso": "abierto",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 2004,
+   "hasta": 2025,
+   "huecos": "Catálogos 379 a 384, 500, 502 y 503 son 2004-2016; 786, 615, 669, 722, 752, 801, 834 y 906 son 2017-2025. No hay estudios anteriores a 2004 en el catálogo"
+  },
+  "unidad": "sede o institución-año; tablas de alumnos por nivel, jornada, sexo y edad",
+  "variables": [
+   "Directorio de sedes e instituciones",
+   "alumnos matriculados por nivel y jornada",
+   "alumnos desplazados del conflicto armado por sexo, nivel y jornada (2017)",
+   "alumnos por rango de edad"
+  ],
+  "modulos": [
+   "sociedad",
+   "territorio",
+   "estado"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion"
+  ],
+  "calidad": "alta",
+  "notas": "Es la serie previa a la del MEN en datos.gov.co y trae una tabla de matriculados desplazados por el conflicto, un indicador de efecto del conflicto sobre la escuela. Se baja por tablas y año, de 0,8 a 10 MB cada una en las que probé.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a catalog/379 y 379/get-microdata (200); lista de archivos del 379 (Directorio de sedes.zip, 3.663.556 bytes) y del 786 (Alumnos matriculados (desplazados del conflicto armado)…zip, 852.210 bytes; 38 tablas); títulos y años de los estudios 379-384, 500, 502, 503, 786, 615, 669, 722, 752, 801, 834 y 906 leídos en la búsqueda de ANDA.",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE. Investigación de Educación Formal 2004 (catálogo 379) a Educación Formal 2024 (catálogo 906). ANDA. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [
+   {
+    "nombre": "exportaciones FOB de la muestra EXPO 1970",
+    "valor": 735.7,
+    "unidad": "millones de USD",
+    "contexto": "el WDI da 727; 5.474 filas",
+    "donde": "suma de FOBDOL en 1970.csv"
+   },
+   {
+    "nombre": "exportaciones FOB de la muestra EXPO 1975",
+    "valor": 1465.2,
+    "unidad": "millones de USD",
+    "contexto": "el WDI da 1.465; 14.250 filas",
+    "donde": "suma de FOBDOL en 1975.csv"
+   },
+   {
+    "nombre": "exportaciones FOB de la muestra EXPO 1980",
+    "valor": 3945.0,
+    "unidad": "millones de USD",
+    "contexto": "el WDI da 3.924; 16.221 filas",
+    "donde": "suma de FOBDOL en 1980.csv"
+   },
+   {
+    "nombre": "exportaciones FOB de la muestra EXPO 1985",
+    "valor": 3551.9,
+    "unidad": "millones de USD",
+    "contexto": "el WDI da 3.552; 10.967 filas (recalculado por verif-F15)",
+    "donde": "suma de FOBDOL en 1985.csv"
+   },
+   {
+    "nombre": "exportaciones FOB de la muestra EXPO 1990",
+    "valor": 6765.0,
+    "unidad": "millones de USD",
+    "contexto": "el WDI da 6.721; 24.444 filas",
+    "donde": "suma de FOBDOL en 1990.csv"
+   },
+   {
+    "nombre": "participación de DEPTOR igual a 0 en el valor exportado",
+    "valor": 60.0,
+    "unidad": "% del valor FOB",
+    "contexto": "1980; en 1977 es 61,3 %, en 1978 65,1 %, en 1979 60,8 %, en 1985 50,2 % y en 1990 21,8 %; en 1970-1976 es 0 %; en 1970 el departamento 63 (Quindío) tiene 35,3 % y Antioquia (5) 26,7 %",
+    "donde": "cálculo propio sobre los csv"
+   }
+  ],
+  "licencia": null,
+  "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/556/download/9615",
+  "id": "f15-dane-expo-1970-2026",
+  "nombre": "DANE: estadísticas de exportaciones (EXPO), registros por posición arancelaria, destino y departamento de origen, 1970-2026",
+  "tipo": "microdatos",
+  "productor": "DANE (DIMPE), con datos de la DIAN",
+  "url": "https://microdatos.dane.gov.co/index.php/catalog/556",
+  "acceso": "abierto",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 1970,
+   "hasta": 2026,
+   "huecos": "Cinco estudios: 556 (1970-1990, 13 MB), 555 (1991-2004), 554 (2005-2010), 472 (2011-2024) y 859 (2025-2026). Los años 2005 a 2026 que probé pesan de 27 a 61 MB en zip"
+  },
+  "unidad": "transacción agregada por posición arancelaria × aduana × país de destino × departamento de origen × vía de transporte, por año",
+  "variables": [
+   "POSARA (posición arancelaria)",
+   "ADU (aduana)",
+   "PAISDES (país destino)",
+   "DEPTOR (departamento de origen)",
+   "VIATRANS",
+   "CANUN",
+   "UMEDIDA",
+   "PBK",
+   "PNK",
+   "FOBPES",
+   "FOBDOL"
+  ],
+  "modulos": [
+   "externo",
+   "economia",
+   "territorio",
+   "ilegal"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion",
+   "estructura"
+  ],
+  "calidad": "alta",
+  "notas": "Reconcilia con el total nacional del Banco Mundial (WDI TX.VAL.MRCH.CD.WT) con una diferencia de 0,0 % a 1,2 % en los cinco años probados (1970 1,2 %, 1975 0,0 %, 1980 0,5 %, 1985 0,0 %, 1990 0,7 %), así que sirve para validar el sector externo desde 1970 y para ver la composición por producto (café, petróleo, flores, esmeraldas, banano). El departamento de origen no es fiable desde 1977: el código 0 concentra de 60 % a 65 % del valor en 1977-1980 (61,3 %, 65,1 %, 60,8 % y 60,0 %), cerca de 50 % en 1981-1985, 59,7 % en 1986 y baja a 21,8 % en 1990; en 1970-1976 no aparece. No lo vi definido en el diccionario. En 1970 el código 63 (Quindío) tiene 35,3 % del valor: lo más probable es que sea el lugar de despacho del café y no donde se produjo, pero es una hipótesis que no verifiqué. Las exportaciones ilegales no aparecen. No leí la licencia del estudio.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): descargué EXPO_1970_1990.zip (12.958.252 bytes, 21 zip internos) y recalculé la suma de FOBDOL de 1970, 1975, 1980, 1985 y 1990 (735,7; 1.465,2; 3.945,0; 3.551,9; 6.765,0 millones, con 5.474, 14.250, 16.221, 10.967 y 24.444 filas), todas iguales a lo del catálogo; la serie del WDI por la API del Banco Mundial (727; 1.465; 3.924; 3.552; 6.721) y la participación de DEPTOR=0 de los 21 años; HEAD/Range a los zip de 2025 (52,8 MB) y 2026 (61,0 MB).",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE. Estadísticas de Exportaciones EXPO 1970-1990 (idno DANE-DIMPE-EXPO-1970-1990), 1991-2004, 2005-2010, 2011-2024 y 2025-2026. ANDA, catálogos 556, 555, 554, 472 y 859. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/558/download/9637",
+  "id": "f15-dane-impo-1970-2026",
+  "nombre": "DANE: estadísticas de importaciones (IMPO), registros por posición arancelaria y país de origen, 1970-2026",
+  "tipo": "microdatos",
+  "productor": "DANE (DIMPE), con datos de la DIAN",
+  "url": "https://microdatos.dane.gov.co/index.php/catalog/558",
+  "acceso": "abierto",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 1970,
+   "hasta": 2026,
+   "huecos": "Estudios 558 (1970-1990, 250 MB), 557 (1991-2007), 184 (2008-2011, 360 a 435 MB por año), 473 (2012-2024, hasta 650 MB por año) y 856 (2025-2026). Supera el tope de muestra de 50 MB: solo verifiqué cabeceras HTTP"
+  },
+  "unidad": "registro de importación agregado por posición arancelaria, aduana y país de origen, por año",
+  "variables": [
+   "MES",
+   "POSARA (posición arancelaria)",
+   "ADU (aduana)",
+   "PAISORI (país de origen)",
+   "PAISCOMP (país de compra)",
+   "DEPTODES (departamento de destino)",
+   "BANDERA",
+   "VIATRANS",
+   "CANUN",
+   "UMEDIDA",
+   "PBK",
+   "PNK",
+   "CIFPES",
+   "CIFDOL",
+   "FOBDOL",
+   "DERECHOS (aranceles pagados, pesos)",
+   "DERECHO1 (otros gravámenes)",
+   "VFLESEG (fletes y seguros)"
+  ],
+  "modulos": [
+   "externo",
+   "economia",
+   "ilegal",
+   "fiscal"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion"
+  ],
+  "calidad": "alta",
+  "notas": "Es la pareja de EXPO. Las 18 variables de IMPO 1970-1988 (lista leída en el diccionario del estudio 558) incluyen el mes, los aranceles pagados por posición (DERECHOS) y el departamento de destino: con ellas se puede calcular el arancel efectivo por producto antes de la apertura de 1990 y armar la balanza por producto con EXPO. El archivo de 1989-1990 tiene otra estructura que no leí. El tamaño obliga a procesar por trozos (el zip de 1970-1990 pesa 250.305.976 bytes). No leí la licencia. Verificado por verif-F15 con la API de ANDA: el estudio 558 trae dos archivos, F1 (IMPO 1970-1988, 18 variables) y F2 (IMPO 1989-1990, 20 variables con otros nombres: PACO, PAOR, PAPR, DPT, VIA, BAND, MODAL, KBRUTO, KNETO, CANU, CODUN, FOBDO, FLET, SEG, CIFDO, CIFPE e IMP1 [impuesto a las ventas]; no trae DERECHOS). Para el arancel efectivo solo sirve 1970-1988.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET con Range a /catalog/558/download/9637 (206; Content-Range 250.305.976 bytes; «IMPO 1970 - 1990.zip»), 557/9618 (18.770.121), 184/8868 (404.463.355) y 473/10346 (596.264.196); api/catalog/DANE-DIMPE-IMPO-1970-1990/data_files y /variables (las 18 variables de F1 coinciden con el catálogo). Sin descarga por tamaño.",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE. Estadísticas de Importaciones IMPO 1970-1990 (idno DANE-DIMPE-IMPO-1970-1990), 1991-2007, 2008-2011, 2012-2024 y 2025-2026. ANDA, catálogos 558, 557, 184, 473 y 856. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/113/download/23976",
+  "id": "f15-dane-censo-1993-microdatos",
+  "nombre": "DANE: XVI Censo Nacional de Población y V de Vivienda, 1993 (microdatos por departamento)",
+  "tipo": "microdatos",
+  "productor": "DANE",
+  "url": "https://microdatos.dane.gov.co/index.php/catalog/113",
+  "acceso": "abierto",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 1993,
+   "hasta": 1993,
+   "huecos": "Un solo corte. 33 archivos, uno por unidad territorial de 1993 (departamentos, intendencias, comisarías y Bogotá), C93F123W_<código>_<nombre>.ZIP, de 1,1 MB (Guainía) a 324 MB (Bogotá). Los censos de 1973 y 1985 están en ANDA solo como metadatos (acceso data_na); sus microdatos, si existen, vienen de IPUMS (F01 y F11)"
+  },
+  "unidad": "persona, hogar y vivienda; municipio",
+  "variables": [
+   "archivos C93F123W_1VIV, 2HOG y 4PER por departamento, en .csv, .dta y .sav (viviendas, hogares y personas)",
+   "llaves geográficas I123_DPTO e I123_MPIO (más clase, sección y manzana)",
+   "personas: P123_SEXO, P123_EDADQ, P123_ETNIA, P12_LUGNAC, P12_LUGVIV5, P1_PARENTESCO y otras",
+   "hogares y viviendas: servicios y materiales (V1_ELEC, V1_ACUE, V1_ALCA, V1_TELE, V12_MATPAR, V12_MATPIS, H1_HOGVIVE, H1_NROCUAR, HV12W_SANITAR_ES, HV12W_AGUA_CONSIGUEN, HV2W_ALUMBRAN, H12_TOTPER)"
+  ],
+  "modulos": [
+   "sociedad",
+   "territorio",
+   "economia",
+   "opinion"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion"
+  ],
+  "calidad": "alta",
+  "notas": "Es el primero de los tres censos con microdatos abiertos en ANDA (1993, 2005 y 2018). Verificado por verif-F15: el zip de Vaupés (1,4 MB) trae 3.695 viviendas, 3.401 hogares y 18.235 personas con código de departamento y municipio; los 33 archivos pesan de 1,1 MB a 324 MB (solo seis pasan de 130 MB: Antioquia 294, Bogotá 324, Valle 281, Cundinamarca 139, Atlántico 134 y Santander 132). Solo abrí el de Vaupés.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a catalog/113 y 113/get-microdata (33 enlaces de descarga) y Range a los 33 archivos para leer tamaños; descargué C93F123W de Vaupés (1.434.731 bytes) y leí las cabeceras y el número de filas de los csv de personas, hogares y viviendas; api/catalog/DANE-DCD-CENSO-1993 (acceso direct, 123 variables).",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE. XVI Censo Nacional de Población y V de Vivienda 1993 (idno DANE-DCD-CENSO-1993). ANDA, catálogo 113. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/421/download/23176",
+  "id": "f15-dane-censo-2005-microdatos",
+  "nombre": "DANE: Censo General 2005 (microdatos básico y ampliado)",
+  "tipo": "microdatos",
+  "productor": "DANE",
+  "url": "https://microdatos.dane.gov.co/index.php/catalog/421",
+  "acceso": "abierto",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 2005,
+   "hasta": 2006,
+   "huecos": "Dos archivos: CG2005_BASICO.zip (2,6 GB) y CG2005_AMPLIADO.zip (1,0 GB). Supera con mucho el tope de muestra"
+  },
+  "unidad": "persona, hogar y vivienda; municipio",
+  "variables": [
+   "censo básico: todas las personas",
+   "censo ampliado: muestra con más preguntas"
+  ],
+  "modulos": [
+   "sociedad",
+   "territorio",
+   "economia",
+   "opinion"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion"
+  ],
+  "calidad": "alta",
+  "notas": "IPUMS (F11) ofrece una versión armonizada con registro; esta es la fuente directa y abierta. No abrí los zip.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): Range a /catalog/421/download/23175 (CG2005_BASICO.zip, 2.595.930.475 bytes) y 23176 (CG2005_AMPLIADO.zip, 1.043.655.820 bytes), ambos 206; api/catalog/DANE-DCD-CGRAL-2005 (acceso direct, 549 variables). Sin descarga por tamaño.",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE. Censo General 2005 (idno DANE-DCD-CGRAL-2005). ANDA, catálogo 421. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/861/download/23942",
+  "id": "f15-dane-encv-ecv-1993-2025",
+  "nombre": "DANE: Encuesta Nacional de Calidad de Vida (ENCV y ECV), 1993-2025",
+  "tipo": "encuesta",
+  "productor": "DANE",
+  "url": "https://microdatos.dane.gov.co/index.php/catalog/210",
+  "acceso": "abierto",
+  "formato": "zip",
+  "cobertura": {
+   "desde": 1993,
+   "hasta": 2025,
+   "huecos": "Años con microdatos: 1993, 1997, 2003, 2008, 2010 a 2021 y 2024-2025 (catálogos 210, 195, 186, 200, 201, 196, 124, 213, 342, 419, 456, 544, 607, 678, 718, 734, 861, 905). No hay 1994-1996, 1998-2002, 2004-2007 ni 2009 en el catálogo; 2022 y 2023 aparecen sin año (793, 827)"
+  },
+  "unidad": "hogar y persona; departamento y región, con representatividad municipal limitada",
+  "variables": [
+   "composición del hogar",
+   "vivienda y servicios",
+   "salud",
+   "educación",
+   "tenencia de bienes y programas",
+   "gastos e ingresos del hogar"
+  ],
+  "modulos": [
+   "sociedad",
+   "economia",
+   "opinion"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "calidad": "alta",
+  "notas": "Es la fuente directa de acceso a servicios, bienes del hogar y condiciones de vida desde 1993. Las tablas de 2024 se llaman DBF-ENCV-*.zip y la de composición del hogar pesa 329 MB; las de 1993 son 25 archivos zip de 10 KB a 1,3 MB. No abrí ningún zip.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): lista de estudios 210, 195, 186, 200, 201, 196, 124, 213, 342, 419, 456, 544, 607, 678, 718, 734, 861, 905, 793 y 827 en la búsqueda de ANDA (años como dice el catálogo); Range a 861/download/23942 (DBF-ENCV-Caracteristicas_composicion_hogar-2024.zip, 328.883.755 bytes); lista de 25 archivos del 210 con sus tamaños.",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE. Encuesta Nacional de Calidad de Vida 1993 a 2025. ANDA, catálogos 210 y 861. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/908/download/24758",
+  "id": "f15-dane-pobreza-monetaria-ipm-microdatos",
+  "nombre": "DANE: medición de pobreza monetaria y desigualdad, e índice de pobreza multidimensional (microdatos y anexos), 2010-2025",
+  "tipo": "microdatos",
+  "productor": "DANE",
+  "url": "https://microdatos.dane.gov.co/index.php/catalog/842",
+  "acceso": "abierto",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2025,
+   "huecos": "Pobreza monetaria desde 2012 con empalme 2012-2020 (catálogo 842); IPM desde 2010 (catálogo 254). Los anexos publicados del IPM 2025 están en la entrada f15-dane-ipm-anexos-2025-nacional-pdet-victimas. No hay pobreza por municipio entre censos"
+  },
+  "unidad": "hogar y persona; nacional, departamental y de ciudades",
+  "variables": [
+   "pobreza monetaria anual (estudio 908 para 2025, uno por año): ingreso per cápita de la unidad de gasto (ingpcug), línea de pobreza (lp) y de indigencia (li), pobre, indigente, factores de expansión fex_c y fex_dpto",
+   "IPM anual (estudio 903 para 2025): 15 privaciones (analfabetismo, logro educativo, inasistencia, rezago, atención integral, trabajo infantil, desempleo de larga duración, empleo formal, aseguramiento, barreras de salud, acueducto, alcantarillado, pisos, paredes, hacinamiento), ipm y pobre",
+   "empalme 2012-2020 (estudio 842): solo año, mes, directorio, secuencia_p y el factor de empalme FEX_G"
+  ],
+  "modulos": [
+   "sociedad",
+   "economia",
+   "parametros"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "calidad": "alta",
+  "notas": "Verificado por verif-F15: el estudio 842 (empalme 2012-2020) NO trae ingresos, líneas de pobreza ni indicadores del IPM: son cinco variables (año, mes, directorio, secuencia_p y FEX_G, el factor de empalme) para 2.073.637 casos, que se cruzan con las bases anuales de pobreza monetaria; por eso url_datos apunta ahora a la base de 2025 (908, 105 MB). El Gini no es una variable: se calcula desde el ingreso per cápita (ingpcug). El empalme existe porque en 2021 la GEIH actualizó aspectos metodológicos y su marco geoestadístico (resumen del estudio 842): sin él la serie tiene un corte. Hay una actualización de las líneas de pobreza de 2019 (catálogo 689). Antes de 2010 hay estudios de la MESEP en ANDA (catálogo 341) que no abrí. Las bases del IPM 2025 (903, BDATOS-IPM-2025.zip, 32,9 MB) traen además PDET2025.csv para marcar a las personas de municipios PDET.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): Range a 842/download/23713 (Empalme 2012-2020.zip, 20.289.915 bytes) y api/catalog/…/variables y /data_files del 842 (5 variables, 2.073.637 casos); variables y archivos de los estudios 454 (2016), 908 (2025: Hogares 276.666 y Personas 773.932 casos; BDatos 104.651.471 bytes), 903 (IPM 2025: 146 variables; 32.907.525 bytes) y 254 (IPM 2010). url_datos corregido del 842 al 908.",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE. Empalme de la Medición de Pobreza y Desigualdad 2012-2020 (catálogo 842) e Índice de Pobreza Multidimensional (catálogo 254). ANDA. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/814/download/24789",
+  "id": "f15-dane-elco-2019-2022",
+  "nombre": "DANE: Encuesta Longitudinal de Colombia (ELCO), 2019 y 2022",
+  "tipo": "panel",
+  "productor": "DANE",
+  "url": "https://microdatos.dane.gov.co/index.php/catalog/814",
+  "acceso": "abierto",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 2019,
+   "hasta": 2022,
+   "huecos": "Dos rondas (catálogos 814 y 902). El archivo de 2019 pesa 165 MB"
+  },
+  "unidad": "hogar y persona, panel",
+  "variables": [
+   "bases de datos del panel (BDATOS-ELCO-2019)"
+  ],
+  "modulos": [
+   "sociedad",
+   "economia",
+   "opinion"
+  ],
+  "usos": [
+   "calibracion",
+   "parametro"
+  ],
+  "calidad": "media",
+  "notas": "Panel oficial reciente; el panel ELCA de Uniandes (F11) tiene 2010-2019. Dos rondas dan poco para dinámica, pero sirven para movilidad de ingreso y transiciones laborales.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): Range a 814/download/24789 (BDATOS-ELCO-2019.zip, 164.652.670 bytes, 206); api/catalog/DANE-DIMPE-ELCO-2019 (acceso direct, 1.494 variables); la ronda de 2022 es el estudio 902 (ELCO 2022, acceso direct).",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE. Encuesta Longitudinal de Colombia ELCO 2019 y 2022. ANDA, catálogos 814 y 902. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/440/download/7389",
+  "id": "f15-dane-registros-militares-policia-solo-metodologia",
+  "nombre": "DANE (ANDA): resultados operacionales del Ejército (RESOP), secuestro y extorsión 1996-2015 y conductas de policía 2003-2015, solo metodología",
+  "tipo": "documento",
+  "productor": "Ejército Nacional (RESOP), Ministerio de Defensa y DIJIN de la Policía; ficha en el DANE",
+  "url": "https://microdatos.dane.gov.co/index.php/catalog/440",
+  "acceso": "no_disponible",
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1996,
+   "hasta": 2016,
+   "huecos": "RESOP (440) 2004-2016; secuestro y extorsión (432) 1996-2015; conductas y servicios de policía (430) 2003-2015; FAC (497) 2007-2016 y Armada (496) 2015. Los cinco dicen Data Access Not Available"
+  },
+  "unidad": "evento o registro administrativo; sin microdatos abiertos",
+  "variables": [
+   "metodologías, fichas, formularios y manuales (SICOE) en PDF"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "ilegal"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "calidad": "media",
+  "notas": "Los resultados operacionales de la fuerza pública (combates, capturas, neutralizados) son el dato que más falta para estimar la presión militar sobre cada grupo armado, y no está abierto. Lo que sí sirve es la ficha metodológica y el manual del sistema SICOE para saber qué se mide. Las series de MinDefensa en datos.gov.co (F04, F05) cubren secuestro y extorsión desde 2003.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): los estudios 430, 432, 440, 496 y 497 tienen acceso data_na en ANDA; los PDF se abren (Range a 440/download/7389 Ficha_metodologica.pdf, 488.203 bytes; 440/7394 Libro_blanco, 3.369.327; 432/7250 Metodologia, 3.288.423; 432/7255 Ficha, 200.788). Lo accesible son los PDF de metodología, no microdatos.",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE. Resultados Operacionales del Ejército Nacional RESOP 2004-2016 (catálogo 440) y Estadísticas de Secuestro y Extorsión 1996-2015 (catálogo 432). ANDA. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": "CC BY-SA 4.0 (campo license de datos.gov.co)",
+  "url_datos": "https://www.datos.gov.co/resource/yi5j-5fe9.json?$limit=1000",
+  "id": "f15-mindefensa-terrorismo-voladuras-hurtos-2003-2026",
+  "nombre": "MinDefensa: terrorismo, voladura de puentes y vías y hurtos (personas, vehículos, residencias, comercio, entidades financieras) por municipio y día, 2003-2026",
+  "tipo": "eventos",
+  "productor": "Ministerio de Defensa Nacional y Policía Nacional, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/yi5j-5fe9",
+  "acceso": "abierto",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2003,
+   "hasta": 2026,
+   "huecos": "Cortes al 31-oct-2026 (hurto a residencias al 30-sep). Conjuntos: terrorismo yi5j-5fe9 (15.981 filas), voladura de puentes y vías m98b-cdys (1.324), hurto a personas 4rxi-8m8d (657.354), a vehículos csb4-y6v2 (391.326), a residencias 7mn7-vzqp (618.342), a comercio 7i2x-h5vp (685.602) y a entidades financieras i7h7-wmjc (2.536)"
+  },
+  "unidad": "municipio-día; código DANE de municipio",
+  "variables": [
+   "fecha_hecho",
+   "cod_depto y departamento",
+   "cod_muni y municipio",
+   "cantidad",
+   "zona (solo terrorismo yi5j-5fe9 y hurto a vehículos csb4-y6v2)",
+   "clase_de_bien (solo voladuras m98b-cdys)",
+   "tipo_delito (solo hurto a vehículos y hurto a residencias 7mn7-vzqp)",
+   "hurto a personas, a comercio y a entidades financieras traen solo fecha, departamento, municipio y cantidad"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "ilegal",
+   "sociedad"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "calidad": "media",
+  "notas": "Completa lo que F04 ya trae de homicidio, secuestro, extorsión y masacres de la misma fuente. El terrorismo y la voladura de infraestructura son indicadores de presión armada sobre el Estado; el hurto es medida de criminalidad común con fuerte subregistro. Son registros de denuncia y de operación policial, no hechos: el subregistro es mayor donde el Estado es débil, que es justo lo que se quiere medir. La unidad de cantidad (casos o víctimas) depende del delito: leer la descripción de cada conjunto. Verificado por verif-F15: el CSV de rows.csv trae las fechas como DD/MM/AAAA y el JSON como ISO.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a /resource/<id>.json con count(*) y min/max de fecha_hecho en los 7 conjuntos (15.981; 1.324; 657.354; 391.326; 618.342; 685.602; 2.536; mínimo 2003-01-01; máximos 2026-10-31, 2026-10-17, 2026-10-24 y 2026-09-30 para residencias); columnas leídas en /api/views; homicidio m8fd-ahd9 con 346.287 filas; la variable tipo_delito del catálogo original no existe en el terrorismo, por eso se reescribió la lista.",
+   "fecha": "2026-12"
+  },
+  "cita": "Ministerio de Defensa Nacional. Terrorismo (yi5j-5fe9), Voladura de puentes y vías (m98b-cdys) y Hurtos (4rxi-8m8d, csb4-y6v2, 7mn7-vzqp, 7i2x-h5vp, i7h7-wmjc). datos.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": "CC BY-SA 4.0 (campo license de datos.gov.co)",
+  "url_datos": "https://www.datos.gov.co/resource/vkbt-desu.json?$limit=1000",
+  "id": "f15-superfinanciera-puntos-atencion-municipio-2023-2026",
+  "nombre": "Superfinanciera: puntos de atención de canales financieros (oficinas, cajeros, datáfonos, corresponsales) por municipio y entidad",
+  "tipo": "panel",
+  "productor": "Superintendencia Financiera de Colombia, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/vkbt-desu",
+  "acceso": "abierto",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2023,
+   "hasta": 2026,
+   "huecos": "45 cortes mensuales, del 31-ene-2023 al 30-sep-2026; 1.868.138 filas. Antes de 2023 no está en este conjunto"
+  },
+  "unidad": "municipio × entidad × canal × mes",
+  "variables": [
+   "fecha_corte",
+   "codigo_municipio",
+   "codigo_canal",
+   "nombre_entidad",
+   "cantidad_puntos_atencion",
+   "cantidad_puntos_antecion_activos"
+  ],
+  "modulos": [
+   "economia",
+   "territorio",
+   "sociedad"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion"
+  ],
+  "calidad": "alta",
+  "notas": "Mide la cobertura física del sistema financiero por municipio, que es la base de la difusión de pagos digitales y corresponsales. Solo tres años: para la serie larga de adultos con cuenta ver el Findex (F17).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a /resource/vkbt-desu.json: count(*) = 1.868.138; 45 cortes mensuales del 2023-01-31 al 2026-09-30; las 6 variables citadas existen y la fila de ejemplo trae codigo_municipio de 5 dígitos.",
+   "fecha": "2026-12"
+  },
+  "cita": "Superintendencia Financiera de Colombia. Puntos de atención de canales por municipio (vkbt-desu). datos.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": "CC BY-SA 4.0 (campo license de datos.gov.co)",
+  "url_datos": "https://www.datos.gov.co/resource/kx2f-xjdq.json?$limit=1000",
+  "id": "f15-superfinanciera-inclusion-financiera-2021-2026",
+  "nombre": "Superfinanciera: inclusión financiera, productos y transacciones por entidad y municipio",
+  "tipo": "panel",
+  "productor": "Superintendencia Financiera de Colombia, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/kx2f-xjdq",
+  "acceso": "abierto",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2021,
+   "hasta": 2026,
+   "huecos": "22 cortes trimestrales, de mar-2021 a jun-2026; 1.935.900 filas. Una versión previa (ptgf-ywrb) cubre hasta 2021"
+  },
+  "unidad": "municipio × entidad × tipo de transacción × trimestre",
+  "variables": [
+   "fecha_corte",
+   "descrip_uc (departamento)",
+   "desc_renglon (municipio)",
+   "tipo",
+   "corresponsales físicos, móviles y digitales",
+   "número y monto de depósitos y de giros enviados y recibidos"
+  ],
+  "modulos": [
+   "economia",
+   "territorio",
+   "sociedad"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion"
+  ],
+  "calidad": "media",
+  "notas": "Trae depósitos y giros por corresponsales, una medida de uso de los pagos y no solo de cobertura. Los códigos de unidad de captura y de renglón vienen sin catálogo en el conjunto: el municipio llega como nombre en desc_renglon.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a /resource/kx2f-xjdq.json: count(*) = 1.935.900; 22 cortes trimestrales del 2021-03-31 al 2026-06-30; descrip_uc trae el departamento y desc_renglon el nombre del municipio (ITAGUI, MEDELLIN); 99 columnas en /api/views.",
+   "fecha": "2026-12"
+  },
+  "cita": "Superintendencia Financiera de Colombia. Inclusión Financiera (kx2f-xjdq). datos.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": "CC BY-SA 4.0 (campo license de datos.gov.co)",
+  "url_datos": "https://www.datos.gov.co/resource/hq2v-5umk.json?$limit=1000",
+  "id": "f15-dnp-sisben-iv-muestra-2022",
+  "nombre": "DNP: muestra anonimizada del Sisbén IV (marzo de 2022), personas y hogares con código de municipio",
+  "tipo": "microdatos",
+  "productor": "Departamento Nacional de Planeación (DNP), vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/hq2v-5umk",
+  "acceso": "abierto",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2022,
+   "hasta": 2022,
+   "huecos": "Un solo corte de marzo de 2022; 4.465.955 filas de personas"
+  },
+  "unidad": "persona dentro de hogar; municipio",
+  "variables": [
+   "cod_mpio (municipio, 5 dígitos), llave (vivienda), hogar, orden (persona)",
+   "grupo, nivel y clasificacion del Sisbén IV, zona",
+   "h_5 (proxy del IPM) e i1 a i15: las 15 privaciones del IPM en versión proxy (bajo logro educativo, analfabetismo, inasistencia, rezago, primera infancia, trabajo infantil, desempleo de larga duración, trabajo informal, sin aseguramiento, barreras de salud, agua, excretas, pisos, paredes y hacinamiento)",
+   "per001 a per020, con per005b y per006b (variables de la persona; no descifré cada una)",
+   "fex (factor de expansión) y corte"
+  ],
+  "modulos": [
+   "sociedad",
+   "economia",
+   "territorio"
+  ],
+  "usos": [
+   "calibracion"
+  ],
+  "calidad": "media",
+  "notas": "Muestra del universo de hogares del Sisbén, que no es toda la población: deja fuera a quien no está encuestado. Sirve para la distribución municipal de pobreza focalizada y de las privaciones del IPM en versión proxy. Sin serie de tiempo. Verificado por verif-F15 en la descripción del conjunto: es una muestra probabilística estratificada por municipio (estratos: estrato y zona; variable de muestreo: clasificación), con marco del Sisbén IV a marzo de 2022, confiabilidad de 95 % y margen de error relativo de 5 %; excluye al municipio de Toribío (Cauca) por anonimización; el valor de corte es SIV_2022; h_5 es un proxy del IPM e i1 a i15 son las 15 privaciones del IPM en versión proxy (la descripción de cada columna las nombra), no activos del hogar como decía la versión anterior de esta entrada; hay que expandir con fex. Da por municipio una medida de pobreza multidimensional focalizada.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): GET a /resource/hq2v-5umk.json: count(*) = 4.465.955; corte = SIV_2022 en todas las filas; lectura de la descripción y de las 48 columnas de /api/views (grupo, nivel, clasificacion, zona, fex, cod_mpio); licencia CC_40_BY_SA.",
+   "fecha": "2026-12"
+  },
+  "cita": "DNP. Sisbén Personas, muestra anonimizada (hq2v-5umk). datos.gov.co. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [
+   {
+    "nombre": "incidencia de pobreza multidimensional, nacional",
+    "valor": 29.7,
+    "unidad": "% de personas",
+    "contexto": "2010; 19,1 en 2018, 11,5 en 2024 y 9,9 en 2025",
+    "donde": "anex-PMultidimensional-2025.xlsx, hoja IPM_Dominios, fila Nacional"
+   },
+   {
+    "nombre": "incidencia de pobreza multidimensional, centros poblados y rural disperso",
+    "valor": 50.8,
+    "unidad": "% de personas",
+    "contexto": "2010; 38,6 en 2018 y 22,4 en 2025; cabeceras 22,9 en 2010 y 6,3 en 2025",
+    "donde": "IPM_Dominios"
+   },
+   {
+    "nombre": "incidencia de pobreza multidimensional en municipios PDET (agregado)",
+    "valor": 39.8,
+    "unidad": "% de personas",
+    "contexto": "2018; 37,3 en 2020, 24,4 en 2024 y 21,2 en 2025; rural disperso PDET 47,2 en 2018 y 26,1 en 2025",
+    "donde": "anex-PMPDET-2025.xlsx, hoja IPM_PDET_Dominios, fila Agregado"
+   }
+  ],
+  "licencia": null,
+  "url_datos": "https://www.dane.gov.co/files/operaciones/PM/anex-PMPDET-2025.xlsx",
+  "id": "f15-dane-ipm-anexos-2025-nacional-pdet-victimas",
+  "nombre": "DANE: anexos del Índice de Pobreza Multidimensional 2025, nacional, departamental, municipios PDET y población víctima",
+  "tipo": "serie",
+  "productor": "DANE (Encuesta Nacional de Calidad de Vida)",
+  "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/pobreza-y-condiciones-de-vida/pobreza-multidimensional",
+  "acceso": "abierto",
+  "formato": "xlsx",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2025,
+   "huecos": "Nacional desde 2010 (2017 en blanco); PDET desde 2018; hojas por dominio (cabecera y rural disperso) y, en el nacional, por región (Caribe, Oriental, Central, Pacífica). Archivos hermanos: anex-PMultidimensional-Departamental-2025.xlsx y anex-PM-PoblacionVictima-2025.xlsx"
+  },
+  "unidad": "nacional, región, departamento y agregado de los municipios PDET; anual",
+  "variables": [
+   "incidencia, intensidad e incidencia ajustada del IPM",
+   "privaciones por indicador (analfabetismo, bajo logro educativo, trabajo informal, acceso a salud, agua, hacinamiento, entre otros)",
+   "intervalos de confianza y errores estándar",
+   "dominios cabecera y centros poblados y rural disperso"
+  ],
+  "modulos": [
+   "sociedad",
+   "territorio",
+   "estado",
+   "economia"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "calidad": "alta",
+  "notas": "Da la brecha territorial entre los municipios del Acuerdo de 2016 (PDET) y el país: en 2018 era 39,8 contra 19,1 (2,1 veces) y en 2025 21,2 contra 9,9 (2,1 veces), es decir, la pobreza cayó a la mitad en ambos sin cerrar la brecha relativa. Es una validación directa para el módulo de territorio. La encuesta es la ECV, representativa por dominio y no por municipio; los años 2017, 2020 y 2021 llevan asteriscos con notas metodológicas que no transcribí; el anexo advierte un cambio de nivel 2019-2020 en agua mejorada rural por usar el marco del censo 2018, y el 2020 de inasistencia escolar integra SIMAT, C600 y ECV. Las cifras se leyeron con un lector mínimo de xlsx; el cálculo de la razón es mío. Verificado por verif-F15: los dos archivos descargados traen las hojas IPM_PDET_Dominios (agregado, cabeceras y centros poblados y rural disperso PDET, 2018-2025) e IPM_Dominios (nacional, cabecera y centros poblados, más regiones); el nacional deja 2017 en blanco. La razón PDET/nacional da 2,08 en 2018 y 2,14 en 2025. Los archivos hermanos anex-PMultidimensional-Departamental-2025.xlsx (482.244 bytes) y anex-PM-PoblacionVictima-2025.xlsx responden 200. Los microdatos que permiten marcar a las personas PDET están en el estudio 903 de ANDA (PDET2025.csv: DIRECTORIO, SECUENCIA_P, ORDEN, FEX_C; 39.800 filas).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F15 (5-dic-2026): descargué anex-PMPDET-2025.xlsx (129.721 bytes) y anex-PMultidimensional-2025.xlsx (449.869 bytes) y leí las hojas IPM_PDET_Dominios e IPM_Dominios con un lector mínimo de xlsx: nacional 29,7 (2010), 19,1 (2018), 11,5 (2024) y 9,9 (2025); centros poblados y rural disperso 50,8, 38,6 y 22,4; cabecera 22,9 y 6,3; PDET agregado 39,8 (2018), 37,3 (2020), 24,4 (2024) y 21,2 (2025); rural disperso PDET 47,2 y 26,1; todo igual al catálogo. Descargué también PDET2025.zip del estudio 903 (3,4 MB).",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE. Anexos de la medición de pobreza multidimensional 2025: anex-PMultidimensional-2025.xlsx, anex-PMPDET-2025.xlsx y anex-PM-PoblacionVictima-2025.xlsx. Publicado el 16-jul-2026. Consultado el 5-dic-2026."
+ },
+ {
+  "parametros": [],
+  "licencia": null,
+  "url_datos": null,
+  "id": "f15-mapa-regalias-portal-no-resuelve",
+  "nombre": "Mapa Regalías (Sistema General de Regalías): visor de proyectos por territorio",
+  "tipo": "portal",
+  "productor": "Sistema General de Regalías, DNP y Ministerio de Hacienda",
+  "url": "https://maparegalias.sgr.gov.co/",
+  "acceso": "no_disponible",
+  "formato": "html",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "El nombre de host maparegalias.sgr.gov.co ya no tiene registro DNS (el servidor autoritativo de sgr.gov.co responde sin dirección A, AAAA ni CNAME); el sitio sgr.gov.co sí abre"
+  },
+  "unidad": "proyecto de regalías por municipio",
+  "variables": [
+   "proyectos aprobados y ejecutados",
+   "territorio",
+   "valor"
+  ],
+  "modulos": [
+   "fiscal",
+   "estado",
+   "territorio"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "calidad": "media",
+  "notas": "Hoy no sirve como fuente: la información de proyectos de regalías llega por los conjuntos de datos.gov.co ya catalogados en F02 y F03 (dnp-sgr-proyectos-ejecucion, f02-dnp-liquidacion-regalias-municipal-2012-2021) y por la Contraloría (OVCF-SGR: qkv4-ek54, 28y9-jj6s, xr2w-9eg2). SICODIS (sicodis.dnp.gov.co) abre pero se anuncia como versión prototipo no oficial. Verificado por verif-F15: el fallo no es de la red local sino del DNS (consulta a 8.8.8.8 y a dns.google sin respuesta). El sitio del SGR enlaza hoy a Mapa Inversiones del DNP (mapainversiones.dnp.gov.co, 200), que anuncia que integró a la PIIP los proyectos del SGR y que está sincronizando sus bases; es el sucesor probable, no verificado como serie de datos. Se quita de la columna vertebral (nunca estuvo en ella) y no debe usarse como fuente.",
+  "verificado": {
+   "estado": "no_encontrado",
+   "como": "verif-F15 (5-dic-2026): curl a maparegalias.sgr.gov.co da código 000 (no resuelve), con y sin --ssl-no-revoke; DNS por dns.google tipos A, AAAA y CNAME sin respuesta; sgr.gov.co (200), sicodis.dnp.gov.co (200) y mapainversiones.dnp.gov.co (200).",
+   "fecha": "2026-12"
+  },
+  "cita": "Sistema General de Regalías. Mapa Regalías. https://maparegalias.sgr.gov.co. Consultado el 5-dic-2026 (sin respuesta)."
+ }
+]

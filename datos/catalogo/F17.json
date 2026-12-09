@@ -1,0 +1,3663 @@
+[
+ {
+  "id": "wb-wdi-tic-colombia",
+  "nombre": "Banco Mundial WDI: celulares, usuarios de internet, banda ancha fija y telefonía fija de Colombia (datos de la UIT)",
+  "tipo": "api",
+  "productor": "Banco Mundial (WDI), a partir de la UIT",
+  "url": "https://api.worldbank.org/v2/country/COL/indicator/IT.CEL.SETS.P2?format=json&per_page=100",
+  "url_datos": "https://api.worldbank.org/v2/country/COL/indicator/IT.NET.USER.ZS?format=json&per_page=100",
+  "acceso": "abierto",
+  "licencia": "CC BY 4.0 (términos de datos abiertos del Banco Mundial)",
+  "formato": "json",
+  "cobertura": {
+   "desde": 1960,
+   "hasta": 2024,
+   "huecos": "Celular: ceros hasta 1993 y primer dato positivo en 1994; internet desde 1990 con huecos; banda ancha desde 2000. Las suscripciones por 100 superan 100 por varias SIM por persona; el salto de 146,6 a 174,1 entre 2021 y 2024 puede incluir líneas de datos o máquina a máquina (por verificar)."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "IT.CEL.SETS.P2",
+   "IT.NET.USER.ZS",
+   "IT.NET.BBND.P2",
+   "IT.MLT.MAIN.P2",
+   "IT.NET.SECR.P6"
+  ],
+  "modulos": [
+   "economia",
+   "opinion",
+   "medios",
+   "politica",
+   "parametros"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Bass celular 1994-2019: p (innovación)",
+    "valor": 0.0011,
+    "unidad": "por año",
+    "contexto": "Estimación propia F17: mínimos cuadrados no lineales sobre suscripciones por 100 hab., n=26, RMSE 5,9, t0=1993; q/p cercano a 408",
+    "donde": "scripts-F17/bass2.py sobre IT.CEL.SETS.P2"
+   },
+   {
+    "nombre": "Bass celular 1994-2019: q (imitación)",
+    "valor": 0.456,
+    "unidad": "por año",
+    "contexto": "Misma estimación",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Bass celular 1994-2019: m (potencial)",
+    "valor": 123.9,
+    "unidad": "suscripciones por 100 hab.",
+    "contexto": "Entrenado solo hasta 2008 da m=109,8 y un error de 13 puntos fuera de muestra: m se identifica mal antes del punto de inflexión",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Bass celular 1994-2024 [p]",
+    "valor": 0.0055,
+    "unidad": "por año",
+    "contexto": "Ventana completa, RMSE 10,7: el rebrote 2021-2024 deforma el ajuste; preferir 1994-2019",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Bass celular 1994-2024 [q]",
+    "valor": 0.249,
+    "unidad": "por año",
+    "contexto": "Ventana completa, RMSE 10,7: el rebrote 2021-2024 deforma el ajuste; preferir 1994-2019",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Bass celular 1994-2024 [m]",
+    "valor": 152.2,
+    "unidad": "suscripciones por 100 hab.",
+    "contexto": "Ventana completa, RMSE 10,7: el rebrote 2021-2024 deforma el ajuste; preferir 1994-2019",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Bass internet 1994-2024 [p]",
+    "valor": 0.0025,
+    "unidad": "por año",
+    "contexto": "RMSE 2,1. Con ventana 1994-2019: p=0,0015, q=0,324, m=67,1 (RMSE 1,0). Entrenado hasta 2012: m=72,4 y error fuera de muestra de 4,2 puntos",
+    "donde": "idem sobre IT.NET.USER.ZS"
+   },
+   {
+    "nombre": "Bass internet 1994-2024 [q]",
+    "valor": 0.258,
+    "unidad": "por año",
+    "contexto": "RMSE 2,1. Con ventana 1994-2019: p=0,0015, q=0,324, m=67,1 (RMSE 1,0). Entrenado hasta 2012: m=72,4 y error fuera de muestra de 4,2 puntos",
+    "donde": "idem sobre IT.NET.USER.ZS"
+   },
+   {
+    "nombre": "Bass internet 1994-2024 [m]",
+    "valor": 77.2,
+    "unidad": "% de población",
+    "contexto": "RMSE 2,1. Con ventana 1994-2019: p=0,0015, q=0,324, m=67,1 (RMSE 1,0). Entrenado hasta 2012: m=72,4 y error fuera de muestra de 4,2 puntos",
+    "donde": "idem sobre IT.NET.USER.ZS"
+   },
+   {
+    "nombre": "Bass banda ancha fija 2000-2024 [p]",
+    "valor": 0.0066,
+    "unidad": "por año",
+    "contexto": "RMSE 0,53. Entrenado hasta 2012 da m=10,3 y falla fuera de muestra (4,6): la saturación sube cuando llega la fibra",
+    "donde": "idem sobre IT.NET.BBND.P2"
+   },
+   {
+    "nombre": "Bass banda ancha fija 2000-2024 [q]",
+    "valor": 0.271,
+    "unidad": "por año",
+    "contexto": "RMSE 0,53. Entrenado hasta 2012 da m=10,3 y falla fuera de muestra (4,6): la saturación sube cuando llega la fibra",
+    "donde": "idem sobre IT.NET.BBND.P2"
+   },
+   {
+    "nombre": "Bass banda ancha fija 2000-2024 [m]",
+    "valor": 17.5,
+    "unidad": "suscripciones por 100 hab.",
+    "contexto": "RMSE 0,53. Entrenado hasta 2012 da m=10,3 y falla fuera de muestra (4,6): la saturación sube cuando llega la fibra",
+    "donde": "idem sobre IT.NET.BBND.P2"
+   },
+   {
+    "nombre": "Telefonía fija 1960-2002",
+    "valor": "no sigue una curva de Bass",
+    "unidad": "",
+    "contexto": "p tiende a 0 y m diverge: el crecimiento fue de oferta regulada, no de contagio",
+    "donde": "idem sobre IT.MLT.MAIN.P2"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Fuente oficial armonizada. Los parámetros de Bass son estimaciones propias, no publicadas ni revisadas por pares. Hay cortes de definición en la serie de usuarios de internet. Verificación independiente (verif-F17): una reestimación con mínimos cuadrados no lineales reproduce p, q y m dentro del redondeo (celular 1994-2019: p 0,0012, q 0,449, m 124,2, RMSE 5,89, error fuera de muestra 13,5 con entrenamiento hasta 2008; internet 1994-2024: p 0,0025, q 0,258, m 77,2; banda ancha: p 0,0066, q 0,271, m 17,5). La razón q/p del celular (375 a 408) es plana en el óptimo: no fijarla al segundo decimal.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 application/json; descargados y leídos IT.CEL.SETS.P2, IT.NET.USER.ZS, IT.NET.BBND.P2, IT.MLT.MAIN.P2, IT.NET.SECR.P6; verif-F17: API 200 en las 5 series; valores 1994-2024 y cortes de años releídos; reestimación de Bass reproducida",
+   "fecha": "2026-12"
+  },
+  "cita": "Banco Mundial (2026). World Development Indicators, indicadores IT.CEL.SETS.P2, IT.NET.USER.ZS, IT.NET.BBND.P2, IT.MLT.MAIN.P2; fuente primaria: Unión Internacional de Telecomunicaciones. Actualizado el 2026-11-11."
+ },
+ {
+  "id": "chat-comin-hobijn",
+  "nombre": "CHAT: Cross-country Historical Adoption of Technology (Comin y Hobijn), archivo FinalCHAT_72909.csv",
+  "tipo": "panel",
+  "productor": "NBER; Diego Comin y Bart Hobijn",
+  "url": "https://www.nber.org/research/data/cross-country-historical-adoption-technology",
+  "url_datos": "https://data.nber.org/data-appendix/w15319/FinalCHAT_72909.csv",
+  "acceso": "abierto",
+  "licencia": "Gratuito; citar Comin y Hobijn (2004, JME) y NBER WP 15319",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 1750,
+   "hasta": 2008,
+   "huecos": "Colombia tiene 259 filas: tractores, fertilizantes e irrigación 1961-2001; celular 1975-2002 (ceros hasta 1993, primer dato positivo en 1994); internet 1994-2003; computadores 1992-2002; TV 1960-1999; plaguicidas 1990-2000. Sin cajeros, tarjetas ni pagos electrónicos para Colombia."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "ag_tractor",
+   "fert_total",
+   "pest_total",
+   "irrigatedarea",
+   "pctirrigated",
+   "elecprod",
+   "radio",
+   "tv",
+   "telephone",
+   "cellphone",
+   "internetuser",
+   "computer",
+   "cabletv",
+   "vehicle_car",
+   "newspaper",
+   "pctimmunizdpt",
+   "steel_eaf",
+   "xlrealgdp",
+   "xlpopulation"
+  ],
+  "modulos": [
+   "economia",
+   "tierra",
+   "medios",
+   "parametros"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Tractores en Colombia [1961]",
+    "valor": 18241,
+    "unidad": "unidades",
+    "contexto": "Pico en 1987 (34.232) y caída después hasta 21.000 en 2001",
+    "donde": "columna ag_tractor"
+   },
+   {
+    "nombre": "Tractores en Colombia [1986]",
+    "valor": 33757,
+    "unidad": "unidades",
+    "contexto": "Pico en 1987 (34.232) y caída después hasta 21.000 en 2001",
+    "donde": "columna ag_tractor"
+   },
+   {
+    "nombre": "Tractores en Colombia [2001]",
+    "valor": 21000,
+    "unidad": "unidades",
+    "contexto": "Pico en 1987 (34.232) y caída después hasta 21.000 en 2001",
+    "donde": "columna ag_tractor"
+   },
+   {
+    "nombre": "Fertilizante total [1961]",
+    "valor": 71000,
+    "unidad": "toneladas métricas (coincide con WDI AG.CON.FERT.ZS × AG.LND.ARBL.HA: 71.000 en 1961 y 437.529 en 1986; 2001 da 619.719 en WDI)",
+    "contexto": "Se multiplica por 9 entre 1961 y 2001",
+    "donde": "columna fert_total"
+   },
+   {
+    "nombre": "Fertilizante total [1986]",
+    "valor": 437529,
+    "unidad": "toneladas métricas (coincide con WDI AG.CON.FERT.ZS × AG.LND.ARBL.HA: 71.000 en 1961 y 437.529 en 1986; 2001 da 619.719 en WDI)",
+    "contexto": "Se multiplica por 9 entre 1961 y 2001",
+    "donde": "columna fert_total"
+   },
+   {
+    "nombre": "Fertilizante total [2001]",
+    "valor": 640400,
+    "unidad": "toneladas métricas (coincide con WDI AG.CON.FERT.ZS × AG.LND.ARBL.HA: 71.000 en 1961 y 437.529 en 1986; 2001 da 619.719 en WDI)",
+    "contexto": "Se multiplica por 9 entre 1961 y 2001",
+    "donde": "columna fert_total"
+   },
+   {
+    "nombre": "Área irrigada [1961]",
+    "valor": 226,
+    "unidad": "miles de ha (coincide con USDA ERS IrrigArea_Q: 226 en 1961 y 900 en 2001)",
+    "contexto": "",
+    "donde": "columna irrigatedarea"
+   },
+   {
+    "nombre": "Área irrigada [2001]",
+    "valor": 900,
+    "unidad": "miles de ha (coincide con USDA ERS IrrigArea_Q: 226 en 1961 y 900 en 2001)",
+    "contexto": "",
+    "donde": "columna irrigatedarea"
+   },
+   {
+    "nombre": "Celulares [1994]",
+    "valor": 86709,
+    "unidad": "suscriptores",
+    "contexto": "Primer dato positivo; equivale a 0,24 por 100 hab. con la población de CHAT (35,7 millones), coherente con 0,25 de la UIT",
+    "donde": "columna cellphone"
+   },
+   {
+    "nombre": "Celulares [1995]",
+    "valor": 274704,
+    "unidad": "suscriptores",
+    "contexto": "Los ceros de 1975-1993 son faltantes rellenos; el primer dato positivo es 1994 (86.709 suscriptores)",
+    "donde": "columna cellphone"
+   },
+   {
+    "nombre": "Celulares [1998]",
+    "valor": 1799215,
+    "unidad": "suscriptores",
+    "contexto": "Los ceros de 1975-1993 son faltantes rellenos; el primer dato positivo es 1994 (86.709 suscriptores)",
+    "donde": "columna cellphone"
+   },
+   {
+    "nombre": "Celulares [2002]",
+    "valor": 4643633,
+    "unidad": "suscriptores",
+    "contexto": "Los ceros de 1975-1993 son faltantes rellenos; el primer dato positivo es 1994 (86.709 suscriptores)",
+    "donde": "columna cellphone"
+   },
+   {
+    "nombre": "Usuarios de internet [1994]",
+    "valor": 38318,
+    "unidad": "usuarios",
+    "contexto": "",
+    "donde": "columna internetuser"
+   },
+   {
+    "nombre": "Usuarios de internet [2003]",
+    "valor": 2342311,
+    "unidad": "usuarios",
+    "contexto": "",
+    "donde": "columna internetuser"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Cierra entre 2003 y 2008: no cubre factura electrónica, pagos digitales, drones ni IA. Las series agrícolas son de la FAO y se pueden actualizar con FAOSTAT.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 text/csv; CSV de 6,4 MB descargado y leídas las filas de Colombia; verif-F17: CSV descargado de nuevo (6,4 MB; 259 filas de Colombia); rangos por variable: tractores, fertilizante e irrigación 1961-2001, celular 1975-2002 (positivo desde 1994), internet 1994-2003, computadores 1992-2002, TV 1960-1999, plaguicidas 1990-2000; valores citados coinciden; unidades de fertilizante e irrigación confirmadas con WDI y USDA ERS",
+   "fecha": "2026-12"
+  },
+  "cita": "Comin, D. y Hobijn, B. (2009). The CHAT Dataset. NBER Working Paper 15319. https://www.nber.org/papers/w15319"
+ },
+ {
+  "id": "itu-datahub",
+  "nombre": "UIT DataHub: indicadores de TIC por país (telefonía móvil, internet, banda ancha desde 1990)",
+  "tipo": "portal",
+  "productor": "Unión Internacional de Telecomunicaciones",
+  "url": "https://datahub.itu.int/data/?e=COL",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "csv",
+  "cobertura": {
+   "desde": 1990,
+   "hasta": 2024,
+   "huecos": "No verificado en esta ronda: la misma serie se obtuvo por el Banco Mundial (WDI)."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "suscripciones móviles",
+   "usuarios de internet",
+   "banda ancha fija y móvil",
+   "tarifas"
+  ],
+  "modulos": [
+   "economia",
+   "opinion"
+  ],
+  "usos": [
+   "entrada",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "El servidor devuelve 403 a clientes automáticos; probar con navegador. Usar WDI como espejo.",
+  "verificado": {
+   "estado": "pendiente",
+   "como": "curl 403 en datahub.itu.int; la página https://www.itu.int/en/ITU-D/Statistics/Pages/stat/default.aspx responde 200",
+   "fecha": "2026-12"
+  },
+  "cita": "UIT (2026). DataHub: indicadores de telecomunicaciones y TIC, Colombia."
+ },
+ {
+  "id": "worldbank-findex-colombia",
+  "nombre": "Global Findex: cuentas, billeteras móviles y pagos digitales en Colombia (2011, 2014, 2017, 2021, 2024)",
+  "tipo": "encuesta",
+  "productor": "Banco Mundial (Demirgüç-Kunt, Klapper, Singer y Ansar)",
+  "url": "https://www.worldbank.org/en/publication/globalfindex",
+  "url_datos": "https://api.worldbank.org/v2/country/COL/indicator/account.t.d?format=json&source=28&per_page=100",
+  "acceso": "abierto",
+  "licencia": "CC BY 4.0",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2011,
+   "hasta": 2024,
+   "huecos": "Solo cinco olas; la ola de 2024 trae menos indicadores que la de 2021; microdatos con registro gratuito."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "account.t.d",
+   "mobileaccount.t.d",
+   "fin26a",
+   "fin26b",
+   "fin32.acc.s",
+   "dig.acc",
+   "con30c.s",
+   "fin9b"
+  ],
+  "modulos": [
+   "economia",
+   "fiscal",
+   "estado",
+   "opinion"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "parametros": [
+   {
+    "nombre": "Cuenta en institución financiera o billetera móvil [2011]",
+    "valor": 30.43,
+    "unidad": "% de adultos 15+",
+    "contexto": "La baja de 2021 a 2024 puede ser de muestra o de método: verificar contra el informe 2025",
+    "donde": "API, indicador account.t.d"
+   },
+   {
+    "nombre": "Cuenta en institución financiera o billetera móvil [2014]",
+    "valor": 39.0,
+    "unidad": "% de adultos 15+",
+    "contexto": "La baja de 2021 a 2024 puede ser de muestra o de método: verificar contra el informe 2025",
+    "donde": "API, indicador account.t.d"
+   },
+   {
+    "nombre": "Cuenta en institución financiera o billetera móvil [2017]",
+    "valor": 45.76,
+    "unidad": "% de adultos 15+",
+    "contexto": "La baja de 2021 a 2024 puede ser de muestra o de método: verificar contra el informe 2025",
+    "donde": "API, indicador account.t.d"
+   },
+   {
+    "nombre": "Cuenta en institución financiera o billetera móvil [2021]",
+    "valor": 59.72,
+    "unidad": "% de adultos 15+",
+    "contexto": "La baja de 2021 a 2024 puede ser de muestra o de método: verificar contra el informe 2025",
+    "donde": "API, indicador account.t.d"
+   },
+   {
+    "nombre": "Cuenta en institución financiera o billetera móvil [2024]",
+    "valor": 57.06,
+    "unidad": "% de adultos 15+",
+    "contexto": "La baja de 2021 a 2024 puede ser de muestra o de método: verificar contra el informe 2025",
+    "donde": "API, indicador account.t.d"
+   },
+   {
+    "nombre": "Cuenta de dinero móvil [2014]",
+    "valor": 2.21,
+    "unidad": "% de adultos 15+",
+    "contexto": "El salto 2017-2021 coincide con Ingreso Solidario (abril de 2020) y la pandemia",
+    "donde": "API, indicador mobileaccount.t.d"
+   },
+   {
+    "nombre": "Cuenta de dinero móvil [2017]",
+    "valor": 4.74,
+    "unidad": "% de adultos 15+",
+    "contexto": "El salto 2017-2021 coincide con Ingreso Solidario (abril de 2020) y la pandemia",
+    "donde": "API, indicador mobileaccount.t.d"
+   },
+   {
+    "nombre": "Cuenta de dinero móvil [2021]",
+    "valor": 21.77,
+    "unidad": "% de adultos 15+",
+    "contexto": "El salto 2017-2021 coincide con Ingreso Solidario (abril de 2020) y la pandemia",
+    "donde": "API, indicador mobileaccount.t.d"
+   },
+   {
+    "nombre": "Cuenta de dinero móvil [2024]",
+    "valor": 39.15,
+    "unidad": "% de adultos 15+",
+    "contexto": "El salto 2017-2021 coincide con Ingreso Solidario (abril de 2020) y la pandemia",
+    "donde": "API, indicador mobileaccount.t.d"
+   },
+   {
+    "nombre": "Pagó cuentas con celular o internet [2017]",
+    "valor": 7.98,
+    "unidad": "% de adultos 15+",
+    "contexto": "",
+    "donde": "API, indicador fin26a"
+   },
+   {
+    "nombre": "Pagó cuentas con celular o internet [2021]",
+    "valor": 19.14,
+    "unidad": "% de adultos 15+",
+    "contexto": "",
+    "donde": "API, indicador fin26a"
+   },
+   {
+    "nombre": "Pagó cuentas con celular o internet [2024]",
+    "valor": 18.95,
+    "unidad": "% de adultos 15+",
+    "contexto": "",
+    "donde": "API, indicador fin26a"
+   },
+   {
+    "nombre": "Salario recibido en una cuenta [2014]",
+    "valor": 47.05,
+    "unidad": "% de asalariados",
+    "contexto": "",
+    "donde": "API, indicador fin32.acc.s"
+   },
+   {
+    "nombre": "Salario recibido en una cuenta [2017]",
+    "valor": 47.18,
+    "unidad": "% de asalariados",
+    "contexto": "",
+    "donde": "API, indicador fin32.acc.s"
+   },
+   {
+    "nombre": "Salario recibido en una cuenta [2021]",
+    "valor": 58.95,
+    "unidad": "% de asalariados",
+    "contexto": "",
+    "donde": "API, indicador fin32.acc.s"
+   },
+   {
+    "nombre": "Salario recibido en una cuenta [2024]",
+    "valor": 68.43,
+    "unidad": "% de asalariados",
+    "contexto": "",
+    "donde": "API, indicador fin32.acc.s"
+   },
+   {
+    "nombre": "Internautas que usaron redes sociales en tres meses, 2024",
+    "valor": 80.79,
+    "unidad": "% de usuarios de internet",
+    "contexto": "Solo ola 2024",
+    "donde": "API, indicador con30c.s"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Autoinformado. La definición de «cuenta» incluye dinero móvil desde 2014.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API 200; descargados account.t.d, mobileaccount.t.d, fin26a, fin26b, fin32.acc.s, dig.acc, fin9b, con30c.s; verif-F17: las 8 series de la API releídas; todos los valores citados coinciden (cinco olas 2011-2024; dig.acc, fin9b y con30c.s solo existen en 2024 y fin26b en 2021 y 2024)",
+   "fecha": "2026-12"
+  },
+  "cita": "Demirgüç-Kunt, A., Klapper, L., Singer, D. y Ansar, S. (2022 y 2025). The Global Findex Database. Washington, D. C.: Banco Mundial."
+ },
+ {
+  "id": "mintic-colombia-tic",
+  "nombre": "Colombia TIC (MinTIC): portal de estadísticas del sector",
+  "tipo": "portal",
+  "productor": "Ministerio de Tecnologías de la Información y las Comunicaciones",
+  "url": "https://colombiatic.mintic.gov.co/",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": "Datos abiertos del Estado colombiano",
+  "formato": "xlsx",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2025,
+   "huecos": "Por revisar: boletines trimestrales y anuales con cambios de definición de acceso."
+  },
+  "unidad": "nacional-trimestral",
+  "variables": [
+   "accesos de internet fijo y móvil",
+   "abonados móviles",
+   "tráfico",
+   "ingresos del sector"
+  ],
+  "modulos": [
+   "economia",
+   "medios"
+  ],
+  "usos": [
+   "entrada",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Los datos por municipio están en datos.gov.co (entradas siguientes).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 text/html; no se descargaron boletines",
+   "fecha": "2026-12"
+  },
+  "cita": "MinTIC (2026). Colombia TIC. https://colombiatic.mintic.gov.co/"
+ },
+ {
+  "id": "mintic-internet-fijo-municipio",
+  "nombre": "MinTIC: accesos fijos a internet por departamento, municipio y población (penetración municipal)",
+  "tipo": "panel",
+  "productor": "MinTIC, en datos.gov.co",
+  "url": "https://www.datos.gov.co/Ciencia-Tecnolog-a-e-Innovaci-n/Accesos-Fijos-a-Internet-por-Departamento-Municipi/tvzi-ba2g",
+  "url_datos": "https://www.datos.gov.co/resource/tvzi-ba2g.json",
+  "acceso": "abierto",
+  "licencia": "CC BY-SA 4.0 (licenseId CC_40_BY_SA en datos.gov.co)",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2023,
+   "hasta": 2026,
+   "huecos": "12.335 filas (municipio por trimestre) desde 2023-T4 hasta 2026-T2 (11 trimestres, 1.116 a 1.122 municipios por trimestre); la serie larga 2017-2023 por proveedor está en la entrada siguiente."
+  },
+  "unidad": "municipio-trimestral",
+  "variables": [
+   "anno",
+   "trimestre",
+   "codigo_dane_municipio",
+   "accesos_fijos_internet",
+   "poblacion_dane",
+   "penetracion"
+  ],
+  "modulos": [
+   "economia",
+   "territorio",
+   "medios",
+   "politica"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Penetración de internet fijo, Bogotá, 2024-T1",
+    "valor": 28.87,
+    "unidad": "accesos por 100 hab.",
+    "contexto": "Fila de muestra; Achí (Bolívar) tiene 3,47",
+    "donde": "muestra descargada"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Cruzar con el código DANE de municipio. Mide accesos de hogares y empresas, no usuarios.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata 200; conteo de 12.335 filas; muestra de 2 filas descargada; verif-F17: conteo 12.335 y trimestres 2023-T4 a 2026-T2 confirmados; Bogotá 2024-T1 = 2.289.161 accesos / 7.929.539 hab. = 28,87; Achí 3,47",
+   "fecha": "2026-12"
+  },
+  "cita": "MinTIC (2026). Accesos fijos a internet por departamento, municipio y población. datos.gov.co, id tvzi-ba2g."
+ },
+ {
+  "id": "mintic-internet-fijo-tecnologia-segmento",
+  "nombre": "MinTIC: internet fijo, accesos por proveedor, municipio, tecnología, velocidad y segmento",
+  "tipo": "panel",
+  "productor": "MinTIC, en datos.gov.co",
+  "url": "https://www.datos.gov.co/resource/n48w-gutb.json?$limit=1",
+  "url_datos": "https://www.datos.gov.co/resource/n48w-gutb.json",
+  "acceso": "abierto",
+  "licencia": "CC BY-SA 4.0 (licenseId CC_40_BY_SA en datos.gov.co)",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2017,
+   "hasta": 2023,
+   "huecos": "2.795.052 filas; el año 2016 trae solo 56 filas; 2023 llega solo al tercer trimestre; todos los campos vienen como texto y la velocidad usa coma decimal («8,00»); los conteos por año cambian con el reporte de proveedores."
+  },
+  "unidad": "municipio-trimestral",
+  "variables": [
+   "anno",
+   "trimestre",
+   "proveedor",
+   "cod_municipio",
+   "segmento",
+   "tecnologia",
+   "velocidad_bajada",
+   "velocidad_subida",
+   "no_de_accesos"
+  ],
+  "modulos": [
+   "economia",
+   "territorio",
+   "medios"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Sirve para ajustar curvas de Bass por municipio y ver la llegada de fibra y la sustitución de tecnologías.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata 200; conteo de 2.795.052 filas; muestra descargada; verif-F17: conteo 2.795.052 y filas por año (2016: 56; 2017: 156.886; 2022: 754.858; 2023: 614.227, solo T1-T3) confirmados",
+   "fecha": "2026-12"
+  },
+  "cita": "MinTIC (2026). Internet fijo, accesos por tecnología y segmento. datos.gov.co, id n48w-gutb."
+ },
+ {
+  "id": "mintic-cobertura-movil",
+  "nombre": "MinTIC: cobertura móvil 2G, 3G, 4G, LTE y 5G por centro poblado y proveedor",
+  "tipo": "panel",
+  "productor": "MinTIC, en datos.gov.co",
+  "url": "https://www.datos.gov.co/resource/9mey-c8s8.json?$limit=1",
+  "url_datos": "https://www.datos.gov.co/resource/9mey-c8s8.json",
+  "acceso": "abierto",
+  "licencia": "CC BY-SA 4.0 (licenseId CC_40_BY_SA en datos.gov.co)",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2015,
+   "hasta": 2023,
+   "huecos": "407.281 filas; 2015 trae solo el cuarto trimestre y 2023 llega al tercero; la cobertura la declara el operador, no se mide; los indicadores son S/N (texto), no intensidad de señal; el campo de 4G se llama «cobertuta_4g» (error de ortografía de la fuente)."
+  },
+  "unidad": "centro-poblado-trimestral (por proveedor)",
+  "variables": [
+   "a_o",
+   "trimestre",
+   "proveedor",
+   "cod_municipio",
+   "cabecera_municipal",
+   "cod_centro_poblado",
+   "centro_poblado",
+   "cobertura_2g",
+   "cobertura_3g",
+   "cobertura_hspa_hspa_dc",
+   "cobertuta_4g",
+   "cobertura_lte",
+   "cobertura_5g"
+  ],
+  "modulos": [
+   "territorio",
+   "economia",
+   "politica",
+   "ilegal"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Insumo para medir el efecto de la cobertura móvil sobre violencia, protesta y confianza; hoy no hay estudio causal colombiano (ver nota F17).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata 200; conteo por año; muestra descargada; verif-F17: conteo 407.281 y años 2015-2023 confirmados; nombre real del campo de 4G: cobertuta_4g; valores S/N",
+   "fecha": "2026-12"
+  },
+  "cita": "MinTIC (2026). Cobertura móvil por tecnología, departamento y municipio por proveedor. datos.gov.co, id 9mey-c8s8."
+ },
+ {
+  "id": "mintic-telefonia-movil-abonados",
+  "nombre": "MinTIC: telefonía móvil, abonados por categoría y proveedor",
+  "tipo": "serie",
+  "productor": "MinTIC, en datos.gov.co",
+  "url": "https://www.datos.gov.co/resource/nrst-mwx4.json?$limit=1",
+  "url_datos": "https://www.datos.gov.co/resource/nrst-mwx4.json",
+  "acceso": "abierto",
+  "licencia": "CC BY-SA 4.0 (licenseId CC_40_BY_SA en datos.gov.co)",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2015,
+   "hasta": 2023,
+   "huecos": "346 filas (proveedor por trimestre); 2015 trae solo el cuarto trimestre y 2023 llega al tercero; todos los campos vienen como texto."
+  },
+  "unidad": "nacional-trimestral",
+  "variables": [
+   "a_o",
+   "trimestre",
+   "proveedor",
+   "abonados_en_servicio",
+   "abonados_pospago",
+   "abonados_prepago",
+   "l_neas_activas",
+   "l_neas_retiradas"
+  ],
+  "modulos": [
+   "economia",
+   "medios"
+  ],
+  "usos": [
+   "entrada",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Permite separar prepago de pospago, útil para el acceso de hogares informales.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata 200; muestra descargada; verif-F17: conteo 346 confirmado; campos y años revisados",
+   "fecha": "2026-12"
+  },
+  "cita": "MinTIC (2026). Telefonía móvil abonados por categoría. datos.gov.co, id nrst-mwx4."
+ },
+ {
+  "id": "datareportal-colombia-2024",
+  "nombre": "DataReportal Digital 2024: Colombia (internet, conexiones móviles y redes sociales)",
+  "tipo": "documento",
+  "productor": "DataReportal (We Are Social, Meltwater, Kepios)",
+  "url": "https://datareportal.com/reports/digital-2024-colombia",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2023,
+   "hasta": 2024,
+   "huecos": "Informe anual, hay ediciones 2021 a 2026. Las «identidades» de redes no son personas únicas."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "usuarios de internet",
+   "conexiones móviles",
+   "usuarios de redes sociales",
+   "plataformas"
+  ],
+  "modulos": [
+   "medios",
+   "opinion",
+   "sociedad"
+  ],
+  "usos": [
+   "entrada",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Usuarios de internet, enero de 2024",
+    "valor": 39.51,
+    "unidad": "millones (75,7 % de la población)",
+    "contexto": "",
+    "donde": "DataReportal Colombia 2024"
+   },
+   {
+    "nombre": "Identidades de redes sociales, enero de 2024",
+    "valor": 36.7,
+    "unidad": "millones (70,3 %)",
+    "contexto": "El 92,9 % de los internautas usa al menos una red social",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Facebook: audiencia publicitaria",
+    "valor": 36.7,
+    "unidad": "millones",
+    "contexto": "YouTube 30,3; TikTok 27,3 (18+); Instagram 20,05; X 5,64 (poco fiable)",
+    "donde": "idem"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Compilación comercial, no censo: sirve para orden de magnitud y tendencia.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "WebFetch 200; cifras leídas en la página; verif-F17: todas las cifras releídas en la página (39,51 M internautas, 75,7 %; 36,70 M identidades, 70,3 %; YouTube 30,30; TikTok 27,31; Instagram 20,05; X 5,64; 92,9 %; publicado el 23-feb-2024)",
+   "fecha": "2026-12"
+  },
+  "cita": "Kemp, S. (2024). Digital 2024: Colombia. DataReportal, 23 de febrero de 2024."
+ },
+ {
+  "id": "reuters-dnr-colombia",
+  "nombre": "Reuters Institute Digital News Report: Colombia (fuentes de noticias, confianza, redes)",
+  "tipo": "encuesta",
+  "productor": "Reuters Institute, Universidad de Oxford",
+  "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/colombia",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2016,
+   "hasta": 2025,
+   "huecos": "Muestra en línea urbana que sobrerrepresenta a la población conectada; el tamaño de muestra no aparece en la página. Solo se leyeron las cifras de 2025; las series de años anteriores no se extrajeron."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "uso de redes para noticias",
+   "confianza en las noticias",
+   "plataformas"
+  ],
+  "modulos": [
+   "medios",
+   "opinion"
+  ],
+  "usos": [
+   "validacion",
+   "entrada"
+  ],
+  "parametros": [
+   {
+    "nombre": "Confianza en las noticias, 2025",
+    "valor": 32,
+    "unidad": "% de los encuestados",
+    "contexto": "-2 puntos frente a 2024; el nivel más bajo desde que Colombia entró en la encuesta; la página lo liga a la polarización política",
+    "donde": "página del informe 2025 de Colombia"
+   },
+   {
+    "nombre": "Facebook como plataforma de noticias, 2025",
+    "valor": 47,
+    "unidad": "% de los encuestados",
+    "contexto": "La distribución de noticias de Facebook cae desde 2021 pero sigue de primera",
+    "donde": "idem"
+   },
+   {
+    "nombre": "WhatsApp como plataforma de noticias, 2025",
+    "valor": 35,
+    "unidad": "% de los encuestados",
+    "contexto": "",
+    "donde": "idem"
+   },
+   {
+    "nombre": "YouTube como plataforma de noticias, 2025",
+    "valor": 34,
+    "unidad": "% de los encuestados",
+    "contexto": "",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Instagram como plataforma de noticias, 2025",
+    "valor": 28,
+    "unidad": "% de los encuestados",
+    "contexto": "",
+    "donde": "idem"
+   },
+   {
+    "nombre": "TikTok como plataforma de noticias, 2025",
+    "valor": 27,
+    "unidad": "% de los encuestados",
+    "contexto": "+5 puntos frente a 2024: el mayor crecimiento",
+    "donde": "idem"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Las cifras de plataformas son el porcentaje que usa cada plataforma para noticias (la página no da el total de «redes sociales como fuente principal»). Pendiente extraer la serie 2016-2025.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "WebFetch 200; cifras de 2025 leídas en la página (verif-F17)",
+   "fecha": "2026-12"
+  },
+  "cita": "Newman, N. et al. (2025). Reuters Institute Digital News Report 2025: Colombia. Universidad de Oxford."
+ },
+ {
+  "id": "dane-tic-hogares",
+  "nombre": "DANE: indicadores básicos de TIC en hogares (ENTIC)",
+  "tipo": "encuesta",
+  "productor": "DANE",
+  "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/tecnologia-e-innovacion/tecnologias-de-la-informacion-y-las-comunicaciones-tic",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": "Datos abiertos DANE",
+  "formato": "xlsx",
+  "cobertura": {
+   "desde": 2015,
+   "hasta": 2024,
+   "huecos": "Por verificar: las series ENTIC y de la Encuesta de Calidad de Vida difieren en definición."
+  },
+  "unidad": "hogar",
+  "variables": [
+   "hogares con internet",
+   "personas que usan internet",
+   "uso de celular",
+   "comercio electrónico"
+  ],
+  "modulos": [
+   "economia",
+   "medios",
+   "territorio"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Microdatos en el archivo nacional de datos (ANDA) del DANE.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl 200 text/html; no se descargaron cuadros",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE (2025). Tecnologías de la información y las comunicaciones (TIC): indicadores básicos en hogares."
+ },
+ {
+  "id": "dian-factura-electronica-2024",
+  "nombre": "DIAN: comunicado de prensa 016 de 2024 sobre facturadores electrónicos y facturas emitidas",
+  "tipo": "documento",
+  "productor": "Dirección de Impuestos y Aduanas Nacionales",
+  "url": "https://www.dian.gov.co/Prensa/Paginas/NG-Comunicado-de-Prensa-016-2024.aspx",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2019,
+   "hasta": 2024,
+   "huecos": "El comunicado trae la serie anual de facturas emitidas 2020-2023 y dos cortes de enero-febrero (2023 y 2024); no se halló serie pública mensual. La página general https://www.dian.gov.co/impuestos/factura-electronica responde 200."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "facturadores electrónicos",
+   "facturas emitidas",
+   "contribuyentes obligados pendientes"
+  ],
+  "modulos": [
+   "fiscal",
+   "economia",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Facturadores electrónicos, marzo de 2024",
+    "valor": 1143000,
+    "unidad": "contribuyentes",
+    "contexto": "181.000 nuevos en el último año; +19 % frente al primer bimestre de 2023",
+    "donde": "comunicado del 18-mar-2024"
+   },
+   {
+    "nombre": "Facturas emitidas en 2023",
+    "valor": 2326815245,
+    "unidad": "facturas",
+    "contexto": "477.248.399 en ene-feb de 2024 frente a 338.934.602 en ene-feb de 2023 (+41 %)",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Facturas emitidas en 2020",
+    "valor": 819651983,
+    "unidad": "facturas",
+    "contexto": "Serie anual del comunicado; crecimientos de 90 % (2021), 23 % (2022) y 22 % (2023)",
+    "donde": "cuadro «# de facturas electrónicas emitidas»"
+   },
+   {
+    "nombre": "Facturas emitidas en 2021",
+    "valor": 1555504978,
+    "unidad": "facturas",
+    "contexto": "",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Facturas emitidas en 2022",
+    "valor": 1907155903,
+    "unidad": "facturas",
+    "contexto": "",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Obligados que aún no facturaban",
+    "valor": 157000,
+    "unidad": "contribuyentes",
+    "contexto": "La DIAN estima que faltan unos 157.000 responsables de facturar electrónicamente",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Responsables que declararon IVA o impoconsumo de nov-dic 2023 y no pagaron",
+    "valor": 85256,
+    "unidad": "responsables ($2.113.570 millones sin consignar)",
+    "contexto": "Diciembre de 2023: más de 223 millones de facturas, el máximo histórico; la DIAN dice que no ve ese aumento en el recaudo de enero de 2024",
+    "donde": "comunicado del 18-mar-2024"
+   }
+  ],
+  "calidad": "media",
+  "notas": "La DIAN no declara un efecto en el recaudo: dice que el aumento de facturas no se refleja en el recaudo de enero. No hay estudio causal de la factura electrónica sobre el IVA en Colombia (para Perú ver Bellon et al.).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 y WebFetch; cifras leídas del comunicado; verif-F17: comunicado descargado y releído; cifras citadas coinciden; HEAD agotó el tiempo pero GET devolvió 200",
+   "fecha": "2026-12"
+  },
+  "cita": "DIAN (2024). Comunicado de prensa 016 de 2024, 18 de marzo de 2024."
+ },
+ {
+  "id": "dian-cronograma-factura-2020",
+  "nombre": "Cronograma de obligatoriedad de la factura electrónica, Resolución DIAN 000042 de 2020 (crónica de La República)",
+  "tipo": "documento",
+  "productor": "La República (sobre la Resolución DIAN 000042 del 5-may-2020)",
+  "url": "https://www.larepublica.co/economia/el-lunes-inicia-la-obligatoriedad-de-la-factura-electronica-para-el-primer-grupo-de-empresas-3018129",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2020,
+   "hasta": 2020,
+   "huecos": "Es prensa: el texto oficial (normograma) devolvió 404 o 403 a clientes automáticos. Según búsqueda, la resolución fue modificada por las 12 y 167 de 2021 y derogada en parte por la 165 de 2023."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "fechas por grupo de obligados"
+  ],
+  "modulos": [
+   "fiscal"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Inicio del calendario por grupos",
+    "valor": "2020-06-15",
+    "unidad": "fecha",
+    "contexto": "Los demás grupos entran entre julio y noviembre de 2020; 122.000 empresas ya facturaban antes de la obligación",
+    "donde": "artículo"
+   },
+   {
+    "nombre": "Calendario de grupos de obligados",
+    "valor": "2020-06-15; 2020-07-01; 2020-08-04; 2020-10-01; 2020-11-01",
+    "unidad": "fechas de inicio (el artículo no menciona el grupo 4)",
+    "contexto": "Resolución DIAN 000042 del 5-may-2020",
+    "donde": "artículo (13-jun-2020)"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Citar la norma original cuando se pueda abrir.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200; texto leído con WebFetch (verif-F17): Resolución 000042 del 5-may-2020, inicio el lunes 15-jun-2020 y 122.000 empresas ya facturando",
+   "fecha": "2026-12"
+  },
+  "cita": "La República (2020). El lunes inicia la obligatoriedad de la factura electrónica para el primer grupo de empresas."
+ },
+ {
+  "id": "bellon-2022-einvoicing-peru",
+  "nombre": "Bellon, Dabla-Norris, Khalid y Lima: digitalización y cumplimiento tributario, factura electrónica del IVA en Perú",
+  "tipo": "estudio",
+  "productor": "Journal of Public Economics 210 (2022); FMI WP 19/231",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9168443",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2018,
+   "huecos": "Perú, no Colombia; efecto concentrado en pequeñas empresas."
+  },
+  "unidad": "empresa",
+  "variables": [
+   "ventas reportadas",
+   "compras reportadas",
+   "IVA pagado"
+  ],
+  "modulos": [
+   "fiscal",
+   "parametros"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Obligación de facturar en línea: ventas gravables reportadas",
+    "valor": 7.4,
+    "unidad": "% en el primer año",
+    "contexto": "Efecto de la obligación (intención de tratar) en el primer año; compras gravables +5,5 %, confirmado en el texto (la cifra de 6,5 % de VoxDev no se confirma)",
+    "donde": "texto del artículo en PMC (introducción y sección de resultados)"
+   },
+   {
+    "nombre": "Adopción efectiva: ventas, compras y IVA reportados",
+    "valor": "más de 12",
+    "unidad": "% (estimación por variables instrumentales)",
+    "contexto": "El resumen de PMC da «más de 5 %» en el primer año; el «más de 12 %» es el efecto de la adopción efectiva por variables instrumentales, sin restringirlo al primer año; el +20 % de pagos de IVA de pymes que cita VoxDev no está en el texto abierto (no verificado)",
+    "donde": "texto del artículo en PMC (introducción)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Diferencias en diferencias escalonadas sobre registros tributarios. Transferible a Colombia solo por analogía.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200; texto completo de PMC descargado y leído (verif-F17): 7,4 % y 5,5 % en el primer año; más de 12 % con adopción efectiva",
+   "fecha": "2026-12"
+  },
+  "cita": "Bellon, M., Dabla-Norris, E., Khalid, S. y Lima, F. (2022). Digitalization to improve tax compliance: Evidence from VAT e-invoicing in Peru. Journal of Public Economics 210."
+ },
+ {
+  "id": "banrep-bre-b-un-anio",
+  "nombre": "Banco de la República: Bre-B cumple un año (sistema de pagos inmediatos interoperados)",
+  "tipo": "documento",
+  "productor": "Banco de la República",
+  "url": "https://banrep.gov.co/es/noticias/bre-b-cumple-un-anio-en-colombia",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2025,
+   "hasta": 2026,
+   "huecos": "Cifras de uso por extraer del comunicado."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "usuarios con llave",
+   "llaves registradas"
+  ],
+  "modulos": [
+   "economia",
+   "fiscal",
+   "estado"
+  ],
+  "usos": [
+   "entrada",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Entrada en operación masiva",
+    "valor": "2025-10-06",
+    "unidad": "fecha",
+    "contexto": "No verificado en esta ronda (página con desafío anti-bot); algunas notas previas anunciaban septiembre",
+    "donde": "comunicados del Banco"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Las fechas (23-sep-2025 interoperabilidad plena; 6-oct-2025 operación masiva) y las cifras de uso (más de 36 millones de usuarios con llave, más de 116 millones de llaves) no están verificadas: solo las vio un resumen de búsqueda. No usarlas como calibración hasta abrir la fuente.",
+  "verificado": {
+   "estado": "pendiente",
+   "como": "verif-F17: el HTTP 200 corresponde a la página de desafío anti-bot (validate.perfdrive.com); el contenido del Banco de la República no se pudo leer",
+   "fecha": "2026-12"
+  },
+  "cita": "Banco de la República (2026). Bre-B cumple un año transformando la forma de realizar pagos y transferencias en Colombia."
+ },
+ {
+  "id": "banrep-reporte-infraestructura-pagos-2024",
+  "nombre": "Banco de la República: Reporte de la Infraestructura Financiera e Instrumentos de Pago 2024",
+  "tipo": "documento",
+  "productor": "Banco de la República",
+  "url": "https://www.banrep.gov.co/es/publicaciones-investigaciones/reporte-infraestructura-financiera-instrumentos-pago/2024",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2014,
+   "hasta": 2024,
+   "huecos": "Por extraer: participación de efectivo, tarjetas, transferencias y PSE."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "operaciones por instrumento",
+   "valor",
+   "canal"
+  ],
+  "modulos": [
+   "economia",
+   "fiscal"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Pendiente abrir el reporte desde un navegador. El sitio activa un desafío anti-bot: no seguir redirecciones hacia dominios de verificación.",
+  "verificado": {
+   "estado": "pendiente",
+   "como": "verif-F17: el HTTP 200 corresponde a la página de desafío anti-bot (validate.perfdrive.com); el contenido del Banco de la República no se pudo leer",
+   "fecha": "2026-12"
+  },
+  "cita": "Banco de la República (2025). Reporte de la Infraestructura Financiera e Instrumentos de Pago 2024."
+ },
+ {
+  "id": "ipa-ingreso-solidario-2022",
+  "nombre": "IPA, BID y DNP: impactos de Ingreso Solidario ante la crisis del COVID-19 (nota de política, mayo de 2022)",
+  "tipo": "estudio",
+  "productor": "Innovations for Poverty Action; BID (IDB-TN-2162); DNP",
+  "url": "https://poverty-action.org/sites/default/files/publications/Impactos%20del%20Programa%20Ingreso%20Solidario.pdf",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2020,
+   "hasta": 2021,
+   "huecos": "3.563 encuestas telefónicas de oct-dic 2020 cerca del punto de corte del Sisbén; efectos de corto plazo; el documento técnico del BID devuelve 403 a clientes automáticos."
+  },
+  "unidad": "hogar",
+  "variables": [
+   "apertura de cuenta",
+   "uso de billeteras",
+   "consumo de alimentos",
+   "oferta laboral"
+  ],
+  "modulos": [
+   "fiscal",
+   "economia",
+   "estado",
+   "parametros"
+  ],
+  "usos": [
+   "parametro",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Efecto de ser elegible sobre abrir una cuenta bancaria",
+    "valor": 14,
+    "unidad": "puntos porcentuales (+50 % relativo)",
+    "contexto": "Regresión discontinua; 1.797 hogares elegibles y 1.766 no elegibles",
+    "donde": "nota, sección de resultados"
+   },
+   {
+    "nombre": "Hogares con algún pago, abril de 2021",
+    "valor": 3084987,
+    "unidad": "hogares",
+    "contexto": "Inversión de 5,6 billones de pesos; transferencia mensual de 160.000 pesos (16,9 % del ingreso medio de hogares pobres en 2019)",
+    "donde": "nota, primera página y sección de implementación"
+   },
+   {
+    "nombre": "Inicio del programa",
+    "valor": "2020-04-04",
+    "unidad": "fecha",
+    "contexto": "Decreto Legislativo 518 de 2020",
+    "donde": "nota, sección «Qué es y cómo se implementó»"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Cuasiexperimental. No halló desincentivo a participar en el mercado laboral. Mide inclusión financiera, no formalización ni recaudo.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 application/pdf; descargado y leído con pdftotext; verif-F17: PDF releído: 3.084.987 hogares, 5,6 billones, 160.000 pesos (16,9 %), 1.797 + 1.766 = 3.563 encuestas de oct-dic 2020, +14 puntos (+50 %), Decreto 518 del 4-abr-2020, «menos de un mes», sin desincentivo laboral",
+   "fecha": "2026-12"
+  },
+  "cita": "Smith, P. (2022). Impactos del Programa Ingreso Solidario ante la crisis del COVID-19 en Colombia. IPA, nota de política pública; basada en Vera-Cossio et al. (2021), BID IDB-TN-2162."
+ },
+ {
+  "id": "owid-fao-cafe-colombia",
+  "nombre": "FAOSTAT vía Our World in Data: producción y rendimiento de café verde, Colombia 1961-2024",
+  "tipo": "serie",
+  "productor": "FAO (FAOSTAT), distribuido por Our World in Data",
+  "url": "https://ourworldindata.org/grapher/coffee-bean-production.csv?tab=chart&csvType=filtered&country=~COL",
+  "url_datos": "https://ourworldindata.org/grapher/coffee-yields.csv?tab=chart&csvType=filtered&country=~COL",
+  "acceso": "abierto",
+  "licencia": "CC BY 4.0",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 1961,
+   "hasta": 2024,
+   "huecos": "Cifras FAO: difieren de las de la FNC en sacos de 60 kg."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "Green coffee - Production (tonnes)",
+   "Green coffee - Yield (tonnes per hectare)"
+  ],
+  "modulos": [
+   "economia",
+   "tierra",
+   "externo"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Producción de café verde [2008]",
+    "valor": 689000,
+    "unidad": "toneladas",
+    "contexto": "Caída de 32 % entre 2008 y 2009 (roya y lluvias); recuperación en 2015",
+    "donde": "CSV de producción"
+   },
+   {
+    "nombre": "Producción de café verde [2009]",
+    "valor": 469000,
+    "unidad": "toneladas",
+    "contexto": "Caída de 32 % entre 2008 y 2009 (roya y lluvias); recuperación en 2015",
+    "donde": "CSV de producción"
+   },
+   {
+    "nombre": "Producción de café verde [2011]",
+    "valor": 469000,
+    "unidad": "toneladas",
+    "contexto": "Caída de 32 % entre 2008 y 2009 (roya y lluvias); recuperación en 2015",
+    "donde": "CSV de producción"
+   },
+   {
+    "nombre": "Producción de café verde [2012]",
+    "valor": 462000,
+    "unidad": "toneladas",
+    "contexto": "Caída de 32 % entre 2008 y 2009 (roya y lluvias); recuperación en 2015",
+    "donde": "CSV de producción"
+   },
+   {
+    "nombre": "Producción de café verde [2015]",
+    "valor": 828000,
+    "unidad": "toneladas",
+    "contexto": "Caída de 32 % entre 2008 y 2009 (roya y lluvias); recuperación en 2015",
+    "donde": "CSV de producción"
+   },
+   {
+    "nombre": "Rendimiento del café [1976]",
+    "valor": 0.575,
+    "unidad": "t/ha",
+    "contexto": "Sube después de los años setenta y cae en 2009 y 2021",
+    "donde": "CSV de rendimientos"
+   },
+   {
+    "nombre": "Rendimiento del café [1983]",
+    "valor": 0.805,
+    "unidad": "t/ha",
+    "contexto": "Sube después de los años setenta y cae en 2009 y 2021",
+    "donde": "CSV de rendimientos"
+   },
+   {
+    "nombre": "Rendimiento del café [2008]",
+    "valor": 0.94,
+    "unidad": "t/ha",
+    "contexto": "Sube después de los años setenta y cae en 2009 y 2021",
+    "donde": "CSV de rendimientos"
+   },
+   {
+    "nombre": "Rendimiento del café [2009]",
+    "valor": 0.612,
+    "unidad": "t/ha",
+    "contexto": "Sube después de los años setenta y cae en 2009 (roya); la caída de 2009 sí coincide con la FNC",
+    "donde": "CSV de rendimientos"
+   },
+   {
+    "nombre": "Rendimiento del café [2016]",
+    "valor": 1.05,
+    "unidad": "t/ha",
+    "contexto": "Sube después de los años setenta y cae en 2009 y 2021",
+    "donde": "CSV de rendimientos"
+   },
+   {
+    "nombre": "Rendimiento del café [2021]",
+    "valor": 0.667,
+    "unidad": "t/ha",
+    "contexto": "Atípico: sale de una producción FAO de 2021 (560 mil t) que no coincide con la FNC (12,58 millones de sacos, unas 755 mil t, -9 % frente a 2020). Usar la FNC para 2021",
+    "donde": "CSV de rendimientos"
+   },
+   {
+    "nombre": "Producción de café [1976]",
+    "valor": 483000,
+    "unidad": "toneladas",
+    "contexto": "1976 es un año valle (la FNC registra 6,66 millones de sacos y la FAO 8,05): el +62 % de 1976 a 1981 depende de esa base; desde 1977 el aumento es de +22 % (FAO) a +26 % (FNC). La variedad Colombia se libera en 1982, así que no explica este tramo",
+    "donde": "CSV de producción"
+   },
+   {
+    "nombre": "Producción de café [1981]",
+    "valor": 782000,
+    "unidad": "toneladas",
+    "contexto": "Ver el valor de 1976 (año base valle)",
+    "donde": "CSV de producción"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Parte de los valores FAO son estimados. No separa área sembrada de área cosechada. Verificación (verif-F17) contra la FNC en año calendario: coinciden (dentro de 0,1 millones de sacos) en 40 de 64 años, entre ellos casi todo 1988-2014 (p. ej. 2008: 11,48 millones; 2009: 7,81), 2017-2020 y 2022-2024; difieren en 2015-2016 (0,4 y 0,6), en 2021 (FAO 9,34 frente a 12,58 de la FNC) y en la mayoría de los años anteriores a 1988 (hasta 2,1 millones; 1976: 8,05 frente a 6,66). El CSV con country=~COL a secas devuelve el mundo entero; usar tab=chart&csvType=filtered.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 text/csv; descargado y leído; verif-F17: CSV de Colombia releído (1961-2024, 64 años); valores citados coinciden con FAOSTAT; contraste con la FNC hecho (ver notas)",
+   "fecha": "2026-12"
+  },
+  "cita": "FAO (2025). FAOSTAT: cultivos y productos de ganadería. Our World in Data, indicadores coffee-bean-production y coffee-yields."
+ },
+ {
+  "id": "owid-fao-arroz-cereales-colombia",
+  "nombre": "FAOSTAT vía Our World in Data: rendimiento de arroz y de cereales, Colombia 1961-2024",
+  "tipo": "serie",
+  "productor": "FAO (FAOSTAT), distribuido por Our World in Data",
+  "url": "https://ourworldindata.org/grapher/rice-yields.csv?tab=chart&csvType=filtered&country=~COL",
+  "url_datos": "https://ourworldindata.org/grapher/cereal-yield.csv?tab=chart&csvType=filtered&country=~COL",
+  "acceso": "abierto",
+  "licencia": "CC BY 4.0",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 1961,
+   "hasta": 2024,
+   "huecos": null
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "Rice - Yield (tonnes per hectare)",
+   "Cereals - Yield (tonnes per hectare)"
+  ],
+  "modulos": [
+   "economia",
+   "tierra"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Rendimiento del arroz [1966]",
+    "valor": 1.94,
+    "unidad": "t/ha",
+    "contexto": "Revolución verde: más del doble entre 1966 y 1974 y meseta después; el pico de 1987 no se sostuvo",
+    "donde": "CSV rice-yields"
+   },
+   {
+    "nombre": "Rendimiento del arroz [1970]",
+    "valor": 3.23,
+    "unidad": "t/ha",
+    "contexto": "Revolución verde: más del doble entre 1966 y 1974 y meseta después; el pico de 1987 no se sostuvo",
+    "donde": "CSV rice-yields"
+   },
+   {
+    "nombre": "Rendimiento del arroz [1974]",
+    "valor": 4.26,
+    "unidad": "t/ha",
+    "contexto": "Revolución verde: más del doble entre 1966 y 1974 y meseta después; el pico de 1987 no se sostuvo",
+    "donde": "CSV rice-yields"
+   },
+   {
+    "nombre": "Rendimiento del arroz [1987]",
+    "valor": 5.35,
+    "unidad": "t/ha",
+    "contexto": "Revolución verde: más del doble entre 1966 y 1974 y meseta después; el pico de 1987 no se sostuvo",
+    "donde": "CSV rice-yields"
+   },
+   {
+    "nombre": "Rendimiento del arroz [2011]",
+    "valor": 3.96,
+    "unidad": "t/ha",
+    "contexto": "Revolución verde: más del doble entre 1966 y 1974 y meseta después; el pico de 1987 no se sostuvo",
+    "donde": "CSV rice-yields"
+   },
+   {
+    "nombre": "Rendimiento del arroz [2024]",
+    "valor": 4.5,
+    "unidad": "t/ha",
+    "contexto": "Revolución verde: más del doble entre 1966 y 1974 y meseta después; el pico de 1987 no se sostuvo",
+    "donde": "CSV rice-yields"
+   },
+   {
+    "nombre": "Rendimiento de cereales [1961]",
+    "valor": 1.28,
+    "unidad": "t/ha",
+    "contexto": "Segundo salto después de 1997",
+    "donde": "CSV cereal-yield"
+   },
+   {
+    "nombre": "Rendimiento de cereales [1975]",
+    "valor": 2.38,
+    "unidad": "t/ha",
+    "contexto": "Segundo salto después de 1997",
+    "donde": "CSV cereal-yield"
+   },
+   {
+    "nombre": "Rendimiento de cereales [2000]",
+    "valor": 3.23,
+    "unidad": "t/ha",
+    "contexto": "Segundo salto después de 1997",
+    "donde": "CSV cereal-yield"
+   },
+   {
+    "nombre": "Rendimiento de cereales [2024]",
+    "valor": 4.42,
+    "unidad": "t/ha",
+    "contexto": "Segundo salto después de 1997",
+    "donde": "CSV cereal-yield"
+   }
+  ],
+  "calidad": "media",
+  "notas": "El salto del arroz coincide con las variedades semienanas de los años sesenta y setenta; esta fuente no separa semilla de riego y fertilizante. Es una sola fuente (FAO): sin segunda fuente independiente para el arroz. El índice agregado de productividad total de USDA ERS sube solo 7,6 % entre 1966 y 1974 (producto +25,7 %): el salto de 1966-1974 es del arroz, no del agro en conjunto.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 text/csv; descargado y leído; verif-F17: CSV de Colombia releído (1961-2024); valores citados coinciden; la URL original devolvía todos los países (corregida)",
+   "fecha": "2026-12"
+  },
+  "cita": "FAO (2025). FAOSTAT. Our World in Data, indicadores rice-yields y cereal-yield."
+ },
+ {
+  "id": "wcr-colombia-cafe",
+  "nombre": "World Coffee Research: ficha de Colombia (variedades resistentes a la roya, edad de cafetales)",
+  "tipo": "documento",
+  "productor": "World Coffee Research",
+  "url": "https://worldcoffeeresearch.org/countries/colombia",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2024,
+   "huecos": "El 87 % no trae año explícito."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "% de área con variedades resistentes",
+   "edad de cafetales"
+  ],
+  "modulos": [
+   "economia",
+   "tierra"
+  ],
+  "usos": [
+   "calibracion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Área con variedades resistentes a la roya",
+    "valor": 87,
+    "unidad": "% (frente a 35 % en 2010)",
+    "contexto": "Castillo 2.0 liberada en 2024",
+    "donde": "página"
+   },
+   {
+    "nombre": "Cafetales jóvenes de 3 a 9 años con semilla mejorada, 2024",
+    "valor": 80.2,
+    "unidad": "% del área (678.230 ha)",
+    "contexto": "El 18,4 % son plantaciones mejoradas de más de 9 años",
+    "donde": "página"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Quedan pendientes el 30 % de cafetales resistentes en 2008 y la renovación de 2011 (117.000 ha, 83 % con resistentes, infección de roya de 44 % a 11 %): vienen de documentos de la FNC que no se pudieron abrir.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "WebFetch y curl 200; verif-F17: página releída: 35 % en 2010, 87 % hoy, 678.230 ha (80,2 %) de 3 a 9 años y 155.392 ha (18,4 %) mayores de 9; no menciona Castillo de 2005 ni años de investigación",
+   "fecha": "2026-12"
+  },
+  "cita": "World Coffee Research (2025). Colombia. https://worldcoffeeresearch.org/countries/colombia"
+ },
+ {
+  "id": "avelino-2015-roya",
+  "nombre": "Avelino et al.: las crisis de la roya del café en Colombia y Centroamérica (2008-2013)",
+  "tipo": "estudio",
+  "productor": "Food Security 7(2): 303-321 (2015)",
+  "url": "https://www.doi.org/10.1007/S12571-015-0446-9",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2008,
+   "hasta": 2013,
+   "huecos": null
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "pérdida de producción",
+   "causas económicas y meteorológicas"
+  ],
+  "modulos": [
+   "economia",
+   "tierra",
+   "parametros"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Caída de la producción en Colombia durante la epidemia",
+    "valor": 31,
+    "unidad": "% en promedio durante los años de epidemia (2008-2011) frente a 2007",
+    "contexto": "Centroamérica -16 % en 2013 frente a 2011-12 y -10 % en 2013-14 frente a 2012-13; causas: baja rentabilidad o alza de insumos, y menor amplitud térmica diaria (+0,1 °C de mínima y -0,5 °C de máxima en 2008-2011 frente a 1991-1994 en Chinchiná). Contraste con la FNC en año calendario: 12,62 millones de sacos en 2007 y 9,00 de promedio 2008-2011 = -29 %",
+    "donde": "resumen del artículo"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Resumen completo leído vía la API de Semantic Scholar; el texto de Springer exige sesión y no se abrió.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "DOI verificado en Crossref (Food Security 7: 303-321, 2015); resumen completo leído vía Semantic Scholar (verif-F17)",
+   "fecha": "2026-12"
+  },
+  "cita": "Avelino, J. et al. (2015). The coffee rust crises in Colombia and Central America (2008-2013): impacts, plausible causes and proposed solutions. Food Security 7: 303-321."
+ },
+ {
+  "id": "fnc-estadisticas-cafeteras",
+  "nombre": "Federación Nacional de Cafeteros: estadísticas cafeteras (producción, área y renovación)",
+  "tipo": "portal",
+  "productor": "Federación Nacional de Cafeteros",
+  "url": "https://federaciondecafeteros.org/wp/estadisticas-cafeteras/",
+  "url_datos": "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Diciembre-2026.xlsx",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "xlsx",
+  "cobertura": {
+   "desde": 1956,
+   "hasta": 2026,
+   "huecos": "Producción mensual de 1956 a nov-2026 (miles de sacos de 60 kg, café verde equivalente); área por departamento desde 2002 (varios departamentos «n/d» antes de 2007); precios desde 1913. Hoja «Índice» fechada en julio de 2022 aunque las series llegan a 2026."
+  },
+  "unidad": "nacional-mensual",
+  "variables": [
+   "producción mensual registrada (miles de sacos de 60 kg)",
+   "área cultivada por departamento (miles de ha)",
+   "área según edad y tecnificación (tradicional, tecnificado envejecido, tecnificado joven)",
+   "precio interno y ex-dock",
+   "valor de la cosecha"
+  ],
+  "modulos": [
+   "economia",
+   "tierra",
+   "externo"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Producción registrada [2007]",
+    "valor": 12.62,
+    "unidad": "millones de sacos de 60 kg (año calendario)",
+    "contexto": "Base de la caída de la roya",
+    "donde": "hoja «8. Producción mensual», suma de los 12 meses"
+   },
+   {
+    "nombre": "Producción registrada [2008]",
+    "valor": 11.48,
+    "unidad": "millones de sacos de 60 kg (año calendario)",
+    "contexto": "Igual a la FAO (689 mil t)",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Producción registrada [2009]",
+    "valor": 7.81,
+    "unidad": "millones de sacos de 60 kg (año calendario)",
+    "contexto": "-32 % frente a 2008",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Producción registrada [2012]",
+    "valor": 7.74,
+    "unidad": "millones de sacos de 60 kg (año calendario)",
+    "contexto": "Mínimo de la epidemia de roya",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Producción registrada [2020]",
+    "valor": 13.89,
+    "unidad": "millones de sacos de 60 kg (año calendario)",
+    "contexto": "",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Producción registrada [2021]",
+    "valor": 12.58,
+    "unidad": "millones de sacos de 60 kg (año calendario)",
+    "contexto": "-9 % frente a 2020; la FAO trae 9,34, que no es coherente con la FNC",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Área total con café [2007]",
+    "valor": 879.7,
+    "unidad": "miles de ha (corte a diciembre)",
+    "contexto": "Tecnificado joven 498,8 (57 %)",
+    "donde": "hoja «8. Área cult. según tecnifi», fila TOTAL NACIONAL"
+   },
+   {
+    "nombre": "Área total con café [2013]",
+    "valor": 974.0,
+    "unidad": "miles de ha (corte a diciembre)",
+    "contexto": "Máximo de la serie 2007-2024, tras la renovación posterior a la roya",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Área total con café [2024]",
+    "valor": 837.7,
+    "unidad": "miles de ha (corte a diciembre)",
+    "contexto": "Tecnificado joven 678,2 (81 %), igual a los 678.230 ha de WCR",
+    "donde": "idem"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Serie gremial oficial: reemplaza a la de la FAO para el café (la FAO coincide dentro de 0,1 millones de sacos en 40 de 64 años; difiere en 2015-2016, en 2021 y en la mayoría de los años anteriores a 1988). Las categorías «tradicional / tecnificado envejecido / tecnificado joven» no son lo mismo que «variedad resistente a la roya»: el 35 % de resistentes en 2010 de WCR no sale de esta hoja.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "XLSX de 466 KB descargado (verif-F17); hojas de producción mensual y de área leídas; suma anual calculada",
+   "fecha": "2026-12"
+  },
+  "cita": "Federación Nacional de Cafeteros de Colombia (2026). Estadísticas cafeteras."
+ },
+ {
+  "id": "usda-ers-productividad-agricola",
+  "nombre": "USDA ERS: International Agricultural Productivity (productividad total de factores por país, 1961-2023)",
+  "tipo": "serie",
+  "productor": "Servicio de Investigación Económica del USDA",
+  "url": "https://www.ers.usda.gov/data-products/international-agricultural-productivity",
+  "url_datos": "https://www.ers.usda.gov/media/5403/machine-readable-and-long-format-file-of-tfp-indices-and-components-for-countries-regions-countries-grouped-by-income-level-and-the-world-1961-2023.csv?v=54201",
+  "acceso": "abierto",
+  "licencia": "Dominio público",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 1961,
+   "hasta": 2023,
+   "huecos": "Actualizada el 27-ene-2026; CSV de 17 MB en formato largo (país, año, variable); índices con base 2015 = 100."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "TFP_Index",
+   "Outall_Index",
+   "Input_Index",
+   "Land_Index",
+   "Labor_Index",
+   "Capital_Index",
+   "Fertilizer_Q",
+   "IrrigArea_Q",
+   "Outcrop_Q"
+  ],
+  "modulos": [
+   "economia",
+   "tierra"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Productividad total de factores agrícola [1966]",
+    "valor": 60.8,
+    "unidad": "índice 2015 = 100",
+    "contexto": "+7,6 % hasta 1974 (65,5), mientras el producto sube 25,7 %: segunda fuente que dice que la revolución verde del arroz no mueve el agro agregado",
+    "donde": "variable TFP_Index, Colombia"
+   },
+   {
+    "nombre": "Productividad total de factores agrícola [2008]",
+    "valor": 105.0,
+    "unidad": "índice 2015 = 100",
+    "contexto": "Cae a 88,0 en 2011 (-16 %): corrobora de forma independiente el choque de roya y clima de 2008-2011",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Productividad total de factores agrícola [2011]",
+    "valor": 88.0,
+    "unidad": "índice 2015 = 100",
+    "contexto": "Recupera 100 en 2015",
+    "donde": "idem"
+   },
+   {
+    "nombre": "Productividad total de factores agrícola [2021]",
+    "valor": 97.8,
+    "unidad": "índice 2015 = 100",
+    "contexto": "-3,4 % frente a 2020: coherente con la caída moderada de la FNC y no con el -33 % de la FAO",
+    "donde": "idem"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Serie de la FAO reprocesada por el USDA; las cantidades de fertilizante (Fertilizer_Q) usan otra definición que CHAT y WDI (172.905 en 1961 frente a 71.000): no mezclarlas.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "CSV de 17,4 MB descargado (verif-F17); 1.187 filas de Colombia; TFP_Index 1961-2023 leído",
+   "fecha": "2026-12"
+  },
+  "cita": "USDA ERS. International Agricultural Productivity. https://www.ers.usda.gov/data-products/international-agricultural-productivity"
+ },
+ {
+  "id": "unodc-simci-coca-2023",
+  "nombre": "UNODC y Gobierno de Colombia: monitoreo de territorios con presencia de cultivos de coca 2023",
+  "tipo": "documento",
+  "productor": "UNODC/SIMCI y Ministerio de Justicia",
+  "url": "https://www.unodc.org/unodc/press/releases/2024/October/colombia_-potential-cocaine-production-increased-by-53-per-cent-in-2023--according-to-new-unodc-survey.html",
+  "url_datos": "https://www.ecoi.net/en/file/local/2117541/Colombia_monitoreo_2023.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2001,
+   "hasta": 2023,
+   "huecos": "El PDF es copia del repositorio ecoi.net; la serie larga está en gráficos."
+  },
+  "unidad": "departamento-anual",
+  "variables": [
+   "área de coca",
+   "rendimiento de hoja",
+   "producción potencial de cocaína",
+   "incautaciones",
+   "erradicación"
+  ],
+  "modulos": [
+   "ilegal",
+   "territorio",
+   "externo"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Área neta con coca [2022]",
+    "valor": 230000,
+    "unidad": "ha",
+    "contexto": "+10 %; Pacífico 107.078 ha",
+    "donde": "resumen de resultados"
+   },
+   {
+    "nombre": "Área neta con coca [2023]",
+    "valor": 253000,
+    "unidad": "ha",
+    "contexto": "+10 %; Pacífico 107.078 ha",
+    "donde": "resumen de resultados"
+   },
+   {
+    "nombre": "Rendimiento de hoja fresca [2022]",
+    "valor": 6.4,
+    "unidad": "t/ha/año",
+    "contexto": "+33 %",
+    "donde": "resumen de resultados"
+   },
+   {
+    "nombre": "Rendimiento de hoja fresca [2023]",
+    "valor": 8.5,
+    "unidad": "t/ha/año",
+    "contexto": "+33 %",
+    "donde": "resumen de resultados"
+   },
+   {
+    "nombre": "Cocaína potencial por hectárea cosechada [2022]",
+    "valor": 7.8,
+    "unidad": "kg/ha",
+    "contexto": "+37 %",
+    "donde": "resumen de resultados"
+   },
+   {
+    "nombre": "Cocaína potencial por hectárea cosechada [2023]",
+    "valor": 10.7,
+    "unidad": "kg/ha",
+    "contexto": "+37 %",
+    "donde": "resumen de resultados"
+   },
+   {
+    "nombre": "Producción potencial de cocaína pura [2022]",
+    "valor": 1738,
+    "unidad": "toneladas",
+    "contexto": "+53 %; los factores de conversión son de 2003-2004, así que el salto es de hoja y no de laboratorio",
+    "donde": "resumen de resultados y nota 2 de la p. 3"
+   },
+   {
+    "nombre": "Producción potencial de cocaína pura [2023]",
+    "valor": 2664,
+    "unidad": "toneladas",
+    "contexto": "+53 %; los factores de conversión son de 2003-2004, así que el salto es de hoja y no de laboratorio",
+    "donde": "resumen de resultados y nota 2 de la p. 3"
+   },
+   {
+    "nombre": "Productividad de lotes [concentración]",
+    "valor": 8.7,
+    "unidad": "t/ha/año",
+    "contexto": "Cultivo concentrado frente a campesino disperso",
+    "donde": "sección de concentración, p. 10"
+   },
+   {
+    "nombre": "Productividad de lotes [desconcentración]",
+    "valor": 7.6,
+    "unidad": "t/ha/año",
+    "contexto": "Cultivo concentrado frente a campesino disperso",
+    "donde": "sección de concentración, p. 10"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Estimación por imágenes y encuestas de campo. La producción de cocaína es «potencial» y supone que todo se cosecha y procesa. Corte de método de región: Catatumbo separado desde 2018.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "PDF descargado (17 MB) y leído con pdftotext; el comunicado de la UNODC responde 200; verif-F17: PDF releído: 230.000 a 253.000 ha, 6,4 a 8,5 t/ha, 7,8 a 10,7 kg/ha, 1.738 a 2.664 t, 8,7 y 7,6 t/ha, nota de factores 2003-2004",
+   "fecha": "2026-12"
+  },
+  "cita": "UNODC y Gobierno de Colombia (2024). Colombia: monitoreo de territorios con presencia de cultivos de coca 2023."
+ },
+ {
+  "id": "unodc-simci-coca-2024",
+  "nombre": "Censo de coca 2024 (informe publicado en junio de 2026; cobertura de prensa y panel municipal SIMCI): 261.386 ha",
+  "tipo": "documento",
+  "productor": "UNODC y Gobierno de Colombia (cobertura de prensa)",
+  "url": "https://forbes.co/actualidad/cultivos-de-coca-llegaron-a-261-000-hectareas-en-2024-tras-aumentar-35",
+  "url_datos": "https://www.datos.gov.co/resource/acs4-3wgp.json",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2024,
+   "hasta": 2024,
+   "huecos": "El PDF oficial no se pudo abrir; según una crónica no incluye el indicador de producción potencial de cocaína."
+  },
+  "unidad": "departamento-anual",
+  "variables": [
+   "área de coca",
+   "regiones",
+   "incautaciones",
+   "erradicación"
+  ],
+  "modulos": [
+   "ilegal",
+   "territorio"
+  ],
+  "usos": [
+   "entrada",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Área de coca 2024",
+    "valor": 261386,
+    "unidad": "ha",
+    "contexto": "+3,5 % frente a 2023 (252.571,7 en el panel; la UNODC redondeó 253.000); Pacífico 121.612 ha (+14 %); Catatumbo 48.739 (+11 %); Putumayo-Caquetá -14 %",
+    "donde": "Suma del panel municipal SIMCI en datos.gov.co (id acs4-3wgp): 261.386,17 ha en 2024; Forbes Colombia, 25-jun-2026, redondea a 261.000"
+   },
+   {
+    "nombre": "Incautaciones de cocaína 2024",
+    "valor": 889201,
+    "unidad": "kg",
+    "contexto": "+19 %; erradicación forzosa de 9.403 ha (-54 %)",
+    "donde": "Forbes Colombia, 25-jun-2026"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Segunda mano. La Silla Vacía registra un pulso metodológico entre el Gobierno y la UNODC antes de publicar.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "Forbes releído (261.000, 121.612, 48.739, 889.201 kg, 9.403 ha) y suma del panel datos.gov.co = 261.386,17 ha (2024), 252.571,7 (2023), 230.027,6 (2022); el PDF oficial de la UNODC no se obtuvo (verif-F17)",
+   "fecha": "2026-12"
+  },
+  "cita": "Forbes Colombia (2026-06-25). Cultivos de coca llegaron a 261.000 hectáreas en 2024. Panel municipal: SIMCI/ODC, Detección de cultivos de coca (hectáreas), datos.gov.co id acs4-3wgp."
+ },
+ {
+  "id": "minenergia-evoa-oro-aluvion",
+  "nombre": "MinEnergía y UNODC: explotación de oro de aluvión con evidencia (EVOA) por municipio",
+  "tipo": "panel",
+  "productor": "Ministerio de Minas y Energía, en datos.gov.co",
+  "url": "https://www.datos.gov.co/resource/g48d-yu62.json?$limit=1",
+  "url_datos": "https://www.datos.gov.co/resource/g48d-yu62.json",
+  "acceso": "abierto",
+  "licencia": "CC BY-SA 4.0 (licenseId CC_40_BY_SA en datos.gov.co)",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2018,
+   "hasta": 2020,
+   "huecos": "Solo tres cortes y 298 filas."
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "a_o",
+   "codigo_municipio",
+   "hectareas_con_permisos",
+   "hectareas_en_transito_a",
+   "hectareas_explotacion_ilicita",
+   "total_evidencia_explotacion"
+  ],
+  "modulos": [
+   "ilegal",
+   "territorio",
+   "tierra"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Explotación ilícita de oro de aluvión [2018]",
+    "valor": 59255,
+    "unidad": "ha (suma municipal)",
+    "contexto": "+16,8 % en dos años; evidencia total de 92.046 a 100.752 ha",
+    "donde": "consulta agregada de la API"
+   },
+   {
+    "nombre": "Explotación ilícita de oro de aluvión [2019]",
+    "valor": 64727,
+    "unidad": "ha (suma municipal)",
+    "contexto": "+16,8 % en dos años; evidencia total de 92.046 a 100.752 ha",
+    "donde": "consulta agregada de la API"
+   },
+   {
+    "nombre": "Explotación ilícita de oro de aluvión [2020]",
+    "valor": 69198,
+    "unidad": "ha (suma municipal)",
+    "contexto": "+16,8 % en dos años; evidencia total de 92.046 a 100.752 ha",
+    "donde": "consulta agregada de la API"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Detección por imágenes; los permisos y el trámite cambian de estado; sin años posteriores a 2020.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata 200; sumas calculadas con la descarga; verif-F17: sumas por año confirmadas: ilícita 59.254,8 / 64.726,9 / 69.198,4 ha; evidencia total 92.046 / 98.028 / 100.752 ha; 298 filas",
+   "fecha": "2026-12"
+  },
+  "cita": "MinEnergía (2026). Explotación de oro de aluvión (EVOA) por municipio. datos.gov.co, id g48d-yu62."
+ },
+ {
+  "id": "anh-produccion-fiscalizada-crudo",
+  "nombre": "ANH: producción fiscalizada de crudo consolidada, por campo y mes",
+  "tipo": "panel",
+  "productor": "Agencia Nacional de Hidrocarburos, en datos.gov.co",
+  "url": "https://www.datos.gov.co/resource/fdvb-hsrf.json?$limit=1",
+  "url_datos": "https://www.datos.gov.co/resource/fdvb-hsrf.json",
+  "acceso": "abierto",
+  "licencia": "CC BY-SA 4.0 (licenseId CC_40_BY_SA en datos.gov.co)",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2014,
+   "hasta": 2026,
+   "huecos": "53.237 filas; 2026 parcial (982 filas); el campo de barriles viene como texto."
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "vigencia",
+   "mes",
+   "cod_dane_municipio",
+   "operadora",
+   "contrato",
+   "tipo_contrato",
+   "campo",
+   "produccion_bls",
+   "latitud",
+   "longitud"
+  ],
+  "modulos": [
+   "economia",
+   "fiscal",
+   "territorio"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Útil para medir el efecto de las técnicas de recobro por campo y las regalías municipales. Antes de 2014 hay que usar series nacionales.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata 200; conteo por vigencia; muestra descargada; verif-F17: conteo 53.237 y filas por vigencia confirmados (2026: 982)",
+   "fecha": "2026-12"
+  },
+  "cita": "ANH (2026). Producción fiscalizada de crudo consolidada. datos.gov.co, id fdvb-hsrf."
+ },
+ {
+  "id": "anh-irr-2024",
+  "nombre": "MinEnergía y ANH: Informe de Reservas y Recursos 2024 (comunicado de prensa)",
+  "tipo": "documento",
+  "productor": "Ministerio de Minas y Energía; ANH",
+  "url": "https://anh.gov.co/documents/27288/Comunicado_de_prensa__IRR_2024.pdf",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2023,
+   "hasta": 2024,
+   "huecos": "Es el comunicado, no el informe completo."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "reservas probadas",
+   "relación reservas/producción",
+   "reservas por recobro mejorado"
+  ],
+  "modulos": [
+   "economia",
+   "fiscal",
+   "externo"
+  ],
+  "usos": [
+   "calibracion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Reservas probadas de petróleo [2023]",
+    "valor": 2020,
+    "unidad": "millones de barriles",
+    "contexto": "Relación reservas/producción de 7,1 a 7,2 años; reposición de 105 %",
+    "donde": "comunicado, primera y segunda página"
+   },
+   {
+    "nombre": "Reservas probadas de petróleo [2024]",
+    "valor": 2035,
+    "unidad": "millones de barriles",
+    "contexto": "Relación reservas/producción de 7,1 a 7,2 años; reposición de 105 %",
+    "donde": "comunicado, primera y segunda página"
+   },
+   {
+    "nombre": "Reservas 1P de petróleo por proyectos EOR-PPI",
+    "valor": 200,
+    "unidad": "% de aumento entre 2023 y 2024",
+    "contexto": "En gas +104 %",
+    "donde": "comunicado"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Falta la serie larga de reservas y el factor de recobro por campo.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "PDF descargado y leído; verif-F17: PDF releído: 2.020 y 2.035 Mbl, R/P 7,1 a 7,2 años, reposición de 105 %, EOR-PPI +200 %",
+   "fecha": "2026-12"
+  },
+  "cita": "MinEnergía y ANH (2025). Informe de Reservas y Recursos IRR 2024, comunicado del 27 de mayo de 2025."
+ },
+ {
+  "id": "fracking-colombia-2022-prensa",
+  "nombre": "Fracking en Colombia: fallo del Consejo de Estado (reportado el 8-jul-2022) y solicitud de suspensión de los pilotos Kalé y Platero (sept. de 2022)",
+  "tipo": "eventos",
+  "productor": "Bloomberg Línea; El Heraldo",
+  "url": "https://www.bloomberglinea.com/2022/07/08/consejo-de-estado-le-da-otra-vida-al-fracking-en-colombia-que-hara-petro/",
+  "url_datos": "https://www.elheraldo.co/economia/2022/09/13/ecopetrol-suspende-proyectos-de-fracking-en-colombia-938083",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2019,
+   "hasta": 2022,
+   "huecos": "Prensa secundaria: faltan la sentencia y el estado de los contratos en 2026."
+  },
+  "unidad": "evento-georreferenciado",
+  "variables": [
+   "fecha",
+   "decisión",
+   "inversión estimada"
+  ],
+  "modulos": [
+   "economia",
+   "externo",
+   "politica",
+   "fiscal"
+  ],
+  "usos": [
+   "validacion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Inversión estimada del piloto Kalé",
+    "valor": 76,
+    "unidad": "millones de USD",
+    "contexto": "Contrato de investigación de Ecopetrol, Resolución ANH 0802 del 25-nov-2020; la nota no da inversión para Platero (ExxonMobil): la cifra de USD 53 millones y el total de más de USD 130 millones de la versión anterior no se confirman",
+    "donde": "Bloomberg Línea, 8-jul-2022"
+   },
+   {
+    "nombre": "Suspensión solicitada de los contratos de Kalé y Platero",
+    "valor": 90,
+    "unidad": "días",
+    "contexto": "Ecopetrol pidió a la ANH el compás de espera mientras se decide el futuro de los pilotos; sin obras civiles ni actividades operativas",
+    "donde": "El Heraldo, 13-sep-2022"
+   }
+  ],
+  "calidad": "baja",
+  "notas": "Leídas ambas notas con WebFetch (verif-F17). El fallo del Consejo de Estado negó la nulidad de las normas técnicas para exploración y producción de hidrocarburos no convencionales: dice que no «crean, autorizan, avalan o permiten el fracking» y no decidió sobre los pilotos; la nota es del 8-jul-2022 y no da la fecha de la sentencia (7-jul no se confirma). Pendiente verificar con la sentencia.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 y texto de ambas notas leído con WebFetch (verif-F17)",
+   "fecha": "2026-12"
+  },
+  "cita": "Bloomberg Línea (2022-07-08). Consejo de Estado le da otra vida al fracking en Colombia. El Heraldo (2022-09-13). Ecopetrol suspende proyectos de fracking en Colombia."
+ },
+ {
+  "id": "upme-subasta-clpe-02-2019",
+  "nombre": "UPME y MinEnergía: comunicado de prensa 05 de 2019, primera subasta de renovables no convencionales",
+  "tipo": "documento",
+  "productor": "UPME; Ministerio de Minas y Energía",
+  "url": "https://docs.upme.gov.co/SalaPrensa/ComunicadosPrensa/Comunicado_05_2019.pdf",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2019,
+   "hasta": 2019,
+   "huecos": "No se abrieron en fuente oficial la subasta CLPE 03-2021 ni la de 2026 (995 MW solares y 100 MW de baterías, según prensa)."
+  },
+  "unidad": "evento-georreferenciado",
+  "variables": [
+   "proyectos adjudicados",
+   "MW",
+   "precio promedio",
+   "demanda objetivo"
+  ],
+  "modulos": [
+   "economia",
+   "fiscal",
+   "externo"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Capacidad adjudicada",
+    "valor": 1298,
+    "unidad": "MW (8 proyectos: 5 eólicos y 3 solares)",
+    "contexto": "Siete generadores y 22 comercializadores; meta oficial de pasar de menos de 50 MW a más de 2.200 MW en 2022",
+    "donde": "comunicado del 22-oct-2019"
+   },
+   {
+    "nombre": "Precio promedio ponderado",
+    "valor": 95.65,
+    "unidad": "pesos por kWh",
+    "contexto": "Unos 50 pesos por debajo del costo de los contratos bilaterales; topes de 200 individual y 160 promedio",
+    "donde": "comunicado del 22-oct-2019"
+   },
+   {
+    "nombre": "Energía asignada",
+    "valor": 10186,
+    "unidad": "MWh-día",
+    "contexto": "Demanda objetivo de 12.050,5; el sobrante de 1.864,5 pasó al mecanismo complementario",
+    "donde": "comunicado del 22-oct-2019"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Lo adjudicado no es lo instalado: la capacidad instalada real está en los datos de XM y de MinEnergía.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "PDF descargado y leído; verif-F17: PDF releído: 1.298 MW, 8 proyectos, 95,65 $/kWh, 12.050,5 y 10.186 MWh-día, 1.864,5 MWh-día",
+   "fecha": "2026-12"
+  },
+  "cita": "UPME y MinEnergía (2019). Comunicado de prensa 05-2019, 22 de octubre de 2019."
+ },
+ {
+  "id": "mme-fncer-proyectos",
+  "nombre": "MinEnergía: proyectos de fuentes no convencionales de energía renovable (meta FNCER) con capacidad y fecha estimada",
+  "tipo": "panel",
+  "productor": "Ministerio de Minas y Energía, en datos.gov.co",
+  "url": "https://www.datos.gov.co/resource/vy9n-w6hc.json?$limit=1",
+  "url_datos": "https://www.datos.gov.co/resource/vy9n-w6hc.json",
+  "acceso": "abierto",
+  "licencia": "CC BY-SA 4.0 (licenseId CC_40_BY_SA en datos.gov.co)",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2004,
+   "hasta": 2024,
+   "huecos": "158 proyectos (145 solares y 13 eólicos); fecha estimada de entrada de 2004 a 2024, más tres proyectos (314 MW) con la fecha ficticia 2999-12-31; incluye proyectos planeados. Actualizado por última vez en oct. de 2022."
+  },
+  "unidad": "evento-georreferenciado",
+  "variables": [
+   "proyecto",
+   "tipo",
+   "capacidad",
+   "municipio",
+   "fecha_estimada_fpo",
+   "inversi_n_estimada_cop",
+   "empleos_estimados"
+  ],
+  "modulos": [
+   "economia",
+   "territorio",
+   "fiscal"
+  ],
+  "usos": [
+   "entrada",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Capacidad de los proyectos listados [solar]",
+    "valor": 4384.35,
+    "unidad": "MW (145 solares y 13 eólicos)",
+    "contexto": "Incluye proyectos no construidos; Jepirachi (18,42 MW, 2004) es el primero",
+    "donde": "suma de la API"
+   },
+   {
+    "nombre": "Capacidad de los proyectos listados [eólico]",
+    "valor": 1615.17,
+    "unidad": "MW (145 solares y 13 eólicos)",
+    "contexto": "Incluye proyectos no construidos; Jepirachi (18,42 MW, 2004) es el primero",
+    "donde": "suma de la API"
+   }
+  ],
+  "calidad": "media",
+  "notas": "No es capacidad instalada: cruzar con XM.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata 200; sumas calculadas; verif-F17: sumas confirmadas (4.384,35 MW solar y 1.615,17 MW eólico); Jepirachi 18,42 MW en 2004; el rango «hasta 2030» del catálogo era erróneo",
+   "fecha": "2026-12"
+  },
+  "cita": "MinEnergía (2026). Meta FNCER. datos.gov.co, id vy9n-w6hc."
+ },
+ {
+  "id": "unmas-colombia-drones-2026",
+  "nombre": "UNMAS Colombia: sistemas de aeronaves no tripuladas con cargas explosivas, amenazas y desafíos emergentes",
+  "tipo": "documento",
+  "productor": "Servicio de las Naciones Unidas de Acción contra las Minas (UNMAS)",
+  "url": "https://unsco.unmissions.org/sites/default/files/2026-06/UNMAS%20Colombia%20UAS_UAV%20ESP%202026.pdf",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2018,
+   "hasta": 2026,
+   "huecos": "Cifras de Mindefensa: las definiciones de ataque difieren entre fuentes."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "ataques efectivos",
+   "víctimas de la fuerza pública",
+   "registro de pilotos y drones",
+   "departamentos"
+  ],
+  "modulos": [
+   "territorio",
+   "ilegal",
+   "estado",
+   "alianzas",
+   "externo"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Ataques efectivos con drones armados [2024]",
+    "valor": 61,
+    "unidad": "ataques",
+    "contexto": "+445 %; 63 % en Nariño, Cauca y Valle del Cauca; 7 % en Norte de Santander",
+    "donde": "secciones «Resumen general» y «Transformación del fenómeno»"
+   },
+   {
+    "nombre": "Ataques efectivos con drones armados [2025]",
+    "valor": 333,
+    "unidad": "ataques",
+    "contexto": "+445 %; 63 % en Nariño, Cauca y Valle del Cauca; 7 % en Norte de Santander",
+    "donde": "secciones «Resumen general» y «Transformación del fenómeno»"
+   },
+   {
+    "nombre": "Incidentes oficiales de drones con explosivos, 2024",
+    "valor": 119,
+    "unidad": "incidentes en 21 municipios",
+    "contexto": "Concentrados en Argelia, Suárez y El Tambo (Cauca)",
+    "donde": "sección «Transformación del fenómeno»"
+   },
+   {
+    "nombre": "Víctimas de las fuerzas militares por todo tipo de hostilidad [2023]",
+    "valor": 464,
+    "unidad": "víctimas",
+    "contexto": "+102 %",
+    "donde": "gráfico 1 y texto de víctimas"
+   },
+   {
+    "nombre": "Víctimas de las fuerzas militares por todo tipo de hostilidad [2025]",
+    "valor": 938,
+    "unidad": "víctimas",
+    "contexto": "+102 %",
+    "donde": "gráfico 1 y texto de víctimas"
+   },
+   {
+    "nombre": "Pilotos de UAS registrados [2022]",
+    "valor": 12,
+    "unidad": "pilotos",
+    "contexto": "Drones registrados de 55 a 7.291; solicitudes de vuelo de 220 (2017) a 2.376 (2025)",
+    "donde": "sección «Respuesta estatal colombiana»"
+   },
+   {
+    "nombre": "Pilotos de UAS registrados [2025]",
+    "valor": 4497,
+    "unidad": "pilotos",
+    "contexto": "Drones registrados de 55 a 7.291; solicitudes de vuelo de 220 (2017) a 2.376 (2025)",
+    "donde": "sección «Respuesta estatal colombiana»"
+   },
+   {
+    "nombre": "Primer uso ofensivo documentado",
+    "valor": 2019,
+    "unidad": "año",
+    "contexto": "Tumaco, carga de 600 g; vigilancia de cultivos de coca desde 2018",
+    "donde": "introducción"
+   },
+   {
+    "nombre": "Proyecto «Escudo Anti Drones»",
+    "valor": 1690,
+    "unidad": "millones de USD estimados",
+    "contexto": "Invitación a 117 empresas de 27 países en marzo de 2026",
+    "donde": "sección «Respuesta estatal colombiana»"
+   },
+   {
+    "nombre": "Municipios con presencia de grupos armados no estatales",
+    "valor": 71,
+    "unidad": "% (Defensoría, dic. de 2024)",
+    "contexto": "",
+    "donde": "sección «Transformación del fenómeno»"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Fuente de la ONU con datos de Mindefensa, OCHA, UARIV y la Defensoría. La prensa trae cifras muy distintas (8.395 «ataques» en 2025 según el ministro ante el Senado, de los cuales 333 efectivos).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "PDF descargado (5,8 MB) y leído con pdftotext; verif-F17: PDF releído: todas las cifras de la nota coinciden (61, 333, 445 %, 63 %, 7 %, 119 incidentes en 21 municipios, 464 a 938, 12 a 4.497 pilotos, 55 a 7.291 drones, 220 a 2.376 solicitudes, 117 empresas de 27 países, USD 1.690 millones, 71 %)",
+   "fecha": "2026-12"
+  },
+  "cita": "UNMAS Colombia (2026). Sistemas de aeronaves no tripuladas (UAS) con cargas explosivas: amenazas y desafíos emergentes para Colombia."
+ },
+ {
+  "id": "elespectador-drones-2025-senado",
+  "nombre": "El Espectador: «En 2025 se presentaron 8.395 ataques con drones», ministro de Defensa ante el Senado",
+  "tipo": "documento",
+  "productor": "El Espectador",
+  "url": "https://www.elespectador.com/judicial/en-2025-se-presentaron-8395-ataques-con-drones-mindefensa-ante-plenaria-del-senado/",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2025,
+   "hasta": 2025,
+   "huecos": "Prensa; texto leído con WebFetch (verif-F17)."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "ataques totales",
+   "ataques efectivos",
+   "muertos",
+   "heridos"
+  ],
+  "modulos": [
+   "territorio",
+   "alianzas"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Ataques con drones en 2025 según Mindefensa",
+    "valor": 8395,
+    "unidad": "ataques (333 efectivos, 4 %)",
+    "contexto": "20 muertos y 297 heridos; el ministro Pedro Sánchez lo dijo ante la plenaria del Senado el 27-ene-2026 y atribuyó los ataques sobre todo al ELN y a estructuras disidentes (Mordisco, Calarcá); la nota no da porcentajes por grupo",
+    "donde": "nota de El Espectador"
+   }
+  ],
+  "calidad": "baja",
+  "notas": "La versión anterior citaba un 88 % a disidencias y un 11 % al ELN «según el resumen»: la nota no contiene esos porcentajes y se eliminaron.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 y texto leído con WebFetch (verif-F17)",
+   "fecha": "2026-12"
+  },
+  "cita": "El Espectador (2026). En 2025 se presentaron 8.395 ataques con drones: Mindefensa ante plenaria del Senado."
+ },
+ {
+  "id": "bid-fedesarrollo-automatizacion-andinos",
+  "nombre": "Mejía y Pabón: COVID-19 y riesgo de automatización en el mercado laboral de los países andinos",
+  "tipo": "estudio",
+  "productor": "Fedesarrollo y BID (según la prensa de marzo de 2024)",
+  "url": "https://publications.iadb.org/publications/spanish/document/COVID-19-y-riesgo-de-automatizacion-en-el-mercado-laboral-de-los-paises-andinos.pdf",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2019,
+   "hasta": 2024,
+   "huecos": "El PDF devuelve 403 a clientes automáticos; las cifras son de la nota de Valora Analitik (4-mar-2024)."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "probabilidad de automatización por ocupación"
+  ],
+  "modulos": [
+   "economia",
+   "sociedad",
+   "parametros"
+  ],
+  "usos": [
+   "parametro",
+   "entrada"
+  ],
+  "parametros": [
+   {
+    "nombre": "Trabajadores con alta probabilidad de ser afectados a mediano plazo [Bolivia]",
+    "valor": 54,
+    "unidad": "%",
+    "contexto": "Promedio andino de 60 %; grupo más expuesto: 30 a 59 años con secundaria; servicios, comercio, agricultura y administrativos",
+    "donde": "Valora Analitik, 2024-03-04"
+   },
+   {
+    "nombre": "Trabajadores con alta probabilidad de ser afectados a mediano plazo [Colombia]",
+    "valor": 58,
+    "unidad": "%",
+    "contexto": "Promedio andino de 60 %; grupo más expuesto: 30 a 59 años con secundaria; servicios, comercio, agricultura y administrativos",
+    "donde": "Valora Analitik, 2024-03-04"
+   },
+   {
+    "nombre": "Trabajadores con alta probabilidad de ser afectados a mediano plazo [Ecuador]",
+    "valor": 61,
+    "unidad": "%",
+    "contexto": "Promedio andino de 60 %; grupo más expuesto: 30 a 59 años con secundaria; servicios, comercio, agricultura y administrativos",
+    "donde": "Valora Analitik, 2024-03-04"
+   },
+   {
+    "nombre": "Trabajadores con alta probabilidad de ser afectados a mediano plazo [Perú]",
+    "valor": 65,
+    "unidad": "%",
+    "contexto": "Promedio andino de 60 %; grupo más expuesto: 30 a 59 años con secundaria; servicios, comercio, agricultura y administrativos",
+    "donde": "Valora Analitik, 2024-03-04"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Método de probabilidades por ocupación (no leído). El 58 % es alto frente al 36-43 % regional que cita el BID para la IA: distinguir exposición, automatización completa y complemento.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "PDF con 403; cifras leídas en Valora Analitik (200)",
+   "fecha": "2026-12"
+  },
+  "cita": "Mejía, L. F. y Pabón, C. (2024). COVID-19 y riesgo de automatización en el mercado laboral de los países andinos. BID y Fedesarrollo. Cifras vía Valora Analitik (4-mar-2024)."
+ },
+ {
+  "id": "ilo-wb-wp121-genai-latam",
+  "nombre": "OIT y Banco Mundial (WP 121): ¿amortiguador o cuello de botella? Exposición del empleo a la IA generativa y brecha digital en América Latina",
+  "tipo": "estudio",
+  "productor": "Organización Internacional del Trabajo; Banco Mundial",
+  "url": "https://www.ilo.org/sites/default/files/2024-07/WP121_web.pdf",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": "CC BY 4.0 (OIT)",
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2019,
+   "hasta": 2024,
+   "huecos": "Colombia con encuesta de 2019; portal en línea con desgloses por país."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "exposición a IA generativa por ocupación",
+   "uso de computador en el trabajo"
+  ],
+  "modulos": [
+   "economia",
+   "sociedad",
+   "parametros"
+  ],
+  "usos": [
+   "parametro",
+   "entrada"
+  ],
+  "parametros": [
+   {
+    "nombre": "Empleos expuestos a IA generativa en América Latina y el Caribe [bajo]",
+    "valor": 26,
+    "unidad": "%",
+    "contexto": "Es más probable que aumente o transforme el empleo a que lo automatice por completo",
+    "donde": "resumen"
+   },
+   {
+    "nombre": "Empleos expuestos a IA generativa en América Latina y el Caribe [alto]",
+    "valor": 38,
+    "unidad": "%",
+    "contexto": "Es más probable que aumente o transforme el empleo a que lo automatice por completo",
+    "donde": "resumen"
+   },
+   {
+    "nombre": "Empleos con potencial de automatización total [bajo]",
+    "valor": 2,
+    "unidad": "%",
+    "contexto": "De 8 a 14 % con potencial de aumento de productividad",
+    "donde": "resumen"
+   },
+   {
+    "nombre": "Empleos con potencial de automatización total [alto]",
+    "valor": 5,
+    "unidad": "%",
+    "contexto": "De 8 a 14 % con potencial de aumento de productividad",
+    "donde": "resumen"
+   },
+   {
+    "nombre": "Colombia: empleo con alto potencial de automatización [mujeres]",
+    "valor": 5.5,
+    "unidad": "% del empleo",
+    "contexto": "Más alto entre jóvenes y con más educación e ingreso",
+    "donde": "Figura 12, p. 30"
+   },
+   {
+    "nombre": "Colombia: empleo con alto potencial de automatización [hombres]",
+    "valor": 1.6,
+    "unidad": "% del empleo",
+    "contexto": "Más alto entre jóvenes y con más educación e ingreso",
+    "donde": "Figura 12, p. 30"
+   },
+   {
+    "nombre": "Colombia: empleo con alto potencial de automatización [urbano]",
+    "valor": 3.9,
+    "unidad": "% del empleo",
+    "contexto": "Más alto entre jóvenes y con más educación e ingreso",
+    "donde": "Figura 12, p. 30"
+   },
+   {
+    "nombre": "Colombia: empleo con alto potencial de automatización [rural]",
+    "valor": 0.8,
+    "unidad": "% del empleo",
+    "contexto": "Más alto entre jóvenes y con más educación e ingreso",
+    "donde": "Figura 12, p. 30"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Mide exposición, no pérdida de empleos. La brecha digital limita a casi la mitad (17 millones) de los empleos que podrían beneficiarse.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "PDF descargado y leído con pdftotext; verif-F17: PDF releído: 26-38 % de exposición (26-27 % en Barbados, Ecuador y Bolivia hasta 37-38 % en Uruguay y Costa Rica), 2-5 % automatización total, 8-14 % aumento, Figura 12 de Colombia (5,5; 1,6; 3,9; 0,8), 17 millones de empleos",
+   "fecha": "2026-12"
+  },
+  "cita": "Gmyrek, P., Winkler, H. et al. (2024). Buffer or Bottleneck? Employment Exposure to Generative AI and the Digital Divide in Latin America. ILO Working Paper 121. Ginebra: OIT."
+ },
+ {
+  "id": "conpes-4144-ia-2025",
+  "nombre": "CONPES 4144 de 2025: política nacional de inteligencia artificial",
+  "tipo": "documento",
+  "productor": "DNP; MinTIC",
+  "url": "https://normograma.mintic.gov.co/mintic/compilacion/docs/conpes_dnp_4144_2025.htm",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2025,
+   "hasta": 2030,
+   "huecos": null
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "ejes",
+   "acciones",
+   "presupuesto"
+  ],
+  "modulos": [
+   "estado",
+   "economia"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Fecha de aprobación",
+    "valor": "2025-02-14",
+    "unidad": "fecha",
+    "contexto": "Bogotá, 14 de febrero de 2025; seis ejes estratégicos; horizonte 2024-2030",
+    "donde": "texto del CONPES en el normograma de MinTIC, encabezado"
+   },
+   {
+    "nombre": "Inversión del plan",
+    "valor": 479273,
+    "unidad": "millones de pesos",
+    "contexto": "106 acciones hasta 2030 (el texto dice «106 acciones»); inversión total aproximada",
+    "donde": "texto del CONPES en el normograma de MinTIC, resumen"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Cifras releídas en el texto del CONPES (normograma de MinTIC), no solo en el resumen del DNP.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 y primeros 100.000 caracteres del texto leídos con WebFetch (verif-F17)",
+   "fecha": "2026-12"
+  },
+  "cita": "DNP (2025). Documento CONPES 4144: Política nacional de inteligencia artificial."
+ },
+ {
+  "id": "guriev-melnikov-zhuravskaya-3g",
+  "nombre": "Guriev, Melnikov y Zhuravskaya: internet 3G y confianza en el gobierno",
+  "tipo": "estudio",
+  "productor": "Quarterly Journal of Economics 136(4): 2533-2613 (2021); CEPR DP14022",
+  "url": "https://economics.unibocconi.eu/sites/default/files/files/media/attachments/GurievMelnikovZhuravskaya20190920094220.pdf",
+  "url_datos": "https://econ.ntu.edu.tw/wp-content/uploads/2023/12/HKBU_1100721.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2008,
+   "hasta": 2017,
+   "huecos": "116 países, 2.232 regiones y 840.537 personas (Gallup World Poll); Colombia entra en la muestra global sin efecto propio."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "cobertura 3G",
+   "uso de internet",
+   "confianza en el gobierno",
+   "percepción de corrupción",
+   "voto populista"
+  ],
+  "modulos": [
+   "opinion",
+   "politica",
+   "medios",
+   "parametros"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Cobertura 3G de cero a plena: acceso a internet (primera etapa, borrador de 2019)",
+    "valor": 8.0,
+    "unidad": "puntos porcentuales",
+    "contexto": "Primera etapa, estadístico F de 23",
+    "donde": "Tabla 1, borrador de sept. de 2019"
+   },
+   {
+    "nombre": "Mismo cambio: confianza en el gobierno (borrador de 2019; el coeficiente -0,063 de la Tabla I también está en la versión de oct. de 2020)",
+    "valor": -6,
+    "unidad": "puntos porcentuales (media de 51 %); -9 en zonas rurales",
+    "contexto": "La razón de IV es de -0,78 (Tabla 1, columna 2, segunda etapa) y no de -0,75; la versión de oct. de 2020 usa la forma reducida como especificación principal. El efecto solo aparece con internet sin censura",
+    "donde": "Tabla 1, columna 2"
+   },
+   {
+    "nombre": "Mismo cambio: «el gobierno no es corrupto» (borrador de 2019)",
+    "valor": -3.6,
+    "unidad": "puntos porcentuales (media de 22 %); -5,4 en zonas rurales",
+    "contexto": "",
+    "donde": "Tabla 1, columna 5"
+   },
+   {
+    "nombre": "Europa: voto populista por pasar de cero a plena 3G [derecha] (borrador de 2019; reemplazado)",
+    "valor": 6.9,
+    "unidad": "puntos porcentuales",
+    "contexto": "Medias de 14,8 % y 6,0 % en el borrador; la versión de oct. de 2020 (Tabla IX) da 8,6 y 6,7 puntos por unidad de cobertura, con medias de 13,6 % y 6,5 %",
+    "donde": "Tabla 3"
+   },
+   {
+    "nombre": "Europa: voto populista por pasar de cero a plena 3G [izquierda] (borrador de 2019; reemplazado)",
+    "valor": 5.9,
+    "unidad": "puntos porcentuales",
+    "contexto": "Medias de 14,8 % y 6,0 % en el borrador; la versión de oct. de 2020 (Tabla IX) da 8,6 y 6,7 puntos por unidad de cobertura, con medias de 13,6 % y 6,5 %",
+    "donde": "Tabla 3"
+   },
+   {
+    "nombre": "Versión oct. de 2020: confianza en el gobierno nacional, por unidad de cobertura 3G (0 a 1)",
+    "valor": -6.3,
+    "unidad": "puntos porcentuales (-9,1 en zonas rurales; media de 51 %)",
+    "contexto": "Coeficiente -0,063 (error estándar 0,021) de la Tabla I; coincide con el borrador",
+    "donde": "Tabla I, panel A, columna 1 (versión de oct. de 2020)"
+   },
+   {
+    "nombre": "Versión oct. de 2020: confianza en el gobierno nacional, expansión media de 2008-2017 (0,39 de cobertura)",
+    "valor": -2.5,
+    "unidad": "puntos porcentuales (-3,5 en zonas rurales)",
+    "contexto": "-0,063 × 0,39 × 100; la misma expansión sube 1,4 puntos la percepción de corrupción (media de 77 %) y deja a 39 % de la población con acceso a banda ancha móvil. Para mover un modelo con trayectoria real de cobertura usar esta escala, no la de 0 a 1",
+    "donde": "introducción y sección III (versión de oct. de 2020)"
+   },
+   {
+    "nombre": "Efecto sobre la confianza con internet sin censura, por unidad de cobertura 3G",
+    "valor": -10.0,
+    "unidad": "puntos porcentuales",
+    "contexto": "Coeficiente -0,100; el término cruzado con censura de internet es +0,105: el efecto neto con internet censurado es cercano a cero. Es el término cruzado que debe usar el motor",
+    "donde": "Tabla V, panel A, columna 1 (versión de oct. de 2020)"
+   },
+   {
+    "nombre": "Versión oct. de 2020: voto populista de derecha en Europa, por unidad de cobertura 3G",
+    "valor": 8.6,
+    "unidad": "puntos porcentuales (+4,6 con la expansión media de una década)",
+    "contexto": "Izquierda: 6,7 por unidad (+3,6 en una década); populistas no clasificados -3,8 (no significativo); verdes y oposición no populista sin efecto",
+    "donde": "Tabla IX, columnas 1 y 2 (versión de oct. de 2020)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Dos versiones: el borrador de sept. de 2019 (URL principal) y el manuscrito de oct. de 2020, aceptado en la QJE 136(4): 2533-2613 (url_datos; copia alojada fuera del sitio de la revista, el texto publicado exige suscripción). El coeficiente de confianza (-0,063) no cambia entre versiones, pero la presentación sí: en 2019 se leía «de cero a plena cobertura = -6 puntos»; en 2020 la cifra de cabecera es -2,5 puntos para la expansión media de 2008-2017. Los coeficientes del voto populista sí cambiaron (6,9 y 5,9 en 2019; 8,6 y 6,7 en 2020). Efecto global: su validez en Colombia no está probada.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "borrador de 2019 y manuscrito de oct. de 2020 descargados y leídos con pdftotext (verif-F17); Tablas I, III, V y IX revisadas",
+   "fecha": "2026-12"
+  },
+  "cita": "Guriev, S., Melnikov, N. y Zhuravskaya, E. (2021). 3G Internet and Confidence in Government. Quarterly Journal of Economics 136(4): 2533-2613."
+ },
+ {
+  "id": "fergusson-molina-facebook",
+  "nombre": "Fergusson y Molina: Facebook causa protestas (Documentos CEDE 18002)",
+  "tipo": "estudio",
+  "productor": "Universidad de los Andes, CEDE",
+  "url": "https://ideas.repec.org/p/col/000089/018002.html",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2004,
+   "hasta": 2019,
+   "huecos": "Panel de países, cerca de 15 años; la salida de Facebook por idioma es la variación exógena; el PDF del repositorio no se obtuvo, solo el resumen de IDEAS."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "protestas",
+   "acceso a Facebook",
+   "conflicto interno"
+  ],
+  "modulos": [
+   "sociedad",
+   "politica",
+   "medios",
+   "parametros"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Efecto de Facebook sobre las protestas ciudadanas",
+    "valor": "positivo y considerable, sin magnitud extraída",
+    "unidad": "",
+    "contexto": "«Significativo y de buen tamaño» según el resumen; además: sin efecto sobre cambio de régimen, democratización o gobernanza; moviliza también a ciudadanos contra la oposición en zonas menos democráticas; Facebook reduce el conflicto interno (visibilidad que disuade la violencia)",
+    "donde": "resumen"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Pendiente leer la tabla principal para sacar la elasticidad: el repositorio de Uniandes devolvió una página HTML.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl 200 en IDEAS/RePEc; resumen leído; PDF no obtenido; verif-F17: resumen completo leído en IDEAS",
+   "fecha": "2026-12"
+  },
+  "cita": "Fergusson, L. y Molina, C. (2021). Facebook Causes Protests. Documentos CEDE 18002, Universidad de los Andes (fecha de IDEAS: 2021)."
+ },
+ {
+  "id": "manacorda-tesei-2020",
+  "nombre": "Manacorda y Tesei: tecnología liberadora, teléfonos móviles y movilización política en África",
+  "tipo": "estudio",
+  "productor": "Econometrica 88(2): 533-567",
+  "url": "https://doi.org/10.3982/ECTA14392",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1998,
+   "hasta": 2012,
+   "huecos": "África entera, 1998-2012; la cobertura de señal móvil se combina con protestas georreferenciadas y participación individual."
+  },
+  "unidad": "evento-georreferenciado",
+  "variables": [
+   "cobertura móvil",
+   "protestas",
+   "crisis económicas"
+  ],
+  "modulos": [
+   "sociedad",
+   "politica",
+   "parametros"
+  ],
+  "usos": [
+   "parametro",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Condición del efecto",
+    "valor": "los móviles movilizan protesta solo en recesiones",
+    "unidad": "",
+    "contexto": "Los móviles son «instrumentales» para la movilización masiva, pero solo en recesiones; el resumen de Crossref no menciona autocracia ni control de los medios tradicionales: esa condición aparece en Guriev et al. para 3G y queda pendiente de confirmar en el texto de Manacorda y Tesei",
+    "donde": "resumen"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Efecto interactivo con el ciclo económico: útil para un término cruzado entre cobertura y crisis.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "DOI responde 200; resumen completo leído vía Crossref (verif-F17)",
+   "fecha": "2026-12"
+  },
+  "cita": "Manacorda, M. y Tesei, A. (2020). Liberation Technology: Mobile Phones and Political Mobilization in Africa. Econometrica 88(2): 533-567."
+ },
+ {
+  "id": "pierskalla-hollenbach-2013",
+  "nombre": "Pierskalla y Hollenbach: tecnología y acción colectiva, cobertura celular y violencia política en África",
+  "tipo": "estudio",
+  "productor": "American Political Science Review",
+  "url": "https://www.cambridge.org/core/journals/american-political-science-review/article/abs/technology-and-collective-action-the-effect-of-cell-phone-coverage-on-political-violence-in-africa/E81CFF7B9CB576D612E6D3ECDAF493C4",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2007,
+   "hasta": 2008,
+   "huecos": "África; el periodo 2007-2008 no se confirma en el resumen; Shapiro y Weidmann (Irak) hallan el signo contrario: ambigüedad."
+  },
+  "unidad": "evento-georreferenciado",
+  "variables": [
+   "cobertura celular",
+   "eventos violentos organizados"
+  ],
+  "modulos": [
+   "territorio",
+   "alianzas",
+   "parametros"
+  ],
+  "usos": [
+   "parametro",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Signo del efecto de la cobertura sobre la violencia organizada",
+    "valor": "positivo en África; negativo en Irak",
+    "unidad": "",
+    "contexto": "«La cobertura celular aumenta significativa y sustancialmente la probabilidad de conflicto violento» (resumen de Cambridge); robusto a especificaciones de corte transversal, variables instrumentales y panel",
+    "donde": "resumen"
+   }
+  ],
+  "calidad": "media",
+  "notas": "No se encontró estudio causal para municipios colombianos: es el hueco principal del canal territorial.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl 200 en Cambridge; resumen leído en la página (verif-F17)",
+   "fecha": "2026-12"
+  },
+  "cita": "Pierskalla, J. H. y Hollenbach, F. M. (2013). Technology and Collective Action: The Effect of Cell Phone Coverage on Political Violence in Africa. American Political Science Review."
+ },
+ {
+  "id": "rosato-2014-un-millon-de-voces",
+  "nombre": "Rosato: nuevos medios y activismo por la paz, el caso de «Un millón de voces contra las FARC»",
+  "tipo": "estudio",
+  "productor": "Ciencia Política (2014)",
+  "url": "https://biblat.unam.mx/en/revista/ciencia-politica/articulo/new-media-and-peace-activism-the-case-of-one-million-voices-against-farc",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2008,
+   "hasta": 2008,
+   "huecos": "Estudio de caso."
+  },
+  "unidad": "evento-georreferenciado",
+  "variables": [
+   "membresía del grupo en Facebook",
+   "marcha del 4-feb-2008"
+  ],
+  "modulos": [
+   "sociedad",
+   "politica",
+   "medios"
+  ],
+  "usos": [
+   "validacion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Crecimiento del grupo de Facebook en 2008",
+    "valor": 250000,
+    "unidad": "miembros en pocos días (265.833 según un artículo citado)",
+    "contexto": "Grupo creado a comienzos de enero de 2008 (4-ene según otras fuentes) por varios organizadores, entre ellos Óscar Morales; más de 10.000 miembros en menos de 3 días y unos 250.000 pocos días después (cifra de las fuentes del propio grupo); marcha del 4-feb-2008; las cifras de asistentes varían mucho entre fuentes",
+    "donde": "Wikipedia («Un millón de voces contra las FARC»); el artículo de Rosato no se pudo abrir"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Evento clave de movilización por red. No hay una cifra única de asistencia y no se cita ninguna.",
+  "verificado": {
+   "estado": "pendiente",
+   "como": "verif-F17: el curl 200 en Biblat es la página de verificación anti-bot y el de la UAB la de Anubis, sin el registro; la existencia del artículo y la inicial del autor («V.») no se confirmaron; la cifra de 250.000 sale de Wikipedia (fuentes del propio grupo)",
+   "fecha": "2026-12"
+  },
+  "cita": "Rosato, V. (2014). Nuevos medios y activismo por la paz: el caso de «Un millón de voces contra las FARC». Ciencia Política."
+ },
+ {
+  "id": "giraldo-luque-2009-facebook-4-feb",
+  "nombre": "Giraldo Luque: el movimiento ciudadano del 4 de febrero de 2008, ¿Facebook, polarización o participación?",
+  "tipo": "estudio",
+  "productor": "Ruta (Universitat Autònoma de Barcelona), 2009",
+  "url": "https://ddd.uab.cat/record/48285",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2008,
+   "hasta": 2009,
+   "huecos": null
+  },
+  "unidad": "evento-georreferenciado",
+  "variables": [
+   "red social",
+   "participación",
+   "polarización"
+  ],
+  "modulos": [
+   "sociedad",
+   "politica",
+   "medios"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Concluye que el contexto político y el efecto de red pueden fortalecer o dañar la participación.",
+  "verificado": {
+   "estado": "pendiente",
+   "como": "verif-F17: el HTTP 200 es la página de Anubis (prueba de trabajo anti-bot) del repositorio de la UAB; el registro no se leyó",
+   "fecha": "2026-12"
+  },
+  "cita": "Giraldo Luque, S. (2009). Colombia: el caso del movimiento ciudadano del 4 de febrero de 2008. ¿Facebook, polarización o participación? Ruta."
+ },
+ {
+  "id": "dfrlab-paro-2021-desinformacion",
+  "nombre": "DFRLab: desinformación durante el paro nacional de Colombia, mayo de 2021",
+  "tipo": "documento",
+  "productor": "Atlantic Council DFRLab",
+  "url": "https://dfrlab.org/2021/05/07/misinformation-about-colombias-national-strike-spreads-online-and-on-air",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2021,
+   "hasta": 2021,
+   "huecos": "No se leyó el texto."
+  },
+  "unidad": "evento-georreferenciado",
+  "variables": [
+   "desinformación",
+   "canales"
+  ],
+  "modulos": [
+   "medios",
+   "sociedad",
+   "opinion"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Evidencia cualitativa: no mide efectos.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl 200",
+   "fecha": "2026-12"
+  },
+  "cita": "DFRLab (2021-05-07). Misinformation about Colombia's national strike spreads online and on air."
+ },
+ {
+  "id": "aker-2010-niger-moviles",
+  "nombre": "Aker: información de mercados cercanos y lejanos, teléfonos móviles y mercados agrícolas en Níger",
+  "tipo": "estudio",
+  "productor": "American Economic Journal: Applied Economics 2(3): 46-59",
+  "url": "https://econpapers.repec.org/article/aeaaejapp/v_3a2_3ay_3a2010_3ai_3a3_3ap_3a46-59.htm",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2001,
+   "hasta": 2006,
+   "huecos": "Níger."
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "dispersión de precios de granos"
+  ],
+  "modulos": [
+   "economia",
+   "parametros"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Reducción de la dispersión de precios de granos tras la telefonía móvil [bajo]",
+    "valor": 10,
+    "unidad": "%",
+    "contexto": "Resumen de EconPapers: el servicio móvil introducido entre 2001 y 2006 explica una reducción de 10 a 16 % de la dispersión de precios de granos; el efecto es mayor en pares de mercados con más costo de transporte. «Precios al consumidor del mijo» y los efectos menores en precios al productor no están en el resumen (no verificado)",
+    "donde": "resumen de EconPapers (DOI 10.1257/app.2.3.46)"
+   },
+   {
+    "nombre": "Reducción de la dispersión de precios de granos tras la telefonía móvil [alto]",
+    "valor": 16,
+    "unidad": "%",
+    "contexto": "Resumen de EconPapers: el servicio móvil introducido entre 2001 y 2006 explica una reducción de 10 a 16 % de la dispersión de precios de granos; el efecto es mayor en pares de mercados con más costo de transporte. «Precios al consumidor del mijo» y los efectos menores en precios al productor no están en el resumen (no verificado)",
+    "donde": "resumen de EconPapers (DOI 10.1257/app.2.3.46)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Efecto muy dependiente del cultivo y de la distancia a mercados. Jensen (2007, QJE) halló un efecto mayor en la pesca de Kerala.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "GET 206 en EconPapers; valores leídos en resúmenes; verif-F17: resumen completo leído en EconPapers: 10 a 16 % y servicio móvil 2001-2006",
+   "fecha": "2026-12"
+  },
+  "cita": "Aker, J. C. (2010). Information from Markets Near and Far: Mobile Phones and Agricultural Markets in Niger. AEJ: Applied Economics 2(3): 46-59."
+ },
+ {
+  "id": "jensen-2007-kerala-moviles",
+  "nombre": "Jensen: el aprovisionamiento digital, información, mercados y bienestar en la pesca del sur de la India",
+  "tipo": "estudio",
+  "productor": "Quarterly Journal of Economics 122(3): 879-924",
+  "url": "https://econpapers.repec.org/article/oupqjecon/v_3a122_3ay_3a2007_3ai_3a3_3ap_3a879-924..htm",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 1996,
+   "hasta": 2001,
+   "huecos": "Kerala, India; el resumen dice que el servicio móvil llegó entre 1997 y 2001."
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "dispersión de precios",
+   "desperdicio",
+   "bienestar"
+  ],
+  "modulos": [
+   "economia",
+   "parametros"
+  ],
+  "usos": [
+   "parametro",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Efecto de los móviles",
+    "valor": "reducción drástica de la dispersión de precios y eliminación del desperdicio, sin magnitud extraída",
+    "unidad": "",
+    "contexto": "Casi cumplimiento de la ley de un solo precio",
+    "donde": "resumen"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "No se extrajeron magnitudes. Una crítica señala que los datos van de 1996 a 2001.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "GET 206 en EconPapers; resumen leído; verif-F17: resumen completo leído en EconPapers (servicio móvil 1997-2001; «eliminación completa del desperdicio»)",
+   "fecha": "2026-12"
+  },
+  "cita": "Jensen, R. (2007). The Digital Provide: Information (Technology), Market Performance, and Welfare in the South Indian Fisheries Sector. QJE 122(3): 879-924."
+ },
+ {
+  "id": "palacios-fenech-2013-difusion-latam",
+  "nombre": "Palacios Fenech: la difusión de productos nuevos en Latinoamérica, un acercamiento comparativo",
+  "tipo": "estudio",
+  "productor": "Academia, Revista Latinoamericana de Administración 26(1): 77-107",
+  "url": "https://www.redalyc.org/pdf/716/71629937005.pdf",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1977,
+   "hasta": 2008,
+   "huecos": "Datos de Euromonitor (% de hogares), nueve países y ocho productos."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "tasa de difusión q",
+   "potencial de mercado N",
+   "año de adopción",
+   "tiempo hasta el despegue"
+  ],
+  "modulos": [
+   "parametros",
+   "economia",
+   "opinion"
+  ],
+  "usos": [
+   "parametro",
+   "calibracion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Celular en Colombia, modelo de Mansfield (p=0) [q]",
+    "valor": 0.38,
+    "unidad": "por año; índice de potencial",
+    "contexto": "El segundo panel de la tabla da q=0,32 y N=103,23: la tabla del PDF está desordenada, con dos especificaciones sin rotular",
+    "donde": "Tabla III, p. 85"
+   },
+   {
+    "nombre": "Celular en Colombia, modelo de Mansfield (p=0) [N]",
+    "valor": 108.96,
+    "unidad": "por año; índice de potencial",
+    "contexto": "El segundo panel de la tabla da q=0,32 y N=103,23: la tabla del PDF está desordenada, con dos especificaciones sin rotular",
+    "donde": "Tabla III, p. 85"
+   },
+   {
+    "nombre": "Celular, promedio de nueve países [q]",
+    "valor": 0.42,
+    "unidad": "por año; índice de potencial",
+    "contexto": "El modelo de Bass dio resultados poco fiables, con parámetros no significativos o negativos",
+    "donde": "texto, p. 84"
+   },
+   {
+    "nombre": "Celular, promedio de nueve países [N]",
+    "valor": 98.82,
+    "unidad": "por año; índice de potencial",
+    "contexto": "El modelo de Bass dio resultados poco fiables, con parámetros no significativos o negativos",
+    "donde": "texto, p. 84"
+   },
+   {
+    "nombre": "Celular en Colombia: año de adopción",
+    "valor": 1997,
+    "unidad": "año",
+    "contexto": "Primer año con al menos 0,01 % de penetración en hogares; 1 año hasta el despegue",
+    "donde": "Tabla IV, p. 87"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Mide hogares, no personas; Euromonitor es comercial. El año de adopción (1997) difiere del primer dato de la UIT (1994) por la unidad de medida.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "PDF descargado y leído con pdftotext; verif-F17: PDF releído: q 0,38 y N 108,96 (Colombia), q 0,42 y N 98,82 (promedio), año de adopción 1997 en la Tabla IV",
+   "fecha": "2026-12"
+  },
+  "cita": "Palacios Fenech, J. (2013). The diffusion of new products in Latin America: a new comparative approach. Academia, Revista Latinoamericana de Administración 26(1): 77-107."
+ },
+ {
+  "id": "gewehr-2019-bass-tic",
+  "nombre": "Gewehr, Ruffoni y Carvalho: dinámica de la difusión tecnológica en economías desarrolladas y en desarrollo (modelo de Bass, G7 y BRICS)",
+  "tipo": "estudio",
+  "productor": "Estudios Económicos XXXVI(73): 71-107",
+  "url": "https://www.redalyc.org/journal/5723/572362863003/572362863003.pdf",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1990,
+   "hasta": 2014,
+   "huecos": "No incluye Colombia; datos de la UIT."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "p",
+   "q",
+   "m por país y tecnología"
+  ],
+  "modulos": [
+   "parametros",
+   "economia"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Bass celular, Brasil [p]",
+    "valor": 0.0011,
+    "unidad": "por año; % de población",
+    "contexto": "Linealización de Bass; errores de ajuste de 0,2 % a 5,1 %",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, Brasil [q]",
+    "valor": 0.3029,
+    "unidad": "por año; % de población",
+    "contexto": "Linealización de Bass; errores de ajuste de 0,2 % a 5,1 %",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, Brasil [m]",
+    "valor": 167,
+    "unidad": "por año; % de población",
+    "contexto": "Linealización de Bass; errores de ajuste de 0,2 % a 5,1 %",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, China [p]",
+    "valor": 0.0015,
+    "unidad": "por año; %",
+    "contexto": "",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, China [q]",
+    "valor": 0.2642,
+    "unidad": "por año; %",
+    "contexto": "",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, China [m]",
+    "valor": 120,
+    "unidad": "por año; %",
+    "contexto": "",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, Sudáfrica [p]",
+    "valor": 0.0026,
+    "unidad": "por año; %",
+    "contexto": "",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, Sudáfrica [q]",
+    "valor": 0.2572,
+    "unidad": "por año; %",
+    "contexto": "",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, Sudáfrica [m]",
+    "valor": 175,
+    "unidad": "por año; %",
+    "contexto": "",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, India [p]",
+    "valor": 0.0,
+    "unidad": "por año; %",
+    "contexto": "p es cero: todo contagio",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, India [q]",
+    "valor": 0.7395,
+    "unidad": "por año; %",
+    "contexto": "p es cero: todo contagio",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, India [m]",
+    "valor": 76,
+    "unidad": "por año; %",
+    "contexto": "p es cero: todo contagio",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, Rusia [p]",
+    "valor": 0.0,
+    "unidad": "por año; %",
+    "contexto": "",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, Rusia [q]",
+    "valor": 0.7857,
+    "unidad": "por año; %",
+    "contexto": "",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass celular, Rusia [m]",
+    "valor": 154,
+    "unidad": "por año; %",
+    "contexto": "",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "Bass internet, Brasil [p]",
+    "valor": 0.0012,
+    "unidad": "por año; %",
+    "contexto": "China 0,0003 / 0,4029 / 56; India 0,0002 / 0,2677 / 62; Rusia 0,0004 / 0,3110 / 104; Sudáfrica 0,0002 / 0,2788 / 135 (p, q, m)",
+    "donde": "Figura 3"
+   },
+   {
+    "nombre": "Bass internet, Brasil [q]",
+    "valor": 0.3373,
+    "unidad": "por año; %",
+    "contexto": "China 0,0003 / 0,4029 / 56; India 0,0002 / 0,2677 / 62; Rusia 0,0004 / 0,3110 / 104; Sudáfrica 0,0002 / 0,2788 / 135 (p, q, m)",
+    "donde": "Figura 3"
+   },
+   {
+    "nombre": "Bass internet, Brasil [m]",
+    "valor": 58,
+    "unidad": "por año; %",
+    "contexto": "China 0,0003 / 0,4029 / 56; India 0,0002 / 0,2677 / 62; Rusia 0,0004 / 0,3110 / 104; Sudáfrica 0,0002 / 0,2788 / 135 (p, q, m)",
+    "donde": "Figura 3"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Sirve de prior para países sin serie propia. Las estimaciones de F17 para Colombia caen dentro de este rango: q de 0,25 a 0,46 y p inferior a 0,01.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "PDF descargado y leído con pdftotext; verif-F17: PDF releído: los parámetros del celular (Figura 2) y de internet (Figura 3) de Brasil, China, India, Rusia y Sudáfrica coinciden; errores de ajuste de 0,2 a 5,1 %",
+   "fecha": "2026-12"
+  },
+  "cita": "Gewehr, A. C., Ruffoni, J. y Carvalho, A. M. (2019). Technological diffusion dynamics in developed and developing economies: an analysis for the ICT. Estudios Económicos 36(73): 71-107."
+ },
+ {
+  "id": "gamboa-otero-2009-movil-colombia",
+  "nombre": "Gamboa y Otero: estimación del patrón de difusión de la telefonía móvil, el caso de Colombia",
+  "tipo": "estudio",
+  "productor": "Telecommunications Policy 33(10-11): 611-620",
+  "url": "https://ideas.repec.org/a/eee/telpol/v33yi10-11p611-620.html",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1994,
+   "hasta": 2008,
+   "huecos": "Resumen leído; no se obtuvo el texto."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "suscriptores",
+   "nivel de saturación"
+  ],
+  "modulos": [
+   "parametros",
+   "economia"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Modelo preferido",
+    "valor": "logístico",
+    "unidad": "",
+    "contexto": "La prueba formal lo eligió sobre el Gompertz; el nivel de saturación es compatible con varias SIM por persona. El resumen no da valores numéricos",
+    "donde": "resumen"
+   },
+   {
+    "nombre": "Año esperado de saturación",
+    "valor": 2013,
+    "unidad": "año",
+    "contexto": "La serie del Banco Mundial pasa de 99 a 109 suscripciones por 100 entre 2010 y 2013 y sigue creciendo",
+    "donde": "resumen y WDI"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Sirve para validar fuera de muestra el ajuste de Bass.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "WebFetch 200 en IDEAS; resumen leído; verif-F17: resumen completo releído en IDEAS: logístico y saturación esperada en 2013",
+   "fecha": "2026-12"
+  },
+  "cita": "Gamboa, L. F. y Otero, J. (2009). An estimation of the pattern of diffusion of mobile phones: The case of Colombia. Telecommunications Policy 33(10-11): 611-620."
+ },
+ {
+  "id": "van-den-bulte-stremersch-2004-contagio",
+  "nombre": "Van den Bulte y Stremersch: contagio social y heterogeneidad de ingreso en la difusión de productos nuevos (metaanálisis de q/p)",
+  "tipo": "estudio",
+  "productor": "Marketing Science 23(4): 530-544; ERIM ERS-2003-077-MKT",
+  "url": "https://repub.eur.nl/pub/1012/ERS%20077%20Stremersch%20van%20den%20Bulte.pdf",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1960,
+   "hasta": 2000,
+   "huecos": "293 observaciones, 52 bienes de consumo duradero y 28 países; la búsqueda de estimaciones publicadas cubre de ene. de 1969 a may. de 2000; los años de cada serie no se verificaron."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "q/p",
+   "Gini",
+   "dimensiones de Hofstede",
+   "estándares en competencia"
+  ],
+  "modulos": [
+   "parametros",
+   "opinion",
+   "sociedad"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Elasticidad de q/p respecto del Gini del ingreso",
+    "valor": 12.6,
+    "unidad": "elasticidad (t de 3,90)",
+    "contexto": "Sin estándares en competencia; con ellos el efecto simple es negativo (-2,7 a -3,5)",
+    "donde": "Tabla 2, modelo 3 del documento de trabajo"
+   },
+   {
+    "nombre": "Efecto del individualismo sobre ln(q/p)",
+    "valor": -0.109,
+    "unidad": "por punto del índice (t de -1,79)",
+    "contexto": "Masculinidad +0,277 (t de 5,35); distancia al poder +0,100",
+    "donde": "Tabla 2, modelo 3 del documento de trabajo"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Valores del documento de trabajo de 2003: la versión publicada puede diferir. Contagio y heterogeneidad no se separan del todo. Los valores de Hofstede para Colombia no se verificaron. Verificación (verif-F17): coeficientes de la Tabla 2, modelo 3 confirmados (LNGINI 12,593, t 3,90; IDV -0,109; PDI 0,100; MAS 0,277). Cuidado al extrapolar: las variables están centradas en la media, LNGINI va de -1,16 a -0,49 (Gini de 0,31 a 0,61) con media -1,02 (Gini de 0,36) y una desviación de 0,13; el Gini de Colombia, cerca de 0,5, está en el rango pero a 2-3 desviaciones de la media, lo que multiplica q/p por más de 100 en la fórmula. Con estándares en competencia el efecto simple del Gini es negativo (-2,7 a -3,5). Usarlo como dirección, no como punto.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "PDF descargado y leído con pdftotext; verif-F17: PDF releído: Tabla 2, modelo 3, y rango del Gini de la muestra",
+   "fecha": "2026-12"
+  },
+  "cita": "Van den Bulte, C. y Stremersch, S. (2004). Social Contagion and Income Heterogeneity in New Product Diffusion: A Meta-Analytic Test. Marketing Science 23(4): 530-544."
+ },
+ {
+  "id": "bass-1969-modelo",
+  "nombre": "Bass (1969): un modelo de crecimiento de nuevos productos de consumo duradero",
+  "tipo": "estudio",
+  "productor": "Management Science 15(5): 215-227",
+  "url": "https://doi.org/10.1287/mnsc.15.5.215",
+  "url_datos": null,
+  "acceso": "pago",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1969,
+   "hasta": 1969,
+   "huecos": null
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "p",
+   "q",
+   "m"
+  ],
+  "modulos": [
+   "parametros"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Origen de la ecuación F(t) = (1 - exp(-(p+q)t)) / (1 + (q/p) exp(-(p+q)t)) usada en la nota.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "El DOI devuelve 403 al cliente automático; verif-F17: metadatos confirmados en Crossref (Management Science 15(5): 215-227, 1969); en el original el título dice «A New Product Growth for Model Consumer Durables»",
+   "fecha": "2026-12"
+  },
+  "cita": "Bass, F. M. (1969). A New Product Growth Model for Consumer Durables. Management Science 15(5): 215-227."
+ },
+ {
+  "id": "mintic-subasta-4g-2013",
+  "nombre": "MinTIC: subasta de espectro 4G del 26-jun-2013 y subasta de espectro del 20-dic-2019",
+  "tipo": "documento",
+  "productor": "Ministerio de Tecnologías de la Información y las Comunicaciones",
+  "url": "https://www.mintic.gov.co/portal/715/w3-article-404719.html",
+  "url_datos": "https://www.mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/124659:Subasta-del-espectro-el-proyecto-de-conectividad-movil-mas-ambicioso-del-pais",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2019,
+   "huecos": "Páginas de prensa y del proceso; la página de 2013 trae adjudicatarios, bandas y recaudo, pero no precios por bloque."
+  },
+  "unidad": "evento-georreferenciado",
+  "variables": [
+   "fecha",
+   "operadores",
+   "bandas"
+  ],
+  "modulos": [
+   "economia",
+   "estado",
+   "externo"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Fecha de la subasta 4G",
+    "valor": "2013-06-26",
+    "unidad": "fecha",
+    "contexto": "Adjudicatarios: Claro (2.500 MHz FDD, 30 MHz), Movistar (AWS, 30 MHz), UT Tigo-ETB (AWS, 30 MHz), Avantel (AWS, 30 MHz) y DirecTV (2.500 MHz FDD 30 MHz y TDD 40 MHz)",
+    "donde": "página del proceso 2013 (url)"
+   },
+   {
+    "nombre": "Empresas con espectro IMT en la subasta 4G",
+    "valor": 5,
+    "unidad": "empresas",
+    "contexto": "La página no dice cuántas eran operadores nuevos: la cifra de 2 nuevos de la versión anterior no se confirma",
+    "donde": "página del proceso 2013 (url)"
+   },
+   {
+    "nombre": "Recaudo de la subasta 4G",
+    "valor": 770535,
+    "unidad": "millones de pesos",
+    "contexto": "",
+    "donde": "página del proceso 2013 (url)"
+   },
+   {
+    "nombre": "Fecha de la subasta de espectro de 2019",
+    "valor": "2019-12-20",
+    "unidad": "fecha",
+    "contexto": "Bandas de 700, 1.900 y 2.500 MHz; cuatro empresas habilitadas (Claro, Movistar, Tigo y Partners); MinTIC identificó 5.766 localidades sin cobertura y 10,4 millones de personas que solo acceden a datos móviles 2G o 3G",
+    "donde": "página de noticias (url_datos); el resultado no figura en la nota"
+   }
+  ],
+  "calidad": "media",
+  "notas": "La url_datos de la versión anterior se describía como parte de la subasta 4G de 2013 pero es la noticia previa a la subasta del 20-dic-2019. El Plan Vive Digital (2010) no aparece en ninguna de las dos páginas: sin segunda fuente abierta en esta ronda. Faltan la subasta 5G (resolución de dic. de 2022 según búsqueda).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 y texto de ambas páginas leído con WebFetch (verif-F17)",
+   "fecha": "2026-12"
+  },
+  "cita": "MinTIC (2013). Asignación de espectro IMT, proceso 2013, subasta 4G; Plan Vive Digital."
+ },
+ {
+  "id": "secop-ii-contratos-electronicos",
+  "nombre": "Agencia Nacional de Contratación Pública: SECOP II, contratos electrónicos",
+  "tipo": "panel",
+  "productor": "Colombia Compra Eficiente, en datos.gov.co",
+  "url": "https://www.datos.gov.co/resource/jbjy-vk9h.json?$limit=1",
+  "url_datos": "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+  "acceso": "abierto",
+  "licencia": "CC BY-SA 4.0 (licenseId CC_40_BY_SA en datos.gov.co)",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2015,
+   "hasta": 2026,
+   "huecos": "5.754.936 filas; fecha de firma de 2015 (10 filas) a 2026, más 65.873 filas sin fecha; a partir de 2018 hay más de 140 mil contratos por año. El módulo de estado cubre este conjunto con más detalle."
+  },
+  "unidad": "empresa",
+  "variables": [
+   "nombre_entidad",
+   "departamento",
+   "proceso_de_compra",
+   "id_contrato",
+   "estado_contrato",
+   "valor",
+   "categoría"
+  ],
+  "modulos": [
+   "estado",
+   "fiscal"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Se lista aquí por el canal «contratación electrónica reduce la discrecionalidad»: no se halló estudio colombiano con magnitud.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata 200; conteo de 5.754.936 filas; muestra descargada; verif-F17: conteo 5.754.936 y contratos por año de firma confirmados",
+   "fecha": "2026-12"
+  },
+  "cita": "Colombia Compra Eficiente (2026). SECOP II: contratos electrónicos. datos.gov.co, id jbjy-vk9h."
+ }
+]

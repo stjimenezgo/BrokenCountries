@@ -1,0 +1,1824 @@
+[
+ {
+  "id": "cev-parapolitica-estado-de-autodefensa-2022",
+  "nombre": "Partidos políticos y paramilitarismo: «el Estado de Autodefensa» (consultoría para la Comisión de la Verdad)",
+  "tipo": "documento",
+  "productor": "Comisión de la Verdad (consultoría de Juan Diego Restrepo E., financiada por Redprodepaz)",
+  "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+  "url_datos": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1998,
+   "hasta": 2022,
+   "huecos": "Cubre solo los pactos que llegaron a sentencia; no es una base tabular. Los datos de partido y departamento están en tablas del texto."
+  },
+  "unidad": "evento-georreferenciado (pacto) y sentencia",
+  "variables": [
+   "pacto",
+   "fecha",
+   "alcance (municipal, departamental, nacional)",
+   "departamento",
+   "estructura de las AUC",
+   "partidos y movimientos",
+   "condición del aforado",
+   "situación jurídica",
+   "sentencia citada"
+  ],
+  "modulos": [
+   "alianzas",
+   "politica",
+   "territorio"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Sentencias condenatorias de la Corte Suprema contra aforados por vínculos con las AUC",
+    "valor": "88 (35 senadores, 37 representantes, 16 gobernadores)",
+    "unidad": "sentencias, 2006-2022",
+    "contexto": "Base de la consultoría",
+    "donde": "Capítulo 2, «El fenómeno en datos»"
+   },
+   {
+    "nombre": "Departamentos con aforados condenados",
+    "valor": "18 de 32",
+    "unidad": "departamentos",
+    "contexto": "Penetración regional de la alianza paramilitares-partidos",
+    "donde": "Capítulo 2"
+   },
+   {
+    "nombre": "Partidos y movimientos a los que pertenecían los condenados",
+    "valor": 12,
+    "unidad": "partidos",
+    "contexto": "Conservador, Liberal, Cambio Radical, Colombia Democrática, Partido de la U, entre otros",
+    "donde": "Capítulo 2"
+   },
+   {
+    "nombre": "Estructuras de las AUC con alianzas políticas",
+    "valor": 16,
+    "unidad": "estructuras",
+    "contexto": "Bloque Norte, Centauros, Cacique Nutibara, Central Bolívar, Catatumbo, entre otras. La tabla de la CEV lista 16 filas, con las Autodefensas Campesinas de Casanare/del Casanare repetidas: 15 estructuras distintas",
+    "donde": "Capítulo 2, tabla «Estructuras AUC» (pp. 23-24 del PDF impreso)"
+   },
+   {
+    "nombre": "Pactos documentados entre AUC y políticos",
+    "valor": 10,
+    "unidad": "pactos, mar-2000 a sep-2003",
+    "contexto": "Granadazo, El Cañito, Chivolo, Ralito, Urabá, Magdalena, Barranco de Loba, Caramelo, Casanare, El Difícil",
+    "donde": "Tabla del capítulo 4"
+   },
+   {
+    "nombre": "Comisión máxima a contratistas pactada en el Granadazo",
+    "valor": 10,
+    "unidad": "% del contrato",
+    "contexto": "Declaración de un jefe paramilitar ante Justicia y Paz (versión libre); parámetro para el módulo de fuga",
+    "donde": "Apartado 4.1 (numerado así en la fuente), declaración de un jefe paramilitar; el apartado 5.9 (Casanare) lista además «aportes del 10 % de cuotas de toda contratación» entre 14 puntos"
+   },
+   {
+    "nombre": "Votantes en la convención de Chivolo",
+    "valor": "410 (266 contra 138)",
+    "unidad": "votantes",
+    "contexto": "Elección interna del candidato a la Gobernación del Magdalena, 28-sep-2000",
+    "donde": "Apartado 5.3"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Compilación secundaria apoyada en sentencias primarias de la Corte Suprema, Justicia y Paz y la Fiscalía. Incluye testimonios de condenados que pueden ser interesados. Evita nombrar personas en el módulo; usa las sentencias citadas en el pie de página si hace falta.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 application/pdf (1,4 MB); pdftotext; leído contra el texto: 88 sentencias (35 senadores, 37 representantes, 16 gobernadores, cap. 2), 18 de 32 departamentos, 12 partidos, tabla de 16 estructuras, tabla de 10 pactos, 10 % del Granadazo (apartado 4.1), Chivolo 410/266/138 con condena de 90 meses del 23-feb-2011 (apartado 5.3) y el detalle de los otros ocho pactos.",
+   "fecha": "2026-12"
+  },
+  "cita": "Restrepo E., J. D. (2022). Partidos políticos y paramilitarismo: «el Estado de Autodefensa». Comisión para el Esclarecimiento de la Verdad, la Convivencia y la No Repetición."
+ },
+ {
+  "id": "cnmh-paramilitarismo-balance-2018",
+  "nombre": "Paramilitarismo: balance de la contribución del CNMH al esclarecimiento histórico",
+  "tipo": "documento",
+  "productor": "Centro Nacional de Memoria Histórica",
+  "url": "https://centrodememoriahistorica.gov.co/wp-content/uploads/2020/01/PARAMILITARISMO.pdf",
+  "url_datos": "https://centrodememoriahistorica.gov.co/wp-content/uploads/2020/01/PARAMILITARISMO.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1965,
+   "hasta": 2018,
+   "huecos": "No es base de datos; es síntesis de los informes del CNMH."
+  },
+  "unidad": "documento",
+  "variables": [
+   "marco legal habilitante",
+   "regiones",
+   "actores",
+   "relaciones con el Estado, empresas y políticos"
+  ],
+  "modulos": [
+   "alianzas",
+   "territorio",
+   "ilegal"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Marco legal que amparó las primeras autodefensas",
+    "valor": "Decreto 3398 de 1965 y Ley 48 de 1968",
+    "unidad": "normas",
+    "contexto": "Los primeros grupos fueron auspiciados por las Fuerzas Militares con ese amparo",
+    "donde": "pp. 47-48"
+   },
+   {
+    "nombre": "Norma que creó los servicios de vigilancia «Convivir»",
+    "valor": "Decreto 356 de 1994 (el texto del CNMH escribe 354)",
+    "unidad": "norma",
+    "contexto": "Se cuenta como norma habilitante del fenómeno",
+    "donde": "p. 48"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "El CNMH escribe «Decreto 354 de 1994»; la norma de seguridad privada es el 356 (confirmado por la sentencia C-572 de 1997).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 application/pdf (6,7 MB); pdftotext; leído el pasaje de las pp. 47-48 (Decreto 3398 de 1965, Ley 48 de 1968 y «Decreto 354 de 1994»).",
+   "fecha": "2026-12"
+  },
+  "cita": "Centro Nacional de Memoria Histórica (2018). Paramilitarismo: balance de la contribución del CNMH al esclarecimiento histórico. Bogotá: CNMH."
+ },
+ {
+  "id": "cnmh-informe-4-puerto-boyaca-2019",
+  "nombre": "El Estado suplantado: las autodefensas de Puerto Boyacá (Informe n.º 4)",
+  "tipo": "documento",
+  "productor": "Centro Nacional de Memoria Histórica",
+  "url": "https://centrodememoriahistorica.gov.co/wp-content/uploads/2022/06/El-Estado-suplantado-Autodefensas-Puerto-Boyaca.pdf",
+  "url_datos": "https://centrodememoriahistorica.gov.co/wp-content/uploads/2022/06/El-Estado-suplantado-Autodefensas-Puerto-Boyaca.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1982,
+   "hasta": 1991,
+   "huecos": "636 páginas sobre un solo caso regional; extrapolar con cuidado."
+  },
+  "unidad": "documento (estudio de caso regional)",
+  "variables": [
+   "origen del grupo (reunión de 1982)",
+   "ACDEGAM (1983-1991)",
+   "actores: Ejército, ganaderos, empresas, narcotráfico"
+  ],
+  "modulos": [
+   "alianzas",
+   "territorio",
+   "ilegal"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Fecha del origen del proyecto paramilitar de Puerto Boyacá",
+    "valor": "principios de 1982",
+    "unidad": "fecha",
+    "contexto": "Reunión del alcalde militar, delegados de Texas Petroleum Company, Comité de Ganaderos y oficiales del Batallón Bárbula. El mismo informe recoge versiones que la sitúan en febrero o a mediados de 1982",
+    "donde": "capítulo 1 (Medina, 1990; Fiscalía)"
+   },
+   {
+    "nombre": "Vigencia de ACDEGAM como organización de ganaderos",
+    "valor": "1983-1991",
+    "unidad": "años",
+    "contexto": "Asociación de Campesinos y Ganaderos del Magdalena Medio",
+    "donde": "capítulo 2"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "La presencia de delegados de empresa en la reunión la citan fuentes secundarias (Medina, 1990; Fiscalía No. 34); el CNMH no la califica como delito de la empresa.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 application/pdf (11,7 MB); pdftotext; leídos el pasaje de la reunión de 1982 (capítulo 1; Medina 1990, p. 173; Fiscalía No. 34) y la vigencia de Acdegam 1983-1991.",
+   "fecha": "2026-12"
+  },
+  "cita": "Centro Nacional de Memoria Histórica (2019). El Estado suplantado: las autodefensas de Puerto Boyacá. Informe n.º 4."
+ },
+ {
+  "id": "corteidh-19-comerciantes-2004",
+  "nombre": "Caso 19 Comerciantes vs. Colombia (sentencia de fondo, 5-jul-2004)",
+  "tipo": "documento",
+  "productor": "Corte Interamericana de Derechos Humanos",
+  "url": "https://biblioteca.corteidh.or.cr/tablas/fichas/19comerciantes.pdf",
+  "url_datos": "https://edld.ehrac.org.uk/wp-content/uploads/2023/08/19_Comerciantes_ESP_Official.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1987,
+   "hasta": 2004,
+   "huecos": "El sitio corteidh.or.cr bloquea a curl y a WebFetch (403); la ficha de la biblioteca y la copia del EHRAC (texto completo) sí responden."
+  },
+  "unidad": "documento (fallo internacional)",
+  "variables": [
+   "hechos",
+   "responsabilidad del Estado",
+   "vínculos entre grupo paramilitar y agentes estatales",
+   "legislación de los años sesenta"
+  ],
+  "modulos": [
+   "alianzas",
+   "territorio"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Fecha de la sentencia de fondo, reparaciones y costas",
+    "valor": "5-jul-2004 (Serie C n.º 109)",
+    "unidad": "fecha",
+    "contexto": "La Corte concluyó que el grupo paramilitar tenía estrechos vínculos con agentes estatales",
+    "donde": "ficha técnica, fila 7"
+   },
+   {
+    "nombre": "Decreto que tipificó grupos de sicarios y de autodefensa",
+    "valor": "27-ene-1988 (Decreto Legislativo 0180)",
+    "unidad": "fecha",
+    "contexto": "Primera medida legislativa para «contrarrestar» a los grupos delictivos surgidos de las autodefensas",
+    "donde": "Sentencia, párr. 84.f y 120 (copia EHRAC)"
+   },
+   {
+    "nombre": "Suspensión del porte de armas de uso privativo (parágrafo 3 del art. 33 del Decreto 3398)",
+    "valor": "19-abr-1989 (Decreto 0815); inexequible el 25-may-1989 (Corte Suprema)",
+    "unidad": "fecha",
+    "contexto": "Fin del amparo legal de los grupos de autodefensa",
+    "donde": "Sentencia, párr. 84.g y 120 (copia EHRAC)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "La copia del EHRAC trae el texto completo (párr. 84, 113 y 116-120). Lo que la Corte tuvo por probado: las normas de 1965 y 1968 dieron base legal a los grupos de autodefensa, el Estado impulsó su creación y desde 1985 muchos se volvieron delincuenciales. La tesis de que la norma «tuvo por efecto el surgimiento y fortalecimiento» de los paramilitares desde mediados de los sesenta es un alegato de la Comisión (párr. 113.e), no una conclusión de la Corte.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 application/pdf en la ficha de la biblioteca (77 kB, leída) y en la copia del EHRAC (775 kB, texto completo leído: párr. 84, 113 y 116-120). corteidh.or.cr devuelve 403 a curl y a WebFetch.",
+   "fecha": "2026-12"
+  },
+  "cita": "Corte IDH (2004). Caso de los 19 Comerciantes vs. Colombia. Fondo, reparaciones y costas. Serie C n.º 109."
+ },
+ {
+  "id": "corteidh-union-patriotica-2022",
+  "nombre": "Caso Integrantes y militantes de la Unión Patriótica vs. Colombia (Serie C n.º 455, 27-jul-2022)",
+  "tipo": "documento",
+  "productor": "Corte Interamericana de Derechos Humanos (resumen: Columbia Global Freedom of Expression)",
+  "url": "https://globalfreedomofexpression.columbia.edu/wp-content/uploads/2024/04/Membros-e-militantes-da-Union-Patriotica-vs.-Colombia.pdf",
+  "url_datos": "https://globalfreedomofexpression.columbia.edu/wp-content/uploads/2024/04/Membros-e-militantes-da-Union-Patriotica-vs.-Colombia.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1984,
+   "hasta": 2022,
+   "huecos": "El resumen está en portugués; la sentencia original (corteidh.or.cr, seriec_455_esp.pdf) bloquea a bots."
+  },
+  "unidad": "documento (fallo internacional)",
+  "variables": [
+   "hechos",
+   "número de víctimas",
+   "alianza contra la UP",
+   "responsabilidad del Estado"
+  ],
+  "modulos": [
+   "alianzas",
+   "politica"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Víctimas de violencia contra la UP",
+    "valor": "aproximadamente 6.000",
+    "unidad": "personas",
+    "contexto": "Militantes y simpatizantes",
+    "donde": "sección «Fatos»"
+   },
+   {
+    "nombre": "Fecha de fundación de la UP",
+    "valor": "28-may-1985",
+    "unidad": "fecha",
+    "contexto": "Tras el proceso de paz de los «Acuerdos de la Uribe»",
+    "donde": "sección «Fatos»"
+   },
+   {
+    "nombre": "Duración de la violencia sistemática contra la UP",
+    "valor": "1985-2006",
+    "unidad": "años",
+    "contexto": "Exterminio con colaboración, aquiescencia o falta de prevención de las autoridades",
+    "donde": "Resumen de Columbia, sección «Direção do provimento»"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Describe una «alianza entre grupos paramilitares, sectores de la política tradicional, fuerzas de seguridad del Estado y grupos empresariales» contra la UP.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 application/pdf (299 kB); pdftotext; leído el resumen de Columbia (en portugués): serie C n.º 455, 27-jul-2022, UP formada el 28-may-1985, unas seis mil víctimas, exterminio de 1985 a 2006. corteidh.or.cr devuelve 403.",
+   "fecha": "2026-12"
+  },
+  "cita": "Corte IDH (2022). Caso Integrantes y militantes de la Unión Patriótica vs. Colombia. Excepciones preliminares, fondo, reparaciones y costas. Serie C n.º 455."
+ },
+ {
+  "id": "corte-suprema-ap8040-2016-proceso-26625",
+  "nombre": "Corte Suprema de Justicia, Sala de Casación Penal, auto AP8040-2016 (proceso 26625, parapolítica)",
+  "tipo": "documento",
+  "productor": "Corte Suprema de Justicia, Sala de Casación Penal",
+  "url": "https://www.cortesuprema.gov.co/corte/wp-content/uploads/relatorias/pe/b1feb2017/AP8040-2016.pdf",
+  "url_datos": "https://www.cortesuprema.gov.co/corte/wp-content/uploads/relatorias/pe/b1feb2017/AP8040-2016.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1998,
+   "hasta": 2016,
+   "huecos": "Providencia reservada: solo se publica su extracto relevante. No cubre todas las sentencias de la parapolítica."
+  },
+  "unidad": "documento (fallo)",
+  "variables": [
+   "estrategia paramilitar 1998-1999 para penetrar el poder local, regional y nacional"
+  ],
+  "modulos": [
+   "alianzas",
+   "politica"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Es la fuente primaria de la tesis de que entre 1998 y 1999 las AUC diseñaron la estrategia de penetrar los poderes públicos; la cita la consultoría de la Comisión de la Verdad.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 application/pdf (234 kB); pdftotext; leído el encabezado (AP8040-2016, auto interlocutorio del 23-nov-2016, concierto para delinquir) y el pasaje de 1998 y 1999 sobre la estrategia para penetrar los niveles local, regional y nacional.",
+   "fecha": "2026-12"
+  },
+  "cita": "Corte Suprema de Justicia, Sala de Casación Penal (23-nov-2016). Auto interlocutorio AP8040-2016, proceso 26625."
+ },
+ {
+  "id": "doj-chiquita-aucs-2007",
+  "nombre": "U.S. v. Chiquita Brands International: comunicado del Departamento de Justicia sobre el acuerdo de culpabilidad (19-mar-2007)",
+  "tipo": "documento",
+  "productor": "U.S. Department of Justice",
+  "url": "https://www.justice.gov/archive/opa/pr/2007/March/07_nsd_161.html",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 1997,
+   "hasta": 2007,
+   "huecos": "Un solo caso de empresa; la defensa de la compañía fue la extorsión."
+  },
+  "unidad": "evento (caso empresarial)",
+  "variables": [
+   "pagos a las AUC",
+   "monto",
+   "filial Banadex",
+   "sanción"
+  ],
+  "modulos": [
+   "alianzas",
+   "ilegal",
+   "economia"
+  ],
+  "usos": [
+   "validacion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Pagos de la empresa a las AUC",
+    "valor": "más de 100 pagos por más de USD 1,7 millones",
+    "unidad": "USD, 1997-2004",
+    "contexto": "Pagos mensuales casi siempre, a través de Banadex",
+    "donde": "comunicado 07-161"
+   },
+   {
+    "nombre": "Multa penal",
+    "valor": 25,
+    "unidad": "millones de USD",
+    "contexto": "Acuerdo de culpabilidad de marzo de 2007",
+    "donde": "comunicado 07-161"
+   },
+   {
+    "nombre": "Pagos posteriores a la primera revelación al Departamento de Justicia",
+    "valor": "20 pagos por más de USD 300.000",
+    "unidad": "USD, 24-abr-2003 a 4-feb-2004",
+    "contexto": "La empresa siguió pagando tras la autodenuncia",
+    "donde": "comunicado 07-161"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Fuente de la empresa-AUC con fallo (acuerdo de culpabilidad ante un juez federal el 19-mar-2007; la sentencia estaba fijada para el 1-jun-2007 y su texto no se leyó). Los pagos fueron en Urabá y Santa Marta.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 text/html; leído el comunicado 07-161 del 19-mar-2007: más de 100 pagos por más de USD 1,7 millones (1997-4-feb-2004), USD 25 millones de multa, cinco años de libertad condicional y 20 pagos por más de USD 300.000 tras el 24-abr-2003.",
+   "fecha": "2026-12"
+  },
+  "cita": "U.S. Department of Justice (2007). Chiquita Brands International pleads guilty to making payments to a designated terrorist organization and agrees to pay $25 million fine. Comunicado 07-161."
+ },
+ {
+  "id": "pax-colombia-acuerdos-de-paz",
+  "nombre": "PA-X: base de acuerdos de paz (acuerdos de Colombia)",
+  "tipo": "portal",
+  "productor": "Universidad de Edimburgo (PeaceRep)",
+  "url": "https://pax.peaceagreements.org/",
+  "url_datos": "https://www.peaceagreements.org/cms/documents/4482/pax_data_2257_agreements_20-07-26.csv",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "csv / xlsx (con libro de códigos en PDF)",
+  "cobertura": {
+   "desde": 1990,
+   "hasta": 2025,
+   "huecos": "Colombia: 239 acuerdos en la versión 10 (20-jul-2026): 1990-2004, 2008, 2012-2017 y 2022-2025; sin acuerdos codificados en 2005-2007, 2009-2011 ni 2018-2021. El número de documento del CSV cambia con cada versión (página de descargas: pax.peaceagreements.org/downloads/)."
+  },
+  "unidad": "acuerdo",
+  "variables": [
+   "fecha (Dat)",
+   "nombre del acuerdo (Agt)",
+   "partes (Part)",
+   "terceros y testigos (ThrdPart)",
+   "etapa del proceso (Stage)",
+   "tipo de acuerdo (Agtp)",
+   "proceso de paz (PPName)",
+   "provisiones codificadas (279 columnas)"
+  ],
+  "modulos": [
+   "alianzas",
+   "territorio"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Acuerdo político con el M-19 (Gobierno, partidos, M-19, Iglesia Católica)",
+    "valor": "9-mar-1990",
+    "unidad": "fecha",
+    "contexto": "Acuerdo n.º 168 de PA-X",
+    "donde": "peaceagreements.org/view/168"
+   },
+   {
+    "nombre": "Acuerdo de Santa Fe de Ralito (Gobierno-AUC)",
+    "valor": "15-jul-2003",
+    "unidad": "fecha",
+    "contexto": "Acuerdo n.º 167; testigos: Comisión Exploratoria de Paz e Iglesia Católica",
+    "donde": "peaceagreements.org/view/167"
+   },
+   {
+    "nombre": "Comunicado Pastrana-Marulanda (Acuerdo de Caquetania)",
+    "valor": "2-may-1999",
+    "unidad": "fecha",
+    "contexto": "Acuerdo n.º 162",
+    "donde": "peaceagreements.org/view/162"
+   },
+   {
+    "nombre": "Acuerdos de Colombia en PA-X v10",
+    "valor": 239,
+    "unidad": "acuerdos, 1990-2025",
+    "contexto": "Filtro Con == Colombia en el CSV descargado",
+    "donde": "pax_data_2257_agreements_20-07-26.csv"
+   },
+   {
+    "nombre": "Acuerdos de Colombia en 2022-2025 (paz total)",
+    "valor": 110,
+    "unidad": "acuerdos (4 en 2022, 43 en 2023, 34 en 2024, 29 en 2025)",
+    "contexto": "Cubre las mesas de la Ley 2272 de 2022, que la nota consideraba sin cronología",
+    "donde": "columna Dat del CSV"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Base codificada de provisiones; útil para codificar el contenido de las concesiones entre Gobierno y grupos armados.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 en el portal, en la búsqueda por país (formulario sin resultados en el HTML) y en los acuerdos 162, 167 y 168 (HEAD devuelve 405). Descargado pax_data_2257_agreements_20-07-26.csv (3,6 MB, versión 10): 2.257 acuerdos, 239 de Colombia; leídas las fechas, partes y terceros de los n.º 162, 167 y 168.",
+   "fecha": "2026-12"
+  },
+  "cita": "Bell, C. et al. PA-X Peace Agreement Database. Universidad de Edimburgo."
+ },
+ {
+  "id": "kroc-peace-accords-matrix",
+  "nombre": "Peace Accords Matrix (Instituto Kroc, Universidad de Notre Dame): seguimiento del Acuerdo Final de Colombia",
+  "tipo": "portal",
+  "productor": "Instituto Kroc de Estudios Internacionales de Paz",
+  "url": "https://peaceaccords.nd.edu/",
+  "url_datos": "https://peaceaccords.nd.edu/data",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "xlsx (formato largo y ancho) con libros de códigos en PDF (español e inglés)",
+  "cobertura": {
+   "desde": 2016,
+   "hasta": 2025,
+   "huecos": "Conjunto «2025 PAM Colombia Barometer» (hojas de 55.488 filas en formato largo); la licencia no se leyó."
+  },
+  "unidad": "disposición del acuerdo (seguimiento anual)",
+  "variables": [
+   "estipulación (stipulation)",
+   "punto, tema y subtema del Acuerdo Final",
+   "categoría PAM e instrumento de política",
+   "mes-año (month_year, desde dec_2016)",
+   "nivel de implementación general (general_imp_level)",
+   "nivel de implementación de género y étnico"
+  ],
+  "modulos": [
+   "alianzas",
+   "territorio"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Sirve para validar el cumplimiento de lo pactado en 2016 (qué parte del acuerdo se implementó).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 text/html en la página principal; con agente de navegador la página /data lista el conjunto «2025 PAM Colombia Barometer Dataset». Descargado Colombia_PAM_CB_ColombiaMatrix_Long-2.xlsx (31 MB): hojas final_data, general_matrix, gender_submatrix y ethnic_submatrix; 55.488 filas y 33 columnas (estipulación por mes desde dic-2016 con general_imp_level).",
+   "fecha": "2026-12"
+  },
+  "cita": "Kroc Institute for International Peace Studies. Peace Accords Matrix."
+ },
+ {
+  "id": "ucdp-colombia",
+  "nombre": "UCDP: Uppsala Conflict Data Program (Colombia)",
+  "tipo": "portal",
+  "productor": "Universidad de Uppsala",
+  "url": "https://ucdp.uu.se/country/100",
+  "url_datos": "https://ucdp.uu.se/downloads/",
+  "acceso": "abierto",
+  "licencia": "CC BY 4.0 (según la página de descargas)",
+  "formato": "csv / xlsx / rds / dta en zip; API JSON con token",
+  "cobertura": {
+   "desde": 1964,
+   "hasta": 2025,
+   "huecos": "Díadas gobierno-rebelde desde 1964 (v26.1); eventos georreferenciados GED desde 1989. La API exige token (401 sin él)."
+  },
+  "unidad": "evento georreferenciado y díada",
+  "variables": [
+   "díadas (dyad_id, side_a, side_b, year, intensity_level)",
+   "eventos GED (country, year, best, high, low, side_a, side_b, latitude, longitude, adm_1, adm_2)",
+   "violencia unilateral",
+   "actores y apoyo externo"
+  ],
+  "modulos": [
+   "alianzas",
+   "territorio",
+   "ilegal"
+  ],
+  "usos": [
+   "validacion",
+   "calibracion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Eventos de violencia organizada de Colombia en GED v26.1",
+    "valor": 16481,
+    "unidad": "eventos, 1989-2025",
+    "contexto": "Filtro country == Colombia",
+    "donde": "ged261-csv.zip, GEDEvent_v26_1.csv"
+   },
+   {
+    "nombre": "Muertes (estimación central) en esos eventos",
+    "valor": 48897,
+    "unidad": "personas, columna best",
+    "contexto": "Suma de best de los eventos de Colombia",
+    "donde": "ged261-csv.zip"
+   },
+   {
+    "nombre": "Díadas gobierno-rebelde de Colombia",
+    "valor": 8,
+    "unidad": "díadas (116 filas díada-año, 1964-2025)",
+    "contexto": "ELN, EMBF, EPL, EPL-Los Pelusos, FARC, FARC-Segunda Marquetalia, FARC-EMC y M-19",
+    "donde": "ucdp-dyadic-261-csv.zip"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "GED v26.1: 16.481 eventos de Colombia en 1989-2025 y 48.897 muertes (best). Díadas: Gobierno contra ELN, EMBF, EPL, EPL-Los Pelusos, FARC, FARC-Segunda Marquetalia, FARC-EMC y M-19. Los conjuntos One-sided, Non-state y Actor están en la misma página de descargas.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 en la página del país y en descargas; la API (ucdpapi.pcr.uu.se) responde 401: exige token. Descargados ucdp-dyadic-261-csv.zip (50 kB) y ged261-csv.zip (39 MB): GED v26.1 con 16.481 eventos de Colombia 1989-2025 y 48.897 muertes (best); díadas con 116 filas y 8 díadas 1964-2025. La página declara licencia CC BY 4.0.",
+   "fecha": "2026-12"
+  },
+  "cita": "Uppsala Conflict Data Program (UCDP). Universidad de Uppsala."
+ },
+ {
+  "id": "dpi-2020-bid",
+  "nombre": "Database of Political Institutions (DPI2020)",
+  "tipo": "panel",
+  "productor": "Banco Interamericano de Desarrollo (publicación DPI2020; autoría por verificar)",
+  "url": "https://publications.iadb.org/en/database-political-institutions-2020-dpi2020",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "dta / xlsx (por verificar)",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "La página del BID quedó tras un desafío de Cloudflare; cobertura, autoría y nombres de variables por verificar (la edición DPI2020 se anuncia como panel país-año)."
+  },
+  "unidad": "país-año",
+  "variables": [
+   "fraccionalización del gobierno y de la oposición",
+   "escaños del partido de gobierno y de la oposición",
+   "coalición de gobierno",
+   "años en el cargo"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Medida agregada de la coalición de gobierno por año; no identifica pactos específicos.",
+  "verificado": {
+   "estado": "pendiente",
+   "como": "curl: HEAD 403 y GET 403 text/html (desafío de Cloudflare, también con agente de navegador); WebFetch: 403. No se leyó ni la ficha ni un archivo. Estado cambiado de solo_pagina a pendiente porque el contenido nunca se vio.",
+   "fecha": "2026-12"
+  },
+  "cita": "Banco Interamericano de Desarrollo. Database of Political Institutions 2020 (DPI2020)."
+ },
+ {
+  "id": "vdem-v-party",
+  "nombre": "V-Party: conjunto de datos de partidos de V-Dem",
+  "tipo": "panel",
+  "productor": "V-Dem Institute (Universidad de Gotemburgo)",
+  "url": "https://v-dem.net/data/v-party-dataset/",
+  "url_datos": null,
+  "acceso": "registro_gratuito",
+  "licencia": null,
+  "formato": "SPSS, Stata, CSV, R (zip con libro de códigos y unidades de partido)",
+  "cobertura": {
+   "desde": 1970,
+   "hasta": 2019,
+   "huecos": "Variables de expertos (identidad y organización) 1970-2019; participación de voto y escaños 1900-2019. Versión 2 (feb-2022): no incluye 2020 en adelante. 3.467 partidos y 3.151 elecciones en el mundo."
+  },
+  "unidad": "partido-año",
+  "variables": [
+   "v2paseatshare",
+   "v2pavote",
+   "v2pariglef (izquierda-derecha económica)",
+   "v2paanteli (antielitismo)",
+   "v2papeople",
+   "v2paid (identificador de partido)"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "parametro"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Útil para ubicar partidos en el eje gobierno-oposición y su clientelismo.",
+  "verificado": {
+   "estado": "requiere_registro",
+   "como": "curl 200 text/html; leída la página (versión 2, feb-2022). Descargados y leídos el libro de códigos (2,5 MB) y la lista de unidades de partido (2,3 MB): Colombia con 15 partidos (PDA, PCC, PLC, AD-M19, ANAPO, MSN, CD, AV, PIN, NL y otros); la descarga de datos pide un formulario con correo.",
+   "fecha": "2026-12"
+  },
+  "cita": "V-Dem Institute (2022). V-Party Dataset, versión 2."
+ },
+ {
+  "id": "eu-eom-colombia-2026-informe-final",
+  "nombre": "Misión de Observación Electoral de la Unión Europea, Colombia 2026: informe final",
+  "tipo": "documento",
+  "productor": "Unión Europea, Misión de Observación Electoral",
+  "url": "https://www.eeas.europa.eu/sites/default/files/2026/documents/Informe%20final%20EU%20EOM%20Colombia%202026%20ES.pdf",
+  "url_datos": "https://www.eeas.europa.eu/sites/default/files/2026/documents/Informe%20final%20EU%20EOM%20Colombia%202026%20ES.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2025,
+   "hasta": 2026,
+   "huecos": "Un solo ciclo electoral."
+  },
+  "unidad": "elección (nacional)",
+  "variables": [
+   "coaliciones y consultas interpartidistas",
+   "resultados",
+   "financiación",
+   "CITREP",
+   "medios y redes",
+   "CNE"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas",
+   "medios"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Segunda vuelta presidencial 21-jun-2026: ganador",
+    "valor": 49.6,
+    "unidad": "% de los votos",
+    "contexto": "Frente a 48,7 %, por unos 250.000 votos",
+    "donde": "Resumen y capítulo de resultados"
+   },
+   {
+    "nombre": "Participación en la segunda vuelta",
+    "valor": 63,
+    "unidad": "% del censo",
+    "contexto": "Récord de las tres elecciones del ciclo; el capítulo de resultados da 63,6 % (26.344.960 votantes), 5,7 puntos más que en 2022",
+    "donde": "Capítulo de resultados"
+   },
+   {
+    "nombre": "Votos del electorado que eligieron las curules CITREP",
+    "valor": "3,2 % del electorado elige el 8,8 % de las curules de la Cámara (la nota 30 del informe da 3,5 %)",
+    "unidad": "%",
+    "contexto": "16 curules de paz; permeables a grupos armados e intereses políticos tradicionales",
+    "donde": "Resumen"
+   },
+   {
+    "nombre": "Consultas interpartidistas del 8-mar-2026",
+    "valor": 3,
+    "unidad": "consultas",
+    "contexto": "Gran Consulta por Colombia (centroderecha), Frente por la Vida (centroizquierda) y Consulta de las Soluciones (centro); los derrotados deben respaldar al ganador",
+    "donde": "Resumen"
+   },
+   {
+    "nombre": "Primera vuelta presidencial del 31-may-2026",
+    "valor": "43,7 % (De la Espriella) y 40,9 % (Cepeda)",
+    "unidad": "% de los votos",
+    "contexto": "Participación de 57,9 %; Valencia tercera y Fajardo cuarto, ningún otro candidato sobre 1 %",
+    "donde": "Capítulo de resultados"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Fuente primaria independiente sobre cómo se formaron coaliciones en 2026 (fusión del Pacto Histórico, consultas, apoyos en la segunda vuelta).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 application/pdf (7,8 MB); pdftotext; verificados contra el texto: 49,6 % y 48,7 % (250.000 votos), participación de 63 % (resumen) y 63,6 % con 26.344.960 votantes (capítulo de resultados), 3,2 % y 8,8 % de las CITREP, tres consultas del 8-mar y primera vuelta (43,7 % y 40,9 %, participación de 57,9 %).",
+   "fecha": "2026-12"
+  },
+  "cita": "Misión de Observación Electoral de la Unión Europea (2026). Colombia 2026: Informe final. Elecciones legislativas (8-mar), presidenciales (31-may) y segunda vuelta (21-jun)."
+ },
+ {
+  "id": "moe-seguimiento-legislativo-2022-2026",
+  "nombre": "MOE: informe de seguimiento legislativo, período 2022-2026 («Lupa Legislativa»)",
+  "tipo": "documento",
+  "productor": "Misión de Observación Electoral (MOE Colombia)",
+  "url": "https://moe.org.co/wp-content/uploads/2026/07/Informe-seguimiento-legislativo-2022-2026.pdf",
+  "url_datos": "https://moe.org.co/wp-content/uploads/2026/07/Informe-seguimiento-legislativo-2022-2026.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2022,
+   "hasta": 2026,
+   "huecos": "Solo las iniciativas que la MOE monitorea en siete categorías (sistema de partidos, inclusión, reformas al Congreso, elecciones, transparencia, función pública y enfoque territorial); no es toda la actividad legislativa."
+  },
+  "unidad": "proyecto de ley o de acto legislativo",
+  "variables": [
+   "estado legislativo (aprobado, archivado)",
+   "tipo (ordinario, estatutario, orgánico, acto legislativo)",
+   "categoría temática",
+   "apoyo de las CITREP"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Proyectos monitoreados en el cuatrienio 2022-2026",
+    "valor": "277 (83 actos legislativos y 194 leyes)",
+    "unidad": "proyectos",
+    "contexto": "Siete categorías temáticas; monitoreo semanal",
+    "donde": "Resumen"
+   },
+   {
+    "nombre": "Resultado normativo efectivo",
+    "valor": "22 leyes y 2 reformas constitucionales (8,66 %)",
+    "unidad": "% de los proyectos",
+    "contexto": "25 aprobados; el Código Electoral fue declarado inexequible",
+    "donde": "Resumen"
+   },
+   {
+    "nombre": "Proyectos archivados",
+    "valor": "223 (80,51 %)",
+    "unidad": "% de los proyectos",
+    "contexto": "Tasa de hundimiento de las iniciativas monitoreadas por la MOE (siete categorías), no solo de reformas político-electorales",
+    "donde": "Resumen"
+   },
+   {
+    "nombre": "Iniciativas de las CITREP",
+    "valor": "47 únicas; 3 leyes; 74,5 % archivadas",
+    "unidad": "iniciativas",
+    "contexto": "16 representantes de las circunscripciones de paz",
+    "donde": "Apartado 3.8.2"
+   },
+   {
+    "nombre": "Estado final de las 277 iniciativas",
+    "valor": "25 aprobadas (9,03 %), 223 archivadas (80,51 %), 19 acumuladas (6,86 %), 10 en trámite (3,61 %)",
+    "unidad": "iniciativas",
+    "contexto": "Una de las aprobadas (reforma al Código Electoral) fue declarada inexequible",
+    "donde": "Apartado 4.1"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Parámetro útil para la probabilidad de que una iniciativa de reforma política, de transparencia o de función pública se apruebe o se hunda (gobernabilidad); no mide solo reformas político-electorales.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 application/pdf (2,7 MB); pdftotext; verificados 277 iniciativas (83 actos legislativos y 194 leyes), 25 aprobadas (9,03 %), 22 leyes y 2 reformas = 8,66 %, 223 archivadas (80,51 %), 19 acumuladas, 10 en trámite; CITREP: 47 iniciativas únicas, 74,5 % archivadas (apartado 3.8.2).",
+   "fecha": "2026-12"
+  },
+  "cita": "Misión de Observación Electoral (2026). Informe de seguimiento legislativo, período 2022-2026. Bogotá: MOE."
+ },
+ {
+  "id": "congreso-visible-uniandes",
+  "nombre": "Congreso Visible (Universidad de los Andes)",
+  "tipo": "portal",
+  "productor": "Universidad de los Andes, Departamento de Ciencia Política",
+  "url": "https://congresovisible.uniandes.edu.co/",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "web",
+  "cobertura": {
+   "desde": 1998,
+   "hasta": null,
+   "huecos": "La página declara actividad legislativa desde 1998; la posibilidad de descarga masiva y los años de las votaciones no se verificaron."
+  },
+  "unidad": "congresista, votación, proyecto",
+  "variables": [
+   "congresistas y bancadas",
+   "votaciones",
+   "proyectos de ley",
+   "partidos"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Sirve para reconstruir bancadas y votos en bloque (coaliciones de hecho); la descarga masiva no se verificó.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl 200 text/html en la página principal; leída: congresistas y su actividad legislativa desde 1998, votaciones, proyectos de ley y sección «Datos». No se probó la descarga masiva.",
+   "fecha": "2026-12"
+  },
+  "cita": "Universidad de los Andes. Congreso Visible."
+ },
+ {
+  "id": "registraduria-resultados-historicos",
+  "nombre": "Registraduría Nacional: histórico de resultados electorales",
+  "tipo": "portal",
+  "productor": "Registraduría Nacional del Estado Civil",
+  "url": "https://www.registraduria.gov.co/-Historico-de-Resultados-.html",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "web / xlsx (por verificar)",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "Cobertura de cada elección por verificar; antes de 1990 los datos pueden estar incompletos."
+  },
+  "unidad": "mesa, municipio, departamento",
+  "variables": [
+   "resultados por candidato y partido",
+   "participación"
+  ],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Base primaria de votos; para coaliciones hay que cruzarla con listas y avales.",
+  "verificado": {
+   "estado": "pendiente",
+   "como": "curl: HEAD 403 y GET 403 text/html; WebFetch: 403; el navegador agotó el tiempo de espera. El contenido nunca se leyó; cambiado de solo_pagina a pendiente.",
+   "fecha": "2026-12"
+  },
+  "cita": "Registraduría Nacional del Estado Civil. Histórico de resultados."
+ },
+ {
+  "id": "cinep-luchas-sociales-1975-2019",
+  "nombre": "Base de datos de luchas sociales en Colombia, 1975-2019 (Cinep)",
+  "tipo": "eventos",
+  "productor": "Centro de Investigación y Educación Popular, Programa por la Paz (Cinep/PPP)",
+  "url": "https://cinep.org.co/base-de-datos-de-luchas-sociales/",
+  "url_datos": "https://cinep.org.co/bases-de-datos-sistema-de-informacion-general-sig/",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "tableros web (Vue/ApexCharts) con conteos agregados; sin descarga de eventos",
+  "cobertura": {
+   "desde": 1975,
+   "hasta": 2019,
+   "huecos": "La web pública da conteos agregados por período; los eventos individuales no se descargan (otras bases del SIG y los microdatos se piden por correo a sig@cinep.org.co)."
+  },
+  "unidad": "agregado por período (9 períodos de 1975 a 2019) y por departamento, ámbito, convocante, participante, motivo, adversario y tipo de lucha",
+  "variables": [
+   "ubicación espacio-temporal",
+   "actores",
+   "modalidades de lucha",
+   "motivos",
+   "convocantes",
+   "adversarios"
+  ],
+  "modulos": [
+   "sociedad",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Luchas sociales registradas en 1975-1980",
+    "valor": 3015,
+    "unidad": "luchas (suma del gráfico por ámbito)",
+    "contexto": "Ámbitos: 2.083 submunicipal, 536 municipal, 163 nacional, 132 departamental, 61 subregional, 21 internacional, 19 regional; el gráfico por departamento suma 3.324 porque una lucha puede abarcar varios",
+    "donde": "cinep.org.co/luchas/1975-1980/index.html"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Las variables «convocantes» y «adversarios» permiten codificar coaliciones de movimientos y su oposición (gremios, sindicatos, indígenas, campesinos).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 text/html (sin agente de navegador; con agente da 000). Leídas la página principal y la de 1975-1980, que incrusta un tablero (cinep.org.co/luchas/1975-1980/index.html) con conteos agregados por departamento, ámbito, convocantes, participantes, motivos, adversarios y tipo de lucha; hay una página por período (1975-1980 a 2016-2019).",
+   "fecha": "2026-12"
+  },
+  "cita": "Cinep/PPP. Base de datos de luchas sociales en Colombia."
+ },
+ {
+  "id": "cinep-sivel-noche-y-niebla",
+  "nombre": "Banco de Datos de Derechos Humanos y Violencia Política (Cinep): SIVeL y Noche y Niebla",
+  "tipo": "eventos",
+  "productor": "Cinep/PPP",
+  "url": "https://base.nocheyniebla.org/casos/",
+  "url_datos": "https://base.nocheyniebla.org/casos/",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "web",
+  "cobertura": {
+   "desde": 2000,
+   "hasta": 2025,
+   "huecos": "Los años anteriores a 2000 se piden por correo a Cinep. Fecha de corte 31-dic-2025; la consulta pública permite como máximo 2.000 registros por búsqueda."
+  },
+  "unidad": "evento de violencia política",
+  "variables": [
+   "violaciones de derechos humanos",
+   "acciones bélicas",
+   "violencia político-social"
+  ],
+  "modulos": [
+   "territorio",
+   "sociedad"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Casos en la base pública SIVeL",
+    "valor": 48187,
+    "unidad": "casos, corte 31-dic-2025",
+    "contexto": "Incluye derechos humanos, DIH y violencia político-social",
+    "donde": "base.nocheyniebla.org/casos/ (encabezado)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Complementa a la base de luchas sociales; sirve para validar represión de movimientos y sindicalistas.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 text/html; leído base.nocheyniebla.org/casos/: SIVeL 2.2.0, 48.187 casos, fecha de corte 31-dic-2025, consulta pública de máximo 2.000 registros. La URL ?page_id=399 redirige a la revista Noche y Niebla.",
+   "fecha": "2026-12"
+  },
+  "cita": "Cinep/PPP. Banco de Datos de Derechos Humanos y Violencia Política; Revista Noche y Niebla."
+ },
+ {
+  "id": "mom-rsf-colombia-2017",
+  "nombre": "Media Ownership Monitor Colombia 2017",
+  "tipo": "estudio",
+  "productor": "Reporteros Sin Fronteras y Consejo de Redacción",
+  "url": "https://colombia.mom-rsf.org/en/owners/companies/",
+  "url_datos": "https://rsf.org/en/concentration-ownership-inhibits-media-pluralism-colombia",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "web / pdf",
+  "cobertura": {
+   "desde": 2017,
+   "hasta": 2017,
+   "huecos": "Una sola edición (2017); los cambios de propiedad posteriores no están."
+  },
+  "unidad": "empresa y propietario",
+  "variables": [
+   "propietarios",
+   "audiencias",
+   "participación de mercado",
+   "vínculos políticos de los propietarios"
+  ],
+  "modulos": [
+   "medios",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Alcance de mercado de tres grupos (Ardila Lülle, Santo Domingo y Sarmiento Angulo)",
+    "valor": 57,
+    "unidad": "% del alcance en prensa, televisión y radio",
+    "contexto": "Con 18, 6 y 17 medios respectivamente",
+    "donde": "Nota de lanzamiento de RSF"
+   },
+   {
+    "nombre": "Alcance de los dos mayores canales de televisión",
+    "valor": "más de dos tercios",
+    "unidad": "del alcance",
+    "contexto": "Y alrededor del 78 % de los ingresos publicitarios de TV",
+    "donde": "Nota de lanzamiento de RSF"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Mide propiedad, no la conducta editorial.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 en la ficha de propietarios, en la de empresas (redirige a colombia.mom-gmr.org) y en la nota de RSF; leída la nota: 57 % del alcance con 18, 6 y 17 medios; dos mayores canales con más de dos tercios del alcance y 78 % de la pauta de TV.",
+   "fecha": "2026-12"
+  },
+  "cita": "Reporteros Sin Fronteras y Consejo de Redacción (2017). Media Ownership Monitor Colombia."
+ },
+ {
+  "id": "ustr-plan-accion-laboral-colombia-2011",
+  "nombre": "Plan de Acción Laboral Colombia-EE. UU. (USTR, 2011) y actualizaciones",
+  "tipo": "documento",
+  "productor": "Oficina del Representante Comercial de EE. UU. (USTR)",
+  "url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2011/april/release-colombian-action-plan-related-labor-rights",
+  "url_datos": "https://www.ustr.gov/uscolombiatpa/labor",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html / pdf",
+  "cobertura": {
+   "desde": 2011,
+   "hasta": 2016,
+   "huecos": "Visión del Gobierno de EE. UU.; las críticas de los sindicatos están en otros documentos (AFL-CIO, Comité de Educación y Fuerza Laboral de la Cámara)."
+  },
+  "unidad": "documento",
+  "variables": [
+   "compromisos laborales",
+   "hitos",
+   "evaluación"
+  ],
+  "modulos": [
+   "externo",
+   "sociedad",
+   "alianzas"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Aprobación del TLC en el Congreso de EE. UU.",
+    "valor": "262-167 (Cámara) y 66-33 (Senado)",
+    "unidad": "votos",
+    "contexto": "12-oct-2011; entró en vigor el 15-may-2012. Cifras sin verificar: el CRS bloquea el acceso",
+    "donde": "CRS RL34470"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "El plan se acordó el 7-abr-2011 y no forma parte del acuerdo comercial.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 text/html en las dos páginas del USTR; leído: Plan de Acción Laboral iniciado el 7-abr-2011 y hitos cumplidos. CRS RL34470: curl, WebFetch y navegador reciben 403 o desafío (Cloudflare).",
+   "fecha": "2026-12"
+  },
+  "cita": "USTR (2011). Release: Colombian Action Plan Related to Labor Rights."
+ },
+ {
+  "id": "gao-09-71-plan-colombia",
+  "nombre": "GAO-09-71: Plan Colombia, las metas de reducción de drogas no se cumplieron del todo, pero la seguridad mejoró",
+  "tipo": "documento",
+  "productor": "U.S. Government Accountability Office",
+  "url": "https://www.gao.gov/products/gao-09-71",
+  "url_datos": "https://www.gao.gov/assets/gao-09-71.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf / html",
+  "cobertura": {
+   "desde": 1999,
+   "hasta": 2008,
+   "huecos": "El PDF bloquea a curl (403); la página se leyó con WebFetch."
+  },
+  "unidad": "documento",
+  "variables": [
+   "metas",
+   "asistencia de EE. UU.",
+   "seguridad"
+  ],
+  "modulos": [
+   "externo",
+   "ilegal",
+   "alianzas"
+  ],
+  "usos": [
+   "validacion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Meta de reducción de la producción de coca",
+    "valor": 50,
+    "unidad": "% en 6 años",
+    "contexto": "Estrategia anunciada en sept-1999",
+    "donde": "Resumen de la ficha"
+   },
+   {
+    "nombre": "Apoyo de EE. UU. a Colombia",
+    "valor": "de unos USD 601 millones (2007) a unos USD 470 millones (2011)",
+    "unidad": "USD",
+    "contexto": "Seguimiento de la recomendación",
+    "donde": "Ficha del informe"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Informe oficial de EE. UU. sobre la alianza Colombia-EE. UU.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "WebFetch leyó la ficha (título, 6-oct-2008, meta de 50 % en 6 años, más de USD 6.000 millones desde el año fiscal 2000 y la caída de USD 601 a 470 millones de 2007 a 2011); curl devuelve 403 en la ficha y en el PDF.",
+   "fecha": "2026-12"
+  },
+  "cita": "GAO (2008). Plan Colombia: drug reduction goals were not fully met, but security has improved. GAO-09-71."
+ },
+ {
+  "id": "normas-alianzas-secretaria-senado",
+  "nombre": "Normas que fijan las reglas de las alianzas (Secretaría del Senado y Función Pública)",
+  "tipo": "documento",
+  "productor": "Congreso de la República (Secretaría del Senado) y Función Pública",
+  "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1909_2018.html",
+  "url_datos": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=74097",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 1973,
+   "hasta": 2022,
+   "huecos": "La Secretaría del Senado no tiene la Ley 4 de 1973 (derogada); se usa el Gestor Normativo de Función Pública."
+  },
+  "unidad": "norma",
+  "variables": [
+   "Ley 4/1973",
+   "Ley 89/1993",
+   "Ley 278/1996",
+   "Ley 418/1997",
+   "Ley 975/2005",
+   "Ley 1909/2018",
+   "Acto Legislativo 01/2016",
+   "Acto Legislativo 03/2017",
+   "Ley 2272/2022"
+  ],
+  "modulos": [
+   "alianzas",
+   "politica",
+   "tierra",
+   "sociedad"
+  ],
+  "usos": [
+   "estructura",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Renta presuntiva rural (Ley 4 de 1973, art. 133)",
+    "valor": "10 % del valor del terreno (4 % en ganadería)",
+    "unidad": "% del valor",
+    "contexto": "Parámetro del Pacto de Chicoral; derogada por la Ley 1152 de 2007",
+    "donde": "art. 133 (el art. 140 fija el avalúo del terreno)"
+   },
+   {
+    "nombre": "Contrato de administración del Fondo Nacional del Ganado (Ley 89 de 1993, art. 7)",
+    "valor": "no inferior a 10 años con Fedegán",
+    "unidad": "años",
+    "contexto": "Parafiscalidad gremial",
+    "donde": "art. 7 (el art. 5 incluye al presidente de Fedegán en la junta del Fondo)"
+   },
+   {
+    "nombre": "Curules adicionales de la Cámara para el partido de las FARC (AL 03 de 2017)",
+    "valor": "hasta 5 en 2018-2022 y 2022-2026",
+    "unidad": "curules",
+    "contexto": "Reincorporación política",
+    "donde": "art. transitorio 3"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Textos con notas de vigencia, al 30-nov-2026.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 en todas las normas; descargadas y leídas las Leyes 89/1993, 278/1996, 335/1996, 1909/2018, 2272/2022, 4/1973 (Gestor Normativo), los Actos Legislativos 01/2016 y 03/2017 y los Decretos 870/2014 y 2380/1994.",
+   "fecha": "2026-12"
+  },
+  "cita": "Congreso de la República de Colombia. Normas citadas."
+ },
+ {
+  "id": "corte-constitucional-relatoria-c572-97",
+  "nombre": "Corte Constitucional: relatoría (C-572 de 1997, C-350 de 1997, T-146 de 2010)",
+  "tipo": "documento",
+  "productor": "Corte Constitucional de Colombia",
+  "url": "https://www.corteconstitucional.gov.co/relatoria/1997/C-572-97.htm",
+  "url_datos": "https://www.corteconstitucional.gov.co/relatoria/2010/T-146-10.htm",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 1997,
+   "hasta": 2010,
+   "huecos": "Solo tres providencias verificadas."
+  },
+  "unidad": "sentencia",
+  "variables": [
+   "Convivir y seguridad privada",
+   "televisión privada",
+   "uso del pacto de Ralito como prueba"
+  ],
+  "modulos": [
+   "alianzas",
+   "medios"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "La C-572/97 (7-nov-1997) limitó las Convivir: sin armas de uso restringido, supervisión obligatoria y sin inteligencia privada.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 text/html en las tres sentencias; leída la C-572/97 completa (sentencia aprobada el 7-nov-1997; Resolución 7164 del 22-oct-1997 que eliminó el nombre Convivir); T-146/10 y C-350/97 responden 200 y la T-146 trata el Pacto de Ralito como prueba válida.",
+   "fecha": "2026-12"
+  },
+  "cita": "Corte Constitucional. Sentencias C-572 de 1997, C-350 de 1997 y T-146 de 2010."
+ },
+ {
+  "id": "indepaz-papeletas-constituyente-1990",
+  "nombre": "Las papeletas y la convocatoria a la Constituyente (Camilo González Posso, Indepaz)",
+  "tipo": "documento",
+  "productor": "Indepaz",
+  "url": "https://indepaz.org.co/wp-content/uploads/2025/07/Las-papeletas-y-la-convocatoria-a-la-Constituyente-Camilo-Gonzalez-Posso.pdf",
+  "url_datos": "https://indepaz.org.co/wp-content/uploads/2025/07/Las-papeletas-y-la-convocatoria-a-la-Constituyente-Camilo-Gonzalez-Posso.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1989,
+   "hasta": 1991,
+   "huecos": "Testimonio de un participante."
+  },
+  "unidad": "documento",
+  "variables": [
+   "séptima papeleta",
+   "voto del 27-may-1990",
+   "Decreto 1926 de 1990",
+   "acuerdo político"
+  ],
+  "modulos": [
+   "alianzas",
+   "politica"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Voto por la Asamblea Constitucional del 27-may-1990",
+    "valor": 88,
+    "unidad": "% del total, superior a la votación del presidente electo",
+    "contexto": "Decreto 927 de 1990",
+    "donde": "p. 4"
+   }
+  ],
+  "calidad": "media",
+  "notas": "El autor fue delegado de la Alianza Democrática M-19 en la construcción del acuerdo político.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 application/pdf (80 kB); pdftotext; leído: 88 % del voto del 27-may-1990, decreto 927, decreto 1926 del 24-ago-1990 y sentencia 138 del 9-oct-1990.",
+   "fecha": "2026-12"
+  },
+  "cita": "González Posso, C. Las papeletas y la convocatoria a la Constituyente. Indepaz."
+ },
+ {
+  "id": "semana-pizarro-diciembre-1957",
+  "nombre": "Diciembre 1 de 1957: paz de partidos (Eduardo Pizarro Leongómez, Semana, 2004)",
+  "tipo": "estudio",
+  "productor": "Semana",
+  "url": "https://www.semana.com/especiales/articulo/diciembre-1957brpaz-partidos/65959-3",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 1956,
+   "hasta": 1958,
+   "huecos": "Ensayo divulgativo; las cifras del plebiscito difieren levemente en otras fuentes (206.654 contra 206.864)."
+  },
+  "unidad": "estudio",
+  "variables": [
+   "Declaración de Benidorm (24-jul-1956)",
+   "Pacto de Sitges (20-jul-1957)",
+   "plebiscito del 1-dic-1957"
+  ],
+  "modulos": [
+   "alianzas",
+   "politica"
+  ],
+  "usos": [
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Votantes en el plebiscito",
+    "valor": 4397090,
+    "unidad": "votantes",
+    "contexto": "1-dic-1957",
+    "donde": "párrafo 1"
+   },
+   {
+    "nombre": "Votos por el sí",
+    "valor": 4169294,
+    "unidad": "votos",
+    "contexto": "Plebiscito de 1957",
+    "donde": "párrafo 1"
+   },
+   {
+    "nombre": "Votos por el no",
+    "valor": 206864,
+    "unidad": "votos (4,7 %)",
+    "contexto": "Otra fuente da 206.654",
+    "donde": "párrafo 1"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Para cifras oficiales hay que contrastar con la Registraduría.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 text/html; leído: 4.397.090 votantes, 4.169.294 sí y 206.864 no (4,7 %), Benidorm (24-jul-1956), Sitges (20-jul-1957) y voto femenino.",
+   "fecha": "2026-12"
+  },
+  "cita": "Pizarro Leongómez, E. (2004). Diciembre 1 de 1957: paz de partidos. Semana, 30-may-2004."
+ },
+ {
+  "id": "colombia-internacional-pachon-2010-y-iberoamericana-2014",
+  "nombre": "Colombia 2010: análisis de las elecciones presidenciales y legislativas, y Colombia 2014: el tortuoso camino (Mónica Pachón)",
+  "tipo": "estudio",
+  "productor": "Universidad de los Andes (Colombia Internacional) e Iberoamericana",
+  "url": "https://revistas.uniandes.edu.co/index.php/colombia-int/article/download/2676/10419/60003?inline=1",
+  "url_datos": "https://journals.iai.spk-berlin.de/index.php/iberoamericana/article/download/1115/788/2529",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2014,
+   "huecos": "Dos artículos cortos; sin base de datos."
+  },
+  "unidad": "estudio",
+  "variables": [
+   "formación de la Unidad Nacional",
+   "escaños por partido",
+   "elecciones 2010 y 2014"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Control del Congreso por la coalición de Unidad Nacional",
+    "valor": "75 % del Senado y 83 % de la Cámara",
+    "unidad": "% de curules",
+    "contexto": "Tras la elección de 2010",
+    "donde": "Iberoamericana XIV, 55 (2014), p. 182"
+   },
+   {
+    "nombre": "Votos de Santos en la segunda vuelta de 2014",
+    "valor": 50.95,
+    "unidad": "%",
+    "contexto": "Reelección",
+    "donde": "Iberoamericana XIV, 55 (2014)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "La cifra del 75 %/83 % es de la autora; no se contrastó con las actas del Congreso.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200: el primer enlace entrega HTML (el artículo de 2010, 36 kB de texto), no PDF; el segundo es PDF de 468 kB (Iberoamericana XIV, 55, 2014, pp. 181-187). Leídos 75 % del Senado y 83 % de la Cámara (p. 182) y 50,95 % en 2014; Conservador primero en adherir a Santos.",
+   "fecha": "2026-12"
+  },
+  "cita": "Pachón, M. (2010). Colombia 2010: análisis de las elecciones presidenciales y legislativas. Colombia Internacional. Pachón, M. (2014). Iberoamericana, XIV, 55, 181-187."
+ },
+ {
+  "id": "nuso-colombia-2008-2010",
+  "nombre": "Nueva Sociedad: «La izquierda colombiana en tiempos de Uribe» (2008) y «Colombia: elecciones atípicas y perspectivas inciertas» (2010)",
+  "tipo": "estudio",
+  "productor": "Nueva Sociedad (Fundación Friedrich Ebert)",
+  "url": "https://www.nuso.org/articulo/colombia-elecciones-atipicas-y-perspectivas-inciertas/",
+  "url_datos": "https://biblat.unam.mx/hevila/Nuevasociedad/2008/no214/1.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html / pdf",
+  "cobertura": {
+   "desde": 1999,
+   "hasta": 2010,
+   "huecos": "Artículos de coyuntura con interpretación del autor."
+  },
+  "unidad": "estudio",
+  "variables": [
+   "unidad de la izquierda y la CUT (1999-2005)",
+   "coalición uribista",
+   "fallo de la Corte sobre el referendo (26-feb-2010)"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Fecha del fallo de la Corte que declaró inexequible la ley del referendo de reelección",
+    "valor": "26-feb-2010",
+    "unidad": "fecha",
+    "contexto": "Freno a la segunda reelección de Uribe",
+    "donde": "texto de 2010"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Carácter interpretativo: la lectura de «gajes clientelistas» es del autor.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 text/html y 200 application/pdf (79 kB); leídos el fallo del 26-feb-2010 contra el referendo, los «gajes clientelistas» y la unidad de la izquierda desde 1999 (CUT), 2003-2005 y 2006 (Basset, n.º 214).",
+   "fecha": "2026-12"
+  },
+  "cita": "Basset, Y. (2008). Nueva Sociedad n.º 214. Nueva Sociedad (2010). Colombia: elecciones atípicas y perspectivas inciertas."
+ },
+ {
+  "id": "acemoglu-robinson-santos-2013-monopolio-violencia",
+  "nombre": "The monopoly of violence: evidence from Colombia (Acemoglu, Robinson y Santos, JEEA 2013)",
+  "tipo": "estudio",
+  "productor": "Journal of the European Economic Association (Oxford University Press)",
+  "url": "https://doi.org/10.1111/j.1542-4774.2012.01099.x",
+  "url_datos": null,
+  "acceso": "pago",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "Paquete de replicación no localizado; los parámetros no se extrajeron."
+  },
+  "unidad": "municipio-año (según la literatura; por verificar)",
+  "variables": [
+   "votación de políticos condenados por vínculos con los paramilitares",
+   "presencia paramilitar"
+  ],
+  "modulos": [
+   "alianzas",
+   "territorio",
+   "politica"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "El DOI resuelve a academic.oup.com/jeea, que devuelve 403 a bots. Crossref confirma: Acemoglu, D., Robinson, J. A. y Santos, R. J. (2013), «The Monopoly of Violence: Evidence from Colombia», Journal of the European Economic Association 11(suplemento 1): 5-44. El texto no se leyó. Paquete de replicación de este artículo: no localizado en Harvard Dataverse. Existen paquetes de los mismos autores sobre Colombia para otros artículos (openICPSR 10.3886/E111542, falsos positivos; 10.3886/E112972, capacidad estatal), que no se leyeron.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "doi.org redirige a academic.oup.com (403 a curl y WebFetch). La API de Crossref (200 application/json) confirma título, autores (Acemoglu, Robinson, Santos), Journal of the European Economic Association 11 (suplemento 1), pp. 5-44, ene-2013. Dataverse (2 consultas) no halló el paquete de replicación de este artículo.",
+   "fecha": "2026-12"
+  },
+  "cita": "Acemoglu, D., Robinson, J. A., Santos, R. J. (2013). The monopoly of violence: evidence from Colombia. Journal of the European Economic Association, 11(S1), 5-44. DOI 10.1111/j.1542-4774.2012.01099.x (por confirmar)."
+ },
+ {
+  "id": "acled-colombia",
+  "nombre": "ACLED: eventos de conflicto y protesta en Colombia",
+  "tipo": "eventos",
+  "productor": "Armed Conflict Location and Event Data (ACLED)",
+  "url": "https://acleddata.com/",
+  "url_datos": null,
+  "acceso": "registro_gratuito",
+  "licencia": null,
+  "formato": "csv / api",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "Año de inicio de Colombia y términos de acceso por verificar."
+  },
+  "unidad": "evento-georreferenciado",
+  "variables": [
+   "actores",
+   "interacciones entre actores",
+   "tipo de evento",
+   "localización"
+  ],
+  "modulos": [
+   "territorio",
+   "alianzas",
+   "sociedad"
+  ],
+  "usos": [
+   "validacion",
+   "calibracion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Las interacciones entre actores sirven para inferir alianzas y disputas entre grupos armados.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl 200 text/html en la página principal; la página solo muestra «Log in» y menús. Acceso y cobertura de Colombia no verificados.",
+   "fecha": "2026-12"
+  },
+  "cita": "ACLED. Armed Conflict Location and Event Data."
+ },
+ {
+  "id": "fnc-fondo-nacional-del-cafe",
+  "nombre": "Federación Nacional de Cafeteros: contratos del Fondo Nacional del Café y del Fondo de Estabilización",
+  "tipo": "documento",
+  "productor": "Federación Nacional de Cafeteros y Gobierno nacional",
+  "url": "https://federaciondecafeteros.org/wp/",
+  "url_datos": "https://www.vanguardia.com/economia/2026/11/14/gobierno-renueva-por-diez-anos-el-fondo-nacional-del-cafe-y-el-fondo-de-estabilizacion-de-precios/",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2016,
+   "hasta": 2036,
+   "huecos": "El texto del contrato no se encontró; las condiciones salen de la prensa. El inicio del contrato anterior en 2016 no figura en las fuentes leídas."
+  },
+  "unidad": "contrato",
+  "variables": [
+   "vigencia",
+   "prórrogas",
+   "administrador",
+   "recursos"
+  ],
+  "modulos": [
+   "alianzas",
+   "fiscal",
+   "economia"
+  ],
+  "usos": [
+   "parametro",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Vencimiento del contrato anterior",
+    "valor": "hacia el 11-jul-2026 (no confirmado)",
+    "unidad": "fecha",
+    "contexto": "Se prorrogó cinco meses y la prórroga vencía el 11-dic-2026 (Vanguardia, 14-nov-2026); el 7-jul-2026 que traía el catálogo no figura en las fuentes leídas",
+    "donde": "Vanguardia 2-3 jul-2026 y 14-nov-2026"
+   },
+   {
+    "nombre": "Nuevo contrato del FoNC y del FEPCafé",
+    "valor": 10,
+    "unidad": "años (firma nov-2026)",
+    "contexto": "Firma en Santa Marta",
+    "donde": "Vanguardia 14-nov-2026 (el portal de la FNC publica la firma el 18-nov-2026; Forbes no se leyó)"
+   },
+   {
+    "nombre": "Contribución cafetera",
+    "valor": 6,
+    "unidad": "centavos de dólar por libra de café verde exportado",
+    "contexto": "Recurso parafiscal que alimenta el FoNC",
+    "donde": "Vanguardia 14-nov-2026"
+   },
+   {
+    "nombre": "Creación del Fondo Nacional del Café",
+    "valor": "22-nov-1940",
+    "unidad": "fecha",
+    "contexto": "La FNC lo administra desde su creación",
+    "donde": "Vanguardia 14-nov-2026 y 2-jul-2026"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Fuente de prensa; buscar el contrato en la Federación o en Hacienda.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 en el portal de la Federación y en Vanguardia (2-3 jul-2026 y 14-nov-2026); leídos: prórroga de cinco meses, nuevos contratos de diez años firmados en Santa Marta, FoNC creado el 22-nov-1940, FEPCafé por la Ley 1969 de 2019 y contribución de seis centavos de dólar por libra. El portal de la FNC publica la firma con fecha 18-nov-2026. Forbes no se leyó.",
+   "fecha": "2026-12"
+  },
+  "cita": "Vanguardia (14-nov-2026) y Forbes Colombia (17-nov-2026), sobre la renovación de los contratos del Fondo Nacional del Café."
+ },
+ {
+  "id": "cev-informe-final-hay-futuro-si-hay-verdad",
+  "nombre": "Comisión de la Verdad: Informe Final «Hay futuro si hay verdad»",
+  "tipo": "documento",
+  "productor": "Comisión para el Esclarecimiento de la Verdad",
+  "url": "https://www.comisiondelaverdad.co/informe-final",
+  "url_datos": "https://www.comisiondelaverdad.co/hay-futuro-si-hay-verdad",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf / web",
+  "cobertura": {
+   "desde": 1958,
+   "hasta": 2016,
+   "huecos": "Muy extenso; no se leyó completo."
+  },
+  "unidad": "documento",
+  "variables": [
+   "hallazgos",
+   "recomendaciones",
+   "casos territoriales"
+  ],
+  "modulos": [
+   "alianzas",
+   "territorio",
+   "politica"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Marco oficial de la narrativa del conflicto; del texto sale la categoría de «alianzas macrocriminales».",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl 200 text/html en ambas direcciones (/informe-final redirige a /hay-futuro-si-hay-verdad); no se leyó el informe.",
+   "fecha": "2026-12"
+  },
+  "cita": "Comisión para el Esclarecimiento de la Verdad (2022). Informe Final."
+ },
+ {
+  "id": "jep-macrocasos",
+  "nombre": "Jurisdicción Especial para la Paz: macrocasos y decisiones",
+  "tipo": "documento",
+  "productor": "Jurisdicción Especial para la Paz",
+  "url": "https://www.jep.gov.co/",
+  "url_datos": "https://www.jep.gov.co/macrocasos/caso08.html",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "web / pdf",
+  "cobertura": {
+   "desde": 2018,
+   "hasta": null,
+   "huecos": "El caso 08 está en /macrocasos/caso08.html; el caso 06 (Unión Patriótica) en /macrocasos/caso06.html. No se descargaron autos."
+  },
+  "unidad": "decisión judicial",
+  "variables": [
+   "macrocasos",
+   "autos de determinación de hechos",
+   "imputaciones"
+  ],
+  "modulos": [
+   "alianzas",
+   "territorio"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Los autos de la JEP sobre paramilitares y terceros civiles ofrecen hechos con fallo o decisión judicial.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl 200 en la página principal (redirige a /Paginas/inicio.aspx); el caso 08 existe en https://www.jep.gov.co/macrocasos/caso08.html (200; «Crímenes cometidos por fuerza pública y paramilitares») y el caso 06 es el «Genocidio contra el partido político Unión Patriótica». La URL anterior caso-08.aspx daba 404.",
+   "fecha": "2026-12"
+  },
+  "cita": "Jurisdicción Especial para la Paz. Macrocasos."
+ },
+ {
+  "id": "ens-sislab-sindicalismo",
+  "nombre": "Escuela Nacional Sindical: sistema de información laboral y sindical",
+  "tipo": "portal",
+  "productor": "Escuela Nacional Sindical (ENS)",
+  "url": "https://www.ens.org.co/reportes-sislab/",
+  "url_datos": "https://www.ens.org.co/wp-content/uploads/2025/09/Reporte-Sislab-2018-2020.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf (reportes semestrales)",
+  "cobertura": {
+   "desde": 2007,
+   "hasta": 2020,
+   "huecos": "Reportes semestrales 2007-2017 y un reporte 2018-2020; sin base de microdatos por sindicato; la raíz del sitio da 429 a curl."
+  },
+  "unidad": "agregado nacional, departamental y por sección económica (semestral o por período)",
+  "variables": [
+   "sindicatos activos y afiliados por clase, naturaleza, departamento y sección económica (censo sindical)",
+   "convenciones, pactos colectivos y contratos sindicales",
+   "acciones colectivas sindicales y laborales"
+  ],
+  "modulos": [
+   "sociedad",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Sindicatos activos y afiliados, 2018",
+    "valor": "6.082 sindicatos y 1.086.113 afiliados",
+    "unidad": "sindicatos y afiliados",
+    "contexto": "Censo sindical de Sislab con datos del Ministerio de Trabajo, la CUT y los sindicatos",
+    "donde": "Reporte 2018-2020, tabla 1"
+   },
+   {
+    "nombre": "Sindicatos activos y afiliados, 2020",
+    "valor": "6.580 sindicatos y 1.103.543 afiliados",
+    "unidad": "sindicatos y afiliados",
+    "contexto": "Misma fuente",
+    "donde": "Reporte 2018-2020, tabla 1"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Cobertura de 2018-2020 verificada con la tabla 1 del reporte. La raíz del sitio responde 429 a curl; los PDF responden con agente de navegador. La violencia contra sindicalistas no se verificó en este reporte.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl da 429 en la raíz (también con agente de navegador); un navegador real carga el sitio (200) y el PDF del reporte responde 200 a curl con agente de navegador. Reportes SISLAB 2007-2020 (www.ens.org.co/reportes-sislab/): descargado y leído Reporte-Sislab-2018-2020.pdf (42 páginas, 2 MB, tabla 1: 6.082 sindicatos y 1.086.113 afiliados en 2018; 6.580 y 1.103.543 en 2020). sislab.ens.org.co no resuelve.",
+   "fecha": "2026-12"
+  },
+  "cita": "Escuela Nacional Sindical (ENS). Sistema de información laboral y sindical."
+ },
+ {
+  "id": "pela-elites-parlamentarias-latinoamericanas",
+  "nombre": "PELA-USAL: Observatorio de Élites Parlamentarias de América Latina",
+  "tipo": "encuesta",
+  "productor": "Universidad de Salamanca (dirección: Manuel Alcántara)",
+  "url": "https://oir.org.es/pela/",
+  "url_datos": "https://oir.org.es/pela/bases-de-datos/",
+  "acceso": "registro_gratuito",
+  "licencia": "Condiciones de uso de PELA: solo fines académicos, publicar datos de forma agregada, citar la fuente (según la página de registro)",
+  "formato": "no visible sin registro",
+  "cobertura": {
+   "desde": 1994,
+   "hasta": 2021,
+   "huecos": "Los formatos de archivo y las legislaturas de Colombia incluidas no se verificaron; hay que registrarse para ver las bases."
+  },
+  "unidad": "legislador (entrevista); datos agregados por país y legislatura, y datos longitudinales por partido y país",
+  "variables": [
+   "ideología",
+   "posiciones de los legisladores",
+   "valoración de los partidos"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "La página de acceso dice que hay datos a nivel país y legislatura y datos longitudinales a nivel partido y país, y pide registro de usuario para descargarlos. Útil para ubicar partidos en el eje ideológico y medir afinidad entre bancadas.",
+  "verificado": {
+   "estado": "requiere_registro",
+   "como": "curl 200 text/html en la portada, en /bases-de-datos/ y en /base-datos-fusionada/; leída la página de acceso: registro de usuario con formulario; datos a nivel país y legislatura y datos longitudinales a nivel partido y país desde 1994.",
+   "fecha": "2026-12"
+  },
+  "cita": "Alcántara, M. (dir.). Proyecto Élites Latinoamericanas (PELA-USAL). Universidad de Salamanca (1994-2021)."
+ }
+]

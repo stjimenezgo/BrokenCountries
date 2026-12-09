@@ -1,0 +1,4139 @@
+{
+ "id": "M7",
+ "nombre": "Tendencias y creencias",
+ "que_resuelve": "M7 lleva lo que en la sociedad cambia despacio (población y ciudad, escuela, religión, internet y medios, migración) y las creencias que no son la confianza (apoyo a la democracia, tolerancia declarada a saltarse la ley, percepción de corrupción, polarización, rechazo a los migrantes y apoyo a cada agenda), por departamento y cohorte, con su reacción a la tecnología, a los terceros y a las ideas nuevas; la confianza la lleva M6 con la misma forma de ecuación. Responde Q8a (las tendencias que mueven los recursos de cada actor) y aporta a Q2a y Q2b (tecnología, terceros y movimientos), a Q6 y Q7 (creencias y polarización) y a Q5 (tolerancia e ideas que usa M6). Dice si y cuándo cambia una creencia; cuánto, solo donde hay estudio, casi siempre de otro país (peldaño 3) o como intervalo marcado (peldaño 5). No tiene parámetros libres en el sentido de la arquitectura (sección 4.5: nada se ajusta para reproducir un patrón), pero los del nivel de las creencias, los desvíos, los efectos de casa y la varianza de la cuña se estiman con pocas olas, se identifican mal y se cuentan como parámetros efectivos (regla 7 de 4.5). Hoy ninguna creencia de M7 tiene lector en las ecuaciones de otro motor, salvo la adopción de ideas (M6.17 y M8): su reacción a los choques se reporta (pregunta 3).",
+ "escala": "Nacional y 33 departamentos (32 y Bogotá), con 6 cohortes de nacimiento y 2 áreas; las exposiciones municipales se agregan a departamento con pesos de población",
+ "paso": "Anual, de 1970 a 2026 y en escenarios hasta 2040; las curvas de Bass y la difusión de ideas se integran en tiempo continuo con 12 subpasos (RK4 y paso exponencial exacto). Corre segundo en el paso anual, después de M1",
+ "estado": [
+  {
+   "simbolo": "N",
+   "latex": "N_{d,c,a,t}",
+   "que": "Población por departamento, cohorte de nacimiento y área (urbana o rural)",
+   "unidad": "personas",
+   "rango": "≥ 0",
+   "inicial": "1970: 20.811.782 en la nación (`wdi-colombia-api`, SP.POP.TOTL; archivo `datos/wdi_wgi.json`); por departamento, censo de 1973 (`ipums-international-colombia`) y proyecciones del DANE de 1985 a 2042 por municipio, área, sexo y edad (`f16-dane-proyecciones-poblacion-municipal-1985-1994`, `h4-dane-proyecciones-poblacion-municipal-area-sexo-edad`), que también sirven en los escenarios hasta 2040"
+  },
+  {
+   "simbolo": "U",
+   "latex": "U_{d,t},\\ u_{d,t}",
+   "que": "Población urbana (stock) y fracción urbana",
+   "unidad": "personas; fracción",
+   "rango": "≥ 0; 0 a 1",
+   "inicial": "Fracción urbana de 0,582 en 1970 y 0,785 en 2024 en la nación (`wdi-colombia-api`, SP.URB.TOTL.IN.ZS; archivo `datos/wdi_wgi.json`; el catálogo transcribe 78,3 % en 2023 y 78,8 % en 2025)"
+  },
+  {
+   "simbolo": "H",
+   "latex": "H_{d,c,a,t}",
+   "que": "Escolaridad promedio de la cohorte (25 a 64 años) por área",
+   "unidad": "años",
+   "rango": "0 a 16",
+   "inicial": "3,43 en 1970 y 8,97 en 2015 en la nación (`barro-lee-escolaridad`); por departamento, censos (`ipums-international-colombia`, `dane-cnpv-2018-microdatos`). El salto de 7,31 a 8,96 entre 2005 y 2010 parece de fuente (nota F11)"
+  },
+  {
+   "simbolo": "V",
+   "latex": "V_{d,c,t}",
+   "que": "Migrantes venezolanos presentes, por departamento y cohorte",
+   "unidad": "personas",
+   "rango": "≥ 0",
+   "inicial": "145.504 en 2015 (stock de la ONU, `wdi-colombia-api`); 2.808.905 el 31-jul-2024 (`migracion-colombia-informe-venezolanos-2024`), con reparto por departamento verificado solo para julio-agosto de 2024 (Tabla 1 del informe: los informes mensuales de 2017-2023 existen y no se bajaron, F20)"
+  },
+  {
+   "simbolo": "A_cel",
+   "latex": "A^{\\text{cel}}_{d,t}",
+   "que": "Suscripciones móviles",
+   "unidad": "por 100 habitantes",
+   "rango": "0 a 200",
+   "inicial": "0 en 1993 (convención de $t_0$ del ajuste de Bass: el año anterior al primer dato positivo, no una observación); 0,25 en 1994; 51,9 en 2005; 174,1 en 2024 (`wdi-colombia-api`)"
+  },
+  {
+   "simbolo": "A_int",
+   "latex": "A^{\\text{int}}_{d,t}",
+   "que": "Usuarios de internet",
+   "unidad": "% de la población",
+   "rango": "0 a 100",
+   "inicial": "0 en 1993 (convención de $t_0$); 0,2 en 1995; 2,2 en 2000; 36,5 en 2010; 79,3 en 2024 (`wdi-colombia-api`)"
+  },
+  {
+   "simbolo": "A_bda",
+   "latex": "A^{\\text{bda}}_{d,t}",
+   "que": "Banda ancha fija",
+   "unidad": "por 100 habitantes",
+   "rango": "0 a 100",
+   "inicial": "0 en 1999 (convención de $t_0$; la serie empieza en 2000); 5,9 en 2010, 10,8 en 2014 y 17,2 en 2024 (`wdi-colombia-api`; evento `tec-plan-vive-digital-2010`)"
+  },
+  {
+   "simbolo": "N_red",
+   "latex": "N^{\\text{red}}_{d,t}",
+   "que": "Fracción de la población que se informa por redes sociales",
+   "unidad": "fracción",
+   "rango": "0 a 1",
+   "inicial": "0,72 de los internautas en 2022 y 0,61 en 2024 (`reuters-dnr-colombia`, encuesta en línea); antes de 2016, sin dato"
+  },
+  {
+   "simbolo": "C_not",
+   "latex": "C^{\\text{not}}_{t}",
+   "que": "Confianza en las noticias",
+   "unidad": "fracción",
+   "rango": "0 a 1",
+   "inicial": "0,34 (2024: la página de 2025 dice 32 %, dos puntos menos que en 2024), 0,32 (2025) y 0,25 (2026) (`reuters-dnr-colombia`, encuesta en línea); 0,272 en LAPOP 2021 (`lapop-americasbarometer-colombia`, vía T09 §6.1, cifra de F09 sin releer)"
+  },
+  {
+   "simbolo": "C_med",
+   "latex": "C^{\\text{med}}_{d,t}",
+   "que": "Capacidad de los medios para revelar escándalos (índice por regla)",
+   "unidad": "índice",
+   "rango": "0 a 1",
+   "inicial": "Componentes: libertad de expresión de V-Dem 0,59 en 1970 (`vdem-v16-country-year-colombia`, espejo de OWID sin cotejar); 851 de 1.122 unidades DIVIPOLA (municipios y áreas no municipalizadas) con emisora en 2026 (`mintic-listado-emisoras-2026-11`); 353 municipios sin medios locales en 2019 (`flip-cartografias-informacion-2019`: fuente secundaria, IJNet; la página de la FLIP da 404); 152 periodistas asesinados en 1977-2015 (`cnmh-la-palabra-y-el-silencio-2015`; la FLIP cuenta 143 como ligados al oficio)"
+  },
+  {
+   "simbolo": "r",
+   "latex": "r_{j,d,c,t},\\ \\hat r_{j,d,c,t}",
+   "que": "Afiliación religiosa de la cohorte ($j$: católica, evangélica o protestante, ninguna u otra); $\\hat r$ es la cadena sin choques",
+   "unidad": "fracción",
+   "rango": "0 a 1; suman 1",
+   "inicial": "1970: católicos 0,95, estimación modelada de la World Religion Database (`rel-pew-religion-latinoamerica-2014`, p. 28); 1996: 0,876 (`latinobarometro-microdatos`, cálculo con microdatos de hueco-choque-3 en CHOQUES-MOTOR); protestantes 0,003 en 1951 y 0,053 en 2000 (`rel-beltran-2013-pluralizacion`); «otra» es 2 % en Pew 2014 y 2024 y se suma a «ninguna»"
+  },
+  {
+   "simbolo": "R",
+   "latex": "R_{j,d,t}",
+   "que": "Afiliación religiosa agregada",
+   "unidad": "fracción",
+   "rango": "0 a 1",
+   "inicial": "Identidad (M7.11)"
+  },
+  {
+   "simbolo": "Phi",
+   "latex": "\\Phi_{j,d,t}",
+   "que": "Fieles adultos de cada iglesia",
+   "unidad": "personas",
+   "rango": "≥ 0",
+   "inicial": "Identidad (M7.11)"
+  },
+  {
+   "simbolo": "D",
+   "latex": "D_{d,c,t}",
+   "que": "Apoyo a la democracia (LAPOP ING4, fracción en 5-7). No es la «penetración digital» $D_{d,t}$ que lee M5",
+   "unidad": "fracción",
+   "rango": "0 a 1",
+   "inicial": "0,738 en 2004 (T09, Tabla 1, cálculo con microdatos de `lapop-americasbarometer-colombia`); Latinobarómetro desde 1996, por calcular"
+  },
+  {
+   "simbolo": "J",
+   "latex": "J_{d,c,t}",
+   "que": "Tolerancia declarada a saltarse la ley (justifica pagar un soborno, LAPOP EXC18)",
+   "unidad": "fracción",
+   "rango": "0 a 1",
+   "inicial": "0,211 en 2008 (T09, Tabla 1; `lapop-americasbarometer-colombia`): cinco olas antes del corte (2008-2012); banda: evadir impuestos «algo o muy justificable», 0,264 en 2023 (`latinobarometro-microdatos`, T05-11)"
+  },
+  {
+   "simbolo": "G",
+   "latex": "G_{d,c,t}",
+   "que": "Percepción de corrupción: cree que la corrupción aumentó en el último año (ECP). No es el agravio económico de M5.12",
+   "unidad": "fracción",
+   "rango": "0 a 1",
+   "inicial": "0,792 en 2017 (solo cabeceras); 0,649 en 2019 nacional (0,667 en cabeceras), 0,732 en 2021 y 0,515 en 2023 (`dane-ecp-microdatos`, T09, Tabla 3). 2017 y 2019-2023 no empalman (coberturas distintas); antes de 2017 no hay dato. Banda: 74,9 % y 75,8 % creen corruptos a más de la mitad de los políticos (LAPOP 2016 y 2018, otro ítem, ya en el techo)"
+  },
+  {
+   "simbolo": "P_ciu",
+   "latex": "P^{\\text{ciu}}_{d,t}",
+   "que": "Polarización ciudadana: fracción en los extremos de la escala ideológica (1-2 o 9-10)",
+   "unidad": "fracción",
+   "rango": "0 a 1",
+   "inicial": "0,333 en 2004, 0,209 en 2013, 0,321 en 2018 y 0,309 en 2023 (`lapop-americasbarometer-colombia`, T09 §6.1)"
+  },
+  {
+   "simbolo": "P_eli",
+   "latex": "P^{\\text{eli}}_{t}",
+   "que": "Polarización de las élites (V-Dem v2cacamps); serie de entrada, sin dinámica propia",
+   "unidad": "puntos del modelo de medición",
+   "rango": "−3,8 a 3,9",
+   "inicial": "0,456 en 1970; 1,892 en 2024 (`vdem-v16-country-year-colombia`; T09 §P8, fila 13, marca sospechoso el salto de 2023 a 2024)"
+  },
+  {
+   "simbolo": "x_hat",
+   "latex": "\\hat x_{k,d,c,t}",
+   "que": "Componente lento de cada creencia evaluativa ($D$, $J$, $G$, $P^{\\text{ciu}}$, $A^{\\text{mig}}$), sin los choques",
+   "unidad": "fracción",
+   "rango": "0 a 1",
+   "inicial": "El nivel del primer año con encuesta; en modo histórico $G$ y $A^{\\text{mig}}$ no tienen nivel antes de 2017 y 2018"
+  },
+  {
+   "simbolo": "a/A",
+   "latex": "a_{k,d,c,t},\\ A_{k,d,t}",
+   "que": "Apoyo a la agenda $k$ (paz negociada, diversidad sexual, aborto, ambiente frente a extracción, anticorrupción, derechos de las mujeres, derecho a protestar), por cohorte y agregado",
+   "unidad": "fracción de adultos",
+   "rango": "0 a 1",
+   "inicial": "Diversidad sexual 0,374 en 1998 («se justifica al menos algo», `wvs-colombia-olas-1998-2012`, sin ponderar); aborto 0,277 en 1998; protesta legal 0,53 (18-29 años) y 0,44 (30 o más) en 2023 (`lapop-colombia-2023-pulso-democracia`); por cohorte, con la edad de la WVS (por calcular); las demás, sin serie"
+  },
+  {
+   "simbolo": "O",
+   "latex": "o_{k,d,c,t},\\ O_{k,d,t}",
+   "que": "Apoyo a la contraagenda $k$, por cohorte y agregado",
+   "unidad": "fracción de adultos",
+   "rango": "0 a 1; $A + O \\le 1$",
+   "inicial": "Sin serie de actitudes. Los actores organizados contra derechos (31 fundados hasta 2014 y 107 en 2024; `f14-payne-2026-actores-contra-derechos-en-america-latina`) son organizaciones, no una fracción de adultos: solo fechan el escalón del techo (V9)"
+  },
+  {
+   "simbolo": "P_k",
+   "latex": "P^{\\text{div}}_{k,d,t}",
+   "que": "División por agenda",
+   "unidad": "índice",
+   "rango": "0 a 1",
+   "inicial": "Identidad (M7.20)"
+  },
+  {
+   "simbolo": "A_mig",
+   "latex": "A^{\\text{mig}}_{d,c,t}",
+   "que": "Rechazo a los migrantes: le molesta mucho o algo tener un vecino venezolano",
+   "unidad": "fracción",
+   "rango": "0 a 1",
+   "inicial": "0,148 en 2018, 0,246 en 2021 y 0,210 en 2023 (`lapop-americasbarometer-colombia`, pregunta de media muestra); antes de 2018, sin dato"
+  },
+  {
+   "simbolo": "W",
+   "latex": "W_{k,d,t}(\\mathcal{M})",
+   "que": "Curva de disposición a movilizarse: fracción de la población que se sumaría si una fracción $\\mathcal{M}$ de su grupo ya está movilizada",
+   "unidad": "función de [0, 1] en [0, 1]",
+   "rango": "—",
+   "inicial": "Identidad (M7.21), con $A_{k}$ y la forma de los umbrales; hoy sin lector en M5"
+  },
+  {
+   "simbolo": "Org",
+   "latex": "\\text{Org}_{d,t},\\ \\text{Org}^{\\text{rec}}_{d,t}",
+   "que": "Densidad organizativa (entidades sin ánimo de lucro y juntas de acción comunal) y recursos de cooperación que reciben",
+   "unidad": "entidades por 100.000 habitantes; millones de USD",
+   "rango": "≥ 0",
+   "inicial": "Solo conteos nacionales: 5.152 entidades sin ánimo de lucro nuevas en 2020 y 7.818 en 2024 (`rues-esal-confecamaras`); 63.833 organizaciones comunales en 2018 (`conpes-3955-accion-comunal`); ayuda oficial neta de 1.885 millones de USD en 2022 y 1.031 en 2023 (`wdi-colombia-api`). Por departamento, sin serie"
+  },
+  {
+   "simbolo": "eps",
+   "latex": "\\epsilon_{k,t}",
+   "que": "Cuña de cada creencia y serie: lo que el modelo no explica",
+   "unidad": "la de la variable",
+   "rango": "—",
+   "inicial": "Residuo de la corrida base con los parámetros de esa corrida (M7.25); la serie suavizada que usa el modo neutro se guarda como dato (M7.15)"
+  }
+ ],
+ "ecuaciones": [
+  {
+   "id": "M7.1",
+   "nombre": "Población",
+   "latex": "N_{d,c,a,t} = \\max\\left\\lbrace 0,\\ N^{\\text{obs}}_{d,c,a,t} + \\sum_{t' \\le t-1} s_{c,t',t}\\left(\\Delta \\text{desp}^{\\text{llega}}_{d,c,a,t'} - \\Delta \\text{desp}^{\\text{sale}}_{d,c,a,t'} - \\Delta \\text{muertes}_{d,c,a,t'}\\right) + \\Delta V_{d,c,a,t}\\right\\rbrace",
+   "explicacion": "La población es la observada (censos y proyecciones del DANE, que llegan a 2042 y sirven también en los escenarios) más lo que cambie un contrafactual: desplazados que salen o llegan, muertes de más o de menos por violencia, pandemia o desastres, y migrantes venezolanos; las diferencias de años anteriores se suman con su supervivencia $s$ y la población no baja de cero. En la corrida base las diferencias son cero, y el desplazamiento interno no cambia la población nacional (salidas y llegadas suman lo mismo).",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M7.2",
+   "nombre": "Urbanización",
+   "latex": "U_{d,t} = U^{\\text{obs}}_{d,t} + \\sum_{t' \\le t-1}\\left(\\kappa^{\\text{urb}}  \\Delta \\text{desp}^{\\text{llega}}_{d,t'} - \\kappa^{\\text{sale}}  \\Delta \\text{desp}^{\\text{sale}}_{d,t'}\\right) + \\Delta V^{\\text{urb}}_{d,t}, \\qquad u_{d,t} = \\min\\left\\lbrace 1,\\ \\frac{U_{d,t}}{N_{d,t}}\\right\\rbrace",
+   "explicacion": "La población urbana es un stock: la observada, más la parte de las llegadas de un contrafactual que va a las cabeceras y menos la parte de las salidas que sale de ellas; la fracción urbana es ese stock sobre la población. Las dos fracciones $\\kappa$ no tienen dato (el RUV registra 1.001.596 llegadas frente a 10,8 millones de salidas) y se recorren de 0 a 1.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M7.3",
+   "nombre": "Escolaridad por cohorte",
+   "latex": "H_{d,c,a,t} = H^{\\text{obs}}_{d,c,a,t} + \\sum_{t' \\le t-1} \\tau_{p,a}  \\Delta\\text{cob}_{p,d,t'}  f^{12\\text{-}17}_{c,t'}",
+   "explicacion": "La escolaridad de cada cohorte y área es la observada; si un contrafactual cambia la cobertura de un programa con efecto medido, la parte de la cohorte que tenía de 12 a 17 años ($f$) suma la asistencia que ganó, con el efecto de su área (0,052 urbano y 0,101 rural en Familias en Acción). Cada año de asistencia ganado cuenta como un año de escolaridad.",
+   "tipo": "identidad",
+   "peldano": 2
+  },
+  {
+   "id": "M7.4",
+   "nombre": "Migrantes por departamento y edad",
+   "latex": "V_{d,c,t} = \\omega^{V}_{d,t}  \\omega^{V,c}_{t}  V_{t}, \\qquad \\sum_{d} \\omega^{V}_{d,t} = \\sum_{c} \\omega^{V,c}_{t} = 1, \\qquad \\Delta V_{d,c,t} = V^{\\text{cf}}_{d,c,t} - V^{\\text{base}}_{d,c,t}",
+   "explicacion": "El stock nacional de migrantes venezolanos llega de M1 y M7 lo reparte por departamento y por edad: M7 es dueño de ese reparto, M1 del stock y de la exposición por enclave. El reparto por departamento está verificado solo para julio-agosto de 2024; antes, se usa el del censo de 2018 (supuesto).",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M7.5",
+   "nombre": "Adopción de cada tecnología (Bass por departamento)",
+   "latex": "\\frac{dA^{\\text{tec}}_{k,d}}{dt} = \\mathbf{1}\\left[t \\ge \\tau_{k,d}\\right]  \\Gamma_{k}(t)\\left[p_{k} + q_{k}  \\min\\left\\lbrace 1,\\ \\sum_{j} w_{dj} \\frac{A^{\\text{tec}}_{k,j}}{m_{k,j}(t)}\\right\\rbrace\\right]\\left(m_{k,d}(t) - A^{\\text{tec}}_{k,d}\\right)^{+}",
+   "explicacion": "La adopción empieza el año en que la tecnología llega al departamento ($\\tau$, de M1) y crece por innovación ($p$) y por imitación de la parte de su potencial que ya usan los vecinos ($q$) hasta un techo $m$; si el techo queda por debajo de lo adoptado, la adopción se congela en vez de bajar. $p$, $q$ y $\\bar m$ se toman juntos, como un vector del mismo ajuste, y se integra con RK4 y 12 subpasos por año, porque el paso anual se atrasa (celular: 23,4 por 100 en 2005 frente a 45,4 de la curva y 51,9 observados; cálculo propio).",
+   "tipo": "dinámica",
+   "peldano": 4
+  },
+  {
+   "id": "M7.6",
+   "nombre": "Techo móvil de la tecnología",
+   "latex": "m_{k,d}(t) = \\max\\left\\lbrace m^{\\min}_{k},\\ m^{\\text{tope}}_{k}  \\sigma\\left(\\alpha_{k} + b^{y}_{k}  \\tilde y_{d,t-1} + b^{u}_{k}  \\tilde u_{d,t} + b^{c}_{k}  \\widetilde{\\text{cob}}_{k,d,t}\\right)\\right\\rbrace, \\qquad \\alpha_{k} = \\text{logit}\\frac{\\bar m_{k}}{m^{\\text{tope}}_{k}}, \\qquad \\Gamma_{k}(t) = \\max\\left\\lbrace 0,\\ 1 + \\beta^{g}_{k}  \\text{pulso}_{k,t}\\right\\rbrace",
+   "explicacion": "El techo de cada departamento sube con el ingreso, la urbanización y la cobertura, medidos como desvío de su media nacional en la ventana del ajuste (la tilde), y nunca pasa del tope de la definición ($m^{\\text{tope}}$). Con los $b$ en cero el techo es exactamente el del ajuste fijo $\\bar m$; los $b$ y el pulso de política no tienen cifra, así que el techo móvil es exploración (peldaño 5) y $\\Gamma$ nunca es negativo.",
+   "tipo": "regla",
+   "peldano": 5
+  },
+  {
+   "id": "M7.7",
+   "nombre": "Exposición a noticias por redes",
+   "latex": "N^{\\text{red}}_{d,t} = \\frac{A^{\\text{int}}_{d,t}}{100}  s^{\\text{red}}_{t}",
+   "explicacion": "La fracción de la población que se informa por redes es la de internautas por la parte de ellos que usa redes para noticias (72 % en 2022 y 61 % en 2024, según una encuesta en línea). En escenarios, $s^{\\text{red}}$ es una trayectoria de escenario entre esos dos datos.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M7.8",
+   "nombre": "Capacidad de los medios",
+   "latex": "C^{\\text{med}}_{d,t} = \\text{clip}_{[0,1]}\\left(\\tfrac{1}{3}\\left[\\tilde F_{t} + \\tilde n^{\\text{med}}_{d,t} + \\left(1 - \\tilde v_{d,t}\\right)\\right]\\right), \\qquad \\tilde x = \\frac{x - x^{\\min}}{x^{\\max} - x^{\\min}}",
+   "explicacion": "Un índice de 0 a 1 de qué tanto pueden los medios revelar un escándalo: libertad de expresión (V-Dem), medios locales por habitante y violencia contra la prensa, cada uno llevado a 0-1 con su mínimo y su máximo de 1970-2026, con pesos iguales por regla y recortado a [0, 1] en los contrafactuales. Su efecto en la detección, que usan M3 y M6, no está medido.",
+   "tipo": "regla",
+   "peldano": 5
+  },
+  {
+   "id": "M7.9",
+   "nombre": "Cambio de afiliación dentro de la cohorte",
+   "latex": "\\hat{\\mathbf{r}}_{d,c,t+1} = \\hat{\\mathbf{r}}_{d,c,t}\\left(\\mathbf{I} + \\mathbf{Q}\\right), \\qquad Q_{jl} = \\zeta_{j \\to l}\\ (j \\ne l), \\qquad Q_{jj} = -\\sum_{l \\ne j} \\zeta_{j \\to l}, \\qquad j, l \\in \\lbrace C, E, N\\rbrace",
+   "explicacion": "Cada año una parte de cada religión pasa a otra con tasas anuales derivadas de la matriz de Pew (religión de crianza frente a la de hoy); las tres religiones tienen sus dos salidas y ninguna es absorbente mientras sus tasas sean positivas. Con relevo de cohortes, salidas de los católicos de 0,5 % a 1 % al año y una cohorte que entra con 60 % de católicos dan de −0,8 a −1,0 puntos al año, frente a −1,07 en 1996-2024 (cálculo propio, ilustrativo: población estacionaria de 18 a 87 años).",
+   "tipo": "dinámica",
+   "peldano": 4
+  },
+  {
+   "id": "M7.10",
+   "nombre": "Choques en la afiliación",
+   "latex": "\\tilde r_{E,d,c,t} = \\max\\left\\lbrace 0,\\ \\hat r_{E,d,c,t}  \\exp\\left(\\sum_{f \\in \\mathcal{L}} \\beta^{f}_{E}  g_{f,d,t}\\right) + \\sum_{f \\in \\mathcal{P}} \\frac{\\beta^{f}_{E}}{100}  g_{f,d,t}\\right\\rbrace, \\qquad r_{j,d,c,t} = \\frac{\\tilde r_{j,d,c,t}}{\\sum_{l} \\tilde r_{l,d,c,t}}, \\qquad \\tilde r_{j \\ne E} = \\hat r_{j}",
+   "explicacion": "Los choques mueven la fracción evangélica como una capa encima de la cadena, igual que en las creencias: no entran al estado, así que un choque sostenido no se suma año tras año. Los medidos en logaritmo ($\\mathcal L$: E1, T4, R4 y G4) multiplican la fracción y los medidos en puntos ($\\mathcal P$: N2 y S2) la suman; después se reescala para que todo sume uno (lo que gana la evangélica sale de las otras en proporción, supuesto).",
+   "tipo": "regla",
+   "peldano": 3
+  },
+  {
+   "id": "M7.11",
+   "nombre": "Entrada de cohortes y agregación",
+   "latex": "\\hat{\\mathbf{r}}_{d,c_{0},t+1} = \\frac{N^{\\text{viejo}}_{d,c_{0},t}  \\hat{\\mathbf{r}}_{d,c_{0},t}\\left(\\mathbf{I} + \\mathbf{Q}\\right) + N^{\\text{nuevo}}_{d,t+1}  \\mathbf{r}^{\\text{crianza}}_{t+1}}{N^{\\text{viejo}}_{d,c_{0},t} + N^{\\text{nuevo}}_{d,t+1}}, \\qquad R_{j,d,t} = \\sum_{c} w_{d,c,t}  r_{j,d,c,t}, \\qquad \\Phi_{j,d,t} = R_{j,d,t}  N^{18+}_{d,t}",
+   "explicacion": "Cada año la cohorte más joven mezcla a sus miembros, que cambian con $\\mathbf Q$, con los que cumplen 18 años, que entran con la religión en que se criaron; la composición del departamento es el promedio de sus cohortes, y los fieles adultos son esa fracción por los adultos de M7.1. Sin una ecuación de transmisión entre generaciones, la crianza fija el largo plazo: de 0,41 a 0,58 de católicos con la matriz de 2024 y una crianza de 0,50 a 0,79 (cálculo propio, ilustrativo), así que la composición proyectada desde 2026 es exploración.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M7.12",
+   "nombre": "Componente lento de cada creencia",
+   "latex": "\\hat x_{k,d,c,t+1} = \\text{clip}_{[0,1]}\\left(\\hat x_{k,d,c,t} + \\lambda_{k}\\left(x^{\\ast}_{k,d,c,t} - \\hat x_{k,d,c,t}\\right) + \\sum_{e} \\Delta^{\\text{q}}_{k,e}  \\mathbf{1}[t+1 = t_{e}] + \\epsilon_{k,t+1}\\right), \\qquad \\epsilon_{k,t} \\sim \\mathcal{N}\\left(0,\\ \\sigma^{2}_{\\epsilon,k}\\right)",
+   "explicacion": "Cada creencia se acerca cada año una fracción $\\lambda$ a su nivel de largo plazo, salta con los quiebres fechados y queda entre 0 y 1. Con 1996-2012 $\\lambda$ no se identifica (no hay quiebre): en modo histórico se recorre de 0 a 0,9 y el modo base es la caminata aleatoria con cuña ($\\lambda = 0$); el 0,34 del apoyo a la democracia sale de 2016-2018, que es patrón reservado, y solo entra en escenarios después de correr V7.",
+   "tipo": "dinámica",
+   "peldano": 4
+  },
+  {
+   "id": "M7.13",
+   "nombre": "Nivel de largo plazo",
+   "latex": "x^{\\ast}_{k,d,c,t} = \\bar x_{k} + o_{k,d} + \\xi_{k,c} + \\boldsymbol{\\theta}_{k}^{\\top}  \\tilde{\\mathbf{z}}_{d,t-1}, \\qquad \\tilde{\\mathbf{z}} = \\frac{\\mathbf{z} - \\bar{\\mathbf{z}}_{\\text{base}}}{\\text{sd}_{\\text{base}}(\\mathbf{z})}, \\qquad \\mathbf{z} = \\left(\\text{Vic},\\ \\text{DS},\\ P^{\\text{eli}}\\right)",
+   "explicacion": "El nivel de largo plazo es la media de la creencia, más el desvío del departamento y de la cohorte, más lo que mueven la victimización armada (M4), la sanción desigual (M0) y la polarización de las élites, medidas en desviaciones estándar entre departamentos del año base. Ninguno de esos efectos está medido en Colombia; la media y los desvíos se estiman con las encuestas hasta 2012 con previos declarados y se identifican mal con pocas olas.",
+   "tipo": "regla",
+   "peldano": 5
+  },
+  {
+   "id": "M7.14",
+   "nombre": "Creencia con choques (forma común de CHOQUES-MOTOR 1.1)",
+   "latex": "x_{k,d,c,t} = \\text{clip}_{[0,1]}\\left(\\hat x_{k,d,c,t} + \\sum_{f \\in \\mathcal{C}_{k}} \\beta_{k,f}  g_{f,d,t} + \\text{clip}_{[-\\Delta^{\\max}_{k},\\ \\Delta^{\\max}_{k}]}\\left(\\sum_{f \\in \\mathcal{S}_{k}} \\beta_{k,f}  g_{f,d,t}\\right)\\right)",
+   "explicacion": "La creencia que se reporta es el componente lento más un término por familia de choque (con cifra, $\\mathcal C$; intervalo sin evidencia, $\\mathcal S$), con su rezago y la exposición del departamento acotada al soporte del estudio que fijó su ancho. Los términos sin evidencia juntos no mueven la creencia más que su mayor cambio entre olas consecutivas ($\\Delta^{\\max}$) y el resultado queda entre 0 y 1; un punto de una escala 0-100 cuenta como 0,01 de fracción, porque no hay factor de conversión medido.",
+   "tipo": "regla",
+   "peldano": 5
+  },
+  {
+   "id": "M7.15",
+   "nombre": "Lo que mide cada encuesta",
+   "latex": "y_{s,k,t} = \\bar x^{s}_{k,t} + \\eta_{s,k} + \\nu_{s,k,t}, \\qquad \\bar x^{s}_{k,t} = \\sum_{c} w^{s}_{c,t}  x_{k,c,t}, \\qquad \\nu_{s,k,t} \\sim \\mathcal{N}\\left(0,\\ \\text{deff}\\ \\frac{\\bar x^{s}_{k,t} (1 - \\bar x^{s}_{k,t})}{n_{s,t}}\\right)",
+   "explicacion": "Cada encuesta mide la creencia o la afiliación de la población ponderada por las cohortes de su muestra, más un sesgo propio (el efecto de casa) y un error de muestreo que depende del estado, no del dato. El filtro gaussiano es una aproximación para niveles centrales; la religión, con tres categorías, va con un logit multinomial.",
+   "tipo": "observación",
+   "peldano": 1
+  },
+  {
+   "id": "M7.16",
+   "nombre": "Difusión de una idea por cohorte (Bass con techo móvil)",
+   "latex": "\\frac{da_{k,d,c}}{dt} = r_{k,d,t}\\left(M_{k,d,c,t} - a_{k,d,c}\\right), \\qquad r_{k,d,t} = \\max\\left\\lbrace 0,\\ p_{k,d,t} + q_{0}  \\min\\left\\lbrace 1,\\ \\frac{\\tilde A_{k,d,t}}{M_{k,d,t}}\\right\\rbrace\\right\\rbrace, \\qquad \\tilde A_{k,d,t} = (1-\\omega^{\\text{esp}})  A_{k,d,t} + \\omega^{\\text{esp}}\\sum_{j} w_{dj}  A_{k,j,t}",
+   "explicacion": "El apoyo a una agenda en cada cohorte se acerca a su techo a una tasa que suma la influencia externa ($p$) y la imitación ($q$) y nunca es negativa; si el techo baja, el apoyo baja hacia él a la misma tasa. Se integra como M7.5, en tiempo continuo con 12 subpasos, pero con el paso exponencial exacto $a \\leftarrow M - (M - a) e^{-r/12}$, que mantiene el apoyo entre su valor y el techo; ninguna idea colombiana tiene $p$ y $q$ estimados, así que es exploración.",
+   "tipo": "dinámica",
+   "peldano": 5
+  },
+  {
+   "id": "M7.17",
+   "nombre": "Influencia externa de la idea",
+   "latex": "p_{k,d,t} = p_{0} + \\beta^{\\text{med}}_{k}  N^{\\text{red}}_{d,t} + \\beta^{\\text{ev}}_{k}  \\text{Ev}_{k,t} + \\beta^{\\text{ext}}_{k}  X_{k,d,t}",
+   "explicacion": "La influencia externa sube con la exposición a redes, con los eventos que ponen el tema en la agenda ($\\text{Ev}$, 0 o 1) y con la presencia de terceros que la promueven ($X$, de 0 a 1): ahí entra la influencia de terceros. Ninguno de los tres coeficientes está estimado y $X$ no tiene serie: exploración.",
+   "tipo": "regla",
+   "peldano": 5
+  },
+  {
+   "id": "M7.18",
+   "nombre": "Techo de la idea y dinámica de la contraidea",
+   "latex": "M_{k,d,t} = \\text{clip}_{[0,1]}\\left(M_{0,k,d} + \\sum_{e} \\gamma_{k,e}  \\mathbf{1}[t \\ge t_{e}]\\right), \\qquad M^{O}_{k,d,t} = \\text{clip}_{[0,1]}\\left(M^{O}_{0,k,d} + \\sum_{e} \\gamma^{O}_{k,e}  \\mathbf{1}[t \\ge t_{e}]\\right), \\qquad M + M^{O} \\le 1, \\qquad \\frac{do_{k,d,c}}{dt} = r^{O}_{k,d,t}\\left(M^{O}_{k,d,c,t} - o_{k,d,c}\\right)",
+   "explicacion": "El techo de una agenda y el de su contraagenda se mueven en escalón con normas y eventos fechados y juntos no pasan de 1 (si pasan, se reescalan en proporción); la contraagenda se difunde con la forma de M7.16, con sus propios $p$ y $q$ (los genéricos) y su techo. En Colombia no hay medición de cuánto mueven los eventos: el aborto no se movió tras la C-355 (72,3 % y 73,8 % lo creían nunca justificable en 1998 y 2012) y el escalón de la homosexualidad (1998-2005) es anterior a las sentencias de 2011 y 2016.",
+   "tipo": "regla",
+   "peldano": 5
+  },
+  {
+   "id": "M7.19",
+   "nombre": "Relevo de cohortes",
+   "latex": "A_{k,d,t} = \\sum_{c} w_{d,c,t}  a_{k,d,c,t}, \\qquad M_{k,d,c,t} = \\text{clip}_{[0,1]}\\left(M_{k,d,t} + \\delta^{\\text{año}}_{k}\\left(\\bar b_{c,t} - \\bar b_{t}\\right)\\right), \\qquad \\delta^{\\text{año}}_{k} = \\frac{\\delta^{\\text{coh}}_{k}}{\\bar\\Delta^{\\text{edad}}}",
+   "explicacion": "El apoyo del departamento es el promedio de sus cohortes, y cada cohorte tiene su propio techo, más alto cuanto más reciente es su año medio de nacimiento ($\\bar b$): la brecha generacional no se borra con la difusión, y la idea puede crecer cuando los jóvenes reemplazan a los mayores. Los que cumplen 18 años entran a la cohorte más joven con su nivel; la brecha medida entre 18-29 años y 30 o más se divide por la diferencia de edad media de los dos grupos, y con una sola serie nacional $p$, $q$ y la brecha no se separan (hacen falta series por cohorte).",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M7.20",
+   "nombre": "División por agenda",
+   "latex": "P^{\\text{div}}_{k,d,t} = 4  A_{k,d,t}  O_{k,d,t}, \\qquad A_{k,d,t} + O_{k,d,t} \\le 1",
+   "explicacion": "Mide qué tan partida está la población adulta en una agenda: vale 1 cuando la mitad apoya y la mitad se opone, y baja con el consenso o con los indiferentes. Un voto partido por mitades no es lo mismo: en el plebiscito de 2016 (49,8 % y 50,2 % de los votos válidos, con participación de 37,43 %) $A$ y $O$ como fracción del censo electoral serían unos 0,186 y 0,188, y $P^{\\text{div}}$ sería 0,14.",
+   "tipo": "identidad",
+   "peldano": 1
+  },
+  {
+   "id": "M7.21",
+   "nombre": "Curva de disposición a movilizarse (umbrales y contagio complejo)",
+   "latex": "W_{k,d,t}(\\mathcal{M}) = \\mathbf{1}[A_{k,d,t} > 0]\\ A_{k,d,t}  F^{\\text{umb}}\\left(h  \\min\\left\\lbrace 1,\\ \\frac{\\mathcal{M}}{A_{k,d,t}}\\right\\rbrace + (1-h)  \\mathcal{M} + \\varphi_{k}  G_{d,t} + e_{t}\\right), \\qquad F^{\\text{umb}}(z) = \\mathbf{1}[z \\ge 0]\\left(\\pi_{0} + (1 - \\pi_{0} - \\pi_{1/2})\\min\\lbrace 1, z\\rbrace + \\pi_{1/2}  \\mathbf{1}[z \\ge 1/2]\\right)",
+   "explicacion": "Quien apoya la agenda se suma cuando la fracción movilizada que ve, más el empuje del detonante ($e$), supera su umbral; los umbrales siguen la distribución medida en España (casi uniforme, con picos en 0 y 0,5) y nadie tiene umbral negativo. Vivir entre adoptantes ($h$) multiplica lo que se ve por $h/A + (1 - h)$, que depende de $A$; la percepción de corrupción baja los umbrales, sin coeficiente estimado. En el contrato, $W$ va a M5 como función del empuje $e$: M5 pone su empuje del mismo año (y quita el término del agravio, que ya lleva), así M7, que corre antes, no lee nada de M5 en el mismo año.",
+   "tipo": "decisión",
+   "peldano": 3
+  },
+  {
+   "id": "M7.22",
+   "nombre": "Cascada (puente hacia M5, que hoy no la lee)",
+   "latex": "\\mathcal{M}_{n+1} = W_{k,d,t}\\left(\\mathcal{M}_{n}\\right), \\qquad \\mathcal{M}_{0} = 0, \\qquad \\mathcal{M}^{\\ast}_{k,d,t} = \\lim_{n \\to \\infty} \\mathcal{M}_{n}",
+   "explicacion": "La cascada parte de cero con el empuje dentro de la curva y se detiene en el primer punto fijo, y siempre se reporta cuántos puntos fijos hay. Con $\\pi_0 = 0{,}005$, $\\pi_{1/2} = 0{,}1$ y un empuje de 0,002 (supuestos) la participación va de 0,17 % a 1,15 % de la población con $A$ de 0,2 a 0,6 y $h$ de 0 a 0,3, con elasticidad al empuje de 0,27; con $\\pi_{1/2} = 0$ hay un solo punto fijo, y con $\\pi_{1/2}$ de 0,1 o 0,2 aparecen tres desde $h = 0{,}9$, o desde $h$ de 0,3 a 0,6 si $A$ es de 0,6 a 0,8 (cálculo propio).",
+   "tipo": "regla",
+   "peldano": 3
+  },
+  {
+   "id": "M7.23",
+   "nombre": "Dinámica de opinión de Deffuant",
+   "latex": "\\text{si } \\left|z_{i} - z_{j}\\right| < d_{D}:\\quad z_{i} \\leftarrow z_{i} + \\mu (z_{j} - z_{i}),\\quad z_{j} \\leftarrow z_{j} + \\mu (z_{i} - z_{j}), \\qquad 0 < \\mu \\le \\tfrac{1}{2}",
+   "explicacion": "Dos personas que piensan parecido (a menos de $d_D$) se acercan una fracción $\\mu$; con $d_D$ pequeño la sociedad se parte en grupos. Es solo para explorar: $d_D$ y $\\mu$ no están estimados para Colombia.",
+   "tipo": "dinámica",
+   "peldano": 5
+  },
+  {
+   "id": "M7.24",
+   "nombre": "Dinámica de opinión de Hegselmann y Krause",
+   "latex": "z_{i} \\leftarrow \\frac{1}{\\left|\\mathcal{V}_{i}\\right|}\\sum_{j \\in \\mathcal{V}_{i}} z_{j}, \\qquad \\mathcal{V}_{i} = \\left\\lbrace j : \\left|z_{i} - z_{j}\\right| \\le \\varepsilon_{\\text{HK}} \\right\\rbrace",
+   "explicacion": "Cada persona adopta el promedio de quienes piensan a menos de $\\varepsilon_{\\text{HK}}$ de ella. Igual que M7.23, es un experimento sin cifras: esta familia de modelos tiene poca validación empírica (Flache y otros 2017).",
+   "tipo": "dinámica",
+   "peldano": 5
+  },
+  {
+   "id": "M7.25",
+   "nombre": "Historia más diferencia",
+   "latex": "x^{\\text{resp}}_{t} = x^{\\text{obs}}_{t} + \\left(x^{\\text{cf}}_{t} - x^{\\text{base}}_{t}\\right), \\qquad \\epsilon_{t} = x^{\\text{obs}}_{t} - \\hat x^{\\text{base}}_{t}(\\boldsymbol{\\vartheta})",
+   "explicacion": "La respuesta es la historia observada más la diferencia entre la corrida contrafactual y la base, las dos con las mismas cuñas, que son el residuo de la corrida base con el vector de parámetros $\\vartheta$ de esa corrida. Si la cuña explica más de la mitad de la variación de una creencia, su diferencia baja de calidad (regla 1 de la arquitectura).",
+   "tipo": "identidad",
+   "peldano": 1
+  }
+ ],
+ "choques": [
+  {
+   "id": "T1",
+   "familia": "tecnologia",
+   "cruce": "tecnologia.medios",
+   "termino_latex": "\\frac{dA^{\\text{tec}}_{k,d}}{dt} = \\mathbf{1}\\left[t \\ge \\tau_{k,d}\\right]  \\Gamma_{k}(t)\\left[p_{k} + q_{k}  \\min\\left\\lbrace 1,\\ \\sum_{j} w_{dj} \\frac{A^{\\text{tec}}_{k,j}}{m_{k,j}(t)}\\right\\rbrace\\right]\\left(m_{k,d}(t) - A^{\\text{tec}}_{k,d}\\right)^{+}",
+   "canal": "La llegada y la cobertura que trae M1 fijan cuándo empieza la adopción y cuánto puede subir su techo; la adopción la leen M2, M5, M6 y M8. Una tecnología nueva entra con la fecha que le pone el escenario.",
+   "clase": "exógeno (llegada); la adopción la calcula M7",
+   "rezago": "Continuo (máxima adopción: celular 2006, internet 2010-2011, banda ancha 2012)",
+   "parametros": [
+    {
+     "simbolo": "vec_cel_2008",
+     "latex": "(p, q, \\bar m)^{\\text{cel}}_{2008}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "por año; por año; suscripciones por 100 habitantes",
+     "peldano": 1,
+     "rol": "estimado (vector de prueba)",
+     "vector": {
+      "p": 0.0002,
+      "q": 0.674,
+      "m": 109.8
+     }
+    },
+    {
+     "simbolo": "vec_cel_2019",
+     "latex": "(p, q, \\bar m)^{\\text{cel}}_{2019}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "por año; por año; suscripciones por 100 habitantes",
+     "peldano": 1,
+     "rol": "estimado (vector central)",
+     "vector": {
+      "p": 0.0011,
+      "q": 0.456,
+      "m": 123.9
+     }
+    },
+    {
+     "simbolo": "vec_cel_2024",
+     "latex": "(p, q, \\bar m)^{\\text{cel}}_{2024}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "por año; por año; suscripciones por 100 habitantes",
+     "peldano": 1,
+     "rol": "estimado (vector alterno)",
+     "vector": {
+      "p": 0.0055,
+      "q": 0.249,
+      "m": 152.2
+     }
+    },
+    {
+     "simbolo": "vec_int_2012",
+     "latex": "(p, q, \\bar m)^{\\text{int}}_{2012}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "por año; por año; % de la población",
+     "peldano": 1,
+     "rol": "estimado (vector de prueba)",
+     "vector": {
+      "p": 0.0014,
+      "q": 0.321,
+      "m": 72.4
+     }
+    },
+    {
+     "simbolo": "vec_int_2019",
+     "latex": "(p, q, \\bar m)^{\\text{int}}_{2019}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "por año; por año; % de la población",
+     "peldano": 1,
+     "rol": "estimado (vector alterno)",
+     "vector": {
+      "p": 0.0015,
+      "q": 0.324,
+      "m": 67.1
+     }
+    },
+    {
+     "simbolo": "vec_int_2024",
+     "latex": "(p, q, \\bar m)^{\\text{int}}_{2024}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "por año; por año; % de la población",
+     "peldano": 1,
+     "rol": "estimado (vector central)",
+     "vector": {
+      "p": 0.0025,
+      "q": 0.258,
+      "m": 77.2
+     }
+    },
+    {
+     "simbolo": "vec_int_F19",
+     "latex": "(p, q, \\bar m)^{\\text{int}}_{\\text{F19}}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "por año; por año; % de la población",
+     "peldano": 1,
+     "rol": "estimado (vector alterno)",
+     "vector": {
+      "p": 0.004,
+      "q": 0.24,
+      "m": 78.0
+     }
+    },
+    {
+     "simbolo": "vec_bda_2012",
+     "latex": "(p, q, \\bar m)^{\\text{bda}}_{2012}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "por año; por año; por 100 habitantes",
+     "peldano": 1,
+     "rol": "estimado (vector de prueba)",
+     "vector": {
+      "p": 0.0025,
+      "q": 0.526,
+      "m": 10.3
+     }
+    },
+    {
+     "simbolo": "vec_bda_2024",
+     "latex": "(p, q, \\bar m)^{\\text{bda}}_{2024}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "por año; por año; por 100 habitantes",
+     "peldano": 1,
+     "rol": "estimado (vector central)",
+     "vector": {
+      "p": 0.0066,
+      "q": 0.271,
+      "m": 17.5
+     }
+    },
+    {
+     "simbolo": "p_nueva",
+     "latex": "p^{\\text{nueva}}",
+     "bajo": 0.001,
+     "central": null,
+     "alto": 0.007,
+     "unidad": "por año",
+     "peldano": 4,
+     "rol": "rango de sensibilidad"
+    },
+    {
+     "simbolo": "q_nueva",
+     "latex": "q^{\\text{nueva}}",
+     "bajo": 0.25,
+     "central": null,
+     "alto": 0.46,
+     "unidad": "por año",
+     "peldano": 4,
+     "rol": "rango de sensibilidad"
+    },
+    {
+     "simbolo": "m_nueva",
+     "latex": "\\bar m^{\\text{nueva}}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "la de la tecnología",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    },
+    {
+     "simbolo": "m_tope",
+     "latex": "m^{\\text{tope}}_{k}",
+     "bajo": 100,
+     "central": null,
+     "alto": 200,
+     "unidad": "internet 100 (% de la población); banda ancha 100 y celular 200 por 100 habitantes (el rango del estado); no es incertidumbre",
+     "peldano": 1,
+     "rol": "regla"
+    },
+    {
+     "simbolo": "b_techo",
+     "latex": "b^{y}_{k},\\ b^{u}_{k},\\ b^{c}_{k}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "unidades de logit por unidad de desvío (ln del ingreso; fracción urbana; fracción cubierta)",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    },
+    {
+     "simbolo": "beta_g",
+     "latex": "\\beta^{g}_{k}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "fracción por pulso ($\\text{pulso}_{k,t} = 1$ en el año del evento, de M1)",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    }
+   ],
+   "solidez": "alta",
+   "valida_con": [
+    "tramo 2013-2017 de `tec-internet-generalizado-2012-2017` y serie de internet 2013-2024 de `wdi-colombia-api` con el ajuste entrenado hasta 2012 (validación); 2012 y antes, calibración"
+   ],
+   "prueba": "V1: el techo fijo entrenado hasta 2012 tiene menos error en 2013-2024 que la tendencia lineal; el techo móvil se prueba dejando departamentos fuera, no en el tiempo.",
+   "categoria": "cifra"
+  },
+  {
+   "id": "T2",
+   "familia": "tecnologia",
+   "cruce": "tecnologia.opinion",
+   "termino_latex": "\\beta_{G,\\text{tec}}  g_{\\text{tec}} = \\theta^{\\text{corr}}  \\text{cob}^{3G}_{d,t}",
+   "canal": "El internet móvil sin censura sube la percepción de corrupción ($G$, aquí) y baja la confianza en el gobierno, que es de M6 (M6.13); la forma reducida es de Guriev y otros, 116 países. Es un término de nivel: equivale a sumar $\\theta^{\\text{corr}} \\Delta\\text{cob}$ de la matriz desde cobertura cero.",
+   "clase": "exógeno (llegada)",
+   "rezago": "Contemporáneo con la cobertura",
+   "parametros": [
+    {
+     "simbolo": "theta_corr",
+     "latex": "\\theta^{\\text{corr}}",
+     "bajo": 0.0,
+     "central": 0.036,
+     "alto": 0.072,
+     "unidad": "fracción de $G$ por unidad de cobertura 3G (0 a 1)",
+     "peldano": 3,
+     "rol": "supuesto"
+    }
+   ],
+   "solidez": "media",
+   "valida_con": [
+    "serie de la ECP «la corrupción aumentó», 2017-2023 (`dane-ecp-microdatos`; toda posterior al corte: solo el signo)",
+    "tramo 2013-2017 de `tec-internet-generalizado-2012-2017`",
+    "`tec-internet-movil-3g-demanda-2012-2014`"
+   ],
+   "prueba": "Falla si el modelo necesita el canal para reproducir la serie de 2017 a 2023, que baja de 79 % a 52 % mientras la cobertura sube (signo contrario).",
+   "categoria": "cifra"
+  },
+  {
+   "id": "T3",
+   "familia": "tecnologia",
+   "cruce": "tecnologia.sociedad",
+   "termino_latex": null,
+   "canal": "Dueño M5: la elasticidad de la protesta a la penetración de redes (0,46 en la probabilidad y 1,9 en los manifestantes; Enikolopov y otros, Rusia) y el término celular × recesión (Manacorda y Tesei, solo el signo) van en forma reducida en M5. M7 solo le entrega $N^{\\text{red}}$ y $A^{\\text{cel}}$ (lo que M5 llama penetración digital $D_{d,t}$).",
+   "clase": "exógeno (llegada)",
+   "rezago": "Contemporáneo",
+   "parametros": [],
+   "solidez": "media",
+   "valida_con": [
+    "ide-paro-21n-2019",
+    "ide-paro-nacional-2021"
+   ],
+   "prueba": "Es de M5.",
+   "categoria": "M5"
+  },
+  {
+   "id": "T4",
+   "familia": "tecnologia",
+   "cruce": "tecnologia.religion (sin entrada en la matriz)",
+   "termino_latex": "\\beta^{\\text{tec}}_{E}  g_{\\text{tec},E}, \\qquad g_{\\text{tec},E} = \\frac{N^{\\text{red}}_{d,t} - \\bar N^{\\text{red}}_{\\text{base}}}{\\text{sd}_{\\text{base}}\\left(N^{\\text{red}}\\right)}\\quad \\text{(capa en logaritmo de M7.10)}",
+   "canal": "Las iglesias crecen o se movilizan por redes y emisoras (135 emisoras con concesionario de nombre religioso en 2026, conteo aproximado).",
+   "clase": "exógeno (llegada)",
+   "rezago": "Sin dato",
+   "parametros": [
+    {
+     "simbolo": "beta_E_tec",
+     "latex": "\\beta^{\\text{tec}}_{E}",
+     "bajo": -0.061,
+     "central": 0,
+     "alto": 0.061,
+     "unidad": "unidades de ln por desviación estándar de $N^{\\text{red}}$ entre departamentos del año base",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    }
+   ],
+   "solidez": "sin evidencia",
+   "valida_con": [],
+   "prueba": "Sin prueba: no hay serie de afiliación por cobertura de internet.",
+   "categoria": "intervalo"
+  },
+  {
+   "id": "R1",
+   "familia": "terceros",
+   "cruce": "terceros.opinion",
+   "termino_latex": "\\beta_{G,\\text{rev}}  g_{\\text{rev}} = \\theta^{\\text{rev}}_{G}  R^{\\text{rev}}_{t-1}",
+   "canal": "Una revelación que viene de afuera (el acuerdo de culpabilidad de Odebrecht ante la justicia de EE. UU., dic-2016) baja la confianza en partidos, Congreso y gobierno: eso es de M6 (M6.13 y M6.14). Aquí solo entra lo que hace con la percepción de corrupción ($G$), que lee la memoria de revelaciones de M6 ($R_{t}$ en M6.14; aquí $R^{\\text{rev}}$, para no confundirla con la afiliación agregada $R_{j,d,t}$).",
+   "clase": "semiendógeno (la fecha la fija la justicia extranjera; los hitos locales dependen de la colombiana)",
+   "rezago": "Un año: lee la memoria de M6 del año anterior (M6 hoy no la publica: ver «Entradas»)",
+   "parametros": [
+    {
+     "simbolo": "theta_rev_G",
+     "latex": "\\theta^{\\text{rev}}_{G}",
+     "bajo": -0.1,
+     "central": 0,
+     "alto": 0.1,
+     "unidad": "fracción de $G$ por unidad de memoria de revelaciones",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    }
+   ],
+   "solidez": "baja",
+   "valida_con": [
+    "ter-odebrecht-acuerdo-eeuu-2016-12",
+    "ter-odebrecht-capturas-2017-01",
+    "«más de la mitad o todos los políticos son corruptos» de LAPOP 2016 y 2018 (74,9 % y 75,8 %; otro ítem, no $G$)"
+   ],
+   "prueba": "Informativa: el ítem de LAPOP no se mueve (+0,9 puntos, −3,4 a +5,2), dentro del intervalo; $G$ no tiene dato de 2016.",
+   "categoria": "intervalo"
+  },
+  {
+   "id": "R2",
+   "familia": "terceros",
+   "cruce": "terceros.sociedad",
+   "termino_latex": "\\text{Org}^{\\text{rec}}_{d,t} = \\text{Org}^{\\text{rec}}_{0,d} + a^{\\text{AOD}}  \\omega^{\\text{AOD}}_{d}  \\text{AOD}_{t-1}, \\qquad p_{k,d,t} \\ni \\beta^{\\text{ext}}_{k}  X_{k,d,t}",
+   "canal": "La ayuda canalizada por ONG financia organizaciones de víctimas y de derechos (recursos que lee M8) y es influencia externa en la difusión de sus agendas (M7.17).",
+   "clase": "semiendógeno",
+   "rezago": "Un año (ciclo de la cooperación)",
+   "parametros": [
+    {
+     "simbolo": "a_AOD",
+     "latex": "a^{\\text{AOD}}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "recursos por millón de USD de ayuda",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    },
+    {
+     "simbolo": "Org_rec0",
+     "latex": "\\text{Org}^{\\text{rec}}_{0,d},\\ \\omega^{\\text{AOD}}_{d}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "millones de USD; fracción",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    },
+    {
+     "simbolo": "beta_ext",
+     "latex": "\\beta^{\\text{ext}}_{k}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "por año por unidad de $X_{k,d,t}$ (0 a 1)",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    }
+   ],
+   "solidez": "baja",
+   "valida_con": [
+    "ter-caida-aod-2023",
+    "ter-cierre-usaid-2025"
+   ],
+   "prueba": "Informativa: no hay serie de recursos por departamento.",
+   "categoria": "exploracion"
+  },
+  {
+   "id": "R3",
+   "familia": "terceros",
+   "cruce": "terceros.medios",
+   "termino_latex": "s^{\\text{red}}_{t} = s^{\\text{red,obs}}_{t} + \\beta^{\\text{plat}}  \\text{plat}_{t}",
+   "canal": "Las decisiones de las plataformas extranjeras (algoritmos, retiro de noticias) cambian quién se informa por redes y con qué confianza (34 % confía en las noticias en 2024 y 25 % en 2026); $\\text{plat}_t$ vale 1 en un año con una decisión así.",
+   "clase": "semiendógeno",
+   "rezago": "Sin dato",
+   "parametros": [
+    {
+     "simbolo": "beta_plat",
+     "latex": "\\beta^{\\text{plat}}",
+     "bajo": -0.11,
+     "central": 0,
+     "alto": 0.11,
+     "unidad": "fracción por año con una decisión ($\\text{plat}_t = 1$)",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    },
+    {
+     "simbolo": "s_red",
+     "latex": "s^{\\text{red}}_{t}",
+     "bajo": 0.61,
+     "central": null,
+     "alto": 0.72,
+     "unidad": "fracción (bajo = 2024, alto = 2022; no es incertidumbre; en escenarios, trayectoria entre los dos)",
+     "peldano": 1,
+     "rol": "entrada"
+    }
+   ],
+   "solidez": "baja",
+   "valida_con": [],
+   "prueba": "Sin prueba: no hay serie de decisiones de plataforma; en escenarios, M10 fecha la decisión.",
+   "categoria": "intervalo"
+  },
+  {
+   "id": "R4",
+   "familia": "terceros",
+   "cruce": "terceros.religion (sin entrada en la matriz)",
+   "termino_latex": "\\beta^{\\text{ter}}_{E}  g_{\\text{ter},E}, \\qquad g_{\\text{ter},E} = \\frac{X^{\\text{rel}}_{d,t} - \\bar X^{\\text{rel}}_{\\text{base}}}{\\text{sd}_{\\text{base}}\\left(X^{\\text{rel}}\\right)}\\quad \\text{(capa en logaritmo de M7.10)}",
+   "canal": "Redes pentecostales con vínculos externos aceleran la conversión desde el catolicismo (74 % de los protestantes fueron criados católicos, «casi tres cuartas partes»).",
+   "clase": "semiendógeno",
+   "rezago": "Años",
+   "parametros": [
+    {
+     "simbolo": "beta_E_ter_mig",
+     "latex": "\\beta^{\\text{ter}}_{E},\\ \\beta^{\\text{mig}}_{E}",
+     "bajo": -0.061,
+     "central": 0,
+     "alto": 0.061,
+     "unidad": "unidades de ln por desviación estándar de la exposición entre departamentos del año base",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    }
+   ],
+   "solidez": "sin evidencia",
+   "valida_con": [],
+   "prueba": "Sin prueba: la exposición no existe.",
+   "categoria": "intervalo"
+  },
+  {
+   "id": "I1",
+   "familia": "ideas_movimientos",
+   "cruce": "ideas_movimientos.opinion",
+   "termino_latex": "\\frac{da_{k,d,c}}{dt} = r_{k,d,t}\\left(M_{k,d,c,t} - a_{k,d,c}\\right), \\qquad M_{k,d,t} = \\text{clip}_{[0,1]}\\left(M_{0,k,d} + \\sum_{e} \\gamma_{k,e}  \\mathbf{1}[t \\ge t_{e}]\\right)",
+   "canal": "Una agenda nueva gana adeptos por exposición y por imitación hasta un techo que mueven las normas y los eventos; las cohortes jóvenes tienen techos más altos.",
+   "clase": "semiendógeno (la idea llega de afuera; su adopción depende del país)",
+   "rezago": "Escalones de 5 a 7 años; cohortes en décadas",
+   "parametros": [
+    {
+     "simbolo": "p0",
+     "latex": "p_{0}",
+     "bajo": 0.0,
+     "central": 0.03,
+     "alto": 0.06,
+     "unidad": "por año (tiempo continuo, sin verificar en el original)",
+     "peldano": 5,
+     "rol": "supuesto (genérico de otro dominio)"
+    },
+    {
+     "simbolo": "q0",
+     "latex": "q_{0}",
+     "bajo": 0.0,
+     "central": 0.38,
+     "alto": 0.76,
+     "unidad": "por año (tiempo continuo, sin verificar en el original)",
+     "peldano": 5,
+     "rol": "supuesto (genérico de otro dominio)"
+    },
+    {
+     "simbolo": "gamma",
+     "latex": "\\gamma_{k,e},\\ \\gamma^{O}_{k,e}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "fracción de techo por evento",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    },
+    {
+     "simbolo": "delta_coh",
+     "latex": "\\delta^{\\text{coh}}_{k}",
+     "bajo": 0.09,
+     "central": 0.1,
+     "alto": 0.13,
+     "unidad": "fracción: brecha entre 18-29 años y 30 o más en un solo corte (2023); en M7.19 se divide por $\\bar\\Delta^{\\text{edad}}$",
+     "peldano": 3,
+     "rol": "supuesto"
+    },
+    {
+     "simbolo": "delta_coh_otras",
+     "latex": "\\delta^{\\text{coh}}_{k'}",
+     "bajo": 0.0,
+     "central": null,
+     "alto": 0.13,
+     "unidad": "fracción",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    },
+    {
+     "simbolo": "M0",
+     "latex": "M_{0,k,d},\\ M^{O}_{0,k,d}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "fracción de adultos",
+     "peldano": 5,
+     "rol": "rango de sensibilidad"
+    }
+   ],
+   "solidez": "media en la casilla; lo que usa M7 es exploración",
+   "valida_con": [
+    "ide-su-214-matrimonio-2016",
+    "ide-c-055-2022",
+    "ide-plebiscito-2016",
+    "ide-contramovimientos-derechos-2015-2024"
+   ],
+   "prueba": "V8 (orden del crecimiento de las agendas frente a los motivos del CINEP) y V9 (fecha del escalón de la contraagenda).",
+   "categoria": "exploracion"
+  },
+  {
+   "id": "I2",
+   "familia": "ideas_movimientos",
+   "cruce": "ideas_movimientos.opinion",
+   "termino_latex": "\\hat x_{D,t+1} \\mathrel{+}= \\Delta^{\\text{q}}_{D,e}  \\mathbf{1}[t+1 = t_{e}], \\qquad e \\in \\lbrace \\text{ruptura},\\ \\text{alternancia}\\rbrace",
+   "canal": "Las rupturas de élites y las alternancias mueven en escalón el apoyo a la democracia, y el salto decae con $\\lambda_D$. Los golpes de los estallidos a la confianza los pone M6 (M6.11).",
+   "clase": "semiendógeno",
+   "rezago": "Modo histórico: la fecha del evento. Escenarios: un año, porque la alternancia la da M5 el año anterior (M7 corre antes que M5)",
+   "parametros": [
+    {
+     "simbolo": "q_D_2016",
+     "latex": "\\Delta^{\\text{q}}_{D,2016}",
+     "bajo": null,
+     "central": -0.219,
+     "alto": null,
+     "unidad": "fracción",
+     "peldano": 1,
+     "rol": "entrada (evento con fecha)"
+    },
+    {
+     "simbolo": "q_D_alt",
+     "latex": "\\Delta^{\\text{q}}_{D,\\text{alt}}",
+     "bajo": 0.0,
+     "central": 0.04,
+     "alto": 0.08,
+     "unidad": "fracción; decae con $\\lambda_D$",
+     "peldano": 3,
+     "rol": "ancla"
+    }
+   ],
+   "solidez": "media",
+   "valida_con": [
+    "prospectiva de 2027-2028 del apoyo a la democracia (V10)"
+   ],
+   "prueba": "Prospectiva: acierta si, tras la próxima alternancia, el apoyo a la democracia de la primera ola posterior sube entre 0 y 0,08; falla si queda fuera.",
+   "categoria": "cifra"
+  },
+  {
+   "id": "I3",
+   "familia": "ideas_movimientos",
+   "cruce": "ideas_movimientos.medios",
+   "termino_latex": "p_{k,d,t} = p_{0} + \\beta^{\\text{med}}_{k}  N^{\\text{red}}_{d,t} + \\beta^{\\text{ev}}_{k}  \\text{Ev}_{k,t}",
+   "canal": "Los movimientos se organizan en redes y los eventos mediáticos suben la influencia externa de la idea.",
+   "clase": "semiendógeno",
+   "rezago": "Días (dentro del año)",
+   "parametros": [
+    {
+     "simbolo": "beta_med",
+     "latex": "\\beta^{\\text{med}}_{k}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "por año por unidad de $N^{\\text{red}}$",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    },
+    {
+     "simbolo": "beta_ev",
+     "latex": "\\beta^{\\text{ev}}_{k}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "por año por evento ($\\text{Ev}_{k,t} = 1$)",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    }
+   ],
+   "solidez": "baja",
+   "valida_con": [
+    "ide-paro-nacional-2021",
+    "ide-ideologia-de-genero-2016"
+   ],
+   "prueba": "Informativa (exploración).",
+   "categoria": "exploracion"
+  },
+  {
+   "id": "I4",
+   "familia": "ideas_movimientos",
+   "cruce": "ideas_movimientos.religion",
+   "termino_latex": "\\hat{\\mathbf{r}}_{d,c,t+1} = \\hat{\\mathbf{r}}_{d,c,t}\\left(\\mathbf{I} + \\mathbf{Q}\\right), \\qquad \\frac{do_{k,d,c}}{dt} = r^{O}_{k,d,t}\\left(M^{O}_{k,d,c,t} - o_{k,d,c}\\right)",
+   "canal": "Auge evangélico y secularización por cambio de afiliación y relevo de cohortes; la contraagenda sube su techo con los mismos eventos que mueven la agenda.",
+   "clase": "semiendógeno",
+   "rezago": "Décadas (cohortes); escalones con los eventos",
+   "parametros": [
+    {
+     "simbolo": "zeta_CE_2014",
+     "latex": "\\zeta^{2014}_{C \\to E}",
+     "bajo": 0.0026,
+     "central": 0.0044,
+     "alto": 0.0085,
+     "unidad": "por año",
+     "peldano": 4,
+     "rol": "supuesto (modo histórico)"
+    },
+    {
+     "simbolo": "zeta_CN_2014",
+     "latex": "\\zeta^{2014}_{C \\to N}",
+     "bajo": 0.0008,
+     "central": 0.0015,
+     "alto": 0.0032,
+     "unidad": "por año",
+     "peldano": 4,
+     "rol": "supuesto (modo histórico)"
+    },
+    {
+     "simbolo": "zeta_E_2014",
+     "latex": "\\zeta^{2014}_{E \\to \\cdot}",
+     "bajo": 0.0,
+     "central": null,
+     "alto": 0.0504,
+     "unidad": "por año",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    },
+    {
+     "simbolo": "zeta_N_2014",
+     "latex": "\\zeta^{2014}_{N \\to \\cdot}",
+     "bajo": 0.0,
+     "central": null,
+     "alto": 0.0577,
+     "unidad": "por año",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    },
+    {
+     "simbolo": "zeta_CE_2024",
+     "latex": "\\zeta^{2024}_{C \\to E}",
+     "bajo": 0.0024,
+     "central": 0.0043,
+     "alto": 0.0085,
+     "unidad": "por año",
+     "peldano": 4,
+     "rol": "supuesto (escenarios desde 2026)"
+    },
+    {
+     "simbolo": "zeta_CN_2024",
+     "latex": "\\zeta^{2024}_{C \\to N}",
+     "bajo": 0.0047,
+     "central": 0.0078,
+     "alto": 0.0149,
+     "unidad": "por año",
+     "peldano": 4,
+     "rol": "supuesto (escenarios desde 2026)"
+    },
+    {
+     "simbolo": "zeta_E_2024",
+     "latex": "\\zeta^{2024}_{E \\to \\cdot}",
+     "bajo": 0.0131,
+     "central": 0.024,
+     "alto": 0.0504,
+     "unidad": "por año",
+     "peldano": 4,
+     "rol": "supuesto (escenarios desde 2026)"
+    },
+    {
+     "simbolo": "s_EC",
+     "latex": "s_{E \\to C}",
+     "bajo": 0.0,
+     "central": null,
+     "alto": 0.4,
+     "unidad": "fracción de las salidas",
+     "peldano": 4,
+     "rol": "supuesto (escenarios desde 2026)"
+    },
+    {
+     "simbolo": "zeta_NE_2024",
+     "latex": "\\zeta^{2024}_{N \\to E}",
+     "bajo": 0.0013,
+     "central": 0.0089,
+     "alto": 0.0316,
+     "unidad": "por año",
+     "peldano": 4,
+     "rol": "supuesto (escenarios desde 2026)"
+    },
+    {
+     "simbolo": "zeta_NC_2024",
+     "latex": "\\zeta^{2024}_{N \\to C}",
+     "bajo": 0.0,
+     "central": null,
+     "alto": 0.0261,
+     "unidad": "por año",
+     "peldano": 4,
+     "rol": "supuesto (escenarios desde 2026)"
+    },
+    {
+     "simbolo": "r_crianza",
+     "latex": "r^{\\text{crianza}}_{C}",
+     "bajo": 0.5,
+     "central": null,
+     "alto": 0.79,
+     "unidad": "fracción (bajo = afiliación actual de 18-34 años, cota inferior de su crianza; alto = crianza de todos los adultos; la protestante y ninguna u otra se reparten el resto en proporción 11 a 10)",
+     "peldano": 5,
+     "rol": "rango de sensibilidad"
+    }
+   ],
+   "solidez": "media",
+   "valida_con": [
+    "`ide-cambio-religioso-1996-2024` (tramo 2013-2024; V2)",
+    "`ide-contramovimientos-derechos-2015-2024` (V9)",
+    "`ide-plebiscito-2016` (V3 a V5)"
+   ],
+   "prueba": "V2: la afiliación católica queda dentro de ±3 puntos en dos de cada tres olas de 2013-2024 y con menos error que la tendencia lineal.",
+   "categoria": "cifra"
+  },
+  {
+   "id": "I5",
+   "familia": "ideas_movimientos",
+   "cruce": "ideas_movimientos.sociedad",
+   "termino_latex": "W_{k,d,t}(\\mathcal{M}) = \\mathbf{1}[A_{k,d,t} > 0]\\ A_{k,d,t}  F^{\\text{umb}}\\left(h  \\min\\left\\lbrace 1,\\ \\frac{\\mathcal{M}}{A_{k,d,t}}\\right\\rbrace + (1-h)  \\mathcal{M} + \\varphi_{k}  G_{d,t} + e_{t}\\right), \\qquad F^{\\text{umb}}(z) = \\mathbf{1}[z \\ge 0]\\left(\\pi_{0} + (1 - \\pi_{0} - \\pi_{1/2})\\min\\lbrace 1, z\\rbrace + \\pi_{1/2}  \\mathbf{1}[z \\ge 1/2]\\right)",
+   "canal": "Quien apoya la agenda se suma cuando suficientes de su grupo ya están movilizados; vivir entre adoptantes facilita la cascada. M5 lleva la protesta realizada y hoy no lee esta curva.",
+   "clase": "semiendógeno",
+   "rezago": "Dentro del año",
+   "parametros": [
+    {
+     "simbolo": "F_umb",
+     "latex": "F^{\\text{umb}}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "—",
+     "peldano": 3,
+     "rol": "ancla"
+    },
+    {
+     "simbolo": "pi0",
+     "latex": "\\pi_{0}",
+     "bajo": 0.0,
+     "central": null,
+     "alto": 0.05,
+     "unidad": "fracción",
+     "peldano": 5,
+     "rol": "rango de sensibilidad"
+    },
+    {
+     "simbolo": "pi05",
+     "latex": "\\pi_{1/2}",
+     "bajo": 0.0,
+     "central": null,
+     "alto": 0.2,
+     "unidad": "fracción",
+     "peldano": 5,
+     "rol": "rango de sensibilidad"
+    },
+    {
+     "simbolo": "h_clus",
+     "latex": "h",
+     "bajo": 0.0,
+     "central": null,
+     "alto": 0.95,
+     "unidad": "fracción",
+     "peldano": 5,
+     "rol": "rango de sensibilidad"
+    },
+    {
+     "simbolo": "phi",
+     "latex": "\\varphi_{k}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "fracción de umbral por unidad de $G$",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    },
+    {
+     "simbolo": "e_emp",
+     "latex": "e_{t}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "fracción de la población movilizada que se ve",
+     "peldano": 5,
+     "rol": "entrada (de M5)"
+    }
+   ],
+   "solidez": "media en la casilla; lo que usa M7 es exploración",
+   "valida_con": [
+    "`ide-paro-21n-2019`",
+    "`ide-paro-nacional-2021`",
+    "composición del CINEP 2011-2019 (`cinep-bdls-luchas-sociales`)"
+   ],
+   "prueba": "Informativa: M5 no lee la curva, y la participación del modelo depende de $\\pi_0$ y $\\pi_{1/2}$, que son supuestos; no se contrasta con el 0,4 % del 21N.",
+   "categoria": "exploracion"
+  },
+  {
+   "id": "N1",
+   "familia": "natural",
+   "cruce": "natural.opinion",
+   "termino_latex": "\\beta_{D,\\text{nat}}  g_{\\text{nat}} = \\frac{\\beta^{\\text{nat}}_{D}}{100} \\sum_{t'=t-3}^{t} \\frac{\\min\\left\\lbrace \\text{damn}_{d,t'}/N_{d,t'},\\ \\bar s^{\\text{nat}}\\right\\rbrace}{0{,}1}",
+   "canal": "La respuesta del Estado a los damnificados puede mover la opinión sobre el sistema; su efecto en la confianza es de M6 (M6.13). La exposición se acota al mayor valor de la muestra que fijó el ancho ($\\bar s^{\\text{nat}}$, por calcular).",
+   "clase": "exógeno",
+   "rezago": "0 a 3 años",
+   "parametros": [
+    {
+     "simbolo": "beta_nat_D",
+     "latex": "\\beta^{\\text{nat}}_{D}",
+     "bajo": -5.5,
+     "central": 0,
+     "alto": 5.5,
+     "unidad": "puntos de la escala 0-100 (0,055 de fracción) por +10 pp de población damnificada en los últimos 0 a 3 años",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    }
+   ],
+   "solidez": "baja; marca: sin evidencia",
+   "valida_con": [
+    "`nat-sismo-choco-2026` (prospectiva V10, con la LAPOP o el Latinobarómetro de 2027 si traen los departamentos golpeados)"
+   ],
+   "prueba": "V10: acierta si el cambio del apoyo a la democracia en los departamentos golpeados por el sismo de 2026, frente a los demás, cae dentro del intervalo; si las encuestas de 2027 no traen esos departamentos, no se evalúa.",
+   "categoria": "intervalo"
+  },
+  {
+   "id": "N2",
+   "familia": "natural",
+   "cruce": "natural.religion",
+   "termino_latex": "\\beta^{\\text{nat}}_{E}  g_{\\text{nat},E}, \\qquad g_{\\text{nat},E} = \\sum_{t'=t-6}^{t} \\frac{\\text{damn}_{d,t'}/N_{d,t'}}{0{,}1}\\quad \\text{(capa en puntos de M7.10)}",
+   "canal": "Las iglesias median la ayuda y pueden ganar fieles tras un desastre.",
+   "clase": "exógeno",
+   "rezago": "0 a 6 años (la medición usa las rondas de 2011 a 2017)",
+   "parametros": [
+    {
+     "simbolo": "beta_E_nat",
+     "latex": "\\beta^{\\text{nat}}_{E}",
+     "bajo": -5.0,
+     "central": 0,
+     "alto": 5.0,
+     "unidad": "puntos porcentuales por +10 pp de población damnificada en los últimos 0 a 6 años (se dividen por 100 en M7.10)",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    }
+   ],
+   "solidez": "baja; marca: sin evidencia",
+   "valida_con": [
+    "`nat-sismo-choco-2026` (prospectiva V10)"
+   ],
+   "prueba": "V10, como N1, con la afiliación evangélica.",
+   "categoria": "intervalo"
+  },
+  {
+   "id": "N3",
+   "familia": "natural",
+   "cruce": "natural.sociedad",
+   "termino_latex": "\\Delta \\text{Org}_{d,t} = a^{\\text{nat}}  \\text{damn}_{d,t}",
+   "canal": "La reconstrucción da recursos a las organizaciones que la ejecutan (31 gerencias zonales a cargo de ONG en el FOREC).",
+   "clase": "exógeno",
+   "rezago": "Mismo año",
+   "parametros": [
+    {
+     "simbolo": "a_nat",
+     "latex": "a^{\\text{nat}}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "entidades por 100.000 habitantes, por damnificado",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    }
+   ],
+   "solidez": "baja",
+   "valida_con": [
+    "nat-sismo-choco-2026"
+   ],
+   "prueba": "Informativa (exploración).",
+   "categoria": "exploracion"
+  },
+  {
+   "id": "N4",
+   "familia": "natural",
+   "cruce": "natural.medios (sin entrada en la matriz)",
+   "termino_latex": "\\Delta C^{\\text{med}}_{d,t} = \\beta^{\\text{nat}}_{\\text{med}}  \\frac{\\text{damn}_{d,t}}{N_{d,t}}",
+   "canal": "Un desastre visible concentra la cobertura y sube la detección de fallas.",
+   "clase": "exógeno",
+   "rezago": "Sin dato",
+   "parametros": [
+    {
+     "simbolo": "beta_nat_med",
+     "latex": "\\beta^{\\text{nat}}_{\\text{med}}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "índice por unidad de damnificados sobre población",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    }
+   ],
+   "solidez": "sin evidencia",
+   "valida_con": [],
+   "prueba": "Sin prueba.",
+   "categoria": "exploracion"
+  },
+  {
+   "id": "S1",
+   "familia": "sanitario",
+   "cruce": "sanitario.opinion",
+   "termino_latex": "\\beta_{D,\\text{san}}  g_{\\text{san}} = \\frac{\\beta^{\\text{san}}_{D}}{100}  \\mathbf{1}[\\text{pandemia}_{t}]",
+   "canal": "Las dos encuestas muestran caídas del apoyo a la democracia (−8,5 puntos porcentuales en el Latinobarómetro, nov-2020; −6,2 puntos de la escala 0-100 en LAPOP, antes del paro de 2021), negativas y con intervalos que excluyen cero, pero que no se separan de las protestas de 2020. El efecto en la confianza es de M6.",
+   "clase": "exógeno",
+   "rezago": "Contemporáneo",
+   "parametros": [
+    {
+     "simbolo": "beta_san_D",
+     "latex": "\\beta^{\\text{san}}_{D}",
+     "bajo": -13.1,
+     "central": 0,
+     "alto": 13.1,
+     "unidad": "puntos porcentuales (0,131 de fracción) durante la pandemia",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    }
+   ],
+   "solidez": "baja; marca: sin evidencia",
+   "valida_con": [],
+   "prueba": "Informativa: la caída observada mezcla la pandemia con las protestas.",
+   "categoria": "intervalo"
+  },
+  {
+   "id": "S2",
+   "familia": "sanitario",
+   "cruce": "sanitario.religion",
+   "termino_latex": "\\beta^{\\text{san}}_{E}  \\mathbf{1}[\\text{pandemia}_{t}]\\quad \\text{(capa en puntos de M7.10)}",
+   "canal": "Cultos cerrados y paso al culto virtual.",
+   "clase": "exógeno",
+   "rezago": "Contemporáneo; la medición abarca dos años (2019-2021 en la ECP)",
+   "parametros": [
+    {
+     "simbolo": "beta_E_san",
+     "latex": "\\beta^{\\text{san}}_{E}",
+     "bajo": -5.6,
+     "central": 0,
+     "alto": 5.6,
+     "unidad": "puntos porcentuales durante la pandemia (se dividen por 100 en M7.10)",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    }
+   ],
+   "solidez": "baja; marca: sin evidencia",
+   "valida_con": [],
+   "prueba": "Informativa.",
+   "categoria": "intervalo"
+  },
+  {
+   "id": "S3",
+   "familia": "sanitario",
+   "cruce": "sanitario.sociedad",
+   "termino_latex": null,
+   "canal": "Dueño M5: la pobreza que deja la pandemia sube el agravio económico (M5.12) y baja el umbral de la protesta del año siguiente; M7 no lo duplica. La percepción de corrupción $G$ de M7 es otra cosa, y M5 hoy no la lee.",
+   "clase": "exógeno",
+   "rezago": "Un año (2020 → 2021)",
+   "parametros": [],
+   "solidez": "baja",
+   "valida_con": [
+    "ide-paro-nacional-2021",
+    "san-covid-19-2020-2022"
+   ],
+   "prueba": "Es de M5.",
+   "categoria": "M5"
+  },
+  {
+   "id": "S4",
+   "familia": "sanitario",
+   "cruce": "sanitario.medios (sin entrada en la matriz)",
+   "termino_latex": "\\Delta C^{\\text{not}}_{t} = \\beta^{\\text{san}}_{\\text{not}}  \\mathbf{1}[\\text{pandemia}_{t}]",
+   "canal": "Desinformación y más audiencia de noticias.",
+   "clase": "exógeno",
+   "rezago": "Sin dato",
+   "parametros": [
+    {
+     "simbolo": "beta_san_not",
+     "latex": "\\beta^{\\text{san}}_{\\text{not}}",
+     "bajo": -0.07,
+     "central": 0,
+     "alto": 0.07,
+     "unidad": "fracción durante la pandemia",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    }
+   ],
+   "solidez": "sin evidencia",
+   "valida_con": [],
+   "prueba": "Informativa: el ancho sale de la propia serie.",
+   "categoria": "intervalo"
+  },
+  {
+   "id": "G1",
+   "familia": "migratorio",
+   "cruce": "migratorio.sociedad",
+   "termino_latex": "V_{d,c,t} = \\omega^{V}_{d,t}  \\omega^{V,c}_{t}  V_{t}, \\qquad N_{d,c,a,t} \\ni \\Delta V_{d,c,a,t}",
+   "canal": "Los migrantes son población nueva, con menos derechos al inicio; la regularización los integra.",
+   "clase": "exógeno (el éxodo) y propio (la regularización)",
+   "rezago": "Mismo año",
+   "parametros": [
+    {
+     "simbolo": "omega_V",
+     "latex": "\\omega^{V}_{d,t}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "fracción del stock nacional",
+     "peldano": 1,
+     "rol": "entrada"
+    },
+    {
+     "simbolo": "omega_Vc",
+     "latex": "\\omega^{V,c}_{t}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "fracción del stock nacional",
+     "peldano": 1,
+     "rol": "entrada"
+    }
+   ],
+   "solidez": "baja",
+   "valida_con": [
+    "mig-exodo-venezolano-2015-2024",
+    "mig-etpv-2021-2023"
+   ],
+   "prueba": "Identidad: la suma de los departamentos iguala el stock nacional de M1.",
+   "categoria": "dato"
+  },
+  {
+   "id": "G2",
+   "familia": "migratorio",
+   "cruce": "migratorio.opinion",
+   "termino_latex": "A^{\\text{mig}}_{d,c,t} = \\hat A^{\\text{mig}}_{d,c,t} + \\beta^{\\text{mig}}  \\frac{V_{d,t}/N_{d,t}}{\\max_{d}\\left(V/N\\right)_{2024}}",
+   "canal": "Una mayoría ve a los migrantes como daño y a la vez apoya su acceso a salud y escuela.",
+   "clase": "exógeno",
+   "rezago": "Sin dato",
+   "parametros": [
+    {
+     "simbolo": "beta_mig_A",
+     "latex": "\\beta^{\\text{mig}}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "fracción por unidad de $V/N$ normalizada",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    }
+   ],
+   "solidez": "baja",
+   "valida_con": [
+    "mig-actitud-venezolanos-lapop-lb-2018-2024",
+    "mig-exodo-venezolano-2015-2024"
+   ],
+   "prueba": "Signo: el rechazo sube de 2018 a 2021 (14,8 % a 24,6 %) y baja en 2023 (21,0 %); con tres olas, informativa.",
+   "categoria": "exploracion"
+  },
+  {
+   "id": "G3",
+   "familia": "migratorio",
+   "cruce": "migratorio.medios",
+   "termino_latex": "\\Delta A^{\\text{mig}}_{d,c,t} = \\beta^{\\text{enc}}  \\text{enc}_{t}",
+   "canal": "La prensa ligó al principio la violencia de las protestas de 2019-2021 con la migración y cambió el foco después; $\\text{enc}_{t}$ es la fracción de la cobertura que liga migración y violencia (sin serie).",
+   "clase": "exógeno",
+   "rezago": "Semanas",
+   "parametros": [
+    {
+     "simbolo": "beta_enc",
+     "latex": "\\beta^{\\text{enc}}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "fracción por unidad de $\\text{enc}_t$ (0 a 1)",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    }
+   ],
+   "solidez": "baja",
+   "valida_con": [
+    "ide-paro-21n-2019",
+    "ide-paro-nacional-2021",
+    "mig-exodo-venezolano-2015-2024"
+   ],
+   "prueba": "Informativa.",
+   "categoria": "exploracion"
+  },
+  {
+   "id": "G4",
+   "familia": "migratorio",
+   "cruce": "migratorio.religion (sin entrada en la matriz)",
+   "termino_latex": "\\beta^{\\text{mig}}_{E}  g_{\\text{mig},E}, \\qquad g_{\\text{mig},E} = \\frac{V_{d,t}/N_{d,t} - \\overline{(V/N)}_{\\text{base}}}{\\text{sd}_{\\text{base}}(V/N)}\\quad \\text{(capa en logaritmo de M7.10)}",
+   "canal": "Las iglesias acogen migrantes y pueden ganar fieles.",
+   "clase": "exógeno",
+   "rezago": "Años",
+   "parametros": [
+    {
+     "simbolo": "beta_E_ter_mig",
+     "latex": "\\beta^{\\text{ter}}_{E},\\ \\beta^{\\text{mig}}_{E}",
+     "bajo": -0.061,
+     "central": 0,
+     "alto": 0.061,
+     "unidad": "unidades de ln por desviación estándar de la exposición entre departamentos del año base",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    }
+   ],
+   "solidez": "sin evidencia",
+   "valida_con": [],
+   "prueba": "Sin prueba.",
+   "categoria": "intervalo"
+  },
+  {
+   "id": "G5",
+   "familia": "migratorio",
+   "cruce": "migratorio.territorio (dueño M4)",
+   "termino_latex": "\\Delta \\text{desp}^{\\text{llega}}_{d,t} = \\sum_{o} \\Omega^{\\text{desp}}_{o \\to d}  \\Delta \\text{desp}^{\\text{sale}}_{o,t}, \\qquad N_{d,c,a,t} \\ni \\sum_{t' \\le t-1} s_{c,t',t}\\left(\\Delta \\text{desp}^{\\text{llega}}_{d,c,a,t'} - \\Delta \\text{desp}^{\\text{sale}}_{d,c,a,t'}\\right), \\qquad U_{d,t}\\ \\text{con}\\ \\kappa^{\\text{urb}},\\ \\kappa^{\\text{sale}}",
+   "canal": "M4 simula la violencia y genera el desplazamiento por origen; M7 reparte las llegadas con la matriz origen-destino del RUV y reubica la población y la urbanización. La violencia no entra otra vez como choque.",
+   "clase": "semiendógeno (el desplazamiento interno; la clase «exógeno» de la casilla de la matriz es la de la migración venezolana)",
+   "rezago": "Un año: M4 corre después de M7 y entrega el desplazamiento del año anterior",
+   "parametros": [
+    {
+     "simbolo": "Omega_desp",
+     "latex": "\\Omega^{\\text{desp}}_{o \\to d}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "fracción de las salidas de $o$ (las filas suman 1)",
+     "peldano": 1,
+     "rol": "regla (por construir)"
+    },
+    {
+     "simbolo": "kappa_urb",
+     "latex": "\\kappa^{\\text{urb}}",
+     "bajo": 0.0,
+     "central": null,
+     "alto": 1.0,
+     "unidad": "fracción",
+     "peldano": 5,
+     "rol": "rango de sensibilidad"
+    },
+    {
+     "simbolo": "kappa_sale",
+     "latex": "\\kappa^{\\text{sale}}",
+     "bajo": 0.0,
+     "central": null,
+     "alto": 1.0,
+     "unidad": "fracción",
+     "peldano": 5,
+     "rol": "rango de sensibilidad"
+    }
+   ],
+   "solidez": "media",
+   "valida_con": [
+    "conservación de la población (identidad de la sección 2.8 de la arquitectura); la prueba del desplazamiento es de M4, con el RUV de 2013-2026"
+   ],
+   "prueba": "Identidad: el desplazamiento interno no cambia la población nacional.",
+   "categoria": "dato"
+  },
+  {
+   "id": "E1",
+   "familia": "economico_externo",
+   "cruce": "economico_externo.religion",
+   "termino_latex": "\\beta^{\\text{eco}}_{E}  g_{\\text{eco},E}, \\qquad g_{\\text{eco},E} = \\tilde S^{\\text{eco}}_{d,t}  \\min\\left\\lbrace 1,\\ \\frac{t - t_{0} + 1}{L}\\right\\rbrace\\quad \\text{(capa en logaritmo de M7.10)}",
+   "canal": "Un choque económico regional aumenta la afiliación pentecostal (Brasil, años noventa). $\\tilde S^{\\text{eco}}$ es el choque acumulado desde el inicio del episodio ($t_0$), en desviaciones estándar entre departamentos; el efecto llega completo en $L = 9$ años y no se suma año tras año.",
+   "clase": "exógeno",
+   "rezago": "Años: entra de forma lineal en 9 años (el lapso entre los censos del estudio)",
+   "parametros": [
+    {
+     "simbolo": "beta_E_eco",
+     "latex": "\\beta^{\\text{eco}}_{E}",
+     "bajo": 0.0,
+     "central": 0.061,
+     "alto": 0.122,
+     "unidad": "unidades de ln (0,061 ≈ 6,1 %) por desviación estándar del choque regional acumulado en el episodio; entra de forma lineal en $L$ años",
+     "peldano": 3,
+     "rol": "ancla"
+    },
+    {
+     "simbolo": "L_ep",
+     "latex": "L",
+     "bajo": null,
+     "central": 9,
+     "alto": null,
+     "unidad": "años",
+     "peldano": 5,
+     "rol": "regla"
+    }
+   ],
+   "solidez": "media",
+   "valida_con": [],
+   "prueba": "Sin prueba en Colombia: solo ancla. El análogo con 23 olas del Latinobarómetro incluye cero.",
+   "categoria": "cifra"
+  },
+  {
+   "id": "E2",
+   "familia": "economico_externo",
+   "cruce": "economico_externo.opinion",
+   "termino_latex": "\\beta_{D,\\text{eco}}  g_{\\text{eco}} = \\frac{\\beta^{\\text{eco}}_{D}}{100}\\left(\\text{clip}_{[8{,}6;\\ 20{,}5]}\\left(U_{t-1}\\right) - \\bar U\\right)",
+   "canal": "La recesión baja la satisfacción con la democracia y quizá el apoyo; su efecto en la confianza es de M6.",
+   "clase": "exógeno (el precio); el desempleo lo calcula M2",
+   "rezago": "Un año, por el orden del paso (M2 corre después de M7); la matriz lo mide con el desempleo del año de la ola, así que la comparación con cada ola se corre un año",
+   "parametros": [
+    {
+     "simbolo": "beta_eco_D",
+     "latex": "\\beta^{\\text{eco}}_{D}",
+     "bajo": -3.9,
+     "central": 0,
+     "alto": 3.9,
+     "unidad": "puntos porcentuales (0,039 de fracción) por punto de desempleo sobre $\\bar U$",
+     "peldano": 5,
+     "rol": "sin evidencia"
+    },
+    {
+     "simbolo": "U_bar",
+     "latex": "\\bar U",
+     "bajo": 8.6,
+     "central": 13.2,
+     "alto": 20.5,
+     "unidad": "% de la fuerza laboral (central = media de 1996-2012; bajo y alto = mínimo y máximo de 1996-2024, el soporte de la regresión que fijó el ancho; no es incertidumbre)",
+     "peldano": 1,
+     "rol": "entrada"
+    }
+   ],
+   "solidez": "baja; marca: sin evidencia",
+   "valida_con": [],
+   "prueba": "Informativa: el ancho sale de la misma serie del Latinobarómetro.",
+   "categoria": "intervalo"
+  },
+  {
+   "id": "E3",
+   "familia": "economico_externo",
+   "cruce": "economico_externo.medios (sin entrada en la matriz)",
+   "termino_latex": "\\Delta C^{\\text{med}}_{d,t} = \\beta^{\\text{eco}}_{\\text{med}}  \\tilde S^{\\text{eco}}_{t}",
+   "canal": "La pauta y la propiedad de los medios siguen el ciclo económico.",
+   "clase": "exógeno",
+   "rezago": "Sin dato",
+   "parametros": [
+    {
+     "simbolo": "beta_eco_med",
+     "latex": "\\beta^{\\text{eco}}_{\\text{med}}",
+     "bajo": null,
+     "central": null,
+     "alto": null,
+     "unidad": "índice por desviación estándar del choque",
+     "peldano": 5,
+     "rol": "sin evidencia (sin cifra)"
+    }
+   ],
+   "solidez": "sin evidencia",
+   "valida_con": [],
+   "prueba": "Sin prueba.",
+   "categoria": "exploracion"
+  },
+  {
+   "id": "E4",
+   "familia": "economico_externo",
+   "cruce": "economico_externo.sociedad",
+   "termino_latex": null,
+   "canal": "Dueño M5: las caídas de precios agrícolas detonan paros sectoriales (2013) y la carestía, paros cívicos (1977).",
+   "clase": "exógeno",
+   "rezago": "Meses",
+   "parametros": [],
+   "solidez": "baja",
+   "valida_con": [],
+   "prueba": "Es de M5.",
+   "categoria": "M5"
+  }
+ ],
+ "creencias_x_familias": [
+  {
+   "creencia": "$D$ (apoyo a la democracia)",
+   "tope": 0.219,
+   "celdas": {
+    "Tecnología": "intervalo de clase: ±0,10 por unidad de cobertura 3G ($\\beta^{\\text{tec}}_{k}$)",
+    "Terceros": "intervalo de clase: ±0,10 por unidad de $R^{\\text{rev}}$ ($\\beta^{\\text{ter}}_{k}$)",
+    "Ideas y movimientos": "I2 (cifra)",
+    "Naturaleza": "N1 (intervalo ±0,055)",
+    "Salud": "S1 (intervalo ±0,131)",
+    "Migración": "exploración: la casilla de la matriz no tiene ancho (excepción)",
+    "Economía mundial": "E2 (intervalo ±0,039 por punto)"
+   }
+  },
+  {
+   "creencia": "$J$ (tolerancia)",
+   "tope": 0.065,
+   "celdas": {
+    "Tecnología": "intervalo de clase: ±0,10 por unidad de cobertura 3G ($\\beta^{\\text{tec}}_{k}$)",
+    "Terceros": "intervalo de clase: ±0,10 por unidad de $R^{\\text{rev}}$ ($\\beta^{\\text{ter}}_{k}$)",
+    "Ideas y movimientos": "no aplica: lo lleva M6.17 ($A^{\\text{idea}}$ convierte los tipos)",
+    "Naturaleza": "intervalo de clase: ±0,055 por +10 pp de damnificados ($\\beta^{\\text{nat}}_{k}$)",
+    "Salud": "intervalo de clase: ±0,073 ($\\beta^{\\text{san}}_{k}$)",
+    "Migración": "exploración: la casilla de la matriz no tiene ancho (excepción)",
+    "Economía mundial": "intervalo de clase: ±0,039 por punto de desempleo ($\\beta^{\\text{eco}}_{k}$)"
+   }
+  },
+  {
+   "creencia": "$G$ (percepción de corrupción)",
+   "tope": 0.217,
+   "celdas": {
+    "Tecnología": "T2 (cifra)",
+    "Terceros": "R1 (intervalo ±0,10)",
+    "Ideas y movimientos": "exploración: el único ancho de la clase, el escalón de la WVS, calibra (excepción)",
+    "Naturaleza": "intervalo de clase: ±0,055 por +10 pp de damnificados ($\\beta^{\\text{nat}}_{k}$)",
+    "Salud": "intervalo de clase: ±0,073 ($\\beta^{\\text{san}}_{k}$)",
+    "Migración": "exploración: la casilla de la matriz no tiene ancho (excepción)",
+    "Economía mundial": "intervalo de clase: ±0,039 por punto de desempleo ($\\beta^{\\text{eco}}_{k}$)"
+   }
+  },
+  {
+   "creencia": "$P^{\\text{ciu}}$ (polarización)",
+   "tope": 0.124,
+   "celdas": {
+    "Tecnología": "intervalo de clase: ±0,10 por unidad de cobertura 3G ($\\beta^{\\text{tec}}_{k}$)",
+    "Terceros": "intervalo de clase: ±0,10 por unidad de $R^{\\text{rev}}$ ($\\beta^{\\text{ter}}_{k}$)",
+    "Ideas y movimientos": "exploración: el único ancho de la clase, el escalón de la WVS, calibra (excepción)",
+    "Naturaleza": "intervalo de clase: ±0,055 por +10 pp de damnificados ($\\beta^{\\text{nat}}_{k}$)",
+    "Salud": "intervalo de clase: ±0,073 ($\\beta^{\\text{san}}_{k}$)",
+    "Migración": "exploración: la casilla de la matriz no tiene ancho (excepción)",
+    "Economía mundial": "intervalo de clase: ±0,039 por punto de desempleo ($\\beta^{\\text{eco}}_{k}$)"
+   }
+  },
+  {
+   "creencia": "$A^{\\text{mig}}$ (rechazo a los migrantes)",
+   "tope": 0.098,
+   "celdas": {
+    "Tecnología": "intervalo de clase: ±0,10 por unidad de cobertura 3G ($\\beta^{\\text{tec}}_{k}$)",
+    "Terceros": "intervalo de clase: ±0,10 por unidad de $R^{\\text{rev}}$ ($\\beta^{\\text{ter}}_{k}$)",
+    "Ideas y movimientos": "exploración: el único ancho de la clase, el escalón de la WVS, calibra (excepción)",
+    "Naturaleza": "intervalo de clase: ±0,055 por +10 pp de damnificados ($\\beta^{\\text{nat}}_{k}$)",
+    "Salud": "intervalo de clase: ±0,073 ($\\beta^{\\text{san}}_{k}$)",
+    "Migración": "G2 y G3 (exploración)",
+    "Economía mundial": "intervalo de clase: ±0,039 por punto de desempleo ($\\beta^{\\text{eco}}_{k}$)"
+   }
+  }
+ ],
+ "parametros": [
+  {
+   "simbolo": "kappa_urb",
+   "latex": "\\kappa^{\\text{urb}}",
+   "que": "Fracción de las llegadas de un contrafactual que van a cabeceras (M7.2)",
+   "neutro": 0,
+   "bajo": 0.0,
+   "central": null,
+   "alto": 1.0,
+   "unidad": "fracción",
+   "fuente": "Sin evidencia: el RUV del catálogo (`ruv-desplazamiento-municipal-datos-gov-co`, por año de ocurrencia; `uariv-ruv-cifras-victimas-por-hechos-municipal`) no da la llegada por área, y las llegadas registradas son 1.001.596 frente a 10,8 millones de salidas (9 %; matriz `migratorio.territorio`): se recorre de 0 a 1",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "kappa_sale",
+   "latex": "\\kappa^{\\text{sale}}",
+   "que": "Fracción de las salidas de un contrafactual que salen de cabeceras (M7.2)",
+   "neutro": 0,
+   "bajo": 0.0,
+   "central": null,
+   "alto": 1.0,
+   "unidad": "fracción",
+   "fuente": "Sin evidencia (mismo registro): se recorre de 0 a 1",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "Omega_desp",
+   "latex": "\\Omega^{\\text{desp}}_{o \\to d}",
+   "que": "Destino de los desplazados de cada departamento de origen: reparte las llegadas de M7.1",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción de las salidas de $o$ (las filas suman 1)",
+   "fuente": "Por construir con el RUV por municipio de llegada (`ruv-desplazamiento-municipal-datos-gov-co`, `uariv-ruv-cifras-victimas-por-hechos-municipal`). Las llegadas registradas cubren 9 % de las salidas: el reparto es el de las registradas (subregistro). M4 no publica la llegada",
+   "peldano": 1,
+   "rol": "regla (por construir)"
+  },
+  {
+   "simbolo": "omega_V",
+   "latex": "\\omega^{V}_{d,t}",
+   "que": "Reparto de los migrantes venezolanos por departamento (M7.4)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción del stock nacional",
+   "fuente": "`migracion-colombia-informe-venezolanos-2024`, Tabla 1 (Bogotá 20,97 %, Antioquia 13,82 %, Norte de Santander 11,73 %), verificado solo para julio-agosto de 2024; los informes mensuales de 2017-2023 existen y no se bajaron (F20). Antes, el reparto del censo de 2018 (`dane-cnpv2018-migrantes-retornados-venezuela`), supuesto",
+   "peldano": 1,
+   "rol": "entrada"
+  },
+  {
+   "simbolo": "omega_Vc",
+   "latex": "\\omega^{V,c}_{t}",
+   "que": "Reparto de los migrantes venezolanos por edad (M7.4)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción del stock nacional",
+   "fuente": "`migracion-colombia-informe-venezolanos-2024`, Tabla 3: 5-17 años 23,78 %, 18-29 años 29,31 % y 30-39 años 20,59 % (2024); las demás edades y los años anteriores, con la pirámide de los venezolanos del censo de 2018 (por calcular)",
+   "peldano": 1,
+   "rol": "entrada"
+  },
+  {
+   "simbolo": "tau_FA",
+   "latex": "\\tau_{\\text{FA},a}",
+   "que": "Efecto de Familias en Acción en la asistencia escolar de 12 a 17 años (M7.3)",
+   "neutro": 0,
+   "bajo": 0.052,
+   "central": null,
+   "alto": 0.101,
+   "unidad": "fracción de asistencia por unidad de cobertura (bajo = urbano, de 68,5 % a 73,7 %; alto = rural, de 46,2 % a 56,3 %; cada área usa el suyo: no es incertidumbre)",
+   "fuente": "`f13-attanasio-ifs-2005-familias-en-accion`, Tabla 1 (Attanasio y otros 2005, IFS; evaluación de 2002-2003, vía T10)",
+   "peldano": 2,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "vec_cel_2008",
+   "latex": "(p, q, \\bar m)^{\\text{cel}}_{2008}",
+   "que": "Vector de Bass del celular entrenado hasta 2008: (0,0002; 0,674; 109,8) (M7.5)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "vector": {
+    "p": 0.0002,
+    "q": 0.674,
+    "m": 109.8
+   },
+   "unidad": "por año; por año; suscripciones por 100 habitantes",
+   "fuente": "`wdi-colombia-api`, ajuste propio de F17 §3.2 (rejilla en p y q con m despejado por mínimos cuadrados; $t_0$ es el año anterior al primer dato positivo). Error fuera de muestra de 13,2 puntos en 2009-2019 (una sola realización)",
+   "peldano": 1,
+   "rol": "estimado (vector de prueba)"
+  },
+  {
+   "simbolo": "vec_cel_2019",
+   "latex": "(p, q, \\bar m)^{\\text{cel}}_{2019}",
+   "que": "Vector de Bass del celular, ventana 1994-2019: (0,0011; 0,456; 123,9); central de los escenarios",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "vector": {
+    "p": 0.0011,
+    "q": 0.456,
+    "m": 123.9
+   },
+   "unidad": "por año; por año; suscripciones por 100 habitantes",
+   "fuente": "`wdi-colombia-api`, ajuste propio de F17 §3.2 (rejilla en p y q con m despejado por mínimos cuadrados; $t_0$ es el año anterior al primer dato positivo). RMSE 5,9; q/p es plana en el óptimo. El 174,1 de 2024 ya supera el techo",
+   "peldano": 1,
+   "rol": "estimado (vector central)"
+  },
+  {
+   "simbolo": "vec_cel_2024",
+   "latex": "(p, q, \\bar m)^{\\text{cel}}_{2024}",
+   "que": "Vector de Bass del celular, ventana 1994-2024: (0,0055; 0,249; 152,2)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "vector": {
+    "p": 0.0055,
+    "q": 0.249,
+    "m": 152.2
+   },
+   "unidad": "por año; por año; suscripciones por 100 habitantes",
+   "fuente": "`wdi-colombia-api`, ajuste propio de F17 §3.2 (rejilla en p y q con m despejado por mínimos cuadrados; $t_0$ es el año anterior al primer dato positivo). RMSE 10,7: el rebrote de 2021-2024 deforma el ajuste (el catálogo prefiere 1994-2019)",
+   "peldano": 1,
+   "rol": "estimado (vector alterno)"
+  },
+  {
+   "simbolo": "vec_int_2012",
+   "latex": "(p, q, \\bar m)^{\\text{int}}_{2012}",
+   "que": "Vector de Bass del internet entrenado hasta 2012: (0,0014; 0,321; 72,4)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "vector": {
+    "p": 0.0014,
+    "q": 0.321,
+    "m": 72.4
+   },
+   "unidad": "por año; por año; % de la población",
+   "fuente": "`wdi-colombia-api`, ajuste propio de F17 §3.2 (rejilla en p y q con m despejado por mínimos cuadrados; $t_0$ es el año anterior al primer dato positivo). Error fuera de muestra de 4,2 puntos en 2013-2024 (una sola realización)",
+   "peldano": 1,
+   "rol": "estimado (vector de prueba)"
+  },
+  {
+   "simbolo": "vec_int_2019",
+   "latex": "(p, q, \\bar m)^{\\text{int}}_{2019}",
+   "que": "Vector de Bass del internet, ventana 1994-2019: (0,0015; 0,324; 67,1)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "vector": {
+    "p": 0.0015,
+    "q": 0.324,
+    "m": 67.1
+   },
+   "unidad": "por año; por año; % de la población",
+   "fuente": "`wdi-colombia-api`, ajuste propio de F17 §3.2 (rejilla en p y q con m despejado por mínimos cuadrados; $t_0$ es el año anterior al primer dato positivo). RMSE 1,0",
+   "peldano": 1,
+   "rol": "estimado (vector alterno)"
+  },
+  {
+   "simbolo": "vec_int_2024",
+   "latex": "(p, q, \\bar m)^{\\text{int}}_{2024}",
+   "que": "Vector de Bass del internet, ventana 1994-2024: (0,0025; 0,258; 77,2); central de los escenarios",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "vector": {
+    "p": 0.0025,
+    "q": 0.258,
+    "m": 77.2
+   },
+   "unidad": "por año; por año; % de la población",
+   "fuente": "`wdi-colombia-api`, ajuste propio de F17 §3.2 (rejilla en p y q con m despejado por mínimos cuadrados; $t_0$ es el año anterior al primer dato positivo). RMSE 2,1. El 79,3 % de 2024 ya supera el techo",
+   "peldano": 1,
+   "rol": "estimado (vector central)"
+  },
+  {
+   "simbolo": "vec_int_F19",
+   "latex": "(p, q, \\bar m)^{\\text{int}}_{\\text{F19}}",
+   "que": "Vector de Bass del internet de F19, ventana 1994-2024: (0,004; 0,24; 78)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "vector": {
+    "p": 0.004,
+    "q": 0.24,
+    "m": 78.0
+   },
+   "unidad": "por año; por año; % de la población",
+   "fuente": "`wdi-colombia-api`, ajuste propio de F19 (búsqueda en rejilla; RMSE 2,1; indicativo, sin intervalos)",
+   "peldano": 1,
+   "rol": "estimado (vector alterno)"
+  },
+  {
+   "simbolo": "vec_bda_2012",
+   "latex": "(p, q, \\bar m)^{\\text{bda}}_{2012}",
+   "que": "Vector de Bass de la banda ancha fija entrenado hasta 2012: (0,0025; 0,526; 10,3)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "vector": {
+    "p": 0.0025,
+    "q": 0.526,
+    "m": 10.3
+   },
+   "unidad": "por año; por año; por 100 habitantes",
+   "fuente": "`wdi-colombia-api`, ajuste propio de F17 §3.2 (rejilla en p y q con m despejado por mínimos cuadrados; $t_0$ es el año anterior al primer dato positivo). Error fuera de muestra de 4,6 puntos (la fibra sube el techo)",
+   "peldano": 1,
+   "rol": "estimado (vector de prueba)"
+  },
+  {
+   "simbolo": "vec_bda_2024",
+   "latex": "(p, q, \\bar m)^{\\text{bda}}_{2024}",
+   "que": "Vector de Bass de la banda ancha fija, ventana 2000-2024: (0,0066; 0,271; 17,5); central de los escenarios",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "vector": {
+    "p": 0.0066,
+    "q": 0.271,
+    "m": 17.5
+   },
+   "unidad": "por año; por año; por 100 habitantes",
+   "fuente": "`wdi-colombia-api`, ajuste propio de F17 §3.2 (rejilla en p y q con m despejado por mínimos cuadrados; $t_0$ es el año anterior al primer dato positivo). RMSE 0,53",
+   "peldano": 1,
+   "rol": "estimado (vector central)"
+  },
+  {
+   "simbolo": "p_nueva",
+   "latex": "p^{\\text{nueva}}",
+   "que": "Innovación de una tecnología nueva que M1 pone con fecha de escenario (M7.5)",
+   "neutro": null,
+   "bajo": 0.001,
+   "central": null,
+   "alto": 0.007,
+   "unidad": "por año",
+   "fuente": "Rango de los ajustes colombianos de F17 (CHOQUES-MOTOR 4.1); previos de Brasil: celular 0,0011 e internet 0,0012 (Gewehr y otros 2019, vía CHOQUES-MOTOR 3.1). Se muestrea junto con $q$ (q/p de 40 a 400)",
+   "peldano": 4,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "q_nueva",
+   "latex": "q^{\\text{nueva}}",
+   "que": "Imitación de una tecnología nueva (M7.5)",
+   "neutro": null,
+   "bajo": 0.25,
+   "central": null,
+   "alto": 0.46,
+   "unidad": "por año",
+   "fuente": "Igual que $p^{\\text{nueva}}$; previos de Brasil: 0,303 (celular) y 0,337 (internet)",
+   "peldano": 4,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "m_nueva",
+   "latex": "\\bar m^{\\text{nueva}}",
+   "que": "Techo de una tecnología nueva (M7.5)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "la de la tecnología",
+   "fuente": "Sin evidencia: lo fija el escenario de M10 con la llegada $\\tau_k$ de M1",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "m_tope",
+   "latex": "m^{\\text{tope}}_{k}",
+   "que": "Tope de la definición del techo (M7.6)",
+   "neutro": null,
+   "bajo": 100,
+   "central": null,
+   "alto": 200,
+   "unidad": "internet 100 (% de la población); banda ancha 100 y celular 200 por 100 habitantes (el rango del estado); no es incertidumbre",
+   "fuente": "Regla: el máximo de cada variable en la tabla de estado",
+   "peldano": 1,
+   "rol": "regla"
+  },
+  {
+   "simbolo": "m_min",
+   "latex": "m^{\\min}_{k}",
+   "que": "Piso numérico del techo (M7.6)",
+   "neutro": null,
+   "bajo": null,
+   "central": 0.01,
+   "alto": null,
+   "unidad": "fracción de $\\bar m_k$",
+   "fuente": "Regla de cómputo: evita dividir por un techo casi nulo en la imitación",
+   "peldano": 5,
+   "rol": "regla"
+  },
+  {
+   "simbolo": "b_techo",
+   "latex": "b^{y}_{k},\\ b^{u}_{k},\\ b^{c}_{k}",
+   "que": "Coeficientes del techo frente al ingreso, la urbanización y la cobertura (M7.6)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "unidades de logit por unidad de desvío (ln del ingreso; fracción urbana; fracción cubierta)",
+   "fuente": "Sin evidencia: signo no negativo; por estimar con los paneles municipales de MinTIC de 2015-2023 (`mintic-internet-fijo-proveedor-tecnologia-2016-2023`, `mintic-cobertura-movil-centro-poblado-2015-2023`) dejando departamentos fuera, con la cobertura rezagada o instrumentada (es endógena: los operadores construyen donde hay demanda) y con la colinealidad (VIF) de ingreso, urbanización y cobertura reportada. Hasta entonces el techo móvil es exploración",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "beta_g",
+   "latex": "\\beta^{g}_{k}",
+   "que": "Aceleración de la adopción por un pulso de política: subasta, subsidio o ley (M7.6)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción por pulso ($\\text{pulso}_{k,t} = 1$ en el año del evento, de M1)",
+   "fuente": "Sin efecto medido de la clase (evento de calibración: `tec-plan-vive-digital-2010`)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "w_dj",
+   "latex": "w_{dj}",
+   "que": "Pesos de vecindad entre departamentos (M7.5 y M7.16)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción (filas suman 1; neutro: solo el propio departamento)",
+   "fuente": "Vecindad de la DIVIPOLA y el Marco Geoestadístico Nacional del DANE, fijada por regla",
+   "peldano": 1,
+   "rol": "regla"
+  },
+  {
+   "simbolo": "s_red",
+   "latex": "s^{\\text{red}}_{t}",
+   "que": "Fracción de internautas que se informa por redes (M7.7)",
+   "neutro": null,
+   "bajo": 0.61,
+   "central": null,
+   "alto": 0.72,
+   "unidad": "fracción (bajo = 2024, alto = 2022; no es incertidumbre; en escenarios, trayectoria entre los dos)",
+   "fuente": "`reuters-dnr-colombia` (encuesta en línea)",
+   "peldano": 1,
+   "rol": "entrada"
+  },
+  {
+   "simbolo": "w_med",
+   "latex": "w^{\\text{med}}",
+   "que": "Peso de cada componente del índice de capacidad de los medios (M7.8)",
+   "neutro": null,
+   "bajo": null,
+   "central": 0.3333,
+   "alto": null,
+   "unidad": "fracción",
+   "fuente": "Regla de pesos iguales fijada antes de calibrar, como los pesos de la utilidad de M8; no hay evidencia de pesos",
+   "peldano": 5,
+   "rol": "regla"
+  },
+  {
+   "simbolo": "beta_plat",
+   "latex": "\\beta^{\\text{plat}}",
+   "que": "Cambio de la fracción que se informa por redes por una decisión de las plataformas: algoritmos, retiro de noticias (R3)",
+   "neutro": 0,
+   "bajo": -0.11,
+   "central": 0,
+   "alto": 0.11,
+   "unidad": "fracción por año con una decisión ($\\text{plat}_t = 1$)",
+   "fuente": "Sin efecto medido de la clase (matriz `terceros.medios`). Ancho: el mayor cambio de la propia serie entre ediciones (0,72 en 2022 a 0,61 en 2024, `reuters-dnr-colombia`), que no calibra ni valida nada más",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "zeta_CE_2014",
+   "latex": "\\zeta^{2014}_{C \\to E}",
+   "que": "Tasa anual de paso de católico a evangélico o protestante, modo histórico (M7.9)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0026,
+   "central": 0.0044,
+   "alto": 0.0085,
+   "unidad": "por año",
+   "fuente": "Derivada de `rel-pew-religion-latinoamerica-2014` (n = 1.508; de 92 criados católicos, unos 9,6 son protestantes: el 74 % de 13 es «casi tres cuartas partes», no la cifra exacta), con tasa constante y 25 años de exposición; el rango suma el error de muestreo (IC de 95 %, sin efecto de diseño) y una exposición de 15 a 35 años (cálculo propio). Campo de oct-2013 a feb-2014, posterior al corte, pero la pregunta es retrospectiva",
+   "peldano": 4,
+   "rol": "supuesto (modo histórico)"
+  },
+  {
+   "simbolo": "zeta_CN_2014",
+   "latex": "\\zeta^{2014}_{C \\to N}",
+   "que": "Tasa anual de paso de católico a ninguna u otra, modo histórico",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0008,
+   "central": 0.0015,
+   "alto": 0.0032,
+   "unidad": "por año",
+   "fuente": "Derivada de Pew 2014 (unos 3,4 de 92 pasaron a ninguna u otra); mismo cálculo. Incluye «otra», como la de 2024",
+   "peldano": 4,
+   "rol": "supuesto (modo histórico)"
+  },
+  {
+   "simbolo": "zeta_CE_2024",
+   "latex": "\\zeta^{2024}_{C \\to E}",
+   "que": "Tasa anual de paso de católico a evangélico o protestante, escenarios",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0024,
+   "central": 0.0043,
+   "alto": 0.0085,
+   "unidad": "por año",
+   "fuente": "Derivada de `rel-pew-religion-latinoamerica-2024` (8 de 79 criados católicos; n de Colombia ≈ 1.190, inferido de 178 protestantes que son el 15 %); mismo cálculo",
+   "peldano": 4,
+   "rol": "supuesto (escenarios desde 2026)"
+  },
+  {
+   "simbolo": "zeta_CN_2024",
+   "latex": "\\zeta^{2024}_{C \\to N}",
+   "que": "Tasa anual de paso de católico a ninguna u otra, escenarios",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0047,
+   "central": 0.0078,
+   "alto": 0.0149,
+   "unidad": "por año",
+   "fuente": "Derivada de Pew 2024 (14 de 79: 13 a ninguna y 1 a otra); mismo cálculo. Con la misma categoría que en 2014 se quintuplica: la secularización se aceleró",
+   "peldano": 4,
+   "rol": "supuesto (escenarios desde 2026)"
+  },
+  {
+   "simbolo": "zeta_E_2024",
+   "latex": "\\zeta^{2024}_{E \\to \\cdot}",
+   "que": "Tasa anual de salida de los criados protestantes, escenarios",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0131,
+   "central": 0.024,
+   "alto": 0.0504,
+   "unidad": "por año",
+   "fuente": "Derivada de Pew 2024 (5 de 11; unos 131 criados protestantes en la muestra: márgenes anchos); mismo cálculo. La retención que publica el informe (63 % y 65 %) no cuadra con su matriz (72 % y 55 %)",
+   "peldano": 4,
+   "rol": "supuesto (escenarios desde 2026)"
+  },
+  {
+   "simbolo": "s_EC",
+   "latex": "s_{E \\to C}",
+   "que": "Parte de las salidas de los criados protestantes que va a la católica; el resto va a ninguna u otra (M7.9)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0,
+   "central": null,
+   "alto": 0.4,
+   "unidad": "fracción de las salidas",
+   "fuente": "Cálculo propio con los márgenes de la matriz de Pew 2024 (la católica recibe 3; de ninguna u otra a protestante pasan unos 2; la cuenta cierra con redondeo de ±1): entre 0 y 2 de las 5 salidas",
+   "peldano": 4,
+   "rol": "supuesto (escenarios desde 2026)"
+  },
+  {
+   "simbolo": "zeta_NE_2024",
+   "latex": "\\zeta^{2024}_{N \\to E}",
+   "que": "Tasa anual de paso de ninguna u otra a evangélico o protestante, escenarios",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0013,
+   "central": 0.0089,
+   "alto": 0.0316,
+   "unidad": "por año",
+   "fuente": "Márgenes de Pew 2024: de 10 criados en ninguna u otra, unos 2 son hoy protestantes (la protestante recibe 10, de los que 8 vienen de la católica; de 1 a 3 con el redondeo); mismo cálculo",
+   "peldano": 4,
+   "rol": "supuesto (escenarios desde 2026)"
+  },
+  {
+   "simbolo": "zeta_NC_2024",
+   "latex": "\\zeta^{2024}_{N \\to C}",
+   "que": "Tasa anual de paso de ninguna u otra a católico, escenarios",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0,
+   "central": null,
+   "alto": 0.0261,
+   "unidad": "por año",
+   "fuente": "Márgenes de Pew 2024: entre 0 y 2,5 de 10 (la católica recibe 3, de los que la protestante aporta de 0 a 2); mismo cálculo",
+   "peldano": 4,
+   "rol": "supuesto (escenarios desde 2026)"
+  },
+  {
+   "simbolo": "zeta_E_2014",
+   "latex": "\\zeta^{2014}_{E \\to \\cdot}",
+   "que": "Salida de los criados protestantes, modo histórico",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0,
+   "central": null,
+   "alto": 0.0504,
+   "unidad": "por año",
+   "fuente": "Sin evidencia antes del corte: Pew 2014 solo da el cambio neto (protestantes +11). Ancho: el alto de 2024, dato posterior al corte usado solo como ancho, no como centro",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "zeta_N_2014",
+   "latex": "\\zeta^{2014}_{N \\to \\cdot}",
+   "que": "Salida de los criados en ninguna u otra, modo histórico",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0,
+   "central": null,
+   "alto": 0.0577,
+   "unidad": "por año",
+   "fuente": "Sin evidencia antes del corte. Ancho: la suma de los altos de 2024 (0,0316 hacia la protestante y 0,0261 hacia la católica), solo como ancho",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "r_crianza",
+   "latex": "r^{\\text{crianza}}_{C}",
+   "que": "Religión de crianza de la cohorte que entra a los 18 años: fracción católica (M7.11)",
+   "neutro": null,
+   "bajo": 0.5,
+   "central": null,
+   "alto": 0.79,
+   "unidad": "fracción (bajo = afiliación actual de 18-34 años, cota inferior de su crianza; alto = crianza de todos los adultos; la protestante y ninguna u otra se reparten el resto en proporción 11 a 10)",
+   "fuente": "`rel-pew-religion-latinoamerica-2024` (crianza de los adultos 79/11/10; hoy, 18-34 años 50/15/33). La crianza por edad está por calcular con el archivo de Pew (registro gratuito); hasta entonces, la composición proyectada desde 2026 es exploración",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "beta_E_eco",
+   "latex": "\\beta^{\\text{eco}}_{E}",
+   "que": "Efecto de un choque económico regional en la afiliación evangélica (E1, M7.10)",
+   "neutro": 0,
+   "bajo": 0.0,
+   "central": 0.061,
+   "alto": 0.122,
+   "unidad": "unidades de ln (0,061 ≈ 6,1 %) por desviación estándar del choque regional acumulado en el episodio; entra de forma lineal en $L$ años",
+   "fuente": "`rel-costa-marcantonio-rocha-pentecostales-recesion` (Brasil, 1991-2000; Tabla 1, col. 4: 1,603 × 0,038; documento de OSF de 2022, que puede diferir de la versión de la revista; para 1991-2010 da 4,6 log-puntos); rango duplicado por regla. El análogo colombiano (`latinobarometro-microdatos`, −0,42 a +0,50 puntos por punto de desempleo) incluye cero",
+   "peldano": 3,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "L_ep",
+   "latex": "L",
+   "que": "Años en que entra el efecto de un choque de afiliación medido por episodio (E1)",
+   "neutro": null,
+   "bajo": null,
+   "central": 9,
+   "alto": null,
+   "unidad": "años",
+   "fuente": "Regla: el lapso del cambio que mide el estudio de Brasil (censos de 1991 y 2000)",
+   "peldano": 5,
+   "rol": "regla"
+  },
+  {
+   "simbolo": "beta_E_nat",
+   "latex": "\\beta^{\\text{nat}}_{E}",
+   "que": "Desastre y afiliación evangélica (N2)",
+   "neutro": 0,
+   "bajo": -5.0,
+   "central": 0,
+   "alto": 5.0,
+   "unidad": "puntos porcentuales por +10 pp de población damnificada en los últimos 0 a 6 años (se dividen por 100 en M7.10)",
+   "fuente": "Matriz `natural.religion` (`intervalo`: extremo del IC de LAPOP, +4,97; el Latinobarómetro da −1,72, signo contrario)",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "beta_E_san",
+   "latex": "\\beta^{\\text{san}}_{E}",
+   "que": "Pandemia y afiliación evangélica (S2)",
+   "neutro": 0,
+   "bajo": -5.6,
+   "central": 0,
+   "alto": 5.6,
+   "unidad": "puntos porcentuales durante la pandemia (se dividen por 100 en M7.10)",
+   "fuente": "Matriz `sanitario.religion` (`intervalo`: IC del Latinobarómetro, −0,68 a +5,63; la ECP da −1,15 con signo contrario)",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "beta_E_ter_mig",
+   "latex": "\\beta^{\\text{ter}}_{E},\\ \\beta^{\\text{mig}}_{E}",
+   "que": "Redes religiosas externas (R4) y migración (G4) en la afiliación evangélica",
+   "neutro": 0,
+   "bajo": -0.061,
+   "central": 0,
+   "alto": 0.061,
+   "unidad": "unidades de ln por desviación estándar de la exposición entre departamentos del año base",
+   "fuente": "CHOQUES-MOTOR 5.2: ancho de la clase, el central de Costa y otros sin duplicar (la duplicación es del rango de un efecto con cifra). No hay serie de la exposición a redes religiosas externas ($X^{\\text{rel}}$); la de los migrantes es $V/N$",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "beta_E_tec",
+   "latex": "\\beta^{\\text{tec}}_{E}",
+   "que": "Tecnología y afiliación: iglesias en redes y emisoras (T4)",
+   "neutro": 0,
+   "bajo": -0.061,
+   "central": 0,
+   "alto": 0.061,
+   "unidad": "unidades de ln por desviación estándar de $N^{\\text{red}}$ entre departamentos del año base",
+   "fuente": "Mismo ancho de clase que R4 y G4 (choque externo → afiliación evangélica, Costa y otros). CHOQUES-MOTOR 5.2 dejaba esta casilla sin ancho; se le da el de su clase por coherencia con R4 y G4 y con la regla 5",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "lambda_D",
+   "latex": "\\lambda_{D}",
+   "que": "Velocidad de reversión del apoyo a la democracia, modo histórico (M7.12)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0,
+   "central": null,
+   "alto": 0.9,
+   "unidad": "fracción de la brecha por año",
+   "fuente": "Sin evidencia: con 1996-2012 no se identifica (2004-2012 no tiene quiebre: 73,8; 71,0; 67,6; 72,7; 72,2; 72,0; 70,7; 67,4; T09 Tabla 1), y en la simulación de la verificación el intervalo de verosimilitud mide 0,80 de ancho mediano. El alto, 0,9, es el cierre de 2013 a 2014 (posterior al corte, solo como ancho). LAPOP 2016→2018 es patrón reservado (T09 §P7) y lo usa V7",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "lambda_D_esc",
+   "latex": "\\lambda^{\\text{esc}}_{D}",
+   "que": "Velocidad de reversión del apoyo a la democracia en escenarios, después de V7",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.21,
+   "central": 0.34,
+   "alto": 0.46,
+   "unidad": "fracción de la brecha por año",
+   "fuente": "T09 §P8, fila 16: de 2016 a 2018 cierra 56 % de la brecha en dos años. El rango es el error de muestreo de las rondas de LAPOP: 0,25 a 0,42 sin efecto de diseño y 0,21 a 0,46 con efecto de diseño de 2 (cálculo propio). Solo para escenarios desde 2026 y después de correr V7, como las tasas de Pew 2024",
+   "peldano": 4,
+   "rol": "estimado (escenarios)"
+  },
+  {
+   "simbolo": "lambda_otros",
+   "latex": "\\lambda_{k}",
+   "que": "Velocidad de ajuste de las demás creencias ($J$, $G$, $P^{\\text{ciu}}$, $A^{\\text{mig}}$)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0,
+   "central": 0.0,
+   "alto": 0.9,
+   "unidad": "fracción de la brecha por año (central = modo base: caminata aleatoria con cuña)",
+   "fuente": "Sin evidencia: $J$ tiene cinco olas antes del corte (2008-2012), $P^{\\text{ciu}}$ las de LAPOP 2004-2012 (por calcular) y $G$ y $A^{\\text{mig}}$ ninguna (primeros datos 2017 y 2018). Se recorre de 0 a 0,9; un previo jerárquico anclado en $\\lambda_D$ queda para cuando V7 concluya",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "xbar",
+   "latex": "\\bar x_{k}",
+   "que": "Nivel medio de cada creencia (M7.13)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción",
+   "fuente": "Se estima con las encuestas hasta 2012: $D$ con el Latinobarómetro (1996-2011) y LAPOP (2004-2012), $J$ con LAPOP (2008-2012) y $P^{\\text{ciu}}$ con LAPOP (2004-2012). $G$ y $A^{\\text{mig}}$ no tienen nivel en modo histórico",
+   "peldano": 1,
+   "rol": "estimado"
+  },
+  {
+   "simbolo": "o_kd",
+   "latex": "o_{k,d}",
+   "que": "Desvío de cada departamento (M7.13)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción",
+   "fuente": "Regresión multinivel con posestratificación (LAPOP con departamento en 2008-2012; Latinobarómetro con el departamento en el rótulo, 2000-2011) y previo jerárquico hacia la región: con 20 a 300 entrevistas por departamento, se contraen",
+   "peldano": 1,
+   "rol": "estimado"
+  },
+  {
+   "simbolo": "xi_coh_D",
+   "latex": "\\xi_{D,c}",
+   "que": "Desvío de la cohorte joven en el apoyo a la democracia (M7.13)",
+   "neutro": 0,
+   "bajo": -0.13,
+   "central": null,
+   "alto": -0.03,
+   "unidad": "fracción (18-29 años frente a 30 o más; bajo = 2010, alto = 2023; no es incertidumbre; solo 2010 es anterior al corte)",
+   "fuente": "`lapop-colombia-2023-pulso-democracia` (informe LAPOP 2023, gráfico 1.13, leído en T09, nota de la Tabla 1: 64 % frente a 77 % en 2010 y 49 % frente a 52 % en 2023; la cifra no está en los parámetros del catálogo). Para las demás creencias, por estimar con microdatos",
+   "peldano": 1,
+   "rol": "entrada"
+  },
+  {
+   "simbolo": "sigma_eps",
+   "latex": "\\sigma_{\\epsilon,k}",
+   "que": "Desviación estándar de la cuña anual de cada creencia (M7.12)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción",
+   "fuente": "Regla: previo semi-normal fijado antes de calibrar, con escala igual al error de muestreo de una ola (unos 0,013 con n ≈ 1.500); con pocas olas compite con $\\lambda$ y con los efectos de casa",
+   "peldano": 5,
+   "rol": "estimado con previo"
+  },
+  {
+   "simbolo": "q_D_2016",
+   "latex": "\\Delta^{\\text{q}}_{D,2016}",
+   "que": "Quiebre del apoyo a la democracia de 2014 a 2016 (M7.12)",
+   "neutro": 0,
+   "bajo": null,
+   "central": -0.219,
+   "alto": null,
+   "unidad": "fracción",
+   "fuente": "`lapop-americasbarometer-colombia` (T09, Tabla 1); el informe de LAPOP lo asocia, citando a otros autores, a la ruptura de las élites. Las demás creencias no tienen quiebres fechados medidos: sus saltos quedan en la cuña",
+   "peldano": 1,
+   "rol": "entrada (evento con fecha)"
+  },
+  {
+   "simbolo": "q_D_alt",
+   "latex": "\\Delta^{\\text{q}}_{D,\\text{alt}}",
+   "que": "Salto del apoyo a la democracia tras una alternancia en el gobierno (I2)",
+   "neutro": 0,
+   "bajo": 0.0,
+   "central": 0.04,
+   "alto": 0.08,
+   "unidad": "fracción; decae con $\\lambda_D$",
+   "fuente": "Informe Latinobarómetro 2026, cuadro de la p. 13 (Chile +2 y Honduras +6; T09 §P8 fila 20, que lo marca descriptivo y sin vida media); Perú (+9, campo mixto) y Colombia (+10, campo anterior a la segunda vuelta) quedan fuera: no está verificado que sean efecto de la alternancia. Rango duplicado por regla (peldaño 3). No está en `latinobarometro-microdatos`",
+   "peldano": 3,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "theta_corr",
+   "latex": "\\theta^{\\text{corr}}",
+   "que": "Efecto del internet móvil en la percepción de corrupción $G$ (T2)",
+   "neutro": 0,
+   "bajo": 0.0,
+   "central": 0.036,
+   "alto": 0.072,
+   "unidad": "fracción de $G$ por unidad de cobertura 3G (0 a 1)",
+   "fuente": "`guriev-melnikov-zhuravskaya-3g`: borrador de 2019, Tabla 1, col. 5 (−3,6 puntos en «el gobierno no es corrupto», media 22 %) y versión de oct-2020 (la expansión media de 0,39 sube 1,4 puntos la percepción de corrupción, media 77 %: unos +3,6 por unidad). Punto sin IC: rango ×2 por regla. Magnitud no verificada en el texto (T09 §P8 fila 34). Traslado al ítem de la ECP («aumentó en el último año»), supuesto. El efecto en la confianza es de M6 (M6.13)",
+   "peldano": 3,
+   "rol": "supuesto"
+  },
+  {
+   "simbolo": "theta_rev_G",
+   "latex": "\\theta^{\\text{rev}}_{G}",
+   "que": "Efecto de la memoria de revelaciones de corrupción ($R^{\\text{rev}}$, la $R$ de M6.14) en la percepción de corrupción (R1)",
+   "neutro": 0,
+   "bajo": -0.1,
+   "central": 0,
+   "alto": 0.1,
+   "unidad": "fracción de $G$ por unidad de memoria de revelaciones",
+   "fuente": "Sin evidencia: `intervalo` de la matriz `terceros.opinion` (±10 puntos por unidad de exposición, ancho de Guriev y otros). El ítem más cercano, «más de la mitad o todos los políticos son corruptos» de LAPOP, se mueve +0,9 puntos de 2016 a 2018 (−3,4 a +5,2): dentro del intervalo; es otro ítem, no $G$",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "beta_nat_D",
+   "latex": "\\beta^{\\text{nat}}_{D}",
+   "que": "Efecto de un desastre en el apoyo a la democracia (N1)",
+   "neutro": 0,
+   "bajo": -5.5,
+   "central": 0,
+   "alto": 5.5,
+   "unidad": "puntos de la escala 0-100 (0,055 de fracción) por +10 pp de población damnificada en los últimos 0 a 3 años",
+   "fuente": "Sin estimación para esta creencia: `intervalo` de su casilla (matriz `natural.opinion`, confianza en el presidente, LAPOP 2008-2014, 24 departamentos sin Chocó ni La Guajira); la exposición se acota al mayor valor de esa muestra (por calcular)",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "beta_san_D",
+   "latex": "\\beta^{\\text{san}}_{D}",
+   "que": "Efecto de la pandemia en el apoyo a la democracia (S1)",
+   "neutro": 0,
+   "bajo": -13.1,
+   "central": 0,
+   "alto": 13.1,
+   "unidad": "puntos porcentuales (0,131 de fracción) durante la pandemia",
+   "fuente": "Extremo del IC de la misma creencia (matriz `sanitario.opinion`, `latinobarometro-microdatos`: nov-2020 frente a 2018, −8,5, IC −13,1 a −4,0); LAPOP antes del paro de 2021 da −6,2 (−8,5 a −3,8). Las dos caídas son negativas y excluyen cero, pero no se separan de las protestas de 2020",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "beta_eco_D",
+   "latex": "\\beta^{\\text{eco}}_{D}",
+   "que": "Efecto del desempleo en el apoyo a la democracia (E2)",
+   "neutro": 0,
+   "bajo": -3.9,
+   "central": 0,
+   "alto": 3.9,
+   "unidad": "puntos porcentuales (0,039 de fracción) por punto de desempleo sobre $\\bar U$",
+   "fuente": "Sin estimación para esta creencia: `intervalo` de su casilla (matriz `economico_externo.opinion`: confianza en el gobierno frente al desempleo, IC −3,87 a +1,63, `latinobarometro-microdatos`). El constructo más cercano, la satisfacción con la democracia, da −1,01 (−2,47 a +0,44), dentro; en primeras diferencias el signo cambia",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "U_bar",
+   "latex": "\\bar U",
+   "que": "Desempleo de referencia y soporte de E2",
+   "neutro": null,
+   "bajo": 8.6,
+   "central": 13.2,
+   "alto": 20.5,
+   "unidad": "% de la fuerza laboral (central = media de 1996-2012; bajo y alto = mínimo y máximo de 1996-2024, el soporte de la regresión que fijó el ancho; no es incertidumbre)",
+   "fuente": "`wdi-colombia-api` (SL.UEM.TOTL.ZS, estimación modelada de la OIT; archivo `datos/wdi_wgi.json`): 8,6 en 2015 y 20,5 en 2000; cálculo propio",
+   "peldano": 1,
+   "rol": "entrada"
+  },
+  {
+   "simbolo": "beta_k_tec",
+   "latex": "\\beta^{\\text{tec}}_{k}",
+   "que": "Cobertura 3G en $D$, $J$, $P^{\\text{ciu}}$ y $A^{\\text{mig}}$ (casillas sin término propio)",
+   "neutro": 0,
+   "bajo": -0.1,
+   "central": 0,
+   "alto": 0.1,
+   "unidad": "fracción por unidad de cobertura 3G (0 a 1)",
+   "fuente": "Ancho de la clase: −0,10 en la confianza en el gobierno con internet sin censura (`guriev-melnikov-zhuravskaya-3g`, Tabla V de la versión de oct-2020; matriz `tecnologia.opinion`)",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "beta_k_ter",
+   "latex": "\\beta^{\\text{ter}}_{k}",
+   "que": "Revelaciones de terceros en $D$, $J$, $P^{\\text{ciu}}$ y $A^{\\text{mig}}$ (casillas sin término propio)",
+   "neutro": 0,
+   "bajo": -0.1,
+   "central": 0,
+   "alto": 0.1,
+   "unidad": "fracción por unidad de memoria de revelaciones ($R^{\\text{rev}}$)",
+   "fuente": "`intervalo` de la matriz `terceros.opinion` (±10 puntos por unidad de exposición)",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "beta_k_nat",
+   "latex": "\\beta^{\\text{nat}}_{k}",
+   "que": "Desastres en $J$, $G$, $P^{\\text{ciu}}$ y $A^{\\text{mig}}$ (casillas sin término propio)",
+   "neutro": 0,
+   "bajo": -0.055,
+   "central": 0,
+   "alto": 0.055,
+   "unidad": "fracción por +10 pp de población damnificada en los últimos 0 a 3 años",
+   "fuente": "`intervalo` de la matriz `natural.opinion`",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "beta_k_san",
+   "latex": "\\beta^{\\text{san}}_{k}",
+   "que": "Pandemia en $J$, $G$, $P^{\\text{ciu}}$ y $A^{\\text{mig}}$ (casillas sin término propio)",
+   "neutro": 0,
+   "bajo": -0.073,
+   "central": 0,
+   "alto": 0.073,
+   "unidad": "fracción durante la pandemia",
+   "fuente": "`intervalo` de la matriz `sanitario.opinion` (confianza en el gobierno, IC hasta +7,34)",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "beta_k_eco",
+   "latex": "\\beta^{\\text{eco}}_{k}",
+   "que": "Desempleo en $J$, $G$, $P^{\\text{ciu}}$ y $A^{\\text{mig}}$ (casillas sin término propio)",
+   "neutro": 0,
+   "bajo": -0.039,
+   "central": 0,
+   "alto": 0.039,
+   "unidad": "fracción por punto de desempleo sobre $\\bar U$",
+   "fuente": "`intervalo` de la matriz `economico_externo.opinion`",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "Delta_max",
+   "latex": "\\Delta^{\\max}_{k}",
+   "que": "Tope conjunto de los términos sin evidencia de cada creencia (M7.14)",
+   "neutro": null,
+   "bajo": 0.065,
+   "central": null,
+   "alto": 0.219,
+   "unidad": "fracción (bajo = $J$, 2011-2012; alto = $D$, 2014-2016; $G$ 0,217 en 2021-2023, $P^{\\text{ciu}}$ 0,124 en 2004-2013 y $A^{\\text{mig}}$ 0,098 en 2018-2021; no es incertidumbre)",
+   "fuente": "Regla: el mayor cambio entre olas consecutivas de cada creencia (T09, Tablas 1 y 3 y §6.1; `lapop-americasbarometer-colombia`, `dane-ecp-microdatos`)",
+   "peldano": 1,
+   "rol": "regla"
+  },
+  {
+   "simbolo": "theta_Vic",
+   "latex": "\\theta^{\\text{Vic}}_{D}",
+   "que": "Efecto de la victimización armada en el apoyo a la democracia (M7.13)",
+   "neutro": 0,
+   "bajo": -0.171,
+   "central": 0,
+   "alto": 0.171,
+   "unidad": "fracción por diferencia entre zona de conflicto y nación (2013); en M7.13 se divide por la diferencia de $\\tilde z$ entre zona y nación, por calcular",
+   "fuente": "`observatorio-democracia-uniandes` (muestra especial de 2013, sin controles; T09 §P8 fila 36): ancho de la diferencia observada, no un efecto identificado. La diferencia en la confianza en la fuerza pública (−0,073) es de M6",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "theta_SD",
+   "latex": "\\theta^{\\text{SD}}_{J}",
+   "que": "Efecto de la sanción desigual en la tolerancia declarada a saltarse la ley (M7.13)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción por desviación estándar de DS",
+   "fuente": "Sin efecto medido de la clase; la serie de $J$ calibra, así que no puede fijar el ancho: exploración (excepción a la regla 5, pregunta 5)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "theta_eli",
+   "latex": "\\theta^{\\text{eli}}",
+   "que": "Efecto de la polarización de las élites en la ciudadana (M7.13)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción por desviación estándar de $P^{\\text{eli}}$",
+   "fuente": "Sin efecto medido; la serie de $P^{\\text{ciu}}$ calibra (excepción a la regla 5). Dato que lo pone en duda: la dispersión ciudadana no crece mientras V-Dem sube (T09 §6.1)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "eta_s",
+   "latex": "\\eta_{s,k}",
+   "que": "Efecto de casa de cada encuesta (M7.15)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción",
+   "fuente": "Se estima en M7.15 con las encuestas hasta 2012 y el Latinobarómetro como referencia (`latinobarometro-microdatos`, `lapop-americasbarometer-colombia`, `wvs-colombia-olas-1998-2012`). La ECP (solo cambios, V2) y la ENDR (V3) solo validan y no estiman su efecto. Tamaño posible: entre los adultos de 2019, 78,6 % de católicos en la ECP frente a 57 % en la ENDR (`dane-ecp-microdatos`, nota de verificación de F10)",
+   "peldano": 1,
+   "rol": "estimado"
+  },
+  {
+   "simbolo": "deff",
+   "latex": "\\text{deff}",
+   "que": "Efecto de diseño de las encuestas",
+   "neutro": 1,
+   "bajo": 1,
+   "central": null,
+   "alto": 2,
+   "unidad": "multiplicador de la varianza de muestreo",
+   "fuente": "Supuesto: los cálculos con microdatos de los documentos no lo llevan (hueco-choque-3 pide ensanchar)",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "p0",
+   "latex": "p_{0}",
+   "que": "Influencia externa genérica de una idea (M7.17)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0,
+   "central": 0.03,
+   "alto": 0.06,
+   "unidad": "por año (tiempo continuo, sin verificar en el original)",
+   "fuente": "`sultan-farley-lehmann-1990-meta-bass`: promedio de 213 aplicaciones a bienes de consumo, de segunda mano y no verificado en el artículo (Wikipedia lo atribuye a Mahajan, Muller y Bass 1995); rango [0; 2 × central] por regla, como los demás puntos sin IC",
+   "peldano": 5,
+   "rol": "supuesto (genérico de otro dominio)"
+  },
+  {
+   "simbolo": "q0",
+   "latex": "q_{0}",
+   "que": "Imitación genérica de una idea (M7.16)",
+   "neutro": null,
+   "neutro_modo": "forzado",
+   "bajo": 0.0,
+   "central": 0.38,
+   "alto": 0.76,
+   "unidad": "por año (tiempo continuo, sin verificar en el original)",
+   "fuente": "`sultan-farley-lehmann-1990-meta-bass` (igual); rango [0; 2 × central] por regla",
+   "peldano": 5,
+   "rol": "supuesto (genérico de otro dominio)"
+  },
+  {
+   "simbolo": "gamma",
+   "latex": "\\gamma_{k,e},\\ \\gamma^{O}_{k,e}",
+   "que": "Escalón del techo de una agenda o de su contraagenda por una norma o un evento (M7.18)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción de techo por evento",
+   "fuente": "Sin cifra: la evidencia colombiana va en contra (aborto sin cambio tras la C-355; escalón de la homosexualidad, −0,17 en 1998-2005, anterior a las sentencias; `wvs-colombia-olas-1998-2012`). Ese escalón no fija el ancho porque la WVS calibra los niveles de las ideas: exploración (pregunta 5)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "delta_coh",
+   "latex": "\\delta^{\\text{coh}}_{k}",
+   "que": "Brecha generacional de las agendas de protesta y de derechos de las mujeres (M7.19)",
+   "neutro": 0,
+   "bajo": 0.09,
+   "central": 0.1,
+   "alto": 0.13,
+   "unidad": "fracción: brecha entre 18-29 años y 30 o más en un solo corte (2023); en M7.19 se divide por $\\bar\\Delta^{\\text{edad}}$",
+   "fuente": "`lapop-colombia-2023-pulso-democracia`, gráficos 1.6 (protesta legal, 0,09), 1.7 (derechos de las mujeres, 0,10) y 1.8 (feministas, 0,13). Una diferencia por edad en un corte no separa cohorte, edad y periodo: se lee como brecha de cohorte por supuesto",
+   "peldano": 3,
+   "rol": "supuesto"
+  },
+  {
+   "simbolo": "delta_coh_otras",
+   "latex": "\\delta^{\\text{coh}}_{k'}",
+   "que": "Brecha generacional de las demás agendas (M7.19)",
+   "neutro": 0,
+   "bajo": 0.0,
+   "central": null,
+   "alto": 0.13,
+   "unidad": "fracción",
+   "fuente": "Sin evidencia: no hay medición para esas agendas; el alto es la mayor brecha medida (0,13). Por estimar con microdatos por edad y periodo (WVS, LAPOP)",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "Delta_edad",
+   "latex": "\\bar\\Delta^{\\text{edad}}",
+   "que": "Diferencia de edad media entre los adultos de 30 o más y los de 18-29 (M7.19)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "años",
+   "fuente": "Por calcular con la pirámide del DANE de 2023 (`h4-dane-proyecciones-poblacion-municipal-area-sexo-edad`)",
+   "peldano": 1,
+   "rol": "entrada (por calcular)"
+  },
+  {
+   "simbolo": "beta_med",
+   "latex": "\\beta^{\\text{med}}_{k}",
+   "que": "Efecto de la exposición a redes en la influencia externa de una idea (M7.17, I3)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "por año por unidad de $N^{\\text{red}}$",
+   "fuente": "Sin evidencia (matriz `ideas_movimientos.medios`: β sin estimar); sin efecto medido de la clase: exploración (pregunta 5)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "beta_ev",
+   "latex": "\\beta^{\\text{ev}}_{k}",
+   "que": "Efecto de un evento que pone el tema en la agenda (M7.17, I3)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "por año por evento ($\\text{Ev}_{k,t} = 1$)",
+   "fuente": "Igual que $\\beta^{\\text{med}}$",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "beta_ext",
+   "latex": "\\beta^{\\text{ext}}_{k}",
+   "que": "Efecto de la presencia de terceros que promueven la agenda (M7.17, R2)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "por año por unidad de $X_{k,d,t}$ (0 a 1)",
+   "fuente": "Igual que $\\beta^{\\text{med}}$; además $X$ no tiene serie",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "omega_esp",
+   "latex": "\\omega^{\\text{esp}}",
+   "que": "Peso de los departamentos vecinos en la imitación de una idea (M7.16)",
+   "neutro": 0,
+   "bajo": 0.0,
+   "central": null,
+   "alto": 1.0,
+   "unidad": "fracción",
+   "fuente": "Sin evidencia: el contagio entre lugares exige los microdatos del CINEP; se recorre de 0 a 1",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "M0",
+   "latex": "M_{0,k,d},\\ M^{O}_{0,k,d}",
+   "que": "Techos iniciales de la agenda y de la contraagenda (M7.18)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción de adultos",
+   "fuente": "Sin evidencia: el de la agenda va del nivel observado en el año base a 1, y el de la contraagenda de 0 a 1 menos el de la agenda; sin cifra central",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "F_umb",
+   "latex": "F^{\\text{umb}}",
+   "que": "Forma de la distribución de umbrales de movilización (M7.21)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "—",
+   "fuente": "`gonzalez-bailon-2011-reclutamiento-15m` (15M, España): casi uniforme en [0, 1] con picos en 0 y 0,5",
+   "peldano": 3,
+   "rol": "ancla"
+  },
+  {
+   "simbolo": "pi0",
+   "latex": "\\pi_{0}",
+   "que": "Fracción de adoptantes con umbral cero (los que arrancan solos)",
+   "neutro": 0,
+   "bajo": 0.0,
+   "central": null,
+   "alto": 0.05,
+   "unidad": "fracción",
+   "fuente": "Sin dato: el catálogo no trae el tamaño de los picos; recorrido supuesto",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "pi05",
+   "latex": "\\pi_{1/2}",
+   "que": "Fracción de adoptantes con umbral 0,5",
+   "neutro": 0,
+   "bajo": 0.0,
+   "central": null,
+   "alto": 0.2,
+   "unidad": "fracción",
+   "fuente": "Sin dato: el catálogo no trae el tamaño de los picos; recorrido supuesto",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "h_clus",
+   "latex": "h",
+   "que": "Agrupamiento de los adoptantes: contagio complejo (M7.21)",
+   "neutro": 0,
+   "bajo": 0.0,
+   "central": null,
+   "alto": 0.95,
+   "unidad": "fracción",
+   "fuente": "Sin evidencia. `centola-2010-experimento-redes` (54 % frente a 38 %, de una nota del MIT: cifra no leída en el artículo; laboratorio, registro a un foro de salud) solo da la forma: agrupado frente a lazos largos. Leer 1,42 como 1/(1 − h) da 0,3, pero el multiplicador del modelo es h/A + (1 − h) y depende de A (1,41 con A = 0,42; 6,7 con A = 0,05): no fija h",
+   "peldano": 5,
+   "rol": "rango de sensibilidad"
+  },
+  {
+   "simbolo": "phi",
+   "latex": "\\varphi_{k}",
+   "que": "Corrimiento de los umbrales por la percepción de corrupción (M7.21)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción de umbral por unidad de $G$",
+   "fuente": "Sin valor (CHOQUES-MOTOR 3.3: pendiente); sin efecto medido de la clase: exploración (pregunta 5)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "e_emp",
+   "latex": "e_{t}",
+   "que": "Empuje del detonante dentro de la curva (M7.21 y M7.22)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción de la población movilizada que se ve",
+   "fuente": "Lo pone M5 con el detonante; M5 no lo publica hoy. Los cálculos propios usan 0,002 (supuesto)",
+   "peldano": 5,
+   "rol": "entrada (de M5)"
+  },
+  {
+   "simbolo": "a_AOD",
+   "latex": "a^{\\text{AOD}}",
+   "que": "Recursos de las organizaciones por la cooperación que reciben (R2)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "recursos por millón de USD de ayuda",
+   "fuente": "Sin evidencia (matriz `terceros.sociedad`); el efecto de la ayuda en la protesta contra armados (Moreno León 2021) es de M4. Sin serie de los recursos: exploración (pregunta 5)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "Org_rec0",
+   "latex": "\\text{Org}^{\\text{rec}}_{0,d},\\ \\omega^{\\text{AOD}}_{d}",
+   "que": "Recursos de cooperación del año base y parte de la ayuda que llega a cada departamento (R2)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "millones de USD; fracción",
+   "fuente": "Sin serie por departamento (la APC publica la ayuda por territorio: por bajar)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "a_nat",
+   "latex": "a^{\\text{nat}}",
+   "que": "Recursos de las organizaciones que reconstruyen tras un desastre (N3)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "entidades por 100.000 habitantes, por damnificado",
+   "fuente": "Sin evidencia (matriz `natural.sociedad`: eventos sin magnitud); sin serie de recursos por departamento: exploración (pregunta 5)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "beta_mig_A",
+   "latex": "\\beta^{\\text{mig}}",
+   "que": "Efecto de la presencia de migrantes en el rechazo a ellos (G2)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción por unidad de $V/N$ normalizada",
+   "fuente": "Sin efecto medido de la clase (matriz `migratorio.opinion`: niveles sin coeficiente). La serie de $A^{\\text{mig}}$ valida, así que no fija el ancho: exploración (pregunta 5)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "beta_nat_med",
+   "latex": "\\beta^{\\text{nat}}_{\\text{med}}",
+   "que": "Efecto de un desastre visible en la capacidad de los medios de revelar fallas (N4)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "índice por unidad de damnificados sobre población",
+   "fuente": "Sin efecto medido de la clase y sin serie de $C^{\\text{med}}$: exploración (pregunta 5)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "beta_san_not",
+   "latex": "\\beta^{\\text{san}}_{\\text{not}}",
+   "que": "Efecto de la pandemia en la confianza en las noticias: desinformación y más audiencia (S4)",
+   "neutro": 0,
+   "bajo": -0.07,
+   "central": 0,
+   "alto": 0.07,
+   "unidad": "fracción durante la pandemia",
+   "fuente": "Sin efecto medido de la clase (CHOQUES-MOTOR 5.2). Ancho: el mayor cambio de la propia serie entre ediciones (0,32 en 2025 a 0,25 en 2026, `reuters-dnr-colombia`), que no calibra ni valida nada más",
+   "peldano": 5,
+   "rol": "sin evidencia"
+  },
+  {
+   "simbolo": "beta_enc",
+   "latex": "\\beta^{\\text{enc}}",
+   "que": "Efecto del encuadre de la prensa (migración ligada a violencia) en el rechazo a los migrantes (G3)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "fracción por unidad de $\\text{enc}_t$ (0 a 1)",
+   "fuente": "Sin efecto medido (matriz `migratorio.medios`: sin parámetros; Ciesielski y Hormaza 2024); la serie de $A^{\\text{mig}}$ valida: exploración (pregunta 5)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "beta_eco_med",
+   "latex": "\\beta^{\\text{eco}}_{\\text{med}}",
+   "que": "Efecto del ciclo económico en la pauta y la propiedad de los medios (E3)",
+   "neutro": 0,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "índice por desviación estándar del choque",
+   "fuente": "Sin efecto medido de la clase y sin serie de $C^{\\text{med}}$: exploración (pregunta 5)",
+   "peldano": 5,
+   "rol": "sin evidencia (sin cifra)"
+  },
+  {
+   "simbolo": "d_mu",
+   "latex": "d_{D},\\ \\mu",
+   "que": "Umbral y velocidad de Deffuant (M7.23)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "$\\mu$ entre 0 y 0,5",
+   "fuente": "Sin estimar para Colombia (`deffuant-2000-confianza-acotada`; `flache-2017-modelos-influencia-social`)",
+   "peldano": 5,
+   "rol": "experimento"
+  },
+  {
+   "simbolo": "eps_hk",
+   "latex": "\\varepsilon_{\\text{HK}}",
+   "que": "Radio de confianza de Hegselmann y Krause (M7.24)",
+   "neutro": null,
+   "bajo": null,
+   "central": null,
+   "alto": null,
+   "unidad": "—",
+   "fuente": "Sin estimar para Colombia (`hegselmann-krause-2002-confianza-acotada`)",
+   "peldano": 5,
+   "rol": "experimento"
+  }
+ ],
+ "entradas": [
+  {
+   "variable": "Magnitudes, rangos, peldaño y procedencia de cada efecto",
+   "unidad": "—",
+   "de": "M0",
+   "cuando": "fuera del paso",
+   "contrato": "publicada"
+  },
+  {
+   "variable": "Población observada por municipio, área, sexo y edad (censos y proyecciones del DANE hasta 2042) y supervivencia por edad",
+   "unidad": "personas; fracción",
+   "de": "M1 (series que transmite)",
+   "cuando": "mismo año",
+   "contrato": "publicada (M1: series de contexto); M7 es dueño de la población con sus diferencias"
+  },
+  {
+   "variable": "Llegada $\\tau_k$ y cobertura $\\text{cob}_{k,m,t}$ de cada tecnología por municipio",
+   "unidad": "año; % de centros poblados",
+   "de": "M1",
+   "cuando": "mismo año",
+   "contrato": "publicada; M7 la convierte a fracción de la población por departamento y no la republica como propia"
+  },
+  {
+   "variable": "Stock y flujo nacional de migrantes venezolanos $V_t$; exposición por enclave",
+   "unidad": "personas",
+   "de": "M1",
+   "cuando": "mismo año",
+   "contrato": "publicada"
+  },
+  {
+   "variable": "Eventos con fecha: sentencias, leyes, revelaciones externas, ideas ($\\text{Ev}_{k,t}$, 0 o 1) y pulsos de política ($\\text{pulso}_{k,t}$, 0 o 1)",
+   "unidad": "indicador",
+   "de": "M1",
+   "cuando": "mismo año",
+   "contrato": "publicada (eventos con fecha); los pulsos de política, por agregar"
+  },
+  {
+   "variable": "Damnificados por departamento",
+   "unidad": "personas",
+   "de": "M1",
+   "cuando": "mismo año",
+   "contrato": "publicada"
+  },
+  {
+   "variable": "Pandemia $Q_t$ (indicador) y muertes de choques de un contrafactual por departamento",
+   "unidad": "0 o 1; personas",
+   "de": "M1",
+   "cuando": "mismo año",
+   "contrato": "publicada la pandemia (M1 ya lista a M7); las muertes por departamento no tienen productor"
+  },
+  {
+   "variable": "Choque económico regional $\\tilde S^{\\text{eco}}_{d,t}$: precio por exposición fija, acumulado en el episodio, en desviaciones estándar entre departamentos",
+   "unidad": "desviaciones estándar",
+   "de": "M1",
+   "cuando": "mismo año",
+   "contrato": "falta: M1 publica el precio por exposición en logaritmo a M3 y M4, no esta escala"
+  },
+  {
+   "variable": "Ayuda oficial al desarrollo; presencia de terceros que promueven cada agenda ($X_{k,d,t}$, 0 a 1), exposición a redes religiosas externas ($X^{\\text{rel}}_{d,t}$) y decisiones de plataforma ($\\text{plat}_t$, 0 o 1)",
+   "unidad": "millones de USD; índice; indicador",
+   "de": "M1",
+   "cuando": "mismo año",
+   "contrato": "publicada solo la ayuda (series de contexto); $X$, $X^{\\text{rel}}$ y $\\text{plat}$ no tienen serie: serie exógena de escenario"
+  },
+  {
+   "variable": "Libertad de expresión y polarización de élites (V-Dem)",
+   "unidad": "índice",
+   "de": "M1 (series)",
+   "cuando": "mismo año",
+   "contrato": "publicada"
+  },
+  {
+   "variable": "Ingreso por habitante por departamento",
+   "unidad": "pesos constantes",
+   "de": "M2",
+   "cuando": "año anterior",
+   "contrato": "publicada (M2 declara a M7)"
+  },
+  {
+   "variable": "Desempleo",
+   "unidad": "% de la fuerza laboral",
+   "de": "M2",
+   "cuando": "año anterior",
+   "contrato": "publicada (M2 declara a M7)"
+  },
+  {
+   "variable": "Cobertura de programas con efecto medido (por ejemplo, Familias en Acción) $\\Delta\\text{cob}_{p,d,t}$",
+   "unidad": "fracción",
+   "de": "M3",
+   "cuando": "año anterior",
+   "contrato": "falta: M3 no la publica"
+  },
+  {
+   "variable": "Memoria de revelaciones de corrupción $R^{\\text{rev}}$ (la $R_t$ de M6.14)",
+   "unidad": "revelaciones de exposición nacional",
+   "de": "M6",
+   "cuando": "año anterior",
+   "contrato": "publicada (M6 ya la declara a M7, año siguiente)"
+  },
+  {
+   "variable": "Sanción desigual (castigo según el actor), DS",
+   "unidad": "índice",
+   "de": "M6",
+   "cuando": "año anterior",
+   "contrato": "publicada (M6 es su dueño y la declara a M7; en la historia es la serie del banco)"
+  },
+  {
+   "variable": "Diferencia del desplazamiento forzado por departamento de origen y cohorte; muertes por violencia de un contrafactual",
+   "unidad": "personas",
+   "de": "M4",
+   "cuando": "año anterior",
+   "contrato": "publicada (M4 ya lista a M7); M7 lo reparte por cohorte y reparte la llegada ($\\Omega^{\\text{desp}}$)"
+  },
+  {
+   "variable": "Victimización armada y violencia contra la prensa por departamento",
+   "unidad": "por 100.000 habitantes; conteo",
+   "de": "M4",
+   "cuando": "año anterior",
+   "contrato": "publicada la victimización (M4.17); la violencia contra la prensa no tiene productor"
+  },
+  {
+   "variable": "Continuidad o alternancia del gobierno (en escenarios dispara el salto del apoyo a la democracia)",
+   "unidad": "0 o 1",
+   "de": "M5",
+   "cuando": "año anterior",
+   "contrato": "publicada (M5 ya lista a M7, año siguiente); en modo histórico M1 trae el evento con fecha"
+  },
+  {
+   "variable": "Empuje del detonante $e_t$ para la curva de disposición: no es entrada (integración del 5-dic): M7 entrega $W$ como función del empuje y M5 la evalúa con su empuje del mismo año",
+   "unidad": "fracción",
+   "de": "M5",
+   "cuando": "no aplica: así no hay lazo dentro del año (M7 corre en el paso 2 y M5 en el 3)",
+   "contrato": "resuelto en la integración"
+  },
+  {
+   "variable": "Contrato, modos, escenarios (con sus eventos con fecha, como una ruptura de élites) y experimentos",
+   "unidad": "—",
+   "de": "M10",
+   "cuando": "fuera del paso",
+   "contrato": "publicada"
+  }
+ ],
+ "salidas": [
+  {
+   "variable": "Población por departamento, cohorte y área (estado de M7) y por municipio con el reparto fijo del DANE (no es estado); urbanización; población en edad de trabajar",
+   "unidad": "personas; fracción",
+   "a": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M8",
+    "M10"
+   ],
+   "cuando": "mismo año; M1 la lee el año siguiente",
+   "rango": "≥ 0; 0 a 1",
+   "neutro": "serie observada",
+   "peldano": "1"
+  },
+  {
+   "variable": "Escolaridad por cohorte, área y departamento",
+   "unidad": "años",
+   "a": [
+    "M2",
+    "M4",
+    "M5"
+   ],
+   "cuando": "mismo año",
+   "rango": "0 a 16",
+   "neutro": "serie observada",
+   "peldano": "1"
+  },
+  {
+   "variable": "Migrantes venezolanos por departamento (M7 es dueño del reparto; M1, del stock y del enclave)",
+   "unidad": "personas",
+   "a": [
+    "M2",
+    "M4",
+    "M5",
+    "M6",
+    "M8"
+   ],
+   "cuando": "mismo año",
+   "rango": "≥ 0",
+   "neutro": "serie observada",
+   "peldano": "1"
+  },
+  {
+   "variable": "Adopción de celular, internet y banda ancha; fracción que se informa por redes (la «penetración digital» de M5); cobertura por departamento convertida de la de M1",
+   "unidad": "por 100 habitantes; %; fracción",
+   "a": [
+    "M2",
+    "M5",
+    "M6",
+    "M8"
+   ],
+   "cuando": "mismo año",
+   "rango": "0 a 200; 0 a 100; 0 a 1",
+   "neutro": "serie observada",
+   "peldano": "1 en los datos; 4 en escenarios"
+  },
+  {
+   "variable": "Capacidad de los medios para revelar escándalos: M3 la usa en la detección; M6 pondera con ella los hallazgos de M3 ($\\mathrm{rev}^{\\text{dom}}$ = hallazgos × $C^{\\text{med}}$, con el peso que fije M6); M8 la lee por subregión, agregando los componentes municipales con pesos de población",
+   "unidad": "índice 0-1",
+   "a": [
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M8"
+   ],
+   "cuando": "mismo año",
+   "rango": "0 a 1",
+   "neutro": "índice con los componentes observados",
+   "peldano": "5"
+  },
+  {
+   "variable": "Afiliación religiosa y fieles adultos por iglesia, con la parte atribuida a choques (M7.10); para M8, fieles sobre adultos (0 a 1)",
+   "unidad": "fracción; personas",
+   "a": [
+    "M5",
+    "M8"
+   ],
+   "cuando": "mismo año",
+   "rango": "0 a 1",
+   "neutro": "serie observada",
+   "peldano": "1 en los niveles; 4 en la proyección"
+  },
+  {
+   "variable": "Tolerancia declarada a saltarse la ley $J$: la misma serie que $\\mathrm{Tol}^{\\text{obs}}$ de M6.21 (en escenarios, la proyección de M7)",
+   "unidad": "fracción",
+   "a": [
+    "M6"
+   ],
+   "cuando": "mismo año",
+   "rango": "0 a 1",
+   "neutro": "serie observada",
+   "peldano": "1 en los datos; 5 en la dinámica"
+  },
+  {
+   "variable": "Apoyo a la democracia, percepción de corrupción, polarización ciudadana y rechazo a los migrantes: salida de reporte, sin lector en las ecuaciones de otro motor (pregunta 3)",
+   "unidad": "fracción",
+   "a": [
+    "M10"
+   ],
+   "cuando": "mismo año",
+   "rango": "0 a 1",
+   "neutro": "serie observada",
+   "peldano": "1 en los datos; 5 en la dinámica"
+  },
+  {
+   "variable": "Apoyo a cada agenda y a su contraagenda ($A^{\\text{idea}}$ de M6.17, adherentes de movimientos de M5, adopción de marcos de M8); división por agenda",
+   "unidad": "fracción; índice",
+   "a": [
+    "M5",
+    "M6",
+    "M8"
+   ],
+   "cuando": "mismo año",
+   "rango": "0 a 1",
+   "neutro": "serie observada o nivel inicial",
+   "peldano": "5"
+  },
+  {
+   "variable": "Curva de disposición a movilizarse: sin lector hoy (M5 no la usa)",
+   "unidad": "función",
+   "a": [
+    "M5"
+   ],
+   "cuando": "mismo año",
+   "rango": "0 a 1",
+   "neutro": "no se usa",
+   "peldano": "3 en la forma; 5 en los tamaños"
+  },
+  {
+   "variable": "Densidad organizativa y recursos de cooperación; para M8, conteo sobre su máximo histórico (0 a 1)",
+   "unidad": "entidades por 100.000; millones de USD",
+   "a": [
+    "M5",
+    "M8"
+   ],
+   "cuando": "mismo año",
+   "rango": "≥ 0",
+   "neutro": "serie observada",
+   "peldano": "1"
+  },
+  {
+   "variable": "Peldaño, tres partes de cada cifra y bitácora causal",
+   "unidad": "—",
+   "a": [
+    "M10"
+   ],
+   "cuando": "mismo año",
+   "rango": "—",
+   "neutro": "—",
+   "peldano": "—"
+  }
+ ],
+ "calibracion": [
+  {
+   "patron": "Curvas de Bass del celular, el internet y la banda ancha",
+   "serie": "`wdi-colombia-api` (WDI y UIT)",
+   "periodo": "hasta 2008 (celular) y 2012 (internet y banda ancha) para la prueba; vectores de 1994-2019 y 1994-2024 para los escenarios"
+  },
+  {
+   "patron": "Techo con covariables",
+   "serie": "`mintic-internet-fijo-proveedor-tecnologia-2016-2023`, `mintic-cobertura-movil-centro-poblado-2015-2023`",
+   "periodo": "2015-2023: posterior al corte, así que no es calibración en el tiempo; se estima y se prueba dejando departamentos fuera, con la cobertura rezagada o instrumentada y el VIF reportado. Hasta correrlo, exploración"
+  },
+  {
+   "patron": "Nivel, ritmo y efectos de casa de las creencias",
+   "serie": "`latinobarometro-microdatos`, `lapop-americasbarometer-colombia`, `wvs-colombia-olas-1998-2012`",
+   "periodo": "1996-2012: $D$ (Latinobarómetro desde 1996, sin ola en 1999 ni 2012; LAPOP desde 2004), $J$ (LAPOP 2008-2012), $P^{\\text{ciu}}$ (LAPOP 2004-2012) y WVS de 1998, 2005 y 2012. La ECP antes de 2019 solo tiene tablas publicadas y no trae $G$ antes de 2017: no calibra. $G$ y $A^{\\text{mig}}$ no tienen calibración"
+  },
+  {
+   "patron": "Desvíos por departamento y cohorte (regresión multinivel y edad-periodo-cohorte)",
+   "serie": "LAPOP (departamento 2008-2012), Latinobarómetro (departamento en el rótulo de la ciudad, 2000-2011); posestratificación con `ipums-international-colombia` y `dane-cnpv-2018-microdatos`",
+   "periodo": "2000-2012"
+  },
+  {
+   "patron": "Afiliación religiosa por cohorte",
+   "serie": "`latinobarometro-microdatos`, `lapop-americasbarometer-colombia`, `wvs-colombia-olas-1998-2012`; ancla de las tasas: `rel-pew-religion-latinoamerica-2014` (campo de oct-2013 a feb-2014, posterior al corte, con pregunta retrospectiva de la crianza; V2 no usa Pew)",
+   "periodo": "1996-2012"
+  },
+  {
+   "patron": "Apoyo a la paz negociada, para la prueba del plebiscito",
+   "serie": "`lapop-americasbarometer-colombia` y `observatorio-democracia-uniandes` (ítems de apoyo a la salida negociada, por calcular con los microdatos)",
+   "periodo": "2004-2012"
+  },
+  {
+   "patron": "Ideas: niveles y escalones",
+   "serie": "`wvs-colombia-olas-1998-2012`; tableros del CINEP por motivo y convocante (`cinep-bdls-luchas-sociales`) hasta el quinquenio 2006-2010; `registraduria-historico-consultas-populares`; actores de `f14-payne-2026-actores-contra-derechos-en-america-latina` hasta 2012",
+   "periodo": "1975-2012 (los tableros de 2011-2019 y los actores de 2015-2024 solo validan; 2013-2014 de Payne no se usan)"
+  },
+  {
+   "patron": "Entradas de medios y polarización de élites",
+   "serie": "`vdem-v16-country-year-colombia`, `freedom-house-fotp-1980-2017`, `cnmh-la-palabra-y-el-silencio-2015`",
+   "periodo": "1970-2012: son entradas, no patrones. T09 propone V-Dem 1982-2024 como patrón reservado de la polarización; M7 no estima nada con V-Dem ($\\theta^{\\text{eli}}$ no tiene cifra)"
+  }
+ ],
+ "roles_estudios": [
+  {
+   "estudio": "`wdi-colombia-api`, series de TIC",
+   "rol": "calibración hasta 2012 (2008 en celular); validación 2013-2024 (V1); reestimación para escenarios después de V1",
+   "periodo": "1994-2024"
+  },
+  {
+   "estudio": "`wdi-colombia-api`, población, urbanización, desempleo, ayuda y migrantes",
+   "rol": "entrada (dato)",
+   "periodo": "1960-2024"
+  },
+  {
+   "estudio": "`latinobarometro-microdatos`",
+   "rol": "calibración (1996-2011); validación (2013-2024: V2 y V7), salvo el par 2018 → nov-2020 del apoyo a la democracia, que fija el ancho de S1 (ancla) y sale de V7; la regresión de 23 olas de la confianza en el gobierno fija el ancho de E2 (ancla) y no valida nada en M7",
+   "periodo": "1996-2024"
+  },
+  {
+   "estudio": "`lapop-americasbarometer-colombia`",
+   "rol": "calibración (2004-2012); validación (2013-2023: V2 y V7, incluido el par 2016 → 2018, patrón reservado de T09); ancho de N1 con otro ítem (confianza en el presidente, 2008-2014, ancla); después de V7, $\\lambda^{\\text{esc}}_D$ para escenarios",
+   "periodo": "2004-2023"
+  },
+  {
+   "estudio": "`dane-ecp-microdatos`",
+   "rol": "solo validación: $G$ de 2017-2023 (signo de T2) y cambios de la afiliación de 2019-2023 (V2); no estima efectos de casa",
+   "periodo": "2017-2023"
+  },
+  {
+   "estudio": "`wvs-colombia-olas-1998-2012`",
+   "rol": "calibración (niveles y escalones de las ideas; efectos de casa)",
+   "periodo": "1998-2012"
+  },
+  {
+   "estudio": "`rel-pew-religion-latinoamerica-2014` y `rel-pew-religion-latinoamerica-2024`",
+   "rol": "ancla: fijan las tasas de cambio religioso (que se derivan con un supuesto de exposición, por eso su rol en la tabla de parámetros es «supuesto») y el rango de la crianza; no validan",
+   "periodo": "2013-2014 y 2024"
+  },
+  {
+   "estudio": "`rel-endr-2019-beltran-larotta`",
+   "rol": "solo validación (V3)",
+   "periodo": "2019"
+  },
+  {
+   "estudio": "`hdx-plebiscito-2016-municipal`, `lara-rodriguez-plebiscito-2016-municipal`, `rel-basset-2018-plebiscito-cartografia`",
+   "rol": "solo validación (V4, patrón reservado 30; V5)",
+   "periodo": "2014-2016"
+  },
+  {
+   "estudio": "`consulta-anticorrupcion-2018-resultados`",
+   "rol": "validación de M5 (V6), fuente secundaria",
+   "periodo": "2018"
+  },
+  {
+   "estudio": "`cinep-bdls-luchas-sociales`",
+   "rol": "calibración (tableros hasta 2006-2010); validación (2011-2015 y 2016-2019: V8)",
+   "periodo": "1975-2019"
+  },
+  {
+   "estudio": "`f14-payne-2026-actores-contra-derechos-en-america-latina`",
+   "rol": "calibración (hasta 2012); validación (2015-2024: V9)",
+   "periodo": "hasta 2024"
+  },
+  {
+   "estudio": "`rel-costa-marcantonio-rocha-pentecostales-recesion`",
+   "rol": "ancla (E1 y ancho de T4, R4 y G4)",
+   "periodo": "1991-2000"
+  },
+  {
+   "estudio": "`guriev-melnikov-zhuravskaya-3g`",
+   "rol": "ancla ($\\theta^{\\text{corr}}$ y ancho de las casillas de tecnología)",
+   "periodo": "2008-2017"
+  },
+  {
+   "estudio": "`sultan-farley-lehmann-1990-meta-bass`",
+   "rol": "supuesto ($p_0$ y $q_0$ genéricos)",
+   "periodo": "—"
+  },
+  {
+   "estudio": "`gonzalez-bailon-2011-reclutamiento-15m`, `centola-2010-experimento-redes`",
+   "rol": "ancla de forma (umbrales; agrupamiento sin cifra)",
+   "periodo": "2011; 2010"
+  },
+  {
+   "estudio": "`lapop-colombia-2023-pulso-democracia`",
+   "rol": "supuesto ($\\delta^{\\text{coh}}$); entrada ($\\xi_{D,c}$: el punto de 2010 en la prueba histórica y el de 2023 solo en escenarios)",
+   "periodo": "2023 (con un dato de 2010)"
+  },
+  {
+   "estudio": "`observatorio-democracia-uniandes`",
+   "rol": "ancho de $\\theta^{\\text{Vic}}_D$ (muestra especial de 2013, ancla); calibración del apoyo a la paz (2004-2012)",
+   "periodo": "2004-2013"
+  },
+  {
+   "estudio": "`reuters-dnr-colombia`",
+   "rol": "entrada ($s^{\\text{red}}$, $C^{\\text{not}}$) y ancho de R3 y S4",
+   "periodo": "2022-2026"
+  },
+  {
+   "estudio": "`migracion-colombia-informe-venezolanos-2024`, `dane-cnpv2018-migrantes-retornados-venezuela`",
+   "rol": "entrada",
+   "periodo": "2018; 2024"
+  },
+  {
+   "estudio": "`ruv-desplazamiento-municipal-datos-gov-co`",
+   "rol": "regla ($\\Omega^{\\text{desp}}$); la prueba del desplazamiento es de M4",
+   "periodo": "1985-2026"
+  },
+  {
+   "estudio": "`vdem-v16-country-year-colombia`",
+   "rol": "entrada (sin estimación en M7)",
+   "periodo": "1970-2024"
+  },
+  {
+   "estudio": "`f13-attanasio-ifs-2005-familias-en-accion`",
+   "rol": "ancla ($\\tau_{\\text{FA}}$)",
+   "periodo": "2002-2003"
+  },
+  {
+   "estudio": "Paneles de MinTIC",
+   "rol": "estimado del techo móvil, probado dejando departamentos fuera",
+   "periodo": "2015-2023"
+  }
+ ],
+ "validacion": [
+  {
+   "patron": "V1 · Internet fuera de muestra",
+   "serie": "`wdi-colombia-api`",
+   "periodo": "2013-2024",
+   "criterio": "Prueba en el tiempo solo del techo fijo: el vector entrenado hasta 2012 (0,0014; 0,321; 72,4) tiene menos error que una tendencia lineal; el error (4,2 puntos) se reporta junto con su distribución sobre ventanas de entrenamiento. El techo móvil no se prueba en el tiempo (sus covariables empiezan en 2015): se prueba dejando departamentos fuera con el panel de MinTIC de 2015-2023, y si no le gana al fijo en esos departamentos, se quita."
+  },
+  {
+   "patron": "V2 · Afiliación católica",
+   "serie": "`latinobarometro-microdatos`; `lapop-americasbarometer-colombia` (2014-2018); `dane-ecp-microdatos` (2019-2023, solo cambios, porque su nivel no empalma)",
+   "periodo": "2013-2024",
+   "criterio": "Dentro de ±3 puntos (dos errores de muestreo con n ≈ 1.200) en al menos dos de cada tres olas, y menos error que la tendencia lineal. Si no, la religión vuelve a ser serie exógena."
+  },
+  {
+   "patron": "V3 · Composición religiosa de cada voto en el plebiscito",
+   "serie": "`rel-endr-2019-beltran-larotta`",
+   "periodo": "2016 (encuesta de 2019)",
+   "criterio": "El modelo reproduce la proporción de evangélicos y pentecostales entre los votos del No (24,6 %) y del Sí (16,4 %) con ±5 puntos. La ENDR solo valida."
+  },
+  {
+   "patron": "V4 · Plebiscito por departamento (patrón reservado 30 de la arquitectura)",
+   "serie": "`hdx-plebiscito-2016-municipal` agregado con la Tabla 3 de la ENDR (resultados oficiales por departamento); `lara-rodriguez-plebiscito-2016-municipal` como segunda compilación",
+   "periodo": "2016",
+   "criterio": "En modo forzado, con la participación observada como entrada, el No por departamento que sale del apoyo a la paz tiene correlación de 0,5 o más con el observado, y el No nacional queda a ±5 puntos de 50,2 %. Las ocho encuestas previas fallaron por 4 a 22 puntos: si el modelo falla por lo mismo, se publica la falla y no se recalibra."
+  },
+  {
+   "patron": "V5 · Prueba negativa del voto confesional",
+   "serie": "`rel-basset-2018-plebiscito-cartografia`",
+   "periodo": "2014-2016",
+   "criterio": "La parte del No que el modelo explica con la afiliación evangélica no tiene una correlación territorial mayor que la de los datos (insignificante según Basset). Si el modelo hace del voto confesional el motor del No, falla."
+  },
+  {
+   "patron": "V6 · Consulta anticorrupción (prueba de M5; no cuenta para M7)",
+   "serie": "`consulta-anticorrupcion-2018-resultados` (fuente secundaria, Wikipedia); resultados por departamento de la Registraduría, por bajar",
+   "periodo": "2018",
+   "criterio": "Pasa a M5 si M5 lee la curva de disposición (pregunta 3). No se usa como patrón hasta bajar el escrutinio oficial: participación de 32,06 % ±3 puntos y correlación de 0,5 o más entre departamentos; el Sí (99 %) no discrimina."
+  },
+  {
+   "patron": "V7 · Apoyo a la democracia y demás creencias de M7",
+   "serie": "`lapop-americasbarometer-colombia`, `latinobarometro-microdatos` (sin el par 2018 → nov-2020 del apoyo a la democracia, que fijó el ancho de S1)",
+   "periodo": "2013-2024",
+   "criterio": "Se fija antes de ver los datos, con su potencia calculada: prueba conjunta de todas las olas y celdas (departamento por ola), con el pronóstico a un paso frente a la persistencia (caminata aleatoria con los mismos quiebres fechados), por remuestreo. Con 6 a 12 pronósticos nacionales la potencia es de 0,24 a 0,31 aun con los parámetros verdaderos (simulación de la verificación): si la potencia es menor que 0,8, V7 no concluye y las creencias se quedan en peldaño 5. $G$ y $A^{\\text{mig}}$ no tienen datos antes del corte: solo cuentan para el signo. La confianza (criterio del patrón 29) la valida M6."
+  },
+  {
+   "patron": "V8 · Composición de la protesta",
+   "serie": "`cinep-bdls-luchas-sociales` (tableros de 2011-2015, que cruza el corte, y 2016-2019, que subregistra: «sin información» llega a 44 %)",
+   "periodo": "2011-2019",
+   "criterio": "Prueba de signo y orden, no de magnitud: las agendas que más crecen en el modelo (ambiente, diversidad sexual, mujeres) son las que más ganan peso entre el tablero de calibración (2006-2010) y los de validación; motivos ambientales 3,7 % → 7,1 % → 6,9 % y luchas LGBTI 2,2 → 4,0 → 3,75 al año (pisos). Los conteos totales (piso de 362 y pico de 937 al año) son de M5."
+  },
+  {
+   "patron": "V9 · Contraagenda",
+   "serie": "`f14-payne-2026-actores-contra-derechos-en-america-latina`",
+   "periodo": "2015-2024",
+   "criterio": "Solo la fecha: con el techo de la contraagenda movido por los eventos fechados de 2016, la aceleración empieza en 2015-2016 y no antes. Los actores son organizaciones, no la fracción $O$, y no hay ecuación que los ligue: la magnitud no se prueba."
+  },
+  {
+   "patron": "V10 · Prospectiva ciega",
+   "serie": "ECP y Latinobarómetro de 2027, LAPOP si hay ronda, y WDI 2027",
+   "periodo": "2027-2028",
+   "criterio": "Se registran con fecha y huella, antes de que salgan, la afiliación católica, el internet, el apoyo a la democracia, la percepción de corrupción y el efecto del sismo de Chocó de 2026. Cada cifra acierta si el dato cae dentro de su intervalo registrado (el del sismo: ±0,055 por 10 pp de damnificados en el apoyo a la democracia y ±0,05 en la afiliación evangélica de los departamentos golpeados frente a los demás) y falla si cae fuera; si la encuesta no trae esos departamentos, no se evalúa."
+  }
+ ],
+ "neutro": "El neutro de M7 es el modo forzado de lo que exporta: población, ciudad, escuela, migrantes, adopción de las tecnologías, afiliación religiosa, creencias y apoyo a las agendas toman la serie observada congelada (para las creencias, la serie suavizada con el filtro de Kalman, calculada una vez con el modo histórico y guardada como dato, que no cambia con el vector de parámetros de cada corrida; antes de 1996, el valor latente marcado; donde no hay serie, el nivel inicial). Por eso la columna «Neutro» dice «forzado» en $p$, $q$ y $\\bar m$ de las tecnologías, en las tasas $\\zeta$, en $\\lambda$ y en $p_0$ y $q_0$: su neutro no es cero (con $A(0) = 0$, $p = q = 0$ dejaría la adopción en cero, y $\\zeta = 0$ dejaría la afiliación moverse solo por relevo). Los términos de choque ($\\beta$, $\\theta$, $\\gamma$) valen 0, las diferencias de desplazamiento, migración y muertes valen 0, y las cuñas son el residuo de la corrida base con los parámetros de esa corrida, así que M7.25 da la historia. Qué reproduce: **la historia observada**, y los lectores (M1 a M6, M8 y M10) reciben exactamente lo que recibirían en modo forzado; la prueba de neutralidad se hace contra la corrida forzada, no contra $p = q = 0$. El modelo de Steven no tiene ningún enganche con M7: el zoom (M9) no cambia y la huella de `tools/regresion.js` queda idéntica.",
+ "artificios": [
+  {
+   "nombre": "Ajuste de Bass por mínimos cuadrados no lineales",
+   "uso": "Rejilla en p y q con m despejado por mínimos cuadrados ordinarios en cada punto, como en F17; un vector (p, q, m) por ventana de entrenamiento, y el error fuera de muestra como distribución sobre ventanas. Con el techo por covariables, sobre el panel municipal de MinTIC (unos 1.100 municipios por 28 trimestres), dejando departamentos fuera",
+   "costo": "Milisegundos por serie; segundos con el panel"
+  },
+  {
+   "nombre": "Runge-Kutta de cuarto orden y paso exponencial exacto, con 12 subpasos por año",
+   "uso": "Una sola convención de tiempo continuo: RK4 para las tecnologías (celular en 2005: Euler anual 23,4 por 100, forma cerrada y RK4 45,4) y paso exponencial exacto para las ideas, que mantiene el apoyo entre su valor y el techo (con p = 0,03 y q = 0,38, a los 5 años: Euler anual 0,273, exponencial 0,324, forma continua 0,331; cálculo propio)",
+   "costo": "Despreciable"
+  },
+  {
+   "nombre": "Filtro y suavizador de Kalman",
+   "uso": "Espacio de estados para cada creencia nacional, con efectos de casa por encuesta y varianza de observación con el estado; aproximación gaussiana en niveles centrales y logit multinomial para la religión. λ no se identifica con 1996-2012: en modo histórico se recorre y en escenarios se usa el previo de $\\lambda^{\\text{esc}}_D$; varianzas con previo fijado antes de calibrar (Kalman 1960; Nelder y Mead 1965: métodos, no están en el catálogo)",
+   "costo": "Segundos por creencia (unas 30 olas)"
+  },
+  {
+   "nombre": "Regresión multinivel y posestratificación (MRP) con contracción empírica bayesiana",
+   "uso": "Desvíos por departamento y cohorte con muestras de 20 a 300 entrevistas por departamento, posestratificados con las celdas del censo (33 × 6 cohortes × 2 áreas × 3 niveles educativos, unas 1.200 celdas), sin cadenas de Markov (Park, Gelman y Bafumi 2004: método, no está en el catálogo)",
+   "costo": "Segundos"
+  },
+  {
+   "nombre": "Descomposición edad-periodo-cohorte con una restricción declarada",
+   "uso": "Separar cohorte de periodo exige una restricción (aquí, efectos de cohorte lineales por año de nacimiento, como en M7.19); el problema de identificación es conocido (Mason y otros 1973) y la restricción se publica",
+   "costo": "Segundos"
+  },
+  {
+   "nombre": "Cadena de Markov de afiliación con relevo de cohortes",
+   "uso": "Matrices de 3 × 3 por departamento y cohorte (M7.9 a M7.11), con la cohorte más joven mezclada con los que cumplen 18",
+   "costo": "Microsegundos por año"
+  },
+  {
+   "nombre": "Punto fijo de la curva de disposición",
+   "uso": "Iterar desde 0 con el empuje dentro de la curva hasta 2.000 veces y contar los puntos fijos en una rejilla de la movilización (los cruces de W(M) − M); 7 agendas × 33 departamentos × 71 años son unos 3·10⁷ pasos",
+   "costo": "Menos de un segundo en JavaScript (estimado, no medido)"
+  },
+  {
+   "nombre": "Metaanálisis de efectos aleatorios de DerSimonian y Laird",
+   "uso": "Combinar estimaciones del mismo cambio en varias encuestas, por ejemplo las caídas del apoyo a la democracia durante la pandemia en el Latinobarómetro y LAPOP (DerSimonian y Laird 1986: método, no está en el catálogo)",
+   "costo": "Despreciable"
+  },
+  {
+   "nombre": "Intervalos exactos de Poisson y binomiales",
+   "uso": "Frecuencias raras y muestras chicas: un solo quiebre del apoyo a la democracia en 2004-2023 da 0,05 al año con intervalo exacto de 0,001 a 0,28 (cálculo propio), demasiado ancho para sortearlo en escenarios; proporciones de departamentos con 20 a 100 entrevistas; error de muestreo de las tasas de Pew y de $\\lambda^{\\text{esc}}_D$",
+   "costo": "Despreciable"
+  },
+  {
+   "nombre": "Experimento de Deffuant y de Hegselmann-Krause",
+   "uso": "Solo exploración, con unos 10.000 agentes nacionales: Deffuant hace unos 10⁷ encuentros por año simulado; Hegselmann-Krause crece con el cuadrado del número de agentes",
+   "costo": "Segundos a minutos; fuera del ensamble"
+  },
+  {
+   "nombre": "Cribado de Morris sobre los parámetros de M7",
+   "uso": "20 trayectorias sobre los 49 factores con rango de incertidumbre (los vectores de Bass cuentan como un factor por tecnología; se excluyen las reglas, las entradas y los pares que son dos casos y no incertidumbre, como $\\tau_{\\text{FA}}$, $s^{\\text{red}}$, $\\xi_{D,c}$, $\\bar U$ y $\\Delta^{\\max}$): unas 1.000 corridas de M7 solo",
+   "costo": "Segundos. Una corrida completa de M7 (33 departamentos × 6 cohortes × unas 25 variables × 71 años) cuesta del orden de milisegundos: estimado, no medido; se mide en E0 con el prototipo"
+  }
+ ],
+ "debilidades": [
+  "La capa de creencias queda partida en dos motores. La confianza institucional y la interpersonal son de M6 (así está escrita su especificación, y así lo dicen la sección 2.3 de la arquitectura y T09); la sección 2.7, la página de motores, M8 y el encargo de M7 las ponían aquí (pregunta 4). Partida, la capa exige que un mismo evento (la pandemia, un estallido) mueva la confianza en M6 y el apoyo a la democracia en M7 sin sumarse dos veces.",
+  "Las creencias de M7 no tienen lector. Ni M5 ni M6 ni M8 leen hoy el apoyo a la democracia, la percepción de corrupción, la polarización ni el rechazo a los migrantes, y nadie lee la curva de disposición: su reacción a la tecnología, a los terceros y a las ideas, que es lo que pidió Edwin, se reporta pero no mueve a otro motor (pregunta 3).",
+  "Siete entradas no tienen productor. Victimización, violencia contra la prensa, llegada y cohorte del desplazamiento (M4), cobertura de programas (M3), memoria de revelaciones (M6), alternancia (M5), choque regional en desviaciones estándar y pandemia (M1): hasta que sus dueños las publiquen, M7 corre forzado en esos términos.",
+  "No hay encuestas de opinión antes de 1996, y $G$ y $A^{\\text{mig}}$ empiezan en 2017 y 2018. Toda creencia de 1970-1995 es supuesta, y esas dos no tienen calibración ni prueba de estructura: solo validan signos. Alternativa, solo para religión: la reconstrucción retrospectiva con la religión de crianza de Pew 2014.",
+  "La dinámica lenta no se identifica con 1996-2012. Sin quiebres antes del corte, $\\lambda$ queda casi plano en la verosimilitud (intervalos de 0,80 de ancho en la simulación de la verificación), y el nivel, los desvíos, los efectos de casa y la varianza de la cuña compiten entre sí: se fijan con previos declarados y se cuentan como parámetros efectivos.",
+  "Los instrumentos no empalman. Católicos de 78,6 % en la ECP frente a 57 % en la ENDR en 2019; cambio de modo de LAPOP en 2020-2021 (en M6 pasa lo mismo con la confianza interpersonal: 14,8 % frente a 4,5 %). El modelo de observación los separa con efectos de casa, pero con pocas olas por instrumento esos efectos se confunden con el cambio real.",
+  "Los departamentos tienen pocas entrevistas (de 12 a 300 por ronda) y LAPOP no tiene Chocó ni La Guajira en 2008-2014: los desvíos departamentales son contracciones hacia la región, y un mapa de creencias por departamento no se publica sin su intervalo.",
+  "El techo de la tecnología no se identifica antes del punto de inflexión (con el internet hasta 2012 caben techos de 54 a 129), y en 2024 el celular y el internet ya pasan el techo del ajuste: en escenarios la adopción se congela hasta que el techo móvil la supere, y el techo es parámetro de escenario.",
+  "Las ideas no tienen p ni q colombianos, los genéricos (0,03 y 0,38) son de segunda mano y de otro dominio, y ningún escalón de techo tiene un efecto medido; la evidencia que hay va en contra (aborto tras la C-355). Con una sola serie nacional, $p$, $q$ y la brecha de cohorte no se separan. La desigualdad tampoco ayuda: Van den Bulte y Stremersch dan +12,6 en la elasticidad de q/p al Gini sin estándares en competencia y de −2,7 a −3,5 con ellos, así que ni el signo es robusto y no entra. Alternativa: la de la arquitectura, series exógenas con escalones, y la difusión solo como explorador.",
+  "Los umbrales vienen de España, de laboratorio y de Rusia. Con la distribución medida el modelo no reproduce la elasticidad de 1,9 de Enikolopov y otros (da 0,27 con $\\pi_0 = 0{,}005$, $\\pi_{1/2} = 0{,}1$, empuje de 0,002, $A = 0{,}4$ y $h = 0{,}3$, supuestos), el tamaño de los picos de umbral no está publicado y el agrupamiento no tiene cifra. Por eso el tamaño de la movilización lo pone M5 en forma reducida y los umbrales solo dicen si hay cascada. Alternativa: el logit de forma reducida de CHOQUES-MOTOR 3.3.",
+  "Casi todos los choques sobre las creencias de M7 son intervalos. El único con cifra (Guriev y otros, 116 países) mueve sobre todo la confianza, que es de M6; aquí solo toca la percepción de corrupción, que en Colombia pasó de 79 % en 2017 a 52 % en 2023 (con 73 % en 2021) mientras la cobertura subía. No hay cobertura municipal de 3G antes de 2015. Alternativa: construir el panel de cobertura de 2008-2014 o usar los rayos como instrumento, como propone CHOQUES-MOTOR.",
+  "Las cuñas mandan. El quiebre del apoyo a la democracia (2016) y los de la confianza (2013 y 2019-2021, en M6) no tienen causa medida; la prueba de estructura casi seguro bajará la calidad de las diferencias en creencias.",
+  "Pew no cuadra consigo mismo y no da todas las salidas. La retención publicada (63 % y 65 %) no sale de su propia matriz (72 % y 55 %); las tasas anuales salen de suponer 25 años de exposición, y los destinos de las salidas de los protestantes y de los sin afiliación solo se acotan con los márgenes.",
+  "La secularización se aceleró. La tasa católico → ninguna u otra derivada pasa de 0,15 % al año con Pew 2014 a 0,78 % con Pew 2024: una tasa constante anclada en 2014 subestimará 2013-2024. Si pasa, se reporta como falla y no se reajusta.",
+  "El largo plazo religioso lo fija la crianza, que no tiene ecuación. Con la matriz de 2024 y la crianza constante, la fracción católica de largo plazo va de 0,41 a 0,58 según la crianza que se suponga (cálculo propio, ilustrativo): sin transmisión entre generaciones, la proyección más allá de unos 15 años es exploración.",
+  "Las agendas se pueden leer como toma de partido. Todas se tratan igual, cada una con su contraagenda, las mismas ecuaciones y sin nombres de partidos ni personas; aun así, la lista de agendas es una decisión de valor (pregunta 2).",
+  "La dinámica de opinión tiene poca validación (Flache y otros 2017): queda como experimento sin cifras.",
+  "Las pruebas grandes son de un solo caso. El plebiscito y la consulta son un evento nacional cada uno; la geografía (33 departamentos) da algo de potencia, pero un acierto puede ser suerte."
+ ],
+ "preguntas_para_edwin": [
+  {
+   "pregunta": "¿Pido ya, a su nombre, los microdatos del CINEP y los de la Encuesta Nacional de Diversidad Religiosa de 2019?",
+   "ejemplo": "Con los tableros públicos hay 9 puntos quinquenales por convocante (las luchas LGBTI pasan de 0 a 4 al año entre 1995 y 2015): no se puede estimar la persistencia de cada movimiento ni el contagio entre municipios, ni darle a ninguna idea p y q propios. Con los microdatos (unas 23.000 luchas de 1975-2015 con fecha y municipio) sí. La ENDR (11.034 casos en 5 regiones, Bogotá y San Andrés; sus microdatos no están publicados) daría la religión por región sin depender de muestras de 20 a 100 casos.",
+   "opciones": "(a) Pedirlos ya: correo a sig@cinep.org.co y solicitud a la Universidad Nacional; la respuesta puede tardar semanas. (b) Seguir con lo público: la difusión de ideas queda como exploración (peldaño 5).",
+   "recomendacion": "(a). No cuesta plata, y sin esos datos la parte de ideas no sube del peldaño 5."
+  },
+  {
+   "pregunta": "¿Qué agendas quiere que siga el modelo?",
+   "ejemplo": "Hoy solo dos agendas tienen más de un punto de serie colombiana: la aceptación de la homosexualidad (37,4 %, 54,4 % y 54,5 % en 1998, 2005 y 2012) y el aborto (27,7 % y 26,2 % lo justifican al menos algo en 1998 y 2012). Paz, ambiente, anticorrupción, derechos de las mujeres y derecho a protestar tienen un punto o un resultado electoral. Si la lista sale de los datos, el modelo hablará de lo que se midió y no de lo que importa, el mismo problema de la decisión D10.",
+   "opciones": "(a) Usted lista de 5 a 8 agendas, cada una con su contraagenda, y la ola 2c busca sus series. (b) La lista sale de los datos disponibles.",
+   "recomendacion": "(a), con la regla de que cada agenda lleva su contraagenda y las mismas ecuaciones."
+  },
+  {
+   "pregunta": "¿Las creencias de M7 deben mover a otros motores, o basta con reportarlas?",
+   "ejemplo": "Hoy M5 no lee la curva de disposición $W$ ni el apoyo a la democracia, y su agravio son siete motivos económicos; M6 usa la tolerancia observada y no la de M7. Así, que la percepción de corrupción suba con el internet o que el apoyo a la democracia caiga con una ruptura de élites se ve en el tablero, pero no cambia la protesta, los votos ni el cumplimiento.",
+   "opciones": "(a) M5 toma $W$ y la cascada, y la percepción de corrupción como octavo motivo de su agravio (con su coeficiente como intervalo «sin evidencia»); M6 lee la tolerancia $J$ de M7 en escenarios. (b) Las creencias quedan como salida de reporte (Q6 y Q7) y $W$ como exploración sin lector.",
+   "recomendacion": "(a) para la tolerancia, que ya es una sola serie con la de M6, y (b) para $W$ y la percepción de corrupción hasta que V7 concluya: hoy sus tamaños son de peldaño 5 y moverían la protesta sin evidencia."
+  },
+  {
+   "pregunta": "¿Quién es dueño de la confianza institucional y la interpersonal: M6 o M7?",
+   "ejemplo": "M6 ya tiene la confianza como estado (M6.11 a M6.16) porque decide con ella si la gente cumple, y T09 la pone ahí; pero la sección 2.7 de la arquitectura, la página de motores y M8, que la lee «de M7», la ponen en M7. Con dos dueños, un mismo choque (la pandemia) se contaría dos veces.",
+   "opciones": "(a) M6 es dueño; M8 y la página la leen de M6. (b) M7 es dueño; M6.11 a M6.16 se mudan a M7 sin cambios y M6 solo los lee.",
+   "recomendacion": "(a): menos cambios, y la confianza queda junto a la decisión que la usa."
+  },
+  {
+   "pregunta": "¿Los términos sin efecto medido de su clase quedan sin cifra o entran con un intervalo acotado por los datos?",
+   "ejemplo": "La regla 5 de la arquitectura dice que un efecto sin estudio no es cero sino un intervalo ancho; CHOQUES-MOTOR 5.1 deja sin cifra los canales cuya clase no tiene ningún efecto medido. Aquí ya entran con intervalo los que tienen una serie propia que no calibra ni valida nada (plataformas ±0,11 y noticias en la pandemia ±0,07). Quedan sin cifra 11 términos (cooperación, eventos y redes en las ideas, escalones de techo, agravio en los umbrales, organizaciones tras desastres, medios ante desastres y ciclo, presencia de migrantes, encuadre de prensa, sanción desigual y polarización de élites) porque su serie calibra o valida, o no hay serie.",
+   "opciones": "(a) Mantener la excepción: esos términos son exploración. (b) Darles el mayor cambio observado de su variable aunque esa serie deje de validar (por ejemplo, ±0,10 en el rechazo a los migrantes, que entonces no prueba G2 ni G3).",
+   "recomendacion": "(a): con (b) se pierden las pocas pruebas que hay, y los intervalos saldrían de los mismos datos que deberían juzgarlos."
+  }
+ ],
+ "verificacion": [
+  {
+   "hallazgo": "El techo móvil de M7.6 no puede superar el fijo; falta $a_k$; con $A > m$ la adopción baja",
+   "lente": "matemática",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: techo con tope explícito y $\\alpha_k = \\text{logit}(\\bar m/m^{\\text{tope}})$ (con $b = 0$ da $\\bar m$ exacto); $(m - A)^+$ y tope de 1 en la imitación (M7.5 y M7.6)."
+  },
+  {
+   "hallazgo": "La cascada M7.22 no depende del empuje",
+   "lente": "matemática",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: el empuje entra dentro de la curva y la cascada parte de 0; se reporta el número de puntos fijos. La elasticidad (0,27) y la participación (0,17 % a 1,15 %) se recalcularon y no cambian: el guion original ya ponía el empuje en la curva, la ecuación escrita no."
+  },
+  {
+   "hallazgo": "Los choques de afiliación suman cada año un efecto medido por episodio; exposición sin estandarizar; dos formas; ln 0",
+   "lente": "matemática",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: capa de nivel fuera del estado, entrada lineal en $L$ = 9 años, exposición en desviaciones estándar, una ecuación con términos en logaritmo y en puntos (cada uno en la unidad de su fuente) y forma exponencial sin ln 0 (M7.10, T4, R4, G4, E1)."
+  },
+  {
+   "hallazgo": "La difusión de ideas M7.16-M7.18 no tiene cotas y diverge con p negativo",
+   "lente": "matemática",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: tasa recortada en 0, paso exponencial exacto con 12 subpasos, techos en [0, 1] con $M + M^O \\le 1$ y bajada explícita si el techo cae (cálculo propio: con p = −0,5 el apoyo ya no diverge)."
+  },
+  {
+   "hallazgo": "Ninguna creencia está acotada a [0, 1]",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: recorte del componente lento y de la creencia con choques, tope conjunto $\\Delta^{\\max}$ y exposición acotada al soporte (M7.12 y M7.14). Se prefirió el recorte al logit para no cambiar el filtro."
+  },
+  {
+   "hallazgo": "λ no se identifica con 1996-2012; λ_D viene de datos posteriores al corte; los parámetros del nivel son libres de hecho",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: $\\lambda_D$ sin central en modo histórico (0 a 0,9); 0,34 solo en escenarios después de V7, con rango recalculado (0,21 a 0,46); $\\lambda = 0$ como modo base de las demás; filas para $\\bar x$, $o$ y $\\sigma_\\epsilon$ con previo; «sin libres» pasa a «parámetros efectivos»."
+  },
+  {
+   "hallazgo": "V7 casi no tiene potencia",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: criterio fijado con su potencia y prueba conjunta por departamento y ola; con potencia menor que 0,8 no concluye y las creencias no suben de peldaño."
+  },
+  {
+   "hallazgo": "La matriz Q está incompleta y N es absorbente",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: tres religiones (otra se suma a ninguna) con las seis tasas, dos con dato y cuatro acotadas con los márgenes de Pew 2024 (cálculo propio); sin estado absorbente mientras las tasas sean positivas; el largo plazo depende de la crianza y se declara como límite."
+  },
+  {
+   "hallazgo": "La crianza de 0,79 es de todos los adultos, no de la cohorte que entra",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: rango de 0,50 a 0,79 sin central y composición desde 2026 como exploración."
+  },
+  {
+   "hallazgo": "Los rangos de Bass son ajustes distintos, no incertidumbre",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: p, q y m como vectores conjuntos por ventana; el error fuera de muestra es una realización; el techo es parámetro de escenario."
+  },
+  {
+   "hallazgo": "La vecindad divide por el techo propio, llegada simultánea y techo nacional por debajo del ajuste",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: imitación con $A_j/m_j$, fecha de llegada por departamento ($\\tau_{k,d}$ de M1) y covariables centradas en la media nacional de la ventana (con $b = 0$ el techo es el del ajuste nacional)."
+  },
+  {
+   "hallazgo": "Doble conteo de difusión y relevo; recursión ambigua; brecha de 18-29 frente a 30 o más",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: techo propio por cohorte con brecha por año de nacimiento, mezcla de la cohorte más joven sin sobrescribirla (también en religión, M7.11) y nota de que p, q y la brecha no se separan con una serie nacional."
+  },
+  {
+   "hallazgo": "P = 4AO sin A + O ≤ 1; O sin ecuación; el ejemplo mezcla unidades",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: restricción $A + O \\le 1$ en fracciones de adultos, ecuación de $O$ en M7.18, ejemplo del plebiscito corregido (0,14 en fracción del censo electoral); V9 solo prueba la fecha."
+  },
+  {
+   "hallazgo": "M7.21: A = 0, z < 0, biestabilidad, lectura de h y contraste del 0,4 %",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: $W = 0$ si $A = 0$, $\\min\\lbrace 1, M/A\\rbrace$, $F = 0$ si $z < 0$, h sin central, frase de la biestabilidad corregida con una rejilla propia y el 0,4 % del 21N fuera de los contrastes."
+  },
+  {
+   "hallazgo": "La columna Neutro no reproduce la historia",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: neutro = forzado para lo que M7 exporta, serie suavizada guardada como dato, cuñas como residuo con los parámetros de cada corrida y «forzado» en la columna Neutro de p, q, ζ y λ."
+  },
+  {
+   "hallazgo": "V1 usa covariables posteriores al corte",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: V1 prueba en el tiempo solo el techo fijo; el móvil se prueba dejando departamentos fuera, con la cobertura instrumentada y el VIF; hasta entonces es exploración."
+  },
+  {
+   "hallazgo": "Faltan parámetros y definiciones de entradas",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: filas de $m^{\\text{tope}}$, $m^{\\min}$, $M_0$, $\\bar x$, $o$, $\\sigma_\\epsilon$, $\\bar U$, $\\Omega^{\\text{desp}}$, $\\kappa^{\\text{sale}}$, $\\omega^{V,c}$, $\\text{Org}^{\\text{rec}}_0$, $\\omega^{\\text{AOD}}$, $\\bar\\Delta^{\\text{edad}}$, $e_t$ y la tecnología nueva; entradas con unidad y motor; $\\alpha_k$ queda determinado y $N^{18+}$ sale de M7.1."
+  },
+  {
+   "hallazgo": "Los intervalos de E2, N1 y N2 se vuelven enormes y sin cota",
+   "lente": "matemática",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado en parte: $\\bar U$ = 13,2 % y desempleo acotado al soporte medido (8,6 % a 20,5 %), recorte a [0, 1] y tope conjunto. No se puso $\\min\\lbrace \\text{damn}/N; 0{,}1\\rbrace$: los 10 pp son la unidad del coeficiente («por +10 pp»), no el soporte medido (el RUD llega a 33,9 % en Chocó y 29,5 % en Magdalena); se acota al mayor valor de la muestra de LAPOP que fijó el ancho, por calcular porque no trae Chocó ni La Guajira. E2 sigue con el ancho de su casilla (regla única); la satisfacción con la democracia queda como contraste."
+  },
+  {
+   "hallazgo": "Divisiones por cero y logaritmos de cero",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: $m^{\\min}$, $\\Gamma \\ge 0$, $W = 0$ si $A = 0$, forma exponencial en M7.10 y varianza con el estado en M7.15."
+  },
+  {
+   "hallazgo": "La varianza de M7.15 usa el dato; gaussiano para fracciones y religión",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: varianza con el estado y logit multinomial para la religión."
+  },
+  {
+   "hallazgo": "Identidades de población: u > 1, N < 0, conservación, cohortes, mortalidad",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: stock urbano con llegadas y salidas, $N \\ge 0$, conservación nacional, supervivencia del acumulado, reparto de migrantes por edad y fracción de la cohorte en 12-17 años."
+  },
+  {
+   "hallazgo": "θ^Vic y C^med sin escala definida",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: $\\tilde z$ estandarizada en el año base y $\\theta^{\\text{Vic}}_D$ dividido por la diferencia de $\\tilde z$ entre zona y nación (por calcular); $C^{\\text{med}}$ con mínimo y máximo históricos y recorte."
+  },
+  {
+   "hallazgo": "θ^corr absoluto sobre otra media; cobertura de 2008-2014 por urbanización",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: $\\theta^{\\text{corr}}$ en la escala de $G$ (la versión de 2020 da +1,4 puntos con media de 77 %, cercana a la de $G$), rol supuesto; la cobertura de 2008-2014 ya no se reparte por urbanización."
+  },
+  {
+   "hallazgo": "Dos integradores para la misma forma de Bass",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: una convención, tiempo continuo con 12 subpasos en M7.5 y M7.16; $p_0$ y $q_0$ se leen como continuos (sin verificar en el original)."
+  },
+  {
+   "hallazgo": "I2 dice «mismo año» y la alternancia llega del año anterior",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: un año en escenarios, por el orden del paso."
+  },
+  {
+   "hallazgo": "Colisiones de notación",
+   "lente": "matemática",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: $A^{\\text{tec}}$, $\\alpha_k$, $b^{y}$, $b^{u}$, $b^{c}$, $d_D$, $P^{\\text{div}}$ y $0 < \\mu \\le 1/2$."
+  },
+  {
+   "hallazgo": "λ_D sale de LAPOP 2016→2018, patrón reservado que valida en V7",
+   "lente": "evidencia",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: $\\lambda_D$ histórico sin central; el par 2016→2018 queda para V7 y solo después fija $\\lambda^{\\text{esc}}_D$."
+  },
+  {
+   "hallazgo": "G y A^mig no tienen datos antes de 2017 y 2018",
+   "lente": "evidencia",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: se declaran de validación y exploración, con λ sin central; sale «el agravio» de la prueba de estructura y la ECP de 2007-2011 de la calibración."
+  },
+  {
+   "hallazgo": "V1 entrena con covariables que no existen antes de 2015",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado (con el hallazgo matemático de V1): $b$ sin evidencia hasta correr el panel."
+  },
+  {
+   "hallazgo": "Estudios con dos roles",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: tabla «Estudios y roles» partida por fecha; Payne calibra hasta 2012; la ENDR y la ECP solo validan; el par 2018 → 2020 del Latinobarómetro sale de V7 porque fija el ancho de S1."
+  },
+  {
+   "hallazgo": "Δ^q_alt sin rango duplicado, mal citado y con peldaño subido",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: rango duplicado [0; 0,08] con la regla [0, 2 × central] del documento (el hallazgo también admitía 0 a 0,12); cita del informe de 2026, p. 13; decae con $\\lambda_D$."
+  },
+  {
+   "hallazgo": "Tres métodos para el ancho de las creencias y unidades mezcladas",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: una regla escrita (IC de la misma creencia si se midió; si no, `intervalo` de la casilla), 1 punto = 0,01 de fracción declarado y signo negativo anotado en S1. S1 conserva ±13,1 porque es el IC de la misma creencia."
+  },
+  {
+   "hallazgo": "Las tasas de Pew son supuestos, no anclas; rango sin muestreo; categorías distintas",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: rol supuesto y peldaño 4, rango con muestreo y exposición, «ninguna u otra» en 2014 y 2024, campo de Pew 2014 posterior al corte declarado."
+  },
+  {
+   "hallazgo": "h con peldaño 3 y cifra de segunda mano",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: h sin central, peldaño 5, Centola solo como forma y con la nota del MIT marcada."
+  },
+  {
+   "hallazgo": "p0 y q0 con peldaño 3",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: peldaño 5, rol supuesto genérico, rango [0, 2 × central] y subpasos."
+  },
+  {
+   "hallazgo": "δ^coh aplicada a todas las agendas",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: solo protesta y derechos de las mujeres (peldaño 3, supuesto); las demás, 0 a 0,13 sin evidencia."
+  },
+  {
+   "hallazgo": "Extremos de Bass de ventanas mezcladas; falta el vector de 2012",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: nueve vectores etiquetados, con el de 2012 completo; el 13,2 es del ajuste hasta 2008."
+  },
+  {
+   "hallazgo": "G1 y G5 contados como cifra; RUV no citado; anclaje como validación",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: «dato disponible, parámetro por construir», ids del RUV, subregistro (9 %), anclaje fuera de «Valida con», reparto verificado solo en 2024 y cuenta corregida."
+  },
+  {
+   "hallazgo": "Unidad y escala de β en E1, G4, R4, N1, N2 y S1",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado (con el hallazgo matemático de la afiliación): efecto por episodio repartido en 9 años, exposición estandarizada y conversión de puntos a fracción."
+  },
+  {
+   "hallazgo": "Filas «sin evidencia» sin intervalo y anchos de clase incoherentes",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado en parte: cada fila lleva intervalo o «(sin cifra)», y la regla del ancho de clase queda escrita (central sin duplicar, como CHOQUES-MOTOR 5.2). No se ensanchó $\\theta^{\\text{rev}}_G$ con el IC de LAPOP: ese IC es de otro ítem, no de $G$; se dejó el `intervalo` de la casilla y se anotó que el ítem cercano cae dentro."
+  },
+  {
+   "hallazgo": "V8 con cifras de otros quinquenios y el mismo tablero en dos roles",
+   "lente": "evidencia",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: periodos corregidos, prueba de signo y orden, subregistro de 2016-2019 marcado y tableros separados por fecha."
+  },
+  {
+   "hallazgo": "Ids y citas del catálogo",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: `dane-ecp-microdatos`, `f13-attanasio-ifs-2005-familias-en-accion`, ids del RUV, sin `un-wpp-2024` en la urbanización, $\\xi$ citado al informe de LAPOP 2023 vía T09 y 0,876 con su procedencia. No se cambió 0,785 de 2024: está en `datos/wdi_wgi.json` (WDI, 78,52 %); ni la población de 1970: `f16-wdi-colombia-estructura-1960-1995` está unido a `wdi-colombia-api` en el catálogo."
+  },
+  {
+   "hallazgo": "θ^corr de un borrador y con rol de ancla",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: las dos versiones citadas, equivalente de la expansión media, rol supuesto y la advertencia de T09."
+  },
+  {
+   "hallazgo": "m^crit y la elasticidad al Gini sin ecuación",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: salen de la tabla; quedan como nota, con el signo negativo de Van den Bulte y Stremersch con estándares en competencia."
+  },
+  {
+   "hallazgo": "Ceros de t0, coberturas de G, ECP 2007-2011, ENDR, municipios, unidad de Org y P^eli",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado en la tabla de estado y en la pregunta 1."
+  },
+  {
+   "hallazgo": "La crianza de entrada es la de todos los adultos",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado (con el hallazgo matemático de la crianza)."
+  },
+  {
+   "hallazgo": "Fuentes secundarias sin marca",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: V6 (Wikipedia), FLIP (IJNet), sismo (prensa), confianza en noticias de LAPOP (sin releer), 0,34 de 2024 derivado de la página de 2025 y CNMH 152 frente a 143."
+  },
+  {
+   "hallazgo": "Cálculos propios con supuestos no dichos; Morris con pares que no son incertidumbre",
+   "lente": "evidencia",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: cada cálculo propio dice sus supuestos y el guion (`calc_m7.py`) queda en la carpeta de trabajo; el cribado de Morris excluye los pares y cuenta un factor por vector de Bass."
+  },
+  {
+   "hallazgo": "Con la tabla, el Bass hace bajar la adopción en escenarios",
+   "lente": "choques y acople",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: $(m - A)^+$, vectores conjuntos y neutro forzado. Los $b$ quedan con signo no negativo pero sin ancho, porque su clase no tiene efecto medido (pregunta 5)."
+  },
+  {
+   "hallazgo": "La curva W no tiene lector y los dos «agravios» no son el mismo",
+   "lente": "choques y acople",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado: $W$, M7.21 y M7.22 quedan como exploración sin lector, $G$ pasa a llamarse percepción de corrupción, V6 no cuenta para M7 y se quitó «el agravio llega a M5 dentro de W»; la pregunta 3 decide si M5 los toma."
+  },
+  {
+   "hallazgo": "Siete entradas sin productor",
+   "lente": "choques y acople",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado en M7: columna «Contrato» en las entradas y regla de serie exógena de escenario mientras falten. Los otros motores no se tocaron (fuera del encargo)."
+  },
+  {
+   "hallazgo": "Variables con dos dueños",
+   "lente": "choques y acople",
+   "gravedad": "alta",
+   "que_se_hizo": "Aplicado en M7: cobertura (dueño M1; M7 convierte), migrantes (M1 stock y enclave; M7 reparto), población (dueño M7), alternancia (M5), $J$ como una sola serie con la de M6 y la confianza a la pregunta 4."
+  },
+  {
+   "hallazgo": "Las creencias no tienen lector declarado",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: cada salida dice su lector o «salida de reporte, sin lector»; pregunta 3."
+  },
+  {
+   "hallazgo": "Las sumas de M7.1 a M7.3 usan el mismo año",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: $t' \\le t - 1$ y G5 con un año de rezago."
+  },
+  {
+   "hallazgo": "E1 aplica cada año un efecto por episodio",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado (con el hallazgo matemático de la afiliación); $\\tilde S^{\\text{eco}}$ se pide a M1."
+  },
+  {
+   "hallazgo": "Doce términos «sin cifra» sin intervalo",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado en parte: T4 con el ancho de su clase; R3 y S4 con el mayor cambio de su propia serie, que no tiene otro rol. Los demás quedan en exploración como excepción escrita a la regla 5 (pregunta 5): los anchos propuestos para G2, G3 (±0,10) y $\\gamma$ (±0,17) saldrían de series que validan o calibran (regla 6)."
+  },
+  {
+   "hallazgo": "Falta la tabla de creencias × familias; J y P^ciu sin términos",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: tabla de 5 × 7 con 20 casillas con el intervalo de su clase, 7 en exploración y 1 que lleva M6, con tope conjunto por creencia."
+  },
+  {
+   "hallazgo": "G sin calibración y validada con la serie que fija su nivel; T2 en nivel; R1 con otro ítem",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado en parte: $G$ sin calibración (la ECP de 2017-2023 solo valida el signo), T2 declarado como término de nivel equivalente a la Δ de la matriz y R1 contrastado con el ítem de LAPOP como otro ítem. No se redefinió $G$ con el ítem de LAPOP: el repositorio solo lo tiene en 2016 y 2018 (matriz `terceros.opinion`), no desde 2004."
+  },
+  {
+   "hallazgo": "Roles de eventos que no coinciden con la matriz",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: T1 partido por fecha, G5 sin el anclaje y con su clase aclarada, N1 y N2 como prospectiva V10 con criterio."
+  },
+  {
+   "hallazgo": "Unidades y resolución de las salidas",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: normalización a 0-1 para M8, $\\mathrm{rev}^{\\text{dom}}$ = hallazgos × $C^{\\text{med}}$, agregación por subregión y población municipal como reparto fijo; las autonomías étnicas siguen sin dueño."
+  },
+  {
+   "hallazgo": "Aristas que faltan en el diagrama",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "No aplicado en la página (fuera de este encargo, que es M7.md y M7.json): M7 lista las aristas que faltan y las etiquetas que sobran."
+  },
+  {
+   "hallazgo": "La tecnología nueva no tiene fila; s^red constante",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: filas de tecnología nueva (p de 0,001 a 0,007, q de 0,25 a 0,46, techo de escenario) y $s^{\\text{red}}$ como trayectoria de escenario."
+  },
+  {
+   "hallazgo": "Sin recorte ni criterio de rechazo por término",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado: recorte, tope conjunto, $\\bar U$ definido y una «Prueba» en cada término. E2 no pasa a primeras diferencias: el ancho de la casilla es en niveles (las diferencias quedan como nota)."
+  },
+  {
+   "hallazgo": "Sin proyección de población ni muertes de choques",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado en parte: se agregan las muertes de un contrafactual y el reparto de migrantes por edad y área. La proyección sí existe: la del DANE llega a 2042 (`h4-dane-proyecciones-poblacion-municipal-area-sexo-edad`) y sirve de $N^{\\text{obs}}$ en los escenarios."
+  },
+  {
+   "hallazgo": "Símbolos sin definir",
+   "lente": "choques y acople",
+   "gravedad": "media",
+   "que_se_hizo": "Aplicado (con el hallazgo matemático de parámetros faltantes); I3 y R2 listan solo los parámetros de su ecuación."
+  },
+  {
+   "hallazgo": "κ^urb y τ_FA",
+   "lente": "choques y acople",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: $\\kappa^{\\text{urb}}$ de 0 a 1 sin evidencia; $\\tau_{\\text{FA}}$ en fracción, por área."
+  },
+  {
+   "hallazgo": "«Log puntos» con dos escalas",
+   "lente": "choques y acople",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: «unidades de ln (0,061 ≈ 6,1 %)»."
+  },
+  {
+   "hallazgo": "Solidez con otro vocabulario que la matriz",
+   "lente": "choques y acople",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: alta, media o baja de la matriz y «sin evidencia» como marca aparte; I1 e I5 dicen que lo que usa M7 es exploración."
+  },
+  {
+   "hallazgo": "Rezagos de S2, N2, I2 y E2",
+   "lente": "choques y acople",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: S2 contemporáneo (la medición abarca dos años, no es un rezago), N2 con ventana de 0 a 6 años, I2 de un año y E2 documentado."
+  },
+  {
+   "hallazgo": "R1 no dice quién lleva la descertificación",
+   "lente": "choques y acople",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: nota de que la llevan M6 como evento."
+  },
+  {
+   "hallazgo": "El JSON no trae momento, neutro, rango ni ids",
+   "lente": "choques y acople",
+   "gravedad": "baja",
+   "que_se_hizo": "Aplicado: `id` y `prueba` en cada choque; `cuando`, `rango`, `neutro` y `peldano` en las salidas; `contrato` en las entradas."
+  }
+ ],
+ "integracion": {
+  "fecha": "2026-12-05",
+  "quien": "integración de los motores (contrato, roles y conteo)",
+  "cambios": [
+   "Contrato de entradas al día: lo que ya publican M1, M4, M5 y M6; la sanción desigual llega de M6.",
+   "La curva de disposición se entrega como función del empuje: M7 ya no lee el empuje de M5 en el mismo año (era el único lazo dentro del año).",
+   "Lectores que faltaban: M3, M6 y M8 leen la población; M8, los migrantes; M5, la capacidad de los medios."
+  ],
+  "detalle": "docs/ECUACIONES-MOTORES.md y datos/ecuaciones_motores.json"
+ }
+}

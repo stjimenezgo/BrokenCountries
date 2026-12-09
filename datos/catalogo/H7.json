@@ -1,0 +1,922 @@
+[
+  {
+    "id": "h7-bcrp-embig-colombia-diario-pd04715xd",
+    "nombre": "EMBIG Colombia, diferencial de rendimiento diario (BCRP, serie PD04715XD), 1998-2026",
+    "tipo": "serie",
+    "productor": "Banco Central de Reserva del Perú (BCRPData), Departamento de Economía Mundial; datos de Reuters y JPMorgan",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04715XD/html",
+    "url_datos": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04715XD/json/1998-1-2/2026-9-3",
+    "acceso": "abierto",
+    "licencia": "Condiciones de uso del BCRP: se puede reproducir total o parcialmente sin autorización citando la fuente; la responsabilidad por datos de origen externo recae en el proveedor original (JPMorgan, Reuters). No republicar la serie diaria completa en el sitio público sin revisar el derecho del proveedor: publicar agregados y coeficientes derivados.",
+    "formato": "api (JSON; el servidor lo marca como text/html)",
+    "cobertura": {
+      "desde": 1998,
+      "hasta": 2026,
+      "huecos": "Primer dato 2-ene-1998 (296 pb); último 3-sep-2026 (198 pb), aunque la serie mensual PN01133XM llega a todo septiembre de 2026. Antes de 1998 el BCRP no trae datos (la respuesta devuelve «n.d.»). 7.480 días con dato de 7.827 filas pedidas desde 1997; sin tramos de 10 o más días hábiles seguidos sin dato después del primero."
+    },
+    "unidad": "nacional-diario",
+    "variables": [
+      "spread EMBIG de Colombia sobre bonos del Tesoro de EE. UU., en puntos básicos (pb), cierre diario"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Nivel mediano del EMBIG Colombia 1998-2026",
+        "valor": 267,
+        "unidad": "pb",
+        "contexto": "Percentiles diarios: p10 160, p90 595, p99 885; máximo 1.076 (24-sep-2002), mínimo 95 (18-jun-2007). El tope de spread del motor (maxSpread = 0,40, o sea 4.000 pb) es 3,7 veces el máximo observado.",
+        "donde": "PD04715XD, cálculo propio sobre 7.480 días"
+      },
+      {
+        "nombre": "Media por régimen de calificación: las tres agencias con grado de inversión, ene-1998 a ago-1999",
+        "valor": 528,
+        "unidad": "pb",
+        "contexto": "Mediana 524; p10 290; p90 766; n = 418 días. Régimen previo a la pérdida del grado de Moody's (11-ago-1999); coincide con la crisis asiática y rusa.",
+        "donde": "PD04715XD con fechas de IRC (F02: f02-irc-calificacion-credito-historica-1993-2026)"
+      },
+      {
+        "nombre": "Media sin grado de inversión en ninguna agencia, 17-mar-2000 a 15-mar-2011",
+        "valor": 392,
+        "unidad": "pb",
+        "contexto": "Mediana 359; p10 165; p90 686; n = 2.868. Solo 2000-2007: media 443; 2010-ene a 2011-mar: media 182.",
+        "donde": "PD04715XD, cálculo propio"
+      },
+      {
+        "nombre": "Media con las tres agencias en grado de inversión, 22-jun-2011 a 18-may-2021",
+        "valor": 202,
+        "unidad": "pb",
+        "contexto": "Mediana 190; p10 143; p90 280; n = 2.585.",
+        "donde": "PD04715XD, cálculo propio"
+      },
+      {
+        "nombre": "Media desde que S&P pierde el grado (19-may-2021) hasta 3-sep-2026; solo Moody's lo mantiene",
+        "valor": 323,
+        "unidad": "pb",
+        "contexto": "Mediana 319; p10 248; p90 403; n = 1.382. Confunde la pérdida del grado con el paro nacional de 2021, la retirada de la reforma tributaria y el ciclo electoral de 2022.",
+        "donde": "PD04715XD, cálculo propio"
+      },
+      {
+        "nombre": "Anclas de nivel para M9: cierre del último día del año",
+        "valor": "172 (31-dic-2010); 196 (31-dic-2014); 198 (3-sep-2026)",
+        "unidad": "pb",
+        "contexto": "Medias diarias del año: 189 (2010), 167 (2014), 232 (1-ene a 3-sep-2026). El motor arranca con 220 pb (0,022) y calificación BB+.",
+        "donde": "PD04715XD, cálculo propio"
+      },
+      {
+        "nombre": "Cambio del spread alrededor de rebajas de calificación frente a América Latina, a 1 día hábil",
+        "valor": "+9,9 pb en promedio (9 rebajas; signo esperado en 7 de 9)",
+        "unidad": "pb",
+        "contexto": "Diferencia entre el cambio de Colombia y el de EMBIG América Latina (PD04708XD) entre el día anterior y el siguiente. A 5 y 20 días la diferencia media es +6 y +17 pb pero el signo esperado solo aparece en 4 de 9: la calificación se anticipa y el efecto directo es pequeño.",
+        "donde": "PD04715XD y PD04708XD, cálculo propio (estudio de eventos exploratorio)"
+      },
+      {
+        "nombre": "Cambio del spread alrededor de alzas de calificación frente a América Latina, a 1 día hábil",
+        "valor": "-5,3 pb en promedio (7 alzas; signo esperado en 7 de 7)",
+        "unidad": "pb",
+        "contexto": "A 5 y 20 días: -2,4 y -4,7 pb, con el signo esperado en 3 y 4 de 7.",
+        "donde": "PD04715XD y PD04708XD, cálculo propio"
+      },
+      {
+        "nombre": "Sensibilidad del cambio diario del spread al cambio diario del rendimiento del Tesoro a 10 años",
+        "valor": -61.7,
+        "unidad": "pb por punto porcentual",
+        "contexto": "Error estándar Newey-West 3,3; R2 0,117; n = 7.319 (1998-2026). Subperiodos: -83,6 (1998-2005), -66,6 (2006-2019), -25,3 (2020-2026). El signo es el contrario al coeficiente +10 de rf en el z del motor. En cambios trimestrales con el VIX como control cae a -28,7 (error 17,8) y el VIX suma +8,0 pb por punto (R2 0,44).",
+        "donde": "PD04715XD y PD04719XD; VIXCLS de FRED; cálculo propio, no causal"
+      },
+      {
+        "nombre": "Persistencia: AR(1) diario del logaritmo del spread",
+        "valor": 0.9983,
+        "unidad": "coeficiente",
+        "contexto": "Vida media de unos 416 días hábiles. Desviación estándar del cambio diario: 15,4 pb (1998-2005), 7,9 (2006-2019), 8,0 (2020-2026).",
+        "donde": "PD04715XD, cálculo propio"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es el EMBI que F02 y CHOQUES-MOTOR daban por «por localizar»: no está en SUAMECA (se revisó el catálogo completo) sino en el BCRP de Perú. Coincide con la serie mensual PN01133XM en los 242 meses comunes (diferencia media absoluta 0,19 pb). Diferencial sobre bonos del Tesoro de EE. UU. del índice EMBI Global de JPMorgan (la ficha del BCRP no trae descripción ni metodología; la fuente declarada es «Reuters, JPMorgan»). La composición del índice cambia con las emisiones de Colombia y no se documenta aquí. La serie está desactualizada: metadatos con fecha de actualización 6-oct-2026 y último dato 3-sep-2026. Trampas: el JSON llega con tipo de contenido text/html; las fechas vienen como «02.Ene.98» y septiembre aparece como «Set» en la serie diaria y «Sep» en la mensual; «n.d.» marca los días sin dato. La serie PD04707XD de la misma familia («Spread - EMBIG en puntos básicos», sin país en el nombre) está marcada como descontinuada (1998-2016) y no se usó.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl GET 200 de la API y de la página (1,7 MB); muestra completa descargada y analizada (7.827 filas, 7.480 con dato); metadatos del BCRP leídos (fuente «Reuters, JPMorgan», inicio 1998-01-02, fin 2026-09-03); coincidencia con la serie mensual comprobada mes a mes.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Central de Reserva del Perú. BCRPData: «Spread - EMBIG Colombia (pbs)», serie PD04715XD, diaria. Fuente primaria: Reuters, JPMorgan. https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04715XD/html (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-bcrp-embig-colombia-mensual-pn01133xm",
+    "nombre": "EMBIG Colombia, diferencial de rendimiento mensual (BCRP, serie PN01133XM), ago-2006 a sep-2026",
+    "tipo": "serie",
+    "productor": "Banco Central de Reserva del Perú (BCRPData); fuente declarada: Reuters",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/mensuales/resultados/PN01133XM/html",
+    "url_datos": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01133XM/json/2006-1/2026-12",
+    "acceso": "abierto",
+    "licencia": "Condiciones de uso del BCRP: reproducción libre citando la fuente; el dato de origen externo es responsabilidad del proveedor.",
+    "formato": "api (JSON, CSV)",
+    "cobertura": {
+      "desde": 2006,
+      "hasta": 2026,
+      "huecos": "242 meses, ago-2006 a sep-2026, sin huecos. El primer mes (196 pb) es un solo dato; los metadatos del BCRP dicen «Ene-2007 a Dic-2025» y están desactualizados frente a lo que devuelve la API."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "spread EMBIG de Colombia, promedio del mes, en pb"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Extremos de la serie mensual",
+        "valor": "máximo 549,6 (nov-2008); mínimo 108,4 (jun-2007)",
+        "unidad": "pb",
+        "contexto": "Otros puntos: 345 (mar-2020), 389 (abr-2020), 471 (oct-2022), 273 (dic-2025), 189 (ago-2026), 207 (sep-2026).",
+        "donde": "PN01133XM"
+      },
+      {
+        "nombre": "AR(1) mensual del logaritmo del spread",
+        "valor": 0.945,
+        "unidad": "coeficiente",
+        "contexto": "Error Newey-West 0,021; desviación del residuo 0,112; n = 241; 2006-2026.",
+        "donde": "PN01133XM, cálculo propio"
+      },
+      {
+        "nombre": "Anclas mensuales de M9",
+        "valor": "161 (dic-2010); 200 (dic-2014); 207 (sep-2026)",
+        "unidad": "pb",
+        "contexto": "Promedios del mes, no cierres.",
+        "donde": "PN01133XM"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Duplica la serie diaria desde 2006, pero llega hasta fin de septiembre de 2026 mientras la diaria termina el 3 de septiembre. Es la que citaba el encargo (verificada el 5-dic). Las series vecinas PN01129XM a PN01138XM traen Perú, Argentina, Brasil, Chile (desde ene-2017), Colombia, Ecuador, México, Venezuela, el agregado latinoamericano y el de economías emergentes (desde ene-2017); PN01139XM y PN01140XM devuelven 35 bytes y no son datos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl GET 200 de la API (12 KB) y de la página de resultados; 242 datos leídos; las 10 series vecinas descargadas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Central de Reserva del Perú. BCRPData: «Diferencial de Rendimientos del Índice de Bonos de Mercados Emergentes (EMBIG) - Colombia», serie PN01133XM, mensual. Fuente: Reuters. https://estadisticas.bcrp.gob.pe/estadisticas/series/mensuales/resultados/PN01133XM/html (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-bcrp-embig-pares-latam-emergentes-diario",
+    "nombre": "EMBIG de países pares y agregados (BCRP, diario): América Latina, Perú, Argentina, Brasil, Ecuador, México, Venezuela, Chile y emergentes",
+    "tipo": "serie",
+    "productor": "Banco Central de Reserva del Perú (BCRPData); Reuters y JPMorgan",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/index",
+    "url_datos": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04708XD-PD04711XD-PD04713XD/json/1998-1-2/2026-9-3",
+    "acceso": "abierto",
+    "licencia": "Condiciones de uso del BCRP: reproducción libre citando la fuente.",
+    "formato": "api (JSON)",
+    "cobertura": {
+      "desde": 1998,
+      "hasta": 2026,
+      "huecos": "Todas desde 2-ene-1998 (Chile y PD38581XD desde 28-may-1999) hasta 3-sep-2026; 7.480 días con dato cada una."
+    },
+    "unidad": "nacional-diario",
+    "variables": [
+      "PD04708XD América Latina",
+      "PD04709XD Perú",
+      "PD04710XD Argentina",
+      "PD04711XD Brasil",
+      "PD04712XD Ecuador",
+      "PD04713XD México",
+      "PD04714XD Venezuela",
+      "PD38581XD Chile",
+      "PD38580XD economías emergentes"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Primer dato del agregado de América Latina (2-ene-1998) y del último (3-sep-2026)",
+        "valor": "466 y 268",
+        "unidad": "pb",
+        "contexto": "Sirve de referencia para medir el cambio idiosincrático de Colombia: con las series mensuales (241 cambios, 2006-2026), el cambio de Colombia sobre el de América Latina tiene pendiente 0,70 (error Newey-West 0,06; R2 0,78, junto al cambio del Tesoro a 10 años).",
+        "donde": "PD04708XD, PN01137XM; cálculo propio"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Se usaron para el estudio de eventos exploratorio de Colombia. El agregado latinoamericano incluye a Colombia y su composición no se documenta en la respuesta de la API, por lo que la diferencia con Colombia subestima el efecto idiosincrático. La API acepta hasta 10 códigos separados por guion y una sola frecuencia. Los países que están en incumplimiento (Venezuela) llegan a 4.262 pb en la mensual de sep-2026: no sirven como referencia.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl GET 200 de las 9 series diarias (330-355 KB cada una); primeros y últimos datos leídos; la página de ayuda de la API del BCRP confirma el formato de la consulta.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Central de Reserva del Perú. BCRPData, serie «Tasas de interés: EMBIG (variación en pbs)», códigos PD04708XD a PD04714XD, PD38580XD y PD38581XD. Fuente: Reuters, JPMorgan. https://estadisticas.bcrp.gob.pe/ (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-bcrp-tesoro-ee-uu-diario-5-10-30",
+    "nombre": "Rendimiento de los bonos del Tesoro de EE. UU. a 5, 10 y 30 años (BCRP, diario)",
+    "tipo": "serie",
+    "productor": "Banco Central de Reserva del Perú (BCRPData); Reuters y JPMorgan",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/index",
+    "url_datos": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04719XD/json/1997-1-14/2026-10-21",
+    "acceso": "abierto",
+    "licencia": "Condiciones de uso del BCRP: reproducción libre citando la fuente.",
+    "formato": "api (JSON)",
+    "cobertura": {
+      "desde": 1997,
+      "hasta": 2026,
+      "huecos": "PD04719XD (10 años) y PD04720XD (30 años) desde 14-ene-1997 hasta 21-oct-2026; PD04718XD (5 años) desde 1-dic-2000 con 1.201 días sin dato. Más corta y con menos plazos que FRED; sirve para emparejar fechas con el EMBIG sin salir del BCRP."
+    },
+    "unidad": "nacional-diario",
+    "variables": [
+      "rendimiento del Tesoro de EE. UU., % anual, a 5, 10 y 30 años"
+    ],
+    "modulos": [
+      "externo",
+      "fiscal"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Rendimiento del Tesoro a 10 años en las anclas de M9",
+        "valor": "4,03 (2-ene-2003); 3,30 (31-dic-2010); 2,19 (31-dic-2014); 4,77 (3-sep-2026)",
+        "unidad": "% anual",
+        "contexto": "Con el EMBIG de las mismas fechas da el rendimiento en dólares de la deuda de Colombia: tasa de EE. UU. más spread, como lo emite el motor (iNewFx = rf + spread).",
+        "donde": "PD04719XD"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Su fuente es la misma que la del EMBIG (Reuters, JPMorgan). Para la serie larga de la tasa de la Reserva Federal y de los rendimientos desde 1953 se usan FRED y la publicación H.15 (entradas siguientes).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl GET 200 de las tres series (297-341 KB); datos leídos; los niveles de las anclas son del mismo orden que GS10 de FRED (3,30 frente a 3,29 en dic-2010; 2,19 frente a 2,21 en dic-2014).",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Central de Reserva del Perú. BCRPData, «Bonos del Tesoro EE.UU. - 5 / 10 / 30 años (%)», PD04718XD, PD04719XD y PD04720XD. Fuente: Reuters, JPMorgan. https://estadisticas.bcrp.gob.pe/ (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-bcrpdata-api-metadatos-condiciones",
+    "nombre": "BCRPData: API para desarrolladores, catálogo de metadatos de series y condiciones de uso",
+    "tipo": "api",
+    "productor": "Banco Central de Reserva del Perú",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api",
+    "url_datos": "https://estadisticas.bcrp.gob.pe/estadisticas/series/metadata",
+    "acceso": "abierto",
+    "licencia": "«Puede reproducirse total o parcialmente, sin autorización expresa, siempre y cuando se cite la fuente» (página de condiciones de uso).",
+    "formato": "api; csv (metadatos, 6,9 MB, separador punto y coma, codificación Latin-1)",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2026,
+      "huecos": "El CSV de metadatos lista 17.167 series con código, grupo, nombre, fuente, frecuencia, fechas de inicio y fin y fecha de actualización. Sirve para encontrar series vecinas sin adivinar códigos."
+    },
+    "unidad": "catálogo de series",
+    "variables": [
+      "código de serie",
+      "fuente",
+      "frecuencia",
+      "fecha de inicio",
+      "fecha de fin",
+      "fecha de actualización"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Forma de la consulta",
+        "valor": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/[códigos]/[formato]/[desde]/[hasta]/[idioma]",
+        "unidad": "plantilla",
+        "contexto": "Hasta 10 códigos separados por guion, de una misma frecuencia. Periodos mensuales «2006-1»; diarios «1998-1-2». Formatos: json, xml, csv, xls, txt.",
+        "donde": "Página «API para Desarrolladores»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Así se encontró el EMBIG diario: buscar «EMBIG» en la columna «Grupo de serie» del CSV de metadatos. Las fechas de inicio y fin de las series mensuales del CSV no coinciden con lo que devuelve la API (PN01133XM dice Ene-2007 a Dic-2025 y la API da ago-2006 a sep-2026): usar la API como verdad. Sin garantías de continuidad: el BCRP puede modificar su portal sin aviso.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl GET 200 de la página de la API, de las condiciones de uso y del CSV de metadatos (6.892.840 bytes); filas de PD04715XD y PN01133XM leídas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Central de Reserva del Perú. BCRPData: API para desarrolladores y Metadatos de series. https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/api (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-fred-fedfunds-dff-tasa-efectiva-fondos-federales",
+    "nombre": "Tasa efectiva de fondos federales: mensual FEDFUNDS (jul-1954 a nov-2026) y diaria DFF (FRED, de la publicación H.15)",
+    "tipo": "serie",
+    "productor": "Board of Governors of the Federal Reserve System; distribuida por la Reserva Federal de St. Louis (FRED)",
+    "url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+    "url_datos": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS",
+    "acceso": "abierto",
+    "licencia": "FRED la marca «Public Domain: Citation Requested» (FEDFUNDS).",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 1954,
+      "hasta": 2026,
+      "huecos": "FEDFUNDS: 869 meses, 1954-07 a 2026-11, sin faltantes. DFF diaria: 1954-07-01 a 2026-12-03 (26.454 filas). No hay serie de la tasa de fondos federales antes de 1954."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "tasa de fondos federales efectiva, % anual, promedio de las cifras diarias"
+    ],
+    "modulos": [
+      "externo",
+      "fiscal"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "AR(1) trimestral de la tasa de fondos federales, 1990-2026",
+        "valor": 0.964,
+        "unidad": "coeficiente",
+        "contexto": "Error Newey-West 0,018; desviación del residuo 0,44 pp por trimestre; media 2,89 %. El motor usa rho = 0,92, sigma = 0,25 pp y media 4 % (P.rf0). Muestra 1970-2026: rho 0,970, sigma 0,90 pp, media 4,88 %.",
+        "donde": "FEDFUNDS promediada por trimestre; cálculo propio"
+      },
+      {
+        "nombre": "Tasa en las anclas de M9",
+        "valor": "0,18 (dic-2010); 0,12 (dic-2014); 3,88 (nov-2026)",
+        "unidad": "% anual",
+        "contexto": "En 2010 y 2014 la tasa estaba cerca de cero y el motor mean-revierte a 4 % con rho 0,92: al cabo de 40 trimestres habría subido a unos 3,9 %. La prueba de re-anclaje exige la trayectoria observada.",
+        "donde": "FEDFUNDS"
+      },
+      {
+        "nombre": "Tasa efectiva diaria al 3-dic-2026",
+        "valor": 3.89,
+        "unidad": "% anual",
+        "contexto": "Coincide con la publicación H.15 del 4-dic-2026 (3,88 el 27-nov; 3,89 del 30-nov al 3-dic).",
+        "donde": "DFF; página H.15"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Equivale a la tasa de la Reserva Federal que pide el encargo. Para el costo de la deuda a 6 años (maturityQ = 24 trimestres) el plazo que corresponde es el Tesoro a 5 años (GS5) más que la tasa de un día. Trampa de descarga: la ruta fredgraph.csv funciona con el curl por defecto y con --http1.1, pero FRED corta la conexión o no responde si el curl lleva un User-Agent de navegador (-A «Mozilla/5.0»); en mis pruebas esa es la causa del corte que reportó el encargo (con --http1.1 solo, o sin opciones, responde 200 las veces que lo probé). Coincide mes a mes con la publicación oficial H.15 (869 meses, 0 diferencias).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl GET 200 application/csv (13.991 bytes mensual; 425.099 bytes diaria); 869 meses comparados con el archivo oficial H.15 (FRB_h15_xml.zip) sin diferencias mayores de 0,005.",
+      "fecha": "2026-12"
+    },
+    "cita": "Board of Governors of the Federal Reserve System (US), Federal Funds Effective Rate [FEDFUNDS] y [DFF], retrieved from FRED, Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/series/FEDFUNDS (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-fed-h15-descarga-masiva-xml",
+    "nombre": "Reserva Federal, publicación H.15 «Selected Interest Rates»: archivo de descarga masiva (SDMX XML)",
+    "tipo": "serie",
+    "productor": "Board of Governors of the Federal Reserve System",
+    "url": "https://www.federalreserve.gov/releases/h15/",
+    "url_datos": "https://www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xml (zip de 4,3 MB; el XML pesa 71 MB)",
+    "cobertura": {
+      "desde": 1953,
+      "hasta": 2026,
+      "huecos": "Tasa efectiva de fondos federales diaria (RIFSPFF_N.B, 18.896 datos desde 1954-07-01), mensual (RIFSPFF_N.M, 869 datos) y rendimientos constantes del Tesoro a 5 y 10 años mensuales (RIFLGFCY05_N.M y RIFLGFCY10_N.M, 884 datos desde 1953-04). El archivo avisa que el Data Download Program se retira: el paquete preformateado el 31-mar-2027 y la página el 1-jul-2027."
+    },
+    "unidad": "nacional-diario",
+    "variables": [
+      "tasa de fondos federales efectiva",
+      "papel comercial",
+      "tasas de descuento",
+      "rendimientos constantes del Tesoro"
+    ],
+    "modulos": [
+      "externo",
+      "fiscal"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es la fuente primaria que FRED retransmite. Sirvió para comprobar FRED. Perecedera: la Reserva Federal anuncia que el archivo y su Data Download Program se retiran en 2027 y remite a FRED; guardar una copia local si se va a usar el archivo directo. Una URL de datadownload/Output.aspx con un código de serie que probé sin confirmar devolvió cuerpo vacío; no se usó ninguna página de ese programa.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl GET 200 de la página H.15 (3,89 el 3-dic-2026) y del zip (4.291.867 bytes, Last-Modified 4-dic-2026); XML analizado en flujo y cotejado con FRED.",
+      "fecha": "2026-12"
+    },
+    "cita": "Board of Governors of the Federal Reserve System. H.15 Selected Interest Rates, archivo FRB_h15_xml.zip, preparado el 4-dic-2026. https://www.federalreserve.gov/releases/h15/ (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-fred-gs5-gs10-rendimiento-tesoro-mensual",
+    "nombre": "Rendimiento constante del Tesoro de EE. UU. a 5 y 10 años, mensual (FRED GS5 y GS10), 1953-2026",
+    "tipo": "serie",
+    "productor": "Board of Governors of the Federal Reserve System (H.15); distribuida por FRED",
+    "url": "https://fred.stlouisfed.org/series/GS10",
+    "url_datos": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS5",
+    "acceso": "abierto",
+    "licencia": "FRED la marca «Public Domain: Citation Requested» (GS10).",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 1953,
+      "hasta": 2026,
+      "huecos": "884 meses cada una, abr-1953 a nov-2026, sin faltantes."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "rendimiento del Tesoro a 5 años, % anual",
+      "rendimiento del Tesoro a 10 años, % anual"
+    ],
+    "modulos": [
+      "externo",
+      "fiscal"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "AR(1) trimestral del rendimiento del Tesoro a 5 años, 1990-2026",
+        "valor": 0.963,
+        "unidad": "coeficiente",
+        "contexto": "Desviación del residuo 0,42 pp; media 3,77 %. 2000-2026: rho 0,940, sigma 0,38 pp, media 2,81 %. Rendimiento a 10 años 1990-2026: rho 0,966, sigma 0,36 pp.",
+        "donde": "GS5 y GS10 promediadas por trimestre; cálculo propio"
+      },
+      {
+        "nombre": "Rendimientos en las anclas de M9",
+        "valor": "GS5: 1,93 (dic-2010), 1,64 (dic-2014), 4,77 (nov-2026); GS10: 3,29, 2,21 y 4,97",
+        "unidad": "% anual",
+        "contexto": "Valor de arranque de rf en cada ancla.",
+        "donde": "GS5 y GS10"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Sustituye a la tasa de un día como rf cuando se quiere la tasa que paga una deuda a unos 6 años. La relación con el EMBIG es negativa en cambios y positiva en niveles (sección de cifras de la nota).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl GET 200 application/csv (14.238 y 14.230 bytes); cotejados con el archivo H.15 (RIFLGFCY05_N.M y RIFLGFCY10_N.M, 884 datos cada uno).",
+      "fecha": "2026-12"
+    },
+    "cita": "Board of Governors of the Federal Reserve System (US), Market Yield on U.S. Treasury Securities at 5-Year and 10-Year Constant Maturity [GS5], [GS10], retrieved from FRED, Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/series/GS10 (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-fred-vixcls-indice-volatilidad-cboe",
+    "nombre": "Índice de volatilidad CBOE (VIX), cierre diario, 1990-2026 (FRED VIXCLS)",
+    "tipo": "serie",
+    "productor": "Chicago Board Options Exchange; distribuida por FRED",
+    "url": "https://fred.stlouisfed.org/series/VIXCLS",
+    "url_datos": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+    "acceso": "abierto",
+    "licencia": "FRED la marca «Copyrighted: Citation Required»: © CBOE, reproducido con permiso. Citar; no redistribuir la serie completa sin revisar.",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2026,
+      "huecos": "9.633 filas, 2-ene-1990 a 3-dic-2026; 302 vienen vacías (feriados) y hay que descartarlas."
+    },
+    "unidad": "nacional-diario",
+    "variables": [
+      "VIX, índice, cierre"
+    ],
+    "modulos": [
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de un punto de VIX sobre el spread de Colombia en cambios trimestrales, con el Tesoro a 10 años como control",
+        "valor": 7.96,
+        "unidad": "pb por punto de VIX",
+        "contexto": "Error Newey-West 1,04; R2 0,44; n = 112 trimestres (1998-2026). 2006-2026: 6,46 (error 1,05), R2 0,64. Asociación, no efecto causal.",
+        "donde": "VIXCLS, PD04715XD y PD04719XD; cálculo propio"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "No es una fuente que pidiera el encargo: se agrega porque el apetito de riesgo global explica más del spread que la tasa de EE. UU. (Longstaff y otros 2011 hallan que un factor global explica 64 % de la variación de los spreads soberanos). Sin una serie de este tipo, el motor atribuye a rf lo que es aversión al riesgo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl GET 200 application/csv (162.207 bytes); la página de la serie confirma la fuente (CBOE) y la nota de derechos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Chicago Board Options Exchange, CBOE Volatility Index: VIX [VIXCLS], retrieved from FRED, Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/series/VIXCLS (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-suameca-tes-cero-cupon-2003-2026",
+    "nombre": "SUAMECA: tasas cero cupón de los TES en pesos y en UVR a 1, 5 y 10 años, diarias, 2003-2026 (series 15272 a 15277)",
+    "tipo": "serie",
+    "productor": "Banco de la República (fuente SEN y MEC, con cálculos del Banco)",
+    "url": "https://suameca.banrep.gov.co/estadisticas-economicas/",
+    "url_datos": "https://suameca.banrep.gov.co/estadisticas-economicas-back/rest/estadisticaEconomicaRestService/consultaInformacionSerie?idSerie=15274",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "api (JSON: campo data con pares [milisegundos, valor])",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2026,
+      "huecos": "Pesos: 5.815 días, 2-ene-2003 a 27-nov-2026. UVR: 5.265 a 5.267 días en el mismo rango. No hay curva de TES antes de 2003 en SUAMECA. Las tasas TES son informativas, no para valorar portafolios (nota del Banco)."
+    },
+    "unidad": "nacional-diario",
+    "variables": [
+      "tasa cero cupón TES pesos 1, 5 y 10 años (ids 15272, 15273, 15274)",
+      "tasa cero cupón TES UVR 1, 5 y 10 años (ids 15275, 15276, 15277)"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "TES en pesos a 1, 5 y 10 años al 27-nov-2026",
+        "valor": "12,16; 13,42; 13,74",
+        "unidad": "% anual",
+        "contexto": "El motor arranca con una tasa interna de 7,5 % (iDom) y una prima de inflación sobre rf + spread (iNewDom = rf + spread + exceso de inflación esperada + 1 pp). La curva observada está mucho más arriba.",
+        "donde": "ids 15272, 15273, 15274"
+      },
+      {
+        "nombre": "TES a 10 años en pesos en las anclas",
+        "valor": "8,26 (31-dic-2010); 7,50 (31-dic-2014); 13,74 (27-nov-2026)",
+        "unidad": "% anual",
+        "contexto": "Diferencia con el Tesoro a 10 años: 4,96; 5,31 y 8,81 pp. En ene-2003 la diferencia era 10,66 pp. Mezcla riesgo país, inflación esperada y depreciación; no es un EMBI.",
+        "donde": "id 15274 y PD04719XD, cálculo propio"
+      },
+      {
+        "nombre": "TES a 10 años en UVR al 27-nov-2026",
+        "valor": 7.24,
+        "unidad": "% anual",
+        "contexto": "Tasa real aproximada que paga el soberano en su deuda indexada.",
+        "donde": "id 15277"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Llena el «TES por localizar» de F02. Para llegar a los datos no hay documentación: el portal es una aplicación Angular y su API interna se leyó del código del propio portal (main-*.js). Esa API no está documentada y puede cambiar; el portal ofrece además un servicio SDMX (página «Servicios web API - SDMX»), que no se probó (el host totoro.banrep.gov.co que aparece en el código devuelve 404). Ruta: /estadisticas-economicas-back/rest/estadisticaEconomicaRestService/consultaInformacionSerie?idSerie=<id>; el catálogo sale de consultaMenuXopcion?opcion=CATALOGO_DATOS. Cada respuesta trae la serie entera (unos 315 KB).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl GET 200 application/json de las seis series; la de 10 años en pesos analizada (5.815 datos, ningún nulo, último 13,74 el 27-nov-2026).",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. SUAMECA: «Tasa de interés Cero Cupón, Títulos de Tesorería (TES), pesos - 10 años», id 15274, y series 15272, 15273, 15275, 15276, 15277. Fuente: SEN y MEC, con cálculos del Banco de la República. https://suameca.banrep.gov.co/estadisticas-economicas/ (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-suameca-prime-tasa-externa-1987-2026",
+    "nombre": "SUAMECA: tasa de interés externa Prime de EE. UU., diaria, 1987-2026 (serie 88)",
+    "tipo": "serie",
+    "productor": "Banco de la República",
+    "url": "https://suameca.banrep.gov.co/estadisticas-economicas/",
+    "url_datos": "https://suameca.banrep.gov.co/estadisticas-economicas-back/rest/estadisticaEconomicaRestService/consultaInformacionSerie?idSerie=88",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "api (JSON)",
+    "cobertura": {
+      "desde": 1987,
+      "hasta": 2026,
+      "huecos": "9.805 datos, 5-nov-1987 a 4-dic-2026 (7,00)."
+    },
+    "unidad": "nacional-diario",
+    "variables": [
+      "tasa Prime de EE. UU., tasa nominal"
+    ],
+    "modulos": [
+      "externo"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tasa Prime al 4-dic-2026",
+        "valor": 7.0,
+        "unidad": "% anual",
+        "contexto": "Coherente con la tasa efectiva de fondos federales de 3,89 % en la misma semana.",
+        "donde": "id 88"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la única tasa de EE. UU. que SUAMECA publica; sirve de respaldo de la tasa de la Reserva Federal desde 1987 si FRED y la Reserva Federal fallan. No sustituye a FEDFUNDS: la Prime sigue a la tasa de política con un margen administrado por los bancos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl GET 200 application/json (519.565 bytes); 9.805 datos leídos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. SUAMECA: «Prime», id 88. https://suameca.banrep.gov.co/estadisticas-economicas/ (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-suameca-deuda-externa-saldo-2001-2025",
+    "nombre": "SUAMECA: saldo de la deuda externa total, pública y privada, mensual, 2001-2025 (series 15329 a 15332)",
+    "tipo": "serie",
+    "productor": "Banco de la República",
+    "url": "https://suameca.banrep.gov.co/estadisticas-economicas/",
+    "url_datos": "https://suameca.banrep.gov.co/estadisticas-economicas-back/rest/estadisticaEconomicaRestService/consultaInformacionSerie?idSerie=15330",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "api (JSON)",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2025,
+      "huecos": "297 meses, ene-2001 a sep-2025."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "saldo de la deuda externa total, % del PIB (15329)",
+      "saldo total, millones de USD (15330)",
+      "saldo del sector público, millones de USD (15331)",
+      "saldo del sector privado, millones de USD (15332)"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Deuda externa total en sep-2025",
+        "valor": "211.584 millones de USD (48,58 % del PIB); pública 118.135; privada 93.450",
+        "unidad": "millones de USD",
+        "contexto": "En ene-2001: 36.431 millones (37,35 % del PIB); pública 20.907; privada 15.524.",
+        "donde": "ids 15329 a 15332"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "F02 dejó abierta la serie «4160» de deuda externa; este es su contenido. Sirve para el reparto moneda local y extranjera de la deuda pública (P.fxShare = 0,35, P.multiShare = 0,12): el saldo público externo de sep-2025 equivale a unos 27 % del PIB (48,58 % × 118.135 / 211.584), frente a unos 23,5 % que implica el motor (55 % de deuda × (0,12 multilateral + 0,88 × 0,35 en moneda extranjera)); las definiciones de «público» y de deuda del GNC no coinciden, así que es solo un orden de magnitud.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl GET 200 application/json de las cuatro series (19 KB cada una); primeros y últimos datos leídos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. SUAMECA: «Saldo de la deuda externa total / del sector público / del sector privado», ids 15329 a 15332. https://suameca.banrep.gov.co/estadisticas-economicas/ (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-suameca-catalogo-sin-embi",
+    "nombre": "SUAMECA: catálogo de datos revisado completo; no contiene EMBI ni indicador de riesgo país",
+    "tipo": "portal",
+    "productor": "Banco de la República",
+    "url": "https://suameca.banrep.gov.co/estadisticas-economicas/",
+    "url_datos": "https://suameca.banrep.gov.co/estadisticas-economicas-back/rest/estadisticaEconomicaRestService/consultaMenuXopcion?opcion=CATALOGO_DATOS",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "api (JSON, 79 KB)",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "El árbol tiene 6 categorías. Las entradas que mencionan spread o TES son «Tasas Cero Cupón TES», «BID-ASK Spread» (TES en pesos, desde 26-dic-2012), «Subastas de compra de TES» y «Subastas administradas / TES». No hay EMBI, CDS ni bonos globales."
+    },
+    "unidad": "catálogo de series",
+    "variables": [],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Resultado negativo: cierra la pista de F02 («EMBI en SUAMECA por localizar»). El EMBI de Colombia está en el BCRP de Perú, no en el Banco de la República. Tampoco aparecen los rendimientos en dólares de los bonos globales de Colombia.",
+    "verificado": {
+      "estado": "no_encontrado",
+      "como": "Catálogo descargado y recorrido por nombre y por palabra clave (embi, spread, riesgo, cds, diferencial, bono): sin coincidencias de EMBI.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. SUAMECA, catálogo de datos (opción CATALOGO_DATOS). https://suameca.banrep.gov.co/estadisticas-economicas/ (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-banrep-series-estadisticas-historicas-colombia",
+    "nombre": "Banco de la República: «Series estadísticas históricas de Colombia» (posible fuente de series de deuda y tasas anteriores a 1998)",
+    "tipo": "portal",
+    "productor": "Banco de la República",
+    "url": "https://www.banrep.gov.co/es/estadisticas-economicas/series-estadisticas-historicas-colombia",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf|xlsx (sin confirmar)",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No se pudo abrir el contenido."
+    },
+    "unidad": "nacional-anual",
+    "variables": [],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "El servidor responde 200 pero con una página de comprobación anti-robots (captcha de ShieldSquare) de 16 KB, no con el contenido. No se intentó eludirla. Hay que abrirla desde un navegador. Es la candidata para el EMBI o los rendimientos de la deuda externa antes de 1998, aunque no hay indicio de que los traiga.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "curl GET 200 de 16.044 bytes: página captcha; no se leyó el contenido real.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. Series estadísticas históricas de Colombia. https://www.banrep.gov.co/es/estadisticas-economicas/series-estadisticas-historicas-colombia (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-bancomundial-api-gem-gfd-sin-spread-soberano",
+    "nombre": "Banco Mundial API v2: fuentes Global Economic Monitor (15) y Global Financial Development (32) sin spread soberano ni EMBI",
+    "tipo": "api",
+    "productor": "Banco Mundial",
+    "url": "https://api.worldbank.org/v2/sources?format=json&per_page=100",
+    "url_datos": "https://api.worldbank.org/v2/source/15/indicators?format=json&per_page=1000",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "json",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "GEM (36 indicadores) y GFD (108 indicadores) revisados por nombre; ninguno es EMBI, spread soberano, rendimiento de bono soberano ni CDS. GFD tiene solo spreads bancarios y de bonos corporativos."
+    },
+    "unidad": "catálogo de indicadores",
+    "variables": [],
+    "modulos": [
+      "externo"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Resultado negativo para no repetir la búsqueda. El indicador «Bank lending-deposit spread» (GFDD.EI.02) no es spread soberano.",
+    "verificado": {
+      "estado": "no_encontrado",
+      "como": "curl GET 200 de la lista de fuentes y de los indicadores de las fuentes 15 y 32; búsqueda por palabras clave en los nombres.",
+      "fecha": "2026-12"
+    },
+    "cita": "World Bank. API v2, sources 15 (Global Economic Monitor) y 32 (Global Financial Development). https://api.worldbank.org/v2/sources (consulta 5-dic-2026)."
+  },
+  {
+    "id": "h7-uribe-yue-2006-country-spreads",
+    "nombre": "Country spreads and emerging countries: Who drives whom?",
+    "tipo": "estudio",
+    "productor": "Martín Uribe y Vivian Z. Yue; Journal of International Economics 69(1), junio de 2006, pp. 6-36",
+    "url": "https://doi.org/10.1016/j.jinteco.2005.04.003",
+    "url_datos": null,
+    "acceso": "pago",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No se leyó el texto; los valores de los parámetros no están extraídos."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Pendiente de lectura. Por su título trata de en qué sentido van las causas entre los spreads de países emergentes y la tasa de EE. UU., que es lo que contrasta el coeficiente +10 de rf en el z del motor. No afirmo método, muestra de países ni magnitudes porque no leí el texto: antes de usar sus valores hay que abrir el artículo y extraer la tabla. No verifiqué si hay versión abierta del autor.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Metadatos confirmados por Crossref (título, revista, volumen, páginas, autores); doi.org resuelve (200) a ScienceDirect; texto no leído.",
+      "fecha": "2026-12"
+    },
+    "cita": "Uribe, M. y Yue, V. Z. (2006). Country spreads and emerging countries: Who drives whom? Journal of International Economics, 69(1), 6-36. https://doi.org/10.1016/j.jinteco.2005.04.003"
+  },
+  {
+    "id": "h7-kaminsky-schmukler-2002-calificaciones-y-riesgo-pais",
+    "nombre": "Emerging Market Instability: Do Sovereign Ratings Affect Country Risk and Stock Returns?",
+    "tipo": "estudio",
+    "productor": "G. Kaminsky y coautor (Crossref solo lista a Kaminsky); The World Bank Economic Review 16(2), agosto de 2002, pp. 171-195",
+    "url": "https://doi.org/10.1093/wber/16.2.171",
+    "url_datos": null,
+    "acceso": "pago",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No se leyó el texto; los valores de los parámetros no están extraídos."
+    },
+    "unidad": "nacional-diario",
+    "variables": [],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es la referencia natural para validar el estudio de eventos de calificaciones calculado aquí (rebajas y alzas frente a spreads). El título indica que mide el efecto de las calificaciones en el riesgo país y en las bolsas. Pendiente: leer la tabla de efectos y su ventana. El DOI devuelve 403 a curl desde el editor.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Metadatos confirmados por Crossref (título, revista, volumen y páginas; 315 citas); doi.org devuelve 403 a curl; texto no leído.",
+      "fecha": "2026-12"
+    },
+    "cita": "Kaminsky, G. y coautor (2002). Emerging Market Instability: Do Sovereign Ratings Affect Country Risk and Stock Returns? The World Bank Economic Review, 16(2), 171-195. https://doi.org/10.1093/wber/16.2.171"
+  },
+  {
+    "id": "h7-longstaff-pan-pedersen-singleton-2011-riesgo-soberano",
+    "nombre": "How Sovereign Is Sovereign Credit Risk?",
+    "tipo": "estudio",
+    "productor": "Francis A. Longstaff, Jun Pan, Lasse H. Pedersen y Kenneth J. Singleton; American Economic Journal: Macroeconomics 3(2), abril de 2011, pp. 75-103",
+    "url": "https://doi.org/10.1257/mac.3.2.75",
+    "url_datos": null,
+    "acceso": "pago",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "El resumen se leyó por Crossref; las tablas no."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "spreads de CDS soberanos"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Parte de la variación de los spreads soberanos que explica un solo componente principal",
+        "valor": 64,
+        "unidad": "%",
+        "contexto": "Panel extenso de CDS soberanos; los spreads se relacionan más con la bolsa y el mercado de alto rendimiento de EE. UU. que con medidas económicas locales.",
+        "donde": "Resumen (Crossref)"
+      },
+      {
+        "nombre": "Parte del spread que es prima de riesgo (el resto es riesgo de incumplimiento)",
+        "valor": "cerca de un tercio",
+        "unidad": "fracción",
+        "contexto": "Promedio de la muestra.",
+        "donde": "Resumen (Crossref)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Respalda el sesgo hacia un factor global del spread de M9: sin un canal de apetito de riesgo global, el motor carga toda la variación en la tasa de EE. UU. y en la política interna. La muestra son CDS, no EMBI; no confirmé si Colombia está en ella. La prima de riesgo de un tercio indica que parte del spread observado no es probabilidad de incumplimiento: la calibración de p del motor con spreads debe descontarla.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Metadatos y resumen confirmados por Crossref; doi.org devuelve 403 a curl; texto completo no leído.",
+      "fecha": "2026-12"
+    },
+    "cita": "Longstaff, F. A., Pan, J., Pedersen, L. H. y Singleton, K. J. (2011). How Sovereign Is Sovereign Credit Risk? American Economic Journal: Macroeconomics, 3(2), 75-103. https://doi.org/10.1257/mac.3.2.75"
+  },
+  {
+    "id": "h7-fred-ice-bofa-y-ocde-colombia-no-utiles",
+    "nombre": "FRED: spreads ICE BofA de mercados emergentes (solo 3 años) y rendimiento OCDE a 10 años de Colombia (no existe con el código probado)",
+    "tipo": "serie",
+    "productor": "ICE Data Indices (distribuida por FRED); OCDE",
+    "url": "https://fred.stlouisfed.org/series/BAMLEMCBPIOAS",
+    "url_datos": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLEMCBPIOAS",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2023,
+      "hasta": 2026,
+      "huecos": "BAMLEMCBPIOAS (spread de bonos corporativos de mercados emergentes) entrega solo desde el 5-dic-2023, una ventana móvil de unos 3 años; no sirve para historia. BAMLEMRLCRPIUSOAS (América Latina corporativo) y IRLTLT01COM156N (rendimiento a 10 años de Colombia, OCDE) devuelven 404 con esos códigos."
+    },
+    "unidad": "nacional-diario",
+    "variables": [],
+    "modulos": [
+      "externo"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "baja",
+    "notas": "Resultado negativo para no repetir la búsqueda de un EMBI alterno. Además son bonos corporativos, no soberanos.",
+    "verificado": {
+      "estado": "no_encontrado",
+      "como": "curl GET: BAMLEMCBPIOAS 200 con 795 filas desde 2023-12-05; los otros dos códigos 404.",
+      "fecha": "2026-12"
+    },
+    "cita": "ICE Data Indices, ICE BofA Emerging Markets Corporate Plus Index Option-Adjusted Spread [BAMLEMCBPIOAS], retrieved from FRED, Federal Reserve Bank of St. Louis (consulta 5-dic-2026)."
+  }
+]

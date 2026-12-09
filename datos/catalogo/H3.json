@@ -1,0 +1,1397 @@
+[
+  {
+    "id": "fgn-procesos-v3",
+    "nombre": "Procesos Fiscalía - V3: noticias criminales del SPOA (Ley 906) desde 2010, con municipio, delito, etapa y estado",
+    "tipo": "microdatos",
+    "productor": "Fiscalía General de la Nación, Dirección de Políticas y Estrategias",
+    "url": "https://www.datos.gov.co/d/dbdv-iihs",
+    "url_datos": "https://www.datos.gov.co/resource/dbdv-iihs.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api (SODA, sin token)",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "Solo noticias criminales creadas desde 2010 y con corte al 30-nov-2026 (23.918.639 filas proceso-delito: 23.429.696 de Ley 906, 483.261 de Ley 1098 y 5.682 de jurisdicción de menores). No trae la Ley 600 de 2000, así que faltan los procesos anteriores a 2005 y los de aforados que lleva la Corte Suprema. No trae fecha de ninguna decisión: no se puede medir el tiempo hasta la sentencia, solo la edad de la cohorte. La etapa y el estado son los del día del corte, no de la decisión final."
+    },
+    "unidad": "municipio-anual (agregable desde filas proceso-delito con código DANE del hecho y año de creación)",
+    "variables": [
+      "proceso_anonimizado",
+      "estado (Activo|Inactivo)",
+      "etapa (Indagación|Investigación|Juicio|Ejecución de penas)",
+      "ley",
+      "tipo_noticia (denuncia, querella, actos urgentes, de oficio, compulsa de copias, etc.)",
+      "cod_dane_hecho y municipio_hecho",
+      "zona rural/urbana",
+      "seccional (dependencia de la FGN)",
+      "a_o_hecho, mes_hecho",
+      "a_o_creacion_proceso, mes_creacion_proceso",
+      "tipo_delito (reparto|concurso)",
+      "delito, titulo_delito, capitulo_delito, grado_delito",
+      "delito_querellable",
+      "procedimiento_abreviado",
+      "proceso_conexado, es_ruptura",
+      "fecha_corte_datos"
+    ],
+    "modulos": [
+      "estado",
+      "politica",
+      "alianzas",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Procesos por delitos contra la administración pública, 2010-2026",
+        "valor": 540112,
+        "unidad": "filas proceso-delito",
+        "contexto": "Título «Delitos contra la administración pública» (539.818 con el nombre completo y 294 con la variante «Administracion Publica»); 519.906 procesos distintos en 1.123 códigos DANE de municipio. Incluye delitos que no son corrupción en sentido estricto: omisión del agente retenedor (115.311), abuso de autoridad por acto arbitrario (92.285) y violencia contra servidor público (78.099).",
+        "donde": "API: titulo_delito like 'Delitos Contra La Administracion%', conteo y count(distinct cod_dane_hecho)"
+      },
+      {
+        "nombre": "Reparto por etapa de los procesos contra la administración pública",
+        "valor": {
+          "indagacion": 479432,
+          "investigacion": 8363,
+          "juicio": 36284,
+          "ejecucion_de_penas": 16025,
+          "sin_informacion": 8
+        },
+        "unidad": "filas",
+        "contexto": "88,8 % en indagación, 6,7 % en juicio y 3,0 % en ejecución de penas. De los de indagación, 287.955 (53 % del total) están «Inactivos»: suspendidos, archivados o terminados.",
+        "donde": "API: group by etapa, estado"
+      },
+      {
+        "nombre": "Núcleo de corrupción estricta (peculado, cohecho, concusión, contrato sin requisitos legales, interés indebido, enriquecimiento ilícito de servidor, tráfico de influencias, celebración indebida, fraude de subvenciones)",
+        "valor": 136632,
+        "unidad": "procesos 2010-2026",
+        "contexto": "84,5 % en indagación, 2,3 % en investigación, 8,6 % en juicio, 4,6 % en ejecución de penas. En las cohortes maduras de 2014 a 2017, el 17,5 % de los procesos llegó a juicio o a ejecución. Definición propia: filtro por nombre del delito dentro del título de administración pública.",
+        "donde": "API: titulo_delito like 'Delitos Contra La Administracion%' y delito like 'Peculado%' o 'Cohecho%' o 'Concusion%' o 'Contrato Sin Cumplimiento%' o 'Interes Indebido%' o 'Enriquecimiento Ilicito%' o 'Trafico De Influencias%' o 'Celebracion Indebida%' o 'Fraude De Subvenciones%'"
+      },
+      {
+        "nombre": "Peculado por apropiación (art. 397): procesos y etapa",
+        "valor": 34354,
+        "unidad": "procesos",
+        "contexto": "85,8 % en indagación, 8,3 % en juicio, 4,0 % en ejecución de penas. Cohecho por dar u ofrecer (art. 407): 14.511 procesos, 53,3 % en indagación, 21,9 % en juicio y 17,2 % en ejecución, porque son sobre todo flagrancias contra agentes de tránsito o policía (9.001 capturas de la Policía contra 14.511 procesos).",
+        "donde": "API: group by delito, etapa"
+      },
+      {
+        "nombre": "Procesos por delitos contra mecanismos de participación democrática (delitos electorales), 2010-2026",
+        "valor": 21025,
+        "unidad": "procesos",
+        "contexto": "96,5 % en indagación (20.297), 0,6 % en investigación (131), 1,9 % en juicio (403) y 0,9 % en ejecución de penas (191). Los más frecuentes: corrupción de sufragante (4.618), fraude en inscripción de cédulas (4.182), constreñimiento al sufragante (3.160). 242 de 1.103 municipios tienen al menos un proceso en juicio o ejecución.",
+        "donde": "API: titulo_delito like '%Mecanismos De Participacion%'"
+      },
+      {
+        "nombre": "Ciclo electoral en los delitos electorales según la fecha del hecho",
+        "valor": {
+          "2011_oct": 1553,
+          "2015_oct": 1251,
+          "2019_oct": 1327,
+          "2023_oct": 1993,
+          "2010_mar": 539,
+          "2014_mar": 360,
+          "2018_mar": 478,
+          "2022_mar": 647,
+          "2026_mar": 715
+        },
+        "unidad": "procesos por mes del hecho",
+        "contexto": "El mes con más hechos es octubre en los años de elecciones locales y marzo en los de Congreso. Es un patrón de validación fuera de muestra para el módulo de delitos electorales.",
+        "donde": "API: titulo_delito like '%Mecanismos De Participacion%', group by a_o_hecho, mes_hecho"
+      },
+      {
+        "nombre": "Homicidio (art. 103, con agravantes): procesos",
+        "valor": 588919,
+        "unidad": "procesos",
+        "contexto": "Con agravantes: 82,2 % en indagación, 1,9 % en investigación, 5,8 % en juicio y 10,1 % en ejecución de penas (el art. 103 simple tiene 84,2 % en indagación). El 68,4 % se abrió por actos urgentes (hallazgo de cadáver), así que el número de procesos por año de creación (28 a 40 mil) es 2,3 a 2,7 veces las víctimas de homicidio del año (12 a 16 mil): no sirve como denominador de víctimas.",
+        "donde": "API: delito like 'Homicidio Art. 103%', group by etapa, tipo_noticia"
+      },
+      {
+        "nombre": "Concierto para delinquir (art. 340): ocho variantes más grandes, procesos",
+        "valor": 85391,
+        "unidad": "procesos",
+        "contexto": "29,0 % en indagación, 14,0 % en investigación, 11,5 % en juicio y 45,6 % en ejecución de penas (el tipo simple, 36.413 procesos, tiene 44,7 % en ejecución; el agravado por narcotráfico, 18.349, 59,4 %). Es el contraste con la corrupción: delito de organización con capturas y preacuerdos.",
+        "donde": "API: delito like 'Concierto Para Delinquir%', group by delito, etapa"
+      },
+      {
+        "nombre": "Proporción de procesos aún Inactivos en indagación, por año de creación (administración pública)",
+        "valor": {
+          "2010": 83.7,
+          "2014": 75.8,
+          "2018": 59.7,
+          "2022": 40.7,
+          "2025": 18.6
+        },
+        "unidad": "% de los procesos de la cohorte",
+        "contexto": "La cohorte vieja se ha ido archivando: el estado es una foto del corte, no una decisión. Usar la cohorte y su edad, no la foto.",
+        "donde": "API: group by a_o_creacion_proceso, etapa, estado"
+      }
+    ],
+    "calidad": "media",
+    "notas": "La mejor fuente judicial abierta de Colombia, pero con trampas. (1) La etapa y el estado son del día del corte y la etapa «Juicio» o «Ejecución» no equivale a condena. (2) El municipio es el del hecho, no el de la entidad que se desvió: Bogotá reúne el 21 % de los procesos de administración pública y los diez primeros municipios el 50 %. (3) Hay procesos de otros delitos mezclados en el título (tributarios, abuso de autoridad). (4) La cohorte reciente está truncada: un proceso de 2025 no ha tenido tiempo de llegar a juicio. (5) 20.165 filas traen «Sin Informacion» en el código DANE. (6) Una fila es un proceso-delito: un proceso con varios delitos cuenta varias veces (519.906 procesos en 540.112 filas de administración pública). Datos anonimizados: no trae nombres de personas ni de entidades.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl a la página y a la API (200); metadatos por /api/views; 14 consultas SODA agregadas; muestra de 3 filas y tablas municipio × año × etapa × estado de tres familias de delitos (muni_*_procesos.csv) en la carpeta de descargas. Los conteos de la prueba del encargo (539.818 procesos, 1.123 códigos, 88,8 / 6,7 / 3,0 %, 21.025 electorales) se reprodujeron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fiscalía General de la Nación (2026). Procesos Fiscalía - V3 (noticias criminales del SPOA, Ley 906, creadas desde 2010; corte 30-nov-2026). Portal de Datos Abiertos, conjunto dbdv-iihs."
+  },
+  {
+    "id": "fgn-procesados-v3",
+    "nombre": "Procesados Fiscalía - V3: personas procesadas por noticia criminal, con categoría y tipo de sentencia",
+    "tipo": "microdatos",
+    "productor": "Fiscalía General de la Nación",
+    "url": "https://www.datos.gov.co/d/piva-db2c",
+    "url_datos": "https://www.datos.gov.co/resource/piva-db2c.json",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api (SODA, sin token)",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "Procesados creados en procesos desde 2010, con corte mensual (30-nov-2026): 16.619.534 registros, 15.226.697 identificadores distintos. No trae la fecha de la sentencia, ni los años de pena, ni si la condena vino de un preacuerdo, una aceptación de cargos o un juicio. Excluye la Ley 600."
+    },
+    "unidad": "municipio-anual (agregable desde registros persona-proceso-delito con código DANE del hecho)",
+    "variables": [
+      "id_procesado_anonimizado, proceso_anonimizado",
+      "categoria_procesado (Indiciado|Imputado|Acusado|Sentenciado)",
+      "tipo_sentencia (Condenado|Absuelto|Sancionado|No aplica)",
+      "delito, titulo_delito, capitulo_delito, grado_delito",
+      "etapa y estado del proceso",
+      "tipo_noticia",
+      "cod_dane_hecho y municipio_hecho",
+      "a_o_hecho, a_o_creacion_proceso",
+      "sexo, grupo etario, nivel educativo, etnia, país de nacimiento",
+      "marcas de oficio: religioso, periodista, profesor, defensor de derechos humanos"
+    ],
+    "modulos": [
+      "estado",
+      "politica",
+      "alianzas",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Registros por tipo de sentencia, todos los delitos",
+        "valor": {
+          "condenado": 1161704,
+          "absuelto": 223057,
+          "sancionado": 142967,
+          "no_aplica": 15091806
+        },
+        "unidad": "registros",
+        "contexto": "«Sancionado» es un menor del sistema de responsabilidad penal adolescente. «No aplica»: sin sentencia registrada (indiciados, imputados y acusados).",
+        "donde": "API: group by tipo_sentencia"
+      },
+      {
+        "nombre": "Condenados y absueltos por delitos contra la administración pública",
+        "valor": {
+          "condenado": 21016,
+          "absuelto": 6217,
+          "sancionado": 1998
+        },
+        "unidad": "registros",
+        "contexto": "Condenados sobre condenados más absueltos: 77,2 %.",
+        "donde": "API: titulo_delito like 'Delitos Contra La Administracion%', group by tipo_sentencia"
+      },
+      {
+        "nombre": "Núcleo de corrupción estricta: procesados y sentencias",
+        "valor": {
+          "procesados": 144462,
+          "condenado": 10558,
+          "absuelto": 3011,
+          "sancionado": 84
+        },
+        "unidad": "registros",
+        "contexto": "7,3 % de los procesados condenados; 77,8 % de los que tienen decisión de fondo. La absolución es 22,2 %.",
+        "donde": "API: mismo filtro del núcleo (ver fgn-procesos-v3), group by tipo_sentencia"
+      },
+      {
+        "nombre": "Condenados sobre procesados del núcleo de corrupción, por año de creación",
+        "valor": {
+          "2010": 10.5,
+          "2011": 8.7,
+          "2012": 7.2,
+          "2013": 10.6,
+          "2014": 12.1,
+          "2015": 9.9,
+          "2016": 11.3,
+          "2017": 10.3,
+          "2018": 8.6,
+          "2019": 8.0,
+          "2020": 5.9,
+          "2021": 3.4,
+          "2022": 2.1,
+          "2023": 2.0,
+          "2024": 1.1,
+          "2025": 0.5
+        },
+        "unidad": "% de los procesados de la cohorte",
+        "contexto": "Curva de maduración: en las cohortes de 2014 a 2017 el 10,9 % de los procesados ya está condenado; la cohorte de 2021 (5 años) tiene 3,4 % y la de 2023 (3 años) 2,0 %. La proporción llega a su meseta (10 a 12 %) hacia los 9 años de edad de la cohorte. Es la cota observada de «P(sanción | persona procesada)» en corrupción.",
+        "donde": "API: group by a_o_creacion_proceso, tipo_sentencia"
+      },
+      {
+        "nombre": "Delitos electorales: procesados, condenados y absueltos, cohortes 2010-2019",
+        "valor": {
+          "procesados": 9644,
+          "condenado": 363,
+          "absuelto": 164
+        },
+        "unidad": "registros",
+        "contexto": "3,8 % de los procesados condenado; 68,9 % de los que tienen decisión de fondo. Para todas las cohortes: 400 condenados y 173 absueltos.",
+        "donde": "API: titulo_delito like '%Mecanismos De Participacion%', group by a_o_creacion_proceso, tipo_sentencia"
+      },
+      {
+        "nombre": "Concierto para delinquir (art. 340): ocho variantes más grandes, procesados y sentencias",
+        "valor": {
+          "procesados": 246710,
+          "condenado": 120471,
+          "absuelto": 7269,
+          "sancionado": 1997
+        },
+        "unidad": "registros",
+        "contexto": "48,8 % de los procesados condenado; 94,3 % de las decisiones de fondo. El tipo simple: 110.942 procesados y 49.003 condenados (44,2 %). No hay marca del cargo público del procesado: no se puede aislar a los aliados políticos de organizaciones armadas.",
+        "donde": "API: delito like 'Concierto Para Delinquir%', group by delito, tipo_sentencia"
+      },
+      {
+        "nombre": "Homicidio (art. 103): condenados sobre procesados, cohortes 2010-2018",
+        "valor": {
+          "minimo": 36.0,
+          "maximo": 39.6
+        },
+        "unidad": "% de los procesados de la cohorte",
+        "contexto": "Total 2010-2026 con agravantes: 220.535 procesados, 67.677 condenados y 10.761 absueltos (86,3 % de las decisiones de fondo). Con 11.900 a 15.800 víctimas por año en MinDefensa (2010-2018), los condenados por cohorte (4.500 a 5.900) equivalen a 0,29 a 0,49 condenados por víctima.",
+        "donde": "API: delito like 'Homicidio Art. 103%', group by a_o_creacion_proceso, tipo_sentencia"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es el único dato abierto que cuenta condenas por delito y municipio. Trampas: (1) en el código DANE faltan los ceros de la izquierda en los departamentos 05, 08, etc.: 2.545.337 registros traen 4 dígitos («5001» por Medellín) mezclados con 5 dígitos; hay que rellenar a 5. (2) Una condena incluye preacuerdos y aceptaciones de cargos, que el CEJ calcula en 49,4 % de las condenas de 2024 (35,6 % preacuerdos y 13,8 % aceptación), así que la razón condenados/(condenados+absueltos) no es la tasa de absolución del juicio oral (56,6 % en 2024, según el CEJ). (3) Una persona aparece una vez por proceso y delito. (4) «Sentenciado» y «Condenado» no traen fecha. (5) Las cohortes recientes están truncadas. (6) Las variables de oficio (religioso, periodista, etc.) existen pero son esparcidas: no se usaron.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl a la página y a la API (200); 12 consultas SODA agregadas; muestra de 3 filas de condenados por administración pública y tablas municipio × año × sentencia de núcleo de corrupción, electorales y homicidio (muni_*_procesados.csv) en la carpeta de descargas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fiscalía General de la Nación (2026). Procesados Fiscalía - V3 (procesados creados en procesos desde 2010; corte 30-nov-2026). Portal de Datos Abiertos, conjunto piva-db2c."
+  },
+  {
+    "id": "fgn-victimas-v3",
+    "nombre": "Víctimas Fiscalía - V3: víctimas por noticia criminal, con caracterización del homicidio",
+    "tipo": "microdatos",
+    "productor": "Fiscalía General de la Nación",
+    "url": "https://www.datos.gov.co/d/hr73-zqjf",
+    "url_datos": "https://www.datos.gov.co/resource/hr73-zqjf.json",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api (SODA, sin token)",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "Víctimas creadas en procesos desde 2010 (18.114.060 registros, corte 30-nov-2026). La caracterización del homicidio (intencional, accidental, suicidio, feminicidio) casi no existe antes de 2018: 139 a 1.315 homicidios intencionales por año de hecho entre 2010 y 2017, contra 13.638 en 2018."
+    },
+    "unidad": "municipio-anual (agregable desde registros víctima-proceso-delito)",
+    "variables": [
+      "id_victima_anonimizado, proceso_anonimizado",
+      "occiso_homi_femi",
+      "caracterizacion_homicidio_femi",
+      "modalidad_homicidio_femi",
+      "delito, titulo_delito",
+      "etapa, estado, tipo_noticia",
+      "cod_dane_hecho, municipio_hecho",
+      "a_o_hecho y mes_hecho (intercambiados, ver notas)",
+      "a_o_creacion_proceso",
+      "sexo, grupo etario, victima_nna",
+      "marcas de oficio: periodista, defensor de derechos humanos, religioso, profesor"
+    ],
+    "modulos": [
+      "estado",
+      "politica",
+      "opinion"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Homicidios intencionales (más feminicidios), víctimas por año del hecho",
+        "valor": {
+          "2018": 13638,
+          "2019": 13999,
+          "2020": 14358,
+          "2021": 16756,
+          "2022": 16670,
+          "2023": 16795,
+          "2024": 15232
+        },
+        "unidad": "víctimas",
+        "contexto": "Superan a Medicina Legal (12.130; 11.880; 11.326; 13.238; 13.939; 14.260; 14.021) entre 9 % y 27 %. Dentro de 2010-2017 el campo está casi vacío.",
+        "donde": "API: occiso_homi_femi='Si' y caracterizacion_homicidio_femi como 'Homicidio Intencional%' o 'Feminicidio', group by mes_hecho (que trae el año)"
+      }
+    ],
+    "calidad": "baja",
+    "notas": "Úsese solo con cuidado. En esta base las columnas a_o_hecho y mes_hecho vienen intercambiadas: a_o_hecho trae el mes («09») y mes_hecho trae el año («2006»). El código DANE pierde el cero inicial (2.914.001 registros con 4 dígitos). La caracterización del homicidio solo es utilizable desde 2018, así que para 2010-2017 las víctimas de homicidio salen de MinDefensa o de Medicina Legal. Útil para ver quién es la víctima (líderes, periodistas) cuando haya un marcador, y para validar el flujo contra los hechos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl a la página y a la API (200); metadatos por /api/views; muestra de 3 filas y consultas agregadas que mostraron el intercambio de columnas y el vacío 2010-2017.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fiscalía General de la Nación (2026). Víctimas Fiscalía - V3 (víctimas creadas en procesos desde 2010; corte 30-nov-2026). Portal de Datos Abiertos, conjunto hr73-zqjf."
+  },
+  {
+    "id": "fgn-portal-estadisticas",
+    "nombre": "Portal de estadísticas y datos abiertos de la Fiscalía General de la Nación",
+    "tipo": "portal",
+    "productor": "Fiscalía General de la Nación",
+    "url": "https://www.fiscalia.gov.co/gestion/estadisticas/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html (enlaza a datos.gov.co)",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "La página no trae los datos: enlaza a las tres bases de datos.gov.co y a informes de resultados operacionales. Los metadatos de las bases aclaran que los datos son estadísticos «sin que ello implique una afirmación definitiva de los hechos»."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "enlaces a Procesos, Víctimas y Procesados en Colombia",
+      "informes de resultados operacionales"
+    ],
+    "modulos": [
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Documentación oficial de la variable «etapa» (cuatro macroetapas), del estado (Activo o Inactivo) y del aviso de uso. Páginas hijas verificadas: .../datos-abiertos-de-la-fiscalia-general-de-la-nacion/procesos-penales-en-colombia/, .../victimas-en-colombia/ y .../procesados-en-colombia/ (200). La lista de «informes de resultados operacionales» no se leyó.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl 200 a la página y a las tres páginas hijas; WebFetch de la lista de enlaces.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fiscalía General de la Nación (2026). Estadísticas, datos abiertos. https://www.fiscalia.gov.co/gestion/estadisticas/ (última actualización de la página: 5-dic-2026)."
+  },
+  {
+    "id": "rama-judicial-movimiento-procesos-penal",
+    "nombre": "Estadísticas de movimiento de procesos de la Rama Judicial: penal (circuito, municipal, especializado, garantías), despacho a despacho",
+    "tipo": "serie",
+    "productor": "Consejo Superior de la Judicatura, Unidad de Desarrollo y Análisis Estadístico",
+    "url": "https://www.ramajudicial.gov.co/web/estadisticas-judiciales",
+    "url_datos": "https://www.ramajudicial.gov.co/documents/1513685/139669926/PENAL%2BENERO%2B-%2BDICIEMBRE%2B2022.xlsx/0f437d35-37da-e8b3-d452-74316516e938",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx|pdf",
+    "cobertura": {
+      "desde": 1993,
+      "hasta": 2026,
+      "huecos": "Páginas anuales de 2014 a 2026 (xlsx y pdf por especialidad y por período: trimestre, semestre, año), de 2012-2013 y de 2009-2010, y un agregado histórico 1993-2011 y un desagregado 2007-2011 de lo penal (sin descargar). Solo se abrió el archivo penal de 2022. La unidad es el despacho (juzgado) y no trae código DANE: el municipio sale del nombre del juzgado («Juzgado 002 Penal del Circuito de Apartadó»). Los procesos penales no se separan por delito."
+    },
+    "unidad": "despacho-anual",
+    "variables": [
+      "distrito judicial",
+      "nombre del despacho",
+      "funcionario (nombre de la persona: no usar)",
+      "meses reportados",
+      "ingresos efectivos y promedio mensual",
+      "egresos efectivos y promedio mensual",
+      "inventario final",
+      "tutelas e impugnaciones y otras acciones constitucionales aparte"
+    ],
+    "modulos": [
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Juzgados penales del circuito, 2022: ingresos, egresos e inventario final",
+        "valor": {
+          "despachos": 401,
+          "ingresos": 155977,
+          "egresos": 130266,
+          "inventario_final": 149003
+        },
+        "unidad": "procesos",
+        "contexto": "Egresos sobre ingresos de 0,835. El inventario final equivale a 1,14 años de egresos.",
+        "donde": "Hoja «Circuito» del xlsx PENAL ENERO - DICIEMBRE 2022 (suma de las filas por despacho)"
+      },
+      {
+        "nombre": "Juzgados penales municipales, 2022",
+        "valor": {
+          "despachos": 310,
+          "ingresos": 203285,
+          "egresos": 169759,
+          "inventario_final": 102314
+        },
+        "unidad": "procesos",
+        "contexto": "Egresos sobre ingresos de 0,835. El inventario final equivale a 0,60 años de egresos.",
+        "donde": "Hoja «Municipal» del mismo xlsx"
+      },
+      {
+        "nombre": "Juzgados penales especializados, 2022",
+        "valor": {
+          "despachos": 77,
+          "ingresos": 17027,
+          "egresos": 14733,
+          "inventario_final": 12545
+        },
+        "unidad": "procesos",
+        "contexto": "Egresos sobre ingresos de 0,865. Los especializados llevan los delitos más graves, entre ellos algunos de corrupción.",
+        "donde": "Hoja «Especializado» del mismo xlsx"
+      },
+      {
+        "nombre": "Juzgados municipales de control de garantías, 2022",
+        "valor": {
+          "despachos": 289,
+          "ingresos": 280857,
+          "egresos": 233312,
+          "inventario_final": 6286
+        },
+        "unidad": "procesos",
+        "contexto": "Audiencias previas (captura, imputación, medidas), de ahí el inventario mínimo.",
+        "donde": "Hoja «Municipal de garantías» del mismo xlsx"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la capacidad judicial observada: cuántos procesos entran, cuántos salen y cuántos quedan por despacho. Sirve para el denominador «capacidad de la Rama» que falta en el embudo de la Fiscalía. Trampas: el archivo no dice qué parte es Ley 906 y qué parte Ley 600 ni separa por delito; un egreso no es una sentencia; el nombre del funcionario está en la hoja y no debe copiarse. Los archivos de otros años no se abrieron: la estructura puede cambiar. Las hojas «Líderes sociales», «Extinción de dominio», «Foncolpuertos» y «OIT» existen y no se leyeron.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl 200 a la página de estadísticas y a la de 2022; descargado el xlsx penal de 2022 (271.549 bytes, 10 hojas) y sumadas las hojas por despacho con un lector propio; WebFetch de las listas de enlaces por año.",
+      "fecha": "2026-12"
+    },
+    "cita": "Consejo Superior de la Judicatura, Unidad de Desarrollo y Análisis Estadístico (2023). Estadísticas de movimiento de procesos, año 2022, enero a diciembre: penal. Rama Judicial."
+  },
+  {
+    "id": "cej-informe-spoa-2024",
+    "nombre": "Corporación Excelencia en la Justicia (2025), informe sobre el SPOA en 2024: «El 93 % de las denuncias penales no avanzan más allá de la indagación»",
+    "tipo": "documento",
+    "productor": "Corporación Excelencia en la Justicia (CEJ), con datos de la Fiscalía, el Consejo Superior de la Judicatura y el INPEC",
+    "url": "https://cej.org.co/destacados-home-page/el-93-de-las-denuncias-penales-en-colombia-no-avanzan-mas-alla-de-la-indagacion-revela-informe-de-la-cej-sobre-el-spoa/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html (nota de prensa del 17-oct-2025); el informe en pdf no se halló",
+    "cobertura": {
+      "desde": 2024,
+      "hasta": 2024,
+      "huecos": "Un solo año. La nota no describe la metodología ni da cifras por delito, salvo violencia intrafamiliar. No hay enlace al informe completo."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "noticias criminales ingresadas",
+      "origen de la noticia",
+      "casos activos por etapa",
+      "fiscales por 100 mil habitantes y provisionalidad",
+      "casos evacuados y motivo del archivo",
+      "tasa de absolución en juicio oral",
+      "origen de las condenas",
+      "presupuesto de la Fiscalía y de la Rama"
+    ],
+    "modulos": [
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Noticias criminales ingresadas en 2024",
+        "valor": 1870000,
+        "unidad": "noticias",
+        "contexto": "Origen: denuncia ciudadana 55,6 %, querellas 26,6 %, actos urgentes 14,7 %. La base abierta de la Fiscalía da 1,90 millones de filas creadas en 2024.",
+        "donde": "Nota web, sección «congestión en las etapas de investigación»"
+      },
+      {
+        "nombre": "Casos activos estancados en indagación",
+        "valor": 93.2,
+        "unidad": "% de los casos activos",
+        "contexto": "Contra 94,7 % de las filas creadas en 2024 y 91,7 % de todas las filas 2010-2026 en la base abierta (21.932.004 de 23.918.639).",
+        "donde": "Nota web"
+      },
+      {
+        "nombre": "Casos evacuados que se archivaron",
+        "valor": 81.9,
+        "unidad": "% de 1,45 millones de casos evacuados",
+        "contexto": "Solo el 3,7 % lo decidieron jueces en primera instancia. Bogotá pasa del 90 % de archivo.",
+        "donde": "Nota web"
+      },
+      {
+        "nombre": "Motivos del archivo: imposibilidad de identificar sujeto activo o pasivo",
+        "valor": 53.0,
+        "unidad": "% de los archivos",
+        "contexto": "Cota inferior del falso negativo por falta de identificación. Conducta atípica o inexistencia del hecho: 42,8 % (cota superior del falso positivo de la denuncia). Otras causales: 4,2 %.",
+        "donde": "Nota web"
+      },
+      {
+        "nombre": "Absolución en juicio oral",
+        "valor": 56.6,
+        "unidad": "% de los juicios orales",
+        "contexto": "Solo juicios completos; en violencia intrafamiliar pasa de 80 %. El CEJ la lee como acusaciones débiles, garantías o ambos.",
+        "donde": "Nota web"
+      },
+      {
+        "nombre": "Origen de las condenas",
+        "valor": {
+          "preacuerdos": 35.6,
+          "aceptacion_de_cargos": 13.8,
+          "juicio_completo": 22.0
+        },
+        "unidad": "% de las condenas",
+        "contexto": "Suman 71,4 %; la nota no explica el resto.",
+        "donde": "Nota web"
+      },
+      {
+        "nombre": "Fiscales por 100 mil habitantes",
+        "valor": 8.9,
+        "unidad": "fiscales por 100 mil",
+        "contexto": "79,9 % de ellos en provisionalidad.",
+        "donde": "Nota web"
+      },
+      {
+        "nombre": "Presupuesto apropiado de la Fiscalía en 2024",
+        "valor": 6.02,
+        "unidad": "billones de pesos",
+        "contexto": "39,2 % del gasto de la jurisdicción ordinaria; Rama Judicial completa: 15,35 billones.",
+        "donde": "Nota web"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es una nota de prensa de un centro de estudios sobre la justicia: las cifras se leyeron del texto de la nota y se contrastaron con la base abierta para 2024, pero el informe de origen no se pudo abrir. Se usa como control independiente de los embudos de la Fiscalía y como ancla de capacidad (fiscales por habitante). El CEJ ofrece también tableros de indicadores (congestión de la Rama Judicial, productividad por juez, entrada de noticias criminales) en https://cej.org.co/indicadores-de-justicia/, con páginas que responden 200 pero cuyos datos no se abrieron.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "curl 200 a la nota (154.925 bytes); cada cifra de la lista se buscó en el texto de la nota con una expresión regular; los dos indicadores del CEJ citados responden 200.",
+      "fecha": "2026-12"
+    },
+    "cita": "Corporación Excelencia en la Justicia (17-oct-2025). El 93 % de las denuncias penales en Colombia no avanzan más allá de la indagación, revela informe de la CEJ sobre el SPOA. cej.org.co."
+  },
+  {
+    "id": "dane-ecsc-cifra-oculta",
+    "nombre": "Encuesta de Convivencia y Seguridad Ciudadana (ECSC) del DANE: victimización, denuncia y cifra oculta",
+    "tipo": "encuesta",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/seguridad-y-defensa/encuesta-de-convivencia-y-seguridad-ciudadana-ecsc",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/SEGDEF-Microdatos",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf|xlsx|microdatos",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2024,
+      "huecos": "El boletín de 2024 (referencia de victimización 2023) está verificado y compara con 2020 y 2021. La serie histórica anterior está en una página aparte que no se abrió: https://www.dane.gov.co/index.php/estadisticas-por-tema/seguridad-y-defensa/encuesta-de-convivencia-y-seguridad-ciudadana-ecsc/encuesta-de-convivencia-y-seguridad-ciudadana-ecsc-historicos (no se verificó el año de inicio). La muestra de 2024 es de 100.298 personas en 36.138 hogares, con 13 ciudades con representatividad propia. Solo mide delitos con víctima personal (hurto, extorsión, riñas, delitos digitales): no mide corrupción ni delitos electorales."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "victimización por delito",
+      "denuncia",
+      "razones para no denunciar",
+      "cifra oculta por delito",
+      "denuncia por ciudad",
+      "percepción de inseguridad"
+    ],
+    "modulos": [
+      "opinion",
+      "estado"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tasa de denuncia de las víctimas de al menos un delito en 2023",
+        "valor": 30.8,
+        "unidad": "% de las personas de 15 años o más víctimas",
+        "contexto": "32,4 % en cabeceras y 21,7 % en centros poblados y rural disperso. Cifra oculta nacional: 69,2 %.",
+        "donde": "Boletín técnico ECSC 2024, sección 1.3 «Cifra oculta» (p. 20)"
+      },
+      {
+        "nombre": "Cifra oculta por delito, total nacional 2023",
+        "valor": {
+          "hurto_de_ganado": 87.9,
+          "rinas_y_peleas": 78.1,
+          "extorsion_o_intento": 76.8,
+          "hurto_a_personas": 68.4,
+          "incidentes_de_seguridad_digital": 66.8
+        },
+        "unidad": "% de las víctimas que no denunciaron",
+        "contexto": "Para el hurto a personas, la razón principal de no denunciar es «las autoridades no hacen nada» (46,1 %).",
+        "donde": "Boletín técnico ECSC 2024, p. 20-22"
+      },
+      {
+        "nombre": "Tasa de denuncia por ciudad, 2023",
+        "valor": {
+          "bogota": 43.1,
+          "medellin": 35.3,
+          "barranquilla": 32.4,
+          "manizales": 31.2,
+          "bucaramanga": 30.9,
+          "pasto": 30.2,
+          "villavicencio": 29.9,
+          "cali": 28.4,
+          "pereira": 28.0,
+          "monteria": 25.7,
+          "cartagena": 25.4,
+          "cucuta": 24.9,
+          "ibague": 24.0
+        },
+        "unidad": "% de las víctimas",
+        "contexto": "Bogotá y Medellín tienen las tasas más altas; el boletín trae además la variación 2021-2023 y su significancia estadística por ciudad.",
+        "donde": "Boletín técnico ECSC 2024, Gráfico 11"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Ancla del primer eslabón del embudo: que el hecho llegue a ser noticia criminal. Para hechos con víctima personal la probabilidad de denuncia es cercana a 0,31; para corrupción y delitos electorales no hay medida (no hay una víctima que denuncie): ahí la entrada a la Fiscalía es en buena parte de oficio, por compulsa de copias o por informe de órganos de control (De oficio más compulsa: 14,9 % de las noticias de administración pública y 20,4 % de las electorales, calculado con la base de la Fiscalía), y se mide mejor con las bases de F03 (hallazgos, SIRI). Descargados: boletín 2024 (pdf, 729.289 bytes) y anexo xlsx (543.732 bytes).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl 200 a la página, al boletín pdf, al anexo xlsx y al catálogo de microdatos; boletín convertido a texto con pdftotext y leídas las páginas de denuncia y cifra oculta.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (20-nov-2025). Encuesta de Convivencia y Seguridad Ciudadana (ECSC) 2024, periodo de referencia 2023. Boletín técnico. https://www.dane.gov.co/files/operaciones/ECSC/bol-ECSC-2024.pdf"
+  },
+  {
+    "id": "policia-capturas-3jdh-nmwu",
+    "nombre": "Reporte de capturas de la Policía Nacional (DIJIN), 2010 a jul-2026, por municipio y conducta",
+    "tipo": "eventos",
+    "productor": "Policía Nacional de Colombia, Dirección General (DIPON) y DIJIN",
+    "url": "https://www.datos.gov.co/d/3jdh-nmwu",
+    "url_datos": "https://www.datos.gov.co/resource/3jdh-nmwu.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api (SODA, sin token)",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "Del 1-ene-2010 al 31-jul-2026, extraído el 31-ago-2026; «cifras sujetas a variación, en proceso de integración y consolidación con información de Fiscalía». 3.746.786 filas, todas con cantidad = 1."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "departamento",
+      "municipio",
+      "codigo_dane (8 dígitos: los 5 primeros son el municipio)",
+      "fecha_hecho",
+      "genero",
+      "descripcion_conducta_captura (artículo del Código Penal)",
+      "grupo_etario",
+      "cantidad"
+    ],
+    "modulos": [
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Capturas por conducta, 2010-jul 2026",
+        "valor": {
+          "homicidio_art_103": 96856,
+          "cohecho_por_dar_u_ofrecer_art_407": 9001,
+          "peculado_por_apropiacion_art_397": 2483,
+          "concusion_art_404": 1365,
+          "cohecho_propio_art_405": 534,
+          "contrato_sin_requisitos_art_410": 373,
+          "corrupcion_de_sufragante_art_390": 235,
+          "constrenimiento_al_sufragante_art_387": 36,
+          "fraude_al_sufragante_art_388": 32
+        },
+        "unidad": "capturas",
+        "contexto": "Comparadas con los procesos de Fiscalía: el cohecho por dar u ofrecer tiene capturas para el 62 % de sus procesos (flagrancia), el peculado por apropiación para el 7 % y la corrupción de sufragante para el 5 %. Eslabón captura → proceso.",
+        "donde": "API: group by descripcion_conducta_captura con like '%HOMICIDIO%', '%COHECHO%', '%PECULADO%', '%SUFRAGANTE%', '%CONCUSI%'"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Una captura no es una condena ni siquiera una imputación. Sirve para separar los delitos de flagrancia (cohecho a un agente, homicidio) de los que se investigan sin captura (peculado, contratación, delitos electorales): el segundo grupo es el que mide la detección en el motor de desvío. El código DANE de 8 dígitos termina en «000».",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl 200 a la página; API con conteo total y agrupaciones por conducta; muestra de 2 filas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Policía Nacional de Colombia, DIJIN (2026). Reporte Capturas Policía Nacional. Portal de Datos Abiertos, conjunto 3jdh-nmwu."
+  },
+  {
+    "id": "mindefensa-homicidio-m8fd-ahd9",
+    "nombre": "Homicidio (víctimas) del Ministerio de Defensa: 2003 a 2026 por municipio y fecha",
+    "tipo": "eventos",
+    "productor": "Ministerio de Defensa Nacional (con datos de Policía y Fiscalía)",
+    "url": "https://www.datos.gov.co/d/m8fd-ahd9",
+    "url_datos": "https://www.datos.gov.co/resource/m8fd-ahd9.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api (SODA, sin token)",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2026,
+      "huecos": "346.287 filas, actualizado el 17-nov-2026. Solo homicidio intencional (344.355) y feminicidio (1.932)."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "fecha_hecho",
+      "cod_depto",
+      "cod_muni",
+      "zona",
+      "sexo",
+      "arma_medio",
+      "_modalidad_presunta",
+      "spoa_caracterizacion",
+      "cantidad"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Víctimas de homicidio por año del hecho",
+        "valor": {
+          "2010": 14782,
+          "2013": 14752,
+          "2016": 12015,
+          "2019": 12547,
+          "2021": 13685,
+          "2024": 13414
+        },
+        "unidad": "filas (casi todas con cantidad = 1)",
+        "contexto": "Denominador de víctimas para el embudo del homicidio. Los condenados por homicidio (art. 103) de la cohorte de cada año equivalen a 0,29 a 0,49 por víctima.",
+        "donde": "API: group by date_extract_y(fecha_hecho)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Se usa como verdad de campo de los hechos para el embudo del homicidio, porque el número de procesos de la Fiscalía por homicidio es 2,5 a 3 veces las víctimas (hallazgos de cadáver y reclasificaciones). Cifras del mismo orden que las de Medicina Legal (vtub-3de2), con diferencias de hasta 6 % en uno u otro sentido entre 2015 y 2024.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl 200 a la página; API con conteo, agrupación por año y por caracterización; muestra de 3 filas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional (2026). Homicidio. Portal de Datos Abiertos, conjunto m8fd-ahd9."
+  },
+  {
+    "id": "inmlcf-presuntos-homicidios-vtub-3de2",
+    "nombre": "Presuntos homicidios, Colombia 2015-2024, cifras definitivas (Instituto Nacional de Medicina Legal)",
+    "tipo": "microdatos",
+    "productor": "Instituto Nacional de Medicina Legal y Ciencias Forenses",
+    "url": "https://www.datos.gov.co/d/vtub-3de2",
+    "url_datos": "https://www.datos.gov.co/resource/vtub-3de2.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api (SODA, sin token)",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2024,
+      "huecos": "125.284 registros, actualizado el 19-sep-2025. Solo víctimas de las que Medicina Legal tuvo conocimiento."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "año, mes, día y hora del hecho",
+      "codigo_dane_municipio",
+      "sexo, edad, escolaridad, pertenencia grupal",
+      "escenario, zona, circunstancia",
+      "manera de muerte, mecanismo causal",
+      "presunto agresor"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Presuntos homicidios por año del hecho",
+        "valor": {
+          "2015": 11585,
+          "2016": 11532,
+          "2017": 11373,
+          "2018": 12130,
+          "2019": 11880,
+          "2020": 11326,
+          "2021": 13238,
+          "2022": 13939,
+          "2023": 14260,
+          "2024": 14021
+        },
+        "unidad": "víctimas",
+        "contexto": "Segundo control, independiente de la Policía, de los hechos de homicidio.",
+        "donde": "API: group by a_o_del_hecho"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La serie de víctimas contra la que se puede validar el embudo del homicidio y la cobertura de las víctimas de la Fiscalía (que las supera entre 9 y 27 % desde 2018).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl 200 a la página; API con conteo y agrupación por año; muestra de 3 filas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Instituto Nacional de Medicina Legal y Ciencias Forenses (2025). Presuntos Homicidios. Colombia, 2015 a 2024. Cifras definitivas. Portal de Datos Abiertos, conjunto vtub-3de2."
+  },
+  {
+    "id": "consejo-estado-perdida-investidura",
+    "nombre": "Pérdidas de investidura de congresistas 1991-2022 (Consejo de Estado) y actualización",
+    "tipo": "eventos",
+    "productor": "Consejo de Estado",
+    "url": "https://www.datos.gov.co/d/r6w4-eyn9",
+    "url_datos": "https://www.datos.gov.co/resource/r6w4-eyn9.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api (SODA, sin token)",
+    "cobertura": {
+      "desde": 1991,
+      "hasta": 2022,
+      "huecos": "658 decisiones hasta enero de 2022. Una segunda base (pywa-cq2f, actualizada el 1-ago-2024) trae 30 decisiones de 2023 con la misma estructura: https://www.datos.gov.co/d/pywa-cq2f. Mezcla primera instancia, segunda instancia y decisiones de trámite."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "procedimiento e instancia",
+      "año y fecha de la decisión",
+      "cargo del investigado y circunscripción",
+      "período del cargo",
+      "partido político",
+      "causales y sustento normativo",
+      "decisión",
+      "aclaraciones y salvamentos de voto"
+    ],
+    "modulos": [
+      "politica",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Decisiones que decretan la pérdida de investidura",
+        "valor": {
+          "decreta": 81,
+          "decreta_en_primera_instancia": 2,
+          "confirma_decreta": 2,
+          "total_registros": 658
+        },
+        "unidad": "registros",
+        "contexto": "85 de 658 registros (12,9 %). Las decisiones negativas son «deniega» 372, «rechaza» 95 y «niega» 36. Mezcla instancias: no es una tasa por demanda.",
+        "donde": "API: group by decisi_n"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Mide el costo de exposición de un congresista cuando hay demanda y fallo del Consejo de Estado (pérdida del cargo). Trae nombres de demandantes y demandados (decisiones públicas): usar solo conteos por año, partido y causal. Las personas no se copiaron. La Corte Suprema (investigaciones penales de aforados, la parapolítica) no tiene base abierta equivalente que se haya hallado.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl 200 a la página; API con conteo (658) y agrupación por decisión y año; muestra de 3 filas; conteo de pywa-cq2f (30).",
+      "fecha": "2026-12"
+    },
+    "cita": "Consejo de Estado (2022). Pérdidas de Investidura de Congresistas 1991-2022. Portal de Datos Abiertos, conjunto r6w4-eyn9."
+  },
+  {
+    "id": "inpec-poblacion-intramural-ux6v-gpit",
+    "nombre": "Población intramural a cargo del INPEC por código DIVIPOLA: capacidad, población y hacinamiento por establecimiento y mes",
+    "tipo": "panel",
+    "productor": "Instituto Nacional Penitenciario y Carcelario (INPEC)",
+    "url": "https://www.datos.gov.co/d/ux6v-gpit",
+    "url_datos": "https://www.datos.gov.co/resource/ux6v-gpit.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api (SODA, sin token)",
+    "cobertura": {
+      "desde": 2022,
+      "hasta": 2026,
+      "huecos": "7.457 filas por establecimiento y mes, de 2022 a 2026. No separa sindicados de condenados ni da el delito. Hay dos tablas más (mjt9-2zwc por nivel académico y sexo y 58aq-7nep por edad y sexo) con la situación jurídica (condenado o sindicado) por establecimiento, 125 filas cada una, sin delito ni año."
+    },
+    "unidad": "entidad-anual",
+    "variables": [
+      "anno, mes",
+      "regional",
+      "codigo_establecimiento y nombre",
+      "capacidad",
+      "poblacion",
+      "sobrepoblacion",
+      "hacinamiento",
+      "codigo_municipio",
+      "codigo_departamento"
+    ],
+    "modulos": [
+      "estado"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es la capacidad de ejecutar la pena: el hacinamiento es el costo de que las penas se cumplan. No da la pena por delito, que sale del Código Penal (ver ley-599-2000-codigo-penal). El portal de estadísticas de INPEC (https://www.inpec.gov.co/estadisticas-/tableros-estadisticos) respondió 404.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl 200 a la página; API con conteo y agrupación por año; muestra de 3 filas; las dos tablas de situación jurídica con 125 filas cada una.",
+      "fecha": "2026-12"
+    },
+    "cita": "INPEC (2026). Población Intramural a Cargo del INPEC por Códigos DIVIPOLA. Portal de Datos Abiertos, conjunto ux6v-gpit."
+  },
+  {
+    "id": "cne-cuentas-claras-ingresos-2019",
+    "nombre": "Ingresos de campaña reportados en «Cuentas Claras» al Consejo Nacional Electoral, elecciones locales de 2019",
+    "tipo": "microdatos",
+    "productor": "Consejo Nacional Electoral",
+    "url": "https://www.datos.gov.co/d/jgra-rz2t",
+    "url_datos": "https://www.datos.gov.co/resource/jgra-rz2t.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api (SODA, sin token)",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2019,
+      "huecos": "188.171 filas de ingresos de las campañas de las elecciones locales de 2019, actualizadas el 19-nov-2021. No se halló la misma base para otras elecciones ni la de gastos."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "candidato y cargo",
+      "departamento, municipio y localidad",
+      "organización política y coalición",
+      "tipo de ingreso",
+      "valor del ingreso",
+      "fecha y concepto",
+      "identificación y nombre del aportante (personas: no copiar)"
+    ],
+    "modulos": [
+      "politica",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Trae identificación y nombre de personas aportantes: usar solo agregados por municipio, cargo y tipo de ingreso. Permite calibrar el dinero legal que mueve una campaña local, contra el que los delitos de financiación con fuentes prohibidas (arts. 396A a 396C) y de topes aparecen en la Fiscalía: solo 262 y 71 procesos, 97 % en indagación.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl 200 a la página; conteo por API (188.171); muestra de 3 filas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Consejo Nacional Electoral (2021). Base ingresos cuentas claras 2019. Portal de Datos Abiertos, conjunto jgra-rz2t."
+  },
+  {
+    "id": "ley-599-2000-codigo-penal",
+    "nombre": "Ley 599 de 2000, Código Penal: títulos XIV (mecanismos de participación democrática) y XV (administración pública) y homicidio, con sus penas en el texto de la Secretaría del Senado",
+    "tipo": "documento",
+    "productor": "Secretaría del Senado de la República (base de datos de normas)",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0599_2000.html",
+    "url_datos": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0599_2000_pr015.html",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2026,
+      "huecos": "El texto se divide en partes (pr001 a pr033): el título XIV y el artículo 397 están en pr015, y los artículos 404 a 412 en pr016. Las penas son las «aumentadas por el artículo 14 de la Ley 890 de 2004», con notas de vigencia que remiten a la Ley 1474 de 2011 (art. 33) y a la Ley 1864 de 2017: no se leyeron esas notas, así que cada rango se debe cotejar con la última modificación antes de usarlo."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "pena de prisión en meses o años",
+      "multa en salarios mínimos",
+      "inhabilitación para funciones públicas"
+    ],
+    "modulos": [
+      "estado",
+      "politica",
+      "alianzas"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Homicidio, art. 103",
+        "valor": {
+          "min": 208,
+          "max": 450
+        },
+        "unidad": "meses de prisión",
+        "contexto": "Texto con las penas aumentadas por la Ley 890 de 2004.",
+        "donde": "pr003, art. 103"
+      },
+      {
+        "nombre": "Peculado por apropiación, art. 397",
+        "valor": {
+          "min": 96,
+          "max": 270
+        },
+        "unidad": "meses de prisión",
+        "contexto": "Multa igual al valor de lo apropiado, hasta 50.000 SMLMV, e inhabilitación por el mismo término; la pena se agrava si lo apropiado supera 200 SMLMV.",
+        "donde": "pr015, art. 397"
+      },
+      {
+        "nombre": "Concusión, art. 404",
+        "valor": {
+          "min": 96,
+          "max": 180
+        },
+        "unidad": "meses de prisión",
+        "contexto": "Multa de 66,66 a 150 SMLMV; inhabilitación de 80 a 144 meses.",
+        "donde": "pr016, art. 404"
+      },
+      {
+        "nombre": "Cohecho propio, art. 405",
+        "valor": {
+          "min": 80,
+          "max": 144
+        },
+        "unidad": "meses de prisión",
+        "contexto": "Multa de 66,66 a 150 SMLMV; inhabilitación de 80 a 144 meses.",
+        "donde": "pr016, art. 405"
+      },
+      {
+        "nombre": "Cohecho por dar u ofrecer, art. 407",
+        "valor": {
+          "min": 48,
+          "max": 108
+        },
+        "unidad": "meses de prisión",
+        "contexto": "Multa de 66,66 a 150 SMLMV; inhabilitación.",
+        "donde": "pr016, art. 407"
+      },
+      {
+        "nombre": "Interés indebido en la celebración de contratos, art. 409",
+        "valor": {
+          "min": 64,
+          "max": 216
+        },
+        "unidad": "meses de prisión",
+        "contexto": "Multa de 66,66 a 300 SMLMV; inhabilitación de 80 a 216 meses.",
+        "donde": "pr016, art. 409"
+      },
+      {
+        "nombre": "Contrato sin cumplimiento de requisitos legales, art. 410",
+        "valor": {
+          "min": 64,
+          "max": 216
+        },
+        "unidad": "meses de prisión",
+        "contexto": "Multa de 66,66 a 300 SMLMV; inhabilitación de 80 a 216 meses.",
+        "donde": "pr016, art. 410"
+      },
+      {
+        "nombre": "Enriquecimiento ilícito de servidor público, art. 412 (texto de la Ley 1474 de 2011)",
+        "valor": {
+          "min": 9,
+          "max": 15
+        },
+        "unidad": "años de prisión",
+        "contexto": "Multa del doble del enriquecimiento hasta 50.000 SMLMV; inhabilitación de 96 a 180 meses.",
+        "donde": "pr016, art. 412"
+      },
+      {
+        "nombre": "Constreñimiento al sufragante, art. 387",
+        "valor": {
+          "min": 4,
+          "max": 9
+        },
+        "unidad": "años de prisión",
+        "contexto": "Texto de la Ley 1864 de 2017; multa de 50 a 200 SMLMV.",
+        "donde": "pr015, art. 387"
+      },
+      {
+        "nombre": "Fraude al sufragante, art. 388; voto fraudulento, art. 391",
+        "valor": {
+          "min": 4,
+          "max": 8
+        },
+        "unidad": "años de prisión",
+        "contexto": "Multa de 50 a 200 SMLMV (Ley 1864 de 2017).",
+        "donde": "pr015, arts. 388 y 391"
+      },
+      {
+        "nombre": "Corrupción de sufragante, art. 390",
+        "valor": {
+          "min": 4,
+          "max": 8
+        },
+        "unidad": "años de prisión",
+        "contexto": "Multa de 200 a 1.000 SMLMV (Ley 1864 de 2017); la misma pena para el sufragante que acepte.",
+        "donde": "pr015, art. 390"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Da la «pena» del producto probabilidad × pena de la sanción esperada. Una pena en el código no es la pena que se cumple: hay rebajas por preacuerdo y aceptación de cargos (la mitad de las condenas de 2024 según el CEJ), subrogados y prescripción. La Fiscalía agrupa los delitos con los mismos títulos del código: «Delitos contra mecanismos de participación democrática» (título XIV) y «contra la administración pública» (título XV), como se confirmó en el texto.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl 200 al índice y a las partes pr003, pr015 y pr016; extraídos los textos de los artículos 103, 387 a 391, 397 y 404 a 412 con una expresión regular. WebFetch falló (conexión rechazada), así que se leyó con curl.",
+      "fecha": "2026-12"
+    },
+    "cita": "Congreso de la República (2000). Ley 599 de 2000, por la cual se expide el Código Penal. Secretaría del Senado, base de datos de normas."
+  },
+  {
+    "id": "moe-cartilla-delitos-electorales",
+    "nombre": "Misión de Observación Electoral (MOE), «Irregularidades y delitos electorales», cartilla (sexta edición)",
+    "tipo": "documento",
+    "productor": "Misión de Observación Electoral (MOE)",
+    "url": "https://moe.org.co/pdf-cartilla-irregularidades-y-delitos-electorales/",
+    "url_datos": "https://moe.org.co/wp-content/uploads/2023/01/Cartilla-C-2023.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2023,
+      "hasta": 2023,
+      "huecos": "La página dice «sexta edición» y el pdf es de enero de 2023 (según la ruta del archivo). Se confirmó que el pdf responde 200; no se leyó su contenido."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "catálogo de irregularidades y delitos electorales",
+      "ruta de denuncia"
+    ],
+    "modulos": [
+      "politica"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Documento de estructura: dice qué es cada delito electoral y a quién se denuncia. No lleva cifras de Fiscalía: la búsqueda en su sitio no halló informes de impunidad. Pendiente de leer.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "curl 200 a la página y al pdf (el servidor no da longitud, size 0 en HEAD); título de la página leído.",
+      "fecha": "2026-12"
+    },
+    "cita": "Misión de Observación Electoral (2023). Cartilla MOE: Irregularidades y delitos electorales, sexta edición. https://moe.org.co/"
+  },
+  {
+    "id": "becker-1968-crime-and-punishment",
+    "nombre": "Becker (1968), «Crime and Punishment: An Economic Approach»",
+    "tipo": "estudio",
+    "productor": "Journal of Political Economy 76(2): 169-217",
+    "url": "https://ideas.repec.org/a/ucp/jpolec/v76y1968p169.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Teoría: el delito se comete si la ganancia supera la probabilidad de condena por la pena. La página de IDEAS no trae resumen y el artículo está tras el muro del editor (DOI 10.1086/259394, que redirige al sitio de la Universidad de Chicago con 403 a los robots)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "probabilidad de condena",
+      "severidad de la pena",
+      "ganancia del delito"
+    ],
+    "modulos": [
+      "parametros",
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es el esqueleto de la ecuación de sanción esperada: ganancia > p(detección) × p(condena | detección) × pena descontada. En los datos de este hueco p(detección) × p(condena) sale de las cohortes de la Fiscalía y la pena sale del Código Penal.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "curl 200 a la página de IDEAS; Crossref confirma el DOI, la revista, el volumen, el número y las páginas 169-217.",
+      "fecha": "2026-12"
+    },
+    "cita": "Becker, G. S. (1968). Crime and Punishment: An Economic Approach. Journal of Political Economy, 76(2), 169-217. doi:10.1086/259394."
+  },
+  {
+    "id": "olken-2007-monitoring-corruption",
+    "nombre": "Olken (2007), «Monitoring Corruption: Evidence from a Field Experiment in Indonesia»",
+    "tipo": "estudio",
+    "productor": "Journal of Political Economy 115(2): 200-249; NBER Working Paper 11753",
+    "url": "https://www.nber.org/papers/w11753",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Experimento de campo con más de 600 proyectos de caminos de aldea en Indonesia; el periodo no se leyó. No es Colombia."
+    },
+    "unidad": "proyecto",
+    "variables": [
+      "probabilidad anunciada de auditoría",
+      "gasto no explicado (diferencia entre el gasto reportado y la estimación de ingenieros)"
+    ],
+    "modulos": [
+      "parametros",
+      "estado"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de subir la probabilidad de auditoría de 4 % a 100 % sobre el gasto no explicado",
+        "valor": -8,
+        "unidad": "puntos porcentuales del gasto",
+        "contexto": "Aldeas de Indonesia; el efecto cubre el monto total de los caminos. Es el ancla de la elasticidad de la fuga frente a la detección: la fuga no desaparece aunque se audite todo.",
+        "donde": "NBER w11753, resumen (leído por WebFetch)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "El resumen se leyó en la página del NBER; el cuerpo no. Validez externa a Colombia incierta.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "curl 200 a la página del NBER; Crossref confirma el DOI 10.1086/517935 (JPE 115(2), 200-249, 2007); WebFetch leyó el resumen y el efecto de 8 puntos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Olken, B. A. (2007). Monitoring Corruption: Evidence from a Field Experiment in Indonesia. Journal of Political Economy, 115(2), 200-249. doi:10.1086/517935."
+  },
+  {
+    "id": "avis-ferraz-finan-2018-audits",
+    "nombre": "Avis, Ferraz y Finan (2018), «Do Government Audits Reduce Corruption? Estimating the Impacts of Exposing Corrupt Politicians»",
+    "tipo": "estudio",
+    "productor": "Journal of Political Economy 126(5): 1912-1964; NBER Working Paper 22443",
+    "url": "https://www.nber.org/papers/w22443",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Programa de auditorías aleatorias de municipios en Brasil. No es Colombia. Las cifras salen del resumen; el modelo estructural y su tabla de costos no electorales no se leyeron."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "auditoría pasada",
+      "corrupción posterior",
+      "acción legal posterior",
+      "costos no electorales"
+    ],
+    "modulos": [
+      "parametros",
+      "estado",
+      "politica",
+      "alianzas"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de haber sido auditado antes sobre la corrupción posterior",
+        "valor": -8,
+        "unidad": "% de la corrupción",
+        "contexto": "Municipios de Brasil; auditorías aleatorias de fondos federales.",
+        "donde": "NBER w22443, resumen (leído por WebFetch)"
+      },
+      {
+        "nombre": "Efecto de haber sido auditado antes sobre la probabilidad de una acción legal posterior",
+        "valor": 20,
+        "unidad": "% de aumento",
+        "contexto": "Mismo diseño. El modelo estima que la reducción de la corrupción viene sobre todo del temor a costos no electorales (consecuencias legales).",
+        "donde": "NBER w22443, resumen (leído por WebFetch)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Ancla del canal «costo de exposición»: la detección sube el costo legal esperado, no solo el electoral. El DOI de la revista, comprobado en Crossref, es 10.1086/699209 (no el 10.1086/697742, que es otro artículo).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "curl 200 a la página del NBER; Crossref confirma el DOI 10.1086/699209 (JPE 126(5), 1912-1964, 2018); WebFetch leyó el resumen.",
+      "fecha": "2026-12"
+    },
+    "cita": "Avis, E., Ferraz, C. y Finan, F. (2018). Do Government Audits Reduce Corruption? Estimating the Impacts of Exposing Corrupt Politicians. Journal of Political Economy, 126(5), 1912-1964. doi:10.1086/699209."
+  },
+  {
+    "id": "ferraz-finan-2008-exposing-corrupt-politicians",
+    "nombre": "Ferraz y Finan (2008), «Exposing Corrupt Politicians: The Effects of Brazil's Publicly Released Audits on Electoral Outcomes»",
+    "tipo": "estudio",
+    "productor": "Quarterly Journal of Economics 123(2): 703-745",
+    "url": "https://ideas.repec.org/a/oup/qjecon/v123y2008i2p703-745..html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2004,
+      "huecos": "Municipios de Brasil auditados antes o después de las elecciones de 2004. No es Colombia. La página de IDEAS solo trae el resumen sin cifras: el efecto en puntos de reelección no se extrajo."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "irregularidades encontradas en la auditoría",
+      "divulgación antes de las elecciones",
+      "reelección del alcalde",
+      "radio local"
+    ],
+    "modulos": [
+      "parametros",
+      "politica",
+      "medios"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Costo electoral de la exposición y papel de los medios locales: el efecto fue mayor donde había radio local. El valor del efecto queda pendiente de leer del artículo.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "curl 200 a la página de IDEAS; Crossref confirma el DOI 10.1162/qjec.2008.123.2.703; WebFetch leyó el resumen (sin cifras).",
+      "fecha": "2026-12"
+    },
+    "cita": "Ferraz, C. y Finan, F. (2008). Exposing Corrupt Politicians: The Effects of Brazil's Publicly Released Audits on Electoral Outcomes. Quarterly Journal of Economics, 123(2), 703-745. doi:10.1162/qjec.2008.123.2.703."
+  },
+  {
+    "id": "chalfin-mccrary-2017-criminal-deterrence",
+    "nombre": "Chalfin y McCrary (2017), «Criminal Deterrence: A Review of the Literature»",
+    "tipo": "estudio",
+    "productor": "Journal of Economic Literature 55(1): 5-48",
+    "url": "https://ideas.repec.org/a/aea/jeclit/v55y2017i1p5-48.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Revisión de literatura, mayormente de Estados Unidos. La página trae el resumen sin elasticidades."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "presencia policial",
+      "severidad de la pena",
+      "oportunidades de trabajo legal"
+    ],
+    "modulos": [
+      "parametros",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Respalda un diseño del freno de Becker en el que pesa la certeza (detección) y no la severidad: «considerable evidencia» de que el delito responde a la presencia policial y al empleo legal, y mucha menos de que responda a la severidad de la sanción. Las elasticidades concretas están en el texto completo y no se extrajeron.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "curl 200 a la página de IDEAS; Crossref confirma el DOI 10.1257/jel.20141147; WebFetch leyó el resumen.",
+      "fecha": "2026-12"
+    },
+    "cita": "Chalfin, A. y McCrary, J. (2017). Criminal Deterrence: A Review of the Literature. Journal of Economic Literature, 55(1), 5-48. doi:10.1257/jel.20141147."
+  }
+]
