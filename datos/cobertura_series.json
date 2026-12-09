@@ -1,0 +1,2358 @@
+{
+ "meta": {
+  "titulo": "Cobertura de series para M1 y M2 en modo forzado",
+  "fecha": "2026-12-09",
+  "generado_por": "tools/cobertura.js",
+  "ventana": [
+   1970,
+   2026
+  ],
+  "criterio": "años con valor de la serie principal (la definición que pide el contrato) dentro de la ventana de cada componente; los suplentes solo se anotan como «otra definición»",
+  "variables_m1": 41,
+  "variables_m2": 21,
+  "estados_por_variable": {
+   "completa_salvo_2026": 2,
+   "sin_serie": 15,
+   "parcial": 21,
+   "no_es_serie": 19,
+   "no_nacional": 4,
+   "completa": 1
+  },
+  "estados_por_componente": {
+   "completa_salvo_2026": 18,
+   "sin_serie": 34,
+   "completa": 5,
+   "no_es_serie": 19,
+   "no_nacional": 5,
+   "parcial": 19
+  }
+ },
+ "variables": [
+  {
+   "id": "m1.precios",
+   "dueno": "M1",
+   "variable": "Precios reales de las materias primas, ln P (café, petróleo, carbón, oro)",
+   "unidad": "log del índice real (2000 = 100, deflactado con el MUV)",
+   "estado": "completa_salvo_2026",
+   "componentes": [
+    {
+     "nombre": "café arábica, real (deflactado con el MUV)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "CAFE_ARABICA_REALMUV2000",
+       "anios": "1960-2025",
+       "unidad": "índice real, 2000 = 100 (deflactado con el MUV del Banco Mundial)",
+       "fuente": "f16-bm-pink-sheet-commodities-1960-2026"
+      },
+      {
+       "id": "CAFE_ARABICA_REAL2000",
+       "anios": "1960-2026",
+       "unidad": "índice real, 2000 = 100 (deflactado con el IPC-U de EE.UU.)",
+       "fuente": "f16-bm-pink-sheet-commodities-1960-2026"
+      }
+     ],
+     "principal": "CAFE_ARABICA_REALMUV2000",
+     "presentes": "1970-2025",
+     "faltan": "2026",
+     "solo_con_otra_definicion": "2026"
+    },
+    {
+     "nombre": "petróleo (promedio Brent, Dubái y WTI), real",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "PETROLEO_PROM_BM_REALMUV2000",
+       "anios": "1960-2025",
+       "unidad": "índice real, 2000 = 100 (deflactado con el MUV del Banco Mundial)",
+       "fuente": "f16-bm-pink-sheet-commodities-1960-2026"
+      },
+      {
+       "id": "PETROLEO_PROM_BM_REAL2000",
+       "anios": "1960-2026",
+       "unidad": "índice real, 2000 = 100 (deflactado con el IPC-U de EE.UU.)",
+       "fuente": "f16-bm-pink-sheet-commodities-1960-2026"
+      }
+     ],
+     "principal": "PETROLEO_PROM_BM_REALMUV2000",
+     "presentes": "1970-2025",
+     "faltan": "2026",
+     "solo_con_otra_definicion": "2026"
+    },
+    {
+     "nombre": "carbón de Australia, real",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "CARBON_AUSTRALIA_REALMUV2000",
+       "anios": "1970-2025",
+       "unidad": "índice real, 2000 = 100 (deflactado con el MUV del Banco Mundial)",
+       "fuente": "f16-bm-pink-sheet-commodities-1960-2026"
+      },
+      {
+       "id": "CARBON_AUSTRALIA_REAL2000",
+       "anios": "1970-2026",
+       "unidad": "índice real, 2000 = 100 (deflactado con el IPC-U de EE.UU.)",
+       "fuente": "f16-bm-pink-sheet-commodities-1960-2026"
+      }
+     ],
+     "principal": "CARBON_AUSTRALIA_REALMUV2000",
+     "presentes": "1970-2025",
+     "faltan": "2026",
+     "solo_con_otra_definicion": "2026"
+    },
+    {
+     "nombre": "oro, real",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "ORO_REALMUV2000",
+       "anios": "1960-2025",
+       "unidad": "índice real, 2000 = 100 (deflactado con el MUV del Banco Mundial)",
+       "fuente": "f16-bm-pink-sheet-commodities-1960-2026"
+      },
+      {
+       "id": "ORO_REAL2000",
+       "anios": "1960-2026",
+       "unidad": "índice real, 2000 = 100 (deflactado con el IPC-U de EE.UU.)",
+       "fuente": "f16-bm-pink-sheet-commodities-1960-2026"
+      }
+     ],
+     "principal": "ORO_REALMUV2000",
+     "presentes": "1970-2025",
+     "faltan": "2026",
+     "solo_con_otra_definicion": "2026"
+    }
+   ]
+  },
+  {
+   "id": "m1.cafe_interno",
+   "dueno": "M1",
+   "variable": "Precio interno del café",
+   "unidad": "log de pesos constantes por carga de 125 kg",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "precio interno del café por carga",
+     "estado": "sin_serie",
+     "por": "no hay serie del precio interno en datos/",
+     "en_el_catalogo": [
+      "fnc-estadisticas-cafeteras"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1.ti",
+   "dueno": "M1",
+   "variable": "Términos de intercambio TI",
+   "unidad": "índice, 2000 = 100",
+   "estado": "completa_salvo_2026",
+   "componentes": [
+    {
+     "nombre": "términos de intercambio (cuentas nacionales)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "TOT_CUENTAS_NACIONALES_2000",
+       "anios": "1960-2025",
+       "unidad": "índice, 2000 = 100",
+       "fuente": "wdi-colombia-api"
+      },
+      {
+       "id": "TOT_CEPAL_BIENES_2000",
+       "anios": "1980-2025",
+       "unidad": "índice, 2000 = 100",
+       "fuente": "cepalstat-colombia"
+      },
+      {
+       "id": "TOT_UVI_BM_2000",
+       "anios": "1980-2025",
+       "unidad": "índice, 2000 = 100",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "TOT_CUENTAS_NACIONALES_2000",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    }
+   ]
+  },
+  {
+   "id": "m1.tasas_ext",
+   "dueno": "M1",
+   "variable": "Tasa de la Reserva Federal, Tesoro a 5 y 10 años, inflación de EE. UU. y MUV",
+   "unidad": "% anual; índice",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "tasa de los fondos federales",
+     "estado": "completa",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "EEUU_FEDFUNDS_PROM",
+       "anios": "1960-2026",
+       "unidad": "% anual",
+       "fuente": "h7-fred-fedfunds-dff-tasa-efectiva-fondos-federales"
+      }
+     ],
+     "principal": "EEUU_FEDFUNDS_PROM",
+     "presentes": "1970-2026",
+     "faltan": ""
+    },
+    {
+     "nombre": "Tesoro a 10 años",
+     "estado": "completa",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "EEUU_GS10_PROM",
+       "anios": "1960-2026",
+       "unidad": "% anual",
+       "fuente": "h7-fred-gs5-gs10-rendimiento-tesoro-mensual"
+      }
+     ],
+     "principal": "EEUU_GS10_PROM",
+     "presentes": "1970-2026",
+     "faltan": ""
+    },
+    {
+     "nombre": "Tesoro a 5 años",
+     "estado": "sin_serie",
+     "por": "solo hay el de 10 años; el de 5 años está en el catálogo como serie mensual",
+     "en_el_catalogo": [
+      "h7-fred-gs5-gs10-rendimiento-tesoro-mensual"
+     ]
+    },
+    {
+     "nombre": "inflación de EE. UU. (dic-dic)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "EEUU_INFLACION_DIC",
+       "anios": "1960-2025",
+       "unidad": "% anual",
+       "fuente": null
+      },
+      {
+       "id": "EEUU_INFLACION_PROM",
+       "anios": "1961-2026",
+       "unidad": "% anual",
+       "fuente": null
+      }
+     ],
+     "principal": "EEUU_INFLACION_DIC",
+     "presentes": "1970-2025",
+     "faltan": "2026",
+     "solo_con_otra_definicion": "2026"
+    },
+    {
+     "nombre": "MUV (índice de valor unitario de manufacturas)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "MUV_BM_2000",
+       "anios": "1960-2025",
+       "unidad": "índice, 2000 = 100",
+       "fuente": "f16-bm-pink-sheet-commodities-1960-2026"
+      }
+     ],
+     "principal": "MUV_BM_2000",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    }
+   ]
+  },
+  {
+   "id": "m1.crisis_global",
+   "dueno": "M1",
+   "variable": "Régimen de crisis global G",
+   "unidad": "0 o 1",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "régimen de crisis global G (0/1)",
+     "estado": "no_es_serie",
+     "por": "se define por la lista de años de M1.3 (1982, 1998, 2009, 2020), no por una serie"
+    }
+   ]
+  },
+  {
+   "id": "m1.exposicion",
+   "dueno": "M1",
+   "variable": "Exposiciones fijas por municipio E y precio por exposición x",
+   "unidad": "unidad de la exposición × log del precio",
+   "estado": "no_nacional",
+   "componentes": [
+    {
+     "nombre": "exposición fija por municipio y precio por exposición",
+     "estado": "no_nacional",
+     "por": "es municipal; entra con la base H4 de M4"
+    }
+   ]
+  },
+  {
+   "id": "m1.mercado_deuda_obs",
+   "dueno": "M1",
+   "variable": "EMBI (spread), calificaciones, VIX y tasas de los TES observados",
+   "unidad": "puntos básicos; escala; puntos; % anual",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "EMBI (spread) de Colombia",
+     "estado": "sin_serie",
+     "por": "está en el catálogo (diario y mensual), no en las series nacionales",
+     "en_el_catalogo": [
+      "h7-bcrp-embig-colombia-mensual-pn01133xm"
+     ]
+    },
+    {
+     "nombre": "calificaciones soberanas",
+     "estado": "sin_serie",
+     "por": "está en el catálogo",
+     "en_el_catalogo": [
+      "f02-irc-calificacion-credito-historica-1993-2026"
+     ]
+    },
+    {
+     "nombre": "VIX",
+     "estado": "sin_serie",
+     "por": "está en el catálogo (desde 1990)",
+     "en_el_catalogo": [
+      "h7-fred-vixcls-indice-volatilidad-cboe"
+     ]
+    },
+    {
+     "nombre": "tasas de los TES",
+     "estado": "sin_serie",
+     "por": "está en el catálogo (desde 2003)",
+     "en_el_catalogo": [
+      "h7-suameca-tes-cero-cupon-2003-2026"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1.enso",
+   "dueno": "M1",
+   "variable": "Fase, pico y categoría de El Niño y La Niña",
+   "unidad": "categoría; °C",
+   "estado": "completa",
+   "componentes": [
+    {
+     "nombre": "ONI, media anual",
+     "estado": "completa",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "ONI_MEDIA_ANUAL",
+       "anios": "1960-2026",
+       "unidad": "°C (anomalía)",
+       "fuente": "noaa-oni-enso"
+      }
+     ],
+     "principal": "ONI_MEDIA_ANUAL",
+     "presentes": "1970-2026",
+     "faltan": ""
+    },
+    {
+     "nombre": "ONI, pico anual",
+     "estado": "completa",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "ONI_PICO_ANUAL",
+       "anios": "1960-2026",
+       "unidad": "°C (anomalía)",
+       "fuente": "noaa-oni-enso"
+      }
+     ],
+     "principal": "ONI_PICO_ANUAL",
+     "presentes": "1970-2026",
+     "faltan": ""
+    },
+    {
+     "nombre": "fase anual (+1/0/−1)",
+     "estado": "completa",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "ENSO_FASE_ANUAL",
+       "anios": "1960-2026",
+       "unidad": "código (+1 / 0 / -1)",
+       "fuente": "noaa-oni-enso"
+      }
+     ],
+     "principal": "ENSO_FASE_ANUAL",
+     "presentes": "1970-2026",
+     "faltan": ""
+    }
+   ]
+  },
+  {
+   "id": "m1.desastres",
+   "dueno": "M1",
+   "variable": "Desastres N, daño Δ y pérdidas de fondo",
+   "unidad": "conteo; % del PIB",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "desastres (conteo y daño % del PIB)",
+     "estado": "no_es_serie",
+     "por": "son eventos con magnitud: datos/choques_historicos.json; no hay serie anual de daño"
+    }
+   ]
+  },
+  {
+   "id": "m1.emergencias_mun",
+   "dueno": "M1",
+   "variable": "Emergencias por municipio",
+   "unidad": "conteo",
+   "estado": "no_nacional",
+   "componentes": [
+    {
+     "nombre": "emergencias por municipio",
+     "estado": "no_nacional",
+     "por": "es municipal; sale de la UNGRD por municipio en M4"
+    }
+   ]
+  },
+  {
+   "id": "m1.pandemia",
+   "dueno": "M1",
+   "variable": "Pandemia Q, rigor de las medidas y tasa de ataque",
+   "unidad": "0 o 1; índice 0-100; fracción",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "rigor de las medidas (0-100) y tasa de ataque",
+     "estado": "sin_serie",
+     "por": "el perfil de 2020 está en choques_historicos.json; el índice de rigor no está como serie"
+    }
+   ]
+  },
+  {
+   "id": "m1.dengue",
+   "dueno": "M1",
+   "variable": "Dengue",
+   "unidad": "casos por 100.000",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "dengue, casos por 100.000",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/"
+    }
+   ]
+  },
+  {
+   "id": "m1.migracion_nac",
+   "dueno": "M1",
+   "variable": "Flujo y stock nacionales de migrantes venezolanos",
+   "unidad": "personas",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "flujo neto de migración (ONU)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "MIGRACION_NETA_ONU",
+       "anios": "1960-2025",
+       "unidad": "personas por año (flujo neto anual, estimación de la ONU)",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "MIGRACION_NETA_ONU",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    },
+    {
+     "nombre": "venezolanos en Colombia (stock)",
+     "estado": "parcial",
+     "ventana": [
+      2015,
+      2026
+     ],
+     "por_que_ventana": "antes de 2015 el stock de venezolanos vale 0 por definición del modo histórico",
+     "series": [
+      {
+       "id": "VENEZOLANOS_EN_COLOMBIA_MIGCOL",
+       "anios": "2015-2021, 2026",
+       "unidad": "personas",
+       "fuente": null
+      },
+      {
+       "id": "VENEZOLANOS_EN_COLOMBIA_ACNUR",
+       "anios": "2018-2025",
+       "unidad": "personas",
+       "fuente": null
+      }
+     ],
+     "principal": "VENEZOLANOS_EN_COLOMBIA_MIGCOL",
+     "presentes": "2015-2021, 2026",
+     "faltan": "2022-2025",
+     "solo_con_otra_definicion": "2022-2025"
+    }
+   ]
+  },
+  {
+   "id": "m1.migracion_enclave",
+   "dueno": "M1",
+   "variable": "Exposición fija por enclave s^V_m (participación de cada municipio)",
+   "unidad": "fracción (suma 1)",
+   "estado": "no_nacional",
+   "componentes": [
+    {
+     "nombre": "exposición fija por enclave",
+     "estado": "no_nacional",
+     "por": "es municipal; viene del censo de 2018"
+    }
+   ]
+  },
+  {
+   "id": "m1.ayuda",
+   "dueno": "M1",
+   "variable": "Ayuda de EE. UU. A",
+   "unidad": "millones de USD de 2025 (año fiscal)",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "ayuda de EE. UU., AOD neta (USD constantes de 2024, año calendario)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "AYUDA_EEUU_AOD_NETA_USD2024",
+       "anios": "1960-1992, 1994-2024",
+       "unidad": "millones de US$ constantes de 2024",
+       "fuente": null
+      }
+     ],
+     "principal": "AYUDA_EEUU_AOD_NETA_USD2024",
+     "presentes": "1970-1992, 1994-2024",
+     "faltan": "1993, 2025-2026",
+     "nota": "el contrato la pide en USD de 2025 y año fiscal: la unidad no coincide"
+    }
+   ]
+  },
+  {
+   "id": "m1.aod",
+   "dueno": "M1",
+   "variable": "Ayuda oficial al desarrollo y cooperación",
+   "unidad": "millones de USD",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "AOD total recibida",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "AOD_TOTAL_RECIBIDA_USD",
+       "anios": "1960-2023",
+       "unidad": "millones de US$ corrientes",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "AOD_TOTAL_RECIBIDA_USD",
+     "presentes": "1970-2023",
+     "faltan": "2024-2026"
+    }
+   ]
+  },
+  {
+   "id": "m1.certificacion",
+   "dueno": "M1",
+   "variable": "Certificación D y exención W",
+   "unidad": "0 o 1",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "certificación D y exención W (0/1)",
+     "estado": "no_es_serie",
+     "por": "son decisiones con fecha (eventos), no una serie anual"
+    }
+   ]
+  },
+  {
+   "id": "m1.venezuela",
+   "dueno": "M1",
+   "variable": "Exportaciones al socio que se cierra X^V y cierre K",
+   "unidad": "millones de USD; 0 o 1",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "exportaciones al socio que se cierra (Venezuela)",
+     "estado": "sin_serie",
+     "por": "no hay serie bilateral en datos/",
+     "en_el_catalogo": [
+      "wits-comercio-bilateral-colombia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1.multilateral",
+   "dueno": "M1",
+   "variable": "Financiamiento multilateral disponible B^max",
+   "unidad": "millones de USD",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "financiamiento multilateral disponible B^max",
+     "estado": "no_es_serie",
+     "por": "en modo histórico está «ausente» (no 0); solo existe en escenarios"
+    }
+   ]
+  },
+  {
+   "id": "m1.desembolsos",
+   "dueno": "M1",
+   "variable": "Desembolsos observados del FMI, el Banco Mundial y el BID",
+   "unidad": "millones de USD",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "desembolsos del FMI, el Banco Mundial y el BID",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "wb-finances-one-ibrd-prestamos",
+      "fmi-acuerdos-colombia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1.tec_cobertura",
+   "dueno": "M1",
+   "variable": "Llegada τ_k y cobertura municipal de cada tecnología, con la cobertura efectiva cob^ef_{m,t} (terrestre más internet satelital)",
+   "unidad": "año; % de centros poblados",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "llegada y cobertura de celular, internet y banda ancha",
+     "estado": "sin_serie",
+     "por": "el WDI las trae (IT.CEL.SETS.P2 y otras) pero no se bajaron a datos/",
+     "en_el_catalogo": [
+      "wdi-colombia-api"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1.tec_adopcion",
+   "dueno": "M1",
+   "variable": "Adopción de las tecnologías de M1: U_{k,t} y U_{k,i,t} de la IA generativa, los pagos digitales e inmediatos (Bre-B), el internet satelital y el gobierno digital; variedades resistentes y adaptadas r_t y w_{k,t}; y, propuesta, la fintech de crédito F^fin",
+   "unidad": "fracción",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "adopción de pagos digitales, internet satelital, gobierno digital e IA",
+     "estado": "sin_serie",
+     "por": "sin serie histórica en datos/; la cartera 2027-2040 es de escenarios",
+     "en_el_catalogo": [
+      "worldbank-findex-colombia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1.drones",
+   "dueno": "M1",
+   "variable": "Ataques con drones armados",
+   "unidad": "ataques por año",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "ataques con drones armados",
+     "estado": "no_es_serie",
+     "por": "en modo histórico vale 0; el flujo de ataques es de escenarios"
+    }
+   ]
+  },
+  {
+   "id": "m1.coca_rendimiento",
+   "dueno": "M1",
+   "variable": "Rendimiento de la hoja de coca",
+   "unidad": "t de hoja por ha y año",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "rendimiento de la hoja de coca",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "unodc-colombia-coca-survey-2013"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1.saltos",
+   "dueno": "M1",
+   "variable": "Avance de los saltos técnicos w_k y epidemia de roya",
+   "unidad": "fracción; 0 o 1",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "saltos técnicos w_k y roya (0/1)",
+     "estado": "no_es_serie",
+     "por": "son parámetros y eventos, no una serie anual"
+    }
+   ]
+  },
+  {
+   "id": "m1.reglas",
+   "dueno": "M1",
+   "variable": "Reglas vigentes V y parámetros que fijan θ (registro ADICO), con aranceles, extradición, tarifas, aportes, factura electrónica y regla fiscal",
+   "unidad": "0 o 1; unidad de cada parámetro",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "reglas vigentes V (registro ADICO)",
+     "estado": "no_es_serie",
+     "por": "es un registro de reglas con fecha: reformas tributarias, leyes y fallos están como eventos en politica_gobernabilidad.json"
+    }
+   ]
+  },
+  {
+   "id": "m1.ier",
+   "dueno": "M1",
+   "variable": "Índice de estabilidad de reglas",
+   "unidad": "fracción de las reglas vigentes",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "índice de estabilidad de reglas",
+     "estado": "sin_serie",
+     "por": "se deriva del registro de reglas; no hay serie"
+    }
+   ]
+  },
+  {
+   "id": "m1.calendario",
+   "dueno": "M1",
+   "variable": "Calendario electoral y del plan",
+   "unidad": "0 o 1",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "calendario electoral y del plan",
+     "estado": "no_es_serie",
+     "por": "son fechas reales, no una serie"
+    }
+   ]
+  },
+  {
+   "id": "m1.eventos",
+   "dueno": "M1",
+   "variable": "Eventos con fecha: acuerdos y procesos de paz, desmovilización, anuncio de 2014, apoyo externo y garantes, revelaciones, escándalos, emergencias declaradas",
+   "unidad": "evento",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "eventos con fecha (paz, desmovilización, revelaciones, emergencias)",
+     "estado": "no_es_serie",
+     "por": "son 223 eventos en datos/choques_historicos.json; su cobertura se audita aparte"
+    }
+   ]
+  },
+  {
+   "id": "m1.eventos_ideas",
+   "dueno": "M1",
+   "variable": "Eventos de ideas y normas por agenda",
+   "unidad": "conteo; suma con signo",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "eventos de ideas y normas por agenda",
+     "estado": "no_es_serie",
+     "por": "son eventos con fecha (choques_historicos.json y M7)"
+    }
+   ]
+  },
+  {
+   "id": "m1.produccion",
+   "dueno": "M1",
+   "variable": "Producción de petróleo y de café y exportaciones por producto",
+   "unidad": "barriles; sacos de 60 kg; millones de USD",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "exportaciones de café (valor)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "cafe_exportaciones_valor_fnc_musd",
+       "anios": "1970-2025",
+       "unidad": "millones de dólares corrientes",
+       "fuente": "f16-fnc-exportaciones-cafe-1958"
+      }
+     ],
+     "principal": "cafe_exportaciones_valor_fnc_musd",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    },
+    {
+     "nombre": "exportaciones totales de bienes",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "exportaciones_mercancias_banco_mundial_musd",
+       "anios": "1970-2025",
+       "unidad": "millones de dólares corrientes",
+       "fuente": "wdi-colombia-api"
+      },
+      {
+       "id": "exportaciones_totales_comtrade_musd",
+       "anios": "1970-2024",
+       "unidad": "millones de dólares corrientes",
+       "fuente": null
+      }
+     ],
+     "principal": "exportaciones_mercancias_banco_mundial_musd",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    },
+    {
+     "nombre": "producción de petróleo (barriles) y de café (sacos)",
+     "estado": "sin_serie",
+     "por": "no hay serie física en datos/",
+     "en_el_catalogo": [
+      "fnc-estadisticas-cafeteras"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1.remesas",
+   "dueno": "M1",
+   "variable": "Remesas y renta neta al exterior",
+   "unidad": "% del PIB",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "remesas, % del PIB",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "REMESAS_PIB",
+       "anios": "1970-2025",
+       "unidad": "% del PIB",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "REMESAS_PIB",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    },
+    {
+     "nombre": "renta neta al exterior, % del PIB",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/"
+    }
+   ]
+  },
+  {
+   "id": "m1.precios_coca_obs",
+   "dueno": "M1",
+   "variable": "Precios de la coca en finca y de la cocaína (solo modo histórico)",
+   "unidad": "USD por kg",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "precios de la coca en finca y de la cocaína",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "unodc-colombia-coca-survey-2013"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1.damnificados",
+   "dueno": "M1",
+   "variable": "Damnificados por departamento",
+   "unidad": "personas",
+   "estado": "no_nacional",
+   "componentes": [
+    {
+     "nombre": "damnificados por departamento",
+     "estado": "no_nacional",
+     "por": "es por departamento"
+    }
+   ]
+  },
+  {
+   "id": "m1.regularizacion",
+   "dueno": "M1",
+   "variable": "Regularización de migrantes (fracción con permiso)",
+   "unidad": "fracción",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "regularización de migrantes (fracción con permiso)",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "migracion-colombia-etpv-preregistro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1.decisiones",
+   "dueno": "M1",
+   "variable": "Decisiones de política observadas (tarifas, salario mínimo, aportes, fiscalización, aspersión y erradicación, rigor)",
+   "unidad": "unidad de cada palanca",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "salario mínimo nominal",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "salario_minimo_mensual_nominal",
+       "anios": "1970, 1980, 1984-2026",
+       "unidad": "pesos corrientes por mes",
+       "fuente": "ilostat-colombia-api"
+      }
+     ],
+     "principal": "salario_minimo_mensual_nominal",
+     "presentes": "1970, 1980, 1984-2026",
+     "faltan": "1971-1979, 1981-1983"
+    },
+    {
+     "nombre": "tarifas, aportes, fiscalización, aspersión y erradicación",
+     "estado": "sin_serie",
+     "por": "solo existen como reglas con fecha (m1.reglas), no como serie"
+    }
+   ]
+  },
+  {
+   "id": "m1.agenda",
+   "dueno": "M1",
+   "variable": "Agenda de reformas observada (tipo, recaudo pedido y fecha)",
+   "unidad": "evento",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "agenda de reformas observada",
+     "estado": "no_es_serie",
+     "por": "son eventos con fecha (reformas_tributarias_1970_2026 y fichas)"
+    }
+   ]
+  },
+  {
+   "id": "m1.contexto",
+   "dueno": "M1",
+   "variable": "Series de contexto: población del DANE y la ONU, WGI, V-Dem (con la censura de internet) y presencia de terceros",
+   "unidad": "varias",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "población total (WDI)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "SP.POP.TOTL",
+       "anios": "1960-2024",
+       "unidad": "personas (estimación a mitad de año)",
+       "fuente": "wdi-colombia-api"
+      },
+      {
+       "id": "PWT_pop",
+       "anios": "1950-2023",
+       "unidad": "millones de personas",
+       "fuente": "pwt-11-0"
+      }
+     ],
+     "principal": "SP.POP.TOTL",
+     "presentes": "1970-2024",
+     "faltan": "2025-2026"
+    },
+    {
+     "nombre": "indicadores de gobernanza WGI (efectividad)",
+     "estado": "parcial",
+     "ventana": [
+      1996,
+      2026
+     ],
+     "por_que_ventana": "el WGI empieza en 1996",
+     "series": [
+      {
+       "id": "GE.EST",
+       "anios": "1996, 1998, 2000, 2002-2024",
+       "unidad": "desviaciones estándar (aprox. -2,5 a +2,5)",
+       "fuente": "wb-wgi-colombia"
+      }
+     ],
+     "principal": "GE.EST",
+     "presentes": "1996, 1998, 2000, 2002-2024",
+     "faltan": "1997, 1999, 2001, 2025-2026"
+    },
+    {
+     "nombre": "V-Dem (censura de internet) y presencia de terceros",
+     "estado": "sin_serie",
+     "por": "está en el catálogo, no en las series",
+     "en_el_catalogo": [
+      "vdem-v16-country-year-colombia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1.bitacora",
+   "dueno": "M1",
+   "variable": "Clase de cada choque, interruptores aplicados y bitácora de choques",
+   "unidad": "—",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "clase de cada choque y bitácora",
+     "estado": "no_es_serie",
+     "por": "es una salida del propio M1, no un dato"
+    }
+   ]
+  },
+  {
+   "id": "m1.series_zoom",
+   "dueno": "M1",
+   "variable": "Series trimestrales del modo series",
+   "unidad": "log; fracción",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "series trimestrales del modo series (zoom)",
+     "estado": "no_es_serie",
+     "por": "son trimestrales y mensuales de H7 (EMBIG, Tesoro, VIX); no son anuales"
+    }
+   ]
+  },
+  {
+   "id": "m1.senda_climatica",
+   "dueno": "M1",
+   "variable": "Senda climática 2027-2040: multiplicador de la pérdida esperada χ_t, su reparto en frecuencia ξ_t y severidad s_t, y el corrimiento del pico de ENSO ϖ_O (informativos: ya están dentro de Δ_t, N_t, n_{m,h,t} y cat_t)",
+   "unidad": "razón; °C por década",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "senda climática 2027-2040",
+     "estado": "no_es_serie",
+     "por": "es un escenario (χ_t = 1 en 1970-2026)"
+    }
+   ]
+  },
+  {
+   "id": "m2.pib",
+   "dueno": "M2",
+   "variable": "PIB real, PIB por habitante y crecimiento",
+   "unidad": "billones de pesos constantes de 2015; %",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "crecimiento del PIB real (%)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "pib_crec_dane_empalmado",
+       "anios": "1970-2025",
+       "unidad": "% anual (volumen)",
+       "fuente": "dane-cn-anuales-base-2015"
+      },
+      {
+       "id": "pib_crec_banco_mundial",
+       "anios": "1970-2025",
+       "unidad": "% anual",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "pib_crec_dane_empalmado",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    },
+    {
+     "nombre": "PIB por habitante (US$ de 2015)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "NY.GDP.PCAP.KD",
+       "anios": "1960-2024",
+       "unidad": "US$ de 2015 por habitante",
+       "fuente": "wdi-colombia-api"
+      },
+      {
+       "id": "PWT_pibpc_na",
+       "anios": "1950-2023",
+       "unidad": "US$ de 2021 por habitante",
+       "fuente": "pwt-11-0"
+      }
+     ],
+     "principal": "NY.GDP.PCAP.KD",
+     "presentes": "1970-2024",
+     "faltan": "2025-2026"
+    },
+    {
+     "nombre": "nivel del PIB en billones de pesos de 2015",
+     "estado": "sin_serie",
+     "por": "las tasas no se encadenan a niveles (nota de la serie); el nivel corriente es otra serie",
+     "en_el_catalogo": [
+      "dane-cn-retropolacion-base-2015"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2.tendencias",
+   "dueno": "M2",
+   "variable": "Crecimiento de tendencia del PIB y de la fuerza laboral, para el zoom",
+   "unidad": "por trimestre",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "crecimiento de tendencia del PIB y de la fuerza laboral",
+     "estado": "no_es_serie",
+     "por": "se deriva del PIB (filtro) y de la población; no es dato"
+    }
+   ]
+  },
+  {
+   "id": "m2.valor_agregado",
+   "dueno": "M2",
+   "variable": "Valor agregado nacional y por sector",
+   "unidad": "billones de pesos constantes",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "valor agregado de agro (% del PIB)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "NV.AGR.TOTL.ZS",
+       "anios": "1965-2024",
+       "unidad": "% del PIB",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "NV.AGR.TOTL.ZS",
+     "presentes": "1970-2024",
+     "faltan": "2025-2026"
+    },
+    {
+     "nombre": "valor agregado de manufactura (% del PIB)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "NV.IND.MANF.ZS",
+       "anios": "1965-2024",
+       "unidad": "% del PIB",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "NV.IND.MANF.ZS",
+     "presentes": "1970-2024",
+     "faltan": "2025-2026"
+    },
+    {
+     "nombre": "valor agregado de servicios y de minería e hidrocarburos",
+     "estado": "sin_serie",
+     "por": "el DANE los publica por rama; no se bajaron a datos/",
+     "en_el_catalogo": [
+      "dane-cn-retropolacion-base-2015",
+      "ggdc-etd-2023"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2.ingreso_pc",
+   "dueno": "M2",
+   "variable": "Ingreso por habitante, nacional y por departamento",
+   "unidad": "pesos constantes",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "ingreso por habitante nacional",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "NY.GDP.PCAP.KD",
+       "anios": "1960-2024",
+       "unidad": "US$ de 2015 por habitante",
+       "fuente": "wdi-colombia-api"
+      },
+      {
+       "id": "PWT_pibpc_na",
+       "anios": "1950-2023",
+       "unidad": "US$ de 2021 por habitante",
+       "fuente": "pwt-11-0"
+      }
+     ],
+     "principal": "NY.GDP.PCAP.KD",
+     "presentes": "1970-2024",
+     "faltan": "2025-2026"
+    },
+    {
+     "nombre": "ingreso por habitante por departamento",
+     "estado": "no_nacional",
+     "por": "es por departamento (PIB departamental del DANE, 1980-2025, en el catálogo)"
+    }
+   ]
+  },
+  {
+   "id": "m2.desempleo",
+   "dueno": "M2",
+   "variable": "Desempleo y participación laboral",
+   "unidad": "% de la fuerza laboral; fracción",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "desempleo (% de la fuerza de trabajo)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "desempleo_nacional_geih_dane",
+       "anios": "2001-2025",
+       "unidad": "% de la fuerza de trabajo",
+       "fuente": "dane-geih-anexos-mercado-laboral"
+      },
+      {
+       "id": "desempleo_nacional_estimado_ilo_banco_mundial",
+       "anios": "1975-2005, 2007-2025",
+       "unidad": "% de la fuerza laboral",
+       "fuente": "wdi-colombia-api"
+      },
+      {
+       "id": "desempleo_modelado_ilo_banco_mundial",
+       "anios": "1991-2025",
+       "unidad": "% de la fuerza laboral",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "desempleo_nacional_geih_dane",
+     "presentes": "2001-2025",
+     "faltan": "1970-2000, 2026",
+     "solo_con_otra_definicion": "1975-2000",
+     "nota": "la serie del DANE empieza en 2001; antes solo hay la estimación de la OIT (otra definición)"
+    },
+    {
+     "nombre": "participación laboral",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "dane-geih-anexos-mercado-laboral"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2.inflacion",
+   "dueno": "M2",
+   "variable": "Inflación, su meta, la inflación esperada y el salario real",
+   "unidad": "% anual; índice",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "inflación (IPC dic-dic)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "inflacion_ipc_dic_dic",
+       "anios": "1970-2025",
+       "unidad": "% anual (variación diciembre-diciembre)",
+       "fuente": "f02-junguito-rincon-2004-series-fiscales-1899-2003"
+      },
+      {
+       "id": "inflacion_ipc_promedio_anual_banco_mundial",
+       "anios": "1970-2025",
+       "unidad": "% anual (promedio contra promedio)",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "inflacion_ipc_dic_dic",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    },
+    {
+     "nombre": "salario real (aproximado por el salario mínimo real)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "salario_minimo_real_pesos_2025",
+       "anios": "1970, 1980, 1984-2025",
+       "unidad": "pesos de 2025 por mes",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "salario_minimo_real_pesos_2025",
+     "presentes": "1970, 1980, 1984-2025",
+     "faltan": "1971-1979, 1981-1983, 2026",
+     "nota": "es el mínimo, no el salario medio"
+    },
+    {
+     "nombre": "meta de inflación e inflación esperada",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/"
+    }
+   ]
+  },
+  {
+   "id": "m2.pobreza",
+   "dueno": "M2",
+   "variable": "Pobreza, Gini e ingreso de los 20 grupos",
+   "unidad": "%; índice 0-1; pesos constantes",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "pobreza monetaria (%)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "pobreza_monetaria_dane_vigente",
+       "anios": "2012-2025",
+       "unidad": "% de la población",
+       "fuente": "f15-dane-pobreza-monetaria-ipm-microdatos"
+      },
+      {
+       "id": "pobreza_monetaria_dane_mesep",
+       "anios": "2002-2005, 2008-2020",
+       "unidad": "% de la población",
+       "fuente": "dane-pobreza-monetaria-2020"
+      },
+      {
+       "id": "pobreza_cepal_nacional",
+       "anios": "2002-2005, 2008-2025",
+       "unidad": "% de la población",
+       "fuente": "cepalstat-colombia"
+      },
+      {
+       "id": "pobreza_internacional_830usd_pip",
+       "anios": "1980, 1988-1989, 1991-1992, 1996, 1999-2005, 2008-2024",
+       "unidad": "% de la población",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "pobreza_monetaria_dane_vigente",
+     "presentes": "2012-2025",
+     "faltan": "1970-2011, 2026",
+     "solo_con_otra_definicion": "1980, 1988-1989, 1991-1992, 1996, 1999-2005, 2008-2011",
+     "nota": "cuatro fuentes con cortes metodológicos; la oficial empieza en 2002"
+    },
+    {
+     "nombre": "Gini",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "gini_pip_banco_mundial",
+       "anios": "1980, 1988-1989, 1991-1992, 1996, 1999-2005, 2008-2024",
+       "unidad": "índice 0-1 (el WDI lo trae 0-100; aquí dividido por 100)",
+       "fuente": "wdi-colombia-api"
+      },
+      {
+       "id": "gini_dane_vigente",
+       "anios": "2012-2025",
+       "unidad": "índice 0-1 (0 = igualdad)",
+       "fuente": "f15-dane-pobreza-monetaria-ipm-microdatos"
+      },
+      {
+       "id": "gini_cepal_nacional",
+       "anios": "2002-2005, 2008-2025",
+       "unidad": "índice 0-1",
+       "fuente": "cepalstat-colombia"
+      },
+      {
+       "id": "gini_wiid_valor_de_trabajo",
+       "anios": "1970, 1974, 1978",
+       "unidad": "índice 0-1",
+       "fuente": null
+      }
+     ],
+     "principal": "gini_pip_banco_mundial",
+     "presentes": "1980, 1988-1989, 1991-1992, 1996, 1999-2005, 2008-2024",
+     "faltan": "1970-1979, 1981-1987, 1990, 1993-1995, 1997-1998, 2006-2007, 2025-2026",
+     "solo_con_otra_definicion": "1970, 1974, 1978, 2025",
+     "nota": "1970-1978 solo el WIID, de baja calidad"
+    },
+    {
+     "nombre": "ingreso de los 20 grupos de hogares",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "f15-dane-pobreza-monetaria-ipm-microdatos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2.bajo_minimo",
+   "dueno": "M2",
+   "variable": "Ocupados con ingreso menor que el mínimo y carga legal",
+   "unidad": "fracción",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "salario mínimo sobre la mediana de los asalariados",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "salario_minimo_sobre_mediana_asalariados_ilo",
+       "anios": "2010, 2014, 2018-2019, 2021-2025",
+       "unidad": "cociente",
+       "fuente": "ilostat-colombia-api"
+      }
+     ],
+     "principal": "salario_minimo_sobre_mediana_asalariados_ilo",
+     "presentes": "2010, 2014, 2018-2019, 2021-2025",
+     "faltan": "1970-2009, 2011-2013, 2015-2017, 2020, 2026"
+    },
+    {
+     "nombre": "ocupados con ingreso menor que el mínimo",
+     "estado": "sin_serie",
+     "por": "sale de los microdatos de la GEIH",
+     "en_el_catalogo": [
+      "dane-geih-microdatos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2.recaudo",
+   "dueno": "M2",
+   "variable": "Recaudo por impuesto y total; impuestos por grupo",
+   "unidad": "% del PIB",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "ingresos tributarios del GNC (% del PIB)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "gnc_ingresos_tributarios_pib_compuesta",
+       "anios": "1970-2025",
+       "unidad": "% del PIB",
+       "fuente": "cepalstat-colombia"
+      }
+     ],
+     "principal": "gnc_ingresos_tributarios_pib_compuesta",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    },
+    {
+     "nombre": "recaudo por impuesto y por grupo",
+     "estado": "sin_serie",
+     "por": "sin serie por impuesto en datos/",
+     "en_el_catalogo": [
+      "f02-dian-recaudo-anual-por-impuesto-1970-2026"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2.balance",
+   "dueno": "M2",
+   "variable": "Balance global y primario, intereses, ajuste flujo-saldo y umbral de la regla",
+   "unidad": "% del PIB",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "balance global del GNC (% del PIB)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "gnc_balance_global_pib_compuesta",
+       "anios": "1970-2025",
+       "unidad": "% del PIB (negativo = déficit)",
+       "fuente": "cepalstat-colombia"
+      }
+     ],
+     "principal": "gnc_balance_global_pib_compuesta",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    },
+    {
+     "nombre": "balance primario del GNC (% del PIB)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "gnc_balance_primario_pib_compuesta",
+       "anios": "1970-2025",
+       "unidad": "% del PIB (negativo = déficit primario)",
+       "fuente": "cepalstat-colombia"
+      }
+     ],
+     "principal": "gnc_balance_primario_pib_compuesta",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    },
+    {
+     "nombre": "intereses del GNC (% del PIB)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "gnc_intereses_pib_compuesta",
+       "anios": "1970-2025",
+       "unidad": "% del PIB",
+       "fuente": "cepalstat-colombia"
+      }
+     ],
+     "principal": "gnc_intereses_pib_compuesta",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    },
+    {
+     "nombre": "ajuste flujo-saldo y umbral de la regla fiscal",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "f02-carf-informes-y-herramientas-regla-fiscal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2.deuda",
+   "dueno": "M2",
+   "variable": "Deuda bruta y neta, su composición, la tasa efectiva y la tasa interna (TES)",
+   "unidad": "% del PIB; % anual",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "deuda bruta del GNC (% del PIB)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "gnc_deuda_bruta_pib_compuesta",
+       "anios": "1970-2025",
+       "unidad": "% del PIB",
+       "fuente": "cepalstat-colombia"
+      },
+      {
+       "id": "gnc_deuda_pib_cepal",
+       "anios": "1990-2025",
+       "unidad": "% del PIB (base 2015)",
+       "fuente": "cepalstat-colombia"
+      }
+     ],
+     "principal": "gnc_deuda_bruta_pib_compuesta",
+     "presentes": "1970-2025",
+     "faltan": "2026"
+    },
+    {
+     "nombre": "deuda neta, composición, tasa efectiva y tasa de los TES",
+     "estado": "sin_serie",
+     "por": "el saldo mensual desde 2001 está en el catálogo",
+     "en_el_catalogo": [
+      "f02-irc-deuda-gnc-historico-mensual"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2.rigidez",
+   "dueno": "M2",
+   "variable": "Rigidez y gasto rígido por componente, con su piso legal",
+   "unidad": "fracción; % del PIB",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "rigidez del gasto del GNC",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "rigidez_gasto_gnc_carf",
+       "anios": "2019-2025",
+       "unidad": "% del gasto total del GNC",
+       "fuente": "f02-carf-informes-y-herramientas-regla-fiscal"
+      },
+      {
+       "id": "rigidez_proxy_pte",
+       "anios": "2000, 2003, 2005, 2009, 2012-2013, 2015, 2017-2020, 2022, 2024-2025",
+       "unidad": "%",
+       "fuente": "f02-pte-ejecucion-pgn-2000-2026-precios-corrientes-y-constantes"
+      }
+     ],
+     "principal": "rigidez_gasto_gnc_carf",
+     "presentes": "2019-2025",
+     "faltan": "1970-2018, 2026",
+     "solo_con_otra_definicion": "2000, 2003, 2005, 2009, 2012-2013, 2015, 2017-2018",
+     "nota": "solo desde 2000 (aproximada por el PTE) y 2019 (CARF)"
+    }
+   ]
+  },
+  {
+   "id": "m2.presupuesto",
+   "dueno": "M2",
+   "variable": "Presupuesto aprobado para el año siguiente (envolvente y componentes rígidos), monto de reconstrucción, PIB nominal y deflactor",
+   "unidad": "billones de pesos; índice",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "presupuesto aprobado del año siguiente y deflactor",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "mhcp-pte-transparencia-economica"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2.clausula",
+   "dueno": "M2",
+   "variable": "Cláusula de escape activada y gasto de emergencia con fecha",
+   "unidad": "0 o 1; % del PIB",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "cláusula de escape y gasto de emergencia con fecha",
+     "estado": "no_es_serie",
+     "por": "son eventos (emergencias_economicas_declaradas en politica_gobernabilidad.json y el MFMP)"
+    }
+   ]
+  },
+  {
+   "id": "m2.tipo_cambio",
+   "dueno": "M2",
+   "variable": "Tipo de cambio real y nominal (TRM)",
+   "unidad": "índice; pesos por dólar",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "tipo de cambio real y nominal (TRM)",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "f16-banrep-series-estadisticas-historicas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2.ingreso_nacional",
+   "dueno": "M2",
+   "variable": "Ingreso nacional disponible y ganancia de intercambio",
+   "unidad": "billones de pesos constantes",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "ajuste por términos de intercambio (% del PIB)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "TOT_AJUSTE_PIB",
+       "anios": "1960-2024",
+       "unidad": "% del PIB a precios constantes",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "TOT_AJUSTE_PIB",
+     "presentes": "1970-2024",
+     "faltan": "2025-2026"
+    },
+    {
+     "nombre": "ingreso nacional disponible",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/"
+    }
+   ]
+  },
+  {
+   "id": "m2.participaciones",
+   "dueno": "M2",
+   "variable": "Participaciones sectoriales del valor agregado",
+   "unidad": "fracción",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "participación del agro en el valor agregado",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "NV.AGR.TOTL.ZS",
+       "anios": "1965-2024",
+       "unidad": "% del PIB",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "NV.AGR.TOTL.ZS",
+     "presentes": "1970-2024",
+     "faltan": "2025-2026"
+    },
+    {
+     "nombre": "participación de la manufactura en el valor agregado",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "NV.IND.MANF.ZS",
+       "anios": "1965-2024",
+       "unidad": "% del PIB",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "NV.IND.MANF.ZS",
+     "presentes": "1970-2024",
+     "faltan": "2025-2026"
+    },
+    {
+     "nombre": "participación de servicios y de minería",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "dane-cn-retropolacion-base-2015"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2.estado",
+   "dueno": "M2",
+   "variable": "Estado del año (para las escalas de M8)",
+   "unidad": "—",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "estado del año para las escalas de M8",
+     "estado": "no_es_serie",
+     "por": "es la historia del propio motor, no un dato"
+    }
+   ]
+  },
+  {
+   "id": "m2.empleo_ia",
+   "dueno": "M2",
+   "variable": "Empleo expuesto a la IA generativa A^IA_t, desempleo atribuible a la IA por grupo λ^IA_{g,t} (M2.27) y empleos desplazados N^IA_t = ε^exp·F^IA_t",
+   "unidad": "fracción de los ocupados; puntos; personas",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "empleo expuesto a la IA",
+     "estado": "no_es_serie",
+     "por": "en modo histórico vale 0 (F^IA = 0); es de escenarios"
+    }
+   ]
+  },
+  {
+   "id": "m2.brecha_producto",
+   "dueno": "M2",
+   "variable": "Brecha del producto ŷ (la tendencia ḡ viaja con el PIB, m2.pib)",
+   "unidad": "%",
+   "estado": "no_es_serie",
+   "componentes": [
+    {
+     "nombre": "brecha del producto ŷ",
+     "estado": "no_es_serie",
+     "por": "se deriva del PIB con un filtro; hereda la cobertura de m2.pib"
+    }
+   ]
+  },
+  {
+   "id": "m2.monetizacion",
+   "dueno": "M2",
+   "variable": "Monetización del déficit m (parte de la expansión de la base que financia al Gobierno)",
+   "unidad": "% del PIB",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "monetización del déficit (base monetaria)",
+     "estado": "sin_serie",
+     "por": "la base monetaria está en el Borrador 318, no en las series",
+     "en_el_catalogo": [
+      "f02-junguito-rincon-2004-series-fiscales-1899-2003"
+     ]
+    }
+   ]
+  }
+ ],
+ "entradas_de_m2_de_otros_motores": [
+  {
+   "id": "m7.poblacion",
+   "dueno": "M7",
+   "variable": "Población por departamento, cohorte y área; urbanización; población en edad de trabajar y de votar",
+   "unidad": "personas; fracción",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "población total",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "SP.POP.TOTL",
+       "anios": "1960-2024",
+       "unidad": "personas (estimación a mitad de año)",
+       "fuente": "wdi-colombia-api"
+      },
+      {
+       "id": "PWT_pop",
+       "anios": "1950-2023",
+       "unidad": "millones de personas",
+       "fuente": "pwt-11-0"
+      },
+      {
+       "id": "MPD_pop",
+       "anios": "1950-2022",
+       "unidad": "miles de personas (mitad de año)",
+       "fuente": "f16-maddison-project-2023-colombia"
+      }
+     ],
+     "principal": "SP.POP.TOTL",
+     "presentes": "1970-2024",
+     "faltan": "2025-2026"
+    }
+   ]
+  },
+  {
+   "id": "m7.escolaridad",
+   "dueno": "M7",
+   "variable": "Escolaridad por cohorte, área y departamento",
+   "unidad": "años",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "años de escolaridad (PWT)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "PWT_yr_sch",
+       "anios": "1950-2023",
+       "unidad": "años",
+       "fuente": "pwt-11-0"
+      }
+     ],
+     "principal": "PWT_yr_sch",
+     "presentes": "1970-2023",
+     "faltan": "2024-2026"
+    }
+   ]
+  },
+  {
+   "id": "m7.migrantes",
+   "dueno": "M7",
+   "variable": "Migrantes venezolanos por departamento y edad",
+   "unidad": "personas",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "venezolanos en Colombia",
+     "estado": "parcial",
+     "ventana": [
+      2015,
+      2026
+     ],
+     "por_que_ventana": "antes de 2015 vale 0",
+     "series": [
+      {
+       "id": "VENEZOLANOS_EN_COLOMBIA_MIGCOL",
+       "anios": "2015-2021, 2026",
+       "unidad": "personas",
+       "fuente": null
+      },
+      {
+       "id": "VENEZOLANOS_EN_COLOMBIA_ACNUR",
+       "anios": "2018-2025",
+       "unidad": "personas",
+       "fuente": null
+      }
+     ],
+     "principal": "VENEZOLANOS_EN_COLOMBIA_MIGCOL",
+     "presentes": "2015-2021, 2026",
+     "faltan": "2022-2025",
+     "solo_con_otra_definicion": "2022-2025"
+    }
+   ]
+  },
+  {
+   "id": "m7.digital",
+   "dueno": "M7",
+   "variable": "Adopción de celular, internet y banda ancha; fracción que se informa por redes; cobertura 3G por departamento",
+   "unidad": "por 100 habitantes; %; fracción",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "celular, internet y banda ancha",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "wdi-colombia-api"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5.protesta",
+   "dueno": "M5",
+   "variable": "Intensidad de la protesta I",
+   "unidad": "luchas por año; índice I/e^μ",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "luchas sociales por año (CINEP)",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "cinep-bdls-luchas-sociales"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3.inversion_efectiva",
+   "dueno": "M3",
+   "variable": "Inversión pública efectiva I^ef, con su cota por la fuga",
+   "unidad": "billones de pesos de 2015",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "inversión pública efectiva y su fuga",
+     "estado": "sin_serie",
+     "por": "la fuga no se mide; solo hay razones de ejecución"
+    }
+   ]
+  },
+  {
+   "id": "m3.caja",
+   "dueno": "M3",
+   "variable": "Gasto ejecutado en caja, rezago (reservas y cuentas por pagar) y apropiación vigente por partida y nivel",
+   "unidad": "billones de pesos de 2015",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "ejecución de la inversión del PGN (obligaciones sobre apropiación)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "ejecucion_inversion_pgn_obligacion_apropiacion_pte",
+       "anios": "2000-2018",
+       "unidad": "cociente",
+       "fuente": "f02-pte-ejecucion-pgn-2000-2026-precios-corrientes-y-constantes"
+      }
+     ],
+     "principal": "ejecucion_inversion_pgn_obligacion_apropiacion_pte",
+     "presentes": "2000-2018",
+     "faltan": "1970-1999, 2019-2026",
+     "nota": "solo 2000-2018"
+    }
+   ]
+  },
+  {
+   "id": "m6.evasion",
+   "dueno": "M6",
+   "variable": "Evasión del IVA y de la renta de sociedades",
+   "unidad": "fracción del recaudo potencial",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "evasión del IVA y de la renta",
+     "estado": "sin_serie",
+     "por": "sin serie anual en datos/",
+     "en_el_catalogo": [
+      "h1-dian-estudios-evasion-iva-renta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m6.informalidad",
+   "dueno": "M6",
+   "variable": "Informalidad laboral y necesidad",
+   "unidad": "fracción de los ocupados",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "informalidad laboral",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "informalidad_ilo_nacional",
+       "anios": "2007-2019, 2021-2025",
+       "unidad": "% del empleo total",
+       "fuente": "ilostat-colombia-api"
+      },
+      {
+       "id": "informalidad_dane_13areas_t5_2001_2014",
+       "anios": "2001-2014",
+       "unidad": "% de los ocupados",
+       "fuente": "dane-geih-anexos-mercado-laboral"
+      },
+      {
+       "id": "informalidad_dane_nacional_geih",
+       "anios": "2021-2025",
+       "unidad": "% de los ocupados",
+       "fuente": "dane-geih-anexos-mercado-laboral"
+      }
+     ],
+     "principal": "informalidad_ilo_nacional",
+     "presentes": "2007-2019, 2021-2025",
+     "faltan": "1970-2006, 2020, 2026",
+     "solo_con_otra_definicion": "2001-2006",
+     "nota": "empieza en 2001 o 2007 según la fuente"
+    }
+   ]
+  },
+  {
+   "id": "m6.confianza",
+   "dueno": "M6",
+   "variable": "Confianza interpersonal T^p",
+   "unidad": "fracción (M2 la usa en %)",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "confianza interpersonal (Latinobarómetro)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "lb_confianza_interpersonal",
+       "anios": "1996-1998, 2000-2011, 2013, 2015-2018, 2020, 2023-2024",
+       "unidad": "% de adultos que escogen «se puede confiar en la mayoría» frente a «uno nunca es lo suficientemente cuidadoso»",
+       "fuente": "latinobarometro-microdatos"
+      }
+     ],
+     "principal": "lb_confianza_interpersonal",
+     "presentes": "1996-1998, 2000-2011, 2013, 2015-2018, 2020, 2023-2024",
+     "faltan": "1970-1995, 1999, 2012, 2014, 2019, 2021-2022, 2025-2026"
+    }
+   ]
+  },
+  {
+   "id": "m4.homicidios",
+   "dueno": "M4",
+   "variable": "Tasa de homicidios",
+   "unidad": "por 100.000 habitantes",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "tasa de homicidios por 100.000",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "homicidios_tasa_100mil_compuesta",
+       "anios": "1972, 1974-1977, 1979, 1981, 1984-2025",
+       "unidad": "homicidios por 100.000 habitantes",
+       "fuente": null
+      },
+      {
+       "id": "homicidios_tasa_100mil_unodc_banco_mundial",
+       "anios": "1990-2023",
+       "unidad": "homicidios por 100.000 habitantes",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "homicidios_tasa_100mil_compuesta",
+     "presentes": "1972, 1974-1977, 1979, 1981, 1984-2025",
+     "faltan": "1970-1971, 1973, 1978, 1980, 1982-1983, 2026"
+    }
+   ]
+  },
+  {
+   "id": "m4.coca",
+   "dueno": "M4",
+   "variable": "Coca: hectáreas, producción potencial y renta realizada",
+   "unidad": "ha; t de cocaína; USD",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "hectáreas de coca",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "coca_hectareas_historica",
+       "anios": "1994-2024",
+       "unidad": "hectáreas",
+       "fuente": "simci-coca-municipal-2001-2024"
+      },
+      {
+       "id": "coca_hectareas_simci_municipal",
+       "anios": "2001-2024",
+       "unidad": "hectáreas al 31 de diciembre",
+       "fuente": "simci-coca-municipal-2001-2024"
+      }
+     ],
+     "principal": "coca_hectareas_historica",
+     "presentes": "1994-2024",
+     "faltan": "1970-1993, 2025-2026"
+    }
+   ]
+  },
+  {
+   "id": "m4.desplazamiento",
+   "dueno": "M4",
+   "variable": "Desplazamiento por municipio de origen",
+   "unidad": "personas",
+   "estado": "parcial",
+   "componentes": [
+    {
+     "nombre": "desplazamiento forzado (personas)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "desplazamiento_forzado_personas_ruv",
+       "anios": "1985-2025",
+       "unidad": "personas (por año del hecho)",
+       "fuente": null
+      }
+     ],
+     "principal": "desplazamiento_forzado_personas_ruv",
+     "presentes": "1985-2025",
+     "faltan": "1970-1984, 2026"
+    }
+   ]
+  },
+  {
+   "id": "m11.tasas",
+   "dueno": "M11",
+   "variable": "Tasa de política del Banco de la República i^pol, tasa de referencia (DTF y luego IBR), tasas de captación y de colocación por tipo y agregadas, y prima de los TES",
+   "unidad": "% anual",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "tasa de política, DTF y tasas de captación y colocación",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "h7-suameca-prime-tasa-externa-1987-2026",
+      "f16-banrep-series-estadisticas-historicas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m11.cartera",
+   "dueno": "M11",
+   "variable": "Cartera sobre el PIB por tipo de entidad y total; brecha de crédito a las empresas y de consumo (flujos como fracción del PIB frente a la corrida de referencia)",
+   "unidad": "fracción del PIB",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "cartera sobre el PIB por tipo de entidad",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "f15-superfinanciera-inclusion-financiera-2021-2026"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m11.vivienda",
+   "dueno": "M11",
+   "variable": "Precio real de la vivienda (IPVU), razón préstamo-valor LTV y crédito hipotecario nuevo N",
+   "unidad": "índice; fracción; billones de pesos de 2015",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "precio de la vivienda (IPVU) y LTV",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "escobar-et-al-2006-ipvu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m11.rescates",
+   "dueno": "M11",
+   "variable": "Desembolsos de rescate 𝒟, recuperaciones ℛ y costo neto C^net de los rescates de FOGAFIN, con su reparto (banca pública, privada, cooperativas, deudores hipotecarios y otras operaciones)",
+   "unidad": "billones de pesos de 2015",
+   "estado": "sin_serie",
+   "componentes": [
+    {
+     "nombre": "desembolsos y costo neto de los rescates de FOGAFIN",
+     "estado": "sin_serie",
+     "por": "sin serie en datos/",
+     "en_el_catalogo": [
+      "fogafin-2009-crisis-financiera-noventa"
+     ]
+    }
+   ]
+  }
+ ]
+}

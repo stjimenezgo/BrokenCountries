@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "sim": "node tools/headless.js",
-    "serve": "node tools/serve.js 8080"
+    "serve": "node tools/serve.js 8080",
+    "pruebas": "node tools/pruebas.js"
   }
 }

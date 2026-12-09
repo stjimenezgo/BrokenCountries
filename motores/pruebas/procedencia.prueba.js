@@ -1,0 +1,184 @@
+// Pruebas de la prueba de procedencia (M0.12) y de datos/procedencia.json.
+// Hoy F > 0: lo que falla está registrado como «pendiente» con su razón. Estas pruebas exigen dos cosas:
+// que NO haya fallas nuevas ni pendientes obsoletos, y que cada una de las cuatro fallas se detecte (MUTANTE).
+import assert from 'node:assert/strict';
+import { cargarEntradas, probarProcedencia, resolverId, indexarCatalogo, seSolapan, fallasDeEventos } from '../m0/procedencia.js';
+
+const real = cargarEntradas();
+const copia = () => structuredClone(real);
+const nuevas = (e, tipo) => probarProcedencia(e).nuevas.filter((f) => f.tipo === tipo);
+const pendientesDe = new Set(real.procedencia.pendientes.map((p) => `${p.tipo}|${p.clave}`));
+
+export const pruebas = [
+  ['la procedencia real no trae fallas nuevas ni pendientes obsoletos', () => {
+    const r = probarProcedencia(real);
+    assert.deepEqual(r.nuevas.map((f) => `${f.tipo}: ${f.clave}: ${f.detalle}`), []);
+    assert.deepEqual(r.obsoletos.map((p) => `${p.tipo}: ${p.clave}`), []);
+  }],
+
+  ['hoy F no es cero y se desglosa: 6 estudios con dos roles, 17 pares evento (9 eventos), 1 periodo y 3 ids', () => {
+    const r = probarProcedencia(real);
+    assert.equal(r.pasa, false);
+    assert.equal(r.F, 27);
+    assert.deepEqual(r.porTipo, { dos_roles: 6, evento_fija_y_valida: 17, periodo_calibra_y_valida: 1, id_sin_fuente: 3 });
+    assert.equal(r.fallas.filter((f) => f.tipo === 'evento_fija_y_valida').length, 9);
+    assert.ok(r.pendientes.every((f) => typeof f.razon === 'string' && f.razon.length > 20), 'todo pendiente trae su razón');
+    assert.equal(r.pendientes.length, r.fallas.length, 'todo lo que falla hoy está declarado');
+  }],
+
+  ['aviso W: siete eventos fijan y validan solo dentro de una misma familia, sin motor común', () => {
+    const r = probarProcedencia(real);
+    const soloFamilia = r.avisos.filter((a) => a.tipo === 'evento_misma_familia' && !a.tambien_falla);
+    assert.equal(soloFamilia.length, 7);
+    assert.ok(r.W > 0);
+  }],
+
+  ['procedencia.json: un registro por estudio, ids únicos y todo rol declarado coincide con sus usos', () => {
+    const p = real.procedencia;
+    const claves = p.estudios.map((e) => e.clave);
+    assert.equal(new Set(claves).size, claves.length);
+    assert.ok(p.estudios.length > 250);
+    for (const e of p.estudios) {
+      const clases = [...new Set(e.usos.map((u) => u.clase).filter((c) => ['ancla', 'calibracion', 'reservado'].includes(c)))];
+      assert.equal(e.rol, clases.length === 1 ? clases[0] : null, e.clave);
+    }
+    assert.equal(p.particiones.length, 18);
+    assert.equal(p.pendientes.length, 19);
+  }],
+
+  ['el registro de fuentes internas trae las 15 fichas de plan y las notas que citan los parámetros', () => {
+    const i = real.procedencia.fuentes_internas;
+    assert.equal(i.fichas.length, 15);
+    for (const n of ['M1', 'M2', 'M11', 'F19', 'T06', 'hueco-choque-4']) assert.ok(i.notas.includes(n), n);
+    assert.ok(i.alianzas.includes('chiquita-banadex-auc-uraba-santa-marta-1997'));
+    assert.ok(!i.alianzas.includes('conteo'));
+  }],
+
+  ['seSolapan: trimestres, años y extremos abiertos', () => {
+    assert.equal(seSolapan(['1993T4', '2014T4'], ['2015T1', '2021T4']), false);
+    assert.equal(seSolapan(['2012', '2012'], ['2013', '2013']), false);
+    assert.equal(seSolapan(['2012', '2013'], ['2013', '2013']), true);
+    assert.equal(seSolapan([null, '2014'], ['2013', '2025']), true);
+    assert.equal(seSolapan([null, '2012'], ['2013', null]), false);
+    assert.equal(seSolapan(null, ['2013', '2014']), true, 'sin periodo declarado se toca con todo');
+    assert.equal(seSolapan(['2014T4', '2014T4'], ['2015T1', '2015T1']), false);
+    assert.throws(() => seSolapan(['mil novecientos', '2000'], ['2001', '2002']), /no reconocido/);
+  }],
+
+  ['resolverId: catálogo, ids_unidos, fichas, notas, alianzas y citas «base:sub»; lo demás no', () => {
+    const idx = indexarCatalogo(real.catalogo);
+    const ctx = { catalogo: idx, internas: real.procedencia.fuentes_internas };
+    const ok = (id) => resolverId(id, ctx).ok;
+    assert.ok(ok('pwt-11-0'));
+    assert.ok(ok('wb-wdi-tic-colombia'), 'un id unido a wdi-colombia-api');
+    assert.ok(ok('ficha-plan-2014:6'));
+    assert.ok(ok('nota:M11'));
+    assert.ok(ok('alianzas:chiquita-banadex-auc-uraba-santa-marta-1997'));
+    assert.ok(ok('cepal-2026-informe-especial-3-nino:melo-leon-2020'));
+    for (const malo of ['ficha-plan-1900:1', 'nota:no-existe', 'alianzas:conteo', 'no-existe-xyz', 'no-existe:sub', '', null, 'corte-t025-2004-estado-cosas-inconstitucional']) assert.ok(!ok(malo), String(malo));
+  }],
+
+  ['un evento con cruces distintos y motor común falla; con d = 1 escrito en variables_distintas deja de fallar', () => {
+    const e = copia();
+    const antes = fallasDeEventos(e.matriz).fallas.find((f) => f.clave === 'ide-feminicidio-cely-2012');
+    assert.ok(antes);
+    const distintas = antes.pares.map((p) => ({ evento: antes.clave, cruces: [p.fija, p.valida], razon: 'prueba', fuente: 'prueba' }));
+    const despues = fallasDeEventos(e.matriz, distintas).fallas.find((f) => f.clave === 'ide-feminicidio-cely-2012');
+    assert.equal(despues, undefined);
+    // y el pendiente que lo cubría queda obsoleto: la prueba lo avisa para que alguien lo borre
+    e.procedencia.variables_distintas = distintas;
+    const r = probarProcedencia(e);
+    assert.ok(r.obsoletos.some((p) => p.clave === 'ide-feminicidio-cely-2012'));
+  }],
+
+  // ---- mutantes: las cuatro fallas de F
+
+  ['MUTANTE: un estudio con dos roles excluyentes (ancla y reservado) se detecta', () => {
+    const e = copia();
+    const est = e.procedencia.estudios.find((x) => x.tipo === 'estudio' && x.rol === 'ancla' && !pendientesDe.has(`dos_roles|${x.clave}`));
+    assert.ok(est, 'hay un estudio con un solo rol de ancla');
+    est.usos.push({ clase: 'reservado', rol_original: 'patrón reservado', motor: 'M2', donde: 'patrón inventado' });
+    const f = nuevas(e, 'dos_roles');
+    assert.ok(f.some((x) => x.clave === est.id && /ancla .* y reservado/.test(x.detalle)), JSON.stringify(f));
+  }],
+
+  ['MUTANTE: un estudio que declara un rol distinto del que muestran sus usos se detecta', () => {
+    const e = copia();
+    const est = e.procedencia.estudios.find((x) => x.tipo === 'estudio' && x.rol === 'ancla');
+    est.rol = 'reservado';
+    assert.ok(nuevas(e, 'dos_roles').some((x) => x.clave === est.id && /declara rol reservado/.test(x.detalle)));
+  }],
+
+  ['MUTANTE: una partición que no registra uno de los roles del estudio no lo disculpa', () => {
+    const e = copia();
+    const est = e.procedencia.estudios.find((x) => x.id === 'ern-colombia-2004-desastres');
+    est.usos.push({ clase: 'calibracion', rol_original: 'patrón de calibración', motor: 'M1', donde: 'inventado' });
+    assert.ok(nuevas(e, 'dos_roles').some((x) => x.clave === est.id && /no registra el rol calibracion/.test(x.detalle)));
+  }],
+
+  ['MUTANTE: un evento que fija y valida el mismo cruce se detecta', () => {
+    const e = copia();
+    const validan = new Set(e.matriz.flatMap((c) => c.eventos_validacion ?? []));
+    const celda = e.matriz.find((c) => (c.eventos_calibracion ?? []).some((ev) => !validan.has(ev)));
+    const ev = celda.eventos_calibracion.find((x) => !validan.has(x));
+    celda.eventos_validacion = [...(celda.eventos_validacion ?? []), ev];
+    const f = nuevas(e, 'evento_fija_y_valida');
+    assert.ok(f.some((x) => x.clave === ev && x.pares.some((p) => p.fija === celda.id && p.valida === celda.id)), JSON.stringify(f));
+  }],
+
+  ['MUTANTE: un evento que fija en un cruce y valida en otro con un motor receptor en común se detecta', () => {
+    const e = copia();
+    const validan = new Set(e.matriz.flatMap((c) => c.eventos_validacion ?? []));
+    const a = e.matriz.find((c) => (c.eventos_anclaje ?? []).some((ev) => !validan.has(ev)));
+    const ev = a.eventos_anclaje.find((x) => !validan.has(x));
+    const b = e.matriz.find((c) => c.id !== a.id && c.modulos.some((m) => a.modulos.includes(m)));
+    b.eventos_validacion = [...(b.eventos_validacion ?? []), ev];
+    assert.ok(nuevas(e, 'evento_fija_y_valida').some((x) => x.clave === ev), 'comparten motor: ' + a.id + ' y ' + b.id);
+  }],
+
+  ['MUTANTE: un periodo de una base usado para calibrar y para validar el mismo canal se detecta', () => {
+    const e = copia();
+    const p = e.procedencia.particiones.find((x) => x.id === 'P06');
+    p.partes.find((x) => x.clase === 'reservado').periodo = ['2010', '2026']; // se mete en la calibración de 1998-2014
+    const f = nuevas(e, 'periodo_calibra_y_valida');
+    assert.ok(f.some((x) => x.clave === 'P06|spread-soberano'), JSON.stringify(f));
+  }],
+
+  ['MUTANTE: un periodo sin declarar se toca con todo y se detecta', () => {
+    const e = copia();
+    e.procedencia.particiones.find((x) => x.id === 'P05').partes.find((x) => x.clase === 'reservado').periodo = null;
+    assert.ok(nuevas(e, 'periodo_calibra_y_valida').some((x) => x.clave === 'P05|evasion-del-iva' && /sin periodo declarado/.test(x.detalle)));
+  }],
+
+  ['MUTANTE: un id sin fuente (en un parámetro de la matriz) se detecta', () => {
+    const e = copia();
+    e.matriz[0].parametros.push({ nombre: 'inventado', id_fuente: 'estudio-que-no-existe-2099', rol: 'ancla' });
+    const f = nuevas(e, 'id_sin_fuente');
+    assert.ok(f.some((x) => x.clave === 'estudio-que-no-existe-2099'), JSON.stringify(f));
+  }],
+
+  ['MUTANTE: una ficha de un plan que no existe se detecta', () => {
+    const e = copia();
+    e.matriz[0].parametros.push({ nombre: 'inventado', id_fuente: 'ficha-plan-1999:3', rol: 'entrada' });
+    assert.ok(nuevas(e, 'id_sin_fuente').some((x) => x.clave === 'ficha-plan-1999:3'));
+  }],
+
+  ['MUTANTE: una fuente que el catálogo marca como «no encontrada» no puede dar un rol', () => {
+    const e = copia();
+    const marcada = e.catalogo.find((f) => f.marca);
+    e.procedencia.estudios.push({ clave: marcada.id, id: marcada.id, nombre: 'x', tipo: 'estudio', rol: 'ancla', usos: [{ clase: 'ancla', rol_original: 'ancla', motor: 'M2', donde: 'inventado' }] });
+    assert.ok(nuevas(e, 'id_sin_fuente').some((x) => x.clave === marcada.id && /marca|NO ENCONTRADO|SIN EL DATO/.test(x.detalle)));
+  }],
+
+  ['MUTANTE: un pendiente que ya no falla se reporta como obsoleto', () => {
+    const e = copia();
+    e.procedencia.pendientes.push({ tipo: 'id_sin_fuente', clave: 'pwt-11-0', razon: 'ya no falla' });
+    assert.ok(probarProcedencia(e).obsoletos.some((p) => p.clave === 'pwt-11-0'));
+  }],
+
+  ['MUTANTE: quitar un pendiente real lo convierte en falla nueva (nada se esconde)', () => {
+    const e = copia();
+    e.procedencia.pendientes = e.procedencia.pendientes.filter((p) => p.clave !== 'alianzas:conteo');
+    assert.ok(nuevas(e, 'id_sin_fuente').some((x) => x.clave === 'alianzas:conteo'));
+  }],
+];

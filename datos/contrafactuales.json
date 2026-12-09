@@ -1,0 +1,4162 @@
+{
+ "meta": {
+  "titulo": "Contrafactuales de los planes con su etiqueta, su palanca, sus motores y su estado",
+  "fecha": "2026-12-09",
+  "generado_por": "tools/fichas.js",
+  "fuentes": [
+   "datos/contrafactuales_pnd.json",
+   "investigacion/pnd/*.md (sección 12: la fila de cada contrafactual y su palanca)",
+   "docs/DECISIONES-EDWIN.md (respuesta 12: las dos variantes de 1999)"
+  ],
+  "estados": [
+   "se puede correr en E1",
+   "necesita E2 o después"
+  ],
+  "regla_del_estado": "Se puede correr en E1 si todos sus motores y todas sus palancas existen en E1 (tablas ETAPA_DE_MOTOR y PALANCAS de tools/fichas.js, con su razón). Si alguno llega en E2 o después, la etapa mínima es la más tardía. M9 no bloquea: su lectura (riesgo de crisis desde 2010) va en `lectura_del_zoom` y espera a E4.",
+  "etapa_por_motor": {
+   "M0": {
+    "etapa": "E0",
+    "por": "banco de evidencia"
+   },
+   "M1": {
+    "etapa": "E1",
+    "por": "forzado, con los choques en tres clases (E1)"
+   },
+   "M2": {
+    "etapa": "E1",
+    "por": "forzado, con bóveda frente al pronóstico condicional (E1)"
+   },
+   "M11": {
+    "etapa": "E1",
+    "por": "forzado junto a M2 (8-dic, D8: «M11 forzado» en E1)"
+   },
+   "M3": {
+    "etapa": "E1",
+    "por": "solo como embudo contable: ejecución y rigidez observadas, fuga como cota (E1)"
+   },
+   "M4": {
+    "etapa": "E1",
+    "por": "mínimo por departamento, con 2 o 3 estados (E1); el municipal es E3"
+   },
+   "M6": {
+    "etapa": "E2",
+    "por": "M6 básico (E2)"
+   },
+   "M5": {
+    "etapa": "E4",
+    "por": "M5 estimado (E4)"
+   },
+   "M7": {
+    "etapa": "E5",
+    "por": "M7 (E5)"
+   },
+   "M8": {
+    "etapa": "E5",
+    "por": "M8 (E5)"
+   },
+   "M9": {
+    "etapa": "E1",
+    "por": "conectado en neutro en E1; la lectura para Q6 y Q7 espera a la compuerta 4 (E4)"
+   },
+   "M10": {
+    "etapa": "E1",
+    "por": "coordinador"
+   }
+  },
+  "conteos": {
+   "declarados_en_el_origen": {
+    "contrafactuales_por_plan": 69,
+    "efecto": 3,
+    "techo": 66,
+    "no_ejecutables_hoy": 3,
+    "transversales": 10,
+    "transversales_efecto": 5,
+    "transversales_techo": 5,
+    "por_familia": {
+     "recaudo": 12,
+     "ahorro_bonanza": 10,
+     "tierra": 3,
+     "financiero": 2,
+     "ejecucion": 14,
+     "rigidez": 8,
+     "comercio_cambio": 3,
+     "gobernabilidad_reglas": 5,
+     "conflicto_seguridad": 5,
+     "choque": 3,
+     "costo_laboral": 2,
+     "regulacion": 2
+    },
+    "por_modulo": {
+     "M2": 60,
+     "M6": 12,
+     "M5": 10,
+     "M1": 23,
+     "M4": 21,
+     "M3": 26,
+     "M9": 19
+    },
+    "claves_usadas": {
+     "P.targetRevenue": 11,
+     "cumplimiento": 3,
+     "gobernabilidad": 8,
+     "ahorroBonanza": 10,
+     "monetization": 3,
+     "tierra": 3,
+     "ahorroVivienda": 1,
+     "transfers": 3,
+     "estabilidadReglas": 7,
+     "infra": 5,
+     "ejecucion": 12,
+     "capacidadTerritorial": 9,
+     "rigidez": 10,
+     "topeAdiciones": 1,
+     "vat": 4,
+     "exclusionPrivada": 1,
+     "tariff": 2,
+     "tipoCambioReal": 2,
+     "fuga": 2,
+     "conflicto": 3,
+     "security": 2,
+     "justicia": 2,
+     "regulation": 3,
+     "P.nonWageCost": 2,
+     "health": 1,
+     "tasaRealInterna": 1,
+     "corpTax": 5,
+     "precioPetroleo": 1,
+     "P.depAllow": 1,
+     "comercioVenezuela": 1,
+     "payrollTax": 1,
+     "ilegal": 1,
+     "enforcement": 2,
+     "confianza": 1,
+     "rentaPresuntiva": 1,
+     "inversionExploracion": 1,
+     "royalty": 1
+    }
+   },
+   "recalculados": {
+    "contrafactuales_por_plan": 69,
+    "efecto_plan": 3,
+    "techo_plan": 66,
+    "transversales": 10,
+    "transversales_efecto": 5,
+    "transversales_techo": 5,
+    "no_ejecutables_hoy": 3
+   },
+   "nucleo_plan_y_transversales": 79,
+   "variantes_de_1999": 2,
+   "propuestos_5dic": 5,
+   "etiqueta_nucleo": {
+    "techo": 71,
+    "efecto": 8
+   },
+   "estado_nucleo": {
+    "necesita E2 o después": 37,
+    "se puede correr en E1": 42
+   },
+   "estado_nucleo_mas_variantes": {
+    "necesita E2 o después": 37,
+    "se puede correr en E1": 44
+   },
+   "etapa_minima_nucleo": {
+    "E4": 13,
+    "E1": 42,
+    "E3": 5,
+    "E2": 19
+   },
+   "en_e1_con_lectura_del_zoom_pendiente": 13
+  },
+  "avisos": []
+ },
+ "contrafactuales": [
+  {
+   "id": "CF-1970-1",
+   "origen": "plan",
+   "plan": "pnd-1970",
+   "familia": "recaudo",
+   "pregunta": "¿Y si el recaudo del GNC se hubiera sostenido en el 9,0 % del PIB de 1971 en vez de caer a 7,4 % en 1974?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "P.targetRevenue",
+     "de": 0.074,
+     "a": 0.09,
+     "anios": "1972-1974 (rampa: +0,008 / +0,011 / +0,016)",
+     "unidad": "carga tributaria del GNC / PIB (base de Junguito y Rincón)"
+    },
+    {
+     "clave": "cumplimiento",
+     "de": 0.65,
+     "a": 0.8,
+     "anios": "1972-1974",
+     "unidad": "recaudo de caja / ingresos reconocidos"
+    },
+    {
+     "clave": "gobernabilidad",
+     "de": "0 de 3 reformas con perdedores aprobadas",
+     "a": "tasa educativa y reforma de sociedades aprobadas",
+     "anios": "1972-1973",
+     "unidad": "reformas"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1970-las-cuatro-estrategias.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "`targetRevenue` (más `enforcement` y el mecanismo `cumplimiento`)"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M6",
+    "M5"
+   ],
+   "motores": [
+    "M2",
+    "M5",
+    "M6"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)",
+    "M5 llega en E4: M5 estimado (E4)",
+    "cumplimiento → M6 en E2: evasión y cumplimiento: M6 (E2)",
+    "gobernabilidad → M5 en E4: aprobación de reformas: M5 estimado (E4)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1970 §12, fila 1 (verificada)"
+  },
+  {
+   "id": "CF-1970-2",
+   "origen": "plan",
+   "plan": "pnd-1970",
+   "familia": "ahorro_bonanza",
+   "pregunta": "¿Y si se hubiera esterilizado la mitad del exceso de expansión monetaria de 1973?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ahorroBonanza",
+     "de": 0,
+     "a": 0.5,
+     "anios": "1973-1974",
+     "unidad": "fracción del exceso esterilizada"
+    },
+    {
+     "clave": "monetization",
+     "de": "base monetaria +33,4 % (1973)",
+     "a": "+26,7 %",
+     "anios": "1973",
+     "unidad": "crecimiento anual de la base monetaria"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1970-las-cuatro-estrategias.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "`ahorroBonanza` y `monetization`"
+   },
+   "motores_de_la_ficha": [
+    "M1",
+    "M2"
+   ],
+   "motores": [
+    "M1",
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1970 §12, fila 4 (verificada)"
+  },
+  {
+   "id": "CF-1970-3",
+   "origen": "plan",
+   "plan": "pnd-1970",
+   "familia": "tierra",
+   "pregunta": "¿Y si no se hubiera firmado el Acuerdo de Chicoral y se hubiera aplicado la Ley 135 de 1961 con su criterio de explotación, cobrando el impuesto presuntivo agrícola desde 1973?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "tierra",
+     "de": "Ley 4 de 1973 (criterio de «explotación adecuada» laxo)",
+     "a": "Ley 135 de 1961 con el criterio anterior; compras y expropiaciones del INCORA sostenidas",
+     "anios": "1972-1974",
+     "unidad": "regla en ADICO (M1)"
+    },
+    {
+     "clave": "P.targetRevenue",
+     "de": "impuesto presuntivo agrícola aplazado y suspendido (1974)",
+     "a": "cobrado desde 1973 con tarifas de 4 % a 10 %",
+     "anios": "1973-1974",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1970-las-cuatro-estrategias.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "`tierra` (formalización, catastro y predial rural) y presión de `grupo_de_presion`"
+   },
+   "motores_de_la_ficha": [
+    "M1",
+    "M4",
+    "M6",
+    "M2"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M4",
+    "M6"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E3",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)",
+    "tierra → M4 y M6 en E3: tierra abandonada y títulos: M4 con datos municipales (E3)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1970 §12, fila 2"
+  },
+  {
+   "id": "CF-1970-4",
+   "origen": "plan",
+   "plan": "pnd-1970",
+   "familia": "financiero",
+   "pregunta": "¿Y si no hubiera existido el sistema de valor constante (UPAC), o se hubiera acompañado de un subsidio focalizado a vivienda popular?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "ahorroVivienda",
+     "de": "captaciones de $3.412 millones (dic-1973) y $6.388 millones (dic-1974), pesos constantes de dic-1972",
+     "a": 0,
+     "anios": "1972-1974",
+     "unidad": "ahorro indexado hacia construcción"
+    },
+    {
+     "clave": "transfers",
+     "de": "sin subsidio a vivienda popular",
+     "a": "subsidio focalizado (monto sin dato)",
+     "anios": "1972-1974",
+     "unidad": "fracción del PIB"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1970-las-cuatro-estrategias.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "Nuevo mecanismo `ahorroVivienda` (fracción del ahorro privado hacia construcción, indexada) y `infra`/`transfers` para el subsidio"
+   },
+   "motores_de_la_ficha": [
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M11"
+   ],
+   "motores_agregados": [
+    "M11"
+   ],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": false,
+   "requiere_segun_la_ficha": [
+    "D8: sector financiero",
+    "mecanismo nuevo ahorroVivienda"
+   ],
+   "origen_en_la_ficha": "ficha 1970 §12, fila 3 (alto no verificado)"
+  },
+  {
+   "id": "CF-1974-1",
+   "origen": "plan",
+   "plan": "pnd-1974",
+   "familia": "ahorro_bonanza",
+   "pregunta": "¿Y si se hubiera esterilizado todo el excedente público y gremial de la bonanza cafetera?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ahorroBonanza",
+     "de": "11 % de la bonanza como ingreso público; más de 74 % de los recursos adicionales del Fondo del Café en Títulos Canjeables",
+     "a": "100 % del 36 % que recibieron gremio y gobierno (US$435 millones de 1975)",
+     "anios": "1976-1977",
+     "unidad": "fracción esterilizada"
+    },
+    {
+     "clave": "monetization",
+     "de": "base monetaria +40,5 % (1976) y +49,4 % (1977)",
+     "a": "menor en la parte esterilizada",
+     "anios": "1976-1977",
+     "unidad": "crecimiento de la base"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1974-para-cerrar-la-brecha.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "`ahorroBonanza`, `monetization`"
+   },
+   "motores_de_la_ficha": [
+    "M1",
+    "M2"
+   ],
+   "motores": [
+    "M1",
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1974 §12, fila 1 (corregida)"
+  },
+  {
+   "id": "CF-1974-2",
+   "origen": "plan",
+   "plan": "pnd-1974",
+   "familia": "recaudo",
+   "pregunta": "¿Y si se hubiera mantenido la carga tributaria de 1975 (8,7 % del PIB) en vez de dejarla caer a 8,5 / 8,0 / 8,2 %?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "P.targetRevenue",
+     "de": [
+      0.085,
+      0.08,
+      0.082
+     ],
+     "a": 0.087,
+     "anios": "1976-1978",
+     "unidad": "carga tributaria del GNC / PIB (base de Junguito y Rincón)"
+    },
+    {
+     "clave": "estabilidadReglas",
+     "de": "Ley 49 de 1975 revierte parte de la reforma; renta presuntiva y avalúos sin indexar",
+     "a": "sin la Ley 49; renta presuntiva y avalúos indexados a la inflación",
+     "anios": "1976-1978",
+     "unidad": "regla (M1)"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1974-para-cerrar-la-brecha.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "`estabilidadReglas`, `enforcement`, `cumplimiento`"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M1",
+    "M6"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M6"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1974 §12, fila 2 (corregida)"
+  },
+  {
+   "id": "CF-1974-3",
+   "origen": "plan",
+   "plan": "pnd-1974",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si el plan hubiera fijado la inversión del GNC en 2,75 % del PIB (nivel de 1975) en vez de en pesos corrientes?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "infra",
+     "de": [
+      0.0237,
+      0.0216,
+      0.0214
+     ],
+     "a": 0.0275,
+     "anios": "1976-1978",
+     "unidad": "inversión del GNC / PIB"
+    },
+    {
+     "clave": "ejecucion",
+     "de": "sin dato",
+     "a": 0.93,
+     "anios": "1976-1978",
+     "unidad": "fracción de lo apropiado"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1974-para-cerrar-la-brecha.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "`infra`, `transfers`, `ejecucion`"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M3"
+   ],
+   "motores": [
+    "M2",
+    "M3"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1974 §12, fila 3 (corregida)"
+  },
+  {
+   "id": "CF-1974-4",
+   "origen": "plan",
+   "plan": "pnd-1974",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si el DRI hubiera llegado a sus 83.000 beneficiarios directos?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ejecucion",
+     "de": 18833,
+     "a": 83000,
+     "anios": "1976-1978",
+     "unidad": "beneficiarios directos del DRI"
+    },
+    {
+     "clave": "capacidadTerritorial",
+     "de": "13 entidades ejecutoras sin un solo responsable",
+     "a": "un responsable y crédito según capacidad productiva",
+     "anios": "1976-1978",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1974-para-cerrar-la-brecha.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "`ejecucion` y `capacidadTerritorial` del gasto rural; `coordinacion`"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M4"
+   ],
+   "motores": [
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "capacidadTerritorial → M3 y M4 en E2: capacidad del ejecutor dentro del embudo (M3.6, por dentro) y en red de municipios (E3): E1 solo tiene razones observadas"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1974 §12, fila 4 (corregida)"
+  },
+  {
+   "id": "CF-1978-1",
+   "origen": "plan",
+   "plan": "pnd-1978",
+   "familia": "ahorro_bonanza",
+   "pregunta": "¿Y si la bonanza de 1976-79 se hubiera ahorrado y el PIN se hubiera financiado con tope de deuda?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ahorroBonanza",
+     "de": 0,
+     "a": 0.5,
+     "anios": "1979-1982",
+     "unidad": "fracción de las reservas de 1979 en un fondo"
+    },
+    {
+     "clave": "infra",
+     "de": "crédito externo del PIN de USD 5.938 millones",
+     "a": "≈ USD 3.000 millones; el programa se recorta en proporción",
+     "anios": "1979-1982",
+     "unidad": "financiamiento externo del plan"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1978-plan-de-integracion-nacional.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "`ahorroBonanza` (0 → 0,5) y `monetization`"
+   },
+   "motores_de_la_ficha": [
+    "M1",
+    "M2"
+   ],
+   "motores": [
+    "M1",
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1978 §12, fila 1 (corregida)"
+  },
+  {
+   "id": "CF-1978-2",
+   "origen": "plan",
+   "plan": "pnd-1978",
+   "familia": "rigidez",
+   "pregunta": "¿Y si la Misión Bird-Wiesner (1981) se hubiera adoptado en 1979-80?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "rigidez",
+     "de": "rentas atadas ≈ la mitad de los impuestos nacionales; funcionamiento y transferencias +36,3 % nominal",
+     "a": "funcionamiento y transferencias creciendo como la inversión (+25,9 % nominal)",
+     "anios": "1980-1982",
+     "unidad": "regla presupuestal"
+    },
+    {
+     "clave": "topeAdiciones",
+     "de": "sin tope (adiciones de 114 % del presupuesto de inversión en 1979)",
+     "a": "tope legal (valor por fijar)",
+     "anios": "1980-1982",
+     "unidad": "regla"
+    },
+    {
+     "clave": "gobernabilidad",
+     "de": 0,
+     "a": 1,
+     "anios": "1980",
+     "unidad": "probabilidad de aprobar la reforma presupuestal"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1978-plan-de-integracion-nacional.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "`rigidez` (≈ 0,5 → 0,4), `gobernabilidad`, mecanismo nuevo `topeAdiciones`"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M5",
+    "M1"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M3",
+    "M5"
+   ],
+   "motores_agregados": [
+    "M2"
+   ],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "razones": [
+    "M5 llega en E4: M5 estimado (E4)",
+    "gobernabilidad → M5 en E4: aprobación de reformas: M5 estimado (E4)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1978 §12, fila 2"
+  },
+  {
+   "id": "CF-1978-3",
+   "origen": "plan",
+   "plan": "pnd-1978",
+   "familia": "recaudo",
+   "pregunta": "¿Y si se hubiera mantenido la base tributaria (sin la Ley 20 de 1979) y se hubiera adelantado el IVA a 1980?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "P.targetRevenue",
+     "de": 0.071,
+     "a": "0,074 / 0,077 / 0,084 (bajo / central / alto)",
+     "anios": "1980-1982",
+     "unidad": "ingresos corrientes del GNC netos de utilidades cambiarias / PIB"
+    },
+    {
+     "clave": "vat",
+     "de": "impuesto a las ventas",
+     "a": "IVA de 10 % desde 1980 (se adoptó en 1983)",
+     "anios": "1980-1982",
+     "unidad": "fracción"
+    },
+    {
+     "clave": "estabilidadReglas",
+     "de": "Ley 20 de 1979",
+     "a": "sin la Ley 20",
+     "anios": "1979-1982",
+     "unidad": "regla (M1)"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1978-plan-de-integracion-nacional.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "`vat`, `corpTax`, `enforcement`, `estabilidadReglas`"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M1",
+    "M6"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M6"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1978 §12, fila 3 (corregida)"
+  },
+  {
+   "id": "CF-1978-4",
+   "origen": "plan",
+   "plan": "pnd-1978",
+   "familia": "financiero",
+   "pregunta": "¿Y si la política monetaria y la fiscal se hubieran coordinado sin desplazar al sector privado?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "exclusionPrivada",
+     "de": "efecto monetario del déficit consolidado = 89 % (1980) y 125 % (1981) de la expansión de la base",
+     "a": "≤ 50 %",
+     "anios": "1980-1982",
+     "unidad": "fracción de la expansión de la base"
+    },
+    {
+     "clave": "monetization",
+     "de": "utilidades cambiarias = 55,0 % (1980) y 65,6 % (1981) del efecto monetario",
+     "a": 0,
+     "anios": "1980-1982",
+     "unidad": "fracción"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1978-plan-de-integracion-nacional.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "Mecanismo nuevo `exclusionPrivada` (elasticidad de la inversión privada al efecto monetario neto del déficit)"
+   },
+   "motores_de_la_ficha": [
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M11"
+   ],
+   "motores_agregados": [
+    "M11"
+   ],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": false,
+   "requiere_segun_la_ficha": [
+    "D8: sector financiero",
+    "mecanismo nuevo exclusionPrivada"
+   ],
+   "origen_en_la_ficha": "ficha 1978 §12, fila 4"
+  },
+  {
+   "id": "CF-1982-1",
+   "origen": "plan",
+   "plan": "pnd-1982",
+   "familia": "comercio_cambio",
+   "pregunta": "¿Y si el ajuste externo de abril de 1983 se hubiera hecho desde 1981-82?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "tariff",
+     "de": "licencia previa parcial (1982)",
+     "a": "83 % de las posiciones con licencia y sobretasa de 8 % desde 1982",
+     "anios": "1982-1983",
+     "unidad": "régimen de importaciones"
+    },
+    {
+     "clave": "tipoCambioReal",
+     "de": "27,4 % por debajo del de 1975",
+     "a": "devaluación nominal de 25-30 % anual desde 1982",
+     "anios": "1982-1983",
+     "unidad": "tipo de cambio real"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1982-cambio-con-equidad.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "`tariff` (arancel y licencias) y mecanismo nuevo `tipoCambioReal` (hoy no es palanca)"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M1"
+   ],
+   "motores": [
+    "M1",
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1982 §12, fila 1 (confianza baja)"
+  },
+  {
+   "id": "CF-1982-2",
+   "origen": "plan",
+   "plan": "pnd-1982",
+   "familia": "gobernabilidad_reglas",
+   "pregunta": "¿Y si la reforma tributaria y el IVA minorista hubieran regido desde abril de 1983, aprobados por ley ordinaria y no por emergencia?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "vat",
+     "de": "IVA minorista desde abr-1984",
+     "a": "desde abr-1983",
+     "anios": "1983-1984",
+     "unidad": "fecha de vigencia de la base ampliada"
+    },
+    {
+     "clave": "estabilidadReglas",
+     "de": "reforma por emergencia, inexequible en feb-1983",
+     "a": "reforma por ley ordinaria",
+     "anios": "1983",
+     "unidad": "regla (M1)"
+    },
+    {
+     "clave": "gobernabilidad",
+     "de": "trámite de emergencia",
+     "a": "aprobación en el Congreso con costo moderado (probabilidad central 0,65 de T06)",
+     "anios": "1983",
+     "unidad": "probabilidad de aprobar"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1982-cambio-con-equidad.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "`vat`, `enforcement` (DIAN), `estabilidadReglas` y `gobernabilidad`"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M5",
+    "M1"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M5"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "razones": [
+    "M5 llega en E4: M5 estimado (E4)",
+    "gobernabilidad → M5 en E4: aprobación de reformas: M5 estimado (E4)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1982 §12, fila 2 (confianza baja)"
+  },
+  {
+   "id": "CF-1982-3",
+   "origen": "plan",
+   "plan": "pnd-1982",
+   "familia": "rigidez",
+   "pregunta": "¿Y si un estatuto presupuestal hubiera eliminado los auxilios y bajado de 52 % a 40 % la parte del ahorro propio de la Nación comprometida con los territorios?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "rigidez",
+     "de": 0.52,
+     "a": 0.4,
+     "anios": "1983-1986",
+     "unidad": "fracción del ahorro propio de la Nación comprometida con transferencias territoriales"
+    },
+    {
+     "clave": "fuga",
+     "de": "auxilios parlamentarios",
+     "a": "sin auxilios",
+     "anios": "1983-1986",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1982-cambio-con-equidad.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "`rigidez` (P.inflexibleSpending), `fuga` y `gobernabilidad`"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M5"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M5"
+   ],
+   "motores_agregados": [
+    "M2"
+   ],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "razones": [
+    "M5 llega en E4: M5 estimado (E4)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1982 §12, fila 3 (verificada)"
+  },
+  {
+   "id": "CF-1982-4",
+   "origen": "plan",
+   "plan": "pnd-1982",
+   "familia": "conflicto_seguridad",
+   "pregunta": "¿Y si la tregua de 1984 se hubiera sostenido, con el PNR financiado al 100 % y protección a la Unión Patriótica, y los homicidios se hubieran quedado en el nivel de 1983-86?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "conflicto",
+     "de": "homicidios de 40,6 (1983-86) a 63,7 por 100 mil (1987-90), promedios de los años con dato en D3",
+     "a": "≈ 40 por 100 mil sostenido",
+     "anios": "1987-1990",
+     "unidad": "tasa de homicidios"
+    },
+    {
+     "clave": "security",
+     "de": "PNR sin ejecución verificada",
+     "a": "PNR al 100 % (COP 68.200 millones en 1983-86) más protección y justicia en las zonas de la UP",
+     "anios": "1983-1990",
+     "unidad": "gasto"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1982-cambio-con-equidad.md",
+    "fila": 5,
+    "existe": true,
+    "palanca_en_la_ficha": "`conflicto` / `ilegal`"
+   },
+   "motores_de_la_ficha": [
+    "M4",
+    "M2",
+    "M5"
+   ],
+   "motores": [
+    "M2",
+    "M4",
+    "M5"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "razones": [
+    "M5 llega en E4: M5 estimado (E4)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1982 §12, fila 5 (reformulada con el canal de T08)"
+  },
+  {
+   "id": "CF-1982-5",
+   "origen": "plan",
+   "plan": "pnd-1982",
+   "familia": "rigidez",
+   "pregunta": "¿Y si la cesión de IVA de la Ley 12 de 1986 se hubiera atado a competencias transferidas y a capacidad local medida?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "capacidadTerritorial",
+     "de": "cesión de IVA +20 puntos (de 30,5 % a 50 %) sin reasignar funciones",
+     "a": "cesión progresiva atada a funciones (educación, salud, agua) y capacidad medida",
+     "anios": "1986-1990",
+     "unidad": "regla"
+    },
+    {
+     "clave": "rigidez",
+     "de": "transferencias sin funciones",
+     "a": "transferencias con funciones",
+     "anios": "1986-1990",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1982-cambio-con-equidad.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "`capacidadTerritorial` y `rigidez`"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M4"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [
+    "M2"
+   ],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "capacidadTerritorial → M3 y M4 en E2: capacidad del ejecutor dentro del embudo (M3.6, por dentro) y en red de municipios (E3): E1 solo tiene razones observadas"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1982 §12, fila 4"
+  },
+  {
+   "id": "CF-1986-1",
+   "origen": "plan",
+   "plan": "pnd-1986",
+   "familia": "ahorro_bonanza",
+   "pregunta": "¿Y si la parte del Tesoro de la bonanza cafetera de 1986 se hubiera ahorrado?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ahorroBonanza",
+     "de": "≈ 0 (destino de esa tercera parte no verificado)",
+     "a": 1,
+     "anios": "1986-1987",
+     "unidad": "fracción ahorrada de la tercera parte del excedente que recibió el Gobierno"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1986-plan-de-economia-social.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "`ahorroBonanza`"
+   },
+   "motores_de_la_ficha": [
+    "M1",
+    "M2"
+   ],
+   "motores": [
+    "M1",
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1986 §12, fila 1 (verificada)"
+  },
+  {
+   "id": "CF-1986-2",
+   "origen": "plan",
+   "plan": "pnd-1986",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si el crédito externo del PNR se hubiera contratado antes de la vigencia y se hubiera ampliado la contratación comunitaria?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ejecucion",
+     "de": 0.2,
+     "a": 1,
+     "anios": "1988-1990",
+     "unidad": "fracción de la cuota del PNR en el presupuesto básico al empezar el año"
+    },
+    {
+     "clave": "capacidadTerritorial",
+     "de": "Fondo de Proyectos Especiales en 3,4 % de la apropiación (1987)",
+     "a": "9,4 % (nivel de 1990) desde 1987",
+     "anios": "1987-1990",
+     "unidad": "fracción de la apropiación"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1986-plan-de-economia-social.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "`ejecucion` territorial y `rigidez`"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M4"
+   ],
+   "motores": [
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "capacidadTerritorial → M3 y M4 en E2: capacidad del ejecutor dentro del embudo (M3.6, por dentro) y en red de municipios (E3): E1 solo tiene razones observadas"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1986 §12, fila 2 (ilustrativa)"
+  },
+  {
+   "id": "CF-1986-3",
+   "origen": "plan",
+   "plan": "pnd-1986",
+   "familia": "conflicto_seguridad",
+   "pregunta": "¿Y si la política antiparamilitar de abril de 1989 y más justicia se hubieran aplicado desde 1987?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "conflicto",
+     "de": "Decretos 813 y 815 en abr-1989",
+     "a": "en 1987",
+     "anios": "1987-1990",
+     "unidad": "regla (M1)"
+    },
+    {
+     "clave": "justicia",
+     "de": 0.0006,
+     "a": 0.003,
+     "anios": "1987-1990",
+     "unidad": "inversión en justicia / PIB"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1986-plan-de-economia-social.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "`conflicto`, `security`, `justicia`"
+   },
+   "motores_de_la_ficha": [
+    "M4",
+    "M6",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M4",
+    "M6"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)",
+    "justicia → M6 y M4 en E2: detección y sanción: M6 (E2)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1986 §12, fila 4"
+  },
+  {
+   "id": "CF-1986-4",
+   "origen": "plan",
+   "plan": "pnd-1986",
+   "familia": "recaudo",
+   "pregunta": "¿Y si la carga del GNC hubiera subido un punto del PIB y se hubiera dedicado al plan de pobreza?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "P.targetRevenue",
+     "de": 0.081,
+     "a": 0.091,
+     "anios": "1987-1990",
+     "unidad": "carga tributaria del GNC / PIB (Junguito y Rincón)"
+    },
+    {
+     "clave": "transfers",
+     "de": "plan de pobreza con 65 % de fuentes identificadas",
+     "a": "≈ 82 % identificado",
+     "anios": "1987-1990",
+     "unidad": "fracción financiada"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1986-plan-de-economia-social.md",
+    "fila": 5,
+    "existe": true,
+    "palanca_en_la_ficha": "`enforcement`, `vat`, `corpTax`"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M6"
+   ],
+   "motores": [
+    "M2",
+    "M6"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1986 §12, fila 5 (verificada)"
+  },
+  {
+   "id": "CF-1990-1",
+   "origen": "plan",
+   "plan": "pnd-1990",
+   "familia": "comercio_cambio",
+   "pregunta": "¿Y si la apertura hubiera seguido el calendario de tres años del documento DNP 2494 (oct-1990) y no el de agosto de 1991?",
+   "etiqueta": "efecto",
+   "peldano": 2,
+   "palanca": [
+    {
+     "clave": "tariff",
+     "de": "0,345 → 0,148 en ago-1991",
+     "a": "0,345 → 0,159 en tres años",
+     "anios": "1991-1993",
+     "unidad": "arancel medio"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1990-la-revolucion-pacifica.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si la apertura hubiera seguido el calendario de tres años del documento DNP 2494 de octubre de 1990 y no el de agosto de 1991?"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M1"
+   ],
+   "motores": [
+    "M1",
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1990 §12, fila 1 (reetiquetada)"
+  },
+  {
+   "id": "CF-1990-2",
+   "origen": "plan",
+   "plan": "pnd-1990",
+   "familia": "rigidez",
+   "pregunta": "¿Y si las transferencias del GNC no hubieran subido de 4,1 % a 6,2 % del PIB?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "rigidez",
+     "de": "transferencias del GNC de 4,14 % (1991) a 6,2 % del PIB (1994)",
+     "a": 0.0414,
+     "anios": "1992-1994",
+     "unidad": "transferencias del GNC / PIB"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1990-la-revolucion-pacifica.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si las transferencias del GNC no hubieran subido de 4,1 a 6,2 % del PIB?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M4",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1990 §12, fila 2"
+  },
+  {
+   "id": "CF-1990-3",
+   "origen": "plan",
+   "plan": "pnd-1990",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si el presupuesto de inversión se hubiera ejecutado según el plan y no se hubiera contaminado?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ejecucion",
+     "de": 0.87,
+     "a": 1,
+     "anios": "1991-1994",
+     "unidad": "inversión del GNC ejecutada / prevista en el plan"
+    },
+    {
+     "clave": "infra",
+     "de": 0.0212,
+     "a": 0.0243,
+     "anios": "1991-1994",
+     "unidad": "inversión del GNC / PIB (promedio)"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1990-la-revolucion-pacifica.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si el presupuesto de inversión se hubiera ejecutado y no se hubiera contaminado?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1990 §12, fila 3"
+  },
+  {
+   "id": "CF-1990-4",
+   "origen": "plan",
+   "plan": "pnd-1990",
+   "familia": "choque",
+   "pregunta": "¿Y si no hubiera habido racionamiento eléctrico en 1992-93?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "infra",
+     "de": "Guavio atrasado y térmicas sin mantenimiento",
+     "a": "obras y mantenimiento a tiempo",
+     "anios": "1991-1993",
+     "unidad": "ejecución del sector eléctrico"
+    },
+    {
+     "clave": "regulation",
+     "de": "sector eléctrico sin reforma",
+     "a": "reforma previa (sin escala medida)",
+     "anios": "1991-1993",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1990-la-revolucion-pacifica.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado sin racionamiento eléctrico en 1992-93?"
+   },
+   "motores_de_la_ficha": [
+    "M1",
+    "M2",
+    "M3"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M3"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1990 §12, fila 4"
+  },
+  {
+   "id": "CF-1994-1",
+   "origen": "plan",
+   "plan": "pnd-1994",
+   "familia": "recaudo",
+   "pregunta": "¿Y si la racionalización tributaria del plan se hubiera aprobado y recaudado desde 1996, sin las demoras que tuvo en el Congreso?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "P.targetRevenue",
+     "de": "faltante de 1,7 puntos del PIB en 1996 frente a lo previsto",
+     "a": "rampa de +0,0047 / +0,0093 / +0,014 brutos (+0,0027 / +0,0053 / +0,008 netos de transferencias)",
+     "anios": "1996-1998",
+     "unidad": "fracción del PIB"
+    },
+    {
+     "clave": "gobernabilidad",
+     "de": "agenda demorada (crisis de legitimidad)",
+     "a": "aprobada en 1995-96 (probabilidad central 0,65 de T06)",
+     "anios": "1995-1996",
+     "unidad": "probabilidad de aprobar"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1994-el-salto-social.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si la racionalización tributaria del plan se hubiera aprobado y recaudado desde 1996, sin las demoras que tuvo en el Congreso?"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M5",
+    "M1"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M5"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "razones": [
+    "M5 llega en E4: M5 estimado (E4)",
+    "gobernabilidad → M5 en E4: aprobación de reformas: M5 estimado (E4)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1994 §12, fila 1 (corregida)"
+  },
+  {
+   "id": "CF-1994-2",
+   "origen": "plan",
+   "plan": "pnd-1994",
+   "familia": "rigidez",
+   "pregunta": "¿Y si las transferencias territoriales no hubieran seguido atadas a los ingresos corrientes de la Nación?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "rigidez",
+     "de": "transferencias ligadas a los ingresos corrientes (Ley 60 de 1993)",
+     "a": "congeladas en su peso de 1994",
+     "anios": "1995-1998",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1994-el-salto-social.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si las transferencias territoriales no hubieran seguido ligadas a los ingresos corrientes de la Nación?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M4",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1994 §12, fila 2 (verificada)"
+  },
+  {
+   "id": "CF-1994-3",
+   "origen": "plan",
+   "plan": "pnd-1994",
+   "familia": "ahorro_bonanza",
+   "pregunta": "¿Y si el impulso fiscal de 1995-96 hubiera sido neutro y se hubieran ahorrado los ingresos de las privatizaciones de 1997?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "ahorroBonanza",
+     "de": 0,
+     "a": 1,
+     "anios": "1997",
+     "unidad": "fracción ahorrada de los ingresos por privatizaciones (3,67 % del PIB)"
+    },
+    {
+     "clave": "P.targetRevenue",
+     "de": "impulso fiscal de 2,8 puntos del PIB en 1996",
+     "a": "impulso neutro (regla de balance estructural)",
+     "anios": "1995-1996",
+     "unidad": "fracción del PIB"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1994-el-salto-social.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado con un impulso fiscal neutro en 1995-96 y con el ahorro de las privatizaciones y la bonanza?"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M1"
+   ],
+   "motores": [
+    "M1",
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1994 §12, fila 3"
+  },
+  {
+   "id": "CF-1994-4",
+   "origen": "plan",
+   "plan": "pnd-1994",
+   "familia": "costo_laboral",
+   "pregunta": "¿Y si la Ley 100 de 1993 no hubiera subido 9,5 puntos los costos no salariales (financiando el alza con impuestos generales)?",
+   "etiqueta": "efecto",
+   "peldano": 2,
+   "palanca": [
+    {
+     "clave": "P.nonWageCost",
+     "de": "+0,095 sobre 1993 (salud de 8 % a 12 %; pensión de 8 % a 13,5 % en tres años)",
+     "a": "sin el alza",
+     "anios": "1994-1998",
+     "unidad": "fracción del salario"
+    },
+    {
+     "clave": "P.targetRevenue",
+     "de": "cotizaciones sobre la nómina",
+     "a": "impuestos generales por el mismo monto (sin dato del monto)",
+     "anios": "1994-1998",
+     "unidad": "regla de financiación"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M6",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M6"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)",
+    "P.nonWageCost → M6 en E2: costo no salarial: la elasticidad es el ancla de M6 (Kugler y Kugler 2009)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "nuevo (T05 P3 y arquitectura §2.3 M6)"
+  },
+  {
+   "id": "CF-1994-5",
+   "origen": "plan",
+   "plan": "pnd-1994",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si los subsidios de oferta en salud se hubieran convertido en subsidios a la demanda en 1995 y el régimen subsidiado hubiera llegado a 12 millones?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "capacidadTerritorial",
+     "de": "subsidiado de 7,0-7,5 millones (1997-98)",
+     "a": "12 millones",
+     "anios": "1995-1998",
+     "unidad": "afiliados"
+    },
+    {
+     "clave": "health",
+     "de": "subsidios de oferta (situado)",
+     "a": "reasignados a demanda",
+     "anios": "1995-1998",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1994-el-salto-social.md",
+    "fila": 5,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si los subsidios de oferta en salud se hubieran convertido en demanda en 1995 y el subsidiado hubiera llegado a la meta de 12 millones?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M4"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [
+    "M2"
+   ],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "capacidadTerritorial → M3 y M4 en E2: capacidad del ejecutor dentro del embudo (M3.6, por dentro) y en red de municipios (E3): E1 solo tiene razones observadas"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1994 §12, fila 5"
+  },
+  {
+   "id": "CF-1998-1",
+   "origen": "plan",
+   "plan": "pnd-1998",
+   "familia": "rigidez",
+   "pregunta": "¿Y si el tope al crecimiento de las transferencias del Acto Legislativo 01 de 2001 hubiera regido desde 2000?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "rigidez",
+     "de": "transferencias de 10,7 % del PIB (2002, línea de Confis)",
+     "a": "≈ 9,8 % (crecimiento real de 2 % desde la base de 1999)",
+     "anios": "2000-2002",
+     "unidad": "transferencias / PIB"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1998-cambio-para-construir-la-paz.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "`rigidez` (`P.inflexibleSpending`) y `transfers`"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M4",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1998 §12, fila 1 (corregida)"
+  },
+  {
+   "id": "CF-1998-2",
+   "origen": "plan",
+   "plan": "pnd-1998",
+   "familia": "comercio_cambio",
+   "pregunta": "¿Y si el Banco de la República y el Gobierno hubieran abandonado la banda cambiaria seis a doce meses antes?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "tipoCambioReal",
+     "de": "banda defendida con tasa de interés real de 15,1 % (1998)",
+     "a": "flotación desde 1998",
+     "anios": "1998-1999",
+     "unidad": "régimen cambiario"
+    },
+    {
+     "clave": "tasaRealInterna",
+     "de": 0.151,
+     "a": 0.06,
+     "anios": "6 a 12 meses de 1998-99",
+     "unidad": "tasa de interés real"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1998-cambio-para-construir-la-paz.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "Mecanismo nuevo de régimen cambiario y tasa real (relacionado con `confianza` y `monetization`)"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M1"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M11"
+   ],
+   "motores_agregados": [
+    "M11"
+   ],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": false,
+   "requiere_segun_la_ficha": [
+    "mecanismo nuevo tipoCambioReal",
+    "D8: sector financiero"
+   ],
+   "origen_en_la_ficha": "ficha 1998 §12, fila 2 (confianza baja)"
+  },
+  {
+   "id": "CF-1998-3",
+   "origen": "plan",
+   "plan": "pnd-1998",
+   "familia": "recaudo",
+   "pregunta": "¿Y si el recaudo estructural de 2001 (13,2 % del PIB) hubiera llegado en 1999?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "P.targetRevenue",
+     "de": 0.106,
+     "a": 0.132,
+     "anios": "1999-2000",
+     "unidad": "recaudo tributario del GNC / PIB (Confis)"
+    },
+    {
+     "clave": "vat",
+     "de": 0.16,
+     "a": "0,16 con base ampliada a servicios (Ley 633 de 2000) desde 1999",
+     "anios": "1999-2000",
+     "unidad": "fracción"
+    },
+    {
+     "clave": "corpTax",
+     "de": 0.35,
+     "a": "0,35 con renta presuntiva de 6 % del patrimonio líquido desde 1999",
+     "anios": "1999-2000",
+     "unidad": "fracción"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1998-cambio-para-construir-la-paz.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "`vat`, `enforcement`, `corpTax`, gravamen a los movimientos financieros"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M1"
+   ],
+   "motores": [
+    "M1",
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1998 §12, fila 4 (verificada)"
+  },
+  {
+   "id": "CF-1998-4",
+   "origen": "plan",
+   "plan": "pnd-1998",
+   "familia": "conflicto_seguridad",
+   "pregunta": "¿Y si el esfuerzo de seguridad y presencia estatal del Plan Colombia hubiera empezado en 1998?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "security",
+     "de": "gasto militar de 3,4 % del PIB (1998) y ayuda menor de EE. UU.",
+     "a": "ayuda de ≈ USD 1.019 millones desde el AF1999 y gasto militar de ≈ 3,4-3,8 %",
+     "anios": "1999-2002",
+     "unidad": "fracción del PIB"
+    },
+    {
+     "clave": "capacidadTerritorial",
+     "de": "presencia estatal sin cambio",
+     "a": "presencia en las zonas de expansión armada",
+     "anios": "1999-2002",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/1998-cambio-para-construir-la-paz.md",
+    "fila": 5,
+    "existe": true,
+    "palanca_en_la_ficha": "`security`, `conflicto` / `ilegal`, `capacidadTerritorial`"
+   },
+   "motores_de_la_ficha": [
+    "M4",
+    "M3",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "capacidadTerritorial → M3 y M4 en E2: capacidad del ejecutor dentro del embudo (M3.6, por dentro) y en red de municipios (E3): E1 solo tiene razones observadas"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 1998 §12, fila 5 (confianza baja)"
+  },
+  {
+   "id": "CF-2002-1",
+   "origen": "plan",
+   "plan": "pnd-2002",
+   "familia": "gobernabilidad_reglas",
+   "pregunta": "¿Y si el referendo de 2003 hubiera superado el umbral y se hubieran aprobado el congelamiento del gasto por dos años y la supresión de contralorías territoriales?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "gobernabilidad",
+     "de": 0,
+     "a": 1,
+     "anios": "2003-2004",
+     "unidad": "probabilidad de aprobar el paquete del referendo"
+    },
+    {
+     "clave": "rigidez",
+     "de": "gasto indexado",
+     "a": "congelado dos años",
+     "anios": "2004-2005",
+     "unidad": "regla"
+    },
+    {
+     "clave": "fuga",
+     "de": "contralorías territoriales",
+     "a": "suprimidas",
+     "anios": "2004-2006",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2002-hacia-un-estado-comunitario.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Y si el referendo de 2003 hubiera superado el umbral del 25 % y se hubieran aprobado el congelamiento del gasto por dos años y la supresión de contralorías territoriales (las 15 preguntas votadas no incluyeron la de personerías [14])?"
+   },
+   "motores_de_la_ficha": [
+    "M5",
+    "M3",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M5"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "razones": [
+    "M5 llega en E4: M5 estimado (E4)",
+    "gobernabilidad → M5 en E4: aprobación de reformas: M5 estimado (E4)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2002 §12, fila 1 (central no verificado)"
+  },
+  {
+   "id": "CF-2002-2",
+   "origen": "plan",
+   "plan": "pnd-2002",
+   "familia": "choque",
+   "pregunta": "¿Y si el crudo se hubiera quedado cerca de US$26 (2002) en vez de subir a US$56,5 (2005) y US$66 (2006)?",
+   "etiqueta": "techo",
+   "peldano": 3,
+   "palanca": [
+    {
+     "clave": "precioPetroleo",
+     "de": "WTI de 26,1 a 31,1, 41,4, 56,5 y 66,1 (2002-06)",
+     "a": "≈ 26 constante",
+     "anios": "2003-2006",
+     "unidad": "US$ por barril"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2002-hacia-un-estado-comunitario.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Y si el crudo se hubiera quedado cerca de US$26 (2002) en lugar de subir a US$56,5 (2005) y US$66 (2006)?"
+   },
+   "motores_de_la_ficha": [
+    "M1",
+    "M2"
+   ],
+   "motores": [
+    "M1",
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2002 §12, fila 2 (corregida)"
+  },
+  {
+   "id": "CF-2002-3",
+   "origen": "plan",
+   "plan": "pnd-2002",
+   "familia": "rigidez",
+   "pregunta": "¿Y si el SGP hubiera seguido atado a los ingresos corrientes en vez del tope de crecimiento real de 2001-2002?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "rigidez",
+     "de": "SGP con crecimiento real de 2,5 % anual (Acto Legislativo 01 de 2001)",
+     "a": "SGP atado a los ingresos corrientes (recaudo real +34,3 % en 2002-05)",
+     "anios": "2003-2005",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2002-hacia-un-estado-comunitario.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Y si el SGP siguiera atado a los ingresos corrientes de la Nación en vez del tope de crecimiento real de 2,5 % anual de las reformas de 2001-2002?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M2",
+    "M4"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2002 §12, fila 3 (corregida)"
+  },
+  {
+   "id": "CF-2002-4",
+   "origen": "plan",
+   "plan": "pnd-2002",
+   "familia": "conflicto_seguridad",
+   "pregunta": "¿Y si los homicidios se hubieran quedado en el nivel de 2002 (70,4 por 100 mil) en vez de caer a ≈ 41-48?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "conflicto",
+     "de": "homicidios de 70,4 (2002) a 47,5 por 100 mil (promedio 2003-06)",
+     "a": "70,4 sostenido",
+     "anios": "2003-2006",
+     "unidad": "tasa de homicidios"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2002-hacia-un-estado-comunitario.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Y si el conflicto (homicidios) se hubiera quedado en el nivel de 2002 (≈ 66 por 100 mil) en lugar de caer a ≈ 39-41?"
+   },
+   "motores_de_la_ficha": [
+    "M4",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2002 §12, fila 4 (reformulada con el canal de T08)"
+  },
+  {
+   "id": "CF-2002-5",
+   "origen": "plan",
+   "plan": "pnd-2002",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si la estructuración del plan 2500 y la delegación de tierras hubieran funcionado (ejecución física de 66 % a 100 %)?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ejecucion",
+     "de": 0.662,
+     "a": 1,
+     "anios": "2003-2006",
+     "unidad": "fracción de la meta física de pavimentación (3.232 km)"
+    },
+    {
+     "clave": "infra",
+     "de": "gasto efectivo del componente vial",
+     "a": "+≈ 51 %",
+     "anios": "2003-2006",
+     "unidad": "fracción"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2002-hacia-un-estado-comunitario.md",
+    "fila": 5,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Y si la estructuración financiera del «plan 2500» y la delegación de tierras a los entes territoriales hubieran funcionado (ejecución física de 66 % a 100 %)?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M4",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2002 §12, fila 5 (verificada)"
+  },
+  {
+   "id": "CF-2006-1",
+   "origen": "plan",
+   "plan": "pnd-2006",
+   "familia": "ahorro_bonanza",
+   "pregunta": "¿Y si la bonanza de 2007-2008 se hubiera ahorrado con una regla fiscal como la de 2011?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ahorroBonanza",
+     "de": 0,
+     "a": "0,5-1,0",
+     "anios": "2007-2008",
+     "unidad": "fracción del exceso de los excedentes financieros del GNC sobre su nivel de 2006 ($4,2 billones)"
+    },
+    {
+     "clave": "estabilidadReglas",
+     "de": "sin regla fiscal",
+     "a": "regla con ahorro del componente cíclico",
+     "anios": "2007-2010",
+     "unidad": "regla (M1)"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2006-estado-comunitario-desarrollo-para-todos.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "`ahorroBonanza` (mecanismo nuevo) y `estabilidadReglas`"
+   },
+   "motores_de_la_ficha": [
+    "M1",
+    "M2"
+   ],
+   "motores": [
+    "M1",
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2006 §12, fila 1 (corregida)"
+  },
+  {
+   "id": "CF-2006-2",
+   "origen": "plan",
+   "plan": "pnd-2006",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si los proyectos anticíclicos y los corredores hubieran estado estructurados (estudios, predios, licencias) antes de 2009?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ejecucion",
+     "de": 0.872,
+     "a": 0.9,
+     "anios": "2009",
+     "unidad": "ejecución pública de la política anticíclica"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2006-estado-comunitario-desarrollo-para-todos.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "`ejecucion` (nacional) y `capacidadTerritorial`"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2006 §12, fila 2 (corregida)"
+  },
+  {
+   "id": "CF-2006-3",
+   "origen": "plan",
+   "plan": "pnd-2006",
+   "familia": "recaudo",
+   "pregunta": "¿Y si la reforma de 2006 no hubiera bajado la renta de 35 % a 33 % ni subido la deducción por inversión de 30 % a 40 %?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "corpTax",
+     "de": 0.33,
+     "a": 0.35,
+     "anios": "2008-2010",
+     "unidad": "tarifa de renta de sociedades"
+    },
+    {
+     "clave": "P.depAllow",
+     "de": "deducción de 40 % por inversión en activos fijos",
+     "a": "30 % (deducción previa [no verificado])",
+     "anios": "2007-2010",
+     "unidad": "valor presente de las deducciones (0,5 en config.js)"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2006-estado-comunitario-desarrollo-para-todos.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "`corpTax` (+2 pp), `P.depAllow` (menor valor presente de deducciones) y `estabilidadReglas`"
+   },
+   "motores_de_la_ficha": [
+    "M2"
+   ],
+   "motores": [
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2006 §12, fila 4 (corregida)"
+  },
+  {
+   "id": "CF-2006-4",
+   "origen": "plan",
+   "plan": "pnd-2006",
+   "familia": "conflicto_seguridad",
+   "pregunta": "¿Y si los resultados militares se hubieran medido con indicadores verificables de captura y desmovilización bajo control judicial?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "justicia",
+     "de": "incentivos por bajas",
+     "a": "indicadores verificables con control judicial",
+     "anios": "2006-2008",
+     "unidad": "regla"
+    },
+    {
+     "clave": "cumplimiento",
+     "de": "sanción débil y detección tardía",
+     "a": "control judicial previo",
+     "anios": "2006-2008",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2006-estado-comunitario-desarrollo-para-todos.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "`justicia`, `cumplimiento` y `conflicto`"
+   },
+   "motores_de_la_ficha": [
+    "M6",
+    "M4"
+   ],
+   "motores": [
+    "M4",
+    "M6"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)",
+    "justicia → M6 y M4 en E2: detección y sanción: M6 (E2)",
+    "cumplimiento → M6 en E2: evasión y cumplimiento: M6 (E2)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2006 §12, fila 3 (corregida)"
+  },
+  {
+   "id": "CF-2006-5",
+   "origen": "plan",
+   "plan": "pnd-2006",
+   "familia": "choque",
+   "pregunta": "¿Y si el comercio con Venezuela se hubiera mantenido en 2009-2010?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "comercioVenezuela",
+     "de": "λ = 0,73 por año (2008-10)",
+     "a": 0,
+     "anios": "2009-2010",
+     "unidad": "decaimiento anual de las exportaciones a Venezuela (T07)"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M2",
+    "M1"
+   ],
+   "motores": [
+    "M1",
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "nuevo (T07 P11)"
+  },
+  {
+   "id": "CF-2010-1",
+   "origen": "plan",
+   "plan": "pnd-2010",
+   "familia": "ahorro_bonanza",
+   "pregunta": "¿Qué habría pasado en 2015-2016 si una parte mayor de la renta petrolera de 2011-2014 se hubiera ahorrado?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ahorroBonanza",
+     "de": "≈ 0 (el SGR ya tenía fondos de ahorro; cuantía sin dato)",
+     "a": 0.5,
+     "anios": "2011-2014",
+     "unidad": "fracción del exceso de renta petrolera sobre el nivel de 2010 (4,4 % del PIB)"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2010-prosperidad-para-todos.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado en 2015-2016 si una parte mayor de la renta petrolera de 2011-2014 se hubiera ahorrado?"
+   },
+   "motores_de_la_ficha": [
+    "M1",
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2010 §12, fila 1 (verificada)"
+  },
+  {
+   "id": "CF-2010-2",
+   "origen": "plan",
+   "plan": "pnd-2010",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si el SGR hubiera reconocido las diferencias de capacidad municipal (proyectos tipo, ejecutor nacional para los débiles, asistencia técnica por etapa)?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ejecucion",
+     "de": 0.556,
+     "a": 0.87,
+     "anios": "2012-2014",
+     "unidad": "compromiso de recursos territoriales de inversión (la base no es solo SGR)"
+    },
+    {
+     "clave": "capacidadTerritorial",
+     "de": "SGR sin reconocer capacidades (29,8 días de verificación)",
+     "a": "proyectos tipo, ejecutor nacional y asistencia técnica",
+     "anios": "2012-2014",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2010-prosperidad-para-todos.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si el SGR hubiera reconocido las diferencias de capacidad municipal (proyectos tipo, ejecutor nacional para los municipios débiles, asistencia técnica por etapa)?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M4",
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "lectura_del_zoom": "E4",
+   "razones": [
+    "capacidadTerritorial → M3 y M4 en E2: capacidad del ejecutor dentro del embudo (M3.6, por dentro) y en red de municipios (E3): E1 solo tiene razones observadas"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2010 §12, fila 2 (corregida; ilustrativa)"
+  },
+  {
+   "id": "CF-2010-3",
+   "origen": "plan",
+   "plan": "pnd-2010",
+   "familia": "costo_laboral",
+   "pregunta": "¿Y si la rebaja de aportes de nómina de la Ley 1607 (13,5 puntos) se hubiera hecho en 2011, con el plan, y no con efecto en 2013-2014?",
+   "etiqueta": "efecto",
+   "peldano": 2,
+   "palanca": [
+    {
+     "clave": "payrollTax",
+     "de": 0.09,
+     "a": 0.04,
+     "anios": "2011-2012 (desde mayo de 2013 igual a lo observado)",
+     "unidad": "fracción del salario formal"
+    },
+    {
+     "clave": "P.nonWageCost",
+     "de": 0.35,
+     "a": 0.265,
+     "anios": "2011-2013 (desde enero de 2014 igual a lo observado)",
+     "unidad": "fracción del salario"
+    },
+    {
+     "clave": "corpTax",
+     "de": 0.33,
+     "a": 0.34,
+     "anios": "2011-2012",
+     "unidad": "fracción"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2010-prosperidad-para-todos.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si la rebaja de los aportes de nómina de la Ley 1607 (13,5 puntos) se hubiera hecho en 2011, con el PND, y no con efecto en 2013?"
+   },
+   "motores_de_la_ficha": [
+    "M6",
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M6",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "lectura_del_zoom": "E4",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)",
+    "P.nonWageCost → M6 en E2: costo no salarial: la elasticidad es el ancla de M6 (Kugler y Kugler 2009)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2010 §12, fila 3 (traducción a palancas corregida)"
+  },
+  {
+   "id": "CF-2010-4",
+   "origen": "plan",
+   "plan": "pnd-2010",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si la reconstrucción de la ola invernal se hubiera ejecutado con el modelo de la vivienda gratuita (un ejecutor, meta anual, fiducia)?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ejecucion",
+     "de": 0.117,
+     "a": 0.803,
+     "anios": "2011-2014",
+     "unidad": "fracción entregada de la meta de vivienda"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2010-prosperidad-para-todos.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si la reconstrucción de la ola invernal se hubiera ejecutado con el modelo del programa de vivienda gratuita (un ejecutor, meta anual, fiducia)?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2010 §12, fila 4 (techo: casos no comparables)"
+  },
+  {
+   "id": "CF-2010-5",
+   "origen": "plan",
+   "plan": "pnd-2010",
+   "familia": "regulacion",
+   "pregunta": "¿Y si el trámite minero hubiera respondido en 180 días en vez de 403 y el Código de Minas se hubiera consultado antes?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "regulation",
+     "de": "403 días de respuesta de concesión",
+     "a": "180 días (−55 %)",
+     "anios": "2011-2014",
+     "unidad": "tiempo del trámite minero (la escala 0-1 de regulation no tiene equivalencia medida)"
+    },
+    {
+     "clave": "ilegal",
+     "de": "minería sin título",
+     "a": "más minería con título",
+     "anios": "2011-2014",
+     "unidad": "fracción ilegal del área minera"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2010-prosperidad-para-todos.md",
+    "fila": 5,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si el trámite minero hubiera respondido en 180 días en vez de 403 y el Código de Minas se hubiera consultado antes?"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M4",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M4",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E3",
+   "lectura_del_zoom": "E4",
+   "razones": [
+    "ilegal → M4 en E3: rentas ilegales y coca: submódulo de M4 con datos municipales (E3)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2010 §12, fila 5"
+  },
+  {
+   "id": "CF-2014-1",
+   "origen": "plan",
+   "plan": "pnd-2014",
+   "familia": "ahorro_bonanza",
+   "pregunta": "¿Y si parte de la bonanza petrolera de 2012-2014 se hubiera ahorrado?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ahorroBonanza",
+     "de": "≈ 0 [no verificado: la regla fiscal ya ajustaba por el ciclo minero-energético]",
+     "a": 0.5,
+     "anios": "2012-2014",
+     "unidad": "fracción del ingreso petrolero en exceso (≈ USD 51 sobre el promedio de 2015-18, USD 55,4, durante tres años)"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2014-todos-por-un-nuevo-pais.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Y si la bonanza petrolera de 2012-2014 se hubiera ahorrado en parte?"
+   },
+   "motores_de_la_ficha": [
+    "M1",
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2014 §12, fila 1 (corregida)"
+  },
+  {
+   "id": "CF-2014-2",
+   "origen": "plan",
+   "plan": "pnd-2014",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si la tercera ola de 4G hubiera tenido vigencias futuras y la gestión de predios y licencias hubiera funcionado?",
+   "etiqueta": "techo",
+   "peldano": 3,
+   "palanca": [
+    {
+     "clave": "ejecucion",
+     "de": 0.468,
+     "a": 1,
+     "anios": "2015-2018",
+     "unidad": "kilómetros de concesión / meta"
+    },
+    {
+     "clave": "estabilidadReglas",
+     "de": "predios y licencias con atrasos (76 % de los proyectos con ≥ 70 % de obra tenían ≤ 70 % de gestión predial)",
+     "a": "gestión predial y licencias a tiempo",
+     "anios": "2015-2018",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2014-todos-por-un-nuevo-pais.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Y si la tercera ola 4G hubiera tenido vigencias futuras y la gestión de predios y licencias hubiera funcionado?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M3",
+    "M9"
+   ],
+   "motores_agregados": [
+    "M1"
+   ],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2014 §12, fila 2"
+  },
+  {
+   "id": "CF-2014-3",
+   "origen": "plan",
+   "plan": "pnd-2014",
+   "familia": "recaudo",
+   "pregunta": "¿Y si el IVA de 19 % se hubiera aplicado desde 2015 y no desde 2017?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "vat",
+     "de": 0.16,
+     "a": 0.19,
+     "anios": "2015-2016",
+     "unidad": "tarifa general del IVA"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2014-todos-por-un-nuevo-pais.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Y si el IVA de 19 % se hubiera aplicado desde 2015 y no desde 2017?"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2014 §12, fila 3 (verificada)"
+  },
+  {
+   "id": "CF-2014-4",
+   "origen": "plan",
+   "plan": "pnd-2014",
+   "familia": "recaudo",
+   "pregunta": "¿Y si se hubiera cumplido la meta de evasión del IVA (16,5 %)?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "cumplimiento",
+     "de": 0.234,
+     "a": 0.165,
+     "anios": "2016-2018",
+     "unidad": "tasa de evasión del IVA"
+    },
+    {
+     "clave": "enforcement",
+     "de": "gasto de la DIAN sin dato",
+     "a": "el necesario para la meta (sin dato)",
+     "anios": "2016-2018",
+     "unidad": "fracción del PIB"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2014-todos-por-un-nuevo-pais.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Y si se hubiera cumplido la meta de evasión del IVA (16,5 %)?"
+   },
+   "motores_de_la_ficha": [
+    "M6",
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M6",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "lectura_del_zoom": "E4",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)",
+    "cumplimiento → M6 en E2: evasión y cumplimiento: M6 (E2)",
+    "enforcement → M6 en E2: fiscalización: sube el costo de evadir, que calcula M6 (M2.15: «la evasión la calcula M6»)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2014 §12, fila 4 (corregida)"
+  },
+  {
+   "id": "CF-2014-5",
+   "origen": "plan",
+   "plan": "pnd-2014",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si el plan de choque de regalías se hubiera hecho en 2015 y no en 2017?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "capacidadTerritorial",
+     "de": "$215 mil millones aprobados por mes (2015-16)",
+     "a": "$898 mil millones por mes (×4,2, como el plan de choque de 2017)",
+     "anios": "2015-2016",
+     "unidad": "aprobaciones del SGR"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2014-todos-por-un-nuevo-pais.md",
+    "fila": 5,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Y si el «plan de choque» de regalías se hubiera hecho en 2015 y no en 2017?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M4"
+   ],
+   "motores": [
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "capacidadTerritorial → M3 y M4 en E2: capacidad del ejecutor dentro del embudo (M3.6, por dentro) y en red de municipios (E3): E1 solo tiene razones observadas"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2014 §12, fila 5"
+  },
+  {
+   "id": "CF-2018-1",
+   "origen": "plan",
+   "plan": "pnd-2018",
+   "familia": "gobernabilidad_reglas",
+   "pregunta": "¿Y si el ajuste fiscal de 2021 (el equivalente de la Ley 2155) se hubiera aprobado con consulta desde 2020 en vez de presentarse y retirarse en abril-mayo de 2021?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "P.targetRevenue",
+     "de": "ajuste vigente desde 2022 (≈ $15,2 billones; 1,3 % del PIB de 2021)",
+     "a": "vigente desde 2021",
+     "anios": "2021",
+     "unidad": "recaudo permanente / PIB"
+    },
+    {
+     "clave": "gobernabilidad",
+     "de": "proyecto retirado el 2-may-2021 tras el paro",
+     "a": "aprobado tras consulta desde 2020",
+     "anios": "2020-2021",
+     "unidad": "probabilidad de aprobar"
+    },
+    {
+     "clave": "confianza",
+     "de": "paro de 2021",
+     "a": "consulta previa con actores",
+     "anios": "2020-2021",
+     "unidad": "eje de la malla de escenarios"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2018-pacto-por-colombia-pacto-por-la-equidad.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "`vat`/`corpTax` con `gobernabilidad` y `confianza`"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M5",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M5",
+    "M6",
+    "M9"
+   ],
+   "motores_agregados": [
+    "M6"
+   ],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "lectura_del_zoom": "E4",
+   "razones": [
+    "M5 llega en E4: M5 estimado (E4)",
+    "gobernabilidad → M5 en E4: aprobación de reformas: M5 estimado (E4)",
+    "confianza → M6 en E2: confianza: M6 (E2)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2018 §12, fila 1"
+  },
+  {
+   "id": "CF-2018-2",
+   "origen": "plan",
+   "plan": "pnd-2018",
+   "familia": "ahorro_bonanza",
+   "pregunta": "¿Y si el precio interno de la gasolina y el ACPM hubiera seguido la paridad internacional (o la bonanza de 2021-2022 se hubiera ahorrado)?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "transfers",
+     "de": "subsidio implícito acumulado de $31-34 billones de 2022 (hasta $38 billones)",
+     "a": 0,
+     "anios": "2021-2022",
+     "unidad": "subsidio a los combustibles (FEPC)"
+    },
+    {
+     "clave": "ahorroBonanza",
+     "de": 0,
+     "a": "ahorro del mayor ingreso petrolero de 2021-22",
+     "anios": "2021-2022",
+     "unidad": "fracción"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2018-pacto-por-colombia-pacto-por-la-equidad.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "`ahorroBonanza` y `transfers` (subsidio implícito)"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M9"
+   ],
+   "motores_agregados": [
+    "M1"
+   ],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2018 §12, fila 2 (corregida)"
+  },
+  {
+   "id": "CF-2018-3",
+   "origen": "plan",
+   "plan": "pnd-2018",
+   "familia": "recaudo",
+   "pregunta": "¿Y si no se hubiera rebajado la renta (33 % constante) ni eliminado la renta presuntiva?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "corpTax",
+     "de": [
+      0.32,
+      0.31
+     ],
+     "a": 0.33,
+     "anios": "2020-2021",
+     "unidad": "tarifa de renta de sociedades"
+    },
+    {
+     "clave": "rentaPresuntiva",
+     "de": "0,5 % (2020) y 0 % (2021)",
+     "a": "3,5 %",
+     "anios": "2020-2021",
+     "unidad": "fracción del patrimonio líquido"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2018-pacto-por-colombia-pacto-por-la-equidad.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "`corpTax`"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2018 §12, fila 3 (no verificada)"
+  },
+  {
+   "id": "CF-2018-4",
+   "origen": "plan",
+   "plan": "pnd-2018",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si los compromisos del plan de inversiones (por ejemplo, los acuerdos étnicos) se hubieran apropiado a la par del plan?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ejecucion",
+     "de": 0.0483,
+     "a": 0.5,
+     "anios": "2019-2020",
+     "unidad": "fracción de compromisos indicativos con apropiación"
+    },
+    {
+     "clave": "rigidez",
+     "de": "compromisos sin apropiación plurianual",
+     "a": "apropiación plurianual",
+     "anios": "2019-2022",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2018-pacto-por-colombia-pacto-por-la-equidad.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "`ejecucion` y `rigidez` (compromisos plurianuales)"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2018 §12, fila 4"
+  },
+  {
+   "id": "CF-2018-5",
+   "origen": "plan",
+   "plan": "pnd-2018",
+   "familia": "tierra",
+   "pregunta": "¿Y si el catastro multipropósito se hubiera financiado y ejecutado como pedía el CONPES 3958?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "tierra",
+     "de": 0.0568,
+     "a": 0.6,
+     "anios": "2019-2022",
+     "unidad": "fracción del área con catastro actualizado"
+    },
+    {
+     "clave": "capacidadTerritorial",
+     "de": "ingresos propios territoriales (10,6 % del plan de inversiones)",
+     "a": "más predial (sin elasticidad)",
+     "anios": "2020-2022",
+     "unidad": "fracción"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2018-pacto-por-colombia-pacto-por-la-equidad.md",
+    "fila": 5,
+    "existe": true,
+    "palanca_en_la_ficha": "`tierra` y `capacidadTerritorial`"
+   },
+   "motores_de_la_ficha": [
+    "M4",
+    "M3",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4",
+    "M6"
+   ],
+   "motores_agregados": [
+    "M6"
+   ],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E3",
+   "razones": [
+    "tierra → M4 y M6 en E3: tierra abandonada y títulos: M4 con datos municipales (E3)",
+    "capacidadTerritorial → M3 y M4 en E2: capacidad del ejecutor dentro del embudo (M3.6, por dentro) y en red de municipios (E3): E1 solo tiene razones observadas"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2018 §12, fila 5"
+  },
+  {
+   "id": "CF-2022-1",
+   "origen": "plan",
+   "plan": "pnd-2022",
+   "familia": "ahorro_bonanza",
+   "pregunta": "¿Y si el excedente tributario de 2023 se hubiera ahorrado en vez de gastarse?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ahorroBonanza",
+     "de": 0,
+     "a": "0,5-1,0",
+     "anios": "2023",
+     "unidad": "fracción del exceso de ingresos tributarios de 2023 (16,7 % del PIB frente a 14,4 % en 2022 y 14,3 % en 2024)"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2022-colombia-potencia-mundial-de-la-vida.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si el excedente tributario de 2023 se hubiera ahorrado en vez de gastarse?"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M9"
+   ],
+   "motores_agregados": [
+    "M1"
+   ],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2022 §12, fila 1 (corregida)"
+  },
+  {
+   "id": "CF-2022-2",
+   "origen": "plan",
+   "plan": "pnd-2022",
+   "familia": "gobernabilidad_reglas",
+   "pregunta": "¿Y si los ingresos se hubieran aforado con realismo, la ley de financiamiento se hubiera aprobado o la meta fiscal de 2025 se hubiera cumplido?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "P.targetRevenue",
+     "de": "aforo 0,6 puntos del PIB por encima del recaudo (promedio desde 2022; 4,1 en 2024 y 2,5 en 2025)",
+     "a": "aforo realista",
+     "anios": "2022-2026",
+     "unidad": "fracción del PIB"
+    },
+    {
+     "clave": "gobernabilidad",
+     "de": "ley de financiamiento hundida",
+     "a": "aprobada ($12 billones ≈ 0,65 % del PIB de 2025)",
+     "anios": "2025",
+     "unidad": "probabilidad de aprobar"
+    },
+    {
+     "clave": "estabilidadReglas",
+     "de": "cláusula de escape con meta incumplida (balance primario −3,5 % frente a −2,4 % en 2025)",
+     "a": "meta cumplida",
+     "anios": "2025-2026",
+     "unidad": "regla"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2022-colombia-potencia-mundial-de-la-vida.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado con aforo realista de ingresos y con la ley de financiamiento aprobada (o con la meta fiscal cumplida en 2025)?"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M5",
+    "M9"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M5",
+    "M9"
+   ],
+   "motores_agregados": [
+    "M1"
+   ],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "lectura_del_zoom": "E4",
+   "razones": [
+    "M5 llega en E4: M5 estimado (E4)",
+    "gobernabilidad → M5 en E4: aprobación de reformas: M5 estimado (E4)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2022 §12, fila 2 (verificada)"
+  },
+  {
+   "id": "CF-2022-3",
+   "origen": "plan",
+   "plan": "pnd-2022",
+   "familia": "ejecucion",
+   "pregunta": "¿Y si la inversión se hubiera obligado al promedio histórico (76,8 %) en vez de 57 % (2024) y 64 % (2025)?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ejecucion",
+     "de": [
+      0.57,
+      0.642
+     ],
+     "a": 0.768,
+     "anios": "2024-2025",
+     "unidad": "obligaciones / apropiación de inversión del PGN"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2022-colombia-potencia-mundial-de-la-vida.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si la inversión se hubiera «obligado» al promedio histórico (76,8 %) en vez de 57 % y 64 %?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2022 §12, fila 3 (supuesto discutible)"
+  },
+  {
+   "id": "CF-2022-4",
+   "origen": "plan",
+   "plan": "pnd-2022",
+   "familia": "recaudo",
+   "pregunta": "¿Y si la intensidad de fiscalización de la DIAN de 2025 hubiera operado desde 2023?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "enforcement",
+     "de": "recaudo por gestión de $42,2 billones (2024)",
+     "a": "intensidad de 2025 ($57,6 billones) desde 2023",
+     "anios": "2023-2024",
+     "unidad": "recaudo por acciones de control"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2022-colombia-potencia-mundial-de-la-vida.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si la intensidad de fiscalización de 2025 de la DIAN hubiera operado desde 2023?"
+   },
+   "motores_de_la_ficha": [
+    "M6",
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M6",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "lectura_del_zoom": "E4",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)",
+    "enforcement → M6 en E2: fiscalización: sube el costo de evadir, que calcula M6 (M2.15: «la evasión la calcula M6»)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2022 §12, fila 4 (corregida)"
+  },
+  {
+   "id": "CF-2022-5",
+   "origen": "plan",
+   "plan": "pnd-2022",
+   "familia": "tierra",
+   "pregunta": "¿Y si cada hectárea comprada hubiera llegado a la entrega a la velocidad de la compra?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "tierra",
+     "de": 0.36,
+     "a": 1,
+     "anios": "2023-2026",
+     "unidad": "fracción de la tierra comprada que llega a entrega"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2022-colombia-potencia-mundial-de-la-vida.md",
+    "fila": 5,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría pasado si cada hectárea comprada hubiera llegado a la titulación a la velocidad de la compra?"
+   },
+   "motores_de_la_ficha": [
+    "M4",
+    "M6"
+   ],
+   "motores": [
+    "M4",
+    "M6"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E3",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)",
+    "tierra → M4 y M6 en E3: tierra abandonada y títulos: M4 con datos municipales (E3)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2022 §12, fila 5 (supuesto no sostenido)"
+  },
+  {
+   "id": "CF-2026-1",
+   "origen": "plan",
+   "plan": "pnd-2026",
+   "familia": "recaudo",
+   "pregunta": "¿Qué pasa con la inversión y el recaudo si se aprueba la sobretasa de 5 puntos con alivios, frente a mantener 35 % con RUGE?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "corpTax",
+     "de": 0.35,
+     "a": 0.4,
+     "anios": "2027-2030",
+     "unidad": "tarifa para rentas líquidas de 38.000 UVT o más (≈ $1.990 millones)"
+    },
+    {
+     "clave": "estabilidadReglas",
+     "de": "reglas tributarias que cambian",
+     "a": "RUGE: 16 años de estabilidad para inversiones de más de $135.000 millones",
+     "anios": "2027-2042",
+     "unidad": "regla (M1)"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2026-gobierno-2026-2030.md",
+    "fila": 1,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué pasa con la inversión y el recaudo si se aprueba la sobretasa de 5 puntos con alivios frente a mantener 35 % con RUGE?"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M1",
+    "M9"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2026 §12, fila 1"
+  },
+  {
+   "id": "CF-2026-2",
+   "origen": "plan",
+   "plan": "pnd-2026",
+   "familia": "rigidez",
+   "pregunta": "¿Cuánto espacio fiscal da flexibilizar parte del gasto inflexible?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "rigidez",
+     "de": 0.937,
+     "a": 0.9,
+     "anios": "2027-2030",
+     "unidad": "fracción inflexible del PGN"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2026-gobierno-2026-2030.md",
+    "fila": 2,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Cuánto espacio fiscal da flexibilizar parte del gasto inflexible?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2026 §12, fila 2 (unidad de M9 corregida)"
+  },
+  {
+   "id": "CF-2026-3",
+   "origen": "plan",
+   "plan": "pnd-2026",
+   "familia": "ejecucion",
+   "pregunta": "¿Qué habría sido de la reconstrucción con un ejecutor único, metas anuales y cierre financiero previo, frente a un diseño con muchos ejecutores?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ejecucion",
+     "de": 0.117,
+     "a": 0.803,
+     "anios": "2027-2029",
+     "unidad": "fracción repuesta de las 51.778 viviendas destruidas en tres años"
+    },
+    {
+     "clave": "capacidadTerritorial",
+     "de": 65.8,
+     "a": 88.7,
+     "anios": "2027-2029",
+     "unidad": "índice de desempeño institucional (territorial → nacional)"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2026-gobierno-2026-2030.md",
+    "fila": 3,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué habría sido de la reconstrucción con un ejecutor único, metas anuales y cierre financiero previo (como en la vivienda gratuita de 2010-2014) frente a un diseño con muchos ejecutores?"
+   },
+   "motores_de_la_ficha": [
+    "M3",
+    "M4",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "capacidadTerritorial → M3 y M4 en E2: capacidad del ejecutor dentro del embudo (M3.6, por dentro) y en red de municipios (E3): E1 solo tiene razones observadas"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2026 §12, fila 3"
+  },
+  {
+   "id": "CF-2026-4",
+   "origen": "plan",
+   "plan": "pnd-2026",
+   "familia": "gobernabilidad_reglas",
+   "pregunta": "¿Qué pasa si la Ley de Rescate no se aprueba, o se aprueba sin facultades, antes de que cierre el periodo legislativo?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "gobernabilidad",
+     "de": 1,
+     "a": 0,
+     "anios": "2027",
+     "unidad": "probabilidad de aprobar la Ley de Rescate con facultades"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2026-gobierno-2026-2030.md",
+    "fila": 4,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué pasa si la Ley de Rescate no se aprueba (o se aprueba sin facultades) antes de que cierre el período legislativo?"
+   },
+   "motores_de_la_ficha": [
+    "M5",
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M5",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "lectura_del_zoom": "E4",
+   "razones": [
+    "M5 llega en E4: M5 estimado (E4)",
+    "gobernabilidad → M5 en E4: aprobación de reformas: M5 estimado (E4)"
+   ],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2026 §12, fila 4"
+  },
+  {
+   "id": "CF-2026-5",
+   "origen": "plan",
+   "plan": "pnd-2026",
+   "familia": "regulacion",
+   "pregunta": "¿Qué pasa si la exploración de hidrocarburos vuelve al nivel de 2022 gracias a la Operación Destrabe?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "regulation",
+     "de": "trámites y consultas sin destrabar",
+     "a": "consulta previa y licenciamiento en paralelo",
+     "anios": "2027-2030",
+     "unidad": "regla (la escala 0-1 no tiene equivalencia medida)"
+    },
+    {
+     "clave": "inversionExploracion",
+     "de": 740,
+     "a": 1290,
+     "anios": "2027-2030",
+     "unidad": "millones de USD por año"
+    },
+    {
+     "clave": "royalty",
+     "de": 0.08,
+     "a": 0.08,
+     "anios": "2027-2030",
+     "unidad": "tarifa en config.js"
+    }
+   ],
+   "ficha": {
+    "ruta": "investigacion/pnd/2026-gobierno-2026-2030.md",
+    "fila": 5,
+    "existe": true,
+    "palanca_en_la_ficha": "¿Qué pasa si la exploración de hidrocarburos vuelve al nivel de 2022 gracias a la Operación Destrabe?"
+   },
+   "motores_de_la_ficha": [
+    "M2",
+    "M1",
+    "M9"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": true,
+   "origen_en_la_ficha": "ficha 2026 §12, fila 5"
+  },
+  {
+   "id": "TX-1",
+   "origen": "transversal",
+   "plan": null,
+   "aplica_a": [
+    "pnd-2002",
+    "pnd-2006",
+    "pnd-2010",
+    "pnd-2014",
+    "pnd-2018",
+    "pnd-2022",
+    "pnd-2026"
+   ],
+   "familia": "ejecucion",
+   "pregunta": "¿Y si la inversión del PGN se hubiera obligado todos los años al 85 % de lo apropiado (media de 2007-2017), o al 90 % en la variante alta, en vez de lo observado?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ejecucion",
+     "de": "obligaciones / apropiación observadas (0,56 a 0,89 en 2000-2025; media 0,76)",
+     "a": "0,85 (variante alta: 0,90)",
+     "anios": "cada año del plan",
+     "unidad": "obligaciones / apropiación de inversión del PGN"
+    },
+    {
+     "clave": "fuga",
+     "de": "rango previo 0,02-0,06-0,14",
+     "a": "el mismo rango (no se calibra)",
+     "anios": "cada año",
+     "unidad": "fracción"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M3",
+    "M2",
+    "M4",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": null,
+   "origen_en_la_ficha": null
+  },
+  {
+   "id": "TX-2",
+   "origen": "transversal",
+   "plan": null,
+   "aplica_a": [
+    "pnd-1974",
+    "pnd-1978",
+    "pnd-1986",
+    "pnd-1994",
+    "pnd-2002",
+    "pnd-2006",
+    "pnd-2010",
+    "pnd-2014",
+    "pnd-2018",
+    "pnd-2022",
+    "pnd-2026"
+   ],
+   "familia": "ahorro_bonanza",
+   "pregunta": "¿Y si cada bonanza de 1970-2026 se hubiera ahorrado a la mitad en un fondo que solo se gasta cuando el precio cae por debajo de su referencia?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "ahorroBonanza",
+     "de": "≈ 0 en casi todos los episodios (el Banco de la República acumuló reservas en 1976-77; el SGR ahorra desde 2012; la regla fiscal de 2011 ajusta por el ciclo pero no obliga a ahorrar); en 2003-2006 el FAEP, que existe desde 1995, recibió 0,0 / 0,1 / 0,2 / 0,3 % del PIB, ≈ 25-33 % del aumento del excedente de Ecopetrol sobre 2003 (17-20 % frente al excedente nocional), mientras los subsidios a los combustibles costaban 1,2-1,8 % del PIB al año (brecha 08 §2.1)",
+     "a": 0.5,
+     "anios": "años de bonanza",
+     "unidad": "fracción del ingreso extraordinario de commodities (o del recaudo extraordinario) sobre su nivel previo"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M1",
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "lectura_del_zoom": "E4",
+   "razones": [],
+   "ejecutable_segun_la_ficha": null,
+   "origen_en_la_ficha": null
+  },
+  {
+   "id": "TX-3",
+   "origen": "transversal",
+   "plan": null,
+   "aplica_a": [
+    "pnd-1982",
+    "pnd-1986",
+    "pnd-1990",
+    "pnd-1994",
+    "pnd-1998",
+    "pnd-2002",
+    "pnd-2006"
+   ],
+   "familia": "conflicto_seguridad",
+   "pregunta": "¿Y si desde 1982 la violencia se hubiera quedado en la intensidad de 1978-1982 (35 homicidios por 100 mil) en vez de subir a 64-82 en 1986-2002?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "conflicto",
+     "de": "homicidios observados por periodo (D3)",
+     "a": "35 por 100 mil (promedio de los años con dato de 1979-1982 en D3)",
+     "anios": "1983-2010",
+     "unidad": "tasa de homicidios"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M4",
+    "M2",
+    "M5",
+    "M6"
+   ],
+   "motores": [
+    "M2",
+    "M4",
+    "M5",
+    "M6"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "razones": [
+    "M5 llega en E4: M5 estimado (E4)",
+    "M6 llega en E2: M6 básico (E2)"
+   ],
+   "ejecutable_segun_la_ficha": null,
+   "origen_en_la_ficha": null
+  },
+  {
+   "id": "TX-4",
+   "origen": "transversal",
+   "plan": null,
+   "aplica_a": [
+    "pnd-1986",
+    "pnd-1990",
+    "pnd-2002",
+    "pnd-2010",
+    "pnd-2018",
+    "pnd-2022",
+    "pnd-2026"
+   ],
+   "familia": "servicio_civil",
+   "pregunta": "¿Y si los gerentes públicos se hubieran seleccionado por concurso con perfil (como la Alta Dirección Pública de Chile), la provisionalidad se hubiera mantenido por debajo de 10 % y la rotación de Hacienda y el DNP hubiera sido la de 2002-2017?",
+   "etiqueta": "efecto",
+   "peldano": 3,
+   "palanca": [
+    {
+     "clave": "gerenciaPublica",
+     "de": 0,
+     "a": 1,
+     "anios": "desde el inicio del plan",
+     "unidad": "0 = libre nombramiento (Ley 909, arts. 47-49); 1 = concurso obligatorio con perfil"
+    },
+    {
+     "clave": "provisionalidad",
+     "de": "22-27 % de los empleos de carrera (2024); vacancia definitiva de 41-45 %",
+     "a": "< 10 %",
+     "anios": "cuatrienio",
+     "unidad": "fracción"
+    },
+    {
+     "clave": "rotacion",
+     "de": "permanencia media de Hacienda de 15,9 meses (2018-2026) a 18,5 (1970-1989)",
+     "a": "38,4 meses (2002-2017)",
+     "anios": "cuatrienio",
+     "unidad": "meses"
+    },
+    {
+     "clave": "cuotas",
+     "de": "reparto de cargos de ejecución",
+     "a": "sin cuotas en cargos de ejecución local",
+     "anios": "cuatrienio",
+     "unidad": "regla"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M3",
+    "M5",
+    "M6"
+   ],
+   "motores": [
+    "M3",
+    "M5",
+    "M6"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "razones": [
+    "M5 llega en E4: M5 estimado (E4)",
+    "M6 llega en E2: M6 básico (E2)",
+    "gerenciaPublica → M3 en E2: M3 por dentro (PPI, E2)",
+    "provisionalidad → M3 en E2: M3 por dentro (PPI, E2)",
+    "rotacion → M3 en E2: M3 por dentro (PPI, E2)",
+    "cuotas → M5 y M3 en E4: reparto por cuotas: M3.21 con la coalición de M5 (E4)"
+   ],
+   "ejecutable_segun_la_ficha": null,
+   "origen_en_la_ficha": null
+  },
+  {
+   "id": "TX-5",
+   "origen": "transversal",
+   "plan": null,
+   "aplica_a": [
+    "pnd-1970",
+    "pnd-1974",
+    "pnd-1978",
+    "pnd-1982",
+    "pnd-1986",
+    "pnd-1990",
+    "pnd-1994",
+    "pnd-1998",
+    "pnd-2002",
+    "pnd-2006",
+    "pnd-2010",
+    "pnd-2014",
+    "pnd-2018",
+    "pnd-2022",
+    "pnd-2026"
+   ],
+   "familia": "gobernabilidad_reglas",
+   "pregunta": "¿Y si cada gobierno hubiera hecho una sola reforma tributaria estructural, por ley ordinaria (sin emergencia), con trámite sin vicios y estable al menos ocho años?",
+   "etiqueta": "techo",
+   "peldano": 5,
+   "palanca": [
+    {
+     "clave": "estabilidadReglas",
+     "de": "≈ 30 reformas tributarias relevantes en 1973-2026 (una cada ≈ 1,8 años; 17 desde 2000, de ellas dos proyectos hundidos y uno en trámite)",
+     "a": "una por gobierno (cada cuatro años)",
+     "anios": "1970-2030",
+     "unidad": "frecuencia de reformas"
+    },
+    {
+     "clave": "gobernabilidad",
+     "de": "probabilidad de inexequibilidad por trámite de 0,2 (T06) y emergencias tributarias",
+     "a": "trámite sin vicios y sin emergencia",
+     "anios": "1970-2030",
+     "unidad": "regla"
+    },
+    {
+     "clave": "recaudoRetenido",
+     "de": 0.78,
+     "a": 1,
+     "anios": "reformas tributarias",
+     "unidad": "fracción del recaudo pedido que retiene una reforma (T06)"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M1",
+    "M2",
+    "M5",
+    "M9"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M5",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E4",
+   "lectura_del_zoom": "E4",
+   "razones": [
+    "M5 llega en E4: M5 estimado (E4)",
+    "gobernabilidad → M5 en E4: aprobación de reformas: M5 estimado (E4)"
+   ],
+   "ejecutable_segun_la_ficha": null,
+   "origen_en_la_ficha": null
+  },
+  {
+   "id": "TX-6",
+   "origen": "transversal",
+   "plan": null,
+   "aplica_a": [
+    "pnd-1994",
+    "pnd-1998",
+    "pnd-2002",
+    "pnd-2006",
+    "pnd-2010"
+   ],
+   "familia": "costo_laboral",
+   "pregunta": "¿Y si los aportes sobre la nómina se hubieran bajado 13,5 puntos (como en la Ley 1607 de 2012) desde 1997, cuando los costos no salariales llegaron a 56-57 % del salario, compensando con un impuesto a las utilidades?",
+   "etiqueta": "efecto",
+   "peldano": 2,
+   "palanca": [
+    {
+     "clave": "payrollTax",
+     "de": 0.09,
+     "a": 0.04,
+     "anios": "1997-2012",
+     "unidad": "fracción del salario formal"
+    },
+    {
+     "clave": "P.nonWageCost",
+     "de": "total observado menos 0,09 (≈ 0,47-0,49 en 1996-2012)",
+     "a": "el observado menos 0,085",
+     "anios": "1997-2013",
+     "unidad": "fracción del salario"
+    },
+    {
+     "clave": "corpTax",
+     "de": "observado",
+     "a": "+0,09 (como el CREE)",
+     "anios": "1997-2012",
+     "unidad": "fracción"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M6",
+    "M2",
+    "M9"
+   ],
+   "motores": [
+    "M2",
+    "M6",
+    "M9"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "lectura_del_zoom": "E4",
+   "razones": [
+    "M6 llega en E2: M6 básico (E2)",
+    "P.nonWageCost → M6 en E2: costo no salarial: la elasticidad es el ancla de M6 (Kugler y Kugler 2009)"
+   ],
+   "ejecutable_segun_la_ficha": null,
+   "origen_en_la_ficha": null
+  },
+  {
+   "id": "TX-7",
+   "origen": "transversal",
+   "plan": null,
+   "aplica_a": [
+    "pnd-1990",
+    "pnd-1994",
+    "pnd-1998",
+    "pnd-2002",
+    "pnd-2006",
+    "pnd-2010",
+    "pnd-2014",
+    "pnd-2018",
+    "pnd-2022",
+    "pnd-2026"
+   ],
+   "familia": "capacidad_territorial",
+   "pregunta": "¿Y si los municipios por debajo de la mediana de presencia estatal (agencias y empleados municipales) se hubieran llevado a la mediana?",
+   "etiqueta": "efecto",
+   "peldano": 2,
+   "palanca": [
+    {
+     "clave": "capacidadTerritorial",
+     "de": "presencia estatal municipal observada",
+     "a": "mediana para los municipios bajo la mediana",
+     "anios": "cuatrienio",
+     "unidad": "agencias y empleados municipales"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M4",
+    "M3",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M3",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E2",
+   "razones": [
+    "capacidadTerritorial → M3 y M4 en E2: capacidad del ejecutor dentro del embudo (M3.6, por dentro) y en red de municipios (E3): E1 solo tiene razones observadas"
+   ],
+   "ejecutable_segun_la_ficha": null,
+   "origen_en_la_ficha": null
+  },
+  {
+   "id": "TX-8",
+   "origen": "transversal",
+   "plan": null,
+   "aplica_a": [
+    "pnd-1998",
+    "pnd-2002",
+    "pnd-2006",
+    "pnd-2010",
+    "pnd-2014",
+    "pnd-2018",
+    "pnd-2022",
+    "pnd-2026"
+   ],
+   "familia": "conflicto_seguridad",
+   "pregunta": "¿Y si el gasto antidrogas se hubiera reasignado de la erradicación y la aspersión a la interdicción?",
+   "etiqueta": "efecto",
+   "peldano": 2,
+   "palanca": [
+    {
+     "clave": "ilegal",
+     "de": "mezcla observada de gasto (erradicación y aspersión dominantes)",
+     "a": "más interdicción con el mismo gasto",
+     "anios": "cuatrienio",
+     "unidad": "composición del gasto antidrogas"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M4",
+    "M2"
+   ],
+   "motores": [
+    "M2",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E3",
+   "razones": [
+    "ilegal → M4 en E3: rentas ilegales y coca: submódulo de M4 con datos municipales (E3)"
+   ],
+   "ejecutable_segun_la_ficha": null,
+   "origen_en_la_ficha": null
+  },
+  {
+   "id": "TX-9",
+   "origen": "transversal",
+   "plan": null,
+   "aplica_a": [
+    "pnd-1970",
+    "pnd-1974",
+    "pnd-1978",
+    "pnd-1982",
+    "pnd-1986",
+    "pnd-1990",
+    "pnd-1994",
+    "pnd-1998",
+    "pnd-2002",
+    "pnd-2006",
+    "pnd-2010",
+    "pnd-2014",
+    "pnd-2018",
+    "pnd-2022",
+    "pnd-2026"
+   ],
+   "familia": "choque",
+   "pregunta": "¿Cuánto del resultado de cada plan se explica por los episodios de El Niño (choque exógeno)?",
+   "etiqueta": "efecto",
+   "peldano": 2,
+   "palanca": [
+    {
+     "clave": "ENSO",
+     "de": "episodios observados (D4)",
+     "a": "sin El Niño (ONI en 0)",
+     "anios": "años de El Niño",
+     "unidad": "fase y pico del ONI"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M1",
+    "M2"
+   ],
+   "motores": [
+    "M1",
+    "M2"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": null,
+   "origen_en_la_ficha": null
+  },
+  {
+   "id": "TX-10",
+   "origen": "transversal",
+   "plan": null,
+   "aplica_a": [
+    "pnd-1970",
+    "pnd-1974",
+    "pnd-1978",
+    "pnd-1982",
+    "pnd-1986",
+    "pnd-1990",
+    "pnd-1994",
+    "pnd-1998",
+    "pnd-2002",
+    "pnd-2006",
+    "pnd-2010",
+    "pnd-2014",
+    "pnd-2018",
+    "pnd-2022",
+    "pnd-2026"
+   ],
+   "familia": "choque",
+   "pregunta": "¿Cuánto del resultado de cada plan se explica porque el café, el petróleo, el carbón y el oro estuvieron por encima o por debajo de su media real de 1970-2025?",
+   "etiqueta": "techo",
+   "peldano": 1,
+   "palanca": [
+    {
+     "clave": "precioCommodities",
+     "de": "índices reales observados (D4)",
+     "a": "media real de 1970-2025",
+     "anios": "cada año",
+     "unidad": "índice real 2000 = 100 (deflactor IPC de EE. UU.)"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M1",
+    "M2",
+    "M4"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M4"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": null,
+   "origen_en_la_ficha": null
+  },
+  {
+   "id": "CF-1998-UPAC-a",
+   "origen": "variante_edwin",
+   "plan": "pnd-1998",
+   "familia": "financiero",
+   "pregunta": "¿Y si el UPAC hubiera estado atado al IPC desde 1994, y no al 74 % de la DTF? (solo la regla)",
+   "etiqueta": "techo",
+   "etiqueta_nota": "propuesta de esta lectura, a confirmar al sellar efectos.json: la indexación es una identidad (peldaño 1), pero el efecto en la mora y en el costo de los rescates no tiene un estudio que lo identifique",
+   "peldano": null,
+   "palanca": [
+    {
+     "clave": "indexacionUPAC",
+     "de": "74 % de la DTF promedio de las últimas cuatro semanas (1994-1999)",
+     "a": "corrección monetaria igual al IPC",
+     "anios": "1994-1999",
+     "unidad": "regla de indexación (ω^U de M11.5)"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M11",
+    "M1",
+    "M2"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M11"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": null,
+   "origen_en_la_ficha": "variante pedida por Edwin (respuesta 12, 9-dic); no está en las fichas"
+  },
+  {
+   "id": "CF-1998-UPAC-b",
+   "origen": "variante_edwin",
+   "plan": "pnd-1998",
+   "familia": "financiero",
+   "pregunta": "¿Y si, además de atar el UPAC al IPC desde 1994, la Corte no hubiera decidido sobre el sistema en 1999? (la regla más la Corte)",
+   "etiqueta": "techo",
+   "etiqueta_nota": "propuesta de esta lectura, a confirmar al sellar efectos.json: la indexación es una identidad (peldaño 1), pero el efecto en la mora y en el costo de los rescates no tiene un estudio que lo identifique",
+   "peldano": null,
+   "palanca": [
+    {
+     "clave": "indexacionUPAC",
+     "de": "74 % de la DTF promedio de las últimas cuatro semanas (1994-1999)",
+     "a": "corrección monetaria igual al IPC",
+     "anios": "1994-1999",
+     "unidad": "regla de indexación (ω^U de M11.5)"
+    },
+    {
+     "clave": "eventoCorte1999",
+     "de": "sentencias de 1999 sobre el sistema (C-383 del 27-may; C-700 del 16-sep; C-747) y Ley 546",
+     "a": "sin la decisión de la Corte",
+     "anios": "1999",
+     "unidad": "evento con fecha en M1"
+    }
+   ],
+   "motores_de_la_ficha": [
+    "M11",
+    "M1",
+    "M2"
+   ],
+   "motores": [
+    "M1",
+    "M2",
+    "M11"
+   ],
+   "motores_agregados": [],
+   "estado": "se puede correr en E1",
+   "etapa_minima": "E1",
+   "razones": [],
+   "ejecutable_segun_la_ficha": null,
+   "origen_en_la_ficha": "variante pedida por Edwin (respuesta 12, 9-dic); no está en las fichas"
+  },
+  {
+   "id": "MT-1",
+   "origen": "propuesto_5dic",
+   "plan": null,
+   "familia": "choque",
+   "pregunta": "¿Y si la obligación de factura electrónica hubiera cubierto a todos los grupos desde 2016 y no desde junio de 2020?",
+   "etiqueta": "techo",
+   "peldano": 3,
+   "palanca_texto": "enforcement y cumplimiento (evasión del IVA, 0,236 en el modelo); M1 como escalón",
+   "magnitud": "+5,5 a +12 % de ventas gravables reportadas (Perú, rango duplicado); 0,2 a 1,1 % del PIB (DT-CARF, otros países); en Colombia, la DIAN no ve el efecto en el recaudo de enero de 2024",
+   "motores_de_la_ficha": [
+    "M7"
+   ],
+   "motores": [
+    "M7"
+   ],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E5",
+   "razones": [
+    "propuesto para M7 (E5) y pendiente de decisión de Edwin (brecha 05 §3.4); no entra en los conteos"
+   ],
+   "estado_en_la_ficha": "propuesto por la brecha 05 §3.4; no entra en los conteos ni en Shapley; pendiente de decisión"
+  },
+  {
+   "id": "MT-2",
+   "origen": "propuesto_5dic",
+   "plan": null,
+   "familia": "choque",
+   "pregunta": "¿Y si Familias en Acción y programas similares hubieran pagado por cuenta digital desde 2018?",
+   "etiqueta": "techo",
+   "etiqueta_original": "efecto solo para la apertura de cuentas; techo para lo demás",
+   "peldano": 2,
+   "palanca_texto": "M3 (entrega) y M7 (adopción)",
+   "magnitud": "+14 puntos de apertura de cuentas (Ingreso Solidario, regresión discontinua); efecto sobre la fuga: sin dato",
+   "motores_de_la_ficha": [
+    "M7"
+   ],
+   "motores": [
+    "M7"
+   ],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E5",
+   "razones": [
+    "propuesto para M7 (E5) y pendiente de decisión de Edwin (brecha 05 §3.4); no entra en los conteos"
+   ],
+   "estado_en_la_ficha": "propuesto por la brecha 05 §3.4; no entra en los conteos ni en Shapley; pendiente de decisión"
+  },
+  {
+   "id": "MT-3",
+   "origen": "propuesto_5dic",
+   "plan": null,
+   "familia": "choque",
+   "pregunta": "¿Y si la penetración de las redes sociales en 2019 hubiera sido 10 % menor?",
+   "etiqueta": "techo",
+   "peldano": 3,
+   "palanca_texto": "M7 → M5 (protesta)",
+   "magnitud": "elasticidad de 0,46 (0,23-0,92) de la probabilidad de protesta y 1,9 del número de manifestantes (Rusia, Enikolopov y otros; otro país)",
+   "motores_de_la_ficha": [
+    "M7"
+   ],
+   "motores": [
+    "M7",
+    "M5"
+   ],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E5",
+   "razones": [
+    "propuesto para M7 (E5) y pendiente de decisión de Edwin (brecha 05 §3.4); no entra en los conteos"
+   ],
+   "estado_en_la_ficha": "propuesto por la brecha 05 §3.4; no entra en los conteos ni en Shapley; pendiente de decisión"
+  },
+  {
+   "id": "MT-4",
+   "origen": "propuesto_5dic",
+   "plan": null,
+   "familia": "choque",
+   "pregunta": "¿Y si el rendimiento de la coca hubiera crecido la mitad de lo supuesto?",
+   "etiqueta": "techo",
+   "etiqueta_original": "sin magnitud (techo con intervalo ancho)",
+   "peldano": 5,
+   "palanca_texto": "M4 ilegal",
+   "magnitud": "sin magnitud hasta que UNODC actualice el indicador (el +33 % de 2022-23 es un artefacto de medición)",
+   "motores_de_la_ficha": [
+    "M7"
+   ],
+   "motores": [
+    "M7"
+   ],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E5",
+   "razones": [
+    "propuesto para M7 (E5) y pendiente de decisión de Edwin (brecha 05 §3.4); no entra en los conteos"
+   ],
+   "estado_en_la_ficha": "propuesto por la brecha 05 §3.4; no entra en los conteos ni en Shapley; pendiente de decisión"
+  },
+  {
+   "id": "MT-5",
+   "origen": "propuesto_5dic",
+   "plan": null,
+   "familia": "choque",
+   "pregunta": "¿Y si el régimen de contratos de exploración de 2003-04 (ANH) no se hubiera adoptado?",
+   "etiqueta": "techo",
+   "etiqueta_original": "sin magnitud (techo con intervalo ancho)",
+   "peldano": 5,
+   "palanca_texto": "M2 y M1 (escalón)",
+   "magnitud": "producción de 541 mil barriles diarios (2003) a ≈ 1.000 (2013-15), confundida con el precio (×3,9 en 2002-08) y la seguridad",
+   "motores_de_la_ficha": [
+    "M7"
+   ],
+   "motores": [
+    "M7"
+   ],
+   "estado": "necesita E2 o después",
+   "etapa_minima": "E5",
+   "razones": [
+    "propuesto para M7 (E5) y pendiente de decisión de Edwin (brecha 05 §3.4); no entra en los conteos"
+   ],
+   "estado_en_la_ficha": "propuesto por la brecha 05 §3.4; no entra en los conteos ni en Shapley; pendiente de decisión"
+  }
+ ]
+}
