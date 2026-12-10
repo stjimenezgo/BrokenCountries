@@ -19643,31 +19643,31 @@
     "parametros": [
       {
         "nombre": "efecto_por_desviacion_estandar",
-        "valor": 0.11,
+        "valor": 0.14,
         "unidad": "líderes asesinados por 100.000 habitantes",
-        "contexto": "Cada desviación estándar (0,325) de exposición a otros grupos armados en zonas antes dominadas por las FARC, tras el cese de 2014; coeficiente 0,348; duplica el promedio previo; significativo al 5%",
-        "donde": "WP 289, Tabla 4 columna 1 (p. 34) y texto de las pp. 15-16"
+        "contexto": "Cada desviación estándar (0,325) de exposición a otros grupos armados en zonas antes dominadas por las FARC, tras el cese al fuego: coeficiente 0,418 (e.e. 0,183, 5 %); con controles 0,452, que da 0,15. El documento de trabajo HiCN 289 daba 0,348, es decir 0,11",
+        "donde": "versión publicada (QJPS 17(3)), Tabla 1, columna 1 (p. 335) y texto de la p. 334"
       },
       {
         "nombre": "probabilidad_de_algun_asesinato",
         "valor": 1.7,
         "unidad": "puntos porcentuales",
-        "contexto": "Aumento de 80% sobre la probabilidad previa, significativo al 10%",
+        "contexto": "Aumento de 80% sobre la probabilidad previa, significativo al 10% (cifra del documento de trabajo; no se cotejó con la versión publicada)",
         "donde": "WP 289, Tabla 4 columna 5 (coeficiente 0,052; p. 34) y texto de la p. 16"
       },
       {
         "nombre": "municipios_con_asesinato_por_semestre",
         "valor": 2.1,
         "unidad": "% de municipios por semestre",
-        "contexto": "Línea de base de la muestra",
+        "contexto": "Línea de base de la muestra (cifra del documento de trabajo; no se cotejó con la versión publicada)",
         "donde": "WP 289, texto de las pp. 10-11 y Tabla 2 (media 0,021 del indicador de algún asesinato)"
       }
     ],
     "calidad": "alta",
-    "notas": "Identificación: triple diferencia. La versión publicada (QJPS 17, 317-354, 2022) puede tener otras cifras. El proceso de paz incompleto sube la letalidad contra líderes: es el mecanismo que enlaza sociedad con control territorial armado. Hay unos 64.000 consejos comunales locales según el Ministerio del Interior.",
+    "notas": "Identificación: triple diferencia. La versión publicada (QJPS 17, 317-354, 2022) cambia el efecto principal: 0,14 y no 0,11 (cotejo del 9-dic). La capacidad judicial y electoral atenúa el efecto y la cercanía a bases militares lo amplifica (Tabla 3). El proceso de paz incompleto sube la letalidad contra líderes: es el mecanismo que enlaza sociedad con control territorial armado. Hay unos 64.000 consejos comunales locales según el Ministerio del Interior.",
     "verificado": {
       "estado": "accesible",
-      "como": "verif-F08: WP HiCN 289 (3,6 MB, 200 application/pdf) leído con pdftotext: Tabla 2 (1.069 municipios; 2,1% de municipios con un asesinato por semestre; exposición a otros grupos armados, desviación estándar 0,325); Tabla 4 columna 1: coeficiente 0,348 (error estándar 0,149, 5%) = 0,11 por 100.000 habitantes y duplica el promedio previo; columna 5: 0,052 (10%), 1,7 puntos y 80% (pp. 15-16). La muestra es 2011:1 a 2017:2 (14.966 observaciones), no 2018. Crossref confirma QJPS 17(3): 317-354 (2022). El editor da 403.",
+      "como": "verif-F08: WP HiCN 289 (3,6 MB, 200 application/pdf) leído con pdftotext: Tabla 2 (1.069 municipios; 2,1% de municipios con un asesinato por semestre; exposición a otros grupos armados, desviación estándar 0,325); Tabla 4 columna 1: coeficiente 0,348 (error estándar 0,149, 5%) = 0,11 por 100.000 habitantes y duplica el promedio previo; columna 5: 0,052 (10%), 1,7 puntos y 80% (pp. 15-16). La muestra es 2011:1 a 2017:2 (14.966 observaciones), no 2018. Crossref confirma QJPS 17(3): 317-354 (2022). El editor da 403. | Cotejo del 9-dic-2026 (patrón 22): versión publicada leída en la copia de los autores (encabezado «Quarterly Journal of Political Science, 2022, 17: 317-354»); Tabla 1, columna 1 = 0,418, y Tabla 3.",
       "fecha": "2026-12"
     },
     "cita": "Prem, M., Rivera, A. F., Romero, D. A., Vargas, J. F. (2022). Selective Civilian Targeting: The Unintended Consequences of Partial Peace. Quarterly Journal of Political Science 17(3): 317-354. https://doi.org/10.1561/100.00020088",
@@ -50008,7 +50008,7 @@
       }
     ],
     "calidad": "alta",
-    "notas": "Carátula: 26 de agosto de 2022; el archivo se llama 2022-08-25. Definición: tasa de evasión = evasión / recaudo potencial (cuentas nacionales del DANE), la misma forma de la identidad de M2. Trampas: (a) las tablas 13 y 14 (recaudo máximo si se elimina toda la evasión: RPJ 25,8 billones, IVA 29,8 billones, 3,8 % del PIB) no se reproducen con la tasa y el recaudo proyectado de 2023 de la tabla 13 (recaudo × tasa da 28,6 y 14,2; recaudo × tasa/(1 - tasa) da 41,8 y 18,5): usar las tasas, no esos montos; (b) el enlace que cita el documento para la respuesta de la DIAN a la Cámara (21-oct-2021) devuelve 410; (c) la tabla 6 se extrae del PDF con las filas mezcladas: las filas correctas están en el gráfico 1.",
+    "notas": "Carátula: 26 de agosto de 2022; el archivo se llama 2022-08-25. Definición: tasa de evasión = evasión / recaudo potencial (cuentas nacionales del DANE), la misma forma de la identidad de M2. Trampas: (a) las tablas 13 y 14 (recaudo máximo si se elimina toda la evasión: RPJ 25,8 billones, IVA 29,8 billones, 3,8 % del PIB) no se reproducen con la tasa y el recaudo proyectado de 2023 de la tabla 13 (recaudo × tasa da 28,6 y 14,2; recaudo × tasa/(1 - tasa) da 41,8 y 18,5): usar las tasas, no esos montos; (b) el enlace que cita el documento para la respuesta de la DIAN a la Cámara (21-oct-2021) devuelve 410; (c) la tabla 6 se extrae del PDF con las filas mezcladas: las filas correctas están en el gráfico 1. Cotejo del 9-dic (patrón 8.d): el original de la DIAN (Ávila y Cruz 2015, Documento Web 057, Cuadro 13) da 26,1 y 24,9 en 2009 y 2010, y no 26,6 y 25,3 como el gráfico 1 de este documento; los demás años coinciden. La DIAN parece haber revisado esos dos años.",
     "verificado": {
       "estado": "accesible",
       "como": "hueco-1: GET 200 application/pdf, 811.566 bytes, 20 páginas, SHA-256 fd61ac723f9d38cd...; tablas 4, 5, 6 y gráfico 1 leídos con las posiciones de texto; promedios recalculados y 13 etiquetas del gráfico cotejadas con las tablas.",
@@ -57796,7 +57796,7 @@
     "nombre": "Laeven y Valencia (2018): Systemic Banking Crises Revisited (IMF Working Paper WP/18/206)",
     "tipo": "estudio",
     "productor": "Luc Laeven y Fabian Valencia; Fondo Monetario Internacional",
-    "url": null,
+    "url": "https://www.imf.org/-/media/files/publications/wp/2018/wp18206.pdf",
     "url_datos": null,
     "acceso": "abierto",
     "licencia": null,
@@ -57821,35 +57821,35 @@
     ],
     "parametros": [
       {
-        "nombre": "Colombia, crisis de 1982-1986: costo fiscal",
-        "valor": "13,2 % bruto y 10,2 % neto",
+        "nombre": "Colombia, crisis de 1982: costo fiscal",
+        "valor": "5,0 % bruto y 5,0 % neto",
         "unidad": "% del PIB",
-        "contexto": "",
-        "donde": "cuadro 2"
+        "contexto": "coincide con Honohan y Klingebiel (2000) y Laeven y Valencia (2008)",
+        "donde": "Tabla 2 (p. 34), fila Colombia 1982-1982, en orden de lectura del PDF"
       },
       {
-        "nombre": "Colombia, crisis de 1982-1986: pérdida de producto",
-        "valor": 19.4,
-        "unidad": "% del PIB",
+        "nombre": "Colombia, crisis de 1982: pérdida de producto",
+        "valor": 47.0,
+        "unidad": "% del PIB tendencial",
         "contexto": "",
-        "donde": "cuadro 2"
+        "donde": "Tabla 2 (p. 34), fila Colombia 1982-1982, en orden de lectura del PDF"
       },
       {
-        "nombre": "Colombia, crisis de 1982-1986: mora pico",
-        "valor": 16.0,
+        "nombre": "Colombia, crisis de 1982: mora pico",
+        "valor": 4.1,
         "unidad": "% de la cartera",
         "contexto": "",
-        "donde": "cuadro 2"
+        "donde": "Tabla 2 (p. 34), fila Colombia 1982-1982, en orden de lectura del PDF"
       }
     ],
     "calidad": "alta",
-    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Patrón reservado 34 de M11 (costo de la crisis de 1982-1986: el costo bruto del modelo debe caer entre 5,0 % y 13,2 % del PIB); nunca ajusta ni fija nada. El 5,0 % es de Honohan y Klingebiel (2000) y Laeven y Valencia (2008), vía FOGAFIN.",
+    "notas": "Agregado por la integración del 8-dic-2026 (M11, decisión D8). Corregido el 9-dic: los valores de M11 (13,2 % bruto, 10,2 % neto, 19,4 % de pérdida y 16,0 % de mora) eran de otras filas de la Tabla 2 (Brasil 1994 y China 1998), leídas de una extracción con las filas desalineadas. En orden de lectura, Colombia 1982 da 47,0 / 5,0 / 5,0 / 16,5 / 21,1 / 7,7 / 4,1 / 16,6 (pérdida de producto, costo fiscal bruto y neto, costo en % de los activos financieros, liquidez pico, apoyo de liquidez, mora pico y alza de la deuda pública). Colombia 1998-2000: 43,4 / 6,3 / 2,5. Patrón reservado 34 de M11: el costo bruto del modelo entre ×0,5 y ×2 de 5,0 %.",
     "verificado": {
       "estado": "leido",
-      "como": "M11 (8-dic-2026): leído en el original (cuadro 2), según el documento de M11; sin URL. La integración no repitió la lectura.",
+      "como": "Cotejo del 9-dic-2026 (patrón 34): PDF del FMI bajado y leído con pdftotext en orden de lectura (-raw); se comprobó que la fila de 13,2 / 10,2 es la de Brasil 1994 y que Chile 1981 (42,9 bruto, 16,8 neto) cae donde corresponde.",
       "fecha": "2026-12"
     },
-    "cita": "Laeven, L. y Valencia, F. (2018). Systemic Banking Crises Revisited. IMF Working Paper WP/18/206. URL no consignada por M11.",
+    "cita": "Laeven, L. y Valencia, F. (2018). Systemic Banking Crises Revisited. IMF Working Paper WP/18/206.",
     "catalogos": []
   },
   {
@@ -59956,12 +59956,12 @@
     "url": "https://doi.org/10.1016/j.worlddev.2007.04.013",
     "url_datos": null,
     "acceso": "pago",
-    "licencia": "Artículo de pago (Elsevier); solo se leyó el resumen",
+    "licencia": "Artículo de pago (Elsevier); el documento de trabajo es abierto",
     "formato": "pdf",
     "cobertura": {
       "desde": null,
       "hasta": null,
-      "huecos": "Encuesta a hogares desplazados; el texto y las tablas no se leyeron (ScienceDirect y SSRN dieron 403 en la búsqueda de fuentes)."
+      "huecos": "Encuesta SIDP-2000: 200 hogares desplazados en Bogotá, Cartagena y Medellín y una muestra de no desplazados en las zonas de origen. Las tablas de la versión publicada no se leyeron (pago)."
     },
     "unidad": "hogar desplazado",
     "variables": [
@@ -59980,15 +59980,15 @@
         "nombre": "Pérdida de bienestar del hogar desplazado",
         "valor": 0.37,
         "unidad": "fracción del valor presente del consumo agregado rural de toda la vida",
-        "contexto": "cifra del resumen (IDEAS/RePEc), tal como la toma la matriz de choques; no separa la tierra de los demás activos",
-        "donde": "resumen"
+        "contexto": "modelo agregado; media entre hogares, desviación estándar de 66 %; desplazamiento preventivo 20 % y reactivo 33 %; baja con el consumo (mediana cerca de 72 % en el primer cuartil y media de unos 6 % en el cuarto). No separa la tierra de los demás activos",
+        "donde": "Tabla 5 del documento de trabajo (Documento CEDE 2005-35); el resumen de la versión publicada da el mismo 37 %"
       }
     ],
     "calidad": "media",
-    "notas": "Agregada al catálogo en la revisión de procedencia de E0 (9-dic): la matriz de choques la citaba en migratorio.tierra (ancla) sin entrada en el catálogo. Una sola fuente y solo el resumen: hay que leer el texto antes de sellar el valor.",
+    "notas": "Agregada en la revisión de procedencia de E0 (9-dic): la matriz de choques la cita en migratorio.tierra (ancla). Una sola fuente. El texto del documento de trabajo se leyó el 9-dic y confirma el 0,37.",
     "verificado": {
-      "estado": "solo_pagina",
-      "como": "Revisión de E0, 9-dic-2026: Crossref (api.crossref.org/works/10.1016/j.worlddev.2007.04.013) confirma título, revista, volumen 36, número 4, páginas 659-676, abril de 2008, y los autores Ibáñez y Vélez. El 0,37 es del resumen; el texto no se leyó.",
+      "estado": "leido",
+      "como": "Revisión de E0, 9-dic-2026: Crossref confirma título, revista, volumen 36(4) y páginas 659-676. Se leyó el texto completo del documento de trabajo (Documento CEDE 2005-35, repositorio de Uniandes, hdl 1992/7941): la Tabla 5 da el 37 %.",
       "fecha": "2026-12"
     },
     "cita": "Ibáñez, A. M. y Vélez, C. E. (2008). Civil Conflict and Forced Migration: The Micro Determinants and Welfare Losses of Displacement in Colombia. World Development 36(4): 659-676.",
