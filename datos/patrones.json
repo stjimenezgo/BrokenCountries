@@ -1006,9 +1006,9 @@
    ],
    "serie": "Probit espacial sobre la presencia simulada, cuadro 3",
    "periodo": "reservado 1993-2002 (D6: el estudio cubre 1974-2002)",
-   "tolerancia": "Dentro del intervalo publicado",
+   "tolerancia": "El mismo signo y significancia al 1 % con la misma regresión (probit espacial) sobre la presencia simulada, para cada uno de los cuatro rezagos",
    "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
-   "rechazo": "El rezago espacial o el temporal simulado queda fuera del intervalo publicado.",
+   "rechazo": "Algún rezago simulado (espacial o temporal, FARC o ELN) sale con el signo contrario o no es significativo al 1 %.",
    "criterios": [
     {
      "id": "17.a",
@@ -1051,7 +1051,8 @@
      "uso": "reservado"
     }
    ],
-   "estado": "verificado"
+   "estado": "verificado",
+   "nota": "10-dic: decisión de Edwin. El cuadro 3 publica estrellas de significancia y no errores estándar, así que «dentro del intervalo publicado» no se podía aplicar; se descartó la alternativa de ±50 % del coeficiente."
   },
   {
    "n": 18,
@@ -2011,7 +2012,7 @@
     }
    ],
    "estado": "verificado",
-   "nota": "9-dic: el intervalo de 5,0 % a 13,2 % no existía. El 13,2 % era la fila de Brasil 1994 en la Tabla 2 de Laeven y Valencia 2018, leída de una extracción con las filas desalineadas. Las tres medidas dan 5,0 % del PIB, así que la tolerancia pasó a la regla del patrón 33."
+   "nota": "9-dic: el intervalo de 5,0 % a 13,2 % no existía. El 13,2 % era la fila de Brasil 1994 en la Tabla 2 de Laeven y Valencia 2018, leída de una extracción con las filas desalineadas. Las tres medidas dan 5,0 % del PIB, así que la tolerancia pasó a la regla del patrón 33. 10-dic: Edwin confirmó la tolerancia de ×0,5 a ×2."
   },
   {
    "n": 35,

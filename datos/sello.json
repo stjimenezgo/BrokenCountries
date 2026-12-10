@@ -1,8 +1,8 @@
 {
  "version": 1,
- "fecha": "2026-12-09",
+ "fecha": "2026-12-10",
  "algoritmo": "SHA-256 de la forma canónica (claves ordenadas, sin espacios, UTF-8 sin BOM) de la proyección sellable de datos/patrones.json: motores/m0/sello.js",
- "huella": "1b426ac53acc233c0b52de6ef07440a91b2d46bb17507e9513c6da261e4e3aea",
+ "huella": "4940b487db5704a3a4538a3f0eeac8340973f4cc15ff92da5a3cb7694ac9b904",
  "patrones_sellados": [
   1,
   2,
@@ -133,6 +133,11 @@
    "fecha": "2026-12-09",
    "huella": "0cf0d51513fee51e2b51eb4bdd816de45e62a65b68f621097a3f312be39e2af8",
    "n_criterios_sellados": 68
+  },
+  {
+   "fecha": "2026-12-09",
+   "huella": "1b426ac53acc233c0b52de6ef07440a91b2d46bb17507e9513c6da261e4e3aea",
+   "n_criterios_sellados": 126
   }
  ]
 }

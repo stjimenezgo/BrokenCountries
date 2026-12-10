@@ -40,7 +40,7 @@
 ## Lo verificado con salvedad
 
 - **16.e:** la cifra de 31.671 desmovilizados es de la OACP, citada por la ONU y el CNMH. El número de actos colectivos (37, 38 o 39) solo aparece en fuentes secundarias y no se fija.
-- **17.a a 17.d:** el Cuadro 3 publica estrellas de significancia, no errores estándar. La tolerancia del patrón 17 («dentro del intervalo publicado») no se puede aplicar como está escrita. Queda como decisión.
+- **17.a a 17.d:** el Cuadro 3 publica estrellas de significancia, no errores estándar. La tolerancia del patrón 17 («dentro del intervalo publicado») no se podía aplicar como estaba escrita. El 10-dic Edwin decidió: el mismo signo y significancia al 1 %.
 - **18.a:** la Tabla 2 publicada es de 1988-2005. La comparación con datos simulados de 1994-2005 es la de D6.
 - **28.a:** el resumen dice «una desviación estándar»; el texto da de 64 % a 92 % según la especificación.
 - **29.b:** el 18 % es la ola del 18 al 22 de mayo de 2021. Durante el paro (28 de abril a 3 de mayo) una submuestra dio 17 %.
@@ -50,7 +50,7 @@
 ## Lo que queda
 
 1. **Recuento de la regla 4.5 en M4 (D6).** El patrón 18 tiene hoy dos criterios verificados, uno por libre (18.a para β_c y 18.b para β_p). Hasta que se agreguen los criterios de 2006-2012 con el panel observado, ninguno llega a tres. Según la especificación de M4, los dos pasan entonces a rango de sensibilidad.
-2. **Tolerancia del patrón 17:** no hay intervalo publicado. Opciones: (a) signo y significancia al 1 % con la misma regresión sobre datos simulados; (b) ±50 % del coeficiente. Recomendación: (a), porque es lo que el cuadro sí publica.
-3. **Tolerancia del patrón 34:** pasó a ×0,5-×2 de 5,0 %, la regla del 33. Si Edwin prefiere otra, cambia el sello.
+2. ~~**Tolerancia del patrón 17**~~ (decidido el 10-dic): no hay intervalo publicado; Edwin eligió (a), el mismo signo y significancia al 1 % con la misma regresión sobre datos simulados, que es lo que el cuadro sí publica. Se descartó (b), ±50 % del coeficiente. Cambió el sello.
+3. ~~**Tolerancia del patrón 34**~~ (decidido el 10-dic): queda en ×0,5-×2 de 5,0 %, la regla del 33.
 4. ~~**Catálogo**~~ (hecho el 9-dic): en `laeven-valencia-2018-banking-crises` se corrigieron el costo (5,0 bruto y neto), la pérdida de producto (47,0 % y no 19,4 %, que es de China 1998) y la mora pico (4,1 % y no 16,0 %, que es de Brasil 1994). En `prem-et-al-matanza-lideres-sociales`, el efecto de la versión publicada (0,14). En `h1-carf-documento-tecnico-recaudo-por-gestion-2022`, que la DIAN revisó la evasión del IVA de 2009 y 2010 (26,1 y 24,9).
 5. **16.a** (8 % en 1974-1978, contexto) y **27.c** (catálogo de alianzas de 83 hechos, calibración): siguen por verificar.

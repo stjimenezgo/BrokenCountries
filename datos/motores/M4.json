@@ -2566,7 +2566,7 @@
    "patron": "Patrón 17 (reservado)",
    "serie": "Sánchez y Chacón (2005), Cuadro 3 (`f16-sanchez-chacon-conflicto-estado-descentralizacion-1974-2002`)",
    "periodo": "1993-2002 (el estudio cubre 1974-2002; con D6 la ventana simulada es más corta, y se declara)",
-   "criterio": "El mismo probit espacial sobre la presencia simulada da rezago espacial (0,39 FARC; 0,31 ELN) y temporal (0,19; 0,13) dentro del intervalo publicado"
+   "criterio": "El mismo probit espacial sobre la presencia simulada da rezago espacial (0,39 FARC; 0,31 ELN) y temporal (0,19; 0,13) con el mismo signo y significancia al 1 % (el cuadro no publica intervalo; decisión del 10-dic)"
   },
   {
    "patron": "Patrón 22 (reservado)",
