@@ -4,9 +4,10 @@
 // INV: nada se esconde. Una falla pendiente cuenta como falla; solo se distingue de una nueva.
 // INV: lo pendiente sale de los propios datos (huérfanas, dobles dueños en «pendiente»): si el JSON lo
 //      da por resuelto deja de salir, y si alguien reabre algo, sale como falla nueva.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { canonico } from './canon.js';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 export const RUTA_ECUACIONES = path.join(aqui, '..', '..', 'datos', 'ecuaciones_motores.json');
@@ -93,6 +94,24 @@ export function cargarContrato({ ecuaciones, acople } = {}) {
   const e = ecuaciones ?? JSON.parse(readFileSync(RUTA_ECUACIONES, 'utf8'));
   const a = acople ?? JSON.parse(readFileSync(RUTA_ACOPLE, 'utf8'));
   return new Contrato(e, a);
+}
+
+// INV: datos/ecuaciones_motores.json trae en `motores` una copia de cada datos/motores/Mk.json. Si se edita una
+//      sin la otra, el contrato y la procedencia leen una especificación vieja (pasó con M8 el 9-dic).
+export const RUTA_MOTORES = path.join(aqui, '..', '..', 'datos', 'motores');
+export function cargarMotoresDeArchivo(carpeta = RUTA_MOTORES) {
+  return Object.fromEntries(readdirSync(carpeta).filter((n) => /^M\d+\.json$/.test(n))
+    .map((n) => [n.slice(0, -5), JSON.parse(readFileSync(path.join(carpeta, n), 'utf8'))]));
+}
+// Devuelve [{motor, detalle}] por cada copia que no es igual a su archivo, o que sobra o falta.
+export function copiasDistintas(ecuaciones, archivos = cargarMotoresDeArchivo()) {
+  const fallas = [], copias = new Map((ecuaciones.motores ?? []).map((m) => [m.id, m]));
+  for (const [id, m] of Object.entries(archivos)) {
+    if (!copias.has(id)) fallas.push({ motor: id, detalle: 'está en datos/motores y no en ecuaciones_motores.json' });
+    else if (canonico(copias.get(id)) !== canonico(m)) fallas.push({ motor: id, detalle: `la copia difiere de datos/motores/${id}.json` });
+  }
+  for (const id of copias.keys()) if (!(id in archivos)) fallas.push({ motor: id, detalle: 'está en ecuaciones_motores.json y no en datos/motores' });
+  return fallas;
 }
 
 // ---------------------------------------------------------------------------------------------------

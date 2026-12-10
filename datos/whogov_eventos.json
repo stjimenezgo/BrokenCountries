@@ -1,0 +1,422 @@
+{
+ "fuente": "h2-whogov-4-0-gabinetes-1966-2025",
+ "archivo": {
+  "nombre": "whogov_within_v4.0.csv",
+  "bytes": 81988672,
+  "sha256": "a8c82b8f0f96775c7944684c5dcf42ddedf0bd706dad43bcd150b67e2edff0c8"
+ },
+ "regla": "Partido presente en el año t: al menos una fila de Colombia con minister = 1 y party distinto de independent, unknown y NA en la foto de julio de t. Evento del año t: entradas = presentes en t y no en t − 1; salidas = al revés.",
+ "filas_colombia": 1163,
+ "renombres_con_el_mismo_id": [],
+ "partidos_por_anio": {
+  "1966": [
+   "pcc",
+   "plc"
+  ],
+  "1967": [
+   "pcc",
+   "plc"
+  ],
+  "1968": [
+   "pcc",
+   "plc"
+  ],
+  "1969": [
+   "pcc",
+   "plc"
+  ],
+  "1970": [
+   "pcc",
+   "plc"
+  ],
+  "1971": [
+   "pcc",
+   "plc"
+  ],
+  "1972": [
+   "pcc",
+   "plc"
+  ],
+  "1973": [
+   "pcc",
+   "plc"
+  ],
+  "1974": [
+   "pcc",
+   "plc"
+  ],
+  "1975": [
+   "pcc",
+   "plc"
+  ],
+  "1976": [
+   "pcc",
+   "plc"
+  ],
+  "1977": [
+   "pcc",
+   "plc"
+  ],
+  "1978": [
+   "pcc",
+   "plc"
+  ],
+  "1979": [
+   "pcc",
+   "plc"
+  ],
+  "1980": [
+   "pcc",
+   "plc"
+  ],
+  "1981": [
+   "pcc",
+   "plc"
+  ],
+  "1982": [
+   "pcc",
+   "plc"
+  ],
+  "1983": [
+   "pcc",
+   "plc"
+  ],
+  "1984": [
+   "pcc",
+   "plc"
+  ],
+  "1985": [
+   "pcc",
+   "plc"
+  ],
+  "1986": [
+   "pcc",
+   "plc"
+  ],
+  "1987": [
+   "plc"
+  ],
+  "1988": [
+   "nl",
+   "plc"
+  ],
+  "1989": [
+   "nl",
+   "plc"
+  ],
+  "1990": [
+   "nl",
+   "plc"
+  ],
+  "1991": [
+   "da m",
+   "pcc",
+   "plc"
+  ],
+  "1992": [
+   "da m",
+   "pcc",
+   "plc"
+  ],
+  "1993": [
+   "pcc",
+   "plc"
+  ],
+  "1994": [
+   "da m",
+   "pcc",
+   "plc"
+  ],
+  "1995": [
+   "pcc",
+   "plc"
+  ],
+  "1996": [
+   "pcc",
+   "plc"
+  ],
+  "1997": [
+   "anapo",
+   "pcc",
+   "plc"
+  ],
+  "1998": [
+   "da m",
+   "pcc",
+   "plc"
+  ],
+  "1999": [
+   "cr",
+   "pcc",
+   "plc"
+  ],
+  "2000": [
+   "cr",
+   "pcc",
+   "plc"
+  ],
+  "2001": [
+   "pcc",
+   "plc"
+  ],
+  "2002": [
+   "pcc",
+   "plc"
+  ],
+  "2003": [
+   "pcc",
+   "plc",
+   "pvo"
+  ],
+  "2004": [
+   "pcc",
+   "plc"
+  ],
+  "2005": [
+   "pcc",
+   "plc"
+  ],
+  "2006": [
+   "pcc",
+   "plc"
+  ],
+  "2007": [
+   "partidou",
+   "pcc",
+   "plc"
+  ],
+  "2008": [
+   "partidou",
+   "pcc",
+   "plc"
+  ],
+  "2009": [
+   "partidou",
+   "pcc",
+   "plc"
+  ],
+  "2010": [
+   "partidou",
+   "pcc",
+   "plc"
+  ],
+  "2011": [
+   "cr",
+   "partidou",
+   "pcc",
+   "plc"
+  ],
+  "2012": [
+   "cr",
+   "partidou",
+   "pcc",
+   "plc"
+  ],
+  "2013": [
+   "cr",
+   "partidou",
+   "pcc",
+   "plc"
+  ],
+  "2014": [
+   "cr",
+   "partidou",
+   "pcc",
+   "plc"
+  ],
+  "2015": [
+   "av",
+   "cr",
+   "partidou",
+   "pcc",
+   "plc"
+  ],
+  "2016": [
+   "av",
+   "cr",
+   "msn",
+   "partidou",
+   "pcc",
+   "pda",
+   "plc"
+  ],
+  "2017": [
+   "cr",
+   "msn",
+   "partidou",
+   "pcc",
+   "pda",
+   "plc"
+  ],
+  "2018": [
+   "partidou",
+   "pcc",
+   "plc"
+  ],
+  "2019": [
+   "cd",
+   "cr"
+  ],
+  "2020": [
+   "cd",
+   "cr",
+   "partidou"
+  ],
+  "2021": [
+   "cd",
+   "cr",
+   "partidou",
+   "pcc"
+  ],
+  "2022": [
+   "cd",
+   "cr",
+   "partidou",
+   "pcc"
+  ],
+  "2023": [
+   "communist",
+   "hc",
+   "plc",
+   "sps",
+   "up"
+  ],
+  "2024": [
+   "communist",
+   "comunes",
+   "cor",
+   "hc",
+   "pcc",
+   "plc",
+   "sps"
+  ],
+  "2025": [
+   "av",
+   "communist",
+   "hc",
+   "mais",
+   "partidou",
+   "pcc",
+   "pda",
+   "plc",
+   "sps"
+  ]
+ },
+ "validacion_m8": {
+  "desde": 2015,
+  "hasta": 2025,
+  "total": 33,
+  "entradas": 19,
+  "salidas": 14,
+  "anios": [
+   {
+    "anio": 2015,
+    "entradas": [
+     "av"
+    ],
+    "salidas": []
+   },
+   {
+    "anio": 2016,
+    "entradas": [
+     "msn",
+     "pda"
+    ],
+    "salidas": []
+   },
+   {
+    "anio": 2017,
+    "entradas": [],
+    "salidas": [
+     "av"
+    ]
+   },
+   {
+    "anio": 2018,
+    "entradas": [],
+    "salidas": [
+     "cr",
+     "msn",
+     "pda"
+    ]
+   },
+   {
+    "anio": 2019,
+    "entradas": [
+     "cd",
+     "cr"
+    ],
+    "salidas": [
+     "partidou",
+     "pcc",
+     "plc"
+    ]
+   },
+   {
+    "anio": 2020,
+    "entradas": [
+     "partidou"
+    ],
+    "salidas": []
+   },
+   {
+    "anio": 2021,
+    "entradas": [
+     "pcc"
+    ],
+    "salidas": []
+   },
+   {
+    "anio": 2022,
+    "entradas": [],
+    "salidas": []
+   },
+   {
+    "anio": 2023,
+    "entradas": [
+     "communist",
+     "hc",
+     "plc",
+     "sps",
+     "up"
+    ],
+    "salidas": [
+     "cd",
+     "cr",
+     "partidou",
+     "pcc"
+    ]
+   },
+   {
+    "anio": 2024,
+    "entradas": [
+     "comunes",
+     "cor",
+     "pcc"
+    ],
+    "salidas": [
+     "up"
+    ]
+   },
+   {
+    "anio": 2025,
+    "entradas": [
+     "av",
+     "mais",
+     "partidou",
+     "pda"
+    ],
+    "salidas": [
+     "comunes",
+     "cor"
+    ]
+   }
+  ],
+  "sin_foto": []
+ },
+ "con_2013_y_2014": {
+  "total": 33,
+  "entradas": 19,
+  "salidas": 14
+ }
+}

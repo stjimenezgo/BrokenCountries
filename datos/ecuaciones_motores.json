@@ -34225,8 +34225,8 @@
     },
     {
      "patron": "Coalición: entradas y salidas",
-     "serie": "h2-whogov-4-0-gabinetes-1966-2025: 33 eventos de partidos (19 entradas y 14 salidas)",
-     "periodo": "2013-2025",
+     "serie": "h2-whogov-4-0-gabinetes-1966-2025: 33 eventos de partidos en 2015-2025, 19 entradas y 14 salidas (`datos/whogov_eventos.json`, de `tools/whogov_eventos.js`; recontado el 9-dic: 2013 y 2014 no tienen ninguno)",
+     "periodo": "2015-2025 (2013 y 2014 los usa M5 para calibrar las cuotas: partición P08)",
      "criterio": "Debe acertar el año (±1) de más eventos que los nulos de persistencia y de frecuencia. Es la única prueba en el tiempo con otra fuente; si la pasa, el «si» de la clase de coalición puede subir a calidad media"
     },
     {
@@ -34262,17 +34262,17 @@
     {
      "patron": "Arrastre (prueba de rechazo, 8-dic)",
      "serie": "`datos/alianzas_documentadas.json` (retroprueba y ablación de arriba) y `h2-whogov-4-0-gabinetes-1966-2025` (33 eventos de partidos)",
-     "periodo": "1970-2025 (validación cruzada) y 2013-2025",
-     "criterio": "Con $w_{Y} > 0$ el modelo debe (1) ganarle a $w_{Y} = 0$ en la retroprueba de validación cruzada por familia, por fuera del intervalo de 95 % (bootstrap por familia), con el mismo número de alarmas; (2) no empeorar la rivalidad armada (menos de 10 % de las díada-año aliadas) ni $\\eta^{-}$ ni la ablación; y (3) acertar más el agrupamiento de las entradas de partidos al gabinete: el índice $\\sum_{t}\\binom{n_{t}}{2}$ de entradas del mismo año frente a las fechas permutadas (19 entradas en 2013-2025: potencia baja). Si no, $w_{Y} = 0$ y el arrastre queda solo como prueba de sensibilidad y mapa de exploración."
+     "periodo": "1970-2025 (validación cruzada) y 2015-2025",
+     "criterio": "Con $w_{Y} > 0$ el modelo debe (1) ganarle a $w_{Y} = 0$ en la retroprueba de validación cruzada por familia, por fuera del intervalo de 95 % (bootstrap por familia), con el mismo número de alarmas; (2) no empeorar la rivalidad armada (menos de 10 % de las díada-año aliadas) ni $\\eta^{-}$ ni la ablación; y (3) acertar más el agrupamiento de las entradas de partidos al gabinete: el índice $\\sum_{t}\\binom{n_{t}}{2}$ de entradas del mismo año frente a las fechas permutadas (19 entradas en 2015-2025: potencia baja). Si no, $w_{Y} = 0$ y el arrastre queda solo como prueba de sensibilidad y mapa de exploración."
     },
     {
      "patron": "Peso aleatorio de los enlaces de conducta (A1, 8-dic)",
      "serie": "Las salidas de M8 con bóveda: $s^{L}$ frente a `coalicion_senado_inicio` y las entradas y salidas de partidos de WhoGov",
-     "periodo": "2013-2025",
+     "periodo": "2015-2025",
      "criterio": "Como `M10.A1`: la cobertura de 90 % de las bandas con $\\hat\\sigma$ queda más cerca de 0,90 que con $\\sigma = 0$ y el puntaje de intervalo (M0.19, $\\alpha = 0{,}10$) baja, con la diferencia fuera de cero por bootstrap por bloques; si no, $\\sigma = 0$ por clase de enlaces. Con 3 hechos que pueden validar y 33 eventos de WhoGov la potencia es baja: si no concluye, $\\sigma_{e} = 0$ en lo publicado."
     }
    ],
-   "calidad_esperada": "Con el catálogo, el «si» queda en calidad baja: después de 2012 solo hay 3 hechos que pueden validar. La única clase con una prueba en el tiempo de verdad es la coalición de gobierno, con los 33 eventos de gabinete de WhoGov (2013-2025), que vienen de otra fuente; si la pasa, el «si» de esa clase puede subir a calidad media. El «cuánto» existe solo para el voto en el tipo político–armado contrainsurgente. M8 no tiene prueba de Δ: ningún cambio de política sobre alianzas tiene una estimación independiente. Si fallan la retroprueba, la ablación o el Brier, M8 queda como explorador de escenarios y sus números no salen en las respuestas (sección 2.5 de la arquitectura).",
+   "calidad_esperada": "Con el catálogo, el «si» queda en calidad baja: después de 2012 solo hay 3 hechos que pueden validar. La única clase con una prueba en el tiempo de verdad es la coalición de gobierno, con los 33 eventos de gabinete de WhoGov de 2015-2025, que vienen de otra fuente; si la pasa, el «si» de esa clase puede subir a calidad media. El «cuánto» existe solo para el voto en el tipo político–armado contrainsurgente. M8 no tiene prueba de Δ: ningún cambio de política sobre alianzas tiene una estimación independiente. Si fallan la retroprueba, la ablación o el Brier, M8 queda como explorador de escenarios y sus números no salen en las respuestas (sección 2.5 de la arquitectura).",
    "pendiente_fuera_de_m8": "docs/FUENTES-MOTOR.md le da a Acemoglu, Robinson y Santos (2013) los roles de parámetro y validación en las filas de M4, M8 y M0, y el catálogo le asigna cuatro usos: debe quedar solo como patrón de calibración 25. datos/procedencia.json y datos/patrones.json no existen todavía; la decisión de rol de ese estudio, las escalas y las tolerancias de M8 van ahí antes de calibrar, y la prueba automática de un estudio, un rol no se puede correr hasta entonces.",
    "clasificacion_preliminar": {
     "regla": "Clase 1: hechos con un armado o narcotráfico entre los actores y respaldo_delito distinto de no_aplica, más los tres estudios de la lista de excepciones. Clase 2: con un armado o narcotráfico y respaldo_delito no_aplica, salvo esos tres. Clase 3: sin armados, tipo_alianza electoral, legislativa o religiosa_politica. Clase 4: sin armados, economica_politica o social_politica, salvo plan-colombia-1999. Clase 0: mediática y plan-colombia-1999 (un externo no juega). Lado del corte: el año «desde», salvo acuerdo-final-farc-curules-2018-2026 (la alianza se forma en 2016 y 2018: va a 2013-2025). Pueden validar: no los de prensa verificada, los de iglesias con partidos, los ilícitos sin fallo ni informe oficial, los de clase 0, los procesos abiertos ni los de 2026, ni las excepciones; el Frente Nacional valida solo por su fin, porque fija el estado inicial.",
@@ -34474,11 +34474,11 @@
     "El gobierno nacional no colude en la base. La arquitectura deja la tolerancia local con armados solo como escenario. Es una decisión de diseño que puede sesgar a favor de quien gobierna; por eso se publica también la corrida con la bandera prendida.",
     "Crítica de Lucas. Las reglas de decisión son fijas; una política nueva puede cambiar cómo se alían los actores, y eso no lo ve el modelo.",
     "Paso anual. Los pactos regionales se cerraban de uno a cuatro meses antes de las elecciones (nota F12A); el año los agrega y no distingue el orden dentro del año.",
-    "El arrastre no tiene evidencia colombiana. Ningún estudio del catálogo mide cuánto pesa que los aliados de mis aliados se alíen con alguien: $w_{Y}$, $\\alpha_{N}$ y los umbrales son rangos de peldaño 5, y la prueba de rechazo (la retroprueba de validación cruzada y el agrupamiento de las entradas al gabinete, con 19 entradas en 2013-2025) tiene poca potencia. Si no gana, $w_{Y} = 0$.",
+    "El arrastre no tiene evidencia colombiana. Ningún estudio del catálogo mide cuánto pesa que los aliados de mis aliados se alíen con alguien: $w_{Y}$, $\\alpha_{N}$ y los umbrales son rangos de peldaño 5, y la prueba de rechazo (la retroprueba de validación cruzada y el agrupamiento de las entradas al gabinete, con 19 entradas en 2015-2025) tiene poca potencia. Si no gana, $w_{Y} = 0$.",
     "El arrastre ensancha la tendencia a los grupos grandes y la histéresis. Ya había tendencia a grupos grandes (los grupos son transitivos) y una banda de histéresis de 2 a 3 términos; con el arrastre la banda llega a 5 y, sin la puerta de signo, los rivales armados terminaban juntos. La puerta evita el cambio de signo, no la tendencia: se publican $\\eta^{-}$ y el tamaño de los grupos con y sin arrastre.",
     "La red usa tipos y bloques, no cercanía real. El nivel de distancia entre actores es una regla (mismo tipo, mismo bloque, otro bloque); la cercanía verdadera (reuniones, financiadores, territorio compartido, posición política) puede ser otra. Variantes: pesar por recursos, la distancia $\\lvert\\xi_{i} - \\xi_{k}\\rvert$ de M8.7 o la territorial; sin datos, queda el nivel.",
     "La cascada corre entre años y no dentro del año. La iteración monótona dentro del año de F3 rompería la simetría de pares y con ella el juego potencial; con el año anterior se conserva la partición estable, pero las olas rápidas (varias adhesiones en meses de una misma elección, nota F12A) se agregan en un año.",
-    "El tamaño de las olas no se puede contrastar. $\\hat\\tau$ describe al ensamble; con 19 entradas y 14 salidas de partidos de WhoGov (2013-2025) no se ajusta una potencia, y las demás alianzas del catálogo (80 hechos) son demasiado pocas y de fechas inciertas para medir olas.",
+    "El tamaño de las olas no se puede contrastar. $\\hat\\tau$ describe al ensamble; con 19 entradas y 14 salidas de partidos de WhoGov (2015-2025) no se ajusta una potencia, y las demás alianzas del catálogo (80 hechos) son demasiado pocas y de fechas inciertas para medir olas.",
     "A1 con escalas congeladas. Las escalas de M8.4 y M8.5a se calculan una vez sin pesar; un $\\omega$ grande puede sacar un valor de la ventana y quedar recortado a tres escalas. Con once enlaces ponderados, el ensamble pide 20 semillas por juego de parámetros."
    ],
    "preguntas_para_edwin": [
@@ -35082,7 +35082,7 @@
     "preguntas_para_edwin": [
      {
       "pregunta": "¿El arrastre entra al semáforo que se publica o solo a un mapa aparte «con y sin arrastre»?",
-      "ejemplo": "Hoy dos actores salen «aliados con frecuencia alta» según el ensamble sin arrastre. Con el arrastre prendido, alguna celda podría pasar de «media» a «alta» porque los aliados de sus aliados ya están con el otro; nadie ha medido cuánto pesa eso en Colombia. Con 19 entradas de partidos al gabinete en 2013-2025, la prueba no tiene potencia para decidirlo.",
+      "ejemplo": "Hoy dos actores salen «aliados con frecuencia alta» según el ensamble sin arrastre. Con el arrastre prendido, alguna celda podría pasar de «media» a «alta» porque los aliados de sus aliados ya están con el otro; nadie ha medido cuánto pesa eso en Colombia. Con 19 entradas de partidos al gabinete en 2015-2025, la prueba no tiene potencia para decidirlo.",
       "opciones": "(a) Solo un mapa aparte: el semáforo publicado se calcula con $w_{Y} = 0$ y se le agrega una marca en las celdas que cambian de banda con el arrastre. (b) Entra al ensamble del semáforo con $w_{Y}$ de 0 a 2, y el semáforo ya lo incluye. (c) No se incluye.",
       "recomendacion": "(a): sin estudio el efecto no es cero, pero su tamaño depende de un parámetro que nadie ha medido, y así el semáforo sigue siendo el de D5 mientras el mapa le dice a Edwin dónde el arrastre podría cambiar la lectura."
      }
@@ -49893,7 +49893,7 @@
    ],
    "paso_del_dueno": 8,
    "estado": "nuevo",
-   "nota": "8-dic (D8). A1 pesa este enlace como conducta de empresas y hogares; lo aplica M2, que recibe. Dos puertas para un canal: M2 declara el índice Ψ_t (año anterior; ν_Ψ en M2.9 y ζ_Ψ en M2.4, neutro 0) y M11 entrega la brecha del mismo año (ν_L y ν_c en M2.9 y M2.6). Es un solo canal y no se suma dos veces: regla de la integración, corre el de M11 (cantidad, con cota contable) y ν_Ψ = ζ_Ψ = 0 hasta que M2 y M11 acuerden la definición; si se prefiere el índice, Ψ_t es la brecha estandarizada del año anterior y M11.17 se apaga. Pendiente de editar M2 o M11."
+   "nota": "8-dic (D8). A1 pesa este enlace como conducta de empresas y hogares; lo aplica M2, que recibe. Un solo canal desde la revisión de M2 del 9-dic: M11 entrega la brecha del mismo año (ν_L en M2.9 y ν_c en M2.6, con cota contable) y el índice Ψ de M2 se retiró."
   },
   {
    "id": "m11.mora",
@@ -50041,7 +50041,7 @@
    ],
    "paso_del_dueno": 8,
    "estado": "nuevo",
-   "nota": "8-dic (D8). Contable (σ = 0): entra al ajuste de flujos de la identidad de la deuda (M2.20, que hoy lo deja en la cuña; M2 separaría a^resc de los otros ajustes: pendiente en M2) y a la identidad M10.14. FOGAFIN (2009), cuadros 17 y 18, fija ϱ^rec y es también patrón reservado 33: doble rol pendiente en M11."
+   "nota": "8-dic (D8). Contable (σ = 0): entra al ajuste de flujos de la identidad de la deuda (M2.20, que lo suma aparte de los otros ajustes desde la revisión de M2 del 9-dic) y a la identidad M10.14. FOGAFIN (2009), cuadros 17 y 18, fija ϱ^rec y es también patrón reservado 33: doble rol pendiente en M11."
   },
   {
    "id": "m11.crisis_bancaria",
@@ -54155,14 +54155,14 @@
   {
    "variable": "Crédito y condiciones financieras hacia M2 (índice Ψ de M2 y brecha de crédito de M11)",
    "duenos": "M11 y M2: dos puertas para un mismo canal (M2.9 y M2.4 con ν_Ψ y ζ_Ψ; M11.17 y M11.18 con ν_L, ν_c, ν_H y ν_V)",
-   "resolucion": "Un canal, un dueño: la variable es m11.cartera (brecha de crédito a empresas y de consumo, mismo año, con cota contable), con m11.vivienda para el canal de la vivienda. ν_Ψ y ζ_Ψ de M2 quedan en neutro 0; si se prefiere el índice, Ψ_t es la brecha estandarizada del año anterior y M11.17 se apaga. Falta editar M2 o M11 para que digan lo mismo.",
-   "estado": "pendiente"
+   "resolucion": "Cerrado el 9-dic con la revisión de M2: un solo camino, el de M11, que corre en el paso 8, antes que M2 (M11.17 y M11.18: ν_L y ν_N en M2.9, ν_c y ν_H en M2.6, frente a la corrida de referencia). Ψ, ν_Ψ y ζ_Ψ se retiraron de M2. Dueño único: M11 (m11.cartera y m11.vivienda).",
+   "estado": "corregido"
   },
   {
    "variable": "Costo fiscal de los rescates y ajuste de flujos de la deuda (M2.20)",
    "duenos": "M2 (lo deja en la cuña de otros ajustes) y M11 (𝒟, ℛ y C^net, con su reparto)",
-   "resolucion": "M11 es dueño de a^resc (m11.rescates); M2.20 conserva en la cuña solo los otros ajustes. Contable (σ = 0). M2 todavía no lo declara: pendiente en M2.",
-   "estado": "pendiente"
+   "resolucion": "Cerrado el 9-dic con la revisión de M2: M2.20 suma a^resc_t de M11 (m11.rescates, M11.15; contable, σ = 0) aparte de los otros ajustes a_t. Con M11 apagado vale 0 y el rescate sigue en la cuña, como el 5-dic. Dueño único: M11.",
+   "estado": "corregido"
   },
   {
    "variable": "Tasa interna de los TES (i^dom) y tasa de política (i^pol)",
@@ -54191,8 +54191,8 @@
   {
    "variable": "Inversión efectiva de M3 hacia M2 (efectividad I^ef/I^G)",
    "duenos": "M3 (plata) y M2 (e16, conducta)",
-   "resolucion": "M10 la clasifica como plata (σ = 0) y M2 como conducta (θ_G); sigue σ = 0 y queda anotado en datos/acople_aleatorio.json («diferencias_con_los_motores»). Para decidir con M10: partir la variable en acervos y razón de efectividad.",
-   "estado": "pendiente"
+   "resolucion": "Cerrado el 9-dic con la revisión de M2: M2 clasifica e16 como contable (σ = 0), porque la suma al capital público en pesos, igual que M10 (arista 31). θ_G es un parámetro de M2 sobre su propio capital efectivo, no el peso del enlace. Dueño único: M3 (m3.inversion_efectiva); ya no hace falta partir la variable.",
+   "estado": "corregido"
   }
  ],
  "ciclos_dentro_del_ano": [
@@ -59780,7 +59780,7 @@
    "n": 19,
    "origen": "M8, pregunta 1",
    "pregunta": "¿El arrastre entra al semáforo de alianzas que se publica o solo a un mapa aparte «con y sin arrastre»?",
-   "ejemplo": "Hoy dos actores salen «aliados con frecuencia alta» según el ensamble sin arrastre. Con el arrastre prendido, alguna celda podría pasar de «media» a «alta» porque los aliados de sus aliados ya están con el otro; nadie ha medido cuánto pesa eso en Colombia. Con 19 entradas de partidos al gabinete en 2013-2025, la prueba no tiene potencia para decidirlo.",
+   "ejemplo": "Hoy dos actores salen «aliados con frecuencia alta» según el ensamble sin arrastre. Con el arrastre prendido, alguna celda podría pasar de «media» a «alta» porque los aliados de sus aliados ya están con el otro; nadie ha medido cuánto pesa eso en Colombia. Con 19 entradas de partidos al gabinete en 2015-2025, la prueba no tiene potencia para decidirlo.",
    "opciones": [
     "(a) Solo un mapa aparte: el semáforo publicado se calcula con w_Y = 0 y se le agrega una marca en las celdas que cambian de banda con el arrastre.",
     "(b) Entra al ensamble del semáforo con w_Y de 0 a 2, y el semáforo ya lo incluye.",

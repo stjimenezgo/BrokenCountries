@@ -505,14 +505,14 @@ R_{m,t} = ρ·Sol_{m,t−ℓ},         Sol_m ≈ 0,0164·D_m; 6,6 % de las solic
 | Hectáreas abandonadas | CNMH 2016, Tabla 49: 1,2 a 10 millones | Ibáñez y Muñoz 2011: cerca de 2 millones | El punto de Ibáñez y Muñoz cae dentro del rango; el CNMH reproduce a Ibáñez, Moya y Velásquez en 1,2 |
 | T-025 (22-ene-2004, ordinal primero) | Relatoría de la Corte Constitucional | Auto 050 de 2004, en la misma relatoría, que cita la sentencia como «T-025 de 2004» | Coinciden (misma fuente institucional, no independiente) |
 | Ley 1448 (10-jun-2011; 1991; vigencia) | Texto consolidado de Función Pública | Mismo texto: la Ley 2078 de 2021 aparece como prórroga de 10 años | Coinciden (una sola fuente documental, la oficial) |
-| Pérdida de bienestar del 37 % | IDEAS/RePEc, resumen de Ibáñez y Vélez (2008) | — | **Sin segunda fuente**: ScienceDirect y SSRN dan 403. Marcado en el parámetro |
+| Pérdida de bienestar del 37 % | IDEAS/RePEc, resumen de Ibáñez y Vélez (2008) | Tabla 5 del documento de trabajo (Documento CEDE 2005-35), leída el 9-dic: media de 37 % (desviación estándar de 66 %); preventivo 20 % y reactivo 33 % | Confirmado en texto completo; las tablas de la versión publicada no se leyeron (pago) |
 | Elasticidad de 0,92, caída a la mitad desde 2009, ratios del embudo | Cálculo propio con los datos descargados | — | Reproducible con los scripts de la sesión; no es un resultado causal |
 
 **Qué se encontró**
 
 - La trampa de los cortes del conjunto krnc-8azs es real: se filtró `fecha_corte` y 2002 da 816.111 (30-sep-2026) y 817.803 (31-oct-2026), no 18,5 millones. Hay 27 cortes distintos y el último es del 31-oct-2026.
 - El RUV abierto no trae el año del abandono por municipio. `9qih-4vkc` es un acumulado por municipio; la serie anual existe solo nacional (`asax-zfyb`) y departamental (`dyjp-uwwh`). Las tres tablas anualizadas de la UARIV no están en el catálogo, y hay que agregarlas: `e29y-pi4y`, `asax-zfyb` y `dyjp-uwwh` (licencia CC BY-SA 4.0).
-- **Albertus y Kaplan (2013)** y **Téllez (2022)** dan la dirección y no la magnitud en sus resúmenes: las reformas grandes solo ocurrieron donde había violencia grave que amenazaba intereses de élites y ahí redujeron la actividad guerrillera, y la expansión de la palma de aceite precipita el desplazamiento oportunista. No entran como parámetro. **Ibáñez y Vélez (2008)** dan 37 % del valor presente del consumo rural de toda la vida (solo resumen). **Ibáñez y Muñoz (2011)** dan las cifras de tierra. **Crowther y Klymak (2022)** (tomado del catálogo F13, sin releer) miden el efecto de la restitución en la reintegración: 15,2 % más probable vender cosechas.
+- **Albertus y Kaplan (2013)** y **Téllez (2022)** dan la dirección y no la magnitud en sus resúmenes: las reformas grandes solo ocurrieron donde había violencia grave que amenazaba intereses de élites y ahí redujeron la actividad guerrillera, y la expansión de la palma de aceite precipita el desplazamiento oportunista. No entran como parámetro. **Ibáñez y Vélez (2008)** dan 37 % del valor presente del consumo rural de toda la vida (Tabla 5 del documento de trabajo, leída el 9-dic). **Ibáñez y Muñoz (2011)** dan las cifras de tierra. **Crowther y Klymak (2022)** (tomado del catálogo F13, sin releer) miden el efecto de la restitución en la reintegración: 15,2 % más probable vender cosechas.
 - El paquete de **Peralta, Boltz y Delacote (2025)** (Zenodo, 255,8 MB, CC BY 4.0) supera el tope de descarga. Su README, que sí se leyó, dice que trae la presencia violenta de armados de 1988 a 2023 (ViPAA, diaria y municipal) y el año de presentación de cada reclamo de restitución: es justo el dato que le falta al abierto de la URT.
 - El informe del CNMH (2016, p. 328) cita que la Corte Constitucional estimó en 2009 un subregistro del desplazamiento de 25 % a 74 % según el municipio (cita de segunda mano; el auto exacto no se verificó).
 
@@ -520,7 +520,7 @@ R_{m,t} = ρ·Sol_{m,t−ℓ},         Sol_m ≈ 0,0164·D_m; 6,6 % de las solic
 
 **Lo que no se pudo y lo que sigue**
 
-- Se agotó el cupo de búsquedas web: se trabajó con enlaces conocidos y con los catálogos. No se halló una estimación con magnitud de Albertus y Kaplan ni de Téllez, ni se leyó el texto de Ibáñez y Vélez.
+- Se agotó el cupo de búsquedas web: se trabajó con enlaces conocidos y con los catálogos. No se halló una estimación con magnitud de Albertus y Kaplan ni de Téllez, ni se leyó entonces el texto de Ibáñez y Vélez (se leyó el 9-dic en el documento de trabajo CEDE 2005-35).
 - La ruta étnica de restitución (`p4xs-jmek`) no se leyó. Tampoco el gasto público en atención a desplazados, ni los autos de seguimiento de la T-025, ni el efecto del desplazamiento sobre el precio de la tierra o el Gini.
 - Siguiente paso: abrir el paquete de Peralta, Boltz y Delacote (año de reclamo por municipio y ViPAA), estimar el desplazamiento por municipio y año contra el control armado, y validar el motor de territorio contra la serie de 2013-2026, que queda fuera de la estimación de g y λ.
 
