@@ -210,6 +210,46 @@ export function caso_ruido_de_morris(impl = real) {
 
 // ---------------------------------------------------------------- el resultado escrito
 
+// ---------------------------------------------------------------- Morris contra los criterios de calibración (regla 4.5)
+
+export function caso_criterios_del_bloque(impl = real) {
+  const x1 = [1, 2, 3, 4, 5, 6], x2 = [2, 1, 4, 3, 6, 7], y = x1.map((v, i) => 3 + 2 * v - 5 * x2[i]);
+  impl.ols2(y, x1, x2).forEach((b, i) => cerca(b, [3, 2, -5][i], 1e-9, `ols2, coeficiente ${i}`));
+  let colineal = false; try { impl.ols2(y, x1, x1.map((v) => 2 * v)); } catch { colineal = true; }
+  afirma(colineal, 'ols2 se niega con regresores colineales');
+  // Fundamentales sintéticos de 1998T1 a 2014T4: spread lineal en el VIX y la tasa, con un salto del VIX en cada año de pico.
+  const picos = { 1998: '1998T3', 2002: '2002T3', 2008: '2008T4' };
+  const fund = impl.trimestres('1998T1', '2014T4').map((q, i) => ({ trimestre: q, vix: 20 + (i % 7) + (Object.values(picos).includes(q) ? 30 : 0), rf: 0.03 + 0.001 * (i % 5) }));
+  const spread = fund.map((f) => (100 + 2 * f.vix + 50 * f.rf * 100) / 1e4);
+  const c = impl.criteriosDelBloque(fund, spread);
+  afirma(JSON.stringify(Object.keys(c)) === JSON.stringify(impl.CRITERIOS_BLOQUE), 'los ocho criterios, en su orden');
+  cerca(c.pendiente_vix, 2, 1e-9, 'pendiente frente al VIX (pb por punto)');
+  cerca(c.pendiente_tasa, 50, 1e-9, 'pendiente frente a la tasa (pb por punto porcentual)');
+  for (const [y, q] of Object.entries(picos)) {
+    const k = fund.findIndex((f) => f.trimestre === q);
+    afirma(impl.picoVix(fund, Number(y)) === k, `el pico del VIX de ${y} es ${q}`);
+    cerca(c[`pico_vix_${y}`], (spread[k] - spread[k - 1]) * 1e4, 1e-9, `respuesta al pico de ${y}`);
+  }
+  for (const [n, [a, b]] of Object.entries(impl.TRAMOS_EMBIG)) {
+    const v = fund.map((f, i) => [f.trimestre, spread[i]]).filter(([q]) => q >= a && q <= b).map(([, s]) => s * 1e4);
+    cerca(c[n], v.reduce((s, x) => s + x, 0) / v.length, 1e-9, `nivel ${n}`);
+  }
+}
+
+export function caso_conteo_regla_45(impl = real) {
+  const v = {
+    c0: { nivel_1998_1999: 'claro', nivel_2000_2011: 'claro', nivel_2011_2014: 'claro', pendiente_tasa: 'dudoso' },
+    cr: { pendiente_tasa: 'claro', nivel_2000_2011: 'claro' },
+    gM: { pib_2010: 'claro', du_2010: 'dudoso' },
+    cb: { pico_vix_2008: 'claro' },
+  };
+  const c = impl.conteoRegla45(v, ['c0', 'cr', 'gM']);
+  afirma(JSON.stringify(c.criterios_movidos) === JSON.stringify(['nivel_1998_1999', 'nivel_2000_2011', 'nivel_2011_2014', 'pendiente_tasa', 'pib_2010']), `criterios movidos: ${c.criterios_movidos}`);
+  afirma(c.n_criterios === 5 && c.tope === 1 && c.cumple === false, `cinco criterios dan tope 1 para tres libres: ${JSON.stringify(c)}`);
+  afirma(JSON.stringify(c.por_libre.cr) === JSON.stringify(['nivel_2000_2011', 'pendiente_tasa']), 'lo que mueve cada libre');
+  afirma(impl.conteoRegla45(v, ['c0']).cumple === true, 'un libre con tres criterios cumple');
+}
+
 export function caso_resultado(impl = real) {
   const archivo = path.join(raiz, 'datos', 'deriva_corregida.json');
   if (!existsSync(archivo)) return; // antes de la primera corrida completa no hay nada que comprobar
@@ -264,6 +304,37 @@ export function caso_resultado(impl = real) {
       }
     }
   }
+  if (r.morris_calibracion) {
+    const m = r.morris_calibracion, nombres = Object.keys(m.rangos);
+    afirma(JSON.stringify(m.rangos) === JSON.stringify(impl.RANGOS_MORRIS), 'Morris de calibración corrió con los rangos del código');
+    const { T } = impl.trayectoriasMorris(nombres.length, m.trayectorias);
+    const fund = impl.fundamentales(...impl.VENTANA_CALIBRACION), obs = impl.criteriosDelBloque(fund, fund.map((f) => f.embig));
+    for (const s of impl.CRITERIOS_BLOQUE) cerca(m.bloque.observado[s], obs[s], 1e-9, `criterio observado ${s}`);
+    const veredicto = {};
+    for (const parte of [m.bloque, m.zoom]) {
+      const e = impl.efectosMorris(T, parte.salidas, nombres, parte.criterios);
+      const inertes = impl.inertesMorris(e, parte.criterios);
+      afirma(JSON.stringify(parte.inertes) === JSON.stringify(inertes), `inertes de ${parte.criterios[0]}…`);
+      const pasos = impl.pasosDeRuido(T, nombres, 10, inertes);
+      afirma(parte.ruido.pasos.length === 10, 'se repiten 10 pasos');
+      pasos.forEach((st, q) => afirma(parte.ruido.pasos[q].trayectoria === st.j && parte.ruido.pasos[q].paso === st.p, `paso de ruido ${q}`));
+      const eps = impl.ruidoDeEfectos(parte.ruido.pasos, parte.criterios);
+      for (const s of parte.criterios) {
+        cerca(parte.ruido.epsilon[s], eps[s], 1e-12, `ε̂ de ${s}`);
+        for (const n of nombres) {
+          const [x, y] = [e[n][s].mu_estrella, parte.efectos[n][s].mu_estrella];
+          afirma((x == null && y == null) || Math.abs(x - y) < 1e-9, `μ* de ${n} en ${s}`);
+          afirma(parte.veredicto[n][s] === impl.veredictoMorris(x, eps[s]), `veredicto de ${n} en ${s}`);
+          (veredicto[n] ??= {})[s] = parte.veredicto[n][s];
+        }
+      }
+    }
+    afirma(JSON.stringify(m.conteo) === JSON.stringify(impl.conteoRegla45(veredicto)), 'el conteo de la regla 4.5 sale de los veredictos');
+    // Determinismo: con las mismas semillas, las salidas de la compuerta de cada punto son las del cribado de la compuerta.
+    if (r.morris) r.morris.trayectorias_y_salidas.forEach((tr, j) => tr.salidas.forEach((y, p) => {
+      for (const s of impl.SALIDAS_MORRIS) afirma(y[s] === m.zoom.gate[j][p][s], `la compuerta del punto ${j}.${p} (${s}) es la misma en las dos corridas`);
+    }));
+  }
 }
 
 // ---------------------------------------------------------------- mutantes: cada uno rompe su prueba
@@ -307,6 +378,11 @@ export const mutantes = {
   // olvida dividir entre 2: toma el ruido de la diferencia por el de un efecto (ε̂ sale √2 veces mayor)
   caso_ruido_de_morris: { ...real, ruidoDeEfectos: (f, s) => Object.fromEntries(Object.entries(real.ruidoDeEfectos(f, s)).map(([k, v]) => [k, v == null ? v : v * Math.SQRT2])) },
   // un paso 1 distinto del que se escribió
+  // las pendientes salen con los regresores cambiados de lugar
+  caso_criterios_del_bloque: { ...real, ols2: (y, a, b) => { const [c, p, q] = real.ols2(y, a, b); return [c, q, p]; },
+    criteriosDelBloque: (fund, s) => { const c = real.criteriosDelBloque(fund, s); return { ...c, pendiente_vix: c.pendiente_tasa, pendiente_tasa: c.pendiente_vix }; } },
+  // «dudoso» se cuenta como si moviera el criterio
+  caso_conteo_regla_45: { ...real, conteoRegla45: (v, l, c) => real.conteoRegla45(Object.fromEntries(Object.entries(v).map(([n, o]) => [n, Object.fromEntries(Object.entries(o).map(([s, x]) => [s, x === 'dudoso' ? 'claro' : x]))])), l, c) },
   caso_resultado: { ...real, PASO1: { ...real.PASO1, maxSpread: 0.4 } },
 };
 
@@ -314,7 +390,7 @@ export const mutantes = {
 const casos = {
   caso_trimestres_e_interpolacion, caso_fundamentales, caso_mercado_externo, caso_forzar, caso_bloque_no_toca_p, caso_tramo_y_nelder_mead,
   caso_observador_pib_constante, caso_crecimiento_antes_del_default, caso_prestamistas_de_la_historia, caso_clave_del_juego,
-  caso_trayectorias_de_morris, caso_efectos_de_morris, caso_ruido_de_morris, caso_resultado,
+  caso_trayectorias_de_morris, caso_efectos_de_morris, caso_ruido_de_morris, caso_criterios_del_bloque, caso_conteo_regla_45, caso_resultado,
 };
 const detecta = (n) => () => {
   const guarda = { ...P };

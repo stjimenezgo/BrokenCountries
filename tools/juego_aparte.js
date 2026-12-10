@@ -5,6 +5,8 @@
 //   node tools/juego_aparte.js --base     → el juego base de la prueba de estrés con 1.000 semillas (clave `juego_base`)
 //   node tools/juego_aparte.js --morris [--hilos 6] [--semillas 100] → cribado de Morris del juego (clave `morris`)
 //   node tools/juego_aparte.js --ruido [--hilos 6] → ruido de un efecto elemental: pasos de Morris con otras semillas (`morris.ruido`)
+//   node tools/juego_aparte.js --morris-calibracion [--hilos 6] → Morris contra los 14 criterios de calibración de M9 y conteo de
+//           la regla 4.5 (clave `morris_calibracion`; ≈ 30 min: el bloque forzado es barato, el zoom no)
 // Qué hace, en el orden de M9:
 //   paso 1  fija por dato g_LF, el tope del spread y la media de la tasa (tabla de parámetros de M9, con su fuente);
 //   paso 2  calibra c_0 y c_r con el BLOQUE DE DEUDA FORZADO: el mercado de deuda de Steven (src/debt.js) alimentado trimestre a
@@ -517,7 +519,8 @@ export function evaluarPunto(par, { N = 100, mercado = 'historia', semilla0 = SE
     const z = despejarZancCon(a, par, mercado, cache, { iteraciones: 14 });
     const m = medirAncla(a, par, z.z_anc, { N, mercado, cache, semilla0 });
     if (a === '2026') y.tau_media_2026 = m.tau_media;
-    else { y[`p_${a}`] = m.phat; if (a === '2010') { y.pib_2010 = m.crecimiento_pib_constante; y.du_2010 = m.cambio_desempleo; } }
+    else y[`p_${a}`] = m.phat;
+    y[`pib_${a}`] = m.crecimiento_pib_constante; y[`du_${a}`] = m.cambio_desempleo;
   }
   return y;
 }
@@ -644,6 +647,124 @@ async function ruido() {
   console.log('escrito morris.ruido en datos/deriva_corregida.json');
 }
 
+// ---------------------------------------------------------------- Morris contra los criterios de calibración (regla 4.5)
+
+// Los criterios de M9 («Cribado y sensibilidad»): el EMBIG por régimen en 1998-2014 (tres niveles), sus pendientes frente al VIX
+// y a la tasa (dos), la respuesta a los picos del VIX de 1998, 2002 y 2008 (tres) y la senda del PIB y del desempleo en cada
+// ancla (seis). Los ocho primeros salen del bloque forzado; los seis últimos, del zoom.
+// INV: «los mueve» = veredicto «claro» (μ* > 2ε̂) con el ruido medido como en `ruido()`; un criterio que solo mueven
+//      parámetros que no son libres no cuenta para los libres.
+export const TRAMOS_EMBIG = Object.freeze({ nivel_1998_1999: ['1998T1', '1999T2'], nivel_2000_2011: ['2000T2', '2011T1'], nivel_2011_2014: ['2011T3', '2014T4'] });
+export const ANIOS_PICO_VIX = [1998, 2002, 2008];
+export const CRITERIOS_BLOQUE = [...Object.keys(TRAMOS_EMBIG), 'pendiente_vix', 'pendiente_tasa', ...ANIOS_PICO_VIX.map((y) => `pico_vix_${y}`)];
+export const CRITERIOS_ZOOM = ANCLAS_GATE.flatMap((a) => [`pib_${a}`, `du_${a}`]);
+// Los libres que declara M9 para el juego aparte: g_M, g_A, c_0, c_V y c_r. g_A no se liberó (sección 4) y c_V no existe sin el
+// enganche 2: se reportan aparte de los que de verdad se ajustan.
+export const LIBRES_DEL_JUEGO = ['c0', 'cr', 'gM'];
+export const LIBRES_NO_LIBERADOS = ['gA'];
+
+// Mínimos cuadrados con intercepto y dos regresores (ecuaciones normales, eliminación de Gauss con pivote).
+export function ols2(y, x1, x2) {
+  const n = y.length, X = y.map((_, i) => [1, x1[i], x2[i]]);
+  const A = [0, 1, 2].map((r) => [0, 1, 2].map((c) => X.reduce((s, f) => s + f[r] * f[c], 0)));
+  const b = [0, 1, 2].map((r) => X.reduce((s, f, i) => s + f[r] * y[i], 0));
+  for (let c = 0; c < 3; c++) {
+    let piv = c; for (let r = c + 1; r < 3; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+    [A[c], A[piv]] = [A[piv], A[c]]; [b[c], b[piv]] = [b[piv], b[c]];
+    if (Math.abs(A[c][c]) < 1e-12) throw new Error('ols2: regresores colineales');
+    for (let r = c + 1; r < 3; r++) { const k = A[r][c] / A[c][c]; for (let q = c; q < 3; q++) A[r][q] -= k * A[c][q]; b[r] -= k * b[c]; }
+  }
+  const x = [0, 0, 0];
+  for (let r = 2; r >= 0; r--) x[r] = (b[r] - A[r].slice(r + 1).reduce((s, v, q) => s + v * x[r + 1 + q], 0)) / A[r][r];
+  return x;
+}
+
+// Trimestre del pico del VIX en el año y (el de VIX más alto) y el anterior; el pico no puede ser el primero de la serie.
+export function picoVix(fund, y) {
+  let k = -1;
+  fund.forEach((f, i) => { if (f.trimestre.startsWith(`${y}T`) && (k < 0 || f.vix > fund[k].vix)) k = i; });
+  if (k < 1) throw new Error(`sin pico del VIX con trimestre previo en ${y}`);
+  return k;
+}
+
+// Los ocho criterios del bloque para una senda de spreads (fracción, alineada con fund): niveles en pb, pendientes en pb por
+// punto de VIX y por punto porcentual de la tasa, y la respuesta al pico como el salto del spread del trimestre previo al pico (pb).
+export function criteriosDelBloque(fund, spread) {
+  const c = {};
+  for (const [k, [a, b]] of Object.entries(TRAMOS_EMBIG)) {
+    const idx = fund.map((f, i) => [f.trimestre, i]).filter(([q]) => q >= a && q <= b).map(([, i]) => i);
+    c[k] = (idx.reduce((s, i) => s + spread[i], 0) / idx.length) * 1e4;
+  }
+  const [, bv, br] = ols2(spread.map((s) => s * 1e4), fund.map((f) => f.vix), fund.map((f) => f.rf * 100));
+  c.pendiente_vix = bv; c.pendiente_tasa = br;
+  for (const y of ANIOS_PICO_VIX) { const k = picoVix(fund, y); c[`pico_vix_${y}`] = (spread[k] - spread[k - 1]) * 1e4; }
+  return c;
+}
+
+// Conteo de la regla 4.5 (tope: un libre por cada tres criterios independientes que lo mueven).
+export function conteoRegla45(veredicto, libres = LIBRES_DEL_JUEGO, criterios = [...CRITERIOS_BLOQUE, ...CRITERIOS_ZOOM]) {
+  const porLibre = Object.fromEntries(libres.map((n) => [n, criterios.filter((s) => veredicto[n]?.[s] === 'claro')]));
+  const movidos = criterios.filter((s) => libres.some((n) => veredicto[n]?.[s] === 'claro'));
+  const tope = Math.floor(movidos.length / 3);
+  return { libres, por_libre: porLibre, criterios_movidos: movidos, n_criterios: movidos.length, tope, cumple: libres.length <= tope };
+}
+
+function efectosYRuido(T, nombres, Y, yRuido, pasos, salidas) {
+  const efectos = efectosMorris(T, Y, nombres, salidas);
+  const ee = (a, b, d) => (a == null || b == null ? null : (b - a) / d);
+  const filas = pasos.map((s, q) => {
+    const f = { parametro: nombres[s.i], trayectoria: s.j, paso: s.p };
+    for (const k of salidas) f[k] = { original: ee(Y[s.j][s.p][k], Y[s.j][s.p + 1][k], s.d), otras_semillas: ee(yRuido[2 * q][k], yRuido[2 * q + 1][k], s.d) };
+    return f;
+  });
+  const epsilon = ruidoDeEfectos(filas, salidas);
+  const veredicto = Object.fromEntries(nombres.map((n) => [n, Object.fromEntries(salidas.map((s) => [s, veredictoMorris(efectos[n][s].mu_estrella, epsilon[s])]))]));
+  return { efectos, ruido: { semilla0: SEMILLA_RUIDO, pasos: filas, epsilon }, veredicto };
+}
+
+async function morrisCalibracion() {
+  const hilos = argNum('--hilos', 6), N = argNum('--semillas', 100), r = argNum('--trayectorias', 20), mercado = 'historia';
+  const nombres = Object.keys(RANGOS_MORRIS), { D, T } = trayectoriasMorris(nombres.length, r);
+  const fund = fundamentales(...VENTANA_CALIBRACION), t0 = Date.now();
+  // Bloque forzado: barato, en este hilo.
+  const bloque = (x, semilla0) => criteriosDelBloque(fund, evaluarBloque(aParametros(x), fund, { semillas: N, semilla0 }).media);
+  const Yb = T.map((tr) => tr.puntos.map((x) => bloque(x, SEMILLA0)));
+  const inertesB = inertesMorris(efectosMorris(T, Yb, nombres, CRITERIOS_BLOQUE), CRITERIOS_BLOQUE);
+  const pasosB = pasosDeRuido(T, nombres, 10, inertesB);
+  const yRb = pasosB.flatMap((s) => [s.p, s.p + 1].map((p) => bloque(T[s.j].puntos[p], SEMILLA_RUIDO)));
+  const B = efectosYRuido(T, nombres, Yb, yRb, pasosB, CRITERIOS_BLOQUE);
+  console.log(`[${((Date.now() - t0) / 1000).toFixed(0)} s] bloque listo`);
+  // Zoom: los 300 puntos en hilos (las mismas semillas que --morris) y después sus pasos de ruido.
+  const tareas = T.flatMap((tr, j) => tr.puntos.map((x, p) => ({ j, p, par: aParametros(x) })));
+  const sal = await evaluarEnHilos(tareas, { hilos, N, mercado });
+  const Yz = T.map((tr) => tr.puntos.map(() => null));
+  tareas.forEach(({ j, p }, k) => { Yz[j][p] = sal[k]; });
+  const inertesZ = inertesMorris(efectosMorris(T, Yz, nombres, CRITERIOS_ZOOM), CRITERIOS_ZOOM);
+  const pasosZ = pasosDeRuido(T, nombres, 10, inertesZ);
+  const yRz = await evaluarEnHilos(pasosZ.flatMap((s) => [s.p, s.p + 1].map((p) => ({ par: aParametros(T[s.j].puntos[p]), semilla0: SEMILLA_RUIDO }))), { hilos, N, mercado });
+  const Z = efectosYRuido(T, nombres, Yz, yRz, pasosZ, CRITERIOS_ZOOM);
+  const veredicto = Object.fromEntries(nombres.map((n) => [n, { ...B.veredicto[n], ...Z.veredicto[n] }]));
+  const archivo = path.join(aqui, '..', 'datos', 'deriva_corregida.json');
+  const res = JSON.parse(readFileSync(archivo, 'utf8'));
+  res.morris_calibracion = {
+    mercado, semillas_por_punto: N, trayectorias: r, niveles: 4, delta: D, rangos: RANGOS_MORRIS, puntos: tareas.length,
+    bloque: { ventana: VENTANA_CALIBRACION, criterios: CRITERIOS_BLOQUE, tramos: TRAMOS_EMBIG, observado: criteriosDelBloque(fund, fund.map((f) => f.embig)),
+      inertes: inertesB, ...B, salidas: Yb },
+    zoom: { criterios: CRITERIOS_ZOOM, inertes: inertesZ, ...Z, salidas: Yz.map((fila) => fila.map((y) => Object.fromEntries(CRITERIOS_ZOOM.map((s) => [s, y[s]])))),
+      gate: Yz.map((fila) => fila.map((y) => Object.fromEntries(SALIDAS_MORRIS.map((s) => [s, y[s]])))) },
+    conteo: conteoRegla45(veredicto),
+    conteo_con_no_liberados: conteoRegla45(veredicto, [...LIBRES_DEL_JUEGO, ...LIBRES_NO_LIBERADOS]),
+    segundos: (Date.now() - t0) / 1000,
+  };
+  writeFileSync(archivo, JSON.stringify(res, null, 1) + '\n');
+  for (const s of [...CRITERIOS_BLOQUE, ...CRITERIOS_ZOOM]) {
+    const eps = (B.ruido.epsilon[s] ?? Z.ruido.epsilon[s]);
+    console.log(`${s}: ε̂ = ${eps?.toPrecision(3)} · claros: ${nombres.filter((n) => veredicto[n][s] === 'claro').join(', ')}`);
+  }
+  const c = res.morris_calibracion.conteo;
+  console.log(`regla 4.5: ${c.libres.length} libres, ${c.n_criterios} criterios que mueven, tope ${c.tope}: ${c.cumple ? 'cumple' : 'NO cumple'}`);
+}
+
 if (!isMainThread && workerData?.rol === 'morris') {
   parentPort.on('message', (t) => {
     parentPort.postMessage({ k: t.k, y: evaluarPunto(t.par, { N: workerData.N, mercado: workerData.mercado, semilla0: t.semilla0 }) });
@@ -655,5 +776,6 @@ if (isMainThread && process.argv[1] && path.resolve(process.argv[1]) === fileURL
   else if (process.argv.includes('--base')) await base();
   else if (process.argv.includes('--morris')) await morris();
   else if (process.argv.includes('--ruido')) await ruido();
+  else if (process.argv.includes('--morris-calibracion')) await morrisCalibracion();
   else await principal();
 }

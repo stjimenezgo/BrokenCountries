@@ -37392,8 +37392,8 @@
     },
     {
      "nombre": "Cribado y sensibilidad",
-     "que_hace": "Morris sobre los parámetros del juego aparte antes de contar libres (regla de 4.5), alrededor del central; ρ_P y σ_P se recorren por pares. El ruido de un efecto se mide repitiendo unos 10 pasos con otras semillas (M10.36). Hecho el 9-dic sobre las salidas de la compuerta (docs/E0-deriva-corregida.md, sección 6): el primer default de 2026 lo mandan c_b y c_d, y la compuerta de 2010, c_0. Falta cribar contra los criterios de calibración para contar los libres",
-     "costo": "unas 20 trayectorias × (k+1) evaluaciones, más unas 20 para el ruido (con k = 14 y 100 semillas por punto, 1.455 s con 6 hilos)"
+     "que_hace": "Morris sobre los parámetros del juego aparte antes de contar libres (regla de 4.5), alrededor del central; ρ_P y σ_P se recorren por pares. El ruido de un efecto se mide repitiendo unos 10 pasos con otras semillas (M10.36). Hecho el 9-dic sobre las salidas de la compuerta (docs/E0-deriva-corregida.md, sección 6): el primer default de 2026 lo mandan c_b y c_d, y la compuerta de 2010, c_0. También contra los 14 criterios de calibración (sección 6, segunda corrida): c_0, c_r y g_M mueven los 14, así que la regla 4.5 se cumple con 3 libres (tope 4). Pero dentro de los rangos ningún punto llega a los saltos de los picos del VIX ni a la pendiente frente al VIX: falta el término del VIX (enganche 2) y se repite el cribado cuando llegue.",
+     "costo": "unas 20 trayectorias × (k+1) evaluaciones, más unas 20 para el ruido (con k = 14 y 100 semillas por punto, 1.455 s con 6 hilos contra la compuerta y 2.053 s contra los criterios)"
     },
     {
      "nombre": "Pesos de pares y memoria",
