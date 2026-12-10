@@ -94,8 +94,8 @@ export const pruebas = [
     assert.equal(pib.faltan, '2026');
     const enso = c.variables.find((v) => v.id === 'm1.enso');
     assert.equal(enso.estado, 'completa');
-    const venez = c.variables.find((v) => v.id === 'm1.cafe_interno');
-    assert.equal(venez.estado, 'sin_serie');
+    const dengue = c.variables.find((v) => v.id === 'm1.dengue');
+    assert.equal(dengue.estado, 'sin_serie');
     assert.deepEqual(VENTANA, [1970, 2026]);
   }],
 
@@ -109,6 +109,28 @@ export const pruebas = [
     const des = c.variables.find((v) => v.id === 'm2.desempleo').componentes[0];
     assert.equal(des.estado, 'parcial');
     assert.match(des.faltan, /^1970-2000/);
+  }],
+
+  ['la cobertura toma las series bajadas (datos/series_bajadas.json): cada una con su ventana, sus huecos y su nota de unidad', () => {
+    const c = armarCobertura();
+    const v = (id) => c.variables.find((x) => x.id === id);
+    const deuda = v('m1.mercado_deuda_obs');
+    assert.equal(deuda.estado, 'completa');
+    assert.deepEqual(deuda.componentes.map((x) => x.ventana), [[1998, 2026], [1993, 2026], [1990, 2026], [2003, 2026]]);
+    assert.match(deuda.componentes[1].nota, /juicio/, 'la escala de las calificaciones es un juicio y está anotada');
+    assert.equal(v('m1.tasas_ext').estado, 'completa_salvo_2026');
+    assert.deepEqual(v('m1.desembolsos').componentes.map((x) => [x.estado, x.faltan]), [['completa_salvo_2026', '2026'], ['completa_salvo_2026', '2026'], ['completa_salvo_2026', '2026']]);
+    const trm = v('m2.tipo_cambio').componentes[0];
+    assert.deepEqual([trm.estado, trm.faltan, trm.solo_con_otra_definicion], ['parcial', '1970-1991', '1970-1991'], 'antes de la TRM solo está la tasa oficial del WDI, otra definición');
+    assert.equal(v('m2.tipo_cambio').componentes[1].faltan, '1970-1986');
+    assert.equal(v('m2.pib').componentes[2].faltan, '1970-1974, 2026');
+    assert.equal(v('m2.deuda').componentes[2].estado, 'completa');
+    assert.deepEqual(v('m1.produccion').componentes.slice(2).map((x) => x.estado), ['completa_salvo_2026', 'sin_serie']);
+    const dian = v('m2.recaudo').componentes;
+    assert.deepEqual(dian.slice(1, 4).map((x) => x.estado), ['completa_salvo_2026', 'completa_salvo_2026', 'completa_salvo_2026']);
+    assert.match(dian[1].nota, /% del PIB/, 'la unidad del contrato no es la de la serie y está anotada');
+    assert.equal(dian[4].estado, 'sin_serie', 'los grupos de impuestos son un juicio de M2: sin serie');
+    for (const id of ['m1.cafe_interno', 'm1.desembolsos']) assert.ok(v(id).componentes.every((x) => /constantes|millones de USD/.test(x.nota)), `${id}: anotar que la unidad no coincide`);
   }],
 
   // ---- mutantes: una entrada rota a propósito, y la comprobación de producción debe verla
@@ -171,6 +193,14 @@ export const pruebas = [
     const menos = clonar(ec);
     menos.contrato = menos.contrato.filter((v) => v.id !== 'm2.pib');
     assert.throws(() => armarCobertura({ ecuaciones: menos }), /ya no pide a M1 ni a M2/);
+  }],
+
+  ['MUTANTE: una serie bajada que desaparece de series_nacionales.json hace que la cobertura se niegue (no queda como «completa» sin serie)', () => {
+    const sinBajadas = JSON.parse(JSON.stringify(crudo()));
+    sinBajadas.filas = sinBajadas.filas.filter((r) => r[0] !== 'trm_prom_anual');
+    delete sinBajadas.variables.trm_prom_anual;
+    sinBajadas.meta.n_filas = sinBajadas.filas.length;
+    assert.throws(() => armarCobertura({ S: new Series(sinBajadas) }), /serie inexistente en series_nacionales.json: trm_prom_anual/);
   }],
 
   ['MUTANTE: una tabla de cobertura que cita una serie que no existe se detecta', () => {

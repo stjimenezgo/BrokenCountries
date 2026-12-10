@@ -30,22 +30,22 @@ export const VARIABLES = {
     s('carbón de Australia, real', ['CARBON_AUSTRALIA_REALMUV2000', 'CARBON_AUSTRALIA_REAL2000']),
     s('oro, real', ['ORO_REALMUV2000', 'ORO_REAL2000']),
   ],
-  'm1.cafe_interno': [sin('precio interno del café por carga', 'no hay serie del precio interno en datos/', ['fnc-estadisticas-cafeteras'])],
+  'm1.cafe_interno': [s('precio interno del café por carga de 125 kg', ['cafe_precio_interno_fnc_prom_anual'], { nota: 'el contrato lo pide en logaritmo de pesos constantes: la serie es nominal (pesos corrientes), hay que deflactarla con un IPC y tomar el logaritmo' })],
   'm1.ti': [s('términos de intercambio (cuentas nacionales)', ['TOT_CUENTAS_NACIONALES_2000', 'TOT_CEPAL_BIENES_2000', 'TOT_UVI_BM_2000'])],
   'm1.tasas_ext': [
     s('tasa de los fondos federales', ['EEUU_FEDFUNDS_PROM']),
     s('Tesoro a 10 años', ['EEUU_GS10_PROM']),
-    sin('Tesoro a 5 años', 'solo hay el de 10 años; el de 5 años está en el catálogo como serie mensual', ['h7-fred-gs5-gs10-rendimiento-tesoro-mensual']),
+    s('Tesoro a 5 años', ['EEUU_GS5_PROM']),
     s('inflación de EE. UU. (dic-dic)', ['EEUU_INFLACION_DIC', 'EEUU_INFLACION_PROM']),
     s('MUV (índice de valor unitario de manufacturas)', ['MUV_BM_2000']),
   ],
   'm1.crisis_global': [noes('régimen de crisis global G (0/1)', 'se define por la lista de años de M1.3 (1982, 1998, 2009, 2020), no por una serie')],
   'm1.exposicion': [mun('exposición fija por municipio y precio por exposición', 'es municipal; entra con la base H4 de M4')],
   'm1.mercado_deuda_obs': [
-    sin('EMBI (spread) de Colombia', 'está en el catálogo (diario y mensual), no en las series nacionales', ['h7-bcrp-embig-colombia-mensual-pn01133xm']),
-    sin('calificaciones soberanas', 'está en el catálogo', ['f02-irc-calificacion-credito-historica-1993-2026']),
-    sin('VIX', 'está en el catálogo (desde 1990)', ['h7-fred-vixcls-indice-volatilidad-cboe']),
-    sin('tasas de los TES', 'está en el catálogo (desde 2003)', ['h7-suameca-tes-cero-cupon-2003-2026']),
+    s('EMBI (spread) de Colombia', ['embig_colombia_prom_anual_pb', 'embig_colombia_fin_de_anio_pb'], { ventana: [1998, 2026], porQueVentana: 'el EMBIG de Colombia empieza el 2-ene-1998 (el BCRP no trae datos antes)', nota: 'promedio de los días del año (principal) y último día; el contrato no dice cuál de los dos' }),
+    s('calificaciones soberanas', ['calificacion_moodys_fin_de_anio_escala', 'calificacion_sp_fin_de_anio_escala', 'calificacion_fitch_fin_de_anio_escala', 'calificacion_dbrs_fin_de_anio_escala', 'calificacion_ri_fin_de_anio_escala'], { ventana: [1993, 2026], porQueVentana: 'el histórico del IRC empieza en 1993', nota: 'juicio: el contrato dice «escala» sin fijarla; se codificó en 21 pasos (AAA = 21 … BBB− = 12, el último grado de inversión … D = 0), vigente el 31 de diciembre; la principal es Moody\'s' }),
+    s('VIX', ['EEUU_VIX_PROM', 'EEUU_VIX_CIERRE'], { ventana: [1990, 2026], porQueVentana: 'el VIX de FRED empieza el 2-ene-1990' }),
+    s('tasas de los TES', ['tes_pesos_10a_prom_anual', 'tes_pesos_5a_prom_anual', 'tes_pesos_1a_prom_anual'], { ventana: [2003, 2026], porQueVentana: 'la curva cero cupón de SUAMECA empieza el 2-ene-2003', nota: 'juicio: el contrato dice «tasas de los TES» sin plazo; se bajaron 1, 5 y 10 años en pesos (la de 10 es la principal) y quedan sin bajar los de UVR' }),
   ],
   'm1.enso': [
     s('ONI, media anual', ['ONI_MEDIA_ANUAL']), s('ONI, pico anual', ['ONI_PICO_ANUAL']), s('fase anual (+1/0/−1)', ['ENSO_FASE_ANUAL']),
@@ -64,7 +64,11 @@ export const VARIABLES = {
   'm1.certificacion': [noes('certificación D y exención W (0/1)', 'son decisiones con fecha (eventos), no una serie anual')],
   'm1.venezuela': [sin('exportaciones al socio que se cierra (Venezuela)', 'no hay serie bilateral en datos/', ['wits-comercio-bilateral-colombia'])],
   'm1.multilateral': [noes('financiamiento multilateral disponible B^max', 'en modo histórico está «ausente» (no 0); solo existe en escenarios')],
-  'm1.desembolsos': [sin('desembolsos del FMI, el Banco Mundial y el BID', 'sin serie en datos/', ['wb-finances-one-ibrd-prestamos', 'fmi-acuerdos-colombia'])],
+  'm1.desembolsos': [
+    s('desembolsos del Banco Mundial (BIRF)', ['ids_desembolsos_birf_usd'], { nota: 'US$ corrientes, deuda externa pública y con garantía pública; el contrato los pide en millones de USD' }),
+    s('desembolsos del BID', ['ids_desembolsos_bid_usd'], { nota: 'US$ corrientes, deuda externa pública y con garantía pública; el contrato los pide en millones de USD' }),
+    s('desembolsos del FMI', ['ids_desembolsos_fmi_compras_usd'], { nota: 'US$ corrientes (el contrato los pide en millones de USD); son las compras al FMI, lo que Colombia giró: una línea de crédito sin giro no aparece; los ceros son del IDS' }),
+  ],
   'm1.tec_cobertura': [sin('llegada y cobertura de celular, internet y banda ancha', 'el WDI las trae (IT.CEL.SETS.P2 y otras) pero no se bajaron a datos/', ['wdi-colombia-api'])],
   'm1.tec_adopcion': [sin('adopción de pagos digitales, internet satelital, gobierno digital e IA', 'sin serie histórica en datos/; la cartera 2027-2040 es de escenarios', ['worldbank-findex-colombia'])],
   'm1.drones': [noes('ataques con drones armados', 'en modo histórico vale 0; el flujo de ataques es de escenarios')],
@@ -78,7 +82,8 @@ export const VARIABLES = {
   'm1.produccion': [
     s('exportaciones de café (valor)', ['cafe_exportaciones_valor_fnc_musd']),
     s('exportaciones totales de bienes', ['exportaciones_mercancias_banco_mundial_musd', 'exportaciones_totales_comtrade_musd']),
-    sin('producción de petróleo (barriles) y de café (sacos)', 'no hay serie física en datos/', ['fnc-estadisticas-cafeteras']),
+    s('producción de café (sacos de 60 kg)', ['cafe_produccion_fnc_miles_sacos'], { nota: 'miles de sacos de café verde equivalente, año calendario; 2026 no se publica porque el acumulado de los meses es parcial' }),
+    sin('producción de petróleo (barriles)', 'no hay serie física en datos/; la fuente sería la ANH o el Ministerio de Minas y Energía y el catálogo no la trae como archivo bajable'),
   ],
   'm1.remesas': [
     s('remesas, % del PIB', ['REMESAS_PIB']),
@@ -105,13 +110,14 @@ export const VARIABLES = {
   'm2.pib': [
     s('crecimiento del PIB real (%)', ['pib_crec_dane_empalmado', 'pib_crec_banco_mundial']),
     s('PIB por habitante (US$ de 2015)', ['NY.GDP.PCAP.KD', 'PWT_pibpc_na']),
-    sin('nivel del PIB en billones de pesos de 2015', 'las tasas no se encadenan a niveles (nota de la serie); el nivel corriente es otra serie', ['dane-cn-retropolacion-base-2015']),
+    s('nivel del PIB en pesos de 2015', ['pib_volumen2015_dane_empalmado'], { nota: 'miles de millones de pesos de 2015 (el contrato pide billones: dividir por 1.000); serie encadenada de volumen, empalme de la retropolación (hasta 2004) y la vigente; empieza en 1975' }),
   ],
   'm2.tendencias': [noes('crecimiento de tendencia del PIB y de la fuerza laboral', 'se deriva del PIB (filtro) y de la población; no es dato')],
   'm2.valor_agregado': [
     s('valor agregado de agro (% del PIB)', ['NV.AGR.TOTL.ZS'], { ventana: [1970, 2026] }),
     s('valor agregado de manufactura (% del PIB)', ['NV.IND.MANF.ZS']),
-    sin('valor agregado de servicios y de minería e hidrocarburos', 'el DANE los publica por rama; no se bajaron a datos/', ['dane-cn-retropolacion-base-2015', 'ggdc-etd-2023']),
+    s('valor agregado de minería e hidrocarburos (rama B)', ['va_b_minas_volumen2015_dane_empalmado'], { nota: 'miles de millones de pesos de 2015 (el contrato pide billones constantes: dividir por 1.000); la rama B del DANE incluye petróleo, gas, carbón y minerales; empieza en 1975' }),
+    sin('valor agregado de servicios', 'qué ramas cuentan como servicios es un juicio de M2 y no se agruparon: las 12 ramas del DANE están en datos/ (va_*_volumen2015_dane_empalmado y va_*_corriente_dane_empalmado)', ['dane-cn-retropolacion-base-2015', 'ggdc-etd-2023']),
   ],
   'm2.ingreso_pc': [
     s('ingreso por habitante nacional', ['NY.GDP.PCAP.KD', 'PWT_pibpc_na']),
@@ -137,7 +143,10 @@ export const VARIABLES = {
   ],
   'm2.recaudo': [
     s('ingresos tributarios del GNC (% del PIB)', ['gnc_ingresos_tributarios_pib_compuesta']),
-    sin('recaudo por impuesto y por grupo', 'sin serie por impuesto en datos/', ['f02-dian-recaudo-anual-por-impuesto-1970-2026']),
+    s('recaudo total de la DIAN', ['recaudo_dian_total_dian'], { nota: 'millones de pesos corrientes; el contrato lo pide en % del PIB (dividir por el PIB corriente: pib_corriente_dane_base2015, que está en miles de millones); 2026 no se publica porque la cifra de la DIAN es de enero a octubre' }),
+    s('recaudo del impuesto de renta y complementarios', ['recaudo_dian_renta_y_complementarios'], { nota: 'millones de pesos corrientes; el contrato pide % del PIB' }),
+    s('recaudo del IVA interno', ['recaudo_dian_iva_interno'], { nota: 'millones de pesos corrientes; el IVA externo (sobre importaciones) es otra serie: recaudo_dian_iva_externo' }),
+    sin('impuestos por grupo y demás impuestos', 'qué impuestos forman cada grupo es un juicio de M2; las 29 columnas del libro de la DIAN están en datos/ como recaudo_dian_*', ['f02-dian-recaudo-anual-por-impuesto-1970-2026']),
   ],
   'm2.balance': [
     s('balance global del GNC (% del PIB)', ['gnc_balance_global_pib_compuesta']),
@@ -147,12 +156,16 @@ export const VARIABLES = {
   ],
   'm2.deuda': [
     s('deuda bruta del GNC (% del PIB)', ['gnc_deuda_bruta_pib_compuesta', 'gnc_deuda_pib_cepal']),
-    sin('deuda neta, composición, tasa efectiva y tasa de los TES', 'el saldo mensual desde 2001 está en el catálogo', ['f02-irc-deuda-gnc-historico-mensual']),
+    sin('deuda neta, composición y tasa efectiva', 'el saldo mensual desde 2001 está en el catálogo', ['f02-irc-deuda-gnc-historico-mensual']),
+    s('tasa interna de los TES', ['tes_pesos_10a_prom_anual', 'tes_pesos_5a_prom_anual', 'tes_pesos_1a_prom_anual'], { ventana: [2003, 2026], porQueVentana: 'la curva cero cupón de SUAMECA empieza el 2-ene-2003', nota: 'juicio: el contrato no dice el plazo; se tomó el de 10 años como principal' }),
   ],
   'm2.rigidez': [s('rigidez del gasto del GNC', ['rigidez_gasto_gnc_carf', 'rigidez_proxy_pte'], { nota: 'solo desde 2000 (aproximada por el PTE) y 2019 (CARF)' })],
   'm2.presupuesto': [sin('presupuesto aprobado del año siguiente y deflactor', 'sin serie en datos/', ['mhcp-pte-transparencia-economica'])],
   'm2.clausula': [noes('cláusula de escape y gasto de emergencia con fecha', 'son eventos (emergencias_economicas_declaradas en politica_gobernabilidad.json y el MFMP)')],
-  'm2.tipo_cambio': [sin('tipo de cambio real y nominal (TRM)', 'sin serie en datos/', ['f16-banrep-series-estadisticas-historicas'])],
+  'm2.tipo_cambio': [
+    s('tipo de cambio nominal (TRM)', ['trm_prom_anual', 'trm_fin_de_anio', 'PA.NUS.FCRF'], { nota: 'la TRM empieza el 27-nov-1991; para 1970-1990 solo está la tasa oficial del WDI (PA.NUS.FCRF), que es otra definición; promedio anual (principal) y último día del año' }),
+    s('tipo de cambio real', ['itcr_ipc_total_prom_anual', 'itcr_ipp_total_prom_anual'], { nota: 'juicio: el contrato dice «índice» sin fijarlo; se tomó el ITCR del Banco de la República con ponderaciones del comercio total, según IPC (principal) o IPP; base 2010 = 100; empieza en diciembre de 1986' }),
+  ],
   'm2.ingreso_nacional': [
     s('ajuste por términos de intercambio (% del PIB)', ['TOT_AJUSTE_PIB']),
     sin('ingreso nacional disponible', 'sin serie en datos/'),
@@ -160,7 +173,7 @@ export const VARIABLES = {
   'm2.participaciones': [
     s('participación del agro en el valor agregado', ['NV.AGR.TOTL.ZS']),
     s('participación de la manufactura en el valor agregado', ['NV.IND.MANF.ZS']),
-    sin('participación de servicios y de minería', 'sin serie en datos/', ['dane-cn-retropolacion-base-2015']),
+    sin('participación de servicios y de minería', 'la participación es un cociente: el valor agregado de cada rama y el total del DANE están en datos/ (va_*_corriente_dane_empalmado y va_total_corriente_dane_empalmado) y no se calculó aquí', ['dane-cn-retropolacion-base-2015']),
   ],
   'm2.estado': [noes('estado del año para las escalas de M8', 'es la historia del propio motor, no un dato')],
   'm2.empleo_ia': [noes('empleo expuesto a la IA', 'en modo histórico vale 0 (F^IA = 0); es de escenarios')],
