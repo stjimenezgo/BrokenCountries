@@ -30,6 +30,7 @@
 - **Morris: la fecha del primer default en 2026 la mandan los pesos de la deuda y del déficit (sección 6).** Son supuestos de Steven sin evidencia. Recorrer su rango adelanta el primer default 8,2 y 5,7 trimestres; c_0 lo mueve 4,5.
   - La compuerta de 2010 la mueve sobre todo c_0: 33 puntos de un extremo a otro de su rango.
   - c_v no mueve nada mientras la política no cambie, y g_A no mueve el PIB.
+  - **El default de 2014, con 1.000 semillas por punto (10-dic, tercera corrida):** lo mueven con claridad c_0 (5,1 puntos), g_M (4,1), c_b, c_r, μ_r y c_a. La compuerta de 2014 pasa en 296 de los 300 puntos; los 4 que no pasan tienen c_0 en −3,5, el borde alto de su rango.
 - **Morris contra los criterios de calibración (sección 6, segunda corrida): la regla 4.5 se cumple, pero el bloque no llega a los datos.**
   - c_0, c_r y g_M mueven los 14 criterios; el tope es 4 libres.
   - Dentro de los rangos de M9, ningún punto llega a los picos del VIX (268 a 303 pb; como mucho 61), a la pendiente frente al VIX (12,9; como mucho 7,0) ni a los niveles de 2000-2014.
@@ -234,7 +235,7 @@ Lo que no sale en la tabla no se distingue del ruido.
   - Pesará cuando una medida cambie impuestos o salario, y ahí habrá que cribarlo.
 - **El default de 2014 es raro y 100 semillas no alcanzan para cribarlo.**
   - Es un 2 % en promedio, y solo c_0 sale claro.
-  - Cribarlo bien pide unas 1.000 semillas por punto: unas 4 horas.
+  - Cribarlo bien pide unas 1.000 semillas por punto. Se hizo el 10-dic (tercera corrida, al final de esta sección): 36 minutos con 6 hilos, porque basta el ancla de 2014.
 - **El conteo de libres de la regla 4.5** sale de la segunda corrida, que viene a continuación.
 - **Método.** Restar el μ* del ficticio, como pedía M10.36, no quita nada con semillas comunes. M10.36 se corrigió el 9-dic: el ficticio queda como prueba de determinismo y el ruido se mide repitiendo pasos con otras semillas.
 
@@ -270,7 +271,7 @@ Lo que no sale en la tabla no se distingue del ruido.
 - c_0 mueve 13 criterios, c_r mueve 8 y g_M mueve 6. Entre los tres mueven los 14.
 - El tope es un libre por cada tres criterios: 14 / 3 da 4. Con 3 libres, **la regla se cumple**, y cada libre tiene sus tres criterios propios.
 - La regla cuenta como uno dos criterios de la misma serie en años vecinos. Si los tres niveles del EMBIG, que son tramos seguidos, contaran como uno, quedarían 12 criterios, y el tope sigue siendo 4.
-- **g_A** mueve un solo criterio, el PIB de 2014 (0,29 puntos por año, claro con un ruido de 0,09). En 2010 no se distingue del ruido. Con un solo criterio no se libera, y queda como decidió la sección 4.
+- **g_A** mueve un solo criterio, el PIB de 2014 (0,29 puntos por año, claro con un ruido de 0,09). En 2010 no se distingue del ruido. Con un solo criterio no se libera, y queda como decidió la sección 4. Con 1.000 semillas (tercera corrida) sigue igual: g_A mueve solo el PIB de 2014.
 
 **Lo que dice.**
 - **El bloque no llega a los datos dentro de los rangos de M9.** En ninguno de los 300 puntos llega:
@@ -281,6 +282,32 @@ Lo que no sale en la tabla no se distingue del ruido.
 - **Sí llegan el nivel de 1998-1999 y la pendiente frente a la tasa.** El observado cae dentro de lo que recorren los 300 puntos.
 - **Los pesos de Steven pesan tanto como los libres.** c_b, c_d, c_a, c_P y c_π son supuestos sin evidencia y mueven con claridad los ocho criterios del EMBIG. c_b mueve el nivel de 1998-1999 en 226 pb, casi lo mismo que c_0 y cuatro veces lo que mueve c_r. Lo que se calibre de c_0 y c_r depende de dónde queden esos pesos; esa incertidumbre se reporta y no se ajusta.
 - **En el zoom, g_M es el que mueve el PIB y el desempleo en las tres anclas.** La fuerza laboral mueve el desempleo, pero sale del dato (paso 1). En 2026 los pesos de la deuda y del déficit mueven el PIB tanto como g_M, porque es la prueba de estrés y el default llega antes.
+
+**Tercera corrida: el default de 2014 con 1.000 semillas por punto (10-dic).** Es el mismo diseño y son los mismos 300 puntos de la primera corrida (13 parámetros y el ficticio, 20 trayectorias, 4 niveles, Δ = 2/3, el mercado de la historia y z_anc despejado en cada punto). Cambian dos cosas:
+- solo se corre el ancla de 2014, con las semillas 1000 a 1999;
+- el ruido se mide con los mismos 10 pasos de la regla, con las semillas 5000 a 5999. El guion se niega a correr si los dos bloques de semillas se cruzan.
+
+| Salida (ancla 2014) | ε̂ | Claros (μ*, con el signo de μ) | Dudosos |
+|---|---|---|---|
+| Default (puntos) | 0,59 | c_0 +5,1 · g_M −4,1 · c_b +3,1 · c_r +2,8 · μ_r +2,5 · c_a +1,8 | g_A 1,2 · c_d 1,1 · fuerza laboral 1,1 · tope del spread 0,9 · c_P 0,8 |
+| PIB constante (puntos por año) | 0,041 | g_M +1,03 · g_A +0,40 · c_0 −0,28 · μ_r −0,26 | c_r 0,074 · c_d 0,042 |
+| Cambio del desempleo (puntos) | 0,092 | g_M −3,00 · fuerza laboral +2,78 · c_0 +0,68 · μ_r +0,65 · c_r +0,23 | g_A 0,16 · c_d 0,11 |
+
+**Lo que dice.**
+- **Con 1.000 semillas, el ruido del default de 2014 baja de 1,5 a 0,59 puntos.** La razón (2,6) es cercana a √10 ≈ 3,2, dentro del error de una quinta parte que tiene ε̂ con 10 pasos.
+- **Seis parámetros mueven el default de 2014 con claridad, no solo c_0.**
+  - Los que con 100 semillas eran dudosos (g_M, c_b, c_r, μ_r y c_a) pasan a claros con un μ* parecido. Eran reales y el ruido los tapaba.
+  - g_A y c_P bajan de 2,0 y 1,7 a 1,2 y 0,8: buena parte de su μ* con 100 semillas era ruido.
+  - El orden se parece al de 2010 (c_0, g_M, c_b), con efectos de cuatro a seis veces menores. c_r pesa más en 2014 y c_d, menos.
+- **La compuerta de 2014 pasa casi en todo el rango.**
+  - En los 300 puntos, el default de 2014 va de 0 a 29,9 %, con media 2,5 %.
+  - Pasa (límite superior de Wald por debajo de 20 %) en 296 puntos.
+  - Los 4 que no pasan tienen c_0 = −3,5, el borde alto de su rango. Con c_0 = −3,5 la media es 7,9 %; con −4, 1,8 %; con −4,5 y −5, 0,2 % y 0.
+  - El juego base usa el c_0 de Steven (−4,3), entre −4,5 y −4, donde ningún punto falla. Que 2014 pase depende de que c_0 no llegue al borde alto, no de los demás parámetros.
+- **No cambia el conteo de la regla 4.5.**
+  - Con los veredictos de 1.000 semillas en el PIB y el desempleo de 2014, c_0 mueve los 14 criterios, c_r mueve 9 (se suma el desempleo de 2014) y g_M mueve 6.
+  - El tope sigue en 4 y se cumple con 3 libres.
+  - g_A mueve solo el PIB de 2014 y no se libera.
 
 ## 7. Lo que esto cambia y lo que no
 
@@ -303,7 +330,7 @@ Lo que no sale en la tabla no se distingue del ruido.
 3. ~~Cribado de Morris de los parámetros del juego~~: hecho el 9-dic sobre las salidas de la compuerta y contra los 14 criterios de calibración (sección 6; la regla 4.5 se cumple con 3 libres). Falta:
    - repetirlo cuando llegue el enganche 2, con c_V dentro, porque el término del VIX es lo que les falta a los picos;
    - el de la diferencia pareada, cuando exista la primera medida;
-   - el default de 2014 con unas 1.000 semillas por punto.
+   - ~~el default de 2014 con unas 1.000 semillas por punto~~ (hecho el 10-dic: tercera corrida de la sección 6).
 4. **La prima de la deuda en pesos por ancla.** Necesita la inflación esperada de M2.
 5. **Repetir con datos que hoy están en el neutro:**
    - la composición de la deuda por año;
@@ -324,6 +351,7 @@ Lo que no sale en la tabla no se distingue del ruido.
 - **`--morris`: 1.455 s** con 6 hilos (`--hilos`). 300 puntos de 100 semillas en las tres anclas, con z_anc despejado en cada uno.
 - **`--ruido`: 116 s** con 6 hilos. Lee `morris` del JSON y repite 10 pasos con las semillas 5000 a 5099.
 - **`--morris-calibracion`: 2.053 s** con 6 hilos. Bloque forzado (201 s) y zoom (300 puntos de 100 semillas), cada uno con su ruido de 10 pasos; escribe `morris_calibracion` en el JSON.
+- **`--morris-2014`: 2.136 s** con 6 hilos (2.001 s los puntos y 135 s el ruido). Los 300 puntos de `--morris`, solo en el ancla de 2014, con 1.000 semillas (1000 a 1999) y su ruido de 10 pasos (semillas 5000 a 5999); escribe `morris_2014` en el JSON.
 - **Determinismo.** Las semillas son fijas, y dos corridas completas dieron las mismas cifras.
 - **Pruebas.** `node tools/pruebas.js juego` cubre:
   - calendario e interpolación;
@@ -337,6 +365,6 @@ Lo que no sale en la tabla no se distingue del ruido.
   - el mercado de la historia y la clave de su caché;
   - las trayectorias de Morris, sus efectos y su ruido;
   - los criterios del bloque (niveles por tramo, pendientes de una sola regresión y saltos en los picos del VIX) y el conteo de la regla 4.5;
-  - la coherencia del JSON escrito, también del juego base, de Morris y del cribado contra los criterios (incluido que el zoom de 2010 repite las corridas de la primera parte).
+  - la coherencia del JSON escrito, también del juego base, de Morris, del cribado contra los criterios (incluido que el zoom de 2010 repite las corridas de la primera parte) y del Morris de 2014 (efectos, ruido, veredictos e inertes recalculados de los valores escritos, y que los dos bloques de semillas no se crucen).
 
   Cada caso tiene un mutante que lo rompe.

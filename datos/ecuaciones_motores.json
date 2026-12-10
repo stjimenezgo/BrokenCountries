@@ -58521,8 +58521,8 @@
   {
    "estudio": "Acemoglu, Robinson y Santos (2013)",
    "roles": "En los motores, solo patrón de calibración 25 (M8; M4 usa los votos coaccionables como exposición). El catálogo le da cuatro usos y FUENTES-MOTOR le da roles de parámetro y validación en M0, M4 y M8.",
-   "resolucion": "Solo patrón de calibración 25. El 10-dic se corrigieron el catálogo (sus usos quedan en «calibración») y FUENTES-MOTOR; falta el diagrama.",
-   "estado": "corregido en el registro; pendiente en el diagrama"
+   "resolucion": "Solo patrón de calibración 25. El 10-dic se corrigieron el catálogo (sus usos quedan en «calibración»), FUENTES-MOTOR y el diagrama de la página (en las columnas de M0, M4, M5 y M8 figura como patrón de calibración 25).",
+   "estado": "corregido"
   },
   {
    "estudio": "Olken (2007), `olken-2007-monitoring-corruption`",
@@ -58545,8 +58545,8 @@
   {
    "estudio": "Ch, Shapiro, Steele y Vargas (2018) y los estudios de los patrones 11, 18 y 24",
    "roles": "Patrones (26 reservado; 11 y 24 reservados; 18 de calibración), pero el diagrama los muestra en la columna de M0 con uso «parámetro» o «calibración».",
-   "resolucion": "Corregir el diagrama: M0 los guarda, no los usa.",
-   "estado": "pendiente en el diagrama"
+   "resolucion": "Corregido el 10-dic en el diagrama de la página y en la tabla de M0 de FUENTES-MOTOR: M0 los guarda, no los usa, y cada uno figura con su patrón (26, 23, 24 y 11 reservados; 18 como prueba de signo de β_c y β_p; Olken, reservado de M3).",
+   "estado": "corregido"
   },
   {
    "estudio": "FOGAFIN y Universidad Externado (2009), `fogafin-2009-crisis-financiera-noventa`",
@@ -59325,10 +59325,11 @@
   "aristas": 106,
   "aristas_del_5dic": 92,
   "aristas_nuevas_de_m11": 14,
-  "libres_declarados_en_la_cadena_anual": 18,
+  "libres_declarados_en_la_cadena_anual": 16,
   "libres_del_juego_aparte_del_zoom": 5,
-  "libres_declarados_total": 23,
-  "libres_que_admite_la_regla_4_5": 16,
+  "libres_declarados_total": 21,
+  "libres_que_admite_la_regla_4_5": 15,
+  "libres_nota_recuento": "10-dic: el recuento de M4 al sellar pasó β_c y β_p a rango de sensibilidad; la cadena anual bajó de 18 a 16 libres declarados, el total de 23 a 21 y lo que admite la regla de unos 16 a unos 15 (M4 admitía 4 si el patrón 18 llegaba a seis criterios; admite 3)",
   "libres_nominales_de_la_arquitectura": 22,
   "libres_nominales_nota": "21 del 5-dic (suma de topes de M2 8, M3 3, M4 5, M5 2, M6 2 y M8 1) más el libre de M11 (θ_H); por tope de M11 (2) serían 23",
   "patrones_de_calibracion_en_uso": [
