@@ -1,8 +1,8 @@
 {
  "version": 1,
- "fecha": "2026-12-09",
+ "fecha": "2026-12-10",
  "algoritmo": "SHA-256 de la forma canónica (claves ordenadas, sin espacios, UTF-8 sin BOM) de la proyección sellable de datos/patrones.json: motores/m0/sello.js",
- "huella": "0cf0d51513fee51e2b51eb4bdd816de45e62a65b68f621097a3f312be39e2af8",
+ "huella": "4940b487db5704a3a4538a3f0eeac8340973f4cc15ff92da5a3cb7694ac9b904",
  "patrones_sellados": [
   1,
   2,
@@ -18,18 +18,31 @@
   13,
   14,
   15,
+  16,
+  17,
+  18,
   19,
   20,
+  22,
   23,
   24,
   25,
   26,
   27,
+  28,
   29,
   30,
-  33
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39
  ],
- "n_criterios_sellados": 68,
+ "n_criterios_sellados": 126,
  "fuera_del_sello": {
   "patrones": [
    {
@@ -37,68 +50,11 @@
     "motivo": "el patrón es «ya_no_calibra»"
    },
    {
-    "n": 16,
-    "motivo": "ninguno de sus criterios está verificado"
-   },
-   {
-    "n": 17,
-    "motivo": "ninguno de sus criterios está verificado"
-   },
-   {
-    "n": 18,
-    "motivo": "ninguno de sus criterios está verificado"
-   },
-   {
     "n": 21,
     "motivo": "el patrón es «no_cuenta»"
-   },
-   {
-    "n": 22,
-    "motivo": "ninguno de sus criterios está verificado"
-   },
-   {
-    "n": 28,
-    "motivo": "ninguno de sus criterios está verificado"
-   },
-   {
-    "n": 31,
-    "motivo": "ninguno de sus criterios está verificado"
-   },
-   {
-    "n": 32,
-    "motivo": "ninguno de sus criterios está verificado"
-   },
-   {
-    "n": 34,
-    "motivo": "ninguno de sus criterios está verificado"
-   },
-   {
-    "n": 35,
-    "motivo": "ninguno de sus criterios está verificado"
-   },
-   {
-    "n": 36,
-    "motivo": "ninguno de sus criterios está verificado"
-   },
-   {
-    "n": 37,
-    "motivo": "ninguno de sus criterios está verificado"
-   },
-   {
-    "n": 38,
-    "motivo": "ninguno de sus criterios está verificado"
-   },
-   {
-    "n": 39,
-    "motivo": "ninguno de sus criterios está verificado"
    }
   ],
   "criterios": [
-   {
-    "id": "3.c",
-    "patron": 3,
-    "motivo": "por verificar"
-   },
    {
     "id": "4.c",
     "patron": 4,
@@ -108,41 +64,6 @@
     "id": "4.d",
     "patron": 4,
     "motivo": "uso «contexto»: no prueba nada"
-   },
-   {
-    "id": "6.d",
-    "patron": 6,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "6.e",
-    "patron": 6,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "6.f",
-    "patron": 6,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "8.b",
-    "patron": 8,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "8.c",
-    "patron": 8,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "8.d",
-    "patron": 8,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "8.e",
-    "patron": 8,
-    "motivo": "por verificar"
    },
    {
     "id": "12.a",
@@ -177,62 +98,7 @@
    {
     "id": "16.b",
     "patron": 16,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "16.c",
-    "patron": 16,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "16.d",
-    "patron": 16,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "16.e",
-    "patron": 16,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "17.a",
-    "patron": 17,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "17.b",
-    "patron": 17,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "17.c",
-    "patron": 17,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "17.d",
-    "patron": 17,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "18.a",
-    "patron": 18,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "18.b",
-    "patron": 18,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "19.a",
-    "patron": 19,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "19.f",
-    "patron": 19,
-    "motivo": "por verificar"
+    "motivo": "uso «contexto»: no prueba nada"
    },
    {
     "id": "21.a",
@@ -240,128 +106,8 @@
     "motivo": "el patrón es «no_cuenta», no de calibración ni reservado"
    },
    {
-    "id": "22.a",
-    "patron": 22,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "22.b",
-    "patron": 22,
-    "motivo": "por verificar"
-   },
-   {
     "id": "27.c",
     "patron": 27,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "28.a",
-    "patron": 28,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "29.a",
-    "patron": 29,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "29.b",
-    "patron": 29,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "31.a",
-    "patron": 31,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "31.b",
-    "patron": 31,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "31.c",
-    "patron": 31,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "31.d",
-    "patron": 31,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "31.e",
-    "patron": 31,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "31.f",
-    "patron": 31,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "31.g",
-    "patron": 31,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "32.a",
-    "patron": 32,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "32.b",
-    "patron": 32,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "32.c",
-    "patron": 32,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "32.d",
-    "patron": 32,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "32.e",
-    "patron": 32,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "32.f",
-    "patron": 32,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "32.g",
-    "patron": 32,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "32.h",
-    "patron": 32,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "32.i",
-    "patron": 32,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "32.j",
-    "patron": 32,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "32.k",
-    "patron": 32,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "32.l",
-    "patron": 32,
     "motivo": "por verificar"
    },
    {
@@ -373,81 +119,6 @@
     "id": "33.c",
     "patron": 33,
     "motivo": "uso «contexto»: no prueba nada"
-   },
-   {
-    "id": "33.d",
-    "patron": 33,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "34.a",
-    "patron": 34,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "34.b",
-    "patron": 34,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "35.a",
-    "patron": 35,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "35.b",
-    "patron": 35,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "36.a",
-    "patron": 36,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "36.b",
-    "patron": 36,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "36.c",
-    "patron": 36,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "36.d",
-    "patron": 36,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "36.e",
-    "patron": 36,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "37.a",
-    "patron": 37,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "38.a",
-    "patron": 38,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "38.b",
-    "patron": 38,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "39.a",
-    "patron": 39,
-    "motivo": "por verificar"
-   },
-   {
-    "id": "39.b",
-    "patron": 39,
-    "motivo": "por verificar"
    }
   ]
  },
@@ -457,5 +128,16 @@
   "nota": "D9: la guarda Edwin o Steven, alguien que no construye el modelo. Falta decidir cuál de los dos."
  },
  "reglas": "Entran solo los criterios en estado «verificado» de los patrones de calibración y reservados. Para que un criterio «por verificar» entre al sello hay que cotejarlo con la fuente primaria, cambiar su estado en datos/patrones.json y sellar de nuevo: la huella cambia y quien la guarda recibe la nueva.",
- "historial": []
+ "historial": [
+  {
+   "fecha": "2026-12-09",
+   "huella": "0cf0d51513fee51e2b51eb4bdd816de45e62a65b68f621097a3f312be39e2af8",
+   "n_criterios_sellados": 68
+  },
+  {
+   "fecha": "2026-12-09",
+   "huella": "1b426ac53acc233c0b52de6ef07440a91b2d46bb17507e9513c6da261e4e3aea",
+   "n_criterios_sellados": 126
+  }
+ ]
 }

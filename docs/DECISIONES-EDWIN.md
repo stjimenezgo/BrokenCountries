@@ -105,3 +105,11 @@ Vienen de la sección 9B de `docs/ECUACIONES-MOTORES.md`, cada una con su ejempl
 | 19 | ¿El arrastre entra al semáforo de alianzas que se publica o solo a un mapa aparte «con y sin arrastre»? | Aparte | El arrastre de M8 va en un mapa aparte «con y sin arrastre», marcado; el semáforo publicado no lo incluye. |
 | 20 | ¿Adónde van los votos de quien se opone a una agenda? | Al predominante que no gobierna | Los adherentes de la contraagenda mueven el voto del partido o coalición con más curules que no está en el gobierno (M5.17, eficiencia e_opo). |
 | 21 | ¿Debe la tolerancia a saltarse la ley mover el cumplimiento también cuando los tipos de persona están apagados, que es la configuración base? | Sí | La tolerancia de M7 mueve el cumplimiento también con los tipos apagados (M6.28, β_J de cero al techo por definición). |
+
+## Decisiones de E0 (10-dic)
+
+| # | Pregunta | Respuesta | Cómo se aplica |
+|---|---|---|---|
+| E0-1 | El cuadro 3 de Sánchez y Chacón (2005) no publica errores estándar. ¿Basta con que el modelo dé el mismo signo que el estudio, con significancia al 1 %, para el patrón 17? | Sí | Tolerancia del patrón 17: el mismo signo y significancia al 1 % en los cuatro rezagos, con la misma regresión sobre la presencia simulada. Cambió el sello. |
+| E0-2 | ¿Se deja el patrón 34 (crisis de 1982-1986) en ×0,5 a ×2 de 5,0 % del PIB, la regla del 33? | Sí, así | El costo bruto del modelo debe caer entre 2,5 % y 10 % del PIB. |
+| E0-3 | ¿Se suben los commits de E0 del 9 y 10-dic con un PR nuevo? | Sube, une y publica | PR #3 de `contrafactuales-pnd` a main, unido; GitHub Pages publica desde main. |

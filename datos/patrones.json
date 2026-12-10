@@ -207,12 +207,12 @@
      "valor": -0.15,
      "unidad": "% anual",
      "periodo": "1970-2019",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «PWT 10, por recalcular con la 11.0».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. PWT 11.0, rtfpna de Colombia: 1,0638 (1970) y 0,9903 (2019), una tasa logarítmica entre extremos de −0,146 % anual. Es la misma convención de 3.a y 3.b. Con la PWT 10.01 daría −0,168.",
      "uso": "calibracion"
     }
    ],
-   "estado": "parcial"
+   "estado": "verificado"
   },
   {
    "n": 4,
@@ -397,8 +397,8 @@
      "valor": null,
      "unidad": "año",
      "periodo": "1999",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «Por verificar: pérdida en 1999, recuperación en 2011 y las reprogramaciones de los ochenta».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Ministerio de Hacienda, Portal del Inversionista, histórico de calificaciones de largo plazo en moneda extranjera: Moody's baja a Ba2 el 11-ago-1999 y S&P a BB+ el 21-sep-1999. Fitch baja a BB+ el 17-mar-2000, dentro de la tolerancia de ±1 año.",
      "uso": "reservado",
      "nota": "M9 usa los regímenes de 1998-2014 para calibrar el spread: este criterio no puede validar."
     },
@@ -408,23 +408,23 @@
      "valor": null,
      "unidad": "año",
      "periodo": "2011",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «por verificar».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Ministerio de Hacienda, Portal del Inversionista: S&P sube a BBB- el 16-mar-2011, Moody's a Baa3 el 31-may-2011 y Fitch a BBB- el 22-jun-2011.",
      "uso": "reservado",
      "nota": "M9 lo usa para calibrar el spread: no puede validar."
     },
     {
      "id": "6.f",
-     "que": "Reprogramaciones de la deuda de los ochenta",
+     "que": "Sin reprogramación formal de la deuda externa en los ochenta: cuatro refinanciaciones con dinero nuevo (Jumbo 1985, Concorde 1988, Challenger 1989, Hércules 1990-1991)",
      "valor": null,
      "unidad": "evento",
-     "periodo": "1980-1989",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «por verificar».",
+     "periodo": "1985-1991",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Caselli, Faralli, Manasse y Panizza 2021 (FMI WP/21/233), Cuadro 1 y p. 12; Junguito y Rincón 2004, p. 86; Reinhart y Rogoff (sin incumplimiento de Colombia en 1945-2014). Colombia evitó la reprogramación formal de su deuda externa en los ochenta. Hubo cuatro refinanciaciones con dinero nuevo de la banca comercial: Jumbo (1985), Concorde (1988), Challenger (1989) y Hércules (1990-1991). S&P (Beers y otros 2020) sí cuenta parte de esos años como incumplimiento, así que la clasificación es discutible.",
      "uso": "reservado"
     }
    ],
-   "estado": "parcial"
+   "estado": "verificado"
   },
   {
    "n": 7,
@@ -508,12 +508,12 @@
     },
     {
      "id": "8.b",
-     "que": "Inflexibilidad de los ingresos corrientes",
+     "que": "Transferencias territoriales obligatorias (situado fiscal y participación de los municipios)",
      "valor": 45,
-     "unidad": "% de los ingresos corrientes",
-     "periodo": "fines de los noventa",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1 y especificación de M2: «por verificar».",
+     "unidad": "% de los ingresos corrientes de la Nación",
+     "periodo": "1999-2001",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Ley 60 de 1993, arts. 10 y 24: el situado fiscal y la participación de los municipios suman como mínimo 44,5 % de los ingresos corrientes de la Nación en 1999, 45,5 % en 2000 y 46,5 % en 2001. El 45 % mide las transferencias territoriales obligatorias, no la rigidez total: la del gasto primario era cerca de 80 % en 2000 (Herrera y Olaberría 2020). M2 debe compararlo con sus transferencias, no con la rigidez.",
      "uso": "calibracion"
     },
     {
@@ -522,8 +522,8 @@
      "valor": 86.4,
      "unidad": "% del gasto primario",
      "periodo": "2024",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «por verificar».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Ministerio de Hacienda, Marco Fiscal de Mediano Plazo 2025, p. 19: «en 2024 el 86,4% del gasto primario del GNC corresponde a compromisos inflexibles» (89,1 % con intereses). La copia es un espejo de Valora Analitik, porque la descarga del ministerio quedó bloqueada.",
      "uso": "validacion"
     },
     {
@@ -532,8 +532,8 @@
      "valor": null,
      "unidad": "% del recaudo potencial",
      "periodo": "2005-2012",
-     "estado": "por_verificar",
-     "base": "Cruz (2011) hasta 2010; 2011 y 2012 leídos del gráfico 1 del documento técnico de la CARF, sin tabla.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. DIAN, Ávila y Cruz 2015 (Documento Web 057), Cuadro 13, p. 25: evasión del IVA de 30,2 % en 2005 y 23,0 % en 2012. Para 2009 y 2010 la DIAN da 26,1 y 24,9, y el catálogo (h1-carf, CARF) 26,6 y 25,3.",
      "uso": "calibracion"
     },
     {
@@ -542,12 +542,12 @@
      "valor": null,
      "unidad": "%",
      "periodo": "2007-2012",
-     "estado": "por_verificar",
-     "base": "Ávila y Cruz (2015) citado por la CARF; sin cotejar con el original.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. DIAN, Ávila y Cruz 2015, Cuadro 24, p. 40: evasión de la renta de personas jurídicas de 39,5 % en 2007 y 34,4 % en 2012 (2012 provisional), estimada sobre la renta líquida.",
      "uso": "calibracion"
     }
    ],
-   "estado": "parcial"
+   "estado": "verificado"
   },
   {
    "n": 9,
@@ -952,22 +952,22 @@
     },
     {
      "id": "16.b",
-     "que": "FARC presentes en 10 % de los municipios",
+     "que": "FARC con actividad armada (acciones y ataques) en 10 % de los municipios",
      "valor": 10,
      "unidad": "% de municipios",
      "periodo": "1988-1990",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «(por verificar)». Con D6 queda fuera de la ventana.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Sánchez y Chacón 2005 (CEDE DT 70 / LSE CSRC WP 70), p. 30: «actividad armada en el 10 % de los municipios durante el período 1998/1990» (errata; la versión inglesa dice 1988-1990). Mide actividad armada (acciones y ataques), no presencia.",
      "uso": "contexto"
     },
     {
      "id": "16.c",
-     "que": "FARC presentes en 29 % de los municipios",
+     "que": "FARC con actividad armada (acciones y ataques) en 29 % de los municipios",
      "valor": 29,
      "unidad": "% de municipios",
      "periodo": "1998-2000",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «(por verificar)».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Sánchez y Chacón 2005 (CEDE DT 70 / LSE CSRC WP 70), p. 30: 29 % de los municipios con actividad armada de las FARC en 1998-2000, calculado sobre bases no públicas (Fundación Social, DNP, Presidencia). Con el CNMH no se reproduce: 22,5-23,8 % si se cuentan solo acciones de guerra, 33,9 % con tres tablas de hechos y 46,1 % con las nueve. El recálculo del patrón debe declarar qué definición usa.",
      "uso": "calibracion"
     },
     {
@@ -976,8 +976,8 @@
      "valor": null,
      "unidad": "dirección",
      "periodo": "1997-2002",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «(por verificar)».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. CNMH, SIEVCAC por la API de datos.gov.co (nueve tablas de hechos): municipios con al menos un hecho atribuido a paramilitares, de 481 en 1997 a 740 en 2002. Solo vale la dirección: el CNMH cuenta cualquier hecho y su cobertura crece con el tiempo.",
      "uso": "calibracion"
     },
     {
@@ -986,12 +986,12 @@
      "valor": null,
      "unidad": "dirección",
      "periodo": "2003-2006",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «(por verificar)».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. ONU, A/HRC/4/48, párr. 29 (cita a la OACP): 31.671 paramilitares desmovilizados colectivamente entre 2003 y 2006; CNMH 2015, Tabla 3. Municipios con hechos de «grupo paramilitar»: 745 en 2003 y 274 en 2006 (426 sumando «grupo posdesmovilización», rótulo que el CNMH usa desde 2006). El número de actos colectivos (37 a 39) no se fija: solo hay fuente secundaria.",
      "uso": "validacion"
     }
    ],
-   "estado": "por_verificar"
+   "estado": "parcial"
   },
   {
    "n": 17,
@@ -1006,9 +1006,9 @@
    ],
    "serie": "Probit espacial sobre la presencia simulada, cuadro 3",
    "periodo": "reservado 1993-2002 (D6: el estudio cubre 1974-2002)",
-   "tolerancia": "Dentro del intervalo publicado",
+   "tolerancia": "El mismo signo y significancia al 1 % con la misma regresión (probit espacial) sobre la presencia simulada, para cada uno de los cuatro rezagos",
    "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
-   "rechazo": "El rezago espacial o el temporal simulado queda fuera del intervalo publicado.",
+   "rechazo": "Algún rezago simulado (espacial o temporal, FARC o ELN) sale con el signo contrario o no es significativo al 1 %.",
    "criterios": [
     {
      "id": "17.a",
@@ -1016,8 +1016,8 @@
      "valor": 0.39,
      "unidad": "coeficiente",
      "periodo": "1985-2002",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «(por verificar)».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Sánchez y Chacón 2005 (CEDE DT 70 / LSE CSRC WP 70), Cuadro 3, p. 26 impresa, fila «rezago espacial», columna FARC: 0,3893. El cuadro solo publica estrellas de significancia, no errores estándar ni intervalos. La versión española dice probit espacial y la inglesa tobit espacial.",
      "uso": "reservado"
     },
     {
@@ -1026,18 +1026,18 @@
      "valor": 0.19,
      "unidad": "coeficiente",
      "periodo": "1985-2002",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «(por verificar)».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Sánchez y Chacón 2005 (CEDE DT 70 / LSE CSRC WP 70), Cuadro 3, p. 26 impresa, fila «rezago temporal 1», columna FARC: 0,1850. El cuadro solo publica estrellas de significancia, no errores estándar ni intervalos. La versión española dice probit espacial y la inglesa tobit espacial.",
      "uso": "reservado"
     },
     {
      "id": "17.c",
-     "que": "Rezago espacial de la actividad del ELN",
+     "que": "Rezago espacial en la ecuación del ELN (el cuadro lo rotula «rezago espacial FARC»)",
      "valor": 0.31,
      "unidad": "coeficiente",
      "periodo": "1985-2002",
-     "estado": "por_verificar",
-     "base": "Especificación de M4; cuadro 3 sin cotejar con el original.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Sánchez y Chacón 2005 (CEDE DT 70 / LSE CSRC WP 70), Cuadro 3, p. 26 impresa, columna ELN: 0,3102. En las dos versiones del estudio la fila se llama «rezago espacial FARC» en las tres columnas, y en el Cuadro 4 los autores usan rezagos cruzados (FARC y ELN). Puede ser el contagio desde las FARC y no el del propio ELN: la regresión sobre datos simulados debe probar las dos lecturas. El cuadro no publica errores estándar.",
      "uso": "reservado"
     },
     {
@@ -1046,12 +1046,13 @@
      "valor": 0.13,
      "unidad": "coeficiente",
      "periodo": "1985-2002",
-     "estado": "por_verificar",
-     "base": "Especificación de M4; cuadro 3 sin cotejar con el original.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Sánchez y Chacón 2005 (CEDE DT 70 / LSE CSRC WP 70), Cuadro 3, p. 26 impresa, fila «rezago temporal 1», columna ELN: 0,1331. El cuadro solo publica estrellas de significancia, no errores estándar ni intervalos. La versión española dice probit espacial y la inglesa tobit espacial.",
      "uso": "reservado"
     }
    ],
-   "estado": "por_verificar"
+   "estado": "verificado",
+   "nota": "10-dic: decisión de Edwin. El cuadro 3 publica estrellas de significancia y no errores estándar, así que «dentro del intervalo publicado» no se podía aplicar; se descartó la alternativa de ±50 % del coeficiente."
   },
   {
    "n": 18,
@@ -1064,8 +1065,8 @@
    "ids_fuente": [
     "f13-dube-vargas-2013-commodities-conflicto"
    ],
-   "serie": "Tabla IV: A (petróleo) y B (café, con variable instrumental), misma regresión sobre datos simulados",
-   "periodo": "calibra 1993-2012 (café comparado con la Tabla II, 1994-2005)",
+   "serie": "Tabla 2 de la versión publicada (café instrumentado y petróleo, mínimos cuadrados en dos etapas), misma regresión sobre datos simulados",
+   "periodo": "calibra 1993-2012 (café y petróleo comparados con la Tabla 2 reestimada en 1994-2005; el artículo usa 1988-2005)",
    "tolerancia": "Signo y orden de magnitud con la misma regresión sobre datos simulados",
    "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
    "rechazo": "La regresión sobre datos simulados da otro signo o otro orden de magnitud.",
@@ -1077,22 +1078,22 @@
      "valor": null,
      "unidad": "signo +",
      "periodo": "1994-2005",
-     "estado": "por_verificar",
-     "base": "Especificación de M4: cifras del borrador de 2008, «marcado hasta cotejar la versión de revista».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Dube y Vargas 2013, Review of Economic Studies 80(4), versión publicada: Tabla 2 (p. 1403), interacción café × log del precio negativa en las cuatro columnas (ataques guerrilleros −0,611, e.e. 0,249). Es decir, la violencia sube al caer el precio. La muestra del artículo es 1988-2005; el periodo 1994-2005 es la reestimación sobre datos simulados (D6). La «Tabla IV» y la «Tabla II» son la numeración del borrador de 2008.",
      "uso": "calibracion"
     },
     {
      "id": "18.b",
-     "que": "El alza del precio del petróleo sube la violencia en los municipios petroleros",
+     "que": "El alza del precio del petróleo sube los ataques paramilitares en los municipios petroleros",
      "valor": null,
      "unidad": "signo +",
      "periodo": "1994-2005",
-     "estado": "por_verificar",
-     "base": "Especificación de M4: cifras del borrador de 2008, «marcado hasta cotejar la versión de revista».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Dube y Vargas 2013, Tabla 2 (p. 1403): la interacción petróleo × log del precio es positiva en las cuatro columnas, pero solo es significativa en los ataques paramilitares (0,726, e.e. 0,156, al 1 %). Guerrilla 0,700 (1,356), choques 0,304 y víctimas 1,526: no significativos.",
      "uso": "calibracion"
     }
    ],
-   "estado": "por_verificar"
+   "estado": "verificado"
   },
   {
    "n": 19,
@@ -1115,11 +1116,11 @@
     {
      "id": "19.a",
      "que": "Pico de la coca",
-     "valor": 160,
+     "valor": 163.3,
      "unidad": "miles de ha",
-     "periodo": "hacia 2000",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «~160 mil ha, por confirmar».",
+     "periodo": "2000",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. UNODC-SIMCI, Colombia Coca Survey for December 2002 (sept. de 2003), Tabla 6 y texto de la sección 2.1: 163.289 ha en 2000 (el pico) y 160.119 en 1999.",
      "uso": "calibracion"
     },
     {
@@ -1166,15 +1167,15 @@
     {
      "id": "19.f",
      "que": "Coca en 2024",
-     "valor": null,
+     "valor": 261.4,
      "unidad": "miles de ha",
      "periodo": "2024",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «2024 por confirmar».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. UNODC-SIMCI, Monitoreo de territorios con presencia de cultivos de coca 2024 (junio de 2026): 261.386 ha a 31 de diciembre de 2024 (Figura 4, cap. 2; el resumen redondea a 261.000), +3,5 % frente a 2023 (252.572).",
      "uso": "validacion"
     }
    ],
-   "estado": "parcial"
+   "estado": "verificado"
   },
   {
    "n": 20,
@@ -1265,25 +1266,26 @@
     {
      "id": "22.a",
      "que": "Más asesinatos de líderes donde salieron las FARC",
-     "valor": 0.11,
+     "valor": 0.14,
      "unidad": "por 100.000 por desviación de exposición",
      "periodo": "2011-2017",
-     "estado": "por_verificar",
-     "base": "Especificación de M4: «versión de trabajo, por cotejar con la publicada».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Prem, Rivera, Romero y Vargas 2022, Quarterly Journal of Political Science 17(3): 317-354 (no el JEEA), versión publicada: Tabla 1, columna 1 = 0,418, de modo que 0,418 × 0,325 da 0,14 por 100.000 habitantes (0,15 con controles). El 0,11 era del documento de trabajo HiCN 289.",
      "uso": "reservado"
     },
     {
      "id": "22.b",
-     "que": "Menos asesinatos de líderes donde hay capacidad estatal",
+     "que": "Menos asesinatos de líderes donde hay capacidad judicial y electoral (con la presencia militar sale lo contrario)",
      "valor": null,
      "unidad": "signo -",
      "periodo": "2011-2017",
-     "estado": "por_verificar",
-     "base": "Especificación de M4: «versión de trabajo, por cotejar con la publicada».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Prem et al. 2022 (QJPS), Tabla 3, p. 342: la interacción de cuatro vías es positiva con la ineficiencia judicial (5,169, e.e. 2,309) y con el riesgo electoral (1,523, e.e. 0,619), así que más capacidad judicial y electoral atenúa el efecto. Con la presencia militar sale lo contrario (log de la distancia a la base: −0,276, e.e. 0,141).",
      "uso": "reservado"
     }
    ],
-   "estado": "por_verificar"
+   "estado": "verificado",
+   "nota": "9-dic: el artículo publicado es el de la Quarterly Journal of Political Science 17(3): 317-354 (2022). «Killing Social Leaders…» es el título del documento de trabajo, cuyas cifras (0,11) cambiaron en la versión publicada."
   },
   {
    "n": 23,
@@ -1550,12 +1552,12 @@
      "valor": 1,
      "unidad": "desviaciones estándar",
      "periodo": "1997-2011",
-     "estado": "por_verificar",
-     "base": "Especificación de M4: «la tabla se extrae antes de sellar el criterio»; todavía no se extrajo.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Fergusson, Querubín, Ruiz y Vargas 2021, AJPS 65(1): 52-68. El resumen dice «one standard deviation increase». El texto de la p. 59 dice 64-92 % de una desviación según la especificación (Tabla 1, panel A: 4,963 a 7,273 eventos por 100.000).",
      "uso": "reservado"
     }
    ],
-   "estado": "por_verificar"
+   "estado": "verificado"
   },
   {
    "n": 29,
@@ -1582,12 +1584,12 @@
    "criterios": [
     {
      "id": "29.a",
-     "que": "Aprobación presidencial con luna de miel y desgaste (Invamer desde 1994)",
+     "que": "Aprobación presidencial con luna de miel y desgaste en cinco de siete mandatos (no en los dos de Uribe; Invamer Poll 1994-2021)",
      "valor": null,
      "unidad": "forma",
-     "periodo": "1994-2026",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «Invamer, desde 1994, por verificar».",
+     "periodo": "1994-2021",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Invamer Poll, medición 142 (mayo de 2021), serie histórica de la p. 40 (feb-1994 a may-2021, cinco ciudades). La forma se cumple en Samper, Pastrana, Santos 1, Santos 2 y Duque. No se cumple en los dos mandatos de Uribe, que terminan más arriba de donde empezaron. Hay dos saltos exógenos: Operación Jaque (2008) y pandemia (abr-2020).",
      "uso": "calibracion"
     },
     {
@@ -1596,8 +1598,8 @@
      "valor": 18,
      "unidad": "%",
      "periodo": "2021",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «mínimo de 18 % en el paro de 2021, por verificar».",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Invamer Poll, medición 142, p. 13: Duque, aprobación de 21 % (23-27 abr), 17 % (28 abr-3 may, durante el paro, submuestra) y 18 % (18-22 may). El 18 es la ola completa; el 17 es una submuestra sin tamaño en la ficha. Viene del Invamer Poll, no de la EAD.",
      "uso": "validacion"
     },
     {
@@ -1632,7 +1634,7 @@
      "uso": "calibracion"
     }
    ],
-   "estado": "parcial"
+   "estado": "verificado"
   },
   {
    "n": 30,
@@ -1699,8 +1701,8 @@
      "valor": -12.6,
      "unidad": "%",
      "periodo": "1989-1992",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Escobar, Huertas, Mora y Romero, Borradores de Economía 368 (Banco de la República), sección 5.5, p. 15: «disminución de precios del 12.6% real» en 1989-1992. Se coteja contra el documento: la serie IPVU que publica hoy SUAMECA está revisada y da otras cifras.",
      "uso": "calibracion"
     },
     {
@@ -1709,8 +1711,8 @@
      "valor": 16.6,
      "unidad": "%",
      "periodo": "1992-1995",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Escobar, Huertas, Mora y Romero, Borradores de Economía 368 (Banco de la República), sección 5.5, p. 15: «incremento del 16.6% hasta el año 1995». Se coteja contra el documento: la serie IPVU que publica hoy SUAMECA está revisada y da otras cifras.",
      "uso": "calibracion"
     },
     {
@@ -1719,8 +1721,8 @@
      "valor": -23.4,
      "unidad": "%",
      "periodo": "1995-2000",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Escobar, Huertas, Mora y Romero, Borradores de Economía 368 (Banco de la República), sección 5.5, p. 15: «disminución del 23.4% hasta el 2000» (las conclusiones, p. 23, dicen 23,3). Se coteja contra el documento: la serie IPVU que publica hoy SUAMECA está revisada y da otras cifras.",
      "uso": "calibracion"
     },
     {
@@ -1729,8 +1731,8 @@
      "valor": 1.3,
      "unidad": "%",
      "periodo": "2000-2004",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Escobar, Huertas, Mora y Romero, Borradores de Economía 368 (Banco de la República), sección 5.5, p. 15: «aumento del 1.3% real» en 2000-2004. Se coteja contra el documento: la serie IPVU que publica hoy SUAMECA está revisada y da otras cifras.",
      "uso": "calibracion"
     },
     {
@@ -1739,8 +1741,8 @@
      "valor": -39.5,
      "unidad": "%",
      "periodo": "1994-2001",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Escobar, Huertas, Mora y Romero, Borradores de Economía 368 (Banco de la República), sección 5.3, p. 12: Cali, «caída de 39.5% entre 1994-2001». Se coteja contra el documento: la serie IPVU que publica hoy SUAMECA está revisada y da otras cifras.",
      "uso": "calibracion"
     },
     {
@@ -1749,8 +1751,8 @@
      "valor": -45.9,
      "unidad": "%",
      "periodo": "1995-2003",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Escobar, Huertas, Mora y Romero, Borradores de Economía 368 (Banco de la República), sección 5.3, p. 12: Medellín, «declive en precios de 45.9% entre 1995-2003». Se coteja contra el documento: la serie IPVU que publica hoy SUAMECA está revisada y da otras cifras.",
      "uso": "calibracion"
     },
     {
@@ -1759,12 +1761,12 @@
      "valor": -25.6,
      "unidad": "%",
      "periodo": "1996-2000",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Escobar, Huertas, Mora y Romero, Borradores de Economía 368 (Banco de la República), sección 5.3, p. 12: Bogotá, «25.6% entre 1996-2000». Se coteja contra el documento: la serie IPVU que publica hoy SUAMECA está revisada y da otras cifras.",
      "uso": "calibracion"
     }
    ],
-   "estado": "por_verificar"
+   "estado": "verificado"
   },
   {
    "n": 32,
@@ -1789,8 +1791,8 @@
      "valor": 8.7,
      "unidad": "%",
      "periodo": "1997",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Uribe y Vargas 2002, Borradores de Economía 204, p. 15: «The PDL to total loans ratio for CAVs rose from 8.7% in 1997 to 13.3% and 22.1% … compared to … 7.1%, 10.7% and 13.8% for the financial system». La razón es sobre la cartera total de las CAV, y la fuente no dice si son cifras de diciembre o promedios.",
      "uso": "calibracion"
     },
     {
@@ -1799,8 +1801,8 @@
      "valor": 13.3,
      "unidad": "%",
      "periodo": "1998",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Uribe y Vargas 2002, Borradores de Economía 204, p. 15: «The PDL to total loans ratio for CAVs rose from 8.7% in 1997 to 13.3% and 22.1% … compared to … 7.1%, 10.7% and 13.8% for the financial system». La razón es sobre la cartera total de las CAV, y la fuente no dice si son cifras de diciembre o promedios.",
      "uso": "calibracion"
     },
     {
@@ -1809,8 +1811,8 @@
      "valor": 22.1,
      "unidad": "%",
      "periodo": "1999",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Uribe y Vargas 2002, Borradores de Economía 204, p. 15: «The PDL to total loans ratio for CAVs rose from 8.7% in 1997 to 13.3% and 22.1% … compared to … 7.1%, 10.7% and 13.8% for the financial system». La razón es sobre la cartera total de las CAV, y la fuente no dice si son cifras de diciembre o promedios.",
      "uso": "calibracion"
     },
     {
@@ -1819,8 +1821,8 @@
      "valor": 7.1,
      "unidad": "%",
      "periodo": "1997",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Uribe y Vargas 2002, Borradores de Economía 204, p. 15: «The PDL to total loans ratio for CAVs rose from 8.7% in 1997 to 13.3% and 22.1% … compared to … 7.1%, 10.7% and 13.8% for the financial system». La razón es sobre la cartera total de las CAV, y la fuente no dice si son cifras de diciembre o promedios.",
      "uso": "calibracion"
     },
     {
@@ -1829,8 +1831,8 @@
      "valor": 10.7,
      "unidad": "%",
      "periodo": "1998",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Uribe y Vargas 2002, Borradores de Economía 204, p. 15: «The PDL to total loans ratio for CAVs rose from 8.7% in 1997 to 13.3% and 22.1% … compared to … 7.1%, 10.7% and 13.8% for the financial system». La razón es sobre la cartera total de las CAV, y la fuente no dice si son cifras de diciembre o promedios.",
      "uso": "calibracion"
     },
     {
@@ -1839,8 +1841,8 @@
      "valor": 13.8,
      "unidad": "%",
      "periodo": "1999",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Uribe y Vargas 2002, Borradores de Economía 204, p. 15: «The PDL to total loans ratio for CAVs rose from 8.7% in 1997 to 13.3% and 22.1% … compared to … 7.1%, 10.7% and 13.8% for the financial system». La razón es sobre la cartera total de las CAV, y la fuente no dice si son cifras de diciembre o promedios.",
      "uso": "calibracion"
     },
     {
@@ -1849,8 +1851,8 @@
      "valor": 10.6,
      "unidad": "%",
      "periodo": "1997",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Uribe y Vargas 2002, Borradores de Economía 204, p. 15: «The solvency ratios were 10.6%, 8.7% and 8.7% for CAVs in those years, while the figures for the financial system were 12.4%, 10.6% and 11%».",
      "uso": "calibracion"
     },
     {
@@ -1859,8 +1861,8 @@
      "valor": 8.7,
      "unidad": "%",
      "periodo": "1998",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Uribe y Vargas 2002, Borradores de Economía 204, p. 15: «The solvency ratios were 10.6%, 8.7% and 8.7% for CAVs in those years, while the figures for the financial system were 12.4%, 10.6% and 11%».",
      "uso": "calibracion"
     },
     {
@@ -1869,8 +1871,8 @@
      "valor": 8.7,
      "unidad": "%",
      "periodo": "1999",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Uribe y Vargas 2002, Borradores de Economía 204, p. 15: «The solvency ratios were 10.6%, 8.7% and 8.7% for CAVs in those years, while the figures for the financial system were 12.4%, 10.6% and 11%».",
      "uso": "calibracion"
     },
     {
@@ -1879,8 +1881,8 @@
      "valor": 12.4,
      "unidad": "%",
      "periodo": "1997",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Uribe y Vargas 2002, Borradores de Economía 204, p. 15: «The solvency ratios were 10.6%, 8.7% and 8.7% for CAVs in those years, while the figures for the financial system were 12.4%, 10.6% and 11%».",
      "uso": "calibracion"
     },
     {
@@ -1889,8 +1891,8 @@
      "valor": 10.6,
      "unidad": "%",
      "periodo": "1998",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Uribe y Vargas 2002, Borradores de Economía 204, p. 15: «The solvency ratios were 10.6%, 8.7% and 8.7% for CAVs in those years, while the figures for the financial system were 12.4%, 10.6% and 11%».",
      "uso": "calibracion"
     },
     {
@@ -1899,12 +1901,12 @@
      "valor": 11,
      "unidad": "%",
      "periodo": "1999",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Uribe y Vargas 2002, Borradores de Economía 204, p. 15: «The solvency ratios were 10.6%, 8.7% and 8.7% for CAVs in those years, while the figures for the financial system were 12.4%, 10.6% and 11%».",
      "uso": "calibracion"
     }
    ],
-   "estado": "por_verificar"
+   "estado": "verificado"
   },
   {
    "n": 33,
@@ -1962,12 +1964,12 @@
      "valor": null,
      "unidad": "% del costo",
      "periodo": "1998-2008",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. FOGAFIN y U. Externado 2009, Cuadro 17 (pp. 167-169), en pesos constantes de 1999 sobre un total de 23,29 billones: entidades públicas 11,14 (47,9 %), alivios a deudores hipotecarios 3,98 (17,1 %), entidades privadas 1,62 (7,0 %), sector cooperativo 1,85 (8,0 %) y otros 4,69 (20,1 %). Claude rehízo los cocientes.",
      "uso": "reservado"
     }
    ],
-   "estado": "parcial"
+   "estado": "verificado"
   },
   {
    "n": 34,
@@ -1984,7 +1986,7 @@
    ],
    "serie": "Costo bruto de la crisis bancaria",
    "periodo": "reservado 1982-1986",
-   "tolerancia": "Costo bruto del modelo dentro del intervalo de las medidas disponibles",
+   "tolerancia": "Costo bruto del modelo dentro de ×0,5 y ×2 de 5,0 % del PIB (la regla del patrón 33)",
    "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
    "rechazo": "Sin esa cota en la historia no hay cifra de costo para esa crisis.",
    "criterios": [
@@ -1994,22 +1996,23 @@
      "valor": 5,
      "unidad": "% del PIB",
      "periodo": "1982-1986",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Honohan y Klingebiel 2000, Tabla A1: Colombia 1982-1987, 5,0 % del PIB. Laeven y Valencia 2008, Tabla 1: 5. Laeven y Valencia 2018, Tabla 2 (p. 34), en orden de lectura del PDF: Colombia 1982, costo fiscal bruto 5,0 y neto 5,0.",
      "uso": "reservado"
     },
     {
      "id": "34.b",
-     "que": "Costo de la crisis: cota superior de las medidas disponibles",
-     "valor": 13.2,
+     "que": "Costo de la crisis: las tres medidas disponibles coinciden",
+     "valor": 5.0,
      "unidad": "% del PIB",
      "periodo": "1982-1986",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Corregido el 9-dic: no hay cota de 13,2. El 13,2 % (neto 10,2) es la fila de Brasil 1994 en la Tabla 2 de Laeven y Valencia 2018, leída de una extracción del PDF con las filas desalineadas. En orden de lectura, Colombia 1982 da 5,0 bruto y 5,0 neto. Las tres medidas (Honohan y Klingebiel 2000; Laeven y Valencia 2008 y 2018) dan 5,0 % del PIB.",
      "uso": "reservado"
     }
    ],
-   "estado": "por_verificar"
+   "estado": "verificado",
+   "nota": "9-dic: el intervalo de 5,0 % a 13,2 % no existía. El 13,2 % era la fila de Brasil 1994 en la Tabla 2 de Laeven y Valencia 2018, leída de una extracción con las filas desalineadas. Las tres medidas dan 5,0 % del PIB, así que la tolerancia pasó a la regla del patrón 33. 10-dic: Edwin confirmó la tolerancia de ×0,5 a ×2."
   },
   {
    "n": 35,
@@ -2032,8 +2035,8 @@
      "valor": 14.9,
      "unidad": "%",
      "periodo": "dic-2009",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Banco de la República, Reporte de Estabilidad Financiera de marzo de 2010, p. 31 (Gráfico 38) y resumen: «llegando a 14,9% en diciembre de 2009».",
      "uso": "reservado"
     },
     {
@@ -2042,12 +2045,12 @@
      "valor": 4.6,
      "unidad": "%",
      "periodo": "dic-2009",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Banco de la República, Reporte de Estabilidad Financiera de marzo de 2010, p. 28 (Gráfico 31): «A diciembre de 2009 el IM alcanzó una tasa de 4,6%».",
      "uso": "reservado"
     }
    ],
-   "estado": "por_verificar"
+   "estado": "verificado"
   },
   {
    "n": 36,
@@ -2072,8 +2075,8 @@
      "valor": 62,
      "unidad": "% de los adultos",
      "periodo": "2010",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Reporte de Inclusión Financiera 2023 (Banca de las Oportunidades y Superfinanciera), Gráfica 1 (p. 21): 62,0 en 2010. El reporte de 2010 no se pudo abrir (el sitio devuelve 404), así que solo hay una fuente.",
      "uso": "reservado"
     },
     {
@@ -2082,8 +2085,8 @@
      "valor": 82.5,
      "unidad": "% de los adultos",
      "periodo": "2019",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Reporte de Inclusión Financiera 2023, Gráfica 1 (p. 21): 82,5; el comunicado del RIF 2020 da 87,8 con +5,3 puntos.",
      "uso": "reservado"
     },
     {
@@ -2092,8 +2095,8 @@
      "valor": 87.8,
      "unidad": "% de los adultos",
      "periodo": "2020",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Reporte de Inclusión Financiera 2023, Gráfica 1 (p. 21): 87,8 y comunicado de la Superfinanciera sobre el RIF 2020.",
      "uso": "reservado"
     },
     {
@@ -2102,8 +2105,8 @@
      "valor": 92.3,
      "unidad": "% de los adultos",
      "periodo": "2022",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Reporte de Inclusión Financiera 2023, Gráfica 1 (p. 21): 92,3 y comunicado de la Superfinanciera sobre el RIF 2022.",
      "uso": "reservado"
     },
     {
@@ -2112,12 +2115,12 @@
      "valor": 94.6,
      "unidad": "% de los adultos",
      "periodo": "2023",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Reporte de Inclusión Financiera 2023, Gráfica 1 (p. 21): 94,6; sección 3.1: «subió de 92,3 % a 94,6 % entre 2022 y 2023».",
      "uso": "reservado"
     }
    ],
-   "estado": "por_verificar"
+   "estado": "verificado"
   },
   {
    "n": 37,
@@ -2136,16 +2139,16 @@
    "criterios": [
     {
      "id": "37.a",
-     "que": "Caídas y recuperaciones del crédito sobre el PIB: signo y momento",
+     "que": "Caídas del crédito sobre el PIB (2009, 2018, 2021-2024) y frenazos del crecimiento real del crédito (2016-2017; negativo en 2023-2024): signo y momento",
      "valor": null,
      "unidad": "años",
-     "periodo": "2009, 2016-2017, 2020 y 2023-2024",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "periodo": "2009, 2018 y 2021-2024 (la razón); frenazos del crecimiento real en 2016-2017 y caída en 2023-2024",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Cálculo del agente revisado por Claude: cartera en moneda legal de SUAMECA (series 363, 365, 367 y 369) sobre el PIB nominal del DANE. Ni la Superfinanciera ni el Banco de la República publican esta razón. Caídas de la razón: 2009 (−0,25 puntos), 2018 (−0,34) y 2021-2024 (−3,94, −2,32, −1,80 y −2,23). En 2016-2017 sube (+0,78 y +0,20) y en 2020 sube +4,98. El crecimiento real de la cartera se frena en 2009 y 2016-2017 y es negativo en 2023-2024 (−5,4 % y −3,0 %). 2020 no es una caída.",
      "uso": "reservado"
     }
    ],
-   "estado": "por_verificar"
+   "estado": "verificado"
   },
   {
    "n": 38,
@@ -2168,23 +2171,23 @@
      "valor": null,
      "unidad": "signo +",
      "periodo": "2022-2023",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Superfinanciera, cartera por altura de mora (datos.gov.co rvii-eis8), y TPM de SUAMECA: la TPM sube de 3,00 % (dic-2021) a 13,25 % (2023); la mora total sube de 4,35 % a 5,59 % y la de consumo de 4,44 % a 8,23 % (dic-2021 a dic-2023). El cálculo de la mora es del agente.",
      "uso": "reservado"
     },
     {
      "id": "38.b",
-     "que": "La mora se estabiliza",
+     "que": "La mora toca techo en el primer semestre de 2024 y baja en el segundo",
      "valor": null,
      "unidad": "dirección",
      "periodo": "2024",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Superfinanciera (datos.gov.co rvii-eis8): la mora total llega a su máximo en marzo de 2024 (5,79 %) y baja a 5,25 % en diciembre de 2024. Es un giro dentro de 2024, no una meseta.",
      "uso": "reservado",
      "nota": "Fuente secundaria para la mora de consumo."
     }
    ],
-   "estado": "por_verificar"
+   "estado": "verificado"
   },
   {
    "n": 39,
@@ -2207,8 +2210,8 @@
      "valor": null,
      "unidad": "regla",
      "periodo": "2020-2022",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Banco de la República, presentación del Reporte de Estabilidad Financiera del segundo semestre de 2020: el sistema «NO ha sufrido mayores traumatismos estructurales». La mora total máxima de 2020-2022 fue 5,78 % (nov-2020), frente a 13,8 % en 1999 (Uribe y Vargas, p. 15). El texto completo del reporte está tras un captcha que no se intentó saltar.",
      "uso": "reservado"
     },
     {
@@ -2217,12 +2220,12 @@
      "valor": 695768,
      "unidad": "deudores",
      "periodo": "sep-2020",
-     "estado": "por_verificar",
-     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "estado": "verificado",
+     "base": "Cotejo de agente del 9-dic, revisado por Claude contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Superfinanciera, informe de seguimiento de medidas con corte al 21-sep-2020, sección del PAD: «Para el 16 de septiembre de 2020 se reportan un total de 695,768 deudores» y un saldo redefinido de 9,87 billones.",
      "uso": "reservado"
     }
    ],
-   "estado": "por_verificar"
+   "estado": "verificado"
   }
  ],
  "propuestos": [

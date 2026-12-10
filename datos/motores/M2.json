@@ -2886,7 +2886,7 @@
    "periodo": "1970-2005"
   },
   {
-   "patron": "8 · Recaudo en escalones tras cada reforma tributaria (solo las cifras verificadas; la rigidez de ~45 % de fines de los noventa está por verificar)",
+   "patron": "8 · Recaudo en escalones tras cada reforma tributaria (solo las cifras verificadas; el ~45 % de fines de los noventa resultó ser la parte de los ingresos corrientes que la Ley 60 transfería a las regiones, no la rigidez total: cotejado el 9-dic)",
    "serie": "DIAN, recaudo por impuesto (`f02-dian-recaudo-anual-por-impuesto-1970-2026`); rigidez de 68 % (1990) y 80 % (2000) del gasto primario sin intereses (`h1-wb-herrera-olaberria-2020-budget-rigidity`), que no es comparable con ϱ, que sí incluye intereses",
    "periodo": "1970-2005"
   },

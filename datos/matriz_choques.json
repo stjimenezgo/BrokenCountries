@@ -2779,7 +2779,7 @@
         "id_fuente": "archivo:datos/alianzas_sociales_politicas.json",
         "peldaño": 1,
         "rol": "entrada",
-        "nota": "Conteo sobre el archivo de alianzas sociales y políticas (las armadas están en alianzas_armadas_politicas.json). El filtro que da 11 episodios desde 1994 (7 desde 2013) no está escrito: hay que reconstruirlo antes de usar la cifra."
+        "nota": "Conteo sobre el archivo de alianzas sociales y políticas con el filtro de tools/alianzas_conteo.js (9-dic): al menos un movimiento, sindicato o iglesia, al menos un partido o el gobierno, ningún armado ni narcotráfico, y el hecho empieza entre 1994 y 2026 (7 desde 2013). La base documentada da los mismos 11 y la de alianzas armadas, ninguno."
       },
       {
         "nombre": "Votos de la coalición de identidad ASI-UP-MAIS (Senado 2018)",
@@ -4351,11 +4351,11 @@
         "central": 0.37,
         "alto": null,
         "unidad": "fracción del valor presente del consumo agregado rural de toda la vida",
-        "fuente": "Ibáñez y Vélez (2008), World Development 36(4): 659-676, resumen en IDEAS/RePEc",
+        "fuente": "Ibáñez y Vélez (2008), World Development 36(4): 659-676 (resumen); Tabla 5 del documento de trabajo, Documento CEDE 2005-35 (texto completo)",
         "id_fuente": "ibanez-velez-2008-conflicto-y-migracion-forzada",
         "peldaño": 2,
         "rol": "ancla",
-        "nota": "Una sola fuente y solo el resumen: el texto y las tablas no se leyeron (ScienceDirect y SSRN dieron 403). No separa la tierra de los demás activos. [en el catálogo desde el 9-dic]"
+        "nota": "Texto leído el 9-dic en el documento de trabajo (Documento CEDE 2005-35, repositorio de Uniandes, hdl 1992/7941): Tabla 5, modelo agregado, media de 37 % con desviación estándar de 66 % entre hogares; desplazamiento preventivo 20 % (37 %) y reactivo 33 % (55 %). El resumen de la versión publicada da el mismo 37 %; sus tablas no se leyeron (pago). Encuesta SIDP-2000: 200 hogares desplazados en Bogotá, Cartagena y Medellín, más una muestra de no desplazados en las zonas de origen. La pérdida baja con el consumo: mediana cerca de 72 % en el primer cuartil, 41 % en el segundo y media de unos 6 % en el cuarto. Valor presente con la esperanza de vida rural menos la edad del jefe del hogar. No separa la tierra de los demás activos."
       },
       {
         "nombre": "Solicitudes de restitución por persona desplazada (acumulado)",
@@ -4446,7 +4446,7 @@
       "M4"
     ],
     "corte_calibracion": 2012,
-    "pendiente": "Falta el año del abandono por municipio (el RUV abierto es acumulado por municipio; el anual solo es nacional y departamental) y el año de presentación de la solicitud por municipio. Por leer para la magnitud: Ibáñez y Vélez (2008) en texto completo; Téllez (2022), que liga la palma de aceite con el desplazamiento oportunista (dirección sin magnitud en el resumen); Albertus y Kaplan (2013), que liga la reforma agraria con la amenaza insurgente (sin magnitud en el resumen); el paquete de Peralta, Boltz y Delacote (2025), de 255,8 MB y por encima del tope de descarga, que trae el año del primer reclamo por municipio y la presencia violenta de armados de 1988 a 2023. Sin efecto medido sobre el precio de la tierra ni sobre el Gini por el desplazamiento.",
+    "pendiente": "Falta el año del abandono por municipio (el RUV abierto es acumulado por municipio; el anual solo es nacional y departamental) y el año de presentación de la solicitud por municipio. Ibáñez y Vélez (2008) ya se leyó en texto completo (9-dic, documento de trabajo: confirma el 37 %, sin separar la tierra). Por leer para la magnitud: Téllez (2022), que liga la palma de aceite con el desplazamiento oportunista (dirección sin magnitud en el resumen); Albertus y Kaplan (2013), que liga la reforma agraria con la amenaza insurgente (sin magnitud en el resumen); el paquete de Peralta, Boltz y Delacote (2025), de 255,8 MB y por encima del tope de descarga, que trae el año del primer reclamo por municipio y la presencia violenta de armados de 1988 a 2023. Sin efecto medido sobre el precio de la tierra ni sobre el Gini por el desplazamiento.",
     "notas": "Pasa del hueco de la sección 5.2 («ocupaciones por venezolanos en la frontera») a un cruce con datos propios, pero con solidez media y no alta: el abandono es declarado y subregistrado, las hectáreas van de 1,2 a 10 millones según la base, y los efectos de la restitución solo se miden en reintegración. El cruce de ocupaciones por venezolanos sigue sin evidencia. Dependencia de la violencia: el desplazamiento depende de ella (elasticidad municipal de 0,92 frente a las víctimas de violencia armada del CNMH, descriptiva), así que el canal no puede alimentarse de la violencia y del desplazamiento a la vez: si M4 simula la violencia, el desplazamiento sale de M4 y este canal solo recibe D."
   },
   {

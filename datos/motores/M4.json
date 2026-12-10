@@ -2566,17 +2566,17 @@
    "patron": "Patrón 17 (reservado)",
    "serie": "Sánchez y Chacón (2005), Cuadro 3 (`f16-sanchez-chacon-conflicto-estado-descentralizacion-1974-2002`)",
    "periodo": "1993-2002 (el estudio cubre 1974-2002; con D6 la ventana simulada es más corta, y se declara)",
-   "criterio": "El mismo probit espacial sobre la presencia simulada da rezago espacial (0,39 FARC; 0,31 ELN) y temporal (0,19; 0,13) dentro del intervalo publicado"
+   "criterio": "El mismo probit espacial sobre la presencia simulada da rezago espacial (0,39 FARC; 0,31 ELN) y temporal (0,19; 0,13) con el mismo signo y significancia al 1 % (el cuadro no publica intervalo; decisión del 10-dic)"
   },
   {
    "patron": "Patrón 22 (reservado)",
-   "serie": "Prem, Rivera, Romero y Vargas (2022) (`prem-et-al-matanza-lideres-sociales`; versión de trabajo, por cotejar con la publicada)",
+   "serie": "Prem, Rivera, Romero y Vargas (2022) (`prem-et-al-matanza-lideres-sociales`; cotejado el 9-dic con la versión publicada en la Quarterly Journal of Political Science)",
    "periodo": "2011-2017",
-   "criterio": "Signo y orden de magnitud: más asesinatos de líderes donde salieron las FARC (+0,11 por 100.000 por desviación de exposición) y menos donde hay capacidad estatal"
+   "criterio": "Signo y orden de magnitud: más asesinatos de líderes donde salieron las FARC (+0,14 por 100.000 por desviación de exposición; el borrador daba 0,11) y menos donde hay capacidad judicial y electoral (con la presencia militar sale lo contrario)"
   },
   {
    "patron": "Patrón 23 (reservado)",
-   "serie": "Mejía, Prem y Vargas (2023) (`prem-vargas-mejia-2023-anuncio-coca`)",
+   "serie": "Mejía, Prem y Vargas (2023) (`f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica`)",
    "periodo": "2014-2018",
    "criterio": "Signo y orden de magnitud: tras el anuncio de 2014, +0,30 ha de coca por 1.000 ha por desviación de aptitud (109 % de la media previa), más donde había armados"
   },

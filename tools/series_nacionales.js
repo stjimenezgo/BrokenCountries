@@ -11,7 +11,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 export const RAIZ = path.join(aqui, '..');
-export const ARCHIVOS = ['colombia_historico', 'wdi_wgi', 'pwt_maddison', 'choques_exogenos', 'politica_gobernabilidad'];
+// series_bajadas lo arma tools/bajar_series.js desde la descarga de la fuente primaria (no se edita a mano).
+export const ARCHIVOS = ['colombia_historico', 'wdi_wgi', 'pwt_maddison', 'choques_exogenos', 'politica_gobernabilidad', 'series_bajadas'];
 export const RUTA_SALIDA = path.join(RAIZ, 'datos', 'series_nacionales.json');
 export const PAIS = 'COL';
 
@@ -35,7 +36,14 @@ export const REGLAS_FUENTE = [
   { re: /latinobarometro\.org/i, ids: ['latinobarometro-microdatos'], por: 'microdatos del Latinobarómetro' },
   { re: /osf\.io\/84mjx/i, ids: ['ead-aprobacion-presidencial-colombia-1994-2018'], por: 'Executive Approval Database 3.0' },
   { re: /carf\.gov\.co/i, ids: ['f02-carf-informes-y-herramientas-regla-fiscal'], aprox: true, por: 'informes del CARF; el catálogo trae el portal y los informes de la regla fiscal, no la tabla de rigidez' },
+  { re: /comtradeapi\.un\.org\/public\/v1\/preview/i, ids: ['un-comtrade-api-publica-exportaciones-colombia'], por: 'API pública de vista previa de UN Comtrade (una llamada por producto y año)' },
+  { re: /ctas_nles_ctas_gobierno_total_1994-05/i, ids: ['dane-cn-base-1994'], por: 'cuentas de los sectores institucionales 1994-2005p de la base 1994 (el catálogo trae el zip de anuales, que las incluye)' },
 ];
+
+// Series cuyo precio sale de una fuente y su deflactor de otra: el id de las filas es el del precio y el otro queda también
+// en `fuentes_catalogo`. Sin esto, el IPC de EE. UU. (FRED, ya en el catálogo) pasaba a ser el id de todas las filas.
+const PRECIOS_PINK_SHEET = ['CAFE_ARABICA_REAL2000', 'CAFE_ROBUSTA_REAL2000', 'CARBON_AUSTRALIA_REAL2000', 'CARBON_SUDAFRICA_REAL2000', 'ORO_REAL2000', 'PETROLEO_BRENT_REAL2000', 'PETROLEO_PROM_BM_REAL2000', 'PETROLEO_WTI_REAL2000'];
+export const FUENTE_PRINCIPAL = Object.fromEntries(PRECIOS_PINK_SHEET.map((k) => [k, 'f16-bm-pink-sheet-commodities-1960-2026']));
 
 // Series con fuente distinta según el año; los tramos salen de las propias notas de la serie.
 // `hasta` incluye el año; null = sin entrada en el catálogo para ese tramo.
@@ -67,6 +75,18 @@ export const TRAMOS = {
   gnc_deuda_bruta_pib_compuesta: TRAMOS_GNC,
   gnc_intereses_pib_compuesta: TRAMOS_GNC,
   gnc_gasto_total_pib_compuesta: TRAMOS_GNC,
+  AYUDA_EEUU_CRS_TOTAL_AF: [
+    { hasta: 1999, id: 'crs-rl30541-plan-colombia-2001' }, // AF1989-AF1998 (cuadro 6) y AF1999 (cuadro 1)
+    { hasta: 9999, id: 'crs-rl32250-plan-colombia-2012' }, // AF2000-AF2013
+  ],
+  VENEZOLANOS_EN_COLOMBIA_MIGCOL: [
+    { hasta: 2021, id: 'wikipedia-es-inmigracion-venezolana-en-colombia-tabla' }, // 2015-2021, fuente secundaria
+    { hasta: 9999, id: 'migracion-colombia-informe-caracterizacion-venezolana-2026' }, // corte de enero de 2026
+  ],
+  cpi_ti_empalme_indicativo_0_100: [
+    { hasta: 2011, id: 'ti-ipc-metodologia-anterior-1995-2011-icgg' }, // escala 0-10 por 10
+    { hasta: 9999, id: 'f02-transparencia-internacional-ipc-historico' }, // escala 0-100 desde 2012
+  ],
   homicidios_tasa_100mil_compuesta: [
     { hasta: 1989, id: 'f16-oms-mortalidad-colombia-1968-1996' },
     { hasta: 2023, id: 'wdi-colombia-api' },
@@ -144,6 +164,8 @@ function coincidencias(serie, catalogo, urlsCatalogo) {
 }
 
 export function fuentesDe(serie, catalogo, urlsCatalogo) {
+  // Un archivo de origen armado por código (tools/bajar_series.js) escribe los ids del catálogo de su fuente: no se adivinan por URL.
+  if (Array.isArray(serie.catalogo) && serie.catalogo.length) return { ids: [...serie.catalogo], criterio: 'explícito: ids del catálogo escritos en el archivo de origen', aprox: false, citadas_en_notas: [] };
   const { t1, t2, t3 } = coincidencias(serie, catalogo, urlsCatalogo);
   if (t1.length || t2.length) return { ids: [...t1, ...t2], criterio: t1.length ? 'exacto: URL o conjunto de datos' : 'exacto: id en el campo fuente', aprox: false, citadas_en_notas: t3 };
   const url = String(serie.url ?? '');
@@ -154,14 +176,21 @@ export function fuentesDe(serie, catalogo, urlsCatalogo) {
   return { ids: [], criterio: 'ninguno', aprox: false, citadas_en_notas: t3 };
 }
 
-function idDeTramo(variable, anio, ids) {
-  const t = TRAMOS[variable];
-  if (!t) return { id: ids[0] ?? null, aprox: false };
-  const tr = t.find((x) => anio <= x.hasta);
+// Tramos de fuente por año: los de TRAMOS (de las notas de una serie ya armada) o, si el archivo de origen los trae,
+// los suyos (`tramos_catalogo`: [{ hasta, id }], hasta null = hasta el último año).
+export function tramosDe(id, s) {
+  if (TRAMOS[id]) return TRAMOS[id];
+  if (!Array.isArray(s.tramos_catalogo)) return undefined;
+  return s.tramos_catalogo.map((t) => ({ hasta: t.hasta ?? 9999, id: t.id, ...(t.aprox ? { aprox: true } : {}) }));
+}
+
+function idDeTramo(tramos, anio, ids) {
+  if (!tramos) return { id: ids[0] ?? null, aprox: false };
+  const tr = tramos.find((x) => anio <= x.hasta);
   return { id: tr.id, aprox: !!tr.aprox };
 }
 
-export function armarSeries({ archivos = ARCHIVOS, catalogo = leer('datos', 'catalogo_fuentes.json') } = {}) {
+export function armarSeries({ archivos = ARCHIVOS, catalogo = leer('datos', 'catalogo_fuentes.json'), leerOrigen = (a) => leer('datos', `${a}.json`) } = {}) {
   const idsCatalogo = new Set(catalogo.map((c) => c.id));
   const urlsCatalogo = [];
   for (const c of catalogo) for (const k of ['url', 'url_datos']) if (c[k]) urlsCatalogo.push([normUrl(c[k]), c.id]);
@@ -170,15 +199,17 @@ export function armarSeries({ archivos = ARCHIVOS, catalogo = leer('datos', 'cat
   const filas = [];
   const vistos = new Map();
   for (const archivo of archivos) {
-    const j = leer('datos', `${archivo}.json`);
+    const j = leerOrigen(archivo);
     for (const [id, s] of Object.entries(j.series)) {
       const col = s.anual?.[PAIS];
       if (!col) continue;
       if (vistos.has(id)) throw new Error(`variable repetida: ${id} (${vistos.get(id)} y ${archivo})`);
       vistos.set(id, archivo);
-      const f = fuentesDe(s, catalogo, urlsCatalogo);
+      let f = fuentesDe(s, catalogo, urlsCatalogo);
+      if (FUENTE_PRINCIPAL[id]) f = { ...f, ids: [FUENTE_PRINCIPAL[id], ...f.ids.filter((i) => i !== FUENTE_PRINCIPAL[id])], criterio: `${f.criterio}; id de las filas fijado en el del precio` };
       for (const i of f.ids) if (!idsCatalogo.has(i)) throw new Error(`${id}: id fuera del catálogo: ${i}`);
-      for (const t of TRAMOS[id] ?? []) if (t.id && !idsCatalogo.has(t.id)) throw new Error(`${id}: tramo con id fuera del catálogo: ${t.id}`);
+      const tramos = tramosDe(id, s);
+      for (const t of tramos ?? []) if (t.id && !idsCatalogo.has(t.id)) throw new Error(`${id}: tramo con id fuera del catálogo: ${t.id}`);
       const anios = Object.keys(col).filter((y) => col[y] !== null && col[y] !== undefined).map(Number).sort((a, b) => a - b);
       const todos = Object.keys(col).map(Number).sort((a, b) => a - b);
       const huecos = [];
@@ -187,10 +218,11 @@ export function armarSeries({ archivos = ARCHIVOS, catalogo = leer('datos', 'cat
       const parcial2026 = FRASE_PARCIAL_2026.test(s.notas ?? '');
       let aproxAlguna = f.aprox;
       for (const y of anios) {
-        const { id: fuente, aprox } = idDeTramo(id, y, f.ids);
+        const { id: fuente, aprox } = idDeTramo(tramos, y, f.ids);
         if (aprox) aproxAlguna = true;
         const marcas = [];
         if (MARCAS[id]?.[y]) marcas.push(MARCAS[id][y]);
+        if (s.marcas?.[y]) marcas.push(s.marcas[y]); // marca que el archivo de origen escribe para ese año (parcial, provisional, calificación vigente)
         if (parcial2026 && y === 2026) marcas.push('promedio parcial de enero a noviembre');
         for (const a of ajustes) {
           if (a.accion === 'null') continue; // los años anulados ya no tienen valor
@@ -209,8 +241,8 @@ export function armarSeries({ archivos = ARCHIVOS, catalogo = leer('datos', 'cat
         sin_dato_en_origen: todos.length - anios.length,
         fuentes_catalogo: f.ids,
         citadas_en_notas: f.citadas_en_notas.length ? f.citadas_en_notas : undefined,
-        tramos: TRAMOS[id] ? TRAMOS[id].map((t) => ({ hasta: t.hasta === 9999 ? null : t.hasta, fuente: t.id })) : undefined,
-        criterio_fuente: TRAMOS[id] ? 'tramos por año, de las notas de la serie' : f.criterio,
+        tramos: tramos ? tramos.map((t) => ({ hasta: t.hasta === 9999 ? null : t.hasta, fuente: t.id })) : undefined,
+        criterio_fuente: tramos ? (TRAMOS[id] ? 'tramos por año, de las notas de la serie' : 'tramos por año, escritos en el archivo de origen') : f.criterio,
         fuente_aprox: aproxAlguna || undefined,
       };
     }

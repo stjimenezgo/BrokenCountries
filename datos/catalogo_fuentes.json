@@ -8193,10 +8193,7 @@
       "parametros"
     ],
     "usos": [
-      "calibracion",
-      "validacion",
-      "parametro",
-      "estructura"
+      "calibracion"
     ],
     "parametros": [
       {
@@ -8348,7 +8345,7 @@
       }
     ],
     "calidad": "alta",
-    "notas": "120 archivos en el zip (24,9 MB): paneles electorales de Senado y Cámara, presidenciales 1998-2006, presence.dta (1.131 municipios), presence_timev.dta, allguer_allauc.dta (ataques por municipio-año), dispar.dta y dispguer.dta (desplazados por actor), controls.dta. Datos de ataques tomados de CEDE, que a su vez recoge el Observatorio de DDHH de la Vicepresidencia y el DNP (prensa e informes de la Policía). Elecciones de la Registraduría. Los resultados de las tablas se leyeron del PDF; las celdas de la tabla 3 salen desordenadas en el texto extraído, por eso solo se citan las que repite el texto principal. | [F07 · acemoglu-robinson-santos-2013-monopolio-violencia] Son asociaciones estimadas por los autores con diseños de diferencias; no establecen responsabilidad de ninguna persona. Es el parámetro más citado para la transición de «violencia» a «control del voto». La última cifra viene de la versión de trabajo del NBER: puede diferir de la del JEEA (2013, vol. 11, pp. 5-44). No se encontró paquete de replicación: los datos de conflicto son del CEDE (solicitud) y los de elecciones, de la Registraduría. | [F12A · acemoglu-robinson-santos-2013-monopoly-of-violence] Estudio académico revisado por pares. La evidencia de roll-call (artículos 70 y 71 de la ley de Justicia y Paz) es el apoyo cuantitativo del «quid pro quo» Ejecutivo-paramilitares; no es prueba judicial. Para diseño del módulo: el voto es un canal de pago de las alianzas. Verificador: Tabla 3, columna (1), reproducida con los datos de réplica: 10,04, 12,54, 42,22 y 38,66 (EE agrupados 2,953, 4,113, 5,937 y 5,472; N = 5.379), idéntica a la publicada. Las votaciones nominales (Tablas 5 y 7) están en rollcall_senate.dta y rollcall_congress.dta. | [F13 · f13-ars-2013-monopolio-violencia-votos] Parámetro directo del acople 'armados -> votos -> gobernabilidad'. La interpretación es del paper (influencia paramilitar sobre elecciones); CORREGIDO por verif-F13: el estatus judicial de los senadores del paquete (marcas investigado, preso, absuelto y condenado; 100 senadores) viene, según el artículo, de Indepaz y de prensa a 21-may-2009, no de fallos; antes de citar casos individuales en `alianzas` hay que cruzarlo con fallos de la Corte Suprema o informes de la Fiscalía y dar el estado del proceso. El catálogo no copia nombres ni acusa a personas. El paquete incluye votación nominal para estimar el 'quid pro quo'. | [F12B · acemoglu-robinson-santos-2013-monopolio-violencia] El DOI resuelve a academic.oup.com/jeea, que devuelve 403 a bots. Crossref confirma: Acemoglu, D., Robinson, J. A. y Santos, R. J. (2013), «The Monopoly of Violence: Evidence from Colombia», Journal of the European Economic Association 11(suplemento 1): 5-44. El texto no se leyó. Paquete de replicación de este artículo: no localizado en Harvard Dataverse. Existen paquetes de los mismos autores sobre Colombia para otros artículos (openICPSR 10.3886/E111542, falsos positivos; 10.3886/E112972, capacidad estatal), que no se leyeron.",
+    "notas": "120 archivos en el zip (24,9 MB): paneles electorales de Senado y Cámara, presidenciales 1998-2006, presence.dta (1.131 municipios), presence_timev.dta, allguer_allauc.dta (ataques por municipio-año), dispar.dta y dispguer.dta (desplazados por actor), controls.dta. Datos de ataques tomados de CEDE, que a su vez recoge el Observatorio de DDHH de la Vicepresidencia y el DNP (prensa e informes de la Policía). Elecciones de la Registraduría. Los resultados de las tablas se leyeron del PDF; las celdas de la tabla 3 salen desordenadas en el texto extraído, por eso solo se citan las que repite el texto principal. | [F07 · acemoglu-robinson-santos-2013-monopolio-violencia] Son asociaciones estimadas por los autores con diseños de diferencias; no establecen responsabilidad de ninguna persona. Es el parámetro más citado para la transición de «violencia» a «control del voto». La última cifra viene de la versión de trabajo del NBER: puede diferir de la del JEEA (2013, vol. 11, pp. 5-44). No se encontró paquete de replicación: los datos de conflicto son del CEDE (solicitud) y los de elecciones, de la Registraduría. | [F12A · acemoglu-robinson-santos-2013-monopoly-of-violence] Estudio académico revisado por pares. La evidencia de roll-call (artículos 70 y 71 de la ley de Justicia y Paz) es el apoyo cuantitativo del «quid pro quo» Ejecutivo-paramilitares; no es prueba judicial. Para diseño del módulo: el voto es un canal de pago de las alianzas. Verificador: Tabla 3, columna (1), reproducida con los datos de réplica: 10,04, 12,54, 42,22 y 38,66 (EE agrupados 2,953, 4,113, 5,937 y 5,472; N = 5.379), idéntica a la publicada. Las votaciones nominales (Tablas 5 y 7) están en rollcall_senate.dta y rollcall_congress.dta. | [F13 · f13-ars-2013-monopolio-violencia-votos] Parámetro directo del acople 'armados -> votos -> gobernabilidad'. La interpretación es del paper (influencia paramilitar sobre elecciones); CORREGIDO por verif-F13: el estatus judicial de los senadores del paquete (marcas investigado, preso, absuelto y condenado; 100 senadores) viene, según el artículo, de Indepaz y de prensa a 21-may-2009, no de fallos; antes de citar casos individuales en `alianzas` hay que cruzarlo con fallos de la Corte Suprema o informes de la Fiscalía y dar el estado del proceso. El catálogo no copia nombres ni acusa a personas. El paquete incluye votación nominal para estimar el 'quid pro quo'. | [F12B · acemoglu-robinson-santos-2013-monopolio-violencia] El DOI resuelve a academic.oup.com/jeea, que devuelve 403 a bots. Crossref confirma: Acemoglu, D., Robinson, J. A. y Santos, R. J. (2013), «The Monopoly of Violence: Evidence from Colombia», Journal of the European Economic Association 11(suplemento 1): 5-44. El texto no se leyó. Paquete de replicación de este artículo: no localizado en Harvard Dataverse. Existen paquetes de los mismos autores sobre Colombia para otros artículos (openICPSR 10.3886/E111542, falsos positivos; 10.3886/E112972, capacidad estatal), que no se leyeron. | Rol único (regla 6, corregido en el catálogo el 10-dic-2026): patrón de calibración 25 en M8 (`datos/procedencia.json`); M4 usa los votos coaccionables como exposición, no como parámetro. Los usos de validación, parámetro y estructura que traían las fichas de origen se quitaron.",
     "verificado": {
       "estado": "accesible",
       "como": "verif-F04 (5-dic-2026): descargado el zip (24,9 MB; 120 archivos y 3 carpetas) y el PDF del artículo (JEEA 11(1), con la tabla 3 en la p. 28 y el texto en la p. 30); leídos presence.dta (1.131 municipios, 35 columnas), controls.dta, presence_timev.dta (1998, 2002, 2006), allguer_allauc.dta (1997-2005, 9.684 filas), dispar.dta y dispguer.dta (1997-2007). Confirmados con el texto los valores citados de la tabla 3 (16,59 / 1,815; 16,18 / 1,856; 11,73 / 1,798; 7,99 / 1,604; 42,22 / 5,944; 38,66 / 5,478) y el 25 % de terceros antes de 2001 (24,761 en la tabla 2). El artículo confirma que los ataques vienen de CEDE, que recoge al Observatorio de la Vicepresidencia y al DNP. Corregido: desplazados hasta 2007 | Fichas unidas: F07 · acemoglu-robinson-santos-2013-monopolio-violencia: accesible; F12A · acemoglu-robinson-santos-2013-monopoly-of-violence: accesible; F13 · f13-ars-2013-monopolio-violencia-votos: accesible; F12B · acemoglu-robinson-santos-2013-monopolio-violencia: solo_pagina",
@@ -19643,31 +19640,31 @@
     "parametros": [
       {
         "nombre": "efecto_por_desviacion_estandar",
-        "valor": 0.11,
+        "valor": 0.14,
         "unidad": "líderes asesinados por 100.000 habitantes",
-        "contexto": "Cada desviación estándar (0,325) de exposición a otros grupos armados en zonas antes dominadas por las FARC, tras el cese de 2014; coeficiente 0,348; duplica el promedio previo; significativo al 5%",
-        "donde": "WP 289, Tabla 4 columna 1 (p. 34) y texto de las pp. 15-16"
+        "contexto": "Cada desviación estándar (0,325) de exposición a otros grupos armados en zonas antes dominadas por las FARC, tras el cese al fuego: coeficiente 0,418 (e.e. 0,183, 5 %); con controles 0,452, que da 0,15. El documento de trabajo HiCN 289 daba 0,348, es decir 0,11",
+        "donde": "versión publicada (QJPS 17(3)), Tabla 1, columna 1 (p. 335) y texto de la p. 334"
       },
       {
         "nombre": "probabilidad_de_algun_asesinato",
         "valor": 1.7,
         "unidad": "puntos porcentuales",
-        "contexto": "Aumento de 80% sobre la probabilidad previa, significativo al 10%",
+        "contexto": "Aumento de 80% sobre la probabilidad previa, significativo al 10% (cifra del documento de trabajo; no se cotejó con la versión publicada)",
         "donde": "WP 289, Tabla 4 columna 5 (coeficiente 0,052; p. 34) y texto de la p. 16"
       },
       {
         "nombre": "municipios_con_asesinato_por_semestre",
         "valor": 2.1,
         "unidad": "% de municipios por semestre",
-        "contexto": "Línea de base de la muestra",
+        "contexto": "Línea de base de la muestra (cifra del documento de trabajo; no se cotejó con la versión publicada)",
         "donde": "WP 289, texto de las pp. 10-11 y Tabla 2 (media 0,021 del indicador de algún asesinato)"
       }
     ],
     "calidad": "alta",
-    "notas": "Identificación: triple diferencia. La versión publicada (QJPS 17, 317-354, 2022) puede tener otras cifras. El proceso de paz incompleto sube la letalidad contra líderes: es el mecanismo que enlaza sociedad con control territorial armado. Hay unos 64.000 consejos comunales locales según el Ministerio del Interior.",
+    "notas": "Identificación: triple diferencia. La versión publicada (QJPS 17, 317-354, 2022) cambia el efecto principal: 0,14 y no 0,11 (cotejo del 9-dic). La capacidad judicial y electoral atenúa el efecto y la cercanía a bases militares lo amplifica (Tabla 3). El proceso de paz incompleto sube la letalidad contra líderes: es el mecanismo que enlaza sociedad con control territorial armado. Hay unos 64.000 consejos comunales locales según el Ministerio del Interior.",
     "verificado": {
       "estado": "accesible",
-      "como": "verif-F08: WP HiCN 289 (3,6 MB, 200 application/pdf) leído con pdftotext: Tabla 2 (1.069 municipios; 2,1% de municipios con un asesinato por semestre; exposición a otros grupos armados, desviación estándar 0,325); Tabla 4 columna 1: coeficiente 0,348 (error estándar 0,149, 5%) = 0,11 por 100.000 habitantes y duplica el promedio previo; columna 5: 0,052 (10%), 1,7 puntos y 80% (pp. 15-16). La muestra es 2011:1 a 2017:2 (14.966 observaciones), no 2018. Crossref confirma QJPS 17(3): 317-354 (2022). El editor da 403.",
+      "como": "verif-F08: WP HiCN 289 (3,6 MB, 200 application/pdf) leído con pdftotext: Tabla 2 (1.069 municipios; 2,1% de municipios con un asesinato por semestre; exposición a otros grupos armados, desviación estándar 0,325); Tabla 4 columna 1: coeficiente 0,348 (error estándar 0,149, 5%) = 0,11 por 100.000 habitantes y duplica el promedio previo; columna 5: 0,052 (10%), 1,7 puntos y 80% (pp. 15-16). La muestra es 2011:1 a 2017:2 (14.966 observaciones), no 2018. Crossref confirma QJPS 17(3): 317-354 (2022). El editor da 403. | Cotejo del 9-dic-2026 (patrón 22): versión publicada leída en la copia de los autores (encabezado «Quarterly Journal of Political Science, 2022, 17: 317-354»); Tabla 1, columna 1 = 0,418, y Tabla 3.",
       "fecha": "2026-12"
     },
     "cita": "Prem, M., Rivera, A. F., Romero, D. A., Vargas, J. F. (2022). Selective Civilian Targeting: The Unintended Consequences of Partial Peace. Quarterly Journal of Political Science 17(3): 317-354. https://doi.org/10.1561/100.00020088",
@@ -30072,7 +30069,6 @@
       "fiscal"
     ],
     "usos": [
-      "parametro",
       "validacion"
     ],
     "parametros": [
@@ -30099,7 +30095,7 @@
       }
     ],
     "calidad": "media",
-    "notas": "Evaluación de diferencias en diferencias de la reforma de 2012; resultados mayores en firmas pequeñas y en salarios cercanos al mínimo. La magnitud sobre el empleo agregado es menor que en el análisis de plantas. Útil para validar la respuesta de la informalidad a cuñas fiscales.",
+    "notas": "Evaluación de diferencias en diferencias de la reforma de 2012; resultados mayores en firmas pequeñas y en salarios cercanos al mínimo. La magnitud sobre el empleo agregado es menor que en el análisis de plantas. Útil para validar la respuesta de la informalidad a cuñas fiscales. | Rol único (regla 6, corregido en el catálogo el 10-dic-2026): patrón reservado 11 en M6, M9 y M10 (`datos/procedencia.json`); no fija parámetros ni calibra.",
     "verificado": {
       "estado": "accesible",
       "como": "verif-F13 (5-dic-2026): curl: url = 200 text/html; url_datos = 200 application/pdf (825 KB, NBER WP 23308). PDF leído: 8,5 pp (contrato escrito), 12,4 pp (32 %), 11,1 pp (pensión), 13,4 pp (salud), 3,5 pp (15,2 %) y la baja de 13,5 % en aportes; todo coincide.",
@@ -30137,7 +30133,6 @@
       "fiscal"
     ],
     "usos": [
-      "parametro",
       "validacion"
     ],
     "parametros": [
@@ -30164,7 +30159,7 @@
       }
     ],
     "calidad": "alta",
-    "notas": "El diseño aprovecha sectores exentos como control. Es el estudio más prudente sobre empleo: la reforma bajó aportes pero subió el impuesto a la renta; el efecto neto depende de la sensibilidad de las empresas grandes, que los autores no pueden probar.",
+    "notas": "El diseño aprovecha sectores exentos como control. Es el estudio más prudente sobre empleo: la reforma bajó aportes pero subió el impuesto a la renta; el efecto neto depende de la sensibilidad de las empresas grandes, que los autores no pueden probar. | Rol único (regla 6, corregido en el catálogo el 10-dic-2026): patrón reservado 11 en M6, M9 y M10 (`datos/procedencia.json`); no fija parámetros ni calibra.",
     "verificado": {
       "estado": "accesible",
       "como": "verif-F13 (5-dic-2026): curl: LSE url = 200 text/html; PDF = 200 application/pdf (277 KB). PDF leído: +4,3 % en empleo y +2,7 % en salarios, solo micro y pequeñas, unos 145.000 empleos entre ene. y may. 2015, elasticidad «cerca de una cuarta parte» de Kugler y Kugler y no significativa en manufactura. DOI hallado en Crossref (10.31389/eco.51, Economía 18(1):41-74) y agregado a la cita.",
@@ -30201,8 +30196,6 @@
       "fiscal"
     ],
     "usos": [
-      "parametro",
-      "calibracion",
       "validacion"
     ],
     "parametros": [
@@ -30236,7 +30229,7 @@
       }
     ],
     "calidad": "alta",
-    "notas": "Calibra la palanca payrollTax contra la tasa de informalidad: según los autores la reforma explica cerca de la mitad de la baja de informalidad del periodo, no solo el crecimiento. Los efectos son mayores en hombres asalariados y de baja educación.",
+    "notas": "Calibra la palanca payrollTax contra la tasa de informalidad: según los autores la reforma explica cerca de la mitad de la baja de informalidad del periodo, no solo el crecimiento. Los efectos son mayores en hombres asalariados y de baja educación. | Rol único (regla 6, corregido en el catálogo el 10-dic-2026): patrón reservado 11 en M6, M9 y M10 (`datos/procedencia.json`); no fija parámetros ni calibra, así que la frase «calibra la palanca payrollTax» de la ficha de F13 ya no aplica.",
     "verificado": {
       "estado": "accesible",
       "como": "verif-F13 (5-dic-2026): curl: LSE url = 200 text/html; PDF = 200 application/pdf (216 KB). PDF leído: -4,8 pp en los afectados, -2,1 pp en el total (43 % tratados), aportes de 29,5 % a 16,0 %, Antón +3,4 % a +3,7 %, estudios del BID +3,1 % a +3,4 % y Banco Mundial 2,2: todo coincide. DOI Crossref OK (Economía 18(1):125-155).",
@@ -30273,7 +30266,6 @@
       "fiscal"
     ],
     "usos": [
-      "parametro",
       "validacion"
     ],
     "parametros": [
@@ -30293,7 +30285,7 @@
       }
     ],
     "calidad": "media",
-    "notas": "Efecto en empleo más alto que el de Bernal y otros (2017). Mismo evento y datos de nómina, pero método instrumental; el rango entre estudios sirve como incertidumbre estructural del parámetro.",
+    "notas": "Efecto en empleo más alto que el de Bernal y otros (2017). Mismo evento y datos de nómina, pero método instrumental; el rango entre estudios sirve como incertidumbre estructural del parámetro. | Rol único (regla 6, corregido en el catálogo el 10-dic-2026): patrón reservado 11 en M6, M9 y M10 (`datos/procedencia.json`); no fija parámetros ni calibra.",
     "verificado": {
       "estado": "solo_pagina",
       "como": "verif-F13 (5-dic-2026): curl: url econpapers HEAD 404 pero GET con redirección = 206 text/html; resumen leído con WebFetch: 213.000 empleos de corto plazo (variables instrumentales) y 600 mil de largo plazo. url_datos (DOI 10.32468/be.971) responde 200 text/html pero es la página de captcha Radware de BanRep, no el PDF. Corregida la nota del 600.000 (inglés «más de», español «casi»).",
@@ -30982,48 +30974,6 @@
     ]
   },
   {
-    "id": "f13-van-den-bulte-stremersch-2004-q-p",
-    "nombre": "Social Contagion and Income Heterogeneity in New Product Diffusion: A Meta-Analytic Test",
-    "tipo": "estudio",
-    "productor": "Christophe Van den Bulte y Stefan Stremersch; Marketing Science 23(4):530-544",
-    "url": "https://doi.org/10.1287/mksc.1040.0054",
-    "url_datos": null,
-    "acceso": "pago",
-    "licencia": null,
-    "formato": "pdf",
-    "cobertura": {
-      "desde": null,
-      "hasta": null,
-      "huecos": "Metaanálisis del cociente q/p; valores no extraídos."
-    },
-    "unidad": "estudio (metaanálisis)",
-    "variables": [
-      "cociente q/p",
-      "Gini del país",
-      "dimensiones culturales de Hofstede"
-    ],
-    "modulos": [
-      "parametros",
-      "externo",
-      "opinion"
-    ],
-    "usos": [
-      "parametro"
-    ],
-    "parametros": [],
-    "calidad": "alta",
-    "notas": "El cociente q/p sube con la desigualdad del ingreso, lo que apoya la interpretación de umbrales heterogéneos: útil para decidir si la difusión de celular o internet en Colombia debe depender del Gini.",
-    "verificado": {
-      "estado": "solo_pagina",
-      "como": "verif-F13 (5-dic-2026): curl: doi.org -> pubsonline.informs.org = 403 text/html (bloquea a curl); título, autores y revista confirmados en Crossref (Marketing Science 23(4):530-544, 2004); texto no leído.",
-      "fecha": "2026-12"
-    },
-    "cita": "Van den Bulte, C. y Stremersch, S. (2004). Social Contagion and Income Heterogeneity in New Product Diffusion: A Meta-Analytic Test. Marketing Science, 23(4), 530-544. https://doi.org/10.1287/mksc.1040.0054",
-    "catalogos": [
-      "F13"
-    ]
-  },
-  {
     "id": "f13-centola-macy-2007-contagio-complejo",
     "nombre": "Complex Contagions and the Weakness of Long Ties",
     "tipo": "estudio",
@@ -31525,7 +31475,7 @@
   },
   {
     "id": "f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica",
-    "nombre": "The Rise and Persistence of Illegal Crops: coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
+    "nombre": "The Rise and Persistence of Illegal Crops (REStat 2023): artículo y paquete de réplica con coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
     "tipo": "replicacion",
     "productor": "Mounu Prem, Juan F. Vargas y Daniel Mejía; Harvard Dataverse; Review of Economics and Statistics 105(2):344-358",
     "url": "https://doi.org/10.7910/DVN/RUTN7X",
@@ -31534,9 +31484,9 @@
     "licencia": "CC0 1.0",
     "formato": "tab (Stata original); los datos de grilla están fuera del paquete",
     "cobertura": {
-      "desde": 2008,
+      "desde": 2000,
       "hasta": 2018,
-      "huecos": "MainData.tab cubre 2011-2018 (1.092 municipios, 8.736 filas); MainData_Long.tab cubre 2008-2018 con 10 variables (12.012 filas). Los datos de grilla de coca usados en dos regresiones y dos figuras no están en el paquete (se piden aparte, según el README). Los precios de la coca faltan en 2017."
+      "huecos": "MainData.tab cubre 2011-2018 (1.092 municipios, 8.736 filas); MainData_Long.tab cubre 2008-2018 con 10 variables (12.012 filas). Los datos de grilla de coca usados en dos regresiones y dos figuras no están en el paquete (se piden aparte, según el README). Los precios de la coca faltan en 2017. La trayectoria nacional de 2000 a 2017 viene del texto del artículo (figura 1 y sección 2); los coeficientes del cuadro principal no se transcribieron."
     },
     "unidad": "municipio-anual",
     "variables": [
@@ -31547,32 +31497,61 @@
       "FARC1, battalion_announcement, LabsDestuction, gold_11, dist_min, airportsR80, lndis_sea, lndis_ven",
       "suitability, ShaptaPalma, ShaptaCacao",
       "Data_PricesCoca: precio de hoja, pasta e hidrocloruro 2005-2018",
-      "Data_CountryCoca: coca de Colombia, Perú y Bolivia"
+      "Data_CountryCoca: coca de Colombia, Perú y Bolivia",
+      "hectáreas de coca",
+      "idoneidad ecológica para coca",
+      "probabilidad de PNIS",
+      "presencia de grupos armados"
     ],
     "modulos": [
       "ilegal",
       "territorio",
       "estado",
       "externo",
-      "parametros"
+      "parametros",
+      "tierra",
+      "alianzas"
     ],
     "usos": [
-      "calibracion",
-      "validacion",
-      "entrada",
-      "parametro"
+      "validacion"
     ],
-    "parametros": [],
+    "parametros": [
+      {
+        "nombre": "Trayectoria del cultivo de coca",
+        "valor": "163.000 (2000); 80.000 (2004); 100.000 (2007); 48.000 (2012 y 2013); récord histórico en 2017",
+        "unidad": "hectáreas",
+        "contexto": "Cuatro fases: caída con Plan Colombia, estabilidad, segunda caída y auge desde 2014",
+        "donde": "figura 1 y texto de la sección 2"
+      },
+      {
+        "nombre": "Municipios elegibles para el programa de sustitución (PNIS) en 2017",
+        "valor": 77,
+        "unidad": "municipios",
+        "contexto": "56 lo habían recibido a mediados de 2019",
+        "donde": "nota al pie 17"
+      },
+      {
+        "nombre": "Fecha del anuncio que desató el auge",
+        "valor": "16-may-2014",
+        "unidad": "fecha",
+        "contexto": "Comunicado conjunto n.º 36 de La Habana; PA-X lo fecha el 2014-05-16 («Solución al Problema de las Drogas Ilícitas»)",
+        "donde": "resumen"
+      }
+    ],
     "calidad": "alta",
-    "notas": "CC0. Por el título y las variables (announcement, PNIS, pr_PNIS), estudia un anuncio de política que promete beneficios a quien tiene coca y cómo eso atrae siembras que persisten. Es la mejor fuente de paquete abierto para la oferta de coca municipal reciente, y trae los precios de la coca como entrada. El cuerpo del efecto (magnitud del salto en siembras) debe tomarse de la tabla principal del artículo; no la verifiqué.",
+    "notas": "CC0. Por el título y las variables (announcement, PNIS, pr_PNIS), estudia un anuncio de política que promete beneficios a quien tiene coca y cómo eso atrae siembras que persisten. Es la mejor fuente de paquete abierto para la oferta de coca municipal reciente, y trae los precios de la coca como entrada. El cuerpo del efecto (magnitud del salto en siembras) debe tomarse de la tabla principal del artículo; no la verifiqué. | [F18 · prem-vargas-mejia-2023-anuncio-coca] El anuncio vino de una mesa con terceros garantes (Cuba y Noruega): el choque es una política de paz con incentivos mal fijados. El efecto fue mayor donde había grupos armados que se beneficiaban de la coca. Reverificado (verif-F18): en el texto, coca de 163.000 ha (2000) a 80.000 (2004), −51 %; 100.000 en 2007; 48.000 en 2012 y 2013; récord de 171.000 en 2017; 77 municipios elegibles al PNIS en 2017 y 56 con programa en el primer semestre de 2019. La ficha de RePEc de REStat 105(2) responde 200. | Unidos el 10-dic-2026 (M0.11, paquete y artículo): el artículo era `prem-vargas-mejia-2023-anuncio-coca` en F18 (versión de trabajo: https://cmepr.gmu.edu/wp-content/uploads/2020/01/Vargas_Rise_Persistance_Illegal_Crops.pdf). Rol único (regla 6): patrón reservado 23, en M4 y en M6; no fija parámetros ni calibra, así que sus usos quedan en «validación».",
     "verificado": {
       "estado": "accesible",
-      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (MainData.tab, 4,067,226 bytes, id 4442006); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. Descargados MainData.tab (8.736 filas × 77 columnas = 1.092 municipios × 8 años, 2011-2018), MainData_Long.tab (12.012 filas × 10 columnas, 2008-2018, 1.092 municipios), Data_PricesCoca.tab (2005-2018 sin 2017; hoja, pasta e hidrocloruro) y README.rtf.",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (MainData.tab, 4,067,226 bytes, id 4442006); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. Descargados MainData.tab (8.736 filas × 77 columnas = 1.092 municipios × 8 años, 2011-2018), MainData_Long.tab (12.012 filas × 10 columnas, 2008-2018, 1.092 municipios), Data_PricesCoca.tab (2005-2018 sin 2017; hoja, pasta e hidrocloruro) y README.rtf. | [F18 · prem-vargas-mejia-2023-anuncio-coca] PDF descargado con WebFetch y texto extraído con un lector propio",
       "fecha": "2026-12"
     },
     "cita": "Prem, M., Vargas, J. F. y Mejía, D. (2023). The Rise and Persistence of Illegal Crops: Evidence from a Naive Policy Announcement. Review of Economics and Statistics, 105(2), 344-358. Datos: Harvard Dataverse, doi:10.7910/DVN/RUTN7X.",
     "catalogos": [
-      "F14"
+      "F14",
+      "F18"
+    ],
+    "ids_unidos": [
+      "prem-vargas-mejia-2023-anuncio-coca"
     ]
   },
   {
@@ -40443,7 +40422,8 @@
     "modulos": [
       "parametros",
       "opinion",
-      "sociedad"
+      "sociedad",
+      "externo"
     ],
     "usos": [
       "parametro"
@@ -40465,15 +40445,19 @@
       }
     ],
     "calidad": "alta",
-    "notas": "Valores del documento de trabajo de 2003: la versión publicada puede diferir. Contagio y heterogeneidad no se separan del todo. Los valores de Hofstede para Colombia no se verificaron. Verificación (verif-F17): coeficientes de la Tabla 2, modelo 3 confirmados (LNGINI 12,593, t 3,90; IDV -0,109; PDI 0,100; MAS 0,277). Cuidado al extrapolar: las variables están centradas en la media, LNGINI va de -1,16 a -0,49 (Gini de 0,31 a 0,61) con media -1,02 (Gini de 0,36) y una desviación de 0,13; el Gini de Colombia, cerca de 0,5, está en el rango pero a 2-3 desviaciones de la media, lo que multiplica q/p por más de 100 en la fórmula. Con estándares en competencia el efecto simple del Gini es negativo (-2,7 a -3,5). Usarlo como dirección, no como punto.",
+    "notas": "Valores del documento de trabajo de 2003: la versión publicada puede diferir. Contagio y heterogeneidad no se separan del todo. Los valores de Hofstede para Colombia no se verificaron. Verificación (verif-F17): coeficientes de la Tabla 2, modelo 3 confirmados (LNGINI 12,593, t 3,90; IDV -0,109; PDI 0,100; MAS 0,277). Cuidado al extrapolar: las variables están centradas en la media, LNGINI va de -1,16 a -0,49 (Gini de 0,31 a 0,61) con media -1,02 (Gini de 0,36) y una desviación de 0,13; el Gini de Colombia, cerca de 0,5, está en el rango pero a 2-3 desviaciones de la media, lo que multiplica q/p por más de 100 en la fórmula. Con estándares en competencia el efecto simple del Gini es negativo (-2,7 a -3,5). Usarlo como dirección, no como punto. | [F13 · f13-van-den-bulte-stremersch-2004-q-p] El cociente q/p sube con la desigualdad del ingreso, lo que apoya la interpretación de umbrales heterogéneos: útil para decidir si la difusión de celular o internet en Colombia debe depender del Gini. | Unidos el 10-dic-2026 (M0.11, mismo DOI): la ficha de F13 era la versión publicada, sin valores extraídos.",
     "verificado": {
       "estado": "accesible",
-      "como": "PDF descargado y leído con pdftotext; verif-F17: PDF releído: Tabla 2, modelo 3, y rango del Gini de la muestra",
+      "como": "PDF descargado y leído con pdftotext; verif-F17: PDF releído: Tabla 2, modelo 3, y rango del Gini de la muestra | [F13 · f13-van-den-bulte-stremersch-2004-q-p] verif-F13 (5-dic-2026): curl: doi.org -> pubsonline.informs.org = 403 text/html (bloquea a curl); título, autores y revista confirmados en Crossref (Marketing Science 23(4):530-544, 2004); texto no leído.",
       "fecha": "2026-12"
     },
-    "cita": "Van den Bulte, C. y Stremersch, S. (2004). Social Contagion and Income Heterogeneity in New Product Diffusion: A Meta-Analytic Test. Marketing Science 23(4): 530-544.",
+    "cita": "Van den Bulte, C. y Stremersch, S. (2004). Social Contagion and Income Heterogeneity in New Product Diffusion: A Meta-Analytic Test. Marketing Science 23(4): 530-544. https://doi.org/10.1287/mksc.1040.0054",
     "catalogos": [
+      "F13",
       "F17"
+    ],
+    "ids_unidos": [
+      "f13-van-den-bulte-stremersch-2004-q-p"
     ]
   },
   {
@@ -41551,74 +41535,6 @@
     ]
   },
   {
-    "id": "prem-vargas-mejia-2023-anuncio-coca",
-    "nombre": "Mejía, Prem y Vargas (2023): auge y persistencia de la coca tras un anuncio ingenuo de política en la mesa de La Habana",
-    "tipo": "estudio",
-    "productor": "Review of Economics and Statistics 105(2); documento de trabajo",
-    "url": "https://cmepr.gmu.edu/wp-content/uploads/2020/01/Vargas_Rise_Persistance_Illegal_Crops.pdf",
-    "url_datos": null,
-    "acceso": "abierto",
-    "licencia": null,
-    "formato": "pdf",
-    "cobertura": {
-      "desde": 2000,
-      "hasta": 2018,
-      "huecos": "No se transcribieron los coeficientes del cuadro principal."
-    },
-    "unidad": "municipio-anual",
-    "variables": [
-      "hectáreas de coca",
-      "idoneidad ecológica para coca",
-      "probabilidad de PNIS",
-      "presencia de grupos armados"
-    ],
-    "modulos": [
-      "parametros",
-      "ilegal",
-      "tierra",
-      "territorio",
-      "alianzas"
-    ],
-    "usos": [
-      "parametro",
-      "validacion"
-    ],
-    "parametros": [
-      {
-        "nombre": "Trayectoria del cultivo de coca",
-        "valor": "163.000 (2000); 80.000 (2004); 100.000 (2007); 48.000 (2012 y 2013); récord histórico en 2017",
-        "unidad": "hectáreas",
-        "contexto": "Cuatro fases: caída con Plan Colombia, estabilidad, segunda caída y auge desde 2014",
-        "donde": "figura 1 y texto de la sección 2"
-      },
-      {
-        "nombre": "Municipios elegibles para el programa de sustitución (PNIS) en 2017",
-        "valor": 77,
-        "unidad": "municipios",
-        "contexto": "56 lo habían recibido a mediados de 2019",
-        "donde": "nota al pie 17"
-      },
-      {
-        "nombre": "Fecha del anuncio que desató el auge",
-        "valor": "16-may-2014",
-        "unidad": "fecha",
-        "contexto": "Comunicado conjunto n.º 36 de La Habana; PA-X lo fecha el 2014-05-16 («Solución al Problema de las Drogas Ilícitas»)",
-        "donde": "resumen"
-      }
-    ],
-    "calidad": "alta",
-    "notas": "El anuncio vino de una mesa con terceros garantes (Cuba y Noruega): el choque es una política de paz con incentivos mal fijados. El efecto fue mayor donde había grupos armados que se beneficiaban de la coca. Reverificado (verif-F18): en el texto, coca de 163.000 ha (2000) a 80.000 (2004), −51 %; 100.000 en 2007; 48.000 en 2012 y 2013; récord de 171.000 en 2017; 77 municipios elegibles al PNIS en 2017 y 56 con programa en el primer semestre de 2019. La ficha de RePEc de REStat 105(2) responde 200.",
-    "verificado": {
-      "estado": "accesible",
-      "como": "PDF descargado con WebFetch y texto extraído con un lector propio",
-      "fecha": "2026-12"
-    },
-    "cita": "Mejía, D., Prem, M. y Vargas, J. F. (2023). The Rise and Persistence of Illegal Crops: Evidence from a Naive Policy Announcement. Review of Economics and Statistics 105(2): 344-358.",
-    "catalogos": [
-      "F18"
-    ]
-  },
-  {
     "id": "unodc-simci-coca-colombia",
     "nombre": "UNODC y Gobierno de Colombia (SIMCI): monitoreo de cultivos de coca y producción potencial de cocaína",
     "tipo": "serie",
@@ -42351,64 +42267,6 @@
       "fecha": "2026-12"
     },
     "cita": "Consejo de Seguridad de la ONU. Resolución 2798 (2025), adoptada el 31-oct-2025; comunicado de prensa SC/16209.",
-    "catalogos": [
-      "F18"
-    ]
-  },
-  {
-    "id": "caruso-et-al-2021-migracion-salarios",
-    "nombre": "Caruso, Gómez Cañón y Mueller (2021): efectos de contagio de la crisis venezolana, migración y mercado laboral en Colombia",
-    "tipo": "estudio",
-    "productor": "Oxford Economic Papers 73(2)",
-    "url": "https://ideas.repec.org/a/oup/oxecpp/v73y2021i2p771-795..html",
-    "url_datos": null,
-    "acceso": "abierto",
-    "licencia": null,
-    "formato": "pdf",
-    "cobertura": {
-      "desde": 2012,
-      "hasta": 2018,
-      "huecos": "El texto completo es de suscripción; el resumen de RePEc confirma el efecto de −10 puntos y el aumento de 0,2 puntos en la participación de migrantes en 2017, pero no los años de la muestra (2012-2018 no confirmados)."
-    },
-    "unidad": "áreas urbanas (unidad exacta no leída; datos administrativos de alta frecuencia)",
-    "variables": [
-      "participación de inmigrantes",
-      "salario informal",
-      "empleo"
-    ],
-    "modulos": [
-      "parametros",
-      "economia",
-      "sociedad",
-      "externo"
-    ],
-    "usos": [
-      "parametro"
-    ],
-    "parametros": [
-      {
-        "nombre": "Efecto de 1 punto porcentual más de inmigración venezolana sobre el salario informal urbano",
-        "valor": -10,
-        "unidad": "puntos porcentuales",
-        "contexto": "Según el resumen; el salario urbano total cae 2 puntos cuando la participación sube 0,2 puntos en 2017",
-        "donde": "resumen"
-      },
-      {
-        "nombre": "Efecto sobre el salario por hora en otra estimación (Peñaloza-Pacheco)",
-        "valor": -0.4,
-        "unidad": "%",
-        "contexto": "Leonardo Peñaloza-Pacheco (2022, Journal for Labour Market Research): 1 punto porcentual más de oferta laboral por migración baja 0,4 % el salario por hora de los colombianos (resumen); mayor caída en hombres, poco calificados e informales",
-        "donde": "extracto de búsqueda"
-      }
-    ],
-    "calidad": "media",
-    "notas": "Los efectos laborales son contradictorios entre estudios: Delgado-Prieto halla que el choque lo absorbe el sector informal y baja el empleo formal. Para el motor de economía conviene usar el rango, no un punto.",
-    "verificado": {
-      "estado": "solo_pagina",
-      "como": "curl GET 200 a la ficha de IDEAS; resumen leído (−10 puntos por 1 punto; −2 puntos con 0,2 puntos en 2017); −0,4 % de Peñaloza-Pacheco leído en el resumen de la versión publicada; reverificado el 5-dic-2026",
-      "fecha": "2026-12"
-    },
-    "cita": "Caruso, G., Gómez Cañón, C. y Mueller, V. (2021). Spillover effects of the Venezuelan crisis: migration impacts in Colombia. Oxford Economic Papers 73(2): 771-795.",
     "catalogos": [
       "F18"
     ]
@@ -48637,9 +48495,9 @@
     "cobertura": {
       "desde": null,
       "hasta": 2017,
-      "huecos": "Año de inicio no verificado; el resumen habla del aumento de 2017; no se leyó el texto (EconPapers devolvió 404 y el editor 403)."
+      "huecos": "Año de inicio no verificado; el resumen habla del aumento de 2017; no se leyó el texto (EconPapers devolvió 404 y el editor 403). F18 la daba como 2012-2018, sin confirmar en el texto."
     },
-    "unidad": "departamento-trimestre",
+    "unidad": "sin confirmar (F20: departamento-trimestre; F18: áreas urbanas con datos administrativos de alta frecuencia)",
     "variables": [
       "salarios informales",
       "empleo",
@@ -48649,7 +48507,8 @@
     "modulos": [
       "economia",
       "externo",
-      "sociedad"
+      "sociedad",
+      "parametros"
     ],
     "usos": [
       "parametro"
@@ -48664,15 +48523,19 @@
       }
     ],
     "calidad": "media",
-    "notas": "Es el extremo alto del rango de la literatura (comparar −0,4 % de Peñaloza-Pacheco y −1 % del ingreso laboral de Lombardo et al.).",
+    "notas": "Es el extremo alto del rango de la literatura (comparar −0,4 % de Peñaloza-Pacheco y −1 % del ingreso laboral de Lombardo et al.). | [F18 · caruso-et-al-2021-migracion-salarios] Los efectos laborales son contradictorios entre estudios: Delgado-Prieto halla que el choque lo absorbe el sector informal y baja el empleo formal. Para el motor de economía conviene usar el rango, no un punto. | Unidos el 10-dic-2026 (M0.11, mismos autores, año y título). El −10 de las dos fichas es el mismo valor del resumen; el −0,4 % de Peñaloza-Pacheco que traía la ficha de F18 es de otro estudio y está en su propia ficha (`penaloza-pacheco-2022-mercado-laboral`).",
     "verificado": {
       "estado": "solo_pagina",
-      "como": "DOI confirmado en Crossref (10.1093/oep/gpz072); editor devuelve 403; magnitud tomada del resumen mostrado por un buscador, sin lectura del artículo; verif-F20 (5-dic-2026): resumen leído en Crossref: +1 pp de inmigración venezolana reduce 10 pp los salarios informales urbanos; con el aumento de 0,2 pp de 2017, los salarios urbanos habrían bajado 2 pp en total; artículo completo no leído (editor 403)",
+      "como": "DOI confirmado en Crossref (10.1093/oep/gpz072); editor devuelve 403; magnitud tomada del resumen mostrado por un buscador, sin lectura del artículo; verif-F20 (5-dic-2026): resumen leído en Crossref: +1 pp de inmigración venezolana reduce 10 pp los salarios informales urbanos; con el aumento de 0,2 pp de 2017, los salarios urbanos habrían bajado 2 pp en total; artículo completo no leído (editor 403) | [F18 · caruso-et-al-2021-migracion-salarios] curl GET 200 a la ficha de IDEAS; resumen leído (−10 puntos por 1 punto; −2 puntos con 0,2 puntos en 2017); −0,4 % de Peñaloza-Pacheco leído en el resumen de la versión publicada; reverificado el 5-dic-2026",
       "fecha": "2026-12"
     },
     "cita": "Caruso, G., Gómez Cañón, C. y Mueller, V. (2021). Spillover effects of the Venezuelan crisis: migration impacts in Colombia. Oxford Economic Papers, 73(2), 771-795. https://doi.org/10.1093/oep/gpz072",
     "catalogos": [
+      "F18",
       "F20"
+    ],
+    "ids_unidos": [
+      "caruso-et-al-2021-migracion-salarios"
     ]
   },
   {
@@ -50008,7 +49871,7 @@
       }
     ],
     "calidad": "alta",
-    "notas": "Carátula: 26 de agosto de 2022; el archivo se llama 2022-08-25. Definición: tasa de evasión = evasión / recaudo potencial (cuentas nacionales del DANE), la misma forma de la identidad de M2. Trampas: (a) las tablas 13 y 14 (recaudo máximo si se elimina toda la evasión: RPJ 25,8 billones, IVA 29,8 billones, 3,8 % del PIB) no se reproducen con la tasa y el recaudo proyectado de 2023 de la tabla 13 (recaudo × tasa da 28,6 y 14,2; recaudo × tasa/(1 - tasa) da 41,8 y 18,5): usar las tasas, no esos montos; (b) el enlace que cita el documento para la respuesta de la DIAN a la Cámara (21-oct-2021) devuelve 410; (c) la tabla 6 se extrae del PDF con las filas mezcladas: las filas correctas están en el gráfico 1.",
+    "notas": "Carátula: 26 de agosto de 2022; el archivo se llama 2022-08-25. Definición: tasa de evasión = evasión / recaudo potencial (cuentas nacionales del DANE), la misma forma de la identidad de M2. Trampas: (a) las tablas 13 y 14 (recaudo máximo si se elimina toda la evasión: RPJ 25,8 billones, IVA 29,8 billones, 3,8 % del PIB) no se reproducen con la tasa y el recaudo proyectado de 2023 de la tabla 13 (recaudo × tasa da 28,6 y 14,2; recaudo × tasa/(1 - tasa) da 41,8 y 18,5): usar las tasas, no esos montos; (b) el enlace que cita el documento para la respuesta de la DIAN a la Cámara (21-oct-2021) devuelve 410; (c) la tabla 6 se extrae del PDF con las filas mezcladas: las filas correctas están en el gráfico 1. Cotejo del 9-dic (patrón 8.d): el original de la DIAN (Ávila y Cruz 2015, Documento Web 057, Cuadro 13) da 26,1 y 24,9 en 2009 y 2010, y no 26,6 y 25,3 como el gráfico 1 de este documento; los demás años coinciden. La DIAN parece haber revisado esos dos años.",
     "verificado": {
       "estado": "accesible",
       "como": "hueco-1: GET 200 application/pdf, 811.566 bytes, 20 páginas, SHA-256 fd61ac723f9d38cd...; tablas 4, 5, 6 y gráfico 1 leídos con las posiciones de texto; promedios recalculados y 13 etiquetas del gráfico cotejadas con las tablas.",
@@ -51753,19 +51616,19 @@
       "estado"
     ],
     "usos": [
-      "parametro"
+      "validacion"
     ],
     "parametros": [
       {
         "nombre": "Efecto de subir la probabilidad de auditoría de 4 % a 100 % sobre el gasto no explicado",
         "valor": -8,
         "unidad": "puntos porcentuales del gasto",
-        "contexto": "Aldeas de Indonesia; el efecto cubre el monto total de los caminos. Es el ancla de la elasticidad de la fuga frente a la detección: la fuga no desaparece aunque se audite todo.",
+        "contexto": "Aldeas de Indonesia; el efecto cubre el monto total de los caminos. Mide la elasticidad de la fuga frente a la detección: la fuga no desaparece aunque se audite todo. Es patrón reservado de M3, no ancla (regla 6).",
         "donde": "NBER w11753, resumen (leído por WebFetch)"
       }
     ],
     "calidad": "alta",
-    "notas": "El resumen se leyó en la página del NBER; el cuerpo no. Validez externa a Colombia incierta.",
+    "notas": "El resumen se leyó en la página del NBER; el cuerpo no. Validez externa a Colombia incierta. | Rol único (regla 6, corregido en el catálogo el 10-dic-2026): patrón reservado de E2 en M3 (`datos/procedencia.json`). No es ancla del costo de exposición de M6, que no lo usa.",
     "verificado": {
       "estado": "solo_pagina",
       "como": "curl 200 a la página del NBER; Crossref confirma el DOI 10.1086/517935 (JPE 115(2), 200-249, 2007); WebFetch leyó el resumen y el efecto de 8 puntos.",
@@ -57796,7 +57659,7 @@
     "nombre": "Laeven y Valencia (2018): Systemic Banking Crises Revisited (IMF Working Paper WP/18/206)",
     "tipo": "estudio",
     "productor": "Luc Laeven y Fabian Valencia; Fondo Monetario Internacional",
-    "url": null,
+    "url": "https://www.imf.org/-/media/files/publications/wp/2018/wp18206.pdf",
     "url_datos": null,
     "acceso": "abierto",
     "licencia": null,
@@ -57821,35 +57684,35 @@
     ],
     "parametros": [
       {
-        "nombre": "Colombia, crisis de 1982-1986: costo fiscal",
-        "valor": "13,2 % bruto y 10,2 % neto",
+        "nombre": "Colombia, crisis de 1982: costo fiscal",
+        "valor": "5,0 % bruto y 5,0 % neto",
         "unidad": "% del PIB",
-        "contexto": "",
-        "donde": "cuadro 2"
+        "contexto": "coincide con Honohan y Klingebiel (2000) y Laeven y Valencia (2008)",
+        "donde": "Tabla 2 (p. 34), fila Colombia 1982-1982, en orden de lectura del PDF"
       },
       {
-        "nombre": "Colombia, crisis de 1982-1986: pérdida de producto",
-        "valor": 19.4,
-        "unidad": "% del PIB",
+        "nombre": "Colombia, crisis de 1982: pérdida de producto",
+        "valor": 47.0,
+        "unidad": "% del PIB tendencial",
         "contexto": "",
-        "donde": "cuadro 2"
+        "donde": "Tabla 2 (p. 34), fila Colombia 1982-1982, en orden de lectura del PDF"
       },
       {
-        "nombre": "Colombia, crisis de 1982-1986: mora pico",
-        "valor": 16.0,
+        "nombre": "Colombia, crisis de 1982: mora pico",
+        "valor": 4.1,
         "unidad": "% de la cartera",
         "contexto": "",
-        "donde": "cuadro 2"
+        "donde": "Tabla 2 (p. 34), fila Colombia 1982-1982, en orden de lectura del PDF"
       }
     ],
     "calidad": "alta",
-    "notas": "Agregado por la integración del 8-dic-2026: propuesto por M11 (motor financiero, decisión D8) en «Cambios del 8-dic» (Para la integración). Patrón reservado 34 de M11 (costo de la crisis de 1982-1986: el costo bruto del modelo debe caer entre 5,0 % y 13,2 % del PIB); nunca ajusta ni fija nada. El 5,0 % es de Honohan y Klingebiel (2000) y Laeven y Valencia (2008), vía FOGAFIN.",
+    "notas": "Agregado por la integración del 8-dic-2026 (M11, decisión D8). Corregido el 9-dic: los valores de M11 (13,2 % bruto, 10,2 % neto, 19,4 % de pérdida y 16,0 % de mora) eran de otras filas de la Tabla 2 (Brasil 1994 y China 1998), leídas de una extracción con las filas desalineadas. En orden de lectura, Colombia 1982 da 47,0 / 5,0 / 5,0 / 16,5 / 21,1 / 7,7 / 4,1 / 16,6 (pérdida de producto, costo fiscal bruto y neto, costo en % de los activos financieros, liquidez pico, apoyo de liquidez, mora pico y alza de la deuda pública). Colombia 1998-2000: 43,4 / 6,3 / 2,5. Patrón reservado 34 de M11: el costo bruto del modelo entre ×0,5 y ×2 de 5,0 %.",
     "verificado": {
       "estado": "leido",
-      "como": "M11 (8-dic-2026): leído en el original (cuadro 2), según el documento de M11; sin URL. La integración no repitió la lectura.",
+      "como": "Cotejo del 9-dic-2026 (patrón 34): PDF del FMI bajado y leído con pdftotext en orden de lectura (-raw); se comprobó que la fila de 13,2 / 10,2 es la de Brasil 1994 y que Chile 1981 (42,9 bruto, 16,8 neto) cae donde corresponde.",
       "fecha": "2026-12"
     },
-    "cita": "Laeven, L. y Valencia, F. (2018). Systemic Banking Crises Revisited. IMF Working Paper WP/18/206. URL no consignada por M11.",
+    "cita": "Laeven, L. y Valencia, F. (2018). Systemic Banking Crises Revisited. IMF Working Paper WP/18/206.",
     "catalogos": []
   },
   {
@@ -59956,12 +59819,12 @@
     "url": "https://doi.org/10.1016/j.worlddev.2007.04.013",
     "url_datos": null,
     "acceso": "pago",
-    "licencia": "Artículo de pago (Elsevier); solo se leyó el resumen",
+    "licencia": "Artículo de pago (Elsevier); el documento de trabajo es abierto",
     "formato": "pdf",
     "cobertura": {
       "desde": null,
       "hasta": null,
-      "huecos": "Encuesta a hogares desplazados; el texto y las tablas no se leyeron (ScienceDirect y SSRN dieron 403 en la búsqueda de fuentes)."
+      "huecos": "Encuesta SIDP-2000: 200 hogares desplazados en Bogotá, Cartagena y Medellín y una muestra de no desplazados en las zonas de origen. Las tablas de la versión publicada no se leyeron (pago)."
     },
     "unidad": "hogar desplazado",
     "variables": [
@@ -59980,18 +59843,1010 @@
         "nombre": "Pérdida de bienestar del hogar desplazado",
         "valor": 0.37,
         "unidad": "fracción del valor presente del consumo agregado rural de toda la vida",
-        "contexto": "cifra del resumen (IDEAS/RePEc), tal como la toma la matriz de choques; no separa la tierra de los demás activos",
-        "donde": "resumen"
+        "contexto": "modelo agregado; media entre hogares, desviación estándar de 66 %; desplazamiento preventivo 20 % y reactivo 33 %; baja con el consumo (mediana cerca de 72 % en el primer cuartil y media de unos 6 % en el cuarto). No separa la tierra de los demás activos",
+        "donde": "Tabla 5 del documento de trabajo (Documento CEDE 2005-35); el resumen de la versión publicada da el mismo 37 %"
       }
     ],
     "calidad": "media",
-    "notas": "Agregada al catálogo en la revisión de procedencia de E0 (9-dic): la matriz de choques la citaba en migratorio.tierra (ancla) sin entrada en el catálogo. Una sola fuente y solo el resumen: hay que leer el texto antes de sellar el valor.",
+    "notas": "Agregada en la revisión de procedencia de E0 (9-dic): la matriz de choques la cita en migratorio.tierra (ancla). Una sola fuente. El texto del documento de trabajo se leyó el 9-dic y confirma el 0,37.",
     "verificado": {
-      "estado": "solo_pagina",
-      "como": "Revisión de E0, 9-dic-2026: Crossref (api.crossref.org/works/10.1016/j.worlddev.2007.04.013) confirma título, revista, volumen 36, número 4, páginas 659-676, abril de 2008, y los autores Ibáñez y Vélez. El 0,37 es del resumen; el texto no se leyó.",
+      "estado": "leido",
+      "como": "Revisión de E0, 9-dic-2026: Crossref confirma título, revista, volumen 36(4) y páginas 659-676. Se leyó el texto completo del documento de trabajo (Documento CEDE 2005-35, repositorio de Uniandes, hdl 1992/7941): la Tabla 5 da el 37 %.",
       "fecha": "2026-12"
     },
     "cita": "Ibáñez, A. M. y Vélez, C. E. (2008). Civil Conflict and Forced Migration: The Micro Determinants and Welfare Losses of Displacement in Colombia. World Development 36(4): 659-676.",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "ocde-cad-dac2a-aod-eeuu-colombia",
+    "nombre": "OCDE, Comité de Ayuda al Desarrollo (CAD), tabla DAC2A: desembolsos de ayuda oficial al desarrollo (AOD) de EE. UU. a Colombia, 1960-2024",
+    "tipo": "serie",
+    "productor": "OCDE, Comité de Ayuda al Desarrollo (CAD), Dirección de Cooperación para el Desarrollo; flujo SDMX OECD.DCD.FSD, DSD_DAC2@DF_DAC2A, versión 1.7",
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_DAC2%40DF_DAC2A&df[ag]=OECD.DCD.FSD",
+    "url_datos": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/USA.COL.........?startPeriod=1960&dimensionAtObservation=AllDimensions",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "csv|api",
+    "cobertura": {
+      "desde": 1960,
+      "hasta": 2024,
+      "huecos": "Par donante EE. UU. y receptor Colombia: 19 medidas, 1.518 filas (759 a precios corrientes y 759 a precios constantes de 2024). La AOD neta (206), el porcentaje del INB (286) y la AOD per cápita (296) tienen 64 años: falta 1993. La AOD bruta (240) y las donaciones (201) tienen 65 años sin faltantes. No hay 2025. La AOD neta es negativa en 1960, 1977, 1979-1991 y 1994 (los reembolsos de préstamos superan los desembolsos nuevos)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "AOD neta, desembolsos (medida 206), millones de USD corrientes y constantes de 2024",
+      "AOD bruta (240)",
+      "donaciones de AOD (201)",
+      "AOD como porcentaje del INB del receptor (286)",
+      "AOD per cápita (296)",
+      "préstamos de AOD: desembolsos netos (218), brutos (204) y reembolsos (205)",
+      "cooperación técnica (207)",
+      "ayuda humanitaria (216)",
+      "ayuda alimentaria de desarrollo (213)",
+      "condonación de deuda (212), alivio neto de deuda (255), otras donaciones de deuda (221) y contrapartidas del alivio de deuda (215)",
+      "AOD total neta sin alivio de deuda (250)",
+      "AOD multilateral imputada (106), intereses recibidos (209) y recuperaciones de donaciones (219)"
+    ],
+    "modulos": [
+      "externo",
+      "alianzas"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "AOD neta de EE. UU. a Colombia en 2024",
+        "valor": 630.522799,
+        "unidad": "millones de USD (precios corrientes, que en 2024 coinciden con los constantes de 2024)",
+        "contexto": "635,4 en 2023 y 568,8 en 2022; el máximo de la serie a precios corrientes es 719,75 en 2006.",
+        "donde": "medida 206, PRICE_BASE V, TIME_PERIOD 2024"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es solo ayuda oficial al desarrollo: NO incluye la asistencia militar y policial (la mayor parte del Plan Colombia; ver crs-rl32250-plan-colombia-2012), sino la civil (cooperación técnica, apoyo económico, desarrollo alternativo, ayuda humanitaria y alimentaria, préstamos blandos). «Neta» resta reembolsos de préstamos antiguos. La estructura SDMX del flujo lleva la anotación NonProductionDataflow = true. Los informes los envía el gobierno de EE. UU. al CAD. La serie del proyecto la usa para AYUDA_EEUU_AOD_NETA_USD, _BRUTA_USD, _DONACIONES_USD, _NETA_USD2024 y _PCT_INB, y para las derivadas AYUDA_EEUU_PARTICIPACION_AOD y GOB_AYUDA_EEUU_AOD_NETA_USD.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 de la estructura SDMX (dataflow/OECD.DCD.FSD/DSD_DAC2@DF_DAC2A/1.7, application/vnd.sdmx.structure+xml, 10.120 bytes; nombre «DAC2A: Aid (ODA) disbursements to countries and regions») y de los datos pedidos con la cabecera Accept de SDMX-CSV con etiquetas (200, 298.617 bytes, 1.518 filas, solo USA→COL, 19 medidas, 1960-2024); medidas 206, 240, 201 y 286 leídas contra las cifras de la serie del proyecto (2024: 630,52). La URL de la serie sin esa cabecera no se probó. data-explorer.oecd.org responde 200 pero es el cascarón de la aplicación; las páginas de oecd.org (términos de uso y presentación del CAD) dieron 403 («Just a moment»), por eso no se leyó la licencia.",
+      "fecha": "2026-12"
+    },
+    "cita": "OCDE (2026). DAC2A: Aid (ODA) disbursements to countries and regions, proveedor Estados Unidos, receptor Colombia. Flujo OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7. https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.7/USA.COL.........?startPeriod=1960 (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "crs-r43813-colombia-relaciones-2021",
+    "nombre": "CRS R43813: Colombia, antecedentes y relaciones con EE. UU. (versión 33, 16-dic-2021), cuadro 1 de asistencia del Departamento de Estado y USAID, AF2013-AF2022",
+    "tipo": "documento",
+    "productor": "Congressional Research Service (CRS), Congreso de EE. UU.; autora June S. Beittel",
+    "url": "https://www.congress.gov/crs_external_products/R/PDF/R43813/R43813.33.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "El propio informe dice que los informes del CRS, como obra del Gobierno de EE. UU., no están sujetos a derechos de autor en EE. UU. y pueden reproducirse sin permiso del CRS; puede incluir imágenes o material de terceros con derechos.",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2013,
+      "hasta": 2022,
+      "huecos": "AF2021 es estimado y AF2022 es la solicitud del Ejecutivo. Solo la ayuda de Estado y USAID: el cuadro no incluye P.L. 480 (ayuda alimentaria) ni salud global, y el aporte del Departamento de Defensa va aparte en el texto (unos 70 millones al año en AF2016-AF2018). Al extraer el texto del PDF las filas INCLE y NADR salen mezcladas; solo la fila Total se leyó sin ambigüedad."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "ESF (Fondo de Apoyo Económico)",
+      "IMET (educación y entrenamiento militar)",
+      "INCLE (narcóticos y aplicación de la ley)",
+      "NADR (no proliferación, antiterrorismo y desminado)",
+      "FMF (financiación militar extranjera)",
+      "DA (asistencia para el desarrollo)",
+      "total por año fiscal, millones de USD corrientes"
+    ],
+    "modulos": [
+      "externo",
+      "estado",
+      "fiscal"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Asistencia total del Departamento de Estado y USAID a Colombia, AF2013",
+        "valor": 353.6,
+        "unidad": "millones de USD corrientes (año fiscal)",
+        "contexto": "Serie del total AF2013-AF2022: 353,6; 324,8; 300,9; 293,1; 384,2; 384,3; 418,1; 455,6; 461,4 (AF2021, estimado); 448,9 (AF2022, solicitud).",
+        "donde": "cuadro 1, p. 33, fila Total"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es otra versión y otro documento que crs-r48287-colombia-relaciones (versión 6, 2025, cuya tabla cubre AF2020-AF2025): este cubre AF2013-AF2022 con datos de las justificaciones presupuestales anuales de asuntos internacionales. No es comparable con el total de crs-rl32250-plan-colombia-2012 (AF2013: 353,6 aquí frente a 417,5 allá) porque aquel suma también el Departamento de Defensa y la flota aérea. La serie del proyecto lo usa en AYUDA_EEUU_CRS_ESTADO_USAID_AF.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 application/pdf, 1.710.059 bytes (R43813.33.pdf, 43 páginas); pdftotext: portada «Updated December 16, 2021», cuadro 1 «U.S. Assistance for Colombia by State Department and USAID Foreign Aid Account: FY2013-FY2022 Request» en la p. 33 con fuente «CRS, with data from the annual International Affairs congressional budget justifications», fila Total 353,6 a 448,9 (10 columnas, 2021 Est. y 2022 Req.); texto del descargo de responsabilidad leído en la p. 43.",
+      "fecha": "2026-12"
+    },
+    "cita": "Beittel, J. S. (2021). Colombia: Background and U.S. Relations. CRS Report R43813, versión 33, 16 de diciembre de 2021. Congressional Research Service. https://www.congress.gov/crs_external_products/R/PDF/R43813/R43813.33.pdf (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "crs-rl30541-plan-colombia-2001",
+    "nombre": "CRS RL30541: Colombia, legislación y asistencia del Plan Colombia (AF2000-AF2001), versión del 5-jul-2001, cuadro 1 (AF1999-AF2001) y cuadro 6 (AF1989-AF1998)",
+    "tipo": "documento",
+    "productor": "Congressional Research Service (CRS), Congreso de EE. UU.; Nina M. Serafino (versión del 15-may-2001), nombre omitido en la del 5-jul-2001",
+    "url": "https://www.everycrsreport.com/reports/RL30541.html",
+    "url_datos": "https://www.everycrsreport.com/files/20010705_RL30541_ed8ad730a24d6df3860476e699053441eabc6985.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html|pdf",
+    "cobertura": {
+      "desde": 1989,
+      "hasta": 2001,
+      "huecos": "Cuadro 6 (versión 5-jul-2001): totales «U.S. Aid to Colombian Programs» AF1989-AF1998, obligaciones y autorizaciones, en millones de USD. Cuadro 1: AF1999 a AF2001, con el suplemento del Plan Colombia (P.L. 106-246) aparte. Los totales de AF1989-AF1998 excluyen ventas militares (otros 3,7 a 108,5 millones al año). Ni EveryCRSReport ni los PDF traen una nota de licencia."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "ayuda económica (AID, ayuda alimentaria, otra)",
+      "antinarcóticos (INC del Departamento de Estado, flota aérea, secciones 1033 y 1004 de Defensa)",
+      "administración de justicia",
+      "ayuda militar (IMET, FMF, MAP, retiros de existencias de Defensa)",
+      "total de ayuda a programas colombianos y total de otra asistencia y gasto relacionado, millones de USD"
+    ],
+    "modulos": [
+      "externo",
+      "estado",
+      "fiscal"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Total de ayuda de EE. UU. a programas colombianos, AF1989",
+        "valor": 84.7,
+        "unidad": "millones de USD corrientes (año fiscal)",
+        "contexto": "AF1989-AF1998: 84,7; 112,2; 50,6; 80,3; 80,4; 30,2; 30,4; 37,7; 66,6; 119,6.",
+        "donde": "cuadro 6, versión del 5-jul-2001 (cuadro 5 en la versión del 15-may-2001)"
+      },
+      {
+        "nombre": "Total AF2000, regular más suplemento del Plan Colombia",
+        "valor": 960.1,
+        "unidad": "millones de USD corrientes (año fiscal)",
+        "contexto": "163,7 de apropiaciones regulares y 796,4 del suplemento (P.L. 106-246); AF1999: 375,3; AF2001: 254,9 (140,7 regular y 114,2 del suplemento). Cifras posteriormente revisadas: crs-rl32250-plan-colombia-2012 da 1.159,3 para AF2000 y 276,2 para AF2001.",
+        "donde": "cuadro 1, versión del 5-jul-2001"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La serie del proyecto (AYUDA_EEUU_CRS_TOTAL_AF) dice «RL30541 (mayo-2001), cuadro 6». Lo comprobado: el cuadro 6 y el total de AF1999 = 375,3 están en la versión del 5-jul-2001 (título «Plan Colombia Legislation and Assistance (FY2000-FY2001)»). La versión del 15-may-2001 (título «U.S. Assistance and Current Legislation») trae la misma tabla como cuadro 5 (p. 32), con los mismos totales de AF1989-AF1998 pero con un total de AF1999 de 389,6 (375,3 en la del 5-jul-2001) y los totales del suplemento del Plan Colombia (AF2000 y AF2001) como «Not Available». EveryCRSReport muestra la versión más reciente en la página y lista las dos. Los datos primarios son del GAO (GAO-01-26), el Departamento de Estado, USAID y Defensa; la nota de la tabla advierte que los totales anteriores a 1996 pueden estar sub o sobrestimados.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 de la página de EveryCRSReport (144.091 bytes, text/html; fechas «May 15, 2001 – July 5, 2001») y de los dos PDF: 20010705 (179.344 bytes) y 20010515 (152.417 bytes). En la versión del 5-jul-2001, pdftotext: «Table 6. U.S. Aid to Colombia FY1989-FY1998 (Obligations and Authorizations, $ millions)» con total 119,6 en AF1998 y cuadro 1 con 375,3, 960,1 y 254,9; en la del 15-may-2001 el mismo cuadro es el 5 y AF1999 vale 389,6.",
+      "fecha": "2026-12"
+    },
+    "cita": "Serafino, N. M. (2001). Colombia: Plan Colombia Legislation and Assistance (FY2000-FY2001). CRS Report RL30541, actualizado el 5 de julio de 2001. Congressional Research Service. https://www.everycrsreport.com/reports/RL30541.html (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "crs-rl32250-plan-colombia-2012",
+    "nombre": "CRS RL32250: Colombia, antecedentes, relaciones con EE. UU. e interés del Congreso (28-nov-2012), cuadro 1 «U.S. Assistance for Plan Colombia, FY2000-FY2013»",
+    "tipo": "documento",
+    "productor": "Congressional Research Service (CRS), Congreso de EE. UU.; analista en asuntos latinoamericanos (nombre omitido en la copia pública)",
+    "url": "https://www.everycrsreport.com/reports/RL32250.html",
+    "url_datos": "https://www.everycrsreport.com/files/20121128_RL32250_13689c2b5c41884f458e21dad5d622ddc16d912e.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html|pdf",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2013,
+      "huecos": "AF2012 es estimado y AF2013 es la solicitud del Ejecutivo. Cuadro 1 con columnas ACI/ACP, ESF, FMF, IMET, INCLE, NADR, flota aérea (Air Wing), Defensa y Total; AF2000 y el suplemento P.L. 106-246 van en filas separadas. No incluye P.L. 480 (ayuda alimentaria). Air Wing de AF2010 y AF2011 son estimaciones del Departamento de Estado; Air Wing de AF2013 figura N.A. En el PDF el cuadro sale desordenado al extraer el texto; se leyó completo en la versión HTML. EveryCRSReport lista 10 versiones (19-ene-2005 a 28-nov-2012) y ninguna trae nota de licencia."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "ACI/ACP (Iniciativa/Programa Antidrogas Andino)",
+      "ESF",
+      "FMF",
+      "IMET",
+      "INCLE",
+      "NADR",
+      "flota aérea del Departamento de Estado (Air Wing)",
+      "apoyo del Departamento de Defensa (estimación de los programas antinarcóticos)",
+      "total por año fiscal, millones de USD"
+    ],
+    "modulos": [
+      "externo",
+      "estado",
+      "fiscal"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Total AF2000-AF2013 de la asistencia de EE. UU. para el Plan Colombia",
+        "valor": 9316.9,
+        "unidad": "millones de USD corrientes",
+        "contexto": "AF2000: 226,6 de regulares más 932,7 del suplemento P.L. 106-246 (1.159,3); AF2001: 276,2; AF2002: 560,4; AF2003: 808,1; AF2004: 797,5; AF2005: 769,1; AF2006: 741,1; AF2007: 722,6; AF2008: 700,0; AF2009: 669,5; AF2010: 649,5; AF2011: 556,8; AF2012 (est.): 489,3; AF2013 (solicitud): 417,5. Por columna: ACI/ACP 4.241,4; ESF 1.111,1; FMF 667,4; IMET 17,4; INCLE 837,4; NADR 62,3; Air Wing 403,9; Defensa 1.976,0.",
+        "donde": "cuadro 1, fila Total (versión HTML de EveryCRSReport)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Fuente de AF2000-AF2013 de AYUDA_EEUU_CRS_TOTAL_AF. Los datos vienen de las justificaciones presupuestales de Operaciones Exteriores (AF2002-AF2013), del Washington File del Departamento de Estado (5-jul-2000) y de respuestas del Departamento de Defensa a solicitudes del CRS (21-mar-2011 y 17-feb-2012); la nota del cuadro advierte que los datos de Defensa son estimaciones sin calidad presupuestal. Autorizaciones y solicitudes, no desembolsos. Las cifras de AF2000 y AF2001 difieren de las de crs-rl30541-plan-colombia-2001 (960,1 y 254,9), que son anteriores al cierre del suplemento.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 de la página de EveryCRSReport (274.718 bytes, text/html; «January 19, 2005 – November 28, 2012») y del PDF de la versión del 28-nov-2012 (774.454 bytes, application/pdf). En el HTML se leyó el cuadro 1 completo (FY2000 226,6; P.L. 106-246 932,7; FY2013 (req) 417,5; Total 9.316,9) y las fuentes y notas; en el PDF, pdftotext confirma el título del cuadro y los totales pero con las filas desordenadas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Congressional Research Service (2012). Colombia: Background, U.S. Relations, and Congressional Interest. CRS Report RL32250, 28 de noviembre de 2012. https://www.everycrsreport.com/reports/RL32250.html (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "fred-cpiaucns-ipc-eeuu-bls-mensual",
+    "nombre": "IPC de EE. UU. (IPC-U, todos los artículos, promedio de ciudades, sin ajuste estacional), mensual, 1913-2026 (FRED CPIAUCNS)",
+    "tipo": "serie",
+    "productor": "U.S. Bureau of Labor Statistics (BLS); distribuida por FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+    "url_datos": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS",
+    "acceso": "abierto",
+    "licencia": "FRED la marca «Public Domain: Citation Requested» (página de la serie CPIAUCNS).",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 1913,
+      "hasta": 2026,
+      "huecos": "1.366 meses, ene-1913 a oct-2026. Oct-2025 viene vacío en el CSV (una sola fila sin valor); la serie del proyecto lo interpola entre sep. y nov. de 2025. La página dice «Updated: Nov 10, 2026» y «Next Release Date: Dec 10, 2026»."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "índice de precios al consumidor para todos los consumidores urbanos, todos los artículos, sin ajuste estacional (1982-1984 = 100)"
+    ],
+    "modulos": [
+      "externo"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "IPC-U promedio de 2000 en la base original",
+        "valor": 172.2,
+        "unidad": "índice, 1982-1984 = 100",
+        "contexto": "Es el divisor con el que el proyecto lo rebasa a 2000 = 100 (EEUU_CPI_INDICE_2000). Recalculado con el CSV: promedio de los 12 meses de 2000 = 172,2. Último dato: 337,511 en oct-2026.",
+        "donde": "fredgraph.csv?id=CPIAUCNS, filas 2000-01 a 2000-12"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Sirve de deflactor y de base de la inflación de EE. UU. del proyecto: EEUU_CPI_INDICE_2000, EEUU_INFLACION_DIC, EEUU_INFLACION_PROM y GOB_EEUU_INFLACION, y como deflactor de las series reales EEUU_FEDFUNDS_REAL, EEUU_GS10_REAL y de los precios de materias primas en dólares de 2000 (petróleo, carbón, café, oro). Es índice de nivel, no tasa: la inflación se calcula aparte. La página trae como notas el Handbook of Methods del BLS y las preguntas frecuentes sobre el IPC.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 application/csv (25.112 bytes; 1.366 filas de datos, 1913-01-01 con 9,800 a 2026-10-01 con 337,511; 2025-10-01 vacío) y GET 200 text/html de la página de la serie (83.488 bytes): Source «U.S. Bureau of Labor Statistics», Release «Consumer Price Index», Units «Index 1982-1984=100, Not Seasonally Adjusted», Frequency Monthly, marca «Public Domain: Citation Requested».",
+      "fecha": "2026-12"
+    },
+    "cita": "U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers: All Items in U.S. City Average [CPIAUCNS], retrieved from FRED, Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/series/CPIAUCNS (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "acnur-api-poblacion-venezolanos-en-colombia",
+    "nombre": "ACNUR (UNHCR), Refugee Data Finder: API de población, personas de origen venezolano en Colombia, 2003-2025",
+    "tipo": "api",
+    "productor": "Alto Comisionado de las Naciones Unidas para los Refugiados (ACNUR / UNHCR), API de estadísticas de refugiados (RSQ API) del Refugee Data Finder",
+    "url": "https://api.unhcr.org/docs/",
+    "url_datos": "https://api.unhcr.org/population/v1/population/?limit=100&yearFrom=2010&yearTo=2025&coa=COL&coo=VEN&cf_type=ISO",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "json|api",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2025,
+      "huecos": "Para el par país de asilo Colombia y origen Venezuela hay 24 años (2003-2025), sin 2026. La categoría «otras personas con necesidad de protección internacional» (oip) solo trae cifra desde 2018 (1.171.552); antes figura «-». En 2017 el API reporta 68.734 en «otros de interés» (ooc), que no es comparable. La consulta con yearFrom=2010 devuelve 16 filas (2010-2025)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "refugiados",
+      "solicitantes de asilo",
+      "refugiados retornados",
+      "desplazados internos y retornados",
+      "apátridas",
+      "otros de interés (ooc)",
+      "otras personas con necesidad de protección internacional (oip)",
+      "comunidad de acogida (hst)"
+    ],
+    "modulos": [
+      "migratorio",
+      "sociedad",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Venezolanos en Colombia, otras personas con necesidad de protección internacional (oip), fin de 2018",
+        "valor": 1171552,
+        "unidad": "personas",
+        "contexto": "2019: 1.771.237; 2020: 1.729.537; 2021: 1.842.390; 2022: 2.453.862; 2023: 2.851.160; 2024: 2.779.604; 2025: 2.810.778.",
+        "donde": "campo oip de cada fila, coa=COL, coo=VEN"
+      },
+      {
+        "nombre": "Solicitantes de asilo venezolanos en Colombia, 2025",
+        "valor": 16320,
+        "unidad": "personas",
+        "contexto": "28.294 en 2024 y 23.449 en 2023; máximo de 28.785 en 2021.",
+        "donde": "campo asylum_seekers"
+      }
+    ],
+    "calidad": "media",
+    "notas": "El API no indica la fuente primaria de las cifras: los valores de 2019-2021 coinciden exactamente con los de la tabla de Wikipedia atribuida a Migración Colombia (ver wikipedia-es-inmigracion-venezolana-en-colombia-tabla). Es un stock de personas presentes, regulares e irregulares. Usada en VENEZOLANOS_EN_COLOMBIA_ACNUR (oip, 2018-2025). El portal web del Refugee Data Finder y su página de derechos de autor no se pudieron leer (verificación anti-robot), por eso la licencia queda sin dato.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 application/json (4.932 bytes) con la URL exacta de la serie: 16 filas, 2010-2025, oip 1.171.552 en 2018 y 2.810.778 en 2025; con yearFrom=1951 y yearTo=2026, 24 filas (2003-2025). api.unhcr.org/docs/ responde 200 (342.956 bytes, «RSQ API»). www.unhcr.org/refugee-statistics y su página /copyright dan 403 con comprobación anti-robot, también con WebFetch: licencia no leída.",
+      "fecha": "2026-12"
+    },
+    "cita": "ACNUR (UNHCR) (2026). Refugee Data Finder, API de población (RSQ), país de asilo Colombia, país de origen Venezuela. https://api.unhcr.org/population/v1/population/ (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "migracion-colombia-informe-caracterizacion-venezolana-2026",
+    "nombre": "Migración Colombia, «Informe de caracterización socioeconómica y balance demográfico de la población migrante venezolana en Colombia» (11-jun-2026, corte enero de 2026)",
+    "tipo": "documento",
+    "productor": "Migración Colombia (Unidad Administrativa Especial), Observatorio de Migraciones, Migrantes y Movilidad Humana (OM3)",
+    "url": "https://www.migracioncolombia.gov.co/detalle-noticia/agenda-migcol/comunicaciones-y-prensa/informe-de-caracterizacion-socioeconomica-y-balance-demografico-de-la-poblacion-migrante-venezolana-en-colombia-1",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2026,
+      "hasta": 2026,
+      "huecos": "Un solo corte (enero de 2026). La página es la nota de prensa del informe: no trae serie histórica ni enlace al documento completo (aunque dice «Lo invitamos a descargar el documento completo», el HTML recibido no contiene ningún enlace a PDF); el informe completo no se leyó."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "venezolanos presentes en Colombia y porcentaje en situación migratoria regular",
+      "vocación de permanencia",
+      "formación y experiencia laboral certificada (Módulo 5, «Estudios y Ocupación»)"
+    ],
+    "modulos": [
+      "migratorio",
+      "sociedad"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Venezolanos presentes en Colombia, corte de enero de 2026",
+        "valor": 2841048,
+        "unidad": "personas",
+        "contexto": "82 % en condición migratoria regular; 78,96 % declaró que su propósito al llegar era establecerse de forma permanente; cerca del 62 % de quienes tienen formación técnica, universitaria o de posgrado son mujeres; 16,57 % tiene experiencia laboral certificada oficial en Venezuela y cerca del 90 % no tiene certificada la de Colombia.",
+        "donde": "«Principales hallazgos del informe», nota de prensa del 11-jun-2026"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Fuente primaria de la cifra de 2026 de VENEZOLANOS_EN_COLOMBIA_MIGCOL (el corte es de enero de 2026, no un fin de año). El informe se basa en el Registro Único de Migrantes Venezolanos (RUMV) del Estatuto Temporal de Protección y en la Encuesta de Caracterización Socioeconómica; el Estatuto (Decreto 216 de 2021) cambió la forma de contar desde 2021. Para 2015-2021 la serie usa la tabla de Wikipedia (wikipedia-es-inmigracion-venezolana-en-colombia-tabla), no este documento. Hay otra entrada de Migración Colombia sobre un informe de 2024 (migracion-colombia-informe-venezolanos-2024).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 text/html; charset=utf-8 (267.777 bytes) de la nota de prensa «11 Jun 2026»; leídos el resumen y los hallazgos (2.841.048 personas, 82 % regulares, 78,96 %, 62 %, 16,57 %, 90 %). No se halló enlace al PDF del informe en el HTML: el documento completo no se leyó.",
+      "fecha": "2026-12"
+    },
+    "cita": "Migración Colombia, Observatorio OM3 (2026). Informe de caracterización socioeconómica y balance demográfico de la población migrante venezolana en Colombia. Nota de prensa del 11 de junio de 2026. https://www.migracioncolombia.gov.co (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "wikipedia-es-inmigracion-venezolana-en-colombia-tabla",
+    "nombre": "Wikipedia en español, «Inmigración venezolana en Colombia»: tabla «Inmigración histórica de venezolanos en Colombia» (1964-2024)",
+    "tipo": "documento",
+    "productor": "Wikipedia en español (fuente secundaria; la tabla remite a la «Bitácora Migratoria» de la Universidad del Rosario)",
+    "url": "https://es.wikipedia.org/wiki/Inmigraci%C3%B3n_venezolana_en_Colombia",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0: el pie de la página dice «Creative Commons Atribución-CompartirIgual 4.0».",
+    "formato": "html",
+    "cobertura": {
+      "desde": 1964,
+      "hasta": 2024,
+      "huecos": "Puntos sueltos: 1964, 1993, 2005, cada año de 2014 a 2023 y «2024 (febrero)». Valores de «Residentes venezolanos»: 16.224; 43.285; 37.350; 23.375 (2014); 31.471; 53.747; 403.702; 1.174.743; 1.771.237; 1.729.537; 1.842.390 (2015-2021); 2.896.748 (2022); 2.864.796 (2023); 2.827.598 (feb-2024). La serie del proyecto solo toma 2015-2021 porque 2022-2025 no coinciden con el corte del ACNUR."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "residentes venezolanos en Colombia, personas"
+    ],
+    "modulos": [
+      "migratorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "baja",
+    "notas": "Fuente secundaria. La tabla lleva la referencia 18, que la página da como «Bitácora Migratoria Universidad del Rosario»; la serie del proyecto (VENEZOLANOS_EN_COLOMBIA_MIGCOL) la trata como espejo de las cifras de Migración Colombia, y los valores de 2019, 2020 y 2021 son idénticos a los del ACNUR (acnur-api-poblacion-venezolanos-en-colombia). La página no enlaza a los infográficos originales de Migración Colombia; los de 2015-2018 siguen sin cotejo con la fuente primaria. La fuente primaria de 2026 es migracion-colombia-informe-caracterizacion-venezolana-2026. Para anclar un valor, citar la revisión de la página (identificador 176282814, última edición del 13-nov-2026).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 text/html; charset=UTF-8 (232.636 bytes); tabla «Inmigración histórica de venezolanos en Colombia [18]» leída con 14 filas (1964 a 2024 febrero); referencia 18 leída («Bitácora Migratoria Universidad del Rosario»); pie con la licencia CC BY-SA y «editó por última vez el 13 nov 2026». Los valores de 2015, 2016 y 2017 coinciden con los de la serie del proyecto.",
+      "fecha": "2026-12"
+    },
+    "cita": "Wikipedia (2026). Inmigración venezolana en Colombia. https://es.wikipedia.org/wiki/Inmigración_venezolana_en_Colombia (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "un-comtrade-api-publica-exportaciones-colombia",
+    "nombre": "UN Comtrade: API pública de vista previa, exportaciones de bienes de Colombia (reportero 170) al mundo, SITC rev. 1 hasta 1994 y SA/HS desde 1995",
+    "tipo": "api",
+    "productor": "División de Estadística de las Naciones Unidas (UNSD), UN Comtrade; Colombia reporta las cifras del DANE",
+    "url": "https://comtrade.un.org/en/api-docs",
+    "url_datos": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=170&flowCode=X&partnerCode=0&cmdCode=TOTAL&period=2024",
+    "acceso": "abierto",
+    "licencia": "Acuerdo de licencia de UN Comtrade (comtrade.un.org/en/license-agreement): el material tiene derechos de autor de la ONU y, salvo lo que permita la ley aplicable, copiar, la navegación o descarga automatizadas, la redistribución, la publicación y la explotación comercial están prohibidas sin permiso escrito de la ONU. No es una licencia abierta.",
+    "formato": "json|api",
+    "cobertura": {
+      "desde": 1970,
+      "hasta": 2025,
+      "huecos": "Verificado hoy: SITC rev. 1 (clasificación S1) en 1970 y 1994, SA/HS en 1995, 2024 y, sin parámetro period, 2025 (el último año disponible, 50.201 millones de USD en la vista previa). Antes de 1970 no se verificó. La serie del proyecto usa 1970-2024; el carbón (SITC 32) solo 1970-1994 porque el SA 2701 no se bajó. Sin el parámetro period la llamada devuelve una sola fila, la del último año: hay que pedir un año por llamada. La vista previa devuelve hasta 500 filas y limita el ritmo: HTTP 429 «Rate limit is exceeded. Try again in 3 seconds»."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "valor primario (FOB) de las exportaciones de Colombia al mundo, USD corrientes: total (cmdCode TOTAL) y por producto",
+      "SITC rev. 1: 071 (café y sucedáneos), 32 (carbón), 33 (petróleo y derivados)",
+      "SA/HS: 0901 (café), 2709 (crudo), 2710 (refinados); el 2701 (carbón) no se bajó",
+      "cantidad y peso neto cuando se reportan"
+    ],
+    "modulos": [
+      "externo",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Exportaciones totales de bienes de Colombia, 2024",
+        "valor": 49556521184.23,
+        "unidad": "USD corrientes",
+        "contexto": "1970: 727.707.648 (SITC rev. 1); 1994: 8.502.058.496 (SITC rev. 1); 2025 sin parámetro period: 50.201.476.358,85. Coinciden con exportaciones_totales_comtrade_musd (727,7; 8.502,1; 49.556,5 millones).",
+        "donde": "campo primaryValue de la respuesta; period=2024, classificationCode H6"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Colombia reporta a Comtrade la serie del DANE; difiere de la del Banco de la República en la inclusión de «operaciones especiales». El API «HS» devuelve cada año en la revisión original del SA (H0 en 1995, H6 en 2024). El documento de API dice que la API pública «no necesita llave» («Previews of trade data (up to 500 rows), no key»; ocho puntos de acceso), mientras que las API de archivos completos y asíncronas son de pago. El acuerdo de licencia prohíbe la descarga automatizada sin permiso: tenerlo presente al redistribuir. Variables del proyecto: exportaciones_totales_comtrade_musd, cafe_, carbon_ y petroleo_participacion_exportaciones_pct_comtrade; el Banco Mundial (WDI TX.VAL.FUEL.ZS.UN) reexpone Comtrade en combustibles_participacion_exportaciones_pct_banco_mundial.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: la API de vista previa responde hoy sin llave para Colombia: GET 200 application/json con period=2024 (HS, TOTAL; 955 bytes), period=1970 y 1994 (S1, TOTAL), period=1995 (HS, 0901: 1.840.983.296), café SITC 071 en 1990 (1.472.870.400) y carbón SITC 32 en 1980 (10.682.903); sin period, el patrón exacto de la serie devuelve 2025. Varias llamadas seguidas dieron HTTP 429 («Try again in 3 seconds») y se repitieron con pausa de 5 s. comtrade.un.org/en/api-docs y /en/license-agreement responden 200 y se leyeron; comtradedeveloper.un.org (200) avisa que el portal de llaves se muda a comtrade.un.org.",
+      "fecha": "2026-12"
+    },
+    "cita": "United Nations Statistics Division (2026). UN Comtrade database, API pública de vista previa, reportero Colombia (170), flujo exportaciones, mundo. https://comtradeapi.un.org/public/v1/preview/C/A/HS (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "ti-ipc-metodologia-anterior-1995-2011-icgg",
+    "nombre": "Transparencia Internacional: Índice de Percepción de la Corrupción con la metodología anterior (escala 0-10), 1995-2011, compilado por J. Graf Lambsdorff (ICGG, Universidad de Passau) y archivos de TI",
+    "tipo": "indice",
+    "productor": "Transparency International; compilación 1995-2008 de Johann Graf Lambsdorff, Internet Center for Corruption Research (ICGG), Universidad de Passau; 2009-2011 archivos de TI",
+    "url": "https://www.icgg.org/corruption.cpi_olderindices.html",
+    "url_datos": "https://www.icgg.org/downloads/overview2008.csv",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html|csv|pdf",
+    "cobertura": {
+      "desde": 1995,
+      "hasta": 2011,
+      "huecos": "1995-1999: una página por año en el ICGG (corruption.cpi_olderindices_1995.html a _1999.html); 2000-2008: páginas «data» por año (corruption.cpi_2000_data.html a corruption.cpi_2008_data.html); 2009 y 2011: CSV de TI (CPI-2009-new_200601_120052.csv y CPI-2011-new_200601_104308.csv); 2010: cuadro del informe en PDF (2010_CPI_EN.pdf). overview2008.csv resume 1996-2008 (no trae 1995) y además columnas de 1980-1985 y 1988-1992 que no se leyeron. La muestra de países y de fuentes cambia cada año. Ya existe f02-transparencia-internacional-ipc-historico para 2012-2025."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "puntaje del IPC (0 = muy corrupto, 10 = muy limpio)",
+      "posición dentro del año",
+      "número de encuestas usadas, desviación estándar y rango alto-bajo (páginas del ICGG)",
+      "intervalo de confianza (CSV de 2009 y 2011)"
+    ],
+    "modulos": [
+      "estado",
+      "opinion"
+    ],
+    "usos": [
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "IPC de Colombia (escala 0-10), 1995",
+        "valor": 3.44,
+        "unidad": "puntos de 0 a 10",
+        "contexto": "1996: 2,73; 1997: 2,23; 1998: 2,2 (mínimo); 1999: 2,9; 2000: 3,2; 2001: 3,8; 2002: 3,6; 2003: 3,7; 2004: 3,8; 2005: 4,0 (máximo); 2006: 3,9; 2007: 3,8; 2008: 3,8; 2009: 3,7 (puesto 75); 2010: 3,5 (puesto 78); 2011: 3,4 (puesto 80).",
+        "donde": "páginas del ICGG por año, overview2008.csv, CSV de TI 2009 y 2011 y PDF de 2010"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Percepción de expertos y empresarios, no medida de desvío de fondos. Hasta 2011 la escala es 0-10 y la muestra cambia cada año; la serie del proyecto (cpi_ti_antiguo_0_10) recoge la advertencia de TI de no comparar puntajes entre años anteriores a 2012, solo la posición. A partir de 2012 el IPC usa escala 0-100 con otra metodología (f02-transparencia-internacional-ipc-historico). Las páginas de 1995-1997 dan los valores con dos decimales y con coma decimal; de 1998 en adelante, con uno. El ICGG lista algunos países con nombre abreviado (por ejemplo «Dominican Rep»).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 de las 15 páginas del ICGG (índice de «older indices», 1995-1999 y 2000-2008, entre 21.108 y 51.290 bytes) y de overview2008.csv (11.768 bytes); en cada página se leyó la fila de Colombia (3,44; 2,73; 2,23; 2,2; 2,9; 3,2; …; 3,8 en 2008, coherente con overview2008.csv). images.transparencycdn.org redirige a files.transparencycdn.org: CSV 2009 200 (6.494 bytes, Colombia 3,7, puesto 75), CSV 2011 200 (5.652 bytes, 3,4, puesto 80) y PDF 2010 200 (3.214.094 bytes, Colombia 3,5, puesto 78 en el cuadro). Ningún sitio trae nota de licencia legible.",
+      "fecha": "2026-12"
+    },
+    "cita": "Transparency International (1995-2011). Corruption Perceptions Index, metodología anterior (escala 0-10); compilación 1995-2008 de J. Graf Lambsdorff, Internet Center for Corruption Research, Universidad de Passau. https://www.icgg.org/corruption.cpi_olderindices.html (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "uariv-ruv-desplazamiento-cifra-nacional-e29y-pi4y",
+    "nombre": "RUV: reporte de víctimas de desplazamiento anualizado, ocurrencia y llegada, cifra nacional (Unidad para las Víctimas, datos.gov.co e29y-pi4y)",
+    "tipo": "panel",
+    "productor": "Unidad para la Atención y Reparación Integral a las Víctimas (UARIV), vía datos.gov.co",
+    "url": "https://www.datos.gov.co/d/e29y-pi4y",
+    "url_datos": "https://www.datos.gov.co/resource/e29y-pi4y.json?$select=vigencia,sum(per_ocu::number)%20as%20personas,sum(eventos::number)%20as%20eventos&$where=fecha_corte%20like%20%2731/10/2026%25%27&$group=vigencia&$order=vigencia&$limit=100",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 1985,
+      "hasta": 2026,
+      "huecos": "La columna vigencia (año del hecho) va de 1985 a 2026 (42 valores; 2026 incompleto). El conjunto acumula 27 fechas de corte (de 31/07/2024 a 31/10/2026, unas 16.000 filas cada una) con formatos de fecha mezclados («2024/07/31 00:00:00.000000000», «30/09/24», «31/08/2024 00:00», «30/09/2026»): sumar sin filtrar fecha_corte multiplica los totales. Todas las columnas son de tipo texto: sumar exige per_ocu::number. Sin $limit, el API devuelve solo 1.000 filas."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "fecha_corte (corte mensual del reporte)",
+      "vigencia (año de ocurrencia del hecho)",
+      "hecho (siempre «Desplazamiento forzado»)",
+      "sexo, etnia (grupo poblacional), discapacidad y ciclo vital (rango de edad)",
+      "per_ocu (personas afectadas por ocurrencia)",
+      "eventos (eventos nacionales consecutivos)"
+    ],
+    "modulos": [
+      "migratorio",
+      "sociedad",
+      "tierra"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Personas desplazadas por año de ocurrencia, 1997 (corte 31/10/2026)",
+        "valor": 272842,
+        "unidad": "personas",
+        "contexto": "Suma de per_ocu de todas las celdas demográficas con fecha_corte 31/10/2026: 1985: 31.664; 2002: 810.350 (pico); 2025: 311.977; 2026 (incompleto): 81.493; suma 1985-2026: 10.784.227. Una misma persona puede contar en varios años.",
+        "donde": "consulta de url_datos (vigencia, sum(per_ocu::number))"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la cifra NACIONAL por categorías demográficas, sin municipio: complementa ruv-desplazamiento-municipal-datos-gov-co (krnc-8azs, por municipio) y uariv-ruv-cifras-victimas-por-hechos-municipal (9qih-4vkc). Nombre oficial: «REPORTE VICTIMAS DESPLAZAMIENTO ANUALIZADO OCURRENCIA Y LLEGADA, CIFRA NACIONAL»; la descripción del conjunto dice «desarrollados en procesos de co creación». El RUV cubre hechos desde el 1-ene-1985 (Ley 1448 de 2011); cada corte revisa los años anteriores porque las declaraciones tardías aumentan los años viejos. Las cifras de la serie del proyecto (desplazamiento_forzado_personas_ruv y _eventos_ruv, corte 31-oct-2026) se reprodujeron con la consulta de url_datos (por ejemplo 1997 = 272.842). La URL de la serie (…/e29y-pi4y.json) sola devuelve 1.000 filas arbitrarias.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 de /api/views/e29y-pi4y.json (17.575 bytes: nombre, descripción, licencia CC_40_BY_SA, 11 columnas, creado el 28-dic-2021, filas actualizadas el 12-nov-2026, frecuencia «Anual», entidad UARIV), de /d/e29y-pi4y (624.623 bytes), de /resource/e29y-pi4y.json?$limit=3 (muestra) y de la consulta de url_datos (42 años, 1985-2026, suma 10.784.227). La consulta con sum(per_ocu) sin conversión dio 400 («Type mismatch for sum, is text»). Lista de 27 fechas de corte leída con group by fecha_corte.",
+      "fecha": "2026-12"
+    },
+    "cita": "Unidad para las Víctimas (2026). Reporte víctimas desplazamiento anualizado ocurrencia y llegada, cifra nacional. datos.gov.co, id e29y-pi4y, corte 31-oct-2026. https://www.datos.gov.co/d/e29y-pi4y (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "unu-wider-wiid-2026-09-08",
+    "nombre": "UNU-WIDER, World Income Inequality Database (WIID), versión del 8 de septiembre de 2026",
+    "tipo": "panel",
+    "productor": "UNU-WIDER (Instituto Mundial de Investigaciones de Economía del Desarrollo de la Universidad de las Naciones Unidas), Helsinki",
+    "url": "https://www.wider.unu.edu/database/world-income-inequality-database-wiid",
+    "url_datos": "https://www.wider.unu.edu/sites/default/files/WIID/WIID_08SEP2026.zip",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "dta|xlsx",
+    "cobertura": {
+      "desde": 1867,
+      "hasta": 2025,
+      "huecos": "29.138 observaciones, 201 países y economías (con entidades históricas), 4.222 combinaciones únicas país-año. Una fila es una observación de una fuente: un mismo país y año puede tener varias, con distinto concepto de ingreso, escala, cobertura de área y de población. Colombia: 451 observaciones entre 1960 y 2024, 77 de ellas de 1960-1995. Gini en escala 0-100 (de 12,1 a 78,6 en las 29.031 observaciones que lo traen); la serie del proyecto lo divide por 100."
+    },
+    "unidad": "país-año-observación",
+    "variables": [
+      "índice de Gini según la fuente",
+      "entropía generalizada (GE 0, 1, 2), Atkinson, Palma, razón del 20 % superior al 20 % inferior, participación del 40 % inferior",
+      "participaciones por quintiles y deciles del ingreso",
+      "concepto de ingreso (resource), escala de equivalencia, unidad de reparto y de referencia",
+      "cobertura de área y de población",
+      "calificación de calidad (quality) y puntaje de calidad calculado",
+      "tipo de fuente, fuente detallada, comentarios, encuesta y enlace",
+      "ingreso medio y mediano, moneda, tipo de cambio, PIB y población"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La versión del 8-sep-2026 es una corrección de la publicada el 22-jul-2026 (problemas de procesamiento de datos del Luxembourg Income Study y otros datos y metadatos); la página pide usar la del 8-sep-2026. Para antes de 1980 en Colombia hay pocas observaciones y de calidad baja, con dispersión grande entre fuentes (por ejemplo 1970: Gini de 47,6 a 56,2 según la fuente y la cobertura), así que no comparar de año en año; la serie gini_wiid_valor_de_trabajo toma la mediana de las observaciones de ingreso con cobertura nacional o «toda el área» y solo llega a 1970, 1974 y 1978. La página trae la forma de citar y el DOI, no una licencia de uso. Los archivos de descarga están en la misma página (Excel, Stata, guía de usuario y nota de versión) junto con los WIID Companion.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 text/html (52.471 bytes) de la página: «latest version, released 8 September 2026, contains 29,138 observations covering 201 countries and economies… 4,222 unique country-year observations, latest data reaching 2025». Las descargas dan 403 (Microsoft Azure Application Gateway) con el agente «series-bajar» y con Referer; con un agente de navegador de escritorio el zip dio 200 application/zip, 3.168.369 bytes, con WIID_08SEP2026.dta (40.918.871 bytes, Stata versión 118, 80 variables, 29.138 observaciones, leído con un lector propio): 451 observaciones de Colombia, 77 de 1960-1995, años 1867-2025, 201 países.",
+      "fecha": "2026-12"
+    },
+    "cita": "UNU-WIDER, World Income Inequality Database (WIID). Version 8 September 2026. https://doi.org/10.35188/UNU-WIDER/WIID-080926",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "dane-cn-sectores-institucionales-secuencia-base-2015",
+    "nombre": "DANE, Cuentas Nacionales Anuales por sectores institucionales, base 2015: secuencia de cuentas por sector y subsector, 2005-2024p",
+    "tipo": "serie",
+    "productor": "DANE, Dirección de Síntesis y Cuentas Nacionales (con el Banco de la República)",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-anuales",
+    "url_datos": "https://www.dane.gov.co/files/operaciones/PIB/anex-CuentasNalAnuales-SecuenciaCuentasSectorSubsector-2024p.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2005,
+      "hasta": 2024,
+      "huecos": "Columnas D a W = 2005 a 2024p (20 años; 2024 provisional; 2025 no está en el anexo). Valores a precios corrientes, en miles de millones de pesos. Libro de 25 hojas: Índice, Orientación gráfica CASI y 23 hojas por sector y subsector (S2, S1, S11, S12, S121, S1222, S123-42, S1252, S1262, S1272, S1282, S1291, S1292, S13, S131, S132 y 133, S132, S133, S134, S1341, S1342, S14 y S15). Actualizado el 16-feb-2026 según el pie de la hoja S13 y la página del DANE."
+    },
+    "unidad": "sector institucional-anual",
+    "variables": [
+      "cuenta de producción y generación del ingreso",
+      "asignación del ingreso primario y distribución secundaria del ingreso",
+      "redistribución del ingreso en especie y utilización del ingreso disponible (también ajustado)",
+      "cuenta de capital: formación bruta de capital (P5g) y formación bruta de capital fijo (P51g, fila 270)",
+      "cuenta financiera: adquisición neta de activos y de pasivos, préstamo neto y discrepancia estadística"
+    ],
+    "modulos": [
+      "fiscal",
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Formación bruta de capital fijo (P51g) del gobierno general (S13), 2024p",
+        "valor": 40627,
+        "unidad": "miles de millones de pesos corrientes",
+        "contexto": "Gobierno general S13: 9.383 en 2005 y 48.737 en 2023. Gobierno central S131: 5.242 en 2005, 21.114 en 2023 y 19.976 en 2024p. Dividido entre el PIB corriente base 2015 de dane-cn-anuales-base-2015 da inversion_fbkf_gobierno_central_pib_dane_b2015 e inversion_fbkf_gobierno_general_pib_dane_b2015.",
+        "donde": "hojas «S13 - GOBIERNO» y «S131 - GOBIERNO CENTRAL», fila 270, columna W"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Complementa dane-cn-anuales-base-2015, cuyo libro de agregados no trae la secuencia por sector institucional. La nota de la serie dice que 2025 no está en el anexo. Para el tramo anterior (1994-2005p, base 1994) ver dane-cn-base-1994. La página del DANE lista este anexo como «Secuencia de cuentas por sector institucional 2005-2024p».",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet (1.276.065 bytes) y GET 200 text/html de la página de cuentas nacionales anuales (93.823 bytes; lista «Secuencia de cuentas por sector institucional 2005-2024p»). Libro abierto con zipfile y XML: 25 hojas; hoja Índice «Base 2015, Secuencia del sistema de cuentas nacionales, Serie 2005_2024p»; en S13 y S131 la fila 11 trae 2005…2023 y 2024p, la fila 7 dice «En miles de millones de pesos» y la fila 270 es P51g con los valores indicados.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2026). Cuentas Nacionales Anuales por sectores institucionales, base 2015: secuencia de cuentas por sector y subsector, serie 2005-2024p (anex-CuentasNalAnuales-SecuenciaCuentasSectorSubsector-2024p.xlsx), actualizado el 16 de febrero de 2026.",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "cnmh-sievcac-secuestro-casos-cdw6-jexv",
+    "nombre": "CNMH, SIEVCAC en datos.gov.co: casos de secuestro (SE), conjunto cdw6-jexv, 1946-2026",
+    "tipo": "eventos",
+    "productor": "Centro Nacional de Memoria Histórica (CNMH), Observatorio de Memoria y Conflicto, vía datos.gov.co",
+    "url": "https://www.datos.gov.co/d/cdw6-jexv",
+    "url_datos": "https://www.datos.gov.co/resource/cdw6-jexv.json?$select=a_o,count(*)%20as%20casos,sum(total_de_v_ctimas_del_caso)%20as%20victimas&$group=a_o&$order=a_o&$limit=200",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 1946,
+      "hasta": 2026,
+      "huecos": "32.398 casos; 1.648 vienen con a_o = 0 (sin año de ocurrencia) y quedan 30.750 en 76 años de 1946 a 2026 (30.566 en 1970-2025). 2026 incompleto (38 casos, corte 30-sep-2026). Los nombres de columna pierden tildes (a_o, c_digo_dane_de_municipio, d_a)."
+    },
+    "unidad": "evento",
+    "variables": [
+      "id_caso, año, mes y día del hecho",
+      "municipio (código DANE), departamento y región",
+      "modalidad, presunto responsable y su descripción",
+      "hechos simultáneos (desplazamiento, extorsión, tortura, pillaje, lesionados civiles, entre otros)",
+      "total de víctimas del caso",
+      "modalidad, tipo y finalidad del secuestro y exigencia para la liberación",
+      "latitud y longitud (punto)"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Casos de secuestro registrados en 2002",
+        "valor": 2918,
+        "unidad": "casos",
+        "contexto": "2003: 1.933; 2024: 94; 2025: 111; 2026 (parcial): 38. Un caso puede incluir varias víctimas (suma de total_de_v_ctimas_del_caso).",
+        "donde": "consulta de url_datos, grupo a_o"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es el conjunto de casos de secuestro de SIEVCAC; el de víctimas es cnmh-sievcac-secuestro-victimas-sg55-sszm. La entrada cnmh-sievcac-datos-gov-co-api ya lo menciona por nombre en sus notas (sin consultar filas); esta sí lo verificó por filas. Descripción oficial: casos o hechos victimizantes del tipo de violencia SE Secuestro, con corte a 30-09-2026; frecuencia de actualización semestral; filas actualizadas el 19-nov-2026. La serie del proyecto (secuestros_casos_cnmh) usa 1970-2025. Hay subregistro en los años setenta y ochenta según la nota de la serie de víctimas del proyecto. Las otras bases del SIEVCAC están en cnmh-omc-sievcac-bases.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 de /api/views/cdw6-jexv.json (41.772 bytes: nombre «SIEVCAC - Casos SE Secuestro», licencia CC_40_BY_SA, 29 columnas, filas actualizadas el 19-nov-2026), de /d/cdw6-jexv (653.368 bytes), de /resource/cdw6-jexv.json?$limit=2 y de la consulta de url_datos (200; 77 grupos de a_o, suma 32.398; 1.648 en a_o = 0).",
+      "fecha": "2026-12"
+    },
+    "cita": "Centro Nacional de Memoria Histórica (2026). SIEVCAC - Casos SE Secuestro. datos.gov.co, id cdw6-jexv, actualizado el 19-nov-2026. https://www.datos.gov.co/d/cdw6-jexv (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "cnmh-sievcac-secuestro-victimas-sg55-sszm",
+    "nombre": "CNMH, SIEVCAC en datos.gov.co: víctimas de secuestro (SE), conjunto sg55-sszm, 1946-2026",
+    "tipo": "eventos",
+    "productor": "Centro Nacional de Memoria Histórica (CNMH), Observatorio de Memoria y Conflicto, vía datos.gov.co",
+    "url": "https://www.datos.gov.co/d/sg55-sszm",
+    "url_datos": "https://www.datos.gov.co/resource/sg55-sszm.json?$select=a_o,count(*)%20as%20filas,count(distinct%20id_persona)%20as%20personas&$group=a_o&$order=a_o&$limit=200",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 1946,
+      "hasta": 2026,
+      "huecos": "40.528 filas, una por víctima; 1.760 vienen con a_o = 0 (sin año de ocurrencia) y quedan 38.768 en 76 años de 1946 a 2026 (38.399 en 1970-2025). 2026 incompleto (102 víctimas, corte 30-sep-2026). Los nombres de columna pierden tildes."
+    },
+    "unidad": "víctima",
+    "variables": [
+      "id_caso e id_persona",
+      "año, mes y día del hecho",
+      "municipio (código DANE) y departamento",
+      "sexo, etnia, ocupación, edad",
+      "calidad de la víctima (civil u otra), tipo de población vulnerable y militancia política",
+      "fuerza o grupo armado y su descripción",
+      "situación actual de la víctima, circunstancia de muerte en cautiverio y tipo de liberación",
+      "días de cautiverio y número de veces secuestrado",
+      "latitud y longitud (punto)"
+    ],
+    "modulos": [
+      "ilegal",
+      "sociedad",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Víctimas de secuestro registradas en 2002 (pico)",
+        "valor": 4162,
+        "unidad": "víctimas",
+        "contexto": "2003: 2.664; 2024: 171; 2025: 278; 2026 (parcial): 102.",
+        "donde": "consulta de url_datos, grupo a_o"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es el registro por víctima de SIEVCAC para secuestro; el de casos es cnmh-sievcac-secuestro-casos-cdw6-jexv. Cuenta más que la serie de Fondelibertad y Policía porque cruza más fuentes (2003: 2.664 aquí frente a 2.121 en mindefensa-secuestro-datos-gov-co-d7zw-hpf4). Descripción oficial: víctimas para el tipo de violencia SE Secuestro, con corte a 30-09-2026; frecuencia semestral; filas actualizadas el 19-nov-2026. La serie del proyecto (secuestros_victimas_cnmh) usa 1970-2025. La entrada cnmh-sievcac-datos-gov-co-api lo menciona por nombre sin consultar filas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 de /api/views/sg55-sszm.json (37.149 bytes: nombre «SIEVCAC - Víctimas SE Secuestro», licencia CC_40_BY_SA, 23 columnas, filas actualizadas el 19-nov-2026), de /d/sg55-sszm (647.008 bytes), de /resource/sg55-sszm.json?$limit=2 y de la consulta de url_datos (200; 77 grupos de a_o, suma 40.528; 1.760 en a_o = 0; cada fila tiene un id_persona distinto dentro del año).",
+      "fecha": "2026-12"
+    },
+    "cita": "Centro Nacional de Memoria Histórica (2026). SIEVCAC - Víctimas SE Secuestro. datos.gov.co, id sg55-sszm, actualizado el 19-nov-2026. https://www.datos.gov.co/d/sg55-sszm (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "mindefensa-secuestro-datos-gov-co-d7zw-hpf4",
+    "nombre": "Ministerio de Defensa Nacional: secuestro simple (art. 168) y extorsivo (art. 169 del Código Penal), por fecha y municipio, 2003-2026 (datos.gov.co d7zw-hpf4)",
+    "tipo": "panel",
+    "productor": "Ministerio de Defensa Nacional (MinDefensa), vía datos.gov.co; la serie del proyecto lo rotula como Ministerio de Defensa/Policía Nacional",
+    "url": "https://www.datos.gov.co/d/d7zw-hpf4",
+    "url_datos": "https://www.datos.gov.co/resource/d7zw-hpf4.json?$select=date_extract_y(fecha_hecho)%20as%20anio,sum(cantidad)%20as%20cantidad,count(*)%20as%20filas&$group=anio&$order=anio&$limit=200",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2026,
+      "huecos": "10.493 filas con fecha_hecho del 1-ene-2003 al 30-oct-2026 (suma de cantidad: 10.923; 4.730 de secuestro simple y 6.193 de extorsivo). 2026 incompleto (374 hasta el 30 de octubre). En 2025 la suma (701) sale de 553 filas, es decir, hay filas con cantidad mayor que 1; en 2024, 313 filas suman 313."
+    },
+    "unidad": "municipio-diario",
+    "variables": [
+      "fecha_hecho",
+      "código y nombre de departamento y de municipio",
+      "tipo_delito: «ARTICULO 168. SECUESTRO SIMPLE» o «ARTICULO 169. SECUESTRO EXTORSIVO»",
+      "cantidad (número de casos)"
+    ],
+    "modulos": [
+      "ilegal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Secuestros registrados (simple y extorsivo) en 2003",
+        "valor": 2121,
+        "unidad": "casos",
+        "contexto": "2004: 1.440; 2010: 282; 2021: 160 (mínimo); 2023: 338; 2024: 313; 2025: 701.",
+        "donde": "consulta de url_datos, suma de cantidad por año"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Descripción oficial: «es el total del número de casos y la relación de víctimas de secuestro simple y de secuestro extorsivo». Los metadatos solo nombran al Ministerio de Defensa Nacional (sector Defensa); no mencionan a la Policía Nacional. El enlace de atribución apunta a un archivo antiguo de mindefensa.gov.co (SECUESTRO.xlsx) que no se verificó. Frecuencia de actualización «Mensual»; filas actualizadas el 17-nov-2026. El salto de 2025 (701 frente a 313 en 2024) está en los datos y sigue sin explicar; revisar si 2025 usa otro criterio de carga (filas con cantidad > 1). Compárese con cnmh-sievcac-secuestro-victimas-sg55-sszm (mayor porque cruza más fuentes). La serie del proyecto es secuestros_policia_mindefensa_n (2003-2025).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 9-dic-2026: curl GET 200 de /api/views/d7zw-hpf4.json (14.493 bytes: nombre «SECUESTRO», licencia CC_40_BY_SA, 7 columnas, entidad MinDefensa), de /d/d7zw-hpf4 (619.894 bytes), de /resource/d7zw-hpf4.json?$limit=2 y de las consultas de url_datos (24 años, 2003-2026), por tipo de delito y de rango de fechas (min 2003-01-01, max 2026-10-30, 10.493 filas). Las sumas anuales de 2003 (2.121), 2024 (313) y 2025 (701) coinciden con la serie del proyecto.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional (2026). SECUESTRO. datos.gov.co, id d7zw-hpf4, actualizado el 17-nov-2026. https://www.datos.gov.co/d/d7zw-hpf4 (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "h7-suameca-trm-tasa-representativa-del-mercado",
+    "nombre": "SUAMECA: Tasa Representativa del Mercado (TRM), pesos por dólar, diaria, 1991-2026 (serie 1)",
+    "tipo": "serie",
+    "productor": "Banco de la República (SUAMECA); la TRM la calcula y certifica la Superintendencia Financiera de Colombia",
+    "url": "https://suameca.banrep.gov.co/estadisticas-economicas/",
+    "url_datos": "https://suameca.banrep.gov.co/estadisticas-economicas-back/rest/estadisticaEconomicaRestService/consultaInformacionSerie?idSerie=1",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "api (JSON)",
+    "cobertura": {
+      "desde": 1991,
+      "hasta": 2026,
+      "huecos": "12.798 datos, del 27-nov-1991 (693,32) al 10-dic-2026 (3.486,37), uno por día del calendario (la TRM de un fin de semana o de un festivo repite la última). No hay TRM antes del 27-nov-1991: 1991 trae solo 35 días y no sirve como promedio anual."
+    },
+    "unidad": "nacional-diario",
+    "variables": [
+      "TRM, pesos colombianos por dólar de EE. UU., valor del día"
+    ],
+    "modulos": [
+      "externo",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "TRM del 10-dic-2026",
+        "valor": 3486.37,
+        "unidad": "COP/USD",
+        "contexto": "Primer dato de la serie: 693,32 el 27-nov-1991. La fecha del dato es la de vigencia, un día después de la publicación (fecha del último cargue: 9-dic-2026).",
+        "donde": "id 1"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Dato oficial. La ficha de la serie en SUAMECA dice que la TRM se calcula con las operaciones de compra y venta de divisas entre intermediarios financieros del mercado cambiario con cumplimiento el mismo día, y que la Superintendencia Financiera la calcula y certifica cada día con las operaciones del día hábil anterior (la ficha técnica enlazada es https://www.banrep.gov.co/sites/default/files/reglamentacion/archivos/dodm146-25052018.pdf, GET 200, no se leyó). Trampas: las marcas de tiempo vienen en milisegundos a la medianoche de Colombia, o sea a las 05:00 UTC, salvo en la hora de verano de 1992-1993 (UTC-4, 04:00 UTC): leerlas con la fecha UTC y no convertir a la hora local; la respuesta es una lista con un solo objeto cuyo campo data es una lista de pares [milisegundos, valor]. Para 1970-1990, años sin TRM, el Banco Mundial trae la tasa oficial anual (PA.NUS.FCRF, dentro de wdi-colombia-api), que es otra definición. El ITCR del mismo Banco está en h7-suameca-itcr-indice-tasa-cambio-real.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 10-dic-2026 (UTC): curl GET 200 application/json de la serie 1 (12.798 datos, 27-nov-1991 a 10-dic-2026); ficha técnica GET 200 application/pdf (156.834 bytes); la serie se bajó a trabajo-local/series y su promedio anual de 2010 es 1.898,7; los promedios y cierres anuales los arma tools/bajar_series.js.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. SUAMECA: «Tasa Representativa del Mercado (TRM)», id 1. Fuente: Superintendencia Financiera de Colombia. https://suameca.banrep.gov.co/estadisticas-economicas/ (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "h7-suameca-itcr-indice-tasa-cambio-real",
+    "nombre": "SUAMECA: índice de la tasa de cambio real (ITCR) según IPC y según IPP, ponderaciones del comercio total, mensual, 1986-2026, base 2010 = 100 (series 235 y 234)",
+    "tipo": "serie",
+    "productor": "Banco de la República (SUAMECA)",
+    "url": "https://suameca.banrep.gov.co/estadisticas-economicas/",
+    "url_datos": "https://suameca.banrep.gov.co/estadisticas-economicas-back/rest/estadisticaEconomicaRestService/consultaInformacionSerie?idSerie=235",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "api (JSON)",
+    "cobertura": {
+      "desde": 1986,
+      "hasta": 2026,
+      "huecos": "479 datos mensuales por serie, de dic-1986 a oct-2026 (1986 solo trae diciembre). Último dato (31-oct-2026): ITCR según IPC 97,11 y según IPP 104,29. La serie 234 (IPP) se pide con la misma dirección cambiando idSerie=234."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "ITCR con el IPC como deflactor y ponderaciones del comercio total (ITCRIPC (T)), índice, base 2010 = 100",
+      "ITCR con el IPP como deflactor y ponderaciones del comercio total (ITCRIPP (T)), índice, base 2010 = 100"
+    ],
+    "modulos": [
+      "externo",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "ITCR según IPC, promedio de 2010",
+        "valor": 100.045,
+        "unidad": "índice, base 2010 = 100",
+        "contexto": "El promedio de los 12 meses del año base es 100,0 (según IPP, 100,037): comprueba que el índice está en base 2010 y que el promedio anual de la serie mensual es el empleado por el Banco.",
+        "donde": "id 235, promedio calculado por tools/bajar_series.js"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Hay cuatro ITCR (IPC o IPP como deflactor, ponderaciones del comercio total o del no tradicional) y uno adicional de competitividad en el mercado de EE. UU. (ITCR-C); aquí se tomaron los dos de comercio total. Metodología: http://www.banrep.gov.co/sites/default/files/paginas/Metodologia_ITCR_u.PDF (GET 200): ponderaciones móviles de orden 12 según el comercio exterior colombiano (importaciones por país de origen y exportaciones); desde 2014 la canasta incluye a China y Corea. Sentido del índice: sube con la TRM (promedio anual 2014 a 2015: TRM +37 %, ITCR según IPC +22 %), es decir que un valor más alto es una moneda más depreciada en términos reales; la ficha del Banco describe el cambio como «mejoría o deterioro de la capacidad adquisitiva del peso», redacción que no coincide con ese sentido, así que se usa el de los datos. Mismas trampas de tiempo que la TRM (h7-suameca-trm-tasa-representativa-del-mercado): marcas en milisegundos a las 05:00 UTC del último día del mes.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 10-dic-2026 (UTC): curl GET 200 application/json de las series 234 y 235 (479 datos cada una, dic-1986 a oct-2026; fecha del último cargue 11-nov-2026); metodología GET 200 application/pdf (749.750 bytes) y leída con pdftotext; promedio de 2010 = 100,045 (IPC) y 100,037 (IPP).",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. SUAMECA: «Índice de la tasa de cambio real, según IPC (y según IPP), ponderaciones totales», ids 235 y 234, base 2010 = 100. https://suameca.banrep.gov.co/estadisticas-economicas/ (consulta 9-dic-2026).",
+    "catalogos": [
+      "E0"
+    ]
+  },
+  {
+    "id": "wb-ids-colombia-desembolsos-por-acreedor",
+    "nombre": "Banco Mundial, International Debt Statistics (IDS): desembolsos de deuda externa de Colombia por acreedor (BIRF, BID, todos los multilaterales y compras al FMI), 1970-2025",
+    "tipo": "serie",
+    "productor": "Banco Mundial, Debtor Reporting System (los datos los reporta el deudor); API del Banco Mundial, fuente 6 (International Debt Statistics)",
+    "url": "https://datatopics.worldbank.org/debt/ids/",
+    "url_datos": "https://api.worldbank.org/v2/sources/6/country/COL/series/DT.DIS.MLAT.CD/counterpart-area/WLD/time/all?format=json&per_page=200",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "api (JSON)",
+    "cobertura": {
+      "desde": 1970,
+      "hasta": 2025,
+      "huecos": "Observado 1970-2025 (56 años, API actualizada el 5-nov-2026). Las series multilaterales (DT.DIS.MLAT.CD, total y BID) devuelven además 2026-2033 (64 valores): son desembolsos proyectados sobre los compromisos vigentes (915 millones de USD en 2026 que bajan a 5 millones en 2033), no observados; las del BIRF y del FMI llegan solo a 2025. Los ceros del FMI (sin compras) son del IDS."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "DT.DIS.MIBR.CD: desembolsos de la deuda externa pública y con garantía pública (PPG) del BIRF, US$ corrientes",
+      "DT.DIS.MLAT.CD con área WLD: desembolsos PPG de todos los acreedores multilaterales; con área 909: del Banco Interamericano de Desarrollo",
+      "DT.DIS.DIMF.CD: compras al FMI (desembolsos de crédito del Fondo), US$ corrientes"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Desembolsos PPG de todos los acreedores multilaterales a Colombia, 2025",
+        "valor": 2836423000,
+        "unidad": "US$ corrientes",
+        "contexto": "BIRF 993.203.000 y BID 1.000.464.000 en 2025; compras al FMI 0. En 1970: multilaterales 100.243.000, BIRF 57.834.000, BID 42.409.000, FMI 29.250.000.",
+        "donde": "DT.DIS.MLAT.CD, DT.DIS.MIBR.CD, DT.DIS.MLAT.CD con área 909 y DT.DIS.DIMF.CD"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la deuda externa pública y con garantía pública (PPG): no incluye la deuda interna ni la privada sin garantía, y es por año calendario y en dólares corrientes, no el desembolso de la caja del Gobierno Nacional Central. Trampas: la URL es distinta de la de los indicadores del WDI (/country/COL/indicator/...), que responde «indicator not found» para estos códigos: hay que usar /sources/6/country/COL/series/<serie>/counterpart-area/<área>/time/all, con área WLD (todo el mundo) u otro código (909 = BID); la respuesta anida los valores en source.data con una lista variable de conceptos (Country, Time, Series, Counterpart-Area) y los años como YR1970. La frescura del dato depende de que Colombia reporte al sistema de deuda del Banco.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Revisión de E0, 10-dic-2026 (UTC): curl GET 200 application/json de las cuatro consultas (DT.DIS.MIBR.CD y DT.DIS.DIMF.CD con área WLD, DT.DIS.MLAT.CD con áreas WLD y 909; 56 y 64 valores; lastupdated 2026-11-05); páginas https://datatopics.worldbank.org/debt/ids/ y https://www.worldbank.org/en/programs/debt-statistics/ids con GET 200.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Mundial (2026). International Debt Statistics, series DT.DIS.MIBR.CD, DT.DIS.MLAT.CD y DT.DIS.DIMF.CD, deudor Colombia. https://datatopics.worldbank.org/debt/ids/ (consulta 9-dic-2026).",
     "catalogos": [
       "E0"
     ]

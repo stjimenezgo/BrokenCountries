@@ -22,6 +22,7 @@ mkdirSync(path.join(tmp, 'tools'), { recursive: true });
 cpSync(path.join(repo, 'tools', 'pruebas.js'), path.join(tmp, 'tools', 'pruebas.js'));
 mkdirSync(path.join(tmp, 'datos'), { recursive: true });
 for (const f of ['ecuaciones_motores', 'acople_aleatorio', 'procedencia', 'patrones', 'sello', 'matriz_choques', 'catalogo_fuentes']) cpSync(path.join(repo, 'datos', `${f}.json`), path.join(tmp, 'datos', `${f}.json`));
+cpSync(path.join(repo, 'datos', 'motores'), path.join(tmp, 'datos', 'motores'), { recursive: true });
 writeFileSync(path.join(tmp, 'package.json'), '{"type":"module"}\n');
 
 const correr = () => spawnSync('node', ['tools/pruebas.js'], { cwd: tmp, encoding: 'utf8' });
@@ -32,6 +33,8 @@ if (base.status !== 0) { console.log(base.stdout.slice(-1500)); process.exit(1);
 // [archivo, texto exacto a romper, reemplazo, qué se rompe]
 const M = [
   ['motores/nucleo/contrato.js', 'if (!(posDueno < posLector))', 'if (!(posDueno > posLector))', 'el orden del paso se invierte'],
+  ['motores/nucleo/contrato.js', 'else if (canonico(copias.get(id)) !== canonico(m))', 'else if (false)', 'una copia de motor distinta de su archivo pasa'],
+  ['motores/nucleo/contrato.js', "if (!copias.has(id)) fallas.push", "if (false) fallas.push", 'un motor sin copia en ecuaciones_motores.json pasa'],
   ['motores/nucleo/contrato.js', "if (l.tipo === 'anterior' || l.tipo === 'fuera') continue;", "if (l.tipo === 'fuera') continue;", 'el año anterior se trata como mismo año'],
   ['motores/nucleo/contrato.js', 'if (vistos.has(v.id)) {', 'if (false) {', 'no se detecta el id repetido (dos dueños)'],
   ['motores/nucleo/contrato.js', 'if (prefijo(e) !== v.dueno) f.push', 'if (false) f.push', 'no se mira la ecuación de otro motor'],
@@ -52,6 +55,8 @@ const M = [
   ['motores/m0/procedencia.js', "const comun = a === b ? ['(el mismo cruce)']", "const comun = a === b ? []", 'el mismo cruce ya no cuenta'],
   ['motores/m0/procedencia.js', 'return a < d && c < b;', 'return a <= d && c <= b;', 'periodos que solo se tocan en el borde'],
   ['motores/m0/procedencia.js', 'if (alias.has(id)) return', 'if (false) return', 'ids_unidos no resuelve'],
+  ['motores/m0/procedencia.js', "for (const d of (campo ?? '').match(RE_DOI) ?? []) sumar", "for (const d of []) sumar", 'M0.11 no mira el DOI'],
+  ['motores/m0/procedencia.js', 'if (titulo.length >= 4) sumar', 'if (false) sumar', 'M0.11 no mira año y título'],
   ['motores/m0/procedencia.js', 'if (clases.length <= 1) {', 'if (clases.length <= 2) {', 'dos roles pasan'],
   ['motores/m0/procedencia.js', 'if (a.canal !== b.canal || a.clase === b.clase) continue;', 'if (a.clase === b.clase) continue;', 'canales distintos se mezclan'],
   ['motores/m0/procedencia.js', 'if (e.id && marcadas.has(e.id) && clasesDe(e).length)', 'if (false)', 'las fuentes marcadas como no encontradas pasan'],

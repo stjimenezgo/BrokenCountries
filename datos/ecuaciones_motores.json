@@ -13264,7 +13264,7 @@
      "periodo": "1970-2005"
     },
     {
-     "patron": "8 · Recaudo en escalones tras cada reforma tributaria (solo las cifras verificadas; la rigidez de ~45 % de fines de los noventa está por verificar)",
+     "patron": "8 · Recaudo en escalones tras cada reforma tributaria (solo las cifras verificadas; el ~45 % de fines de los noventa resultó ser la parte de los ingresos corrientes que la Ley 60 transfería a las regiones, no la rigidez total: cotejado el 9-dic)",
      "serie": "DIAN, recaudo por impuesto (`f02-dian-recaudo-anual-por-impuesto-1970-2026`); rigidez de 68 % (1990) y 80 % (2000) del gasto primario sin intereses (`h1-wb-herrera-olaberria-2020-budget-rigidity`), que no es comparable con ϱ, que sí incluye intereses",
      "periodo": "1970-2005"
     },
@@ -19698,17 +19698,17 @@
      "patron": "Patrón 17 (reservado)",
      "serie": "Sánchez y Chacón (2005), Cuadro 3 (`f16-sanchez-chacon-conflicto-estado-descentralizacion-1974-2002`)",
      "periodo": "1993-2002 (el estudio cubre 1974-2002; con D6 la ventana simulada es más corta, y se declara)",
-     "criterio": "El mismo probit espacial sobre la presencia simulada da rezago espacial (0,39 FARC; 0,31 ELN) y temporal (0,19; 0,13) dentro del intervalo publicado"
+     "criterio": "El mismo probit espacial sobre la presencia simulada da rezago espacial (0,39 FARC; 0,31 ELN) y temporal (0,19; 0,13) con el mismo signo y significancia al 1 % (el cuadro no publica intervalo; decisión del 10-dic)"
     },
     {
      "patron": "Patrón 22 (reservado)",
-     "serie": "Prem, Rivera, Romero y Vargas (2022) (`prem-et-al-matanza-lideres-sociales`; versión de trabajo, por cotejar con la publicada)",
+     "serie": "Prem, Rivera, Romero y Vargas (2022) (`prem-et-al-matanza-lideres-sociales`; cotejado el 9-dic con la versión publicada en la Quarterly Journal of Political Science)",
      "periodo": "2011-2017",
-     "criterio": "Signo y orden de magnitud: más asesinatos de líderes donde salieron las FARC (+0,11 por 100.000 por desviación de exposición) y menos donde hay capacidad estatal"
+     "criterio": "Signo y orden de magnitud: más asesinatos de líderes donde salieron las FARC (+0,14 por 100.000 por desviación de exposición; el borrador daba 0,11) y menos donde hay capacidad judicial y electoral (con la presencia militar sale lo contrario)"
     },
     {
      "patron": "Patrón 23 (reservado)",
-     "serie": "Mejía, Prem y Vargas (2023) (`prem-vargas-mejia-2023-anuncio-coca`)",
+     "serie": "Mejía, Prem y Vargas (2023) (`f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica`)",
      "periodo": "2014-2018",
      "criterio": "Signo y orden de magnitud: tras el anuncio de 2014, +0,30 ha de coca por 1.000 ha por desviación de aptitud (109 % de la media previa), más donde había armados"
     },
@@ -23641,7 +23641,7 @@
     "Peso aleatorio (M5.18): un AR(1) por enlace y un factor común por emisor, con el generador de `M10.16`."
    ],
    "debilidades": [
-    "La aprobación no es Invamer: la EAD mezcla muchas casas y la suaviza; en feb-2020 da 34,1 % frente a 23 % de Invamer. Invamer dejó de publicar en ago-2025 y no hay serie abierta después de 2021. El «18 %» del patrón 29 no sale de ninguna serie: el mínimo de 2021 es 25,7 % (mayo) y hay que corregir el patrón. Alternativa: un modelo de espacio de estados que junte EAD, Latinobarómetro y LAPOP con efectos de casa.",
+    "La aprobación no es Invamer: la EAD mezcla muchas casas y la suaviza; en feb-2020 da 34,1 % frente a 23 % de Invamer. Invamer dejó de publicar en ago-2025 y no hay serie abierta después de 2021. El «18 %» del patrón 29 es del Invamer Poll (ola del 18 al 22 de mayo de 2021; cotejado el 9-dic); en la EAD el mínimo de 2021 es 25,7 % (mayo), así que el patrón se compara con Invamer y no con la EAD. Alternativa: un modelo de espacio de estados que junte EAD, Latinobarómetro y LAPOP con efectos de casa.",
     "M5.1 no se identifica con 21 cierres: con siete coeficientes y $\\bar x$ fijo, los coeficientes macro no se separan de cero (errores estándar de 2,4 a 4,1 en $\\beta_u$) y la luna de miel no se distingue con controles; por eso entran como arranques de Steven con intervalos de ±100 % y cuentan como parámetros efectivos (regla 7). La prueba fuera de muestra (7 cierres) tiene poca potencia.",
     "Pocos mandatos: la luna de miel y el desgaste salen de cuatro presidentes nuevos y el umbral electoral de seis elecciones: cualquier valor entre 0,362 y 0,384 acierta todas. Alternativa: un modelo jerárquico con el panel latinoamericano de la EAD, que convertiría esos parámetros en peldaño 3 y le quitaría a ese panel su papel de validación.",
     "Reformas con anclas de la bóveda: las tasas base de T06 salen de 2018-2025 (la estructural, de un solo gobierno) y no hay denominador de reformas presentadas antes de 2010 (Congreso Visible no tiene descarga). Por eso se validan hacia atrás con 1998-2014 cuando exista el conteo.",
@@ -34225,8 +34225,8 @@
     },
     {
      "patron": "Coalición: entradas y salidas",
-     "serie": "h2-whogov-4-0-gabinetes-1966-2025: 33 eventos de partidos (19 entradas y 14 salidas)",
-     "periodo": "2013-2025",
+     "serie": "h2-whogov-4-0-gabinetes-1966-2025: 33 eventos de partidos en 2015-2025, 19 entradas y 14 salidas (`datos/whogov_eventos.json`, de `tools/whogov_eventos.js`; recontado el 9-dic: 2013 y 2014 no tienen ninguno)",
+     "periodo": "2015-2025 (2013 y 2014 los usa M5 para calibrar las cuotas: partición P08)",
      "criterio": "Debe acertar el año (±1) de más eventos que los nulos de persistencia y de frecuencia. Es la única prueba en el tiempo con otra fuente; si la pasa, el «si» de la clase de coalición puede subir a calidad media"
     },
     {
@@ -34262,17 +34262,17 @@
     {
      "patron": "Arrastre (prueba de rechazo, 8-dic)",
      "serie": "`datos/alianzas_documentadas.json` (retroprueba y ablación de arriba) y `h2-whogov-4-0-gabinetes-1966-2025` (33 eventos de partidos)",
-     "periodo": "1970-2025 (validación cruzada) y 2013-2025",
-     "criterio": "Con $w_{Y} > 0$ el modelo debe (1) ganarle a $w_{Y} = 0$ en la retroprueba de validación cruzada por familia, por fuera del intervalo de 95 % (bootstrap por familia), con el mismo número de alarmas; (2) no empeorar la rivalidad armada (menos de 10 % de las díada-año aliadas) ni $\\eta^{-}$ ni la ablación; y (3) acertar más el agrupamiento de las entradas de partidos al gabinete: el índice $\\sum_{t}\\binom{n_{t}}{2}$ de entradas del mismo año frente a las fechas permutadas (19 entradas en 2013-2025: potencia baja). Si no, $w_{Y} = 0$ y el arrastre queda solo como prueba de sensibilidad y mapa de exploración."
+     "periodo": "1970-2025 (validación cruzada) y 2015-2025",
+     "criterio": "Con $w_{Y} > 0$ el modelo debe (1) ganarle a $w_{Y} = 0$ en la retroprueba de validación cruzada por familia, por fuera del intervalo de 95 % (bootstrap por familia), con el mismo número de alarmas; (2) no empeorar la rivalidad armada (menos de 10 % de las díada-año aliadas) ni $\\eta^{-}$ ni la ablación; y (3) acertar más el agrupamiento de las entradas de partidos al gabinete: el índice $\\sum_{t}\\binom{n_{t}}{2}$ de entradas del mismo año frente a las fechas permutadas (19 entradas en 2015-2025: potencia baja). Si no, $w_{Y} = 0$ y el arrastre queda solo como prueba de sensibilidad y mapa de exploración."
     },
     {
      "patron": "Peso aleatorio de los enlaces de conducta (A1, 8-dic)",
      "serie": "Las salidas de M8 con bóveda: $s^{L}$ frente a `coalicion_senado_inicio` y las entradas y salidas de partidos de WhoGov",
-     "periodo": "2013-2025",
+     "periodo": "2015-2025",
      "criterio": "Como `M10.A1`: la cobertura de 90 % de las bandas con $\\hat\\sigma$ queda más cerca de 0,90 que con $\\sigma = 0$ y el puntaje de intervalo (M0.19, $\\alpha = 0{,}10$) baja, con la diferencia fuera de cero por bootstrap por bloques; si no, $\\sigma = 0$ por clase de enlaces. Con 3 hechos que pueden validar y 33 eventos de WhoGov la potencia es baja: si no concluye, $\\sigma_{e} = 0$ en lo publicado."
     }
    ],
-   "calidad_esperada": "Con el catálogo, el «si» queda en calidad baja: después de 2012 solo hay 3 hechos que pueden validar. La única clase con una prueba en el tiempo de verdad es la coalición de gobierno, con los 33 eventos de gabinete de WhoGov (2013-2025), que vienen de otra fuente; si la pasa, el «si» de esa clase puede subir a calidad media. El «cuánto» existe solo para el voto en el tipo político–armado contrainsurgente. M8 no tiene prueba de Δ: ningún cambio de política sobre alianzas tiene una estimación independiente. Si fallan la retroprueba, la ablación o el Brier, M8 queda como explorador de escenarios y sus números no salen en las respuestas (sección 2.5 de la arquitectura).",
+   "calidad_esperada": "Con el catálogo, el «si» queda en calidad baja: después de 2012 solo hay 3 hechos que pueden validar. La única clase con una prueba en el tiempo de verdad es la coalición de gobierno, con los 33 eventos de gabinete de WhoGov de 2015-2025, que vienen de otra fuente; si la pasa, el «si» de esa clase puede subir a calidad media. El «cuánto» existe solo para el voto en el tipo político–armado contrainsurgente. M8 no tiene prueba de Δ: ningún cambio de política sobre alianzas tiene una estimación independiente. Si fallan la retroprueba, la ablación o el Brier, M8 queda como explorador de escenarios y sus números no salen en las respuestas (sección 2.5 de la arquitectura).",
    "pendiente_fuera_de_m8": "docs/FUENTES-MOTOR.md le da a Acemoglu, Robinson y Santos (2013) los roles de parámetro y validación en las filas de M4, M8 y M0, y el catálogo le asigna cuatro usos: debe quedar solo como patrón de calibración 25. datos/procedencia.json y datos/patrones.json no existen todavía; la decisión de rol de ese estudio, las escalas y las tolerancias de M8 van ahí antes de calibrar, y la prueba automática de un estudio, un rol no se puede correr hasta entonces.",
    "clasificacion_preliminar": {
     "regla": "Clase 1: hechos con un armado o narcotráfico entre los actores y respaldo_delito distinto de no_aplica, más los tres estudios de la lista de excepciones. Clase 2: con un armado o narcotráfico y respaldo_delito no_aplica, salvo esos tres. Clase 3: sin armados, tipo_alianza electoral, legislativa o religiosa_politica. Clase 4: sin armados, economica_politica o social_politica, salvo plan-colombia-1999. Clase 0: mediática y plan-colombia-1999 (un externo no juega). Lado del corte: el año «desde», salvo acuerdo-final-farc-curules-2018-2026 (la alianza se forma en 2016 y 2018: va a 2013-2025). Pueden validar: no los de prensa verificada, los de iglesias con partidos, los ilícitos sin fallo ni informe oficial, los de clase 0, los procesos abiertos ni los de 2026, ni las excepciones; el Frente Nacional valida solo por su fin, porque fija el estado inicial.",
@@ -34474,11 +34474,11 @@
     "El gobierno nacional no colude en la base. La arquitectura deja la tolerancia local con armados solo como escenario. Es una decisión de diseño que puede sesgar a favor de quien gobierna; por eso se publica también la corrida con la bandera prendida.",
     "Crítica de Lucas. Las reglas de decisión son fijas; una política nueva puede cambiar cómo se alían los actores, y eso no lo ve el modelo.",
     "Paso anual. Los pactos regionales se cerraban de uno a cuatro meses antes de las elecciones (nota F12A); el año los agrega y no distingue el orden dentro del año.",
-    "El arrastre no tiene evidencia colombiana. Ningún estudio del catálogo mide cuánto pesa que los aliados de mis aliados se alíen con alguien: $w_{Y}$, $\\alpha_{N}$ y los umbrales son rangos de peldaño 5, y la prueba de rechazo (la retroprueba de validación cruzada y el agrupamiento de las entradas al gabinete, con 19 entradas en 2013-2025) tiene poca potencia. Si no gana, $w_{Y} = 0$.",
+    "El arrastre no tiene evidencia colombiana. Ningún estudio del catálogo mide cuánto pesa que los aliados de mis aliados se alíen con alguien: $w_{Y}$, $\\alpha_{N}$ y los umbrales son rangos de peldaño 5, y la prueba de rechazo (la retroprueba de validación cruzada y el agrupamiento de las entradas al gabinete, con 19 entradas en 2015-2025) tiene poca potencia. Si no gana, $w_{Y} = 0$.",
     "El arrastre ensancha la tendencia a los grupos grandes y la histéresis. Ya había tendencia a grupos grandes (los grupos son transitivos) y una banda de histéresis de 2 a 3 términos; con el arrastre la banda llega a 5 y, sin la puerta de signo, los rivales armados terminaban juntos. La puerta evita el cambio de signo, no la tendencia: se publican $\\eta^{-}$ y el tamaño de los grupos con y sin arrastre.",
     "La red usa tipos y bloques, no cercanía real. El nivel de distancia entre actores es una regla (mismo tipo, mismo bloque, otro bloque); la cercanía verdadera (reuniones, financiadores, territorio compartido, posición política) puede ser otra. Variantes: pesar por recursos, la distancia $\\lvert\\xi_{i} - \\xi_{k}\\rvert$ de M8.7 o la territorial; sin datos, queda el nivel.",
     "La cascada corre entre años y no dentro del año. La iteración monótona dentro del año de F3 rompería la simetría de pares y con ella el juego potencial; con el año anterior se conserva la partición estable, pero las olas rápidas (varias adhesiones en meses de una misma elección, nota F12A) se agregan en un año.",
-    "El tamaño de las olas no se puede contrastar. $\\hat\\tau$ describe al ensamble; con 19 entradas y 14 salidas de partidos de WhoGov (2013-2025) no se ajusta una potencia, y las demás alianzas del catálogo (80 hechos) son demasiado pocas y de fechas inciertas para medir olas.",
+    "El tamaño de las olas no se puede contrastar. $\\hat\\tau$ describe al ensamble; con 19 entradas y 14 salidas de partidos de WhoGov (2015-2025) no se ajusta una potencia, y las demás alianzas del catálogo (80 hechos) son demasiado pocas y de fechas inciertas para medir olas.",
     "A1 con escalas congeladas. Las escalas de M8.4 y M8.5a se calculan una vez sin pesar; un $\\omega$ grande puede sacar un valor de la ventana y quedar recortado a tres escalas. Con once enlaces ponderados, el ensamble pide 20 semillas por juego de parámetros."
    ],
    "preguntas_para_edwin": [
@@ -35082,7 +35082,7 @@
     "preguntas_para_edwin": [
      {
       "pregunta": "¿El arrastre entra al semáforo que se publica o solo a un mapa aparte «con y sin arrastre»?",
-      "ejemplo": "Hoy dos actores salen «aliados con frecuencia alta» según el ensamble sin arrastre. Con el arrastre prendido, alguna celda podría pasar de «media» a «alta» porque los aliados de sus aliados ya están con el otro; nadie ha medido cuánto pesa eso en Colombia. Con 19 entradas de partidos al gabinete en 2013-2025, la prueba no tiene potencia para decidirlo.",
+      "ejemplo": "Hoy dos actores salen «aliados con frecuencia alta» según el ensamble sin arrastre. Con el arrastre prendido, alguna celda podría pasar de «media» a «alta» porque los aliados de sus aliados ya están con el otro; nadie ha medido cuánto pesa eso en Colombia. Con 19 entradas de partidos al gabinete en 2015-2025, la prueba no tiene potencia para decidirlo.",
       "opciones": "(a) Solo un mapa aparte: el semáforo publicado se calcula con $w_{Y} = 0$ y se le agrega una marca en las celdas que cambian de banda con el arrastre. (b) Entra al ensamble del semáforo con $w_{Y}$ de 0 a 2, y el semáforo ya lo incluye. (c) No se incluye.",
       "recomendacion": "(a): sin estudio el efecto no es cero, pero su tamaño depende de un parámetro que nadie ha medido, y así el semáforo sigue siendo el de D5 mientras el mapa le dice a Edwin dónde el arrastre podría cambiar la lectura."
      }
@@ -37392,8 +37392,8 @@
     },
     {
      "nombre": "Cribado y sensibilidad",
-     "que_hace": "Morris sobre los parámetros del juego aparte antes de contar libres (regla de 4.5), alrededor del central; ρ_P y σ_P se recorren por pares. El ruido de un efecto se mide repitiendo unos 10 pasos con otras semillas (M10.36). Hecho el 9-dic sobre las salidas de la compuerta (docs/E0-deriva-corregida.md, sección 6): el primer default de 2026 lo mandan c_b y c_d, y la compuerta de 2010, c_0. Falta cribar contra los criterios de calibración para contar los libres",
-     "costo": "unas 20 trayectorias × (k+1) evaluaciones, más unas 20 para el ruido (con k = 14 y 100 semillas por punto, 1.455 s con 6 hilos)"
+     "que_hace": "Morris sobre los parámetros del juego aparte antes de contar libres (regla de 4.5), alrededor del central; ρ_P y σ_P se recorren por pares. El ruido de un efecto se mide repitiendo unos 10 pasos con otras semillas (M10.36). Hecho el 9-dic sobre las salidas de la compuerta (docs/E0-deriva-corregida.md, sección 6): el primer default de 2026 lo mandan c_b y c_d, y la compuerta de 2010, c_0. También contra los 14 criterios de calibración (sección 6, segunda corrida): c_0, c_r y g_M mueven los 14, así que la regla 4.5 se cumple con 3 libres (tope 4). Pero dentro de los rangos ningún punto llega a los saltos de los picos del VIX ni a la pendiente frente al VIX: falta el término del VIX (enganche 2) y se repite el cribado cuando llegue.",
+     "costo": "unas 20 trayectorias × (k+1) evaluaciones, más unas 20 para el ruido (con k = 14 y 100 semillas por punto, 1.455 s con 6 hilos contra la compuerta y 2.053 s contra los criterios)"
     },
     {
      "nombre": "Pesos de pares y memoria",
@@ -43734,7 +43734,7 @@
    "que_resuelve": "M11 lleva el sistema financiero colombiano, año por año desde 1970, por tipo de entidad, y le entrega a M2 lo que hoy M2 recibe como dato suelto o no recibe: las tasas, las condiciones del crédito y el costo fiscal de los rescates. Resuelve seis cosas que hoy el modelo solo puede recibir por choques y cuñas. (1) La represión financiera y el crédito de fomento de los setenta y ochenta: encajes de hasta 40 % de los depósitos, inversiones forzosas, tasas topadas, el encaje marginal de 100 % de 1975 y de 1977 a 1980, y el impuesto a las transacciones desde 1998; entran como reglas de M1 y se vuelven una cuña sobre el margen de intermediación (M11.3 y M11.4). (2) El UPAC de 1972 a 1999, indexado a la inflación y desde 1994 atado a la DTF (74 % de la DTF promedio), y la UVR que lo reemplazó con la Ley 546 de 1999 (M11.5). (3) La crisis de 1982-1986 y la de 1998-1999: morosidad, solvencia, corridas, quiebras y costo para el Estado (M11.10 a M11.16). (4) La sentencia C-700 de 1999 y las que la rodearon (C-383 y C-747), como regla que cambia la indexación y como reliquidación con costo (M11.5 y M11.15). (5) FOGAFIN, la UVR y la resistencia de 2008: el motor no debe producir crisis con ese choque, y esa es su prueba negativa. (6) La bancarización de 2006 a hoy, con pagos digitales y migrantes (M11.19). Responde Q1 y Q1-1970 (cuánto de la brecha de los planes de 1970, 1978 y 1998 fue sistema financiero: el UPAC de 1970, la exclusión del crédito privado de 1978-1982 y la crisis de 1999; CF-1970-4, CF-1978-4 y la parte financiera de CF-1998-2), Q2a (cuánto pesaron por el canal financiero la tasa de la Reserva Federal, la crisis global y los términos de intercambio, separando solo los exógenos) y Q7 (qué medidas financieras dan más riqueza y mejor distribución: bancarización, vivienda indexada, topes de tasa, alivios y resolución de entidades; y el estado de la banca y del spread que el zoom M9 somete a estrés). Trabaja como historia + Δ: reproduce lo observado con cuñas y calcula solo la diferencia que hace cada cambio. No mide el riesgo de default soberano (es de M9) ni da la probabilidad absoluta de una crisis bancaria: da tasas, crédito y costos en diferencias contra la historia, con la cola de cascadas de F1 y F3 como exploración hasta que haya microdatos por entidad.",
    "escala": "Nacional. Dentro de la nación, tres tipos de entidad: bancos y demás establecimientos de crédito comerciales (B); vivienda (V: corporaciones de ahorro y vivienda, CAV, hasta 2000 y, desde 2001, los bancos de especialización hipotecaria que las sucedieron); y cooperativas financieras y de ahorro y crédito (C). Cartera por modalidad (comercial, consumo, vivienda y agropecuaria). Una capa opcional de entidades (139 en 1995, 110 en jun-1998 y 57 en dic-2001, sin cooperativas ni especiales) sirve solo para el contagio y las corridas (F1 y F3); sin esa capa el motor corre con la media y la dispersión de cada tipo.",
    "paso": "Anual: 1970-2026 en modo histórico y hasta 2040 en escenarios. Se propone como el paso 8 del orden anual, entre M4 y M2 (M2 pasa al 9, el cierre de M5 y M10 al 10 y M9 al 11): lee de M1, M5 y M6 del mismo año y de M2 del año anterior, y le entrega a M2 en el mismo año. Con ese lugar no hay lazo dentro del año: M11 trabaja con el PIB nominal esperado y no con el observado del mismo año, y M2 recoge el efecto de las condiciones financieras de ese año con su propio PIB.",
-   "hallazgos": "**Cuatro hallazgos de esta especificación** (cálculos propios indicativos, hechos con un prototipo de revisión que espeja las ecuaciones, con los valores centrales de los estudios colombianos y entradas sintéticas con la forma de 1990-2005; no son los datos): (1) el canal que sí tiene estudio colombiano (el saldo indexado frente al precio de la vivienda, Carranza y Estrada 2007) explica menos de medio punto de los 13,4 puntos que subió la mora de las CAV entre 1997 y 1999 (de 8,7 % a 22,1 %, Uribe y Vargas 2002): 0,2 puntos con β_LTV central y 0,4 con el doble; con todos los rangos pero sin desempleo ni tasa, la mediana es 0,3 y el máximo 2,7. Lo que mueve la mora en el prototipo es el desempleo, cuyo efecto no tiene estimación (sin evidencia, con techo contable de 0,125 por punto): con β_u = 0,05 (dos quintos del techo) y β_r = 0,01 la mora sube 3,0 puntos, en el techo 8,5 y con todos los parámetros en su extremo alto 10,8; solo 1 de cada 80 sorteos dentro de los rangos de la tabla llega a 13,4 (mediana 4,3 y percentil 90 de 8,9). Con esos valores el prototipo tampoco produce corridas ni rescates de crisis (la capitalización de las entidades no baja del umbral de corrida). Hoy M11 no pasaría su prueba de estructura en 1999: la cuña (efectos comunes de tiempo, expectativas de alivio, reglas y normas de pago) se quedaría entre 78 % y casi 99 % de esa mora, según cuánto se le dé al desempleo; por la regla 4.5.6 no se agrega ningún parámetro para arreglarlo: el patrón se reporta como fallido; (2) el costo fiscal de la crisis de 1998-2000 tiene cifras que no son comparables: FOGAFIN (2009) da 15,4 % del PIB bruto, 11,3 % recuperado y 4,1 % neto; Junguito la pone en cerca de 6 %; Carranza y Estrada, por encima de 10 %; y para 1982, 5,0 % (Honohan y Klingebiel; Laeven y Valencia 2008) o 13,2 % bruto y 10,2 % neto (Laeven y Valencia 2018): el motor calcula por separado lo desembolsado, lo recuperado y lo neto; (3) el riesgo de quiebra de Gómez-González y Kiefer (2006) es relativo y se estimó solo dentro de la crisis (0,81 % mensual en promedio): sin un nivel base en calma, un motor anual perdería casi todas sus entidades en 15 años (el prototipo pasó de 40 a 2,7 bancos); se agrega un nivel base con estrés del sistema, y su valor en calma es un supuesto marcado; (4) los puentes hacia M2 (del crédito a la inversión y al consumo, y de la vivienda a la construcción) no tienen estudio con identificación: entran con intervalo de cero a una cota contable y quedan fuera del Shapley.",
+   "hallazgos": "**Cuatro hallazgos de esta especificación** (cálculos propios indicativos, hechos con un prototipo de revisión que espeja las ecuaciones, con los valores centrales de los estudios colombianos y entradas sintéticas con la forma de 1990-2005; no son los datos): (1) el canal que sí tiene estudio colombiano (el saldo indexado frente al precio de la vivienda, Carranza y Estrada 2007) explica menos de medio punto de los 13,4 puntos que subió la mora de las CAV entre 1997 y 1999 (de 8,7 % a 22,1 %, Uribe y Vargas 2002): 0,2 puntos con β_LTV central y 0,4 con el doble; con todos los rangos pero sin desempleo ni tasa, la mediana es 0,3 y el máximo 2,7. Lo que mueve la mora en el prototipo es el desempleo, cuyo efecto no tiene estimación (sin evidencia, con techo contable de 0,125 por punto): con β_u = 0,05 (dos quintos del techo) y β_r = 0,01 la mora sube 3,0 puntos, en el techo 8,5 y con todos los parámetros en su extremo alto 10,8; solo 1 de cada 80 sorteos dentro de los rangos de la tabla llega a 13,4 (mediana 4,3 y percentil 90 de 8,9). Con esos valores el prototipo tampoco produce corridas ni rescates de crisis (la capitalización de las entidades no baja del umbral de corrida). Hoy M11 no pasaría su prueba de estructura en 1999: la cuña (efectos comunes de tiempo, expectativas de alivio, reglas y normas de pago) se quedaría entre 78 % y casi 99 % de esa mora, según cuánto se le dé al desempleo; por la regla 4.5.6 no se agrega ningún parámetro para arreglarlo: el patrón se reporta como fallido; (2) el costo fiscal de la crisis de 1998-2000 tiene cifras que no son comparables: FOGAFIN (2009) da 15,4 % del PIB bruto, 11,3 % recuperado y 4,1 % neto; Junguito la pone en cerca de 6 %; Carranza y Estrada, por encima de 10 %; y para 1982, 5,0 % en las tres medidas (Honohan y Klingebiel; Laeven y Valencia 2008 y 2018; corregido el 9-dic, véase el patrón 34): el motor calcula por separado lo desembolsado, lo recuperado y lo neto; (3) el riesgo de quiebra de Gómez-González y Kiefer (2006) es relativo y se estimó solo dentro de la crisis (0,81 % mensual en promedio): sin un nivel base en calma, un motor anual perdería casi todas sus entidades en 15 años (el prototipo pasó de 40 a 2,7 bancos); se agrega un nivel base con estrés del sistema, y su valor en calma es un supuesto marcado; (4) los puentes hacia M2 (del crédito a la inversión y al consumo, y de la vivienda a la construcción) no tienen estudio con identificación: entran con intervalo de cero a una cota contable y quedan fuera del Shapley.",
    "correccion": "**Revisión propia del 8-dic-2026** (dimensiones, cotas, identidades contables y KaTeX); M11 es un motor nuevo y no ha pasado por los tres verificadores independientes que revisaron a M2 y M3: la sección «Verificación», al final, dice qué se hizo con cada hallazgo propio, y la compuerta de tres lentes queda pendiente al integrarlo.",
    "convenciones": {
     "notacion": "Notación: $t$ es el año; $i\\in\\{B,V,C\\}$ el tipo de entidad; $k$ una entidad dentro del tipo; «obs» es lo observado y «cf» el contrafactual; $w$ es una cuña. El tipo dice si la ecuación es una identidad contable, una dinámica (con parámetros), una observación (cómo se compara con los datos), una decisión o una regla. El peldaño es el de la escalera de la arquitectura (1 dato o contabilidad, 2 efecto medido en Colombia, 3 en otro país, 4 dinámica calibrada, 5 sin efecto medido). Una ecuación vale lo que su insumo más débil: el peldaño que lleva cada una es el de su insumo más débil con cifra, y entre paréntesis se nombran los términos de otro peldaño; los de peldaño 5 quedan fuera de las cifras, del Shapley y de las medidas robustas (`docs/CHOQUES-MOTOR.md` §5.1). Los operadores comunes del 8-dic se usan con sus letras: A1 es el peso aleatorio de un enlace de conducta, F1 la red autosimilar, F2 la memoria larga y F3 las cascadas de cola pesada.",
@@ -45692,7 +45692,7 @@
      "periodo": "1985-2005 (bancarización: 2008-2023, de validación)"
     },
     {
-     "patron": "Patrones reservados dentro de la ventana (R: nunca ajustan ni fijan nada). 33 · costo fiscal de 1998-2008 (bruto 15,4 % del PIB de 1999, recuperado 11,3 % y neto 4,1 %). 34 · costo de la crisis de 1982-1986 (5,0 % del PIB según Honohan y Klingebiel y Laeven y Valencia 2008; 13,2 % bruto y 10,2 % neto según Laeven y Valencia 2018, que dan además 19,4 % de pérdida de producto y 16,0 % de mora pico)",
+     "patron": "Patrones reservados dentro de la ventana (R: nunca ajustan ni fijan nada). 33 · costo fiscal de 1998-2008 (bruto 15,4 % del PIB de 1999, recuperado 11,3 % y neto 4,1 %). 34 · costo de la crisis de 1982-1986 (5,0 % del PIB, bruto y neto, en Honohan y Klingebiel y en Laeven y Valencia 2008 y 2018, que dan además 47,0 % de pérdida de producto y 4,1 % de mora pico; corregido el 9-dic: el 13,2 %, el 10,2 %, el 19,4 % y el 16,0 % que se citaron el 8-dic eran de otras filas del cuadro, leído de una extracción desalineada)",
      "serie": "FOGAFIN (2009), cuadros 17 y 18 (`fogafin-2009-crisis-financiera-noventa`); Laeven y Valencia (2018), IMF WP/18/206, cuadro 2 (`laeven-valencia-2018-banking-crises`); Honohan y Klingebiel (2000) y Laeven y Valencia (2008) vía FOGAFIN",
      "periodo": "1982-2008"
     }
@@ -45732,7 +45732,7 @@
      "patron": "34 (R) · Costo de la crisis de 1982-1986",
      "serie": "Honohan y Klingebiel; Laeven y Valencia (2008 y 2018)",
      "periodo": "1982-1986",
-     "criterio": "El costo bruto del modelo cae entre 5,0 % y 13,2 % del PIB, el intervalo de las medidas disponibles; sin esa cota en la historia no hay cifra."
+     "criterio": "El costo bruto del modelo cae entre ×0,5 y ×2 de 5,0 % del PIB, la cifra en que coinciden las tres medidas disponibles (la regla del patrón 33); sin esa cota en la historia no hay cifra."
     },
     {
      "patron": "35 (R) · Resistencia de 2008-2009 (prueba negativa)",
@@ -45750,13 +45750,13 @@
      "patron": "37 (R) · Crédito sobre el PIB 2004-2026",
      "serie": "Superfinanciera; Banco de la República",
      "periodo": "2004-2026",
-     "criterio": "Signo y momento de las caídas y recuperaciones (2009, 2016-2017, 2020, 2023-2024) fuera de la muestra de Villar y otros (1974-2003), con error de nivel menor que el de la persistencia."
+     "criterio": "Signo y momento de las caídas de la razón (2009, 2018, 2021-2024) y de los frenazos del crédito real (2016-2017; negativo en 2023-2024; en 2020 la razón sube porque cae el PIB; corregido el 9-dic) fuera de la muestra de Villar y otros (1974-2003), con error de nivel menor que el de la persistencia."
     },
     {
      "patron": "38 (R) · Mora de consumo y total 2022-2024",
      "serie": "Superfinanciera; La República (mora de consumo de 8,4 % en ene-2024 a 7,4 % en oct-2024; indicador de calidad de 5,0 % y 11,3 % con castigos; fuente secundaria)",
      "periodo": "2022-2024",
-     "criterio": "La mora sube con la tasa de política de 2022-2023 y se estabiliza en 2024; con el IBR y la DTF iguales en 2027."
+     "criterio": "La mora sube con la tasa de política de 2022-2023, toca techo en el primer semestre de 2024 y baja en el segundo (corregido el 9-dic); con el IBR y la DTF iguales en 2027."
     },
     {
      "patron": "39 (R) · Pandemia: alivios y mora",
@@ -45801,7 +45801,7 @@
     "No pasa hoy su prueba de estructura en 1999: el canal medido en Colombia (el saldo indexado frente al precio de la vivienda, con un efecto del ingreso casi nulo) explica menos de medio punto de los 13,4 que subió la mora de las CAV, y el desempleo, sin estimación, de 3,0 (con β_u = 0,05, dos quintos de su techo) a 8,5 puntos (en el techo); el resto es cuña (efectos comunes de tiempo, desempleo, expectativas de alivio, el precedente de los fallos). Alternativas: modelar la renegociación y el alivio como decisión del deudor con unos momios propios; usar la mora de 90 días y no el indicador contable; y leer los microdatos de la Titularizadora Colombiana. No se agrega un parámetro para arreglarlo (regla 4.5.6).",
     "El riesgo de quiebra viene de una muestra de crisis (82 instituciones, 42 meses) y es relativo: el nivel en calma λ^calm es un supuesto. Alternativa: estimar el riesgo con la serie de liquidaciones de la Superintendencia desde 1985 (por bajar).",
     "F1, F3 y A1 entran sin medición colombiana: α y η van en intervalo sin evidencia y la cola τ̂ como contraste (peldaño 5) y la capa de entidades está apagada por defecto. Piden microdatos por entidad (balances mensuales de la Superfinanciera y de FOGAFIN, de 1995 a hoy); es la Pregunta 2.",
-    "Las tres cifras del costo de la crisis no son comparables (bruto, neto, y otras medidas con definiciones distintas), y la de 1982 cambió de 5,0 % a 13,2 % entre dos ediciones de la misma base: el motor las calcula por separado, pero el patrón de validación es un intervalo y no un valor.",
+    "Las tres cifras del costo de la crisis de 1998 no son comparables (bruto, neto, y otras medidas con definiciones distintas); la de 1982, en cambio, es 5,0 % en las tres medidas (el 13,2 % que se citó el 8-dic era otra fila del cuadro): el motor las calcula por separado, y el patrón de validación es una banda de ×0,5 a ×2 y no un valor.",
     "El PDF de Barajas, Steiner y Salazar (1999) es un escaneo y sus coeficientes no se leyeron; el texto del Reporte de Estabilidad Financiera y de Julio (2006) se leyó, el de Cárdenas y Badel (2003) solo en su resumen (el sitio del BID bloquea las descargas automáticas). La fecha de creación de la DTF (1988) y su redefinición (1993) vienen de una nota del Banco leída en el buscador, y la de C-747 de 1999 (6 de octubre, de memoria) no se verificó: por confirmar.",
     "Los puentes hacia M2 (ν_L, ν_c, ν_H, ν_N) no tienen estudio con identificación. Ni siquiera hay una elasticidad colombiana de la inversión al crédito: solo la dirección (Delgado) y un contraste de duración (Arias 2000). Q2a y Q7 reciben de M11 contabilidad sólida en tasas y costo fiscal y dinámica débil en el crecimiento.",
     "El tipo V cambia de naturaleza en 2000-2001 (las CAV se convierten en bancos): se tomó el modelo de negocio (especialización hipotecaria) y no la forma legal, pero la serie por tipo se rompe y el empalme (qué banco entra a V) queda por definir con la Superintendencia.",
@@ -45836,7 +45836,7 @@
     },
     {
      "pregunta": "Cuando las fuentes dan costos distintos de una crisis, ¿cuál cifra se muestra primero: la neta de FOGAFIN o un rango entre todas?",
-     "ejemplo": "Para 1998-2008, FOGAFIN (2009) reconstruyó 15,4 % del PIB de 1999 desembolsado, 11,3 % recuperado y 4,1 % neto; Junguito habla de cerca de 6 %; Carranza y Estrada, de más de 10 %. Para 1982, 5,0 % o 13,2 % según la edición de Laeven y Valencia. Una sola cifra puede parecer más precisa de lo que es; un rango sin explicar puede confundir. El informe de FOGAFIN es oficial (la regla de «informe oficial» de la decisión D11) y dice cómo calculó cada número.",
+     "ejemplo": "Para 1998-2008, FOGAFIN (2009) reconstruyó 15,4 % del PIB de 1999 desembolsado, 11,3 % recuperado y 4,1 % neto; Junguito habla de cerca de 6 %; Carranza y Estrada, de más de 10 %. Para 1982, las tres medidas dan 5,0 %. Una sola cifra puede parecer más precisa de lo que es; un rango sin explicar puede confundir. El informe de FOGAFIN es oficial (la regla de «informe oficial» de la decisión D11) y dice cómo calculó cada número.",
      "opciones": [
       "(a) La cifra neta de FOGAFIN primero, con las otras como variantes marcadas y su definición.",
       "(b) Un rango entre todas, con la de FOGAFIN señalada.",
@@ -45878,10 +45878,10 @@
      "que_se_hizo": "No se corrige: es un hallazgo. El patrón 32 se reporta como fallido de estructura, la cuña lleva entre 78 % y casi 99 % y no se agrega parámetro (regla 4.5.6). Solo con los canales medidos (β_u = β_r = 0), mediana 0,3, p90 1,0 y máximo 2,7 puntos; con todos los rangos, mediana 4,3, p90 8,9 y máximo 19,4, y 1 de cada 80 sorteos pasa de 13,4 (los de β_u alto)."
     },
     {
-     "hallazgo": "Costos fiscales de la crisis con definiciones distintas (bruto, neto, medidas de otros autores; 1982: 5,0 % o 13,2 %)",
+     "hallazgo": "Costos fiscales de la crisis con definiciones distintas (bruto, neto, medidas de otros autores; 1982: 5,0 % en las tres)",
      "lente": "evidencia",
      "gravedad": "media",
-     "que_se_hizo": "Aplicado: M11.15 calcula desembolsos, recuperaciones y neto por separado; el patrón 33 es de FOGAFIN y el 34 es un intervalo; la Pregunta 3 deja a Edwin la cifra que se muestra primero."
+     "que_se_hizo": "Aplicado: M11.15 calcula desembolsos, recuperaciones y neto por separado; el patrón 33 es de FOGAFIN y el 34 es una banda alrededor de 5,0 %; la Pregunta 3 deja a Edwin la cifra que se muestra primero."
     },
     {
      "hallazgo": "El riesgo mensual de quiebra no tiene cota: con capitalización negativa explota (desbordamiento numérico en el barrido de cotas)",
@@ -49893,7 +49893,7 @@
    ],
    "paso_del_dueno": 8,
    "estado": "nuevo",
-   "nota": "8-dic (D8). A1 pesa este enlace como conducta de empresas y hogares; lo aplica M2, que recibe. Dos puertas para un canal: M2 declara el índice Ψ_t (año anterior; ν_Ψ en M2.9 y ζ_Ψ en M2.4, neutro 0) y M11 entrega la brecha del mismo año (ν_L y ν_c en M2.9 y M2.6). Es un solo canal y no se suma dos veces: regla de la integración, corre el de M11 (cantidad, con cota contable) y ν_Ψ = ζ_Ψ = 0 hasta que M2 y M11 acuerden la definición; si se prefiere el índice, Ψ_t es la brecha estandarizada del año anterior y M11.17 se apaga. Pendiente de editar M2 o M11."
+   "nota": "8-dic (D8). A1 pesa este enlace como conducta de empresas y hogares; lo aplica M2, que recibe. Un solo canal desde la revisión de M2 del 9-dic: M11 entrega la brecha del mismo año (ν_L en M2.9 y ν_c en M2.6, con cota contable) y el índice Ψ de M2 se retiró."
   },
   {
    "id": "m11.mora",
@@ -50041,7 +50041,7 @@
    ],
    "paso_del_dueno": 8,
    "estado": "nuevo",
-   "nota": "8-dic (D8). Contable (σ = 0): entra al ajuste de flujos de la identidad de la deuda (M2.20, que hoy lo deja en la cuña; M2 separaría a^resc de los otros ajustes: pendiente en M2) y a la identidad M10.14. FOGAFIN (2009), cuadros 17 y 18, fija ϱ^rec y es también patrón reservado 33: doble rol pendiente en M11."
+   "nota": "8-dic (D8). Contable (σ = 0): entra al ajuste de flujos de la identidad de la deuda (M2.20, que lo suma aparte de los otros ajustes desde la revisión de M2 del 9-dic) y a la identidad M10.14. FOGAFIN (2009), cuadros 17 y 18, fija ϱ^rec con la razón recuperado/desembolsado, y su costo bruto es el patrón reservado 33: partido por variable (procedencia.json, P18)."
   },
   {
    "id": "m11.crisis_bancaria",
@@ -54155,14 +54155,14 @@
   {
    "variable": "Crédito y condiciones financieras hacia M2 (índice Ψ de M2 y brecha de crédito de M11)",
    "duenos": "M11 y M2: dos puertas para un mismo canal (M2.9 y M2.4 con ν_Ψ y ζ_Ψ; M11.17 y M11.18 con ν_L, ν_c, ν_H y ν_V)",
-   "resolucion": "Un canal, un dueño: la variable es m11.cartera (brecha de crédito a empresas y de consumo, mismo año, con cota contable), con m11.vivienda para el canal de la vivienda. ν_Ψ y ζ_Ψ de M2 quedan en neutro 0; si se prefiere el índice, Ψ_t es la brecha estandarizada del año anterior y M11.17 se apaga. Falta editar M2 o M11 para que digan lo mismo.",
-   "estado": "pendiente"
+   "resolucion": "Cerrado el 9-dic con la revisión de M2: un solo camino, el de M11, que corre en el paso 8, antes que M2 (M11.17 y M11.18: ν_L y ν_N en M2.9, ν_c y ν_H en M2.6, frente a la corrida de referencia). Ψ, ν_Ψ y ζ_Ψ se retiraron de M2. Dueño único: M11 (m11.cartera y m11.vivienda).",
+   "estado": "corregido"
   },
   {
    "variable": "Costo fiscal de los rescates y ajuste de flujos de la deuda (M2.20)",
    "duenos": "M2 (lo deja en la cuña de otros ajustes) y M11 (𝒟, ℛ y C^net, con su reparto)",
-   "resolucion": "M11 es dueño de a^resc (m11.rescates); M2.20 conserva en la cuña solo los otros ajustes. Contable (σ = 0). M2 todavía no lo declara: pendiente en M2.",
-   "estado": "pendiente"
+   "resolucion": "Cerrado el 9-dic con la revisión de M2: M2.20 suma a^resc_t de M11 (m11.rescates, M11.15; contable, σ = 0) aparte de los otros ajustes a_t. Con M11 apagado vale 0 y el rescate sigue en la cuña, como el 5-dic. Dueño único: M11.",
+   "estado": "corregido"
   },
   {
    "variable": "Tasa interna de los TES (i^dom) y tasa de política (i^pol)",
@@ -54191,8 +54191,8 @@
   {
    "variable": "Inversión efectiva de M3 hacia M2 (efectividad I^ef/I^G)",
    "duenos": "M3 (plata) y M2 (e16, conducta)",
-   "resolucion": "M10 la clasifica como plata (σ = 0) y M2 como conducta (θ_G); sigue σ = 0 y queda anotado en datos/acople_aleatorio.json («diferencias_con_los_motores»). Para decidir con M10: partir la variable en acervos y razón de efectividad.",
-   "estado": "pendiente"
+   "resolucion": "Cerrado el 9-dic con la revisión de M2: M2 clasifica e16 como contable (σ = 0), porque la suma al capital público en pesos, igual que M10 (arista 31). θ_G es un parámetro de M2 sobre su propio capital efectivo, no el peso del enlace. Dueño único: M3 (m3.inversion_efectiva); ya no hace falta partir la variable.",
+   "estado": "corregido"
   }
  ],
  "ciclos_dentro_del_ano": [
@@ -54569,7 +54569,7 @@
    "periodo": "1997-1999"
   },
   {
-   "estudio": "FOGAFIN (2009), cuadros 17 y 18 (`fogafin-2009-crisis-financiera-noventa`); doble rol con el ancla de ϱ^rec, pendiente en M11",
+   "estudio": "FOGAFIN (2009), cuadros 17 y 18 (`fogafin-2009-crisis-financiera-noventa`); partido por variable con el ancla de ϱ^rec: la razón recuperado/desembolsado es el ancla y el costo bruto es el patrón (procedencia.json, P18)",
    "nombre": "Costo fiscal de 1998-2008 (bruto 15,4 % del PIB de 1999, recuperado 11,3 % y neto 4,1 %, con su reparto)",
    "tipo": "patrón",
    "rol": "patrón reservado",
@@ -54579,7 +54579,7 @@
   },
   {
    "estudio": "Honohan y Klingebiel (2000); Laeven y Valencia (2008 y 2018)",
-   "nombre": "Costo de la crisis de 1982-1986 (5,0 % a 13,2 % del PIB)",
+   "nombre": "Costo de la crisis de 1982-1986 (5,0 % del PIB en las tres medidas)",
    "tipo": "patrón",
    "rol": "patrón reservado",
    "motor": "M11",
@@ -56073,7 +56073,7 @@
   },
   {
    "estudio": "f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica",
-   "nombre": "The Rise and Persistence of Illegal Crops: coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
+   "nombre": "The Rise and Persistence of Illegal Crops (REStat 2023): artículo y paquete de réplica con coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
    "tipo": "replicacion",
    "rol": "validación (patrón reservado o prueba fuera de muestra)",
    "motor": "M6",
@@ -57647,9 +57647,9 @@
    "periodo": "2011-2017"
   },
   {
-   "estudio": "prem-vargas-mejia-2023-anuncio-coca",
-   "nombre": "Mejía, Prem y Vargas (2023): auge y persistencia de la coca tras un anuncio ingenuo de política en la mesa de La Habana",
-   "tipo": "estudio",
+   "estudio": "f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica",
+   "nombre": "The Rise and Persistence of Illegal Crops (REStat 2023): artículo y paquete de réplica con coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
+   "tipo": "replicacion",
    "rol": "validación (patrón reservado o prueba fuera de muestra)",
    "motor": "M4",
    "donde": "validacion: Patrón 23 (reservado)",
@@ -58521,26 +58521,26 @@
   {
    "estudio": "Acemoglu, Robinson y Santos (2013)",
    "roles": "En los motores, solo patrón de calibración 25 (M8; M4 usa los votos coaccionables como exposición). El catálogo le da cuatro usos y FUENTES-MOTOR le da roles de parámetro y validación en M0, M4 y M8.",
-   "resolucion": "Solo patrón de calibración 25. Hay que corregir el catálogo, FUENTES-MOTOR y el diagrama.",
-   "estado": "pendiente en el registro"
+   "resolucion": "Solo patrón de calibración 25. El 10-dic se corrigieron el catálogo (sus usos quedan en «calibración») y FUENTES-MOTOR; falta el diagrama.",
+   "estado": "corregido en el registro; pendiente en el diagrama"
   },
   {
    "estudio": "Olken (2007), `olken-2007-monitoring-corruption`",
    "roles": "Patrón reservado de E2 en M3; el catálogo y FUENTES-MOTOR lo llaman ancla de M6, que no lo usa.",
-   "resolucion": "Solo patrón reservado (M3). Hay que corregir el catálogo y FUENTES-MOTOR.",
-   "estado": "pendiente en el registro"
+   "resolucion": "Solo patrón reservado (M3). El catálogo (usos: «validación») y FUENTES-MOTOR, corregidos el 10-dic.",
+   "estado": "corregido"
   },
   {
    "estudio": "Estudios de la rebaja de 2012 (Kugler, Kugler y Herrera-Prada 2017; Fernández y Villar 2017; Bernal y otros 2017; Morales y Medina 2016)",
    "roles": "Patrón reservado 11 en M6, M9 y M10; el catálogo les da usos de parámetro, calibración y validación.",
-   "resolucion": "Solo «reservado 11» en procedencia.json.",
-   "estado": "pendiente en el registro"
+   "resolucion": "Solo «reservado 11» en procedencia.json. El catálogo (usos: «validación») y FUENTES-MOTOR, corregidos el 10-dic.",
+   "estado": "corregido"
   },
   {
    "estudio": "Mejía, Prem y Vargas (2023), patrón reservado 23",
    "roles": "El mismo rol con dos ids: el artículo en M4 (`prem-vargas-mejia-2023-anuncio-coca`) y el paquete de réplica en M6 (`f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica`).",
-   "resolucion": "Unir los ids en el catálogo (M0 halló otros dos estudios con dos ids, entre ellos Caruso y otros).",
-   "estado": "pendiente en el registro"
+   "resolucion": "Unidos en el catálogo el 10-dic (M0.11, paquete y artículo): queda `f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica` con el artículo en `ids_unidos`, y las citas de M4 y M6 usan ese id, así que procedencia.json lo registra como un solo estudio reservado. El mismo día se unieron los otros dos estudios con dos ids: Caruso y otros (2021) y Van den Bulte y Stremersch (2004).",
+   "estado": "corregido"
   },
   {
    "estudio": "Ch, Shapiro, Steele y Vargas (2018) y los estudios de los patrones 11, 18 y 24",
@@ -58552,7 +58552,7 @@
    "estudio": "FOGAFIN y Universidad Externado (2009), `fogafin-2009-crisis-financiera-noventa`",
    "roles": "Ancla de ϱ^rec (73,7 % recuperado de lo desembolsado) y ϱ^max (cota inferior de 0,5 por los seis bancos con más de 50 % de depósitos perdidos, nota 231) y, a la vez, patrón reservado 33 (costo fiscal bruto 15,4 %, recuperado 11,3 % y neto 4,1 % del PIB de 1999, cuadros 17 y 18) en M11.",
    "resolucion": "Resuelto en la revisión del 9-dic por partición por variable: la razón recuperado/desembolsado (cuadros 17 y 18) es el ancla de ϱ^rec; el nivel bruto comprometido (15,4 % del PIB de 1999) es el patrón reservado 33. El neto (4,1 %) sale de la validación, porque es el bruto por (1 − ϱ^rec). Cifras verificadas en el original.",
-   "estado": "pendiente en M11"
+   "estado": "corregido"
   }
  ],
  "particiones_por_periodo_o_variable": [
@@ -58622,7 +58622,7 @@
   },
   {
    "fuente": "Costo de las crisis de 1982-1986 (patrón 34 de M11)",
-   "particion": "Honohan y Klingebiel (2000) y Laeven y Valencia (2008 y 2018) dan cotas distintas para la misma crisis (5,0 % y 13,2 %): el intervalo entero es el criterio, no una cifra; solo valida."
+   "particion": "Honohan y Klingebiel (2000) y Laeven y Valencia (2008 y 2018) coinciden en 5,0 % del PIB (corregido el 9-dic: el 13,2 % era otra fila del cuadro); el criterio es la banda de ×0,5 a ×2 de esa cifra; solo valida."
   }
  ],
  "registro_por_corregir": [
@@ -58947,7 +58947,7 @@
    "n": 33,
    "patron": "Costo fiscal de 1998-2008 (bruto 15,4 % del PIB de 1999, recuperado 11,3 % y neto 4,1 %, con su reparto)",
    "uso": "R",
-   "fuente": "FOGAFIN (2009), cuadros 17 y 18 (`fogafin-2009-crisis-financiera-noventa`); doble rol con el ancla de ϱ^rec, pendiente en M11",
+   "fuente": "FOGAFIN (2009), cuadros 17 y 18 (`fogafin-2009-crisis-financiera-noventa`); partido por variable con el ancla de ϱ^rec: la razón recuperado/desembolsado es el ancla y el costo bruto es el patrón (procedencia.json, P18)",
    "motores": [
     "M11"
    ],
@@ -58955,7 +58955,7 @@
   },
   {
    "n": 34,
-   "patron": "Costo de la crisis de 1982-1986 (5,0 % a 13,2 % del PIB)",
+   "patron": "Costo de la crisis de 1982-1986 (5,0 % del PIB en las tres medidas)",
    "uso": "R",
    "fuente": "Honohan y Klingebiel (2000); Laeven y Valencia (2008 y 2018)",
    "motores": [
@@ -59645,7 +59645,7 @@
    "n": 10,
    "origen": "M11, pregunta 3",
    "pregunta": "Cuando las fuentes dan costos distintos de una crisis, ¿cuál cifra se muestra primero: la neta de FOGAFIN o un rango entre todas?",
-   "ejemplo": "Para 1998-2008, FOGAFIN (2009) reconstruyó 15,4 % del PIB de 1999 desembolsado, 11,3 % recuperado y 4,1 % neto; Junguito habla de cerca de 6 %; Carranza y Estrada, de más de 10 %. Para 1982, 5,0 % o 13,2 % según la edición de Laeven y Valencia. Una sola cifra puede parecer más precisa de lo que es; un rango sin explicar puede confundir. El informe de FOGAFIN es oficial (regla de «informe oficial» de la decisión D11) y dice cómo calculó cada número.",
+   "ejemplo": "Para 1998-2008, FOGAFIN (2009) reconstruyó 15,4 % del PIB de 1999 desembolsado, 11,3 % recuperado y 4,1 % neto; Junguito habla de cerca de 6 %; Carranza y Estrada, de más de 10 %. Para 1982, las tres medidas dan 5,0 %. Una sola cifra puede parecer más precisa de lo que es; un rango sin explicar puede confundir. El informe de FOGAFIN es oficial (regla de «informe oficial» de la decisión D11) y dice cómo calculó cada número.",
    "opciones": [
     "(a) La cifra neta de FOGAFIN primero, con las otras como variantes marcadas y su definición.",
     "(b) Un rango entre todas, con la de FOGAFIN señalada.",
@@ -59780,7 +59780,7 @@
    "n": 19,
    "origen": "M8, pregunta 1",
    "pregunta": "¿El arrastre entra al semáforo de alianzas que se publica o solo a un mapa aparte «con y sin arrastre»?",
-   "ejemplo": "Hoy dos actores salen «aliados con frecuencia alta» según el ensamble sin arrastre. Con el arrastre prendido, alguna celda podría pasar de «media» a «alta» porque los aliados de sus aliados ya están con el otro; nadie ha medido cuánto pesa eso en Colombia. Con 19 entradas de partidos al gabinete en 2013-2025, la prueba no tiene potencia para decidirlo.",
+   "ejemplo": "Hoy dos actores salen «aliados con frecuencia alta» según el ensamble sin arrastre. Con el arrastre prendido, alguna celda podría pasar de «media» a «alta» porque los aliados de sus aliados ya están con el otro; nadie ha medido cuánto pesa eso en Colombia. Con 19 entradas de partidos al gabinete en 2015-2025, la prueba no tiene potencia para decidirlo.",
    "opciones": [
     "(a) Solo un mapa aparte: el semáforo publicado se calcula con w_Y = 0 y se le agrega una marca en las celdas que cambian de banda con el arrastre.",
     "(b) Entra al ensamble del semáforo con w_Y de 0 a 2, y el semáforo ya lo incluye.",

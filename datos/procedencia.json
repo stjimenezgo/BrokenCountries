@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fecha": "2026-12-09",
+ "fecha": "2026-12-10",
  "descripcion": "Registro de procedencia (M0.11 y M0.12): un estudio, un rol. Lo arma tools/armar_procedencia.js con los roles, los dobles roles y las particiones de datos/ecuaciones_motores.json; lo comprueba motores/m0/procedencia.js. `pendientes` y `variables_distintas` los escribe una persona y el armado los conserva.",
  "clases": {
   "ancla": "fija el valor o el rango de un parámetro",
@@ -2149,7 +2149,7 @@
   {
    "clave": "f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica",
    "id": "f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica",
-   "nombre": "The Rise and Persistence of Illegal Crops: coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
+   "nombre": "The Rise and Persistence of Illegal Crops (REStat 2023): artículo y paquete de réplica con coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
    "tipo": "replicacion",
    "rol": "reservado",
    "usos": [
@@ -2159,6 +2159,13 @@
      "motor": "M6",
      "donde": "validacion: Coca (cadena M4 + M6, solo si se prende)",
      "periodo": "2008-2018"
+    },
+    {
+     "clase": "reservado",
+     "rol_original": "validación (patrón reservado o prueba fuera de muestra)",
+     "motor": "M4",
+     "donde": "validacion: Patrón 23 (reservado)",
+     "periodo": "2014-2018"
     }
    ]
   },
@@ -4586,7 +4593,7 @@
   {
    "clave": "patron-34",
    "id": null,
-   "nombre": "Costo de la crisis de 1982-1986 (5,0 % a 13,2 % del PIB)",
+   "nombre": "Costo de la crisis de 1982-1986 (5,0 % del PIB en las tres medidas)",
    "tipo": "patrón",
    "rol": "reservado",
    "usos": [
@@ -4861,22 +4868,6 @@
      "motor": "M4",
      "donde": "validacion: Patrón 22 (reservado)",
      "periodo": "2011-2017"
-    }
-   ]
-  },
-  {
-   "clave": "prem-vargas-mejia-2023-anuncio-coca",
-   "id": "prem-vargas-mejia-2023-anuncio-coca",
-   "nombre": "Mejía, Prem y Vargas (2023): auge y persistencia de la coca tras un anuncio ingenuo de política en la mesa de La Habana",
-   "tipo": "estudio",
-   "rol": "reservado",
-   "usos": [
-    {
-     "clase": "reservado",
-     "rol_original": "validación (patrón reservado o prueba fuera de muestra)",
-     "motor": "M4",
-     "donde": "validacion: Patrón 23 (reservado)",
-     "periodo": "2014-2018"
     }
    ]
   },
@@ -6206,7 +6197,7 @@
   {
    "id": "P17",
    "fuentes": [],
-   "origen": "Honohan y Klingebiel (2000) y Laeven y Valencia (2008 y 2018) dan cotas distintas para la misma crisis (5,0 % y 13,2 %): el intervalo entero es el criterio, no una cifra; solo valida.",
+   "origen": "Honohan y Klingebiel (2000) y Laeven y Valencia (2008 y 2018) coinciden en 5,0 % del PIB (corregido el 9-dic: el 13,2 % era otra fila del cuadro); el criterio es la banda de ×0,5 a ×2 de esa cifra; solo valida.",
    "partes": [
     {
      "motor": "M11",
@@ -6240,7 +6231,7 @@
      "periodo": null
     }
    ],
-   "nota": "Revisión del 9-dic: partición por variable. La tabla de dobles_roles todavía lo da «pendiente en M11» hasta que M11 lo diga."
+   "nota": "Revisión del 9-dic: partición por variable, la misma que escribe M11 en el patrón 33; la tabla de dobles_roles la da por corregida desde el 10-dic."
   },
   {
    "id": "P19",
@@ -6453,8 +6444,10 @@
    "datos/procedencia.json",
    "datos/pwt_maddison.json",
    "datos/sello.json",
+   "datos/series_bajadas.json",
    "datos/series_nacionales.json",
-   "datos/wdi_wgi.json"
+   "datos/wdi_wgi.json",
+   "datos/whogov_eventos.json"
   ],
   "alianzas": [
    "acdegam-puerto-boyaca-1982",

@@ -11,20 +11,20 @@
   "variables_m1": 41,
   "variables_m2": 21,
   "estados_por_variable": {
-   "completa_salvo_2026": 2,
-   "sin_serie": 15,
-   "parcial": 21,
+   "completa_salvo_2026": 4,
+   "completa": 3,
    "no_es_serie": 19,
    "no_nacional": 4,
-   "completa": 1
+   "sin_serie": 11,
+   "parcial": 21
   },
   "estados_por_componente": {
-   "completa_salvo_2026": 18,
-   "sin_serie": 34,
-   "completa": 5,
+   "completa_salvo_2026": 25,
+   "completa": 12,
    "no_es_serie": 19,
    "no_nacional": 5,
-   "parcial": 19
+   "sin_serie": 25,
+   "parcial": 23
   }
  },
  "variables": [
@@ -146,15 +146,27 @@
    "dueno": "M1",
    "variable": "Precio interno del café",
    "unidad": "log de pesos constantes por carga de 125 kg",
-   "estado": "sin_serie",
+   "estado": "completa",
    "componentes": [
     {
-     "nombre": "precio interno del café por carga",
-     "estado": "sin_serie",
-     "por": "no hay serie del precio interno en datos/",
-     "en_el_catalogo": [
-      "fnc-estadisticas-cafeteras"
-     ]
+     "nombre": "precio interno del café por carga de 125 kg",
+     "estado": "completa",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "cafe_precio_interno_fnc_prom_anual",
+       "anios": "1944-2026",
+       "unidad": "pesos corrientes por carga de 125 kg",
+       "fuente": "fnc-estadisticas-cafeteras"
+      }
+     ],
+     "principal": "cafe_precio_interno_fnc_prom_anual",
+     "presentes": "1970-2026",
+     "faltan": "",
+     "nota": "el contrato lo pide en logaritmo de pesos constantes: la serie es nominal (pesos corrientes), hay que deflactarla con un IPC y tomar el logaritmo"
     }
    ]
   },
@@ -203,7 +215,7 @@
    "dueno": "M1",
    "variable": "Tasa de la Reserva Federal, Tesoro a 5 y 10 años, inflación de EE. UU. y MUV",
    "unidad": "% anual; índice",
-   "estado": "parcial",
+   "estado": "completa_salvo_2026",
    "componentes": [
     {
      "nombre": "tasa de los fondos federales",
@@ -245,11 +257,22 @@
     },
     {
      "nombre": "Tesoro a 5 años",
-     "estado": "sin_serie",
-     "por": "solo hay el de 10 años; el de 5 años está en el catálogo como serie mensual",
-     "en_el_catalogo": [
-      "h7-fred-gs5-gs10-rendimiento-tesoro-mensual"
-     ]
+     "estado": "completa",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "EEUU_GS5_PROM",
+       "anios": "1954-2026",
+       "unidad": "% anual",
+       "fuente": "h7-fred-gs5-gs10-rendimiento-tesoro-mensual"
+      }
+     ],
+     "principal": "EEUU_GS5_PROM",
+     "presentes": "1970-2026",
+     "faltan": ""
     },
     {
      "nombre": "inflación de EE. UU. (dic-dic)",
@@ -263,13 +286,13 @@
        "id": "EEUU_INFLACION_DIC",
        "anios": "1960-2025",
        "unidad": "% anual",
-       "fuente": null
+       "fuente": "fred-cpiaucns-ipc-eeuu-bls-mensual"
       },
       {
        "id": "EEUU_INFLACION_PROM",
        "anios": "1961-2026",
        "unidad": "% anual",
-       "fuente": null
+       "fuente": "fred-cpiaucns-ipc-eeuu-bls-mensual"
       }
      ],
      "principal": "EEUU_INFLACION_DIC",
@@ -331,39 +354,138 @@
    "dueno": "M1",
    "variable": "EMBI (spread), calificaciones, VIX y tasas de los TES observados",
    "unidad": "puntos básicos; escala; puntos; % anual",
-   "estado": "sin_serie",
+   "estado": "completa",
    "componentes": [
     {
      "nombre": "EMBI (spread) de Colombia",
-     "estado": "sin_serie",
-     "por": "está en el catálogo (diario y mensual), no en las series nacionales",
-     "en_el_catalogo": [
-      "h7-bcrp-embig-colombia-mensual-pn01133xm"
-     ]
+     "estado": "completa",
+     "ventana": [
+      1998,
+      2026
+     ],
+     "por_que_ventana": "el EMBIG de Colombia empieza el 2-ene-1998 (el BCRP no trae datos antes)",
+     "series": [
+      {
+       "id": "embig_colombia_prom_anual_pb",
+       "anios": "1998-2026",
+       "unidad": "puntos básicos (pb) sobre los bonos del Tesoro de EE. UU.",
+       "fuente": "h7-bcrp-embig-colombia-diario-pd04715xd"
+      },
+      {
+       "id": "embig_colombia_fin_de_anio_pb",
+       "anios": "1998-2026",
+       "unidad": "puntos básicos (pb) sobre los bonos del Tesoro de EE. UU.",
+       "fuente": "h7-bcrp-embig-colombia-diario-pd04715xd"
+      }
+     ],
+     "principal": "embig_colombia_prom_anual_pb",
+     "presentes": "1998-2026",
+     "faltan": "",
+     "nota": "promedio de los días del año (principal) y último día; el contrato no dice cuál de los dos"
     },
     {
      "nombre": "calificaciones soberanas",
-     "estado": "sin_serie",
-     "por": "está en el catálogo",
-     "en_el_catalogo": [
-      "f02-irc-calificacion-credito-historica-1993-2026"
-     ]
+     "estado": "completa",
+     "ventana": [
+      1993,
+      2026
+     ],
+     "por_que_ventana": "el histórico del IRC empieza en 1993",
+     "series": [
+      {
+       "id": "calificacion_moodys_fin_de_anio_escala",
+       "anios": "1993-2026",
+       "unidad": "escala numérica: AAA/Aaa = 21, …, BBB−/Baa3 = 12 (último grado de inversión), BB+/Ba1 = 11, …, C = 1, D = 0",
+       "fuente": "f02-irc-calificacion-credito-historica-1993-2026"
+      },
+      {
+       "id": "calificacion_sp_fin_de_anio_escala",
+       "anios": "1993-2026",
+       "unidad": "escala numérica: AAA/Aaa = 21, …, BBB−/Baa3 = 12 (último grado de inversión), BB+/Ba1 = 11, …, C = 1, D = 0",
+       "fuente": "f02-irc-calificacion-credito-historica-1993-2026"
+      },
+      {
+       "id": "calificacion_fitch_fin_de_anio_escala",
+       "anios": "1993-2026",
+       "unidad": "escala numérica: AAA/Aaa = 21, …, BBB−/Baa3 = 12 (último grado de inversión), BB+/Ba1 = 11, …, C = 1, D = 0",
+       "fuente": "f02-irc-calificacion-credito-historica-1993-2026"
+      },
+      {
+       "id": "calificacion_dbrs_fin_de_anio_escala",
+       "anios": "2006-2026",
+       "unidad": "escala numérica: AAA/Aaa = 21, …, BBB−/Baa3 = 12 (último grado de inversión), BB+/Ba1 = 11, …, C = 1, D = 0",
+       "fuente": "f02-irc-calificacion-credito-historica-1993-2026"
+      },
+      {
+       "id": "calificacion_ri_fin_de_anio_escala",
+       "anios": "2012-2026",
+       "unidad": "escala numérica: AAA/Aaa = 21, …, BBB−/Baa3 = 12 (último grado de inversión), BB+/Ba1 = 11, …, C = 1, D = 0",
+       "fuente": "f02-irc-calificacion-credito-historica-1993-2026"
+      }
+     ],
+     "principal": "calificacion_moodys_fin_de_anio_escala",
+     "presentes": "1993-2026",
+     "faltan": "",
+     "nota": "juicio: el contrato dice «escala» sin fijarla; se codificó en 21 pasos (AAA = 21 … BBB− = 12, el último grado de inversión … D = 0), vigente el 31 de diciembre; la principal es Moody's"
     },
     {
      "nombre": "VIX",
-     "estado": "sin_serie",
-     "por": "está en el catálogo (desde 1990)",
-     "en_el_catalogo": [
-      "h7-fred-vixcls-indice-volatilidad-cboe"
-     ]
+     "estado": "completa",
+     "ventana": [
+      1990,
+      2026
+     ],
+     "por_que_ventana": "el VIX de FRED empieza el 2-ene-1990",
+     "series": [
+      {
+       "id": "EEUU_VIX_PROM",
+       "anios": "1990-2026",
+       "unidad": "puntos del índice",
+       "fuente": "h7-fred-vixcls-indice-volatilidad-cboe"
+      },
+      {
+       "id": "EEUU_VIX_CIERRE",
+       "anios": "1990-2026",
+       "unidad": "puntos del índice",
+       "fuente": "h7-fred-vixcls-indice-volatilidad-cboe"
+      }
+     ],
+     "principal": "EEUU_VIX_PROM",
+     "presentes": "1990-2026",
+     "faltan": ""
     },
     {
      "nombre": "tasas de los TES",
-     "estado": "sin_serie",
-     "por": "está en el catálogo (desde 2003)",
-     "en_el_catalogo": [
-      "h7-suameca-tes-cero-cupon-2003-2026"
-     ]
+     "estado": "completa",
+     "ventana": [
+      2003,
+      2026
+     ],
+     "por_que_ventana": "la curva cero cupón de SUAMECA empieza el 2-ene-2003",
+     "series": [
+      {
+       "id": "tes_pesos_10a_prom_anual",
+       "anios": "2003-2026",
+       "unidad": "% efectivo anual",
+       "fuente": "h7-suameca-tes-cero-cupon-2003-2026"
+      },
+      {
+       "id": "tes_pesos_5a_prom_anual",
+       "anios": "2003-2026",
+       "unidad": "% efectivo anual",
+       "fuente": "h7-suameca-tes-cero-cupon-2003-2026"
+      },
+      {
+       "id": "tes_pesos_1a_prom_anual",
+       "anios": "2003-2026",
+       "unidad": "% efectivo anual",
+       "fuente": "h7-suameca-tes-cero-cupon-2003-2026"
+      }
+     ],
+     "principal": "tes_pesos_10a_prom_anual",
+     "presentes": "2003-2026",
+     "faltan": "",
+     "nota": "juicio: el contrato dice «tasas de los TES» sin plazo; se bajaron 1, 5 y 10 años en pesos (la de 10 es la principal) y quedan sin bajar los de UVR"
     }
    ]
   },
@@ -528,13 +650,13 @@
        "id": "VENEZOLANOS_EN_COLOMBIA_MIGCOL",
        "anios": "2015-2021, 2026",
        "unidad": "personas",
-       "fuente": null
+       "fuente": "migracion-colombia-informe-caracterizacion-venezolana-2026"
       },
       {
        "id": "VENEZOLANOS_EN_COLOMBIA_ACNUR",
        "anios": "2018-2025",
        "unidad": "personas",
-       "fuente": null
+       "fuente": "acnur-api-poblacion-venezolanos-en-colombia"
       }
      ],
      "principal": "VENEZOLANOS_EN_COLOMBIA_MIGCOL",
@@ -577,7 +699,7 @@
        "id": "AYUDA_EEUU_AOD_NETA_USD2024",
        "anios": "1960-1992, 1994-2024",
        "unidad": "millones de US$ constantes de 2024",
-       "fuente": null
+       "fuente": "ocde-cad-dac2a-aod-eeuu-colombia"
       }
      ],
      "principal": "AYUDA_EEUU_AOD_NETA_USD2024",
@@ -665,16 +787,67 @@
    "dueno": "M1",
    "variable": "Desembolsos observados del FMI, el Banco Mundial y el BID",
    "unidad": "millones de USD",
-   "estado": "sin_serie",
+   "estado": "completa_salvo_2026",
    "componentes": [
     {
-     "nombre": "desembolsos del FMI, el Banco Mundial y el BID",
-     "estado": "sin_serie",
-     "por": "sin serie en datos/",
-     "en_el_catalogo": [
-      "wb-finances-one-ibrd-prestamos",
-      "fmi-acuerdos-colombia"
-     ]
+     "nombre": "desembolsos del Banco Mundial (BIRF)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "ids_desembolsos_birf_usd",
+       "anios": "1970-2025",
+       "unidad": "US$ corrientes",
+       "fuente": "wb-ids-colombia-desembolsos-por-acreedor"
+      }
+     ],
+     "principal": "ids_desembolsos_birf_usd",
+     "presentes": "1970-2025",
+     "faltan": "2026",
+     "nota": "US$ corrientes, deuda externa pública y con garantía pública; el contrato los pide en millones de USD"
+    },
+    {
+     "nombre": "desembolsos del BID",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "ids_desembolsos_bid_usd",
+       "anios": "1970-2025",
+       "unidad": "US$ corrientes",
+       "fuente": "wb-ids-colombia-desembolsos-por-acreedor"
+      }
+     ],
+     "principal": "ids_desembolsos_bid_usd",
+     "presentes": "1970-2025",
+     "faltan": "2026",
+     "nota": "US$ corrientes, deuda externa pública y con garantía pública; el contrato los pide en millones de USD"
+    },
+    {
+     "nombre": "desembolsos del FMI",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "ids_desembolsos_fmi_compras_usd",
+       "anios": "1970-2025",
+       "unidad": "US$ corrientes",
+       "fuente": "wb-ids-colombia-desembolsos-por-acreedor"
+      }
+     ],
+     "principal": "ids_desembolsos_fmi_compras_usd",
+     "presentes": "1970-2025",
+     "faltan": "2026",
+     "nota": "US$ corrientes (el contrato los pide en millones de USD); son las compras al FMI, lo que Colombia giró: una línea de crédito sin giro no aparece; los ceros son del IDS"
     }
    ]
   },
@@ -871,7 +1044,7 @@
        "id": "exportaciones_totales_comtrade_musd",
        "anios": "1970-2024",
        "unidad": "millones de dólares corrientes",
-       "fuente": null
+       "fuente": "un-comtrade-api-publica-exportaciones-colombia"
       }
      ],
      "principal": "exportaciones_mercancias_banco_mundial_musd",
@@ -879,12 +1052,29 @@
      "faltan": "2026"
     },
     {
-     "nombre": "producción de petróleo (barriles) y de café (sacos)",
+     "nombre": "producción de café (sacos de 60 kg)",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "cafe_produccion_fnc_miles_sacos",
+       "anios": "1956-2025",
+       "unidad": "miles de sacos de 60 kg de café verde equivalente",
+       "fuente": "fnc-estadisticas-cafeteras"
+      }
+     ],
+     "principal": "cafe_produccion_fnc_miles_sacos",
+     "presentes": "1970-2025",
+     "faltan": "2026",
+     "nota": "miles de sacos de café verde equivalente, año calendario; 2026 no se publica porque el acumulado de los meses es parcial"
+    },
+    {
+     "nombre": "producción de petróleo (barriles)",
      "estado": "sin_serie",
-     "por": "no hay serie física en datos/",
-     "en_el_catalogo": [
-      "fnc-estadisticas-cafeteras"
-     ]
+     "por": "no hay serie física en datos/; la fuente sería la ANH o el Ministerio de Minas y Energía y el catálogo no la trae como archivo bajable"
     }
    ]
   },
@@ -1178,12 +1368,24 @@
      "faltan": "2025-2026"
     },
     {
-     "nombre": "nivel del PIB en billones de pesos de 2015",
-     "estado": "sin_serie",
-     "por": "las tasas no se encadenan a niveles (nota de la serie); el nivel corriente es otra serie",
-     "en_el_catalogo": [
-      "dane-cn-retropolacion-base-2015"
-     ]
+     "nombre": "nivel del PIB en pesos de 2015",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "pib_volumen2015_dane_empalmado",
+       "anios": "1975-2025",
+       "unidad": "miles de millones de pesos de 2015 (series encadenadas de volumen)",
+       "fuente": "dane-cn-anuales-base-2015"
+      }
+     ],
+     "principal": "pib_volumen2015_dane_empalmado",
+     "presentes": "1975-2025",
+     "faltan": "1970-1974, 2026",
+     "nota": "miles de millones de pesos de 2015 (el contrato pide billones: dividir por 1.000); serie encadenada de volumen, empalme de la retropolación (hasta 2004) y la vigente; empieza en 1975"
     }
    ]
   },
@@ -1247,9 +1449,29 @@
      "faltan": "2025-2026"
     },
     {
-     "nombre": "valor agregado de servicios y de minería e hidrocarburos",
+     "nombre": "valor agregado de minería e hidrocarburos (rama B)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "va_b_minas_volumen2015_dane_empalmado",
+       "anios": "1975-2025",
+       "unidad": "miles de millones de pesos de 2015 (series encadenadas de volumen)",
+       "fuente": "dane-cn-anuales-base-2015"
+      }
+     ],
+     "principal": "va_b_minas_volumen2015_dane_empalmado",
+     "presentes": "1975-2025",
+     "faltan": "1970-1974, 2026",
+     "nota": "miles de millones de pesos de 2015 (el contrato pide billones constantes: dividir por 1.000); la rama B del DANE incluye petróleo, gas, carbón y minerales; empieza en 1975"
+    },
+    {
+     "nombre": "valor agregado de servicios",
      "estado": "sin_serie",
-     "por": "el DANE los publica por rama; no se bajaron a datos/",
+     "por": "qué ramas cuentan como servicios es un juicio de M2 y no se agruparon: las 12 ramas del DANE están en datos/ (va_*_volumen2015_dane_empalmado y va_*_corriente_dane_empalmado)",
      "en_el_catalogo": [
       "dane-cn-retropolacion-base-2015",
       "ggdc-etd-2023"
@@ -1481,7 +1703,7 @@
        "id": "gini_wiid_valor_de_trabajo",
        "anios": "1970, 1974, 1978",
        "unidad": "índice 0-1",
-       "fuente": null
+       "fuente": "unu-wider-wiid-2026-09-08"
       }
      ],
      "principal": "gini_pip_banco_mundial",
@@ -1563,9 +1785,69 @@
      "faltan": "2026"
     },
     {
-     "nombre": "recaudo por impuesto y por grupo",
+     "nombre": "recaudo total de la DIAN",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "recaudo_dian_total_dian",
+       "anios": "1970-2025",
+       "unidad": "millones de pesos corrientes",
+       "fuente": "f02-dian-recaudo-anual-por-impuesto-1970-2026"
+      }
+     ],
+     "principal": "recaudo_dian_total_dian",
+     "presentes": "1970-2025",
+     "faltan": "2026",
+     "nota": "millones de pesos corrientes; el contrato lo pide en % del PIB (dividir por el PIB corriente: pib_corriente_dane_base2015, que está en miles de millones); 2026 no se publica porque la cifra de la DIAN es de enero a octubre"
+    },
+    {
+     "nombre": "recaudo del impuesto de renta y complementarios",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "recaudo_dian_renta_y_complementarios",
+       "anios": "1970-2025",
+       "unidad": "millones de pesos corrientes",
+       "fuente": "f02-dian-recaudo-anual-por-impuesto-1970-2026"
+      }
+     ],
+     "principal": "recaudo_dian_renta_y_complementarios",
+     "presentes": "1970-2025",
+     "faltan": "2026",
+     "nota": "millones de pesos corrientes; el contrato pide % del PIB"
+    },
+    {
+     "nombre": "recaudo del IVA interno",
+     "estado": "completa_salvo_2026",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "recaudo_dian_iva_interno",
+       "anios": "1970-2025",
+       "unidad": "millones de pesos corrientes",
+       "fuente": "f02-dian-recaudo-anual-por-impuesto-1970-2026"
+      }
+     ],
+     "principal": "recaudo_dian_iva_interno",
+     "presentes": "1970-2025",
+     "faltan": "2026",
+     "nota": "millones de pesos corrientes; el IVA externo (sobre importaciones) es otra serie: recaudo_dian_iva_externo"
+    },
+    {
+     "nombre": "impuestos por grupo y demás impuestos",
      "estado": "sin_serie",
-     "por": "sin serie por impuesto en datos/",
+     "por": "qué impuestos forman cada grupo es un juicio de M2; las 29 columnas del libro de la DIAN están en datos/ como recaudo_dian_*",
      "en_el_catalogo": [
       "f02-dian-recaudo-anual-por-impuesto-1970-2026"
      ]
@@ -1679,12 +1961,45 @@
      "faltan": "2026"
     },
     {
-     "nombre": "deuda neta, composición, tasa efectiva y tasa de los TES",
+     "nombre": "deuda neta, composición y tasa efectiva",
      "estado": "sin_serie",
      "por": "el saldo mensual desde 2001 está en el catálogo",
      "en_el_catalogo": [
       "f02-irc-deuda-gnc-historico-mensual"
      ]
+    },
+    {
+     "nombre": "tasa interna de los TES",
+     "estado": "completa",
+     "ventana": [
+      2003,
+      2026
+     ],
+     "por_que_ventana": "la curva cero cupón de SUAMECA empieza el 2-ene-2003",
+     "series": [
+      {
+       "id": "tes_pesos_10a_prom_anual",
+       "anios": "2003-2026",
+       "unidad": "% efectivo anual",
+       "fuente": "h7-suameca-tes-cero-cupon-2003-2026"
+      },
+      {
+       "id": "tes_pesos_5a_prom_anual",
+       "anios": "2003-2026",
+       "unidad": "% efectivo anual",
+       "fuente": "h7-suameca-tes-cero-cupon-2003-2026"
+      },
+      {
+       "id": "tes_pesos_1a_prom_anual",
+       "anios": "2003-2026",
+       "unidad": "% efectivo anual",
+       "fuente": "h7-suameca-tes-cero-cupon-2003-2026"
+      }
+     ],
+     "principal": "tes_pesos_10a_prom_anual",
+     "presentes": "2003-2026",
+     "faltan": "",
+     "nota": "juicio: el contrato no dice el plazo; se tomó el de 10 años como principal"
     }
    ]
   },
@@ -1760,15 +2075,66 @@
    "dueno": "M2",
    "variable": "Tipo de cambio real y nominal (TRM)",
    "unidad": "índice; pesos por dólar",
-   "estado": "sin_serie",
+   "estado": "parcial",
    "componentes": [
     {
-     "nombre": "tipo de cambio real y nominal (TRM)",
-     "estado": "sin_serie",
-     "por": "sin serie en datos/",
-     "en_el_catalogo": [
-      "f16-banrep-series-estadisticas-historicas"
-     ]
+     "nombre": "tipo de cambio nominal (TRM)",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "trm_prom_anual",
+       "anios": "1992-2026",
+       "unidad": "pesos colombianos por dólar",
+       "fuente": "h7-suameca-trm-tasa-representativa-del-mercado"
+      },
+      {
+       "id": "trm_fin_de_anio",
+       "anios": "1992-2026",
+       "unidad": "pesos colombianos por dólar",
+       "fuente": "h7-suameca-trm-tasa-representativa-del-mercado"
+      },
+      {
+       "id": "PA.NUS.FCRF",
+       "anios": "1960-2025",
+       "unidad": "pesos colombianos por dólar",
+       "fuente": "wdi-colombia-api"
+      }
+     ],
+     "principal": "trm_prom_anual",
+     "presentes": "1992-2026",
+     "faltan": "1970-1991",
+     "solo_con_otra_definicion": "1970-1991",
+     "nota": "la TRM empieza el 27-nov-1991; para 1970-1990 solo está la tasa oficial del WDI (PA.NUS.FCRF), que es otra definición; promedio anual (principal) y último día del año"
+    },
+    {
+     "nombre": "tipo de cambio real",
+     "estado": "parcial",
+     "ventana": [
+      1970,
+      2026
+     ],
+     "series": [
+      {
+       "id": "itcr_ipc_total_prom_anual",
+       "anios": "1987-2026",
+       "unidad": "índice, base 2010 = 100",
+       "fuente": "h7-suameca-itcr-indice-tasa-cambio-real"
+      },
+      {
+       "id": "itcr_ipp_total_prom_anual",
+       "anios": "1987-2026",
+       "unidad": "índice, base 2010 = 100",
+       "fuente": "h7-suameca-itcr-indice-tasa-cambio-real"
+      }
+     ],
+     "principal": "itcr_ipc_total_prom_anual",
+     "presentes": "1987-2026",
+     "faltan": "1970-1986",
+     "nota": "juicio: el contrato dice «índice» sin fijarlo; se tomó el ITCR del Banco de la República con ponderaciones del comercio total, según IPC (principal) o IPP; base 2010 = 100; empieza en diciembre de 1986"
     }
    ]
   },
@@ -1853,7 +2219,7 @@
     {
      "nombre": "participación de servicios y de minería",
      "estado": "sin_serie",
-     "por": "sin serie en datos/",
+     "por": "la participación es un cociente: el valor agregado de cada rama y el total del DANE están en datos/ (va_*_corriente_dane_empalmado y va_total_corriente_dane_empalmado) y no se calculó aquí",
      "en_el_catalogo": [
       "dane-cn-retropolacion-base-2015"
      ]
@@ -2009,13 +2375,13 @@
        "id": "VENEZOLANOS_EN_COLOMBIA_MIGCOL",
        "anios": "2015-2021, 2026",
        "unidad": "personas",
-       "fuente": null
+       "fuente": "migracion-colombia-informe-caracterizacion-venezolana-2026"
       },
       {
        "id": "VENEZOLANOS_EN_COLOMBIA_ACNUR",
        "anios": "2018-2025",
        "unidad": "personas",
-       "fuente": null
+       "fuente": "acnur-api-poblacion-venezolanos-en-colombia"
       }
      ],
      "principal": "VENEZOLANOS_EN_COLOMBIA_MIGCOL",
@@ -2276,7 +2642,7 @@
        "id": "desplazamiento_forzado_personas_ruv",
        "anios": "1985-2025",
        "unidad": "personas (por año del hecho)",
-       "fuente": null
+       "fuente": "uariv-ruv-desplazamiento-cifra-nacional-e29y-pi4y"
       }
      ],
      "principal": "desplazamiento_forzado_personas_ruv",

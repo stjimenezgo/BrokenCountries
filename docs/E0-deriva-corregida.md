@@ -30,6 +30,10 @@
 - **Morris: la fecha del primer default en 2026 la mandan los pesos de la deuda y del déficit (sección 6).** Son supuestos de Steven sin evidencia. Recorrer su rango adelanta el primer default 8,2 y 5,7 trimestres; c_0 lo mueve 4,5.
   - La compuerta de 2010 la mueve sobre todo c_0: 33 puntos de un extremo a otro de su rango.
   - c_v no mueve nada mientras la política no cambie, y g_A no mueve el PIB.
+- **Morris contra los criterios de calibración (sección 6, segunda corrida): la regla 4.5 se cumple, pero el bloque no llega a los datos.**
+  - c_0, c_r y g_M mueven los 14 criterios; el tope es 4 libres.
+  - Dentro de los rangos de M9, ningún punto llega a los picos del VIX (268 a 303 pb; como mucho 61), a la pendiente frente al VIX (12,9; como mucho 7,0) ni a los niveles de 2000-2014.
+  - Falta el término del VIX del enganche 2, no otro libre.
 - **Qué quiere decir.** El zoom no entra a Q6 ni a Q7, que ya era la regla si la compuerta fallaba. Queda como prueba de estrés desde 2026, leída en el trimestre del primer default con diferencias pareadas (decisión D1). Lo nuevo es que su lado de deuda no valida con los datos de Colombia. El nivel absoluto del spread y la fecha del default no son confiables. Solo la diferencia pareada entre dos corridas con las mismas semillas puede servir, y con calidad baja.
 
 ## 1. Qué se hizo
@@ -231,11 +235,52 @@ Lo que no sale en la tabla no se distingue del ruido.
 - **El default de 2014 es raro y 100 semillas no alcanzan para cribarlo.**
   - Es un 2 % en promedio, y solo c_0 sale claro.
   - Cribarlo bien pide unas 1.000 semillas por punto: unas 4 horas.
-- **Lo que no da todavía: el conteo de libres de la regla 4.5.**
-  - Esa regla cuenta los criterios de calibración que mueve cada libre: el EMBIG por régimen, sus pendientes y los picos del VIX.
-  - Aquí se cribaron las salidas de la compuerta.
-  - Falta un Morris del bloque de deuda forzado contra esos criterios (sección 8).
+- **El conteo de libres de la regla 4.5** sale de la segunda corrida, que viene a continuación.
 - **Método.** Restar el μ* del ficticio, como pedía M10.36, no quita nada con semillas comunes. M10.36 se corrigió el 9-dic: el ficticio queda como prueba de determinismo y el ruido se mide repitiendo pasos con otras semillas.
+
+**Segunda corrida: contra los criterios de calibración (9-dic).** Es el mismo diseño: 13 parámetros y el ficticio, 20 trayectorias, 4 niveles, Δ = 2/3, semillas 1000 a 1099 y el mercado de la historia. Lo que cambia son las salidas, que ahora son los 14 criterios con que se calibra:
+- **El bloque de deuda forzado de 1998T1 a 2014T4, contra los ocho criterios del EMBIG:**
+  - el nivel medio del spread en tres tramos;
+  - las pendientes frente al VIX y frente a la tasa, de una sola regresión con los dos;
+  - el salto del spread en el trimestre del pico del VIX de 1998, 2002 y 2008 (1998T3, 2002T3 y 2008T4).
+- **El zoom, contra seis criterios:** el crecimiento del PIB constante y el cambio del desempleo en las tres anclas. En 2010 son las mismas corridas de la primera parte, y una prueba comprueba que salen iguales punto por punto.
+- **El ruido** se midió igual que en la primera corrida: 10 pasos con las semillas 5000 a 5099, sin los inertes. En el bloque son inertes g_M, la fuerza laboral, g_A, c_v y el ficticio; en el zoom, c_v y el ficticio.
+
+| Criterio | Observado | En los 300 puntos | ε̂ | Claros (μ*, con el signo de μ) | Dudosos |
+|---|---|---|---|---|---|
+| Nivel 1998T1-1999T2 (pb) | 515 | 29,5 a 705 | 1,26 | c_0 +253 · c_b −226 · c_π +141 · c_P +76,5 · c_r +55,5 · c_d +29,4 · c_a +14,4 · μ_r −11,5 | — |
+| Nivel 2000T2-2011T1 (pb) | 390 | 27,2 a 238 | 0,31 | c_0 +134 · c_b −55,0 · c_π −15,4 · c_P +14,9 · c_r +7,44 · c_a +5,92 · μ_r −5,73 · c_d +3,73 | — |
+| Nivel 2011T3-2014T4 (pb) | 162 | 5,24 a 102 | 0,10 | c_0 +37,7 · c_b −21,9 · c_P −13,8 · c_r −13,7 · c_d −8,47 · c_π −3,28 · μ_r +1,63 · c_a −0,83 | — |
+| Pendiente frente al VIX (pb por punto) | 12,9 | 0,32 a 6,98 | 0,020 | c_0 +2,69 · c_b −1,92 · c_P +1,24 · c_π +0,98 · c_d +0,58 · c_a +0,42 · c_r +0,23 · μ_r −0,11 | — |
+| Pendiente frente a la tasa (pb por punto) | 71,9 | 3,57 a 105 | 0,17 | c_0 +37,8 · c_b −26,6 · c_r +18,0 · c_P +13,7 · c_π +9,20 · c_a +6,52 · c_d +6,12 · μ_r −1,65 | — |
+| Salto en el pico del VIX de 1998 (pb) | 268 | −69,2 a 37,8 | 0,53 | c_r −18,1 · c_π −12,0 · c_0 −9,25 · c_b +9,19 · c_P +4,97 · μ_r +3,64 · c_a −2,42 | c_d 1,01 |
+| Salto en el pico del VIX de 2002 (pb) | 289 | −52,3 a 61,3 | 0,74 | c_r −40,9 · c_0 +20,7 · c_P +8,15 · c_b +8,05 · c_π −6,21 · c_d +2,73 · μ_r −2,14 | — |
+| Salto en el pico del VIX de 2008 (pb) | 303 | −6,44 a 15,0 | 0,066 | c_r −6,49 · c_0 +3,04 · c_π +2,08 · c_b −1,96 · c_P −1,06 · c_d −0,86 · μ_r +0,15 | c_a 0,078 |
+
+| Criterio | ε̂ | Claros (μ*, con el signo de μ) | Dudosos |
+|---|---|---|---|
+| PIB constante, ancla 2010 (puntos por año) | 0,30 | g_M +1,38 · c_0 −0,75 | μ_r 0,42 |
+| Cambio del desempleo, ancla 2010 (puntos) | 0,78 | g_M −3,86 · fuerza laboral +3,73 · c_0 +2,22 | μ_r 1,07 |
+| PIB constante, ancla 2014 (puntos por año) | 0,092 | g_M +1,03 · μ_r −0,31 · g_A +0,29 · c_0 −0,24 | c_r 0,13 · c_b 0,11 · c_d 0,11 |
+| Cambio del desempleo, ancla 2014 (puntos) | 0,40 | g_M −3,01 · fuerza laboral +2,79 | μ_r 0,77 · c_0 0,70 · g_A 0,40 |
+| PIB constante, ancla 2026 (puntos por año) | 0,37 | c_0 −0,86 · g_M +0,84 · c_b −0,84 · c_d −0,82 | g_A 0,69 · μ_r 0,66 |
+| Cambio del desempleo, ancla 2026 (puntos) | 0,40 | g_M −1,08 · fuerza laboral +1,01 · c_0 +0,84 | c_d 0,74 · c_b 0,73 · μ_r 0,57 · c_r 0,43 · g_A 0,42 |
+
+**El conteo de la regla 4.5.** Un libre «mueve» un criterio si su efecto es claro (μ* > 2ε̂).
+- c_0 mueve 13 criterios, c_r mueve 8 y g_M mueve 6. Entre los tres mueven los 14.
+- El tope es un libre por cada tres criterios: 14 / 3 da 4. Con 3 libres, **la regla se cumple**, y cada libre tiene sus tres criterios propios.
+- La regla cuenta como uno dos criterios de la misma serie en años vecinos. Si los tres niveles del EMBIG, que son tramos seguidos, contaran como uno, quedarían 12 criterios, y el tope sigue siendo 4.
+- **g_A** mueve un solo criterio, el PIB de 2014 (0,29 puntos por año, claro con un ruido de 0,09). En 2010 no se distingue del ruido. Con un solo criterio no se libera, y queda como decidió la sección 4.
+
+**Lo que dice.**
+- **El bloque no llega a los datos dentro de los rangos de M9.** En ninguno de los 300 puntos llega:
+  - a los saltos de los picos del VIX: 268 a 303 pb observados y, como mucho, 61;
+  - a la pendiente frente al VIX: 12,9 pb por punto y, como mucho, 7,0;
+  - a los niveles de 2000-2014: 390 y 162 pb, y como mucho 238 y 102. El paso 2 los alcanza solo sacando a c_0 de su rango (−2,32 frente a −5 a −3,5).
+- **Lo que falta es el término del VIX en `commonZ` (enganche 2), no otro libre.** El libre que más mueve los picos es c_r, y de un extremo a otro de su rango los mueve 41 pb como mucho. Agregar una perilla para cerrar esa brecha lo prohíbe la regla 4.5.6: se reporta como fallo de estructura.
+- **Sí llegan el nivel de 1998-1999 y la pendiente frente a la tasa.** El observado cae dentro de lo que recorren los 300 puntos.
+- **Los pesos de Steven pesan tanto como los libres.** c_b, c_d, c_a, c_P y c_π son supuestos sin evidencia y mueven con claridad los ocho criterios del EMBIG. c_b mueve el nivel de 1998-1999 en 226 pb, casi lo mismo que c_0 y cuatro veces lo que mueve c_r. Lo que se calibre de c_0 y c_r depende de dónde queden esos pesos; esa incertidumbre se reporta y no se ajusta.
+- **En el zoom, g_M es el que mueve el PIB y el desempleo en las tres anclas.** La fuerza laboral mueve el desempleo, pero sale del dato (paso 1). En 2026 los pesos de la deuda y del déficit mueven el PIB tanto como g_M, porque es la prueba de estrés y el default llega antes.
 
 ## 7. Lo que esto cambia y lo que no
 
@@ -255,8 +300,8 @@ Lo que no sale en la tabla no se distingue del ruido.
    - los procesos de precio y tasa en `parametros`;
    - las series observadas, para la prueba de re-anclaje de 2014-2024.
 2. **La forma del mercado de deuda**, si se quiere usar el nivel del spread: la nota que sale del riesgo, los mandatos y la entrada de prestamistas. Es de Steven y queda como límite conocido del zoom.
-3. ~~Cribado de Morris de los parámetros del juego~~: hecho el 9-dic sobre las salidas de la compuerta (sección 6). Falta:
-   - el mismo cribado del bloque de deuda forzado contra los criterios de calibración, para contar los libres de la regla 4.5;
+3. ~~Cribado de Morris de los parámetros del juego~~: hecho el 9-dic sobre las salidas de la compuerta y contra los 14 criterios de calibración (sección 6; la regla 4.5 se cumple con 3 libres). Falta:
+   - repetirlo cuando llegue el enganche 2, con c_V dentro, porque el término del VIX es lo que les falta a los picos;
    - el de la diferencia pareada, cuando exista la primera medida;
    - el default de 2014 con unas 1.000 semillas por punto.
 4. **La prima de la deuda en pesos por ancla.** Necesita la inflación esperada de M2.
@@ -278,6 +323,7 @@ Lo que no sale en la tabla no se distingue del ruido.
 - **`--base`: 111 s.** El juego base con 1.000 semillas, dos mercados, tres anclas y el arranque por defecto.
 - **`--morris`: 1.455 s** con 6 hilos (`--hilos`). 300 puntos de 100 semillas en las tres anclas, con z_anc despejado en cada uno.
 - **`--ruido`: 116 s** con 6 hilos. Lee `morris` del JSON y repite 10 pasos con las semillas 5000 a 5099.
+- **`--morris-calibracion`: 2.053 s** con 6 hilos. Bloque forzado (201 s) y zoom (300 puntos de 100 semillas), cada uno con su ruido de 10 pasos; escribe `morris_calibracion` en el JSON.
 - **Determinismo.** Las semillas son fijas, y dos corridas completas dieron las mismas cifras.
 - **Pruebas.** `node tools/pruebas.js juego` cubre:
   - calendario e interpolación;
@@ -290,6 +336,7 @@ Lo que no sale en la tabla no se distingue del ruido.
   - el crecimiento antes del default;
   - el mercado de la historia y la clave de su caché;
   - las trayectorias de Morris, sus efectos y su ruido;
-  - la coherencia del JSON escrito, también del juego base y de Morris.
+  - los criterios del bloque (niveles por tramo, pendientes de una sola regresión y saltos en los picos del VIX) y el conteo de la regla 4.5;
+  - la coherencia del JSON escrito, también del juego base, de Morris y del cribado contra los criterios (incluido que el zoom de 2010 repite las corridas de la primera parte).
 
   Cada caso tiene un mutante que lo rompe.

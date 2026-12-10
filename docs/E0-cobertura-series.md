@@ -2,7 +2,7 @@
 
 > 9-dic-2026 · Lo genera `tools/cobertura.js` desde el contrato (`datos/ecuaciones_motores.json`) y `datos/series_nacionales.json`. No se edita a mano. Ventana: 1970-2026 (el modo histórico de M1), salvo donde una variable no existe antes de cierta fecha.
 
-**Cuenta.** 41 variables de M1 y 21 de M2 en el contrato. Por variable: 2 completa salvo 2026, 15 sin serie, 21 parcial, 19 no es serie, 4 no es nacional, 1 completa. «Completa» es que toda la ventana tiene valor; «completa salvo 2026», que solo falta el año en curso, cuya cifra oficial aún no existe; «parcial», que falta algún año o algún componente; «sin serie», que no hay serie en `datos/` (el catálogo dice dónde buscarla, cuando lo dice); «no es serie» y «no es nacional», que la variable es una lista de eventos, una definición, un escenario o algo municipal, y no se mide en años.
+**Cuenta.** 41 variables de M1 y 21 de M2 en el contrato. Por variable: 4 completa salvo 2026, 3 completa, 19 no es serie, 4 no es nacional, 11 sin serie, 21 parcial. «Completa» es que toda la ventana tiene valor; «completa salvo 2026», que solo falta el año en curso, cuya cifra oficial aún no existe; «parcial», que falta algún año o algún componente; «sin serie», que no hay serie en `datos/` (el catálogo dice dónde buscarla, cuando lo dice); «no es serie» y «no es nacional», que la variable es una lista de eventos, una definición, un escenario o algo municipal, y no se mide en años.
 
 **Cómo leerlo.** Los años de 2026 casi nunca están: es diciembre de 2026 y las cifras oficiales llegan con un año o más de rezago. El estado y la falta son los de la serie principal, que es la definición que pide el contrato; si una serie suplente (otra definición u otra unidad) cubre un año que la principal no tiene, sale como «con otra definición» y no cuenta como cubierto.
 
@@ -14,19 +14,19 @@
 |  | petróleo (promedio Brent, Dubái y WTI), real · `PETROLEO_PROM_BM_REALMUV2000` y 1 más | completa salvo 2026 | 1970-2025 | 2026 (con otra definición: 2026) |
 |  | carbón de Australia, real · `CARBON_AUSTRALIA_REALMUV2000` y 1 más | completa salvo 2026 | 1970-2025 | 2026 (con otra definición: 2026) |
 |  | oro, real · `ORO_REALMUV2000` y 1 más | completa salvo 2026 | 1970-2025 | 2026 (con otra definición: 2026) |
-| `m1.cafe_interno` Precio interno del café | precio interno del café por carga | sin serie | — | no hay serie del precio interno en datos/ Catálogo: `fnc-estadisticas-cafeteras`. |
+| `m1.cafe_interno` Precio interno del café | precio interno del café por carga de 125 kg · `cafe_precio_interno_fnc_prom_anual` (el contrato lo pide en logaritmo de pesos constantes: la serie es nominal (pesos corrientes), hay que deflactarla con un IPC y tomar el logaritmo) | completa | 1970-2026 | — |
 | `m1.ti` Términos de intercambio TI | términos de intercambio (cuentas nacionales) · `TOT_CUENTAS_NACIONALES_2000` y 2 más | completa salvo 2026 | 1970-2025 | 2026 |
 | `m1.tasas_ext` Tasa de la Reserva Federal, Tesoro a 5 y 10 años, inflación … | tasa de los fondos federales · `EEUU_FEDFUNDS_PROM` | completa | 1970-2026 | — |
 |  | Tesoro a 10 años · `EEUU_GS10_PROM` | completa | 1970-2026 | — |
-|  | Tesoro a 5 años | sin serie | — | solo hay el de 10 años; el de 5 años está en el catálogo como serie mensual Catálogo: `h7-fred-gs5-gs10-rendimiento-tesoro-mensual`. |
+|  | Tesoro a 5 años · `EEUU_GS5_PROM` | completa | 1970-2026 | — |
 |  | inflación de EE. UU. (dic-dic) · `EEUU_INFLACION_DIC` y 1 más | completa salvo 2026 | 1970-2025 | 2026 (con otra definición: 2026) |
 |  | MUV (índice de valor unitario de manufacturas) · `MUV_BM_2000` | completa salvo 2026 | 1970-2025 | 2026 |
 | `m1.crisis_global` Régimen de crisis global G | régimen de crisis global G (0/1) | no es serie | — | se define por la lista de años de M1.3 (1982, 1998, 2009, 2020), no por una serie |
 | `m1.exposicion` Exposiciones fijas por municipio E y precio por exposición x | exposición fija por municipio y precio por exposición | no es nacional | — | es municipal; entra con la base H4 de M4 |
-| `m1.mercado_deuda_obs` EMBI (spread), calificaciones, VIX y tasas de los TES observ… | EMBI (spread) de Colombia | sin serie | — | está en el catálogo (diario y mensual), no en las series nacionales Catálogo: `h7-bcrp-embig-colombia-mensual-pn01133xm`. |
-|  | calificaciones soberanas | sin serie | — | está en el catálogo Catálogo: `f02-irc-calificacion-credito-historica-1993-2026`. |
-|  | VIX | sin serie | — | está en el catálogo (desde 1990) Catálogo: `h7-fred-vixcls-indice-volatilidad-cboe`. |
-|  | tasas de los TES | sin serie | — | está en el catálogo (desde 2003) Catálogo: `h7-suameca-tes-cero-cupon-2003-2026`. |
+| `m1.mercado_deuda_obs` EMBI (spread), calificaciones, VIX y tasas de los TES observ… | EMBI (spread) de Colombia · `embig_colombia_prom_anual_pb` y 1 más (promedio de los días del año (principal) y último día; el contrato no dice cuál de los dos) | completa | 1998-2026 | — |
+|  | calificaciones soberanas · `calificacion_moodys_fin_de_anio_escala` y 4 más (juicio: el contrato dice «escala» sin fijarla; se codificó en 21 pasos (AAA = 21 … BBB− = 12, el último grado de inversión … D = 0), vigente el 31 de diciembre; la principal es Moody's) | completa | 1993-2026 | — |
+|  | VIX · `EEUU_VIX_PROM` y 1 más | completa | 1990-2026 | — |
+|  | tasas de los TES · `tes_pesos_10a_prom_anual` y 2 más (juicio: el contrato dice «tasas de los TES» sin plazo; se bajaron 1, 5 y 10 años en pesos (la de 10 es la principal) y quedan sin bajar los de UVR) | completa | 2003-2026 | — |
 | `m1.enso` Fase, pico y categoría de El Niño y La Niña | ONI, media anual · `ONI_MEDIA_ANUAL` | completa | 1970-2026 | — |
 |  | ONI, pico anual · `ONI_PICO_ANUAL` | completa | 1970-2026 | — |
 |  | fase anual (+1/0/−1) · `ENSO_FASE_ANUAL` | completa | 1970-2026 | — |
@@ -42,7 +42,9 @@
 | `m1.certificacion` Certificación D y exención W | certificación D y exención W (0/1) | no es serie | — | son decisiones con fecha (eventos), no una serie anual |
 | `m1.venezuela` Exportaciones al socio que se cierra X^V y cierre K | exportaciones al socio que se cierra (Venezuela) | sin serie | — | no hay serie bilateral en datos/ Catálogo: `wits-comercio-bilateral-colombia`. |
 | `m1.multilateral` Financiamiento multilateral disponible B^max | financiamiento multilateral disponible B^max | no es serie | — | en modo histórico está «ausente» (no 0); solo existe en escenarios |
-| `m1.desembolsos` Desembolsos observados del FMI, el Banco Mundial y el BID | desembolsos del FMI, el Banco Mundial y el BID | sin serie | — | sin serie en datos/ Catálogo: `wb-finances-one-ibrd-prestamos`, `fmi-acuerdos-colombia`. |
+| `m1.desembolsos` Desembolsos observados del FMI, el Banco Mundial y el BID | desembolsos del Banco Mundial (BIRF) · `ids_desembolsos_birf_usd` (US$ corrientes, deuda externa pública y con garantía pública; el contrato los pide en millones de USD) | completa salvo 2026 | 1970-2025 | 2026 |
+|  | desembolsos del BID · `ids_desembolsos_bid_usd` (US$ corrientes, deuda externa pública y con garantía pública; el contrato los pide en millones de USD) | completa salvo 2026 | 1970-2025 | 2026 |
+|  | desembolsos del FMI · `ids_desembolsos_fmi_compras_usd` (US$ corrientes (el contrato los pide en millones de USD); son las compras al FMI, lo que Colombia giró: una línea de crédito sin giro no aparece; los ceros son del IDS) | completa salvo 2026 | 1970-2025 | 2026 |
 | `m1.tec_cobertura` Llegada τ_k y cobertura municipal de cada tecnología, con la… | llegada y cobertura de celular, internet y banda ancha | sin serie | — | el WDI las trae (IT.CEL.SETS.P2 y otras) pero no se bajaron a datos/ Catálogo: `wdi-colombia-api`. |
 | `m1.tec_adopcion` Adopción de las tecnologías de M1: U_{k,t} y U_{k,i,t} de la… | adopción de pagos digitales, internet satelital, gobierno digital e IA | sin serie | — | sin serie histórica en datos/; la cartera 2027-2040 es de escenarios Catálogo: `worldbank-findex-colombia`. |
 | `m1.drones` Ataques con drones armados | ataques con drones armados | no es serie | — | en modo histórico vale 0; el flujo de ataques es de escenarios |
@@ -55,7 +57,8 @@
 | `m1.eventos_ideas` Eventos de ideas y normas por agenda | eventos de ideas y normas por agenda | no es serie | — | son eventos con fecha (choques_historicos.json y M7) |
 | `m1.produccion` Producción de petróleo y de café y exportaciones por product… | exportaciones de café (valor) · `cafe_exportaciones_valor_fnc_musd` | completa salvo 2026 | 1970-2025 | 2026 |
 |  | exportaciones totales de bienes · `exportaciones_mercancias_banco_mundial_musd` y 1 más | completa salvo 2026 | 1970-2025 | 2026 |
-|  | producción de petróleo (barriles) y de café (sacos) | sin serie | — | no hay serie física en datos/ Catálogo: `fnc-estadisticas-cafeteras`. |
+|  | producción de café (sacos de 60 kg) · `cafe_produccion_fnc_miles_sacos` (miles de sacos de café verde equivalente, año calendario; 2026 no se publica porque el acumulado de los meses es parcial) | completa salvo 2026 | 1970-2025 | 2026 |
+|  | producción de petróleo (barriles) | sin serie | — | no hay serie física en datos/; la fuente sería la ANH o el Ministerio de Minas y Energía y el catálogo no la trae como archivo bajable |
 | `m1.remesas` Remesas y renta neta al exterior | remesas, % del PIB · `REMESAS_PIB` | completa salvo 2026 | 1970-2025 | 2026 |
 |  | renta neta al exterior, % del PIB | sin serie | — | sin serie en datos/ |
 | `m1.precios_coca_obs` Precios de la coca en finca y de la cocaína (solo modo histó… | precios de la coca en finca y de la cocaína | sin serie | — | sin serie en datos/ Catálogo: `unodc-colombia-coca-survey-2013`. |
@@ -77,11 +80,12 @@
 |---|---|---|---|---|
 | `m2.pib` PIB real, PIB por habitante y crecimiento | crecimiento del PIB real (%) · `pib_crec_dane_empalmado` y 1 más | completa salvo 2026 | 1970-2025 | 2026 |
 |  | PIB por habitante (US$ de 2015) · `NY.GDP.PCAP.KD` y 1 más | parcial | 1970-2024 | 2025-2026 |
-|  | nivel del PIB en billones de pesos de 2015 | sin serie | — | las tasas no se encadenan a niveles (nota de la serie); el nivel corriente es otra serie Catálogo: `dane-cn-retropolacion-base-2015`. |
+|  | nivel del PIB en pesos de 2015 · `pib_volumen2015_dane_empalmado` (miles de millones de pesos de 2015 (el contrato pide billones: dividir por 1.000); serie encadenada de volumen, empalme de la retropolación (hasta 2004) y la vigente; empieza en 1975) | parcial | 1975-2025 | 1970-1974, 2026 |
 | `m2.tendencias` Crecimiento de tendencia del PIB y de la fuerza laboral, par… | crecimiento de tendencia del PIB y de la fuerza laboral | no es serie | — | se deriva del PIB (filtro) y de la población; no es dato |
 | `m2.valor_agregado` Valor agregado nacional y por sector | valor agregado de agro (% del PIB) · `NV.AGR.TOTL.ZS` | parcial | 1970-2024 | 2025-2026 |
 |  | valor agregado de manufactura (% del PIB) · `NV.IND.MANF.ZS` | parcial | 1970-2024 | 2025-2026 |
-|  | valor agregado de servicios y de minería e hidrocarburos | sin serie | — | el DANE los publica por rama; no se bajaron a datos/ Catálogo: `dane-cn-retropolacion-base-2015`, `ggdc-etd-2023`. |
+|  | valor agregado de minería e hidrocarburos (rama B) · `va_b_minas_volumen2015_dane_empalmado` (miles de millones de pesos de 2015 (el contrato pide billones constantes: dividir por 1.000); la rama B del DANE incluye petróleo, gas, carbón y minerales; empieza en 1975) | parcial | 1975-2025 | 1970-1974, 2026 |
+|  | valor agregado de servicios | sin serie | — | qué ramas cuentan como servicios es un juicio de M2 y no se agruparon: las 12 ramas del DANE están en datos/ (va_*_volumen2015_dane_empalmado y va_*_corriente_dane_empalmado) Catálogo: `dane-cn-retropolacion-base-2015`, `ggdc-etd-2023`. |
 | `m2.ingreso_pc` Ingreso por habitante, nacional y por departamento | ingreso por habitante nacional · `NY.GDP.PCAP.KD` y 1 más | parcial | 1970-2024 | 2025-2026 |
 |  | ingreso por habitante por departamento | no es nacional | — | es por departamento (PIB departamental del DANE, 1980-2025, en el catálogo) |
 | `m2.desempleo` Desempleo y participación laboral | desempleo (% de la fuerza de trabajo) · `desempleo_nacional_geih_dane` y 2 más (la serie del DANE empieza en 2001; antes solo hay la estimación de la OIT (otra definición)) | parcial | 2001-2025 | 1970-2000, 2026 (con otra definición: 1975-2000) |
@@ -95,22 +99,27 @@
 | `m2.bajo_minimo` Ocupados con ingreso menor que el mínimo y carga legal | salario mínimo sobre la mediana de los asalariados · `salario_minimo_sobre_mediana_asalariados_ilo` | parcial | 2010, 2014, 2018-2019, 2021-2025 | 1970-2009, 2011-2013, 2015-2017, 2020, 2026 |
 |  | ocupados con ingreso menor que el mínimo | sin serie | — | sale de los microdatos de la GEIH Catálogo: `dane-geih-microdatos`. |
 | `m2.recaudo` Recaudo por impuesto y total; impuestos por grupo | ingresos tributarios del GNC (% del PIB) · `gnc_ingresos_tributarios_pib_compuesta` | completa salvo 2026 | 1970-2025 | 2026 |
-|  | recaudo por impuesto y por grupo | sin serie | — | sin serie por impuesto en datos/ Catálogo: `f02-dian-recaudo-anual-por-impuesto-1970-2026`. |
+|  | recaudo total de la DIAN · `recaudo_dian_total_dian` (millones de pesos corrientes; el contrato lo pide en % del PIB (dividir por el PIB corriente: pib_corriente_dane_base2015, que está en miles de millones); 2026 no se publica porque la cifra de la DIAN es de enero a octubre) | completa salvo 2026 | 1970-2025 | 2026 |
+|  | recaudo del impuesto de renta y complementarios · `recaudo_dian_renta_y_complementarios` (millones de pesos corrientes; el contrato pide % del PIB) | completa salvo 2026 | 1970-2025 | 2026 |
+|  | recaudo del IVA interno · `recaudo_dian_iva_interno` (millones de pesos corrientes; el IVA externo (sobre importaciones) es otra serie: recaudo_dian_iva_externo) | completa salvo 2026 | 1970-2025 | 2026 |
+|  | impuestos por grupo y demás impuestos | sin serie | — | qué impuestos forman cada grupo es un juicio de M2; las 29 columnas del libro de la DIAN están en datos/ como recaudo_dian_* Catálogo: `f02-dian-recaudo-anual-por-impuesto-1970-2026`. |
 | `m2.balance` Balance global y primario, intereses, ajuste flujo-saldo y u… | balance global del GNC (% del PIB) · `gnc_balance_global_pib_compuesta` | completa salvo 2026 | 1970-2025 | 2026 |
 |  | balance primario del GNC (% del PIB) · `gnc_balance_primario_pib_compuesta` | completa salvo 2026 | 1970-2025 | 2026 |
 |  | intereses del GNC (% del PIB) · `gnc_intereses_pib_compuesta` | completa salvo 2026 | 1970-2025 | 2026 |
 |  | ajuste flujo-saldo y umbral de la regla fiscal | sin serie | — | sin serie en datos/ Catálogo: `f02-carf-informes-y-herramientas-regla-fiscal`. |
 | `m2.deuda` Deuda bruta y neta, su composición, la tasa efectiva y la ta… | deuda bruta del GNC (% del PIB) · `gnc_deuda_bruta_pib_compuesta` y 1 más | completa salvo 2026 | 1970-2025 | 2026 |
-|  | deuda neta, composición, tasa efectiva y tasa de los TES | sin serie | — | el saldo mensual desde 2001 está en el catálogo Catálogo: `f02-irc-deuda-gnc-historico-mensual`. |
+|  | deuda neta, composición y tasa efectiva | sin serie | — | el saldo mensual desde 2001 está en el catálogo Catálogo: `f02-irc-deuda-gnc-historico-mensual`. |
+|  | tasa interna de los TES · `tes_pesos_10a_prom_anual` y 2 más (juicio: el contrato no dice el plazo; se tomó el de 10 años como principal) | completa | 2003-2026 | — |
 | `m2.rigidez` Rigidez y gasto rígido por componente, con su piso legal | rigidez del gasto del GNC · `rigidez_gasto_gnc_carf` y 1 más (solo desde 2000 (aproximada por el PTE) y 2019 (CARF)) | parcial | 2019-2025 | 1970-2018, 2026 (con otra definición: 2000, 2003, 2005, 2009, 2012-2013, 2015, 2017-2018) |
 | `m2.presupuesto` Presupuesto aprobado para el año siguiente (envolvente y com… | presupuesto aprobado del año siguiente y deflactor | sin serie | — | sin serie en datos/ Catálogo: `mhcp-pte-transparencia-economica`. |
 | `m2.clausula` Cláusula de escape activada y gasto de emergencia con fecha | cláusula de escape y gasto de emergencia con fecha | no es serie | — | son eventos (emergencias_economicas_declaradas en politica_gobernabilidad.json y el MFMP) |
-| `m2.tipo_cambio` Tipo de cambio real y nominal (TRM) | tipo de cambio real y nominal (TRM) | sin serie | — | sin serie en datos/ Catálogo: `f16-banrep-series-estadisticas-historicas`. |
+| `m2.tipo_cambio` Tipo de cambio real y nominal (TRM) | tipo de cambio nominal (TRM) · `trm_prom_anual` y 2 más (la TRM empieza el 27-nov-1991; para 1970-1990 solo está la tasa oficial del WDI (PA.NUS.FCRF), que es otra definición; promedio anual (principal) y último día del año) | parcial | 1992-2026 | 1970-1991 (con otra definición: 1970-1991) |
+|  | tipo de cambio real · `itcr_ipc_total_prom_anual` y 1 más (juicio: el contrato dice «índice» sin fijarlo; se tomó el ITCR del Banco de la República con ponderaciones del comercio total, según IPC (principal) o IPP; base 2010 = 100; empieza en diciembre de 1986) | parcial | 1987-2026 | 1970-1986 |
 | `m2.ingreso_nacional` Ingreso nacional disponible y ganancia de intercambio | ajuste por términos de intercambio (% del PIB) · `TOT_AJUSTE_PIB` | parcial | 1970-2024 | 2025-2026 |
 |  | ingreso nacional disponible | sin serie | — | sin serie en datos/ |
 | `m2.participaciones` Participaciones sectoriales del valor agregado | participación del agro en el valor agregado · `NV.AGR.TOTL.ZS` | parcial | 1970-2024 | 2025-2026 |
 |  | participación de la manufactura en el valor agregado · `NV.IND.MANF.ZS` | parcial | 1970-2024 | 2025-2026 |
-|  | participación de servicios y de minería | sin serie | — | sin serie en datos/ Catálogo: `dane-cn-retropolacion-base-2015`. |
+|  | participación de servicios y de minería | sin serie | — | la participación es un cociente: el valor agregado de cada rama y el total del DANE están en datos/ (va_*_corriente_dane_empalmado y va_total_corriente_dane_empalmado) y no se calculó aquí Catálogo: `dane-cn-retropolacion-base-2015`. |
 | `m2.estado` Estado del año (para las escalas de M8) | estado del año para las escalas de M8 | no es serie | — | es la historia del propio motor, no un dato |
 | `m2.empleo_ia` Empleo expuesto a la IA generativa A^IA_t, desempleo atribui… | empleo expuesto a la IA | no es serie | — | en modo histórico vale 0 (F^IA = 0); es de escenarios |
 | `m2.brecha_producto` Brecha del producto ŷ (la tendencia ḡ viaja con el PIB, m2.p… | brecha del producto ŷ | no es serie | — | se deriva del PIB con un filtro; hereda la cobertura de m2.pib |

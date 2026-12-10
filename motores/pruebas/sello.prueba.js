@@ -80,10 +80,15 @@ export const pruebas = [
     assert.ok(fuera.every((x) => x.motivo));
   }],
 
-  ['M11 (31 a 39) queda fuera del sello salvo lo que la revisión del 9-dic verificó en el original (33.a)', () => {
+  ['M11 (31 a 39) entra al sello tras el cotejo del 9-dic: todo lo que prueba algo (35 criterios), con 34.b corregido a 5,0', () => {
     const { proyeccion } = proyeccionSellable(doc);
     const m11 = proyeccion.patrones.filter((p) => p.n >= 31);
-    assert.deepEqual(m11.map((p) => [p.n, p.criterios.map((c) => c.id)]), [[33, ['33.a']]]);
+    const esperados = doc.patrones.filter((p) => p.n >= 31)
+      .map((p) => [p.n, p.criterios.filter((c) => (c.uso ?? p.uso) !== 'contexto').map((c) => c.id)]);
+    assert.deepEqual(m11.map((p) => [p.n, p.criterios.map((c) => c.id)]), esperados);
+    assert.equal(m11.reduce((s, p) => s + p.criterios.length, 0), 35);
+    // TRAMPA: el 13,2 % de Laeven y Valencia 2018 era la fila de Brasil 1994; las tres medidas de 1982 dan 5,0
+    assert.deepEqual([criterio(doc, '34.a').valor, criterio(doc, '34.b').valor], [5, 5]);
   }],
 
   ['los seis patrones reservados que solo propone una especificación van aparte y no entran al sello', () => {
@@ -145,7 +150,7 @@ export const pruebas = [
 
   ['MUTANTE: pasar un criterio «por verificar» a «verificado» sin volver a sellar rompe el sello', () => {
     const d = copia();
-    const c = criterio(d, '3.c');
+    const c = criterio(d, '27.c');
     assert.equal(c.estado, 'por_verificar');
     c.estado = 'verificado';
     const r = verificarSello(d, sello);
@@ -161,12 +166,13 @@ export const pruebas = [
 
   ['control: cambiar una cifra «por verificar» NO mueve el sello (está fuera de él)', () => {
     const d = copia();
-    const c = criterio(d, '3.c');
+    const c = criterio(d, '27.c');
     assert.equal(c.estado, 'por_verificar');
-    c.valor = -0.99;
+    c.valor = 999;
     assert.equal(verificarSello(d, sello).ok, true);
-    // tampoco la cifra de un patrón de M11 por verificar
-    criterio(d, '31.a').valor = -99;
+    // tampoco la de un criterio de contexto por verificar
+    assert.equal(criterio(d, '16.a').estado, 'por_verificar');
+    criterio(d, '16.a').valor = -99;
     assert.equal(verificarSello(d, sello).ok, true);
   }],
 

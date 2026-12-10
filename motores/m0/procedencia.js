@@ -62,6 +62,26 @@ export function indexarCatalogo(catalogo) {
   return { ids, alias };
 }
 
+// M0.11: dos fichas del catálogo son un mismo estudio si comparten DOI (en url, url_datos o cita) o año y título de la
+// cita. Las que lo son se juntan en una ficha con `ids_unidos`; esto lista las que siguen separadas.
+// TRAMPA: el DOI puede llevar paréntesis (10.1016/S0305-750X(00)00071-1): cortar en «(» junta revistas enteras.
+const RE_DOI = /10\.\d{4,9}\/[^\s,;\]]+/gi;
+const RE_CITA = /\((\d{4})[a-z]?\)\.?\s+(.+?)[.?!](?:\s|$)/;
+const palabras = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).filter(Boolean);
+export function estudiosRepetidos(catalogo) {
+  const grupos = new Map();
+  const sumar = (llave, id) => { if (!grupos.has(llave)) grupos.set(llave, new Set()); grupos.get(llave).add(id); };
+  for (const f of catalogo) {
+    for (const campo of [f.url, f.url_datos, f.cita]) {
+      for (const d of (campo ?? '').match(RE_DOI) ?? []) sumar(`doi:${d.replace(/[.)]+$/, '').toLowerCase()}`, f.id);
+    }
+    const m = (f.cita ?? '').match(RE_CITA);
+    const titulo = m ? palabras(m[2]) : [];
+    if (titulo.length >= 4) sumar(`titulo:${m[1]}:${titulo.slice(0, 8).join(' ')}`, f.id);
+  }
+  return [...grupos].filter(([, ids]) => ids.size > 1).map(([llave, ids]) => ({ llave, ids: [...ids].sort() }));
+}
+
 const RE_FICHA = /^ficha-plan-(\d{4}):\d+$/;
 const RE_NOTA = /^nota:(.+)$/;
 const RE_ALIANZA = /^alianzas:(.+)$/;

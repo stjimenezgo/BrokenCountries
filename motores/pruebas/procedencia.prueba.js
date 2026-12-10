@@ -2,7 +2,7 @@
 // Hoy F > 0: lo que falla está registrado como «pendiente» con su razón. Estas pruebas exigen dos cosas:
 // que NO haya fallas nuevas ni pendientes obsoletos, y que cada una de las cuatro fallas se detecte (MUTANTE).
 import assert from 'node:assert/strict';
-import { cargarEntradas, probarProcedencia, resolverId, indexarCatalogo, seSolapan, fallasDeEventos } from '../m0/procedencia.js';
+import { cargarEntradas, probarProcedencia, resolverId, indexarCatalogo, seSolapan, fallasDeEventos, estudiosRepetidos } from '../m0/procedencia.js';
 
 const real = cargarEntradas();
 const copia = () => structuredClone(real);
@@ -86,6 +86,37 @@ export const pruebas = [
     assert.ok(ok('archivo:datos/alianzas_sociales_politicas.json'));
     for (const malo of ['ficha-plan-1900:1', 'nota:no-existe', 'alianzas:conteo', 'no-existe-xyz', 'no-existe:sub', '', null,
       'archivo:datos/no-existe.json', 'archivo:../secreto.json', 'archivo:src/config.js', 'archivo:datos/alianzas_sociales_politicas.json:sub']) assert.ok(!ok(malo), String(malo));
+  }],
+
+  ['M0.11: ninguna pareja de fichas comparte DOI, ni año y título en la cita; los tres estudios con dos ids quedaron unidos (10-dic)', () => {
+    assert.deepEqual(estudiosRepetidos(real.catalogo), []);
+    const ctx = { catalogo: indexarCatalogo(real.catalogo), internas: real.procedencia.fuentes_internas };
+    const queda = (id) => resolverId(id, ctx);
+    for (const [viejo, nuevo] of [
+      ['prem-vargas-mejia-2023-anuncio-coca', 'f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica'],
+      ['f13-van-den-bulte-stremersch-2004-q-p', 'van-den-bulte-stremersch-2004-contagio'],
+      ['caruso-et-al-2021-migracion-salarios', 'caruso-2021-venezuela-spillovers'],
+    ]) assert.deepEqual(queda(viejo), { ok: true, via: 'ids_unidos', id: nuevo });
+    // El artículo y el paquete de Prem, Vargas y Mejía son un solo estudio con un solo rol (patrón 23, en M4 y M6).
+    const prem = real.procedencia.estudios.filter((e) => e.id?.includes('prem-vargas-mejia'));
+    assert.deepEqual(prem.map((e) => [e.id, e.rol, e.usos.map((u) => u.motor).sort().join(' ')]),
+      [['f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica', 'reservado', 'M4 M6']]);
+  }],
+
+  ['MUTANTE: una segunda ficha del mismo estudio se detecta por el DOI aunque la cita no se parezca', () => {
+    const cat = structuredClone(real.catalogo);
+    cat.push({ id: 'caruso-copia', url: 'https://doi.org/10.1093/OEP/gpz072.', cita: 'Caruso y otros, versión de la revista' });
+    assert.deepEqual(estudiosRepetidos(cat), [{ llave: 'doi:10.1093/oep/gpz072', ids: ['caruso-2021-venezuela-spillovers', 'caruso-copia'] }]);
+  }],
+
+  ['MUTANTE: una segunda ficha del mismo estudio se detecta por año y título aunque no traiga DOI (tildes y mayúsculas no cuentan)', () => {
+    const cat = structuredClone(real.catalogo);
+    cat.push({ id: 'vdb-copia', url: 'https://ejemplo.org/borrador.pdf',
+      cita: 'Van den Bulte y Stremersch (2004). SOCIAL CONTAGION and income heterogeneity in new product diffusión: a meta-analytic test. Borrador.' });
+    const r = estudiosRepetidos(cat);
+    assert.equal(r.length, 1);
+    assert.ok(r[0].llave.startsWith('titulo:2004:social contagion and income'), r[0].llave);
+    assert.deepEqual(r[0].ids, ['van-den-bulte-stremersch-2004-contagio', 'vdb-copia']);
   }],
 
   ['un evento con cruces distintos y motor común falla; con d = 1 escrito en variables_distintas deja de fallar', () => {

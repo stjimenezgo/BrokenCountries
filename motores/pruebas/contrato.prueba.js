@@ -2,7 +2,7 @@
 // solo si verificarContrato() lo detecta como falla NUEVA (no como pendiente conocida).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { cargarContrato, verificarContrato, fallasNuevas, fallasPendientes, clasificarMomento, RUTA_ECUACIONES, RUTA_ACOPLE, COLECTIVAS } from '../nucleo/contrato.js';
+import { cargarContrato, verificarContrato, fallasNuevas, fallasPendientes, clasificarMomento, RUTA_ECUACIONES, RUTA_ACOPLE, COLECTIVAS, copiasDistintas, cargarMotoresDeArchivo } from '../nucleo/contrato.js';
 
 const crudos = { e: JSON.parse(readFileSync(RUTA_ECUACIONES, 'utf8')), a: JSON.parse(readFileSync(RUTA_ACOPLE, 'utf8')) };
 const copia = () => ({ ecuaciones: structuredClone(crudos.e), acople: structuredClone(crudos.a) });
@@ -15,12 +15,27 @@ export const pruebas = [
     assert.deepEqual(fallasNuevas(f).map((x) => `${x.regla}: ${x.id}: ${x.detalle}`), []);
   }],
 
-  ['lo pendiente sale de los datos y trae su razón: 20 huérfanas y 5 dobles dueños abiertos', () => {
+  ['cada motor de ecuaciones_motores.json es igual a su datos/motores/Mk.json (los doce)', () => {
+    const archivos = cargarMotoresDeArchivo();
+    assert.equal(Object.keys(archivos).length, 12);
+    assert.deepEqual(copiasDistintas(crudos.e, archivos), []);
+  }],
+
+  ['MUTANTE: una copia de motor editada sin su archivo (o que falta) se detecta', () => {
+    const archivos = cargarMotoresDeArchivo();
+    const e = structuredClone(crudos.e);
+    e.motores.find((m) => m.id === 'M8').calidad_esperada += ' (editada solo aquí)';
+    assert.deepEqual(copiasDistintas(e, archivos).map((f) => f.motor), ['M8']);
+    e.motores = e.motores.filter((m) => m.id !== 'M3');
+    assert.deepEqual(copiasDistintas(e, archivos).map((f) => f.motor).sort(), ['M3', 'M8']);
+  }],
+
+  ['lo pendiente sale de los datos y trae su razón: 20 huérfanas y 2 dobles dueños abiertos (los de la red de AGJR)', () => {
     const p = fallasPendientes(verificarContrato(cargarContrato()));
-    assert.equal(p.length, 25);
+    assert.equal(p.length, 22);
     assert.ok(p.every((x) => typeof x.razon === 'string' && x.razon.length > 10), 'toda pendiente trae razón');
     assert.equal(p.filter((x) => x.detalle.startsWith('alguien la lee')).length, 20);
-    assert.equal(p.filter((x) => x.detalle.startsWith('doble dueño')).length, 5);
+    assert.equal(p.filter((x) => x.detalle.startsWith('doble dueño')).length, 2);
   }],
 
   ['el contrato trae 184 registros: 164 variables con dueño (3 colectivas) y 20 huérfanas', () => {
@@ -200,7 +215,7 @@ export const pruebas = [
     const e = copia();
     e.ecuaciones.dobles_duenos.find((d) => d.estado === 'corregido').estado = 'pendiente';
     const f = verificar(e);
-    assert.equal(fallasPendientes(f).length, 26);
+    assert.equal(fallasPendientes(f).length, 23);
     assert.equal(fallasNuevas(f).length, 0);
   }],
 ];

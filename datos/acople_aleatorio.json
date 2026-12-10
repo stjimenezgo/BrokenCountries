@@ -144,7 +144,7 @@
   "nota": "El resto de lo que llega de M2 a M6 hacia M9 es contable (deuda, balance primario, tasa implícita, TES, tipo de cambio, PIB, pobreza, inflación esperada, desempleo, informalidad inicial, fuerza laboral, senda de mercado, tendencia, rigidez, gasto de emergencia y cláusula de escape) y queda con σ = 0 siempre. En la copia de prueba de M9 se probaron cuatro de los ocho enlaces (ejecución, fuga, costo de M6 y extorsión)."
  },
  "diferencias_con_los_motores": [
-  "M2 clasifica e16 (efectividad de la inversión pública I^ef/I^G de M3, coeficiente θ_G) como conducta; M10 deja M3 → M2 como plata (arista 31). Pendiente: partir m3.inversion_efectiva en plata (acervos) y razón de efectividad (señal). Mientras tanto σ = 0.",
+  "Resuelto el 9-dic: M2 clasifica e16 (inversión efectiva de M3) como contable, igual que M10 (arista 31), porque la suma al capital público en pesos; θ_G es un parámetro de M2, no el peso del enlace. σ = 0.",
   "M2 lista e01 a e15 (los enlaces que vienen de M1) como de conducta y los lleva en M2.28; M10 los deja con σ = 0 (pregunta 1 de M10). Coinciden mientras σ = 0.",
   "M1 sugiere como de conducta el pulso de los programas que pagan en cuenta de M3 (β_g), u_{t-1} de M7 hacia el techo y e_{t-1} de M2 hacia el precio del café; M10 los clasifica como regla, población y plata (aristas 39, 11 y 62). Se mantiene la clasificación de M10 mientras M10 y M1 no la discutan; M1 no aplica A1.",
   "M5 no lee el Gini y M10 lo listaba en M2 → M5 (m2.pobreza): se lee solo la pobreza; el PIB entra como denominador de la fuga (plata, σ = 0). Corregido el 8-dic.",
