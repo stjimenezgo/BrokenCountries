@@ -2,7 +2,7 @@
  "version": 1,
  "fecha": "2026-12-10",
  "algoritmo": "SHA-256 de la forma canónica (claves ordenadas, sin espacios, UTF-8 sin BOM) de la proyección sellable de datos/patrones.json: motores/m0/sello.js",
- "huella": "4940b487db5704a3a4538a3f0eeac8340973f4cc15ff92da5a3cb7694ac9b904",
+ "huella": "c8f5d0b99f9b12344ca97d638f67905e015b383846e858da49e820087cd1d584",
  "patrones_sellados": [
   1,
   2,
@@ -42,7 +42,7 @@
   38,
   39
  ],
- "n_criterios_sellados": 126,
+ "n_criterios_sellados": 127,
  "fuera_del_sello": {
   "patrones": [
    {
@@ -93,7 +93,7 @@
    {
     "id": "16.a",
     "patron": 16,
-    "motivo": "por verificar"
+    "motivo": "uso «contexto»: no prueba nada"
    },
    {
     "id": "16.b",
@@ -104,11 +104,6 @@
     "id": "21.a",
     "patron": 21,
     "motivo": "el patrón es «no_cuenta», no de calibración ni reservado"
-   },
-   {
-    "id": "27.c",
-    "patron": 27,
-    "motivo": "por verificar"
    },
    {
     "id": "33.b",
@@ -137,6 +132,11 @@
   {
    "fecha": "2026-12-09",
    "huella": "1b426ac53acc233c0b52de6ef07440a91b2d46bb17507e9513c6da261e4e3aea",
+   "n_criterios_sellados": 126
+  },
+  {
+   "fecha": "2026-12-10",
+   "huella": "4940b487db5704a3a4538a3f0eeac8340973f4cc15ff92da5a3cb7694ac9b904",
    "n_criterios_sellados": 126
   }
  ]

@@ -1883,7 +1883,7 @@
      "clase": "calibracion",
      "rol_original": "patrón de calibración",
      "motor": "M4",
-     "donde": "parámetro β_c (libre · patrón de calibración 18)"
+     "donde": "parámetro β_c (rango de sensibilidad · patrón 18 como prueba de signo)"
     }
    ]
   },
