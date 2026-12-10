@@ -1586,7 +1586,7 @@ La regla 6 de la arquitectura: cada estudio tiene un solo rol en todo el sistema
 - **Tablas del CNMH (`cnmh-sievcac-datos-gov-co-api`): 39qq-a72j, sysu-pezb y d78j-f66e:** Se registran por id: 39qq-a72j (acciones bélicas) estima la cadena de M4; sysu-pezb y d78j-f66e (asesinatos selectivos y masacres) son prueba y contraste de las olas (F3).
 - **HRDAG (`hrdag-jep-cev-subregistro-1985-2018`):** M4 calibra ψ_V con el subregistro nacional (patrón 15); el contraste de las olas de F3 usaría el HRDAG por municipio, que no se bajó: otra variable y otra escala.
 - **CINEP (`cinep-bdls-luchas-sociales`) y ACLED:** M5 estima y calibra con 1975-2014; el CINEP de 2015-2019 valida la memoria larga (δ_I) y la cascada de M5.16, y ACLED (desde 2018) valida por departamento 2019 y 2021 cuando llegue.
-- **Costo de las crisis de 1982-1986 (patrón 34 de M11):** Honohan y Klingebiel (2000) y Laeven y Valencia (2008 y 2018) dan cotas distintas para la misma crisis (5,0 % y 13,2 %): el intervalo entero es el criterio, no una cifra; solo valida.
+- **Costo de las crisis de 1982-1986 (patrón 34 de M11):** Honohan y Klingebiel (2000) y Laeven y Valencia (2008 y 2018) coinciden en 5,0 % del PIB (corregido el 9-dic: el 13,2 % era otra fila del cuadro); el criterio es la banda de ×0,5 a ×2 de esa cifra; solo valida.
 
 **Los treinta y nueve patrones** (los treinta de la arquitectura y los nueve de M11, del 31 al 39; el 12 ya no calibra y el 21 no cuenta), con su rol y los motores que los usan:
 
@@ -1625,7 +1625,7 @@ La regla 6 de la arquitectura: cada estudio tiene un solo rol en todo el sistema
 | 31 | Precio real de la vivienda en tres fases (−12,6 % 1989-1992, +16,6 % 1992-1995, −23,4 % 1995-2000, +1,3 % 2000-2004; Cali, Medellín y Bogotá) | calibración | Banco de la República, IPVU (`escobar-et-al-2006-ipvu`) | M11 |
 | 32 | Mora hipotecaria y del sistema en 1997-1999 (CAV 8,7 %, 13,3 % y 22,1 %; sistema 7,1 %, 10,7 % y 13,8 %) y solvencia | calibración (se espera que falle) | Uribe y Vargas (2002) (`uribe-vargas-2002-reforma-crisis-consolidacion`) | M11 |
 | 33 | Costo fiscal de 1998-2008 (bruto 15,4 % del PIB de 1999, recuperado 11,3 % y neto 4,1 %, con su reparto) | reservado | FOGAFIN (2009), cuadros 17 y 18 (`fogafin-2009-crisis-financiera-noventa`); doble rol con el ancla de ϱ^rec, pendiente en M11 | M11 |
-| 34 | Costo de la crisis de 1982-1986 (5,0 % a 13,2 % del PIB) | reservado | Honohan y Klingebiel (2000); Laeven y Valencia (2008 y 2018) | M11 |
+| 34 | Costo de la crisis de 1982-1986 (5,0 % del PIB en las tres medidas) | reservado | Honohan y Klingebiel (2000); Laeven y Valencia (2008 y 2018) | M11 |
 | 35 | Resistencia de 2008-2009 (prueba negativa: no debe haber crisis) | reservado | Banco de la República, Reporte de Estabilidad Financiera de marzo de 2010 (`banrep-ref-2010-03`) | M11 |
 | 36 | Bancarización 2010-2023 (62 % a 94,6 %) | reservado | Banca de las Oportunidades y Superfinanciera | M11 |
 | 37 | Crédito sobre el PIB 2004-2026 (signo y momento de las caídas y recuperaciones) | reservado | Superfinanciera y Banco de la República | M11 |
@@ -1994,7 +1994,7 @@ La regla de la sección 4.5 de la arquitectura: a lo sumo un parámetro libre po
 *Respuesta de Edwin (9-dic):* **Sí.** Va primero la cifra neta de FOGAFIN; las otras, como variantes marcadas.
 *De:* M11, pregunta 3.
 
-*Ejemplo.* Para 1998-2008, FOGAFIN (2009) reconstruyó 15,4 % del PIB de 1999 desembolsado, 11,3 % recuperado y 4,1 % neto; Junguito habla de cerca de 6 %; Carranza y Estrada, de más de 10 %. Para 1982, 5,0 % o 13,2 % según la edición de Laeven y Valencia. Una sola cifra puede parecer más precisa de lo que es; un rango sin explicar puede confundir. El informe de FOGAFIN es oficial (regla de «informe oficial» de la decisión D11) y dice cómo calculó cada número.
+*Ejemplo.* Para 1998-2008, FOGAFIN (2009) reconstruyó 15,4 % del PIB de 1999 desembolsado, 11,3 % recuperado y 4,1 % neto; Junguito habla de cerca de 6 %; Carranza y Estrada, de más de 10 %. Para 1982, las tres medidas dan 5,0 %. Una sola cifra puede parecer más precisa de lo que es; un rango sin explicar puede confundir. El informe de FOGAFIN es oficial (regla de «informe oficial» de la decisión D11) y dice cómo calculó cada número.
 
 - (a) La cifra neta de FOGAFIN primero, con las otras como variantes marcadas y su definición.
 - (b) Un rango entre todas, con la de FOGAFIN señalada.
