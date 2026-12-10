@@ -761,7 +761,7 @@
      "central": 900,
      "alto": null,
      "unidad": "USD de 1999 por persona",
-     "fuente": "Previsión del CONPES 3057 citada en la T-025 de 2004 (corte-t025-2004-estado-cosas-inconstitucional, id nuevo, no está en el catálogo): US$ 360 millones para 400.000 desplazados previstos (cálculo de M3). Es lo planeado, no lo gastado; el gasto efectivo no se buscó",
+     "fuente": "Previsión del CONPES 3057 citada en la T-025 de 2004 (corte-t025-2004-estado-cosas-inconstitucional, en el catálogo desde el 9-dic): US$ 360 millones para 400.000 desplazados previstos (cálculo de M3). Es lo planeado, no lo gastado; el gasto efectivo no se buscó",
      "peldano": 1,
      "rol": "entrada (contable)"
     },
@@ -772,7 +772,7 @@
      "central": null,
      "alto": 1504112,
      "unidad": "personas",
-     "fuente": "Corte Constitucional, T-025 de 2004 (id corte-t025-2004-estado-cosas-inconstitucional, nuevo, no está en el catálogo); UARIV e29y-pi4y (cálculo de hueco-choque-2)",
+     "fuente": "Corte Constitucional, T-025 de 2004 (id corte-t025-2004-estado-cosas-inconstitucional, en el catálogo desde el 9-dic); UARIV e29y-pi4y (cálculo de hueco-choque-2)",
      "peldano": 1,
      "rol": "entrada (fija el techo de k_prev)"
     },
@@ -1761,7 +1761,7 @@
    "central": 900,
    "alto": null,
    "unidad": "USD de 1999 por persona",
-   "fuente": "Previsión del CONPES 3057 citada en la T-025 de 2004 (corte-t025-2004-estado-cosas-inconstitucional, id nuevo, no está en el catálogo): US$ 360 millones para 400.000 desplazados previstos (cálculo de M3). Es lo planeado, no lo gastado; el gasto efectivo no se buscó",
+   "fuente": "Previsión del CONPES 3057 citada en la T-025 de 2004 (corte-t025-2004-estado-cosas-inconstitucional, en el catálogo desde el 9-dic): US$ 360 millones para 400.000 desplazados previstos (cálculo de M3). Es lo planeado, no lo gastado; el gasto efectivo no se buscó",
    "peldano": 1,
    "rol": "entrada (contable)"
   },
@@ -1774,7 +1774,7 @@
    "central": null,
    "alto": 1504112,
    "unidad": "personas",
-   "fuente": "Corte Constitucional, T-025 de 2004 (id corte-t025-2004-estado-cosas-inconstitucional, nuevo, no está en el catálogo); UARIV e29y-pi4y (cálculo de hueco-choque-2)",
+   "fuente": "Corte Constitucional, T-025 de 2004 (id corte-t025-2004-estado-cosas-inconstitucional, en el catálogo desde el 9-dic); UARIV e29y-pi4y (cálculo de hueco-choque-2)",
    "peldano": 1,
    "rol": "entrada (fija el techo de k_prev)"
   },

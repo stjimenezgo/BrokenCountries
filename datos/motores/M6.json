@@ -1246,7 +1246,7 @@
    "central": 0.042,
    "alto": 0.052,
    "unidad": "probabilidad",
-   "fuente": "Ortega y Scartascini (2015), IDB-WP-627, Tabla 2, p. 15 (`nota:T05` [2]; no está en el catálogo; la versión de 2020, JEBO 170: 286-300, no se leyó: T05, pendiente 1). Central sin controles (0,039 con controles). Rango: IC de 95 % aproximado con los tamaños de los grupos (control 6.776; carta 5.000), sin efecto de diseño; cálculo propio",
+   "fuente": "Ortega y Scartascini (2015), IDB-WP-627, Tabla 2, p. 15 (`nota:T05` [2]; en el catálogo como `ortega-scartascini-2015-dont-blame-the-messenger`; la versión de 2020, JEBO 170: 286-300, no se leyó: T05, pendiente 1). Central sin controles (0,039 con controles). Rango: IC de 95 % aproximado con los tamaños de los grupos (control 6.776; carta 5.000), sin efecto de diseño; cálculo propio",
    "peldano": 2,
    "rol": "anclado"
   },
@@ -1402,7 +1402,7 @@
    "central": 0.371,
    "alto": 0.392,
    "unidad": "unidades de esfuerzo por unidad",
-   "fuente": "Cárdenas y Ostrom (2004), CAPRi WP 32, Tabla 1, pp. 26-27 (`nota:T09` [18]; no está en el catálogo): tres tratamientos (comunicación, regulación y etapa 1), no un intervalo; juego de bienes comunes en veredas, datos de 1998. Efecto medido en Colombia pero de otro dominio: peldaño 3 por analogía, y 5 en el paso a «puntos de incumplimiento propio por punto de los demás» (T09, resumen 4a). Se publica también la variante sin pares. Vale 0 en fondos y coca. M9 usa el mismo valor para su $\\rho_s$, con un solo registro y el mismo peldaño 3 desde el 8-dic. Con F1 (M6.24) la respuesta a todos los pares a la vez es $\\rho_{\\mathrm{rec}}/\\chi_{\\rho}$ y $\\rho_s$ de M9 toma ese mismo valor efectivo",
+   "fuente": "Cárdenas y Ostrom (2004), CAPRi WP 32, Tabla 1, pp. 26-27 (`nota:T09` [18]; en el catálogo como `cardenas-ostrom-2004-what-do-people-bring-into-the-game`): tres tratamientos (comunicación, regulación y etapa 1), no un intervalo; juego de bienes comunes en veredas, datos de 1998. Efecto medido en Colombia pero de otro dominio: peldaño 3 por analogía, y 5 en el paso a «puntos de incumplimiento propio por punto de los demás» (T09, resumen 4a). Se publica también la variante sin pares. Vale 0 en fondos y coca. M9 usa el mismo valor para su $\\rho_s$, con un solo registro y el mismo peldaño 3 desde el 8-dic. Con F1 (M6.24) la respuesta a todos los pares a la vez es $\\rho_{\\mathrm{rec}}/\\chi_{\\rho}$ y $\\rho_s$ de M9 toma ese mismo valor efectivo",
    "peldano": 3,
    "rol": "anclado"
   },

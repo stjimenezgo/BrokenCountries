@@ -59784,7 +59784,7 @@
       "previsión del CONPES 3057 de 1999: población desplazada y presupuesto de la política en 2001-2002"
     ],
     "modulos": [
-      "migratorio",
+      "externo",
       "estado"
     ],
     "usos": [
@@ -59832,7 +59832,7 @@
       "pérdida de bienestar del desplazamiento"
     ],
     "modulos": [
-      "migratorio",
+      "externo",
       "tierra"
     ],
     "usos": [
@@ -60163,9 +60163,8 @@
       "comunidad de acogida (hst)"
     ],
     "modulos": [
-      "migratorio",
-      "sociedad",
-      "externo"
+      "externo",
+      "sociedad"
     ],
     "usos": [
       "entrada",
@@ -60221,7 +60220,7 @@
       "formación y experiencia laboral certificada (Módulo 5, «Estudios y Ocupación»)"
     ],
     "modulos": [
-      "migratorio",
+      "externo",
       "sociedad"
     ],
     "usos": [
@@ -60269,7 +60268,7 @@
       "residentes venezolanos en Colombia, personas"
     ],
     "modulos": [
-      "migratorio"
+      "externo"
     ],
     "usos": [
       "validacion"
@@ -60414,7 +60413,7 @@
       "eventos (eventos nacionales consecutivos)"
     ],
     "modulos": [
-      "migratorio",
+      "externo",
       "sociedad",
       "tierra"
     ],
