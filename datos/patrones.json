@@ -942,12 +942,12 @@
    "criterios": [
     {
      "id": "16.a",
-     "que": "Actividad armada en cerca de 8 % de los municipios",
+     "que": "Actividad armada de algún grupo ilegal en 91 municipios, un poco más de 8 % de los de la época",
      "valor": 8,
      "unidad": "% de municipios",
      "periodo": "1974-1978",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: «(por verificar)». Con D6 queda fuera de la ventana.",
+     "estado": "verificado",
+     "base": "Cotejado por Claude el 10-dic contra el PDF descargado (trabajo-local/cotejo); falta la auditoría humana. Sánchez y Chacón 2005 (CEDE DT 70 / LSE CSRC WP 70), p. 4 de las dos versiones, con el mapa 1: «Solo 91 municipios registraron alguna actividad que representaban un poco mas del 8% de los municipios existentes en esa época» (así en el original) (1974-1978, base del IEPRI de 1974-1982). Con D6 queda fuera de la ventana: es contexto.",
      "uso": "contexto"
     },
     {
@@ -991,7 +991,7 @@
      "uso": "validacion"
     }
    ],
-   "estado": "parcial"
+   "estado": "verificado"
   },
   {
    "n": 17,
@@ -1070,7 +1070,7 @@
    "tolerancia": "Signo y orden de magnitud con la misma regresión sobre datos simulados",
    "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
    "rechazo": "La regresión sobre datos simulados da otro signo o otro orden de magnitud.",
-   "nota": "D6: el criterio del pacto cafetero de 1989 sale; el petróleo pide reestimar la regresión con 1994-2005; el conteo de criterios de β_c y β_p se rehace al sellar.",
+   "nota": "D6: el criterio del pacto cafetero de 1989 sale; el petróleo pide reestimar la regresión con 1994-2005; el conteo de criterios de β_c y β_p se rehace al sellar. 10-dic: recuento hecho. Ni β_c ni β_p llegan a tres criterios independientes (a lo sumo dos cada uno: 1994-2005 y 2006-2012), así que pasan a rango de sensibilidad y este patrón queda como su prueba de signo.",
    "criterios": [
     {
      "id": "18.a",
@@ -1518,16 +1518,16 @@
     },
     {
      "id": "27.c",
-     "que": "El catálogo depurado tiene a lo sumo unos 83 hechos distintos de 1956-2026",
-     "valor": 83,
+     "que": "El catálogo unido tiene 80 hechos distintos de alianza o ruptura de 1956-2026 (la cota era de unos 83)",
+     "valor": 80,
      "unidad": "hechos",
      "periodo": "1956-2026",
-     "estado": "por_verificar",
-     "base": "ARQUITECTURA §4.1: la depuración llega con la retroprueba de E5; el conteo es una cota, no una cifra cerrada.",
+     "estado": "verificado",
+     "base": "Contado por Claude el 10-dic en datos/alianzas_documentadas.json: 80 hechos de 1956 a 2026, de los 105 registros de F12A (48, datos/alianzas_armadas_politicas.json) y F12B (57, datos/alianzas_sociales_politicas.json); 23 hechos vienen de los dos archivos (FUENTES-MOTOR, sección b). La depuración en familias, sin procesos abiertos ni el año en curso, llega con la retroprueba de E5 y solo puede bajar la cifra.",
      "uso": "calibracion"
     }
    ],
-   "estado": "parcial"
+   "estado": "verificado"
   },
   {
    "n": 28,

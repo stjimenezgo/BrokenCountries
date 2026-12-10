@@ -149,11 +149,13 @@ export const pruebas = [
   }],
 
   ['MUTANTE: pasar un criterio «por verificar» a «verificado» sin volver a sellar rompe el sello', () => {
+    // Desde el 10-dic no queda ninguno por verificar que entre al sello: se arma uno en una copia y se sella esa copia.
     const d = copia();
     const c = criterio(d, '27.c');
-    assert.equal(c.estado, 'por_verificar');
+    c.estado = 'por_verificar';
+    const antes = calcularSello(d);
     c.estado = 'verificado';
-    const r = verificarSello(d, sello);
+    const r = verificarSello(d, antes);
     assert.equal(r.ok, false);
     assert.ok(r.motivos.some((m) => /criterios sellados/.test(m)));
   }],
@@ -167,13 +169,15 @@ export const pruebas = [
   ['control: cambiar una cifra «por verificar» NO mueve el sello (está fuera de él)', () => {
     const d = copia();
     const c = criterio(d, '27.c');
-    assert.equal(c.estado, 'por_verificar');
+    c.estado = 'por_verificar';
+    const antes = calcularSello(d);
     c.valor = 999;
-    assert.equal(verificarSello(d, sello).ok, true);
-    // tampoco la de un criterio de contexto por verificar
-    assert.equal(criterio(d, '16.a').estado, 'por_verificar');
-    criterio(d, '16.a').valor = -99;
-    assert.equal(verificarSello(d, sello).ok, true);
+    assert.equal(verificarSello(d, antes).ok, true);
+    // tampoco la de un criterio de contexto, aunque esté verificado (contra el sello real)
+    const e = copia();
+    assert.deepEqual([criterio(e, '16.a').uso, criterio(e, '16.a').estado], ['contexto', 'verificado']);
+    criterio(e, '16.a').valor = -99;
+    assert.equal(verificarSello(e, sello).ok, true);
   }],
 
   ['control: esSellable rechaza lo por verificar, lo de contexto y los patrones que no calibran ni reservan', () => {

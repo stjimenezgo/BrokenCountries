@@ -457,7 +457,7 @@
   {
    "familia": "Económico externo",
    "cruces": "`economico_externo.territorio` (alta), `economico_externo.ilegal` (media); económico externo × tierra sin entrada",
-   "con_cifra": "Café y petróleo (libres, patrón 18), oro (estimado), precio de la cocaína con la elasticidad b (ancla)",
+   "con_cifra": "Café y petróleo (rangos de sensibilidad desde el 10-dic; el patrón 18 prueba el signo), oro (estimado), precio de la cocaína con la elasticidad b (ancla)",
    "sin_cifra": "Demanda externa de cocaína, bonanza en el despojo (exploración)",
    "clase": "exógeno; semiendógena la cocaína"
   }
@@ -870,7 +870,7 @@
      "central": null,
      "alto": 0.25,
      "unidad": "logit por (log del precio × mil ha)",
-     "estado": "libre, patrón de calibración 18"
+     "estado": "rango de sensibilidad de 0 a 0,25; el patrón 18 es su prueba de signo (recuento del 10-dic)"
     },
     {
      "simbolo": "β_p",
@@ -878,7 +878,7 @@
      "central": null,
      "alto": 0.84,
      "unidad": "logit por (log del precio × unidad de exposición)",
-     "estado": "libre, patrón de calibración 18, si el patrón llega a tres criterios independientes por libre; si no, rango de sensibilidad"
+     "estado": "rango de sensibilidad de 0 a 0,84; el patrón 18 es su prueba de signo (recuento del 10-dic: no llega a tres criterios independientes)"
     },
     {
      "simbolo": "κ_ol",
@@ -937,7 +937,7 @@
    "unidad": "logit por (log del precio × mil ha de café)",
    "fuente": "Objetivo, con la misma regresión de efectos fijos sobre el panel simulado: Dube y Vargas (2013, Review of Economic Studies 80(4), versión publicada; `f13-dube-vargas-2013-commodities-conflicto`). Con el panel de 1988-2005 (978 unidades municipales × 18 años = 17.604 observaciones; contexto con D6, que parte de 1993; el objetivo es el de 1994-2005), Tabla 2 (con VI, con tendencias lineales por región y por municipios con coca en 1994): −0,611 (e.e. 0,249) ataques guerrilleros, −0,160 (0,061) paramilitares, −0,712 (0,246) choques y −1,828 (0,987) muertes por municipio-año por (mil ha × log del precio); la columna de muertes es significativa solo al 10 %. En el municipio cafetero medio, con la caída de 0,68 log de 1997-2003: +18 % de ataques guerrilleros (0,09 más al año), +31 % de paramilitares, +22 % de choques y +14 % de muertes, según el artículo. Banco de efectos: `dube-vargas-2013-cafe-ataques`. Rango previo por regla: de 0 al doble del mayor valor piloto del modelo de juguete (0,125, con β⁺ = 1), calculado con los porcentajes del borrador de 2008 (+4 % a +9 %): por repetir con los de la versión publicada",
    "peldano": 4,
-   "rol": "libre · patrón de calibración 18"
+   "rol": "rango de sensibilidad · patrón 18 como prueba de signo (recuento del 10-dic)"
   },
   {
    "simbolo": "β_p",
@@ -950,7 +950,7 @@
    "unidad": "logit por (log del precio × cien mil barriles diarios)",
    "fuente": "Objetivo: Dube y Vargas (2013, versión publicada), Tabla 2 (panel de 1988-2005, que D6 no reconstruye: se reestima su regresión con el panel observado de 1994-2005 antes de calibrar): producción (cien mil barriles diarios) × log del precio 0,726 (e.e. 0,156) sobre los ataques paramilitares; +14 % (municipio productor medio) con el alza de 1,37 log de 1998-2005 (0,08 ataques más en los ocho años, 0,01 al año). El oleoducto (cientos de km) solo está en el Apéndice en línea, Tabla A.IV: 0,668 (0,114) para la producción y 0,150 (0,079; significativo solo al 10 %) para el oleoducto; el texto principal no trae un porcentaje para el oleoducto. Banco de efectos: `dube-vargas-2013-petroleo-paramilitares`. Con κ_ol fijado con su cociente, el petróleo deja un solo criterio: β_p sigue libre solo si el patrón 18 llega a tres criterios independientes por libre (con la misma regresión sobre los datos observados de 2006-2012); si no, pasa a rango de sensibilidad de 0 a 0,84. Rango previo por regla: hasta el doble del mayor valor piloto (0,418), calculado con los porcentajes del borrador de 2008 (+13 % y +27 %): por repetir con el +14 % de la versión publicada",
    "peldano": 4,
-   "rol": "libre · patrón de calibración 18 (condicionado: ver la cuenta)"
+   "rol": "rango de sensibilidad · patrón 18 como prueba de signo (recuento del 10-dic)"
   },
   {
    "simbolo": "ψ_V",
@@ -2200,7 +2200,7 @@
    "rol": "decisión de cómputo"
   }
  ],
- "cuenta_parametros": "**Cuenta:** 5 libres (β_c, β_p, ψ_V, ψ_D, φ_q), dentro del tope de 5, con dos condiciones. (1) Regla 1 de la sección 4.5 (a lo sumo un libre por cada tres criterios independientes): el patrón 18 cuenta como un patrón; sus cuatro coeficientes del café salen de una misma regresión con un mismo choque, y con κ_ol fijado con el cociente de los dos del petróleo queda un solo criterio del petróleo, así que no llega a seis criterios independientes para β_c y β_p. Antes de sellar `patrones.json` se le agregan criterios independientes con la misma regresión sobre los datos observados de otros episodios (bonanza petrolera de 2010-2012 y, para el café, 2006-2012), que la matriz ya lista como eventos de calibración. La ruptura del pacto cafetero de 1989 (1988-1993) queda antes de 1993 y sale por D6, así que el conteo se rehace al sellar: si no se llega a tres por libre, β_p pasa a rango de sensibilidad y solo se ajusta β_c, y si β_c tampoco llega, los dos pasan a rango de sensibilidad (los libres bajan a 3 o 4, dentro del tope). ψ_V tiene la serie anual de HRDAG de 1993-2012 (el total y dos picos en años no vecinos); ψ_D, el año del pico, su concentración en las zonas de expansión contrainsurgente y el nivel del pico; φ_q, el año y el nivel del pico de la coca y el mínimo de 2012, si llega la serie anual de Γ^er. (2) Identificación: si más de un tercio de los libres no se identifica, vuelven al neutro. Los coeficientes estimados de la cadena son unos 60 a 80 en la versión municipal (unos 18 son tasas de registro atadas a su previo) y unos 10 en la departamental; con β⁺ fijo en 1 y la favorabilidad neta parametrizada por diferencias (δ, tres por componente), el número efectivo se publica después de esos recortes.",
+ "cuenta_parametros": "**Cuenta:** 3 libres (ψ_V, ψ_D, φ_q) desde el recuento del 10-dic; eran 5, con β_c y β_p, dentro del tope de 5, con dos condiciones. (1) Regla 1 de la sección 4.5 (a lo sumo un libre por cada tres criterios independientes): el patrón 18 cuenta como un patrón; sus cuatro coeficientes del café salen de una misma regresión con un mismo choque, y con κ_ol fijado con el cociente de los dos del petróleo queda un solo criterio del petróleo, así que no llega a seis criterios independientes para β_c y β_p. Antes de sellar `patrones.json` se le agregan criterios independientes con la misma regresión sobre los datos observados de otros episodios (bonanza petrolera de 2010-2012 y, para el café, 2006-2012), que la matriz ya lista como eventos de calibración. La ruptura del pacto cafetero de 1989 (1988-1993) queda antes de 1993 y sale por D6, así que el conteo se rehace al sellar: si no se llega a tres por libre, β_p pasa a rango de sensibilidad y solo se ajusta β_c, y si β_c tampoco llega, los dos pasan a rango de sensibilidad (los libres bajan a 3 o 4, dentro del tope). ψ_V tiene la serie anual de HRDAG de 1993-2012 (el total y dos picos en años no vecinos); ψ_D, el año del pico, su concentración en las zonas de expansión contrainsurgente y el nivel del pico; φ_q, el año y el nivel del pico de la coca y el mínimo de 2012, si llega la serie anual de Γ^er. (2) Identificación: si más de un tercio de los libres no se identifica, vuelven al neutro. Los coeficientes estimados de la cadena son unos 60 a 80 en la versión municipal (unos 18 son tasas de registro atadas a su previo) y unos 10 en la departamental; con β⁺ fijo en 1 y la favorabilidad neta parametrizada por diferencias (δ, tres por componente), el número efectivo se publica después de esos recortes. **Recuento del 10-dic (al sellar):** con D6 ni el café ni el petróleo llegan a tres. Cada uno tiene a lo sumo dos criterios independientes: la regresión de 1994-2005 y la de 2006-2012 (para el petróleo, la bonanza de 2010-2012), porque dos criterios de la misma serie en años vecinos cuentan como uno y el pacto cafetero de 1989 salió por D6. Así que β_c y β_p pasan a rango de sensibilidad (β_c de 0 a 0,25; β_p de 0 a 0,84) y M4 queda con 3 libres (ψ_V, ψ_D, φ_q). El patrón 18 se queda como prueba de signo del rango, con la misma regresión sobre el panel simulado; las regresiones de 2006-2012 ya no cambian el conteo y se corren con el panel municipal observado (control de datos de M4).",
  "entradas": [
   {
    "variable": "Precios reales del café, el petróleo y el oro, y precio por exposición",
@@ -2521,7 +2521,7 @@
  ],
  "como_se_estima": [
   "**Se estima** la cadena oculta (M4.6 a M4.15) por EM con 1993-2012, solo con los observables de inferencia que cubren esa ventana: acciones bélicas y combates del CNMH, reportes de presencia de las bases y, si se consiguen, las anomalías electorales de la MOE de 2010-2012. Las alertas de la Defensoría empiezan en 2017: solo sirven para propagar y validar. Los de prueba (asesinatos selectivos y masacres, homicidios, desplazamiento, predial y formalización, coca) nunca entran a la estimación.",
-  "**Se calibran** los cinco libres, cada uno con su patrón y sus datos hasta 2012 (el corte de M4). Un criterio con fecha posterior al corte es de validación aunque su patrón sea de calibración. Las cifras que vienen de borradores (Dube y Naidu, Prem y otros) llevan la marca «borrador» hasta cotejar la versión de revista; las de Dube y Vargas ya son las de la versión publicada (9-dic, Tabla 2).",
+  "**Se calibran** los tres libres (eran cinco: β_c y β_p pasaron a rango de sensibilidad el 10-dic), cada uno con su patrón y sus datos hasta 2012 (el corte de M4). Un criterio con fecha posterior al corte es de validación aunque su patrón sea de calibración. Las cifras que vienen de borradores (Dube y Naidu, Prem y otros) llevan la marca «borrador» hasta cotejar la versión de revista; las de Dube y Vargas ya son las de la versión publicada (9-dic, Tabla 2).",
   "**Se reservan** los patrones 17, 22, 23, 24, 26 y 28, la bóveda de 2013-2024 y la prospectiva de 2027-2028. Los previos de las tasas de registro, de la atribución y de los pesos de las fuentes, y los nulos, se fijan en `patrones.json`, y su huella la guarda un tercero antes de estimar (regla 7). Los arranques y las exposiciones que hoy tocan la bóveda (α_ED, ι, r̄_doc, exENSO) se recalculan con datos hasta 2012 antes de sellar."
  ],
  "calibracion": [
@@ -2531,7 +2531,7 @@
    "periodo": "1993-2012, municipal y departamental (D6: no hay 1970-1992). En 1993-2009 hay solo dos clases de observable: se publica cómo separan la disputa del dominio"
   },
   {
-   "patron": "Patrón 18 (β_c, β_p)",
+   "patron": "Patrón 18 (prueba de signo de β_c y β_p, rangos de sensibilidad desde el 10-dic)",
    "serie": "Dube y Vargas (2013; Review of Economic Studies 80(4), versión publicada; `f13-dube-vargas-2013-commodities-conflicto`): Tabla 2 (café y petróleo con VI, panel de 1988-2005 con 17.604 observaciones) con la misma regresión de efectos fijos sobre el panel simulado, que con D6 es el de 1994-2005 (la cadena parte de 1993): café y petróleo se comparan con la Tabla 2 publicada, que es de 1988-2005 y no trae una muestra de 1994-2005 (la Tabla II del borrador de 2008 ya no se usa), con la misma regresión sobre el panel observado de 1994-2005 (por correr con el paquete de Osorio; la Tabla 2 queda como contexto). Criterios independientes que se agregan antes de sellar: la misma regresión sobre los datos observados de 2006-2012 (petróleo y café); el de 1988-1993 (ruptura del pacto cafetero de 1989) sale por D6",
    "periodo": "1993-2012"
   },
@@ -2680,7 +2680,7 @@
  "rechazo": [
   "En E1 (por departamento): si no le gana a la persistencia en el puntaje de Brier de las transiciones de la bóveda, M4 no se usa para Q8a y Q8a se queda en el atlas descriptivo (compuerta 1).",
   "En E3 (por municipio): si no les gana a los nulos fuera de muestra, si el AUC contra la fuente dejada fuera es menor de 0,75 o de 0,05 sobre el mejor nulo, si falla la verdad de campo en uno de los dos departamentos o si no recupera los 6 reservados (con 6, el umbral binomial pide los 6), el territorio se queda en la versión departamental y Q8a en calidad baja (compuerta 3).",
-  "Si después de calibrar el patrón 18 sale con el signo equivocado, el canal de precios no da cifra y queda como exploración. Si al sellar el patrón no tiene tres criterios independientes por libre, β_p pasa a rango de sensibilidad.",
+  "Si después de calibrar el patrón 18 sale con el signo equivocado, el canal de precios no da cifra y queda como exploración. Si al sellar el patrón no tiene tres criterios independientes por libre, β_p pasa a rango de sensibilidad (10-dic: no los tiene, y tampoco β_c: los dos son rangos de sensibilidad).",
   "Si una cuña explica más de la mitad de la variación de su salida o tiene tendencia, los contrafactuales de esa salida bajan un nivel de calidad.",
   "Si más de un tercio de los libres no se identifica (intervalo posterior de 90 % mayor que la mitad del rango previo), esos libres vuelven al neutro. φ_q vuelve al neutro si no llega la serie anual de Γ^er.",
   "Si los nombres de los estados cambian entre arranques o con el etiquetado más que lo que se fije en `patrones.json`, se publica la versión de 2 estados.",

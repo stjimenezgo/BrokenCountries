@@ -335,6 +335,39 @@ export function caso_resultado(impl = real) {
       for (const s of impl.SALIDAS_MORRIS) afirma(y[s] === m.zoom.gate[j][p][s], `la compuerta del punto ${j}.${p} (${s}) es la misma en las dos corridas`);
     }));
   }
+  if (r.morris_2014) {
+    // El default de 2014 con 1.000 semillas por punto: se recalcula todo desde los valores escritos.
+    const m = r.morris_2014, nombres = Object.keys(m.rangos), Y = m.valores;
+    afirma(JSON.stringify(m.rangos) === JSON.stringify(impl.RANGOS_MORRIS), 'Morris de 2014 corrió con los rangos del código');
+    afirma(m.ancla === '2014' && m.semillas_por_punto === 1000 && JSON.stringify(m.salidas) === JSON.stringify(impl.SALIDAS_2014), 'Morris de 2014: ancla, semillas y salidas');
+    afirma(m.semilla0 + m.semillas_por_punto <= m.ruido.semilla0, 'el bloque principal de semillas no llega al de ruido');
+    afirma(m.puntos === m.trayectorias * (nombres.length + 1) && Y.flat().length === m.puntos, 'r × (k + 1) puntos en 2014');
+    const { T } = impl.trayectoriasMorris(nombres.length, m.trayectorias);
+    const e = impl.efectosMorris(T, Y, nombres, m.salidas), inertes = impl.inertesMorris(e, m.salidas);
+    afirma(JSON.stringify(m.inertes) === JSON.stringify(inertes), 'inertes de 2014');
+    const pasos = impl.pasosDeRuido(T, nombres, 10, inertes);
+    afirma(m.ruido.pasos.length === 10, 'se repiten 10 pasos en 2014');
+    pasos.forEach((st, q) => {
+      const f = m.ruido.pasos[q];
+      afirma(f.trayectoria === st.j && f.paso === st.p && f.parametro === nombres[st.i], `paso de ruido ${q} de 2014`);
+      for (const k of m.salidas) {
+        const a = Y[st.j][st.p][k], b = Y[st.j][st.p + 1][k], ee = a == null || b == null ? null : (b - a) / st.d;
+        afirma((ee == null && f[k].original == null) || Math.abs(ee - f[k].original) < 1e-12, `efecto original del paso ${q} en ${k} (2014)`);
+      }
+    });
+    const eps = impl.ruidoDeEfectos(m.ruido.pasos, m.salidas);
+    for (const s of m.salidas) {
+      cerca(m.ruido.epsilon[s], eps[s], 1e-12, `ε̂ de ${s} (2014)`);
+      for (const n of nombres) {
+        const [x, y] = [e[n][s].mu_estrella, m.efectos[n][s].mu_estrella];
+        afirma((x == null && y == null) || Math.abs(x - y) < 1e-12, `μ* de ${n} en ${s} (2014)`);
+        afirma(m.veredicto[n][s] === impl.veredictoMorris(x, eps[s]), `veredicto de ${n} en ${s} (2014)`);
+      }
+    }
+    const p = Y.flat().map((y) => y.p_2014);
+    cerca(m.p_2014.media, p.reduce((s, x) => s + x, 0) / p.length, 1e-12, 'media del default de 2014');
+    afirma(m.p_2014.minimo === Math.min(...p) && m.p_2014.maximo === Math.max(...p), 'mínimo y máximo del default de 2014');
+  }
 }
 
 // ---------------------------------------------------------------- mutantes: cada uno rompe su prueba

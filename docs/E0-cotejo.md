@@ -49,8 +49,8 @@
 
 ## Lo que queda
 
-1. **Recuento de la regla 4.5 en M4 (D6).** El patrón 18 tiene hoy dos criterios verificados, uno por libre (18.a para β_c y 18.b para β_p). Hasta que se agreguen los criterios de 2006-2012 con el panel observado, ninguno llega a tres. Según la especificación de M4, los dos pasan entonces a rango de sensibilidad.
+1. ~~**Recuento de la regla 4.5 en M4 (D6).**~~ (aplicado el 10-dic: β_c y β_p son rangos de sensibilidad y M4 queda con 3 libres; con los criterios de 2006-2012 tampoco llegarían a tres) El patrón 18 tiene hoy dos criterios verificados, uno por libre (18.a para β_c y 18.b para β_p). Hasta que se agreguen los criterios de 2006-2012 con el panel observado, ninguno llega a tres. Según la especificación de M4, los dos pasan entonces a rango de sensibilidad.
 2. ~~**Tolerancia del patrón 17**~~ (decidido el 10-dic): no hay intervalo publicado; Edwin eligió (a), el mismo signo y significancia al 1 % con la misma regresión sobre datos simulados, que es lo que el cuadro sí publica. Se descartó (b), ±50 % del coeficiente. Cambió el sello.
 3. ~~**Tolerancia del patrón 34**~~ (decidido el 10-dic): queda en ×0,5-×2 de 5,0 %, la regla del 33.
 4. ~~**Catálogo**~~ (hecho el 9-dic): en `laeven-valencia-2018-banking-crises` se corrigieron el costo (5,0 bruto y neto), la pérdida de producto (47,0 % y no 19,4 %, que es de China 1998) y la mora pico (4,1 % y no 16,0 %, que es de Brasil 1994). En `prem-et-al-matanza-lideres-sociales`, el efecto de la versión publicada (0,14). En `h1-carf-documento-tecnico-recaudo-por-gestion-2022`, que la DIAN revisó la evasión del IVA de 2009 y 2010 (26,1 y 24,9).
-5. **16.a** (8 % en 1974-1978, contexto) y **27.c** (catálogo de alianzas de 83 hechos, calibración): siguen por verificar.
+5. ~~**16.a** (8 % en 1974-1978, contexto) y **27.c** (catálogo de alianzas de 83 hechos, calibración)~~ (verificados el 10-dic). 16.a: Sánchez y Chacón (2005), p. 4: 91 municipios, «un poco mas del 8%» (así en el original). 27.c: 80 hechos distintos de 1956-2026 en `datos/alianzas_documentadas.json` (de 105 registros; la cota era de unos 83). Cambió el sello.

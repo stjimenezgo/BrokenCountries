@@ -7,6 +7,8 @@
 //   node tools/juego_aparte.js --ruido [--hilos 6] → ruido de un efecto elemental: pasos de Morris con otras semillas (`morris.ruido`)
 //   node tools/juego_aparte.js --morris-calibracion [--hilos 6] → Morris contra los 14 criterios de calibración de M9 y conteo de
 //           la regla 4.5 (clave `morris_calibracion`; ≈ 30 min: el bloque forzado es barato, el zoom no)
+//   node tools/juego_aparte.js --morris-2014 [--hilos 6] [--semillas 1000] → los mismos 300 puntos solo en el ancla de 2014, con
+//           1.000 semillas por punto y su ruido (clave `morris_2014`; el default de 2014 es raro y 100 semillas no lo criban)
 // Qué hace, en el orden de M9:
 //   paso 1  fija por dato g_LF, el tope del spread y la media de la tasa (tabla de parámetros de M9, con su fuente);
 //   paso 2  calibra c_0 y c_r con el BLOQUE DE DEUDA FORZADO: el mercado de deuda de Steven (src/debt.js) alimentado trimestre a
@@ -513,9 +515,9 @@ export function aParametros(x, rangos = RANGOS_MORRIS) {
 
 // Un punto: z_anc despejado otra vez en cada ancla (el arranque sigue en el EMBIG) y N semillas, las mismas en todos los puntos.
 // La bisección va con 14 iteraciones y no 22: 16 / 2^14 ≈ 0,001 logit, de sobra para cribar, y el punto cuesta un tercio menos.
-export function evaluarPunto(par, { N = 100, mercado = 'historia', semilla0 = SEMILLA0 } = {}) {
+export function evaluarPunto(par, { N = 100, mercado = 'historia', semilla0 = SEMILLA0, anclas = ANCLAS_GATE } = {}) {
   const cache = new Map(), y = {};
-  for (const a of ANCLAS_GATE) {
+  for (const a of anclas) {
     const z = despejarZancCon(a, par, mercado, cache, { iteraciones: 14 });
     const m = medirAncla(a, par, z.z_anc, { N, mercado, cache, semilla0 });
     if (a === '2026') y.tau_media_2026 = m.tau_media;
@@ -574,14 +576,14 @@ export const veredictoMorris = (muEstrella, eps) => (muEstrella == null || eps =
   : muEstrella > 2 * eps ? 'claro' : muEstrella > eps ? 'dudoso' : 'no se distingue');
 
 // Reparte evaluarPunto entre hilos con reparto dinámico; devuelve las salidas en el orden de las tareas ({ par, semilla0 }).
-async function evaluarEnHilos(tareas, { hilos, N, mercado }) {
+async function evaluarEnHilos(tareas, { hilos, N, mercado, anclas = ANCLAS_GATE }) {
   const salidas = tareas.map(() => null), t0 = Date.now(), trabajadores = [];
   if (!tareas.length) return salidas;
   let siguiente = 0, hechas = 0;
   await new Promise((listo, falla) => {
     const archivo = fileURLToPath(import.meta.url);
     for (let h = 0; h < Math.min(hilos, tareas.length); h++) {
-      const w = new Worker(archivo, { workerData: { rol: 'morris', N, mercado } });
+      const w = new Worker(archivo, { workerData: { rol: 'morris', N, mercado, anclas } });
       trabajadores.push(w);
       const dar = () => {
         if (siguiente >= tareas.length) return;
@@ -765,9 +767,43 @@ async function morrisCalibracion() {
   console.log(`regla 4.5: ${c.libres.length} libres, ${c.n_criterios} criterios que mueven, tope ${c.tope}: ${c.cumple ? 'cumple' : 'NO cumple'}`);
 }
 
+// ---------------------------------------------------------------- Morris del default de 2014 con 1.000 semillas
+
+// El default de 2014 es raro (2 % en promedio) y con 100 semillas por punto solo c_0 salía claro: el ruido tapaba lo demás.
+// Este pase repite los 300 puntos de --morris (las mismas trayectorias) solo en el ancla de 2014, con N semillas desde SEMILLA0,
+// y mide el ruido con los pasos de --ruido en el bloque SEMILLA_RUIDO. TRAMPA: con N > 4.000 los dos bloques se cruzarían
+// (1.000 + N > 5.000) y el ruido saldría bajo; por eso se niega.
+export const SALIDAS_2014 = ['p_2014', 'pib_2014', 'du_2014'];
+async function morris2014() {
+  const hilos = argNum('--hilos', 6), N = argNum('--semillas', 1000), r = argNum('--trayectorias', 20), mercado = 'historia';
+  if (SEMILLA0 + N > SEMILLA_RUIDO) throw new Error(`con ${N} semillas el bloque principal llega al de ruido (${SEMILLA_RUIDO})`);
+  const nombres = Object.keys(RANGOS_MORRIS), { D, T } = trayectoriasMorris(nombres.length, r), t0 = Date.now(), anclas = ['2014'];
+  const tareas = T.flatMap((tr, j) => tr.puntos.map((x, p) => ({ j, p, par: aParametros(x) })));
+  const sal = await evaluarEnHilos(tareas, { hilos, N, mercado, anclas });
+  const Y = T.map((tr) => tr.puntos.map(() => null));
+  tareas.forEach(({ j, p }, k) => { Y[j][p] = sal[k]; });
+  const inertes = inertesMorris(efectosMorris(T, Y, nombres, SALIDAS_2014), SALIDAS_2014);
+  const pasos = pasosDeRuido(T, nombres, 10, inertes);
+  const yR = await evaluarEnHilos(pasos.flatMap((s) => [s.p, s.p + 1].map((p) => ({ par: aParametros(T[s.j].puntos[p]), semilla0: SEMILLA_RUIDO }))), { hilos, N, mercado, anclas });
+  const R = efectosYRuido(T, nombres, Y, yR, pasos, SALIDAS_2014);
+  const p = Y.flat().map((y) => y.p_2014);
+  const archivo = path.join(aqui, '..', 'datos', 'deriva_corregida.json');
+  const res = JSON.parse(readFileSync(archivo, 'utf8'));
+  res.morris_2014 = {
+    ancla: '2014', mercado, semillas_por_punto: N, semilla0: SEMILLA0, trayectorias: r, niveles: 4, delta: D, rangos: RANGOS_MORRIS,
+    puntos: tareas.length, salidas: SALIDAS_2014, inertes, ...R,
+    p_2014: { media: p.reduce((s, x) => s + x, 0) / p.length, minimo: Math.min(...p), maximo: Math.max(...p) },
+    valores: Y.map((fila) => fila.map((y) => Object.fromEntries(SALIDAS_2014.map((s) => [s, y[s]])))),
+    segundos: (Date.now() - t0) / 1000,
+  };
+  writeFileSync(archivo, JSON.stringify(res, null, 1) + '\n');
+  for (const s of SALIDAS_2014) console.log(`${s}: ε̂ = ${R.ruido.epsilon[s]?.toPrecision(3)} · claros: ${nombres.filter((n) => R.veredicto[n][s] === 'claro').join(', ')}`);
+  console.log('escrito morris_2014 en datos/deriva_corregida.json');
+}
+
 if (!isMainThread && workerData?.rol === 'morris') {
   parentPort.on('message', (t) => {
-    parentPort.postMessage({ k: t.k, y: evaluarPunto(t.par, { N: workerData.N, mercado: workerData.mercado, semilla0: t.semilla0 }) });
+    parentPort.postMessage({ k: t.k, y: evaluarPunto(t.par, { N: workerData.N, mercado: workerData.mercado, semilla0: t.semilla0, anclas: workerData.anclas }) });
   });
 }
 
@@ -777,5 +813,6 @@ if (isMainThread && process.argv[1] && path.resolve(process.argv[1]) === fileURL
   else if (process.argv.includes('--morris')) await morris();
   else if (process.argv.includes('--ruido')) await ruido();
   else if (process.argv.includes('--morris-calibracion')) await morrisCalibracion();
+  else if (process.argv.includes('--morris-2014')) await morris2014();
   else await principal();
 }
