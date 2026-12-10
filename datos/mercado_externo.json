@@ -1,0 +1,857 @@
+{
+ "descripcion": "Mercado externo por trimestre, 1998T1 a 2026T3: EMBIG de Colombia, Tesoro de EE. UU. a 5 años y VIX. Solo agregados trimestrales (promedio de los días o meses con dato, y el último día del EMBIG), no las series diarias: el EMBIG es de JPMorgan y el VIX de la CBOE (ver las licencias en el catálogo). Lo usa tools/juego_aparte.js para calibrar el riesgo del zoom (M9, corrección de la deriva).",
+ "creado": "2026-12-09",
+ "fuentes": {
+  "embig": {
+   "catalogo": "h7-bcrp-embig-colombia-diario-pd04715xd",
+   "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04715XD/json/1998-01-01/2026-12-31",
+   "descargado_utc": "2026-12-09T20:18:08Z",
+   "sha256_crudo": "55cfd400702aaa903bce15978b8d1f2cca1b11e7d738094cd2651d0fef70e38e",
+   "bytes": 318075,
+   "filas": 7566,
+   "filas_con_dato": 7480,
+   "campos": [
+    "embig_pb",
+    "embig_fin_pb",
+    "n_dias_embig"
+   ]
+  },
+  "tesoro5": {
+   "catalogo": "h7-fred-gs5-gs10-rendimiento-tesoro-mensual",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS5",
+   "descargado_utc": "2026-12-09T20:18:22Z",
+   "sha256_crudo": "a4d3b37897f89a42363ba539a2882ad3a8e09d07a12cf68abd628f54cad77a19",
+   "bytes": 14230,
+   "filas": 884,
+   "filas_con_dato": 884,
+   "campos": [
+    "gs5_pct"
+   ]
+  },
+  "vix": {
+   "catalogo": "h7-fred-vixcls-indice-volatilidad-cboe",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+   "descargado_utc": "2026-12-09T20:18:23Z",
+   "sha256_crudo": "4fef37135ee933d66d4978e4bdd9bef7d244fa57662db65d1d4e0358872aa4e3",
+   "bytes": 162258,
+   "filas": 9636,
+   "filas_con_dato": 9334,
+   "campos": [
+    "vix"
+   ]
+  }
+ },
+ "notas": [
+  "embig_pb: promedio de los días con dato del trimestre (pb). El BCRP repite el valor del día anterior en los feriados (11,6 % de los días): esos días cuentan.",
+  "embig_fin_pb: el último día con dato del trimestre. 2026T3 es parcial: la serie diaria termina el 3-sep-2026 (47 días).",
+  "gs5_pct: promedio de los tres meses de GS5 (%). vix: promedio de los días con dato (FRED deja vacíos los feriados).",
+  "Cotejo del 9-dic-2026 contra las cifras de docs/motores/M9-zoom-de-steven.md, calculadas el 5-dic con la serie diaria: EMBIG por régimen 161,5 / 391,5 pb (publicado 162 / 392), p99 de 1998-2014 928 pb y máximo 1.076 el 24-sep-2002, puntos de 2010, 2014 y 2026 (172, 196 y 198) y medias y AR(1) trimestrales del Tesoro a 5 años, todos iguales. El 528 pb de «1998-1999» es el tramo del 2-ene-1998 al 10-ago-1999 (con los dos años completos, 538). La pendiente de −16 pb por punto de Tesoro usa el Tesoro del BCRP (PD04718XD, desde dic-2000 y con un hueco en 2006) y errores de Newey-West; con GS5 y 67 cambios da −29 (e.e. 22). Recalculado con dos implementaciones (Python y Node) y, en tres trimestres y un día, a mano desde el archivo crudo."
+ ],
+ "trimestral": {
+  "1998T1": {
+   "embig_pb": 292.8,
+   "embig_fin_pb": 285,
+   "n_dias_embig": 63,
+   "gs5_pct": 5.5067,
+   "vix": 21.32
+  },
+  "1998T2": {
+   "embig_pb": 325.4,
+   "embig_fin_pb": 390,
+   "n_dias_embig": 65,
+   "gs5_pct": 5.5867,
+   "vix": 21.53
+  },
+  "1998T3": {
+   "embig_pb": 593.8,
+   "embig_fin_pb": 950,
+   "n_dias_embig": 66,
+   "gs5_pct": 5.1167,
+   "vix": 29.75
+  },
+  "1998T4": {
+   "embig_pb": 715.1,
+   "embig_fin_pb": 626,
+   "n_dias_embig": 66,
+   "gs5_pct": 4.39,
+   "vix": 29.54
+  },
+  "1999T1": {
+   "embig_pb": 605.6,
+   "embig_fin_pb": 506,
+   "n_dias_embig": 64,
+   "gs5_pct": 4.8833,
+   "vix": 27.25
+  },
+  "1999T2": {
+   "embig_pb": 559.7,
+   "embig_fin_pb": 667,
+   "n_dias_embig": 65,
+   "gs5_pct": 5.4433,
+   "vix": 24.4
+  },
+  "1999T3": {
+   "embig_pb": 675.6,
+   "embig_fin_pb": 621,
+   "n_dias_embig": 66,
+   "gs5_pct": 5.7733,
+   "vix": 23.32
+  },
+  "1999T4": {
+   "embig_pb": 523.6,
+   "embig_fin_pb": 416,
+   "n_dias_embig": 66,
+   "gs5_pct": 6.0633,
+   "vix": 22.66
+  },
+  "2000T1": {
+   "embig_pb": 478.4,
+   "embig_fin_pb": 549,
+   "n_dias_embig": 65,
+   "gs5_pct": 6.5867,
+   "vix": 23.15
+  },
+  "2000T2": {
+   "embig_pb": 725.3,
+   "embig_fin_pb": 751,
+   "n_dias_embig": 65,
+   "gs5_pct": 6.4167,
+   "vix": 24.92
+  },
+  "2000T3": {
+   "embig_pb": 701.7,
+   "embig_fin_pb": 722,
+   "n_dias_embig": 65,
+   "gs5_pct": 6.0567,
+   "vix": 19.17
+  },
+  "2000T4": {
+   "embig_pb": 772.2,
+   "embig_fin_pb": 755,
+   "n_dias_embig": 65,
+   "gs5_pct": 5.55,
+   "vix": 26.02
+  },
+  "2001T1": {
+   "embig_pb": 668,
+   "embig_fin_pb": 645,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.7967,
+   "vix": 25.73
+  },
+  "2001T2": {
+   "embig_pb": 599.7,
+   "embig_fin_pb": 528,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.8333,
+   "vix": 23.92
+  },
+  "2001T3": {
+   "embig_pb": 557.6,
+   "embig_fin_pb": 615,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.4833,
+   "vix": 25.38
+  },
+  "2001T4": {
+   "embig_pb": 555,
+   "embig_fin_pb": 508,
+   "n_dias_embig": 66,
+   "gs5_pct": 4.09,
+   "vix": 27.91
+  },
+  "2002T1": {
+   "embig_pb": 552.5,
+   "embig_fin_pb": 511,
+   "n_dias_embig": 64,
+   "gs5_pct": 4.46,
+   "vix": 21.36
+  },
+  "2002T2": {
+   "embig_pb": 553.2,
+   "embig_fin_pb": 592,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.4433,
+   "vix": 21.64
+  },
+  "2002T3": {
+   "embig_pb": 842.6,
+   "embig_fin_pb": 1066,
+   "n_dias_embig": 66,
+   "gs5_pct": 3.3467,
+   "vix": 35.07
+  },
+  "2002T4": {
+   "embig_pb": 783.3,
+   "embig_fin_pb": 633,
+   "n_dias_embig": 66,
+   "gs5_pct": 3.01,
+   "vix": 30.73
+  },
+  "2003T1": {
+   "embig_pb": 646.4,
+   "embig_fin_pb": 595,
+   "n_dias_embig": 64,
+   "gs5_pct": 2.91,
+   "vix": 30.02
+  },
+  "2003T2": {
+   "embig_pb": 485.9,
+   "embig_fin_pb": 447,
+   "n_dias_embig": 65,
+   "gs5_pct": 2.5733,
+   "vix": 21.53
+  },
+  "2003T3": {
+   "embig_pb": 447.8,
+   "embig_fin_pb": 479,
+   "n_dias_embig": 66,
+   "gs5_pct": 3.14,
+   "vix": 19.32
+  },
+  "2003T4": {
+   "embig_pb": 450,
+   "embig_fin_pb": 427,
+   "n_dias_embig": 66,
+   "gs5_pct": 3.25,
+   "vix": 17.43
+  },
+  "2004T1": {
+   "embig_pb": 407.5,
+   "embig_fin_pb": 379,
+   "n_dias_embig": 65,
+   "gs5_pct": 2.9933,
+   "vix": 16.66
+  },
+  "2004T2": {
+   "embig_pb": 463.8,
+   "embig_fin_pb": 483,
+   "n_dias_embig": 65,
+   "gs5_pct": 3.7233,
+   "vix": 16.21
+  },
+  "2004T3": {
+   "embig_pb": 425.8,
+   "embig_fin_pb": 407,
+   "n_dias_embig": 66,
+   "gs5_pct": 3.5067,
+   "vix": 15.44
+  },
+  "2004T4": {
+   "embig_pb": 367.9,
+   "embig_fin_pb": 332,
+   "n_dias_embig": 66,
+   "gs5_pct": 3.4933,
+   "vix": 13.65
+  },
+  "2005T1": {
+   "embig_pb": 363.8,
+   "embig_fin_pb": 393,
+   "n_dias_embig": 64,
+   "gs5_pct": 3.8833,
+   "vix": 12.79
+  },
+  "2005T2": {
+   "embig_pb": 374,
+   "embig_fin_pb": 331,
+   "n_dias_embig": 65,
+   "gs5_pct": 3.8733,
+   "vix": 13.41
+  },
+  "2005T3": {
+   "embig_pb": 296.3,
+   "embig_fin_pb": 240,
+   "n_dias_embig": 66,
+   "gs5_pct": 4.0367,
+   "vix": 12.25
+  },
+  "2005T4": {
+   "embig_pb": 256.8,
+   "embig_fin_pb": 244,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.39,
+   "vix": 12.78
+  },
+  "2006T1": {
+   "embig_pb": 185.4,
+   "embig_fin_pb": 174,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.5467,
+   "vix": 12.04
+  },
+  "2006T2": {
+   "embig_pb": 198.5,
+   "embig_fin_pb": 239,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.99,
+   "vix": 14.53
+  },
+  "2006T3": {
+   "embig_pb": 209.9,
+   "embig_fin_pb": 202,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.8433,
+   "vix": 13.61
+  },
+  "2006T4": {
+   "embig_pb": 183.9,
+   "embig_fin_pb": 161,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.6,
+   "vix": 11.03
+  },
+  "2007T1": {
+   "embig_pb": 166.4,
+   "embig_fin_pb": 157,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.6467,
+   "vix": 12.56
+  },
+  "2007T2": {
+   "embig_pb": 127,
+   "embig_fin_pb": 119,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.7633,
+   "vix": 13.73
+  },
+  "2007T3": {
+   "embig_pb": 167.4,
+   "embig_fin_pb": 166,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.5033,
+   "vix": 21.59
+  },
+  "2007T4": {
+   "embig_pb": 181.3,
+   "embig_fin_pb": 195,
+   "n_dias_embig": 66,
+   "gs5_pct": 3.7867,
+   "vix": 22.03
+  },
+  "2008T1": {
+   "embig_pb": 250.6,
+   "embig_fin_pb": 258,
+   "n_dias_embig": 65,
+   "gs5_pct": 2.7467,
+   "vix": 26.12
+  },
+  "2008T2": {
+   "embig_pb": 192,
+   "embig_fin_pb": 221,
+   "n_dias_embig": 65,
+   "gs5_pct": 3.16,
+   "vix": 20.67
+  },
+  "2008T3": {
+   "embig_pb": 236.6,
+   "embig_fin_pb": 318,
+   "n_dias_embig": 66,
+   "gs5_pct": 3.1067,
+   "vix": 25.07
+  },
+  "2008T4": {
+   "embig_pb": 539.6,
+   "embig_fin_pb": 498,
+   "n_dias_embig": 66,
+   "gs5_pct": 2.18,
+   "vix": 58.6
+  },
+  "2009T1": {
+   "embig_pb": 488.4,
+   "embig_fin_pb": 486,
+   "n_dias_embig": 64,
+   "gs5_pct": 1.7633,
+   "vix": 45
+  },
+  "2009T2": {
+   "embig_pb": 346.2,
+   "embig_fin_pb": 301,
+   "n_dias_embig": 65,
+   "gs5_pct": 2.2333,
+   "vix": 33.02
+  },
+  "2009T3": {
+   "embig_pb": 270.2,
+   "embig_fin_pb": 223,
+   "n_dias_embig": 66,
+   "gs5_pct": 2.4667,
+   "vix": 25.49
+  },
+  "2009T4": {
+   "embig_pb": 213.2,
+   "embig_fin_pb": 198,
+   "n_dias_embig": 66,
+   "gs5_pct": 2.3,
+   "vix": 23.07
+  },
+  "2010T1": {
+   "embig_pb": 210.2,
+   "embig_fin_pb": 173,
+   "n_dias_embig": 64,
+   "gs5_pct": 2.4233,
+   "vix": 20.15
+  },
+  "2010T2": {
+   "embig_pb": 208.6,
+   "embig_fin_pb": 229,
+   "n_dias_embig": 65,
+   "gs5_pct": 2.2533,
+   "vix": 26.39
+  },
+  "2010T3": {
+   "embig_pb": 180.2,
+   "embig_fin_pb": 169,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.5467,
+   "vix": 24.28
+  },
+  "2010T4": {
+   "embig_pb": 156.9,
+   "embig_fin_pb": 172,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.4867,
+   "vix": 19.32
+  },
+  "2011T1": {
+   "embig_pb": 150.8,
+   "embig_fin_pb": 153,
+   "n_dias_embig": 64,
+   "gs5_pct": 2.12,
+   "vix": 18.61
+  },
+  "2011T2": {
+   "embig_pb": 147.9,
+   "embig_fin_pb": 121,
+   "n_dias_embig": 65,
+   "gs5_pct": 1.8633,
+   "vix": 17.48
+  },
+  "2011T3": {
+   "embig_pb": 175.9,
+   "embig_fin_pb": 240,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.1533,
+   "vix": 30.58
+  },
+  "2011T4": {
+   "embig_pb": 196.9,
+   "embig_fin_pb": 191,
+   "n_dias_embig": 65,
+   "gs5_pct": 0.9533,
+   "vix": 29.94
+  },
+  "2012T1": {
+   "embig_pb": 173.9,
+   "embig_fin_pb": 141,
+   "n_dias_embig": 65,
+   "gs5_pct": 0.8967,
+   "vix": 18.2
+  },
+  "2012T2": {
+   "embig_pb": 165.1,
+   "embig_fin_pb": 158,
+   "n_dias_embig": 65,
+   "gs5_pct": 0.7867,
+   "vix": 20.04
+  },
+  "2012T3": {
+   "embig_pb": 135.6,
+   "embig_fin_pb": 132,
+   "n_dias_embig": 65,
+   "gs5_pct": 0.6667,
+   "vix": 16.19
+  },
+  "2012T4": {
+   "embig_pb": 116.5,
+   "embig_fin_pb": 112,
+   "n_dias_embig": 66,
+   "gs5_pct": 0.6933,
+   "vix": 16.75
+  },
+  "2013T1": {
+   "embig_pb": 128,
+   "embig_fin_pb": 147,
+   "n_dias_embig": 64,
+   "gs5_pct": 0.8267,
+   "vix": 13.53
+  },
+  "2013T2": {
+   "embig_pb": 148,
+   "embig_fin_pb": 193,
+   "n_dias_embig": 65,
+   "gs5_pct": 0.9167,
+   "vix": 14.84
+  },
+  "2013T3": {
+   "embig_pb": 177.8,
+   "embig_fin_pb": 187,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.5067,
+   "vix": 14.28
+  },
+  "2013T4": {
+   "embig_pb": 177,
+   "embig_fin_pb": 163,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.44,
+   "vix": 14.23
+  },
+  "2014T1": {
+   "embig_pb": 182.3,
+   "embig_fin_pb": 168,
+   "n_dias_embig": 64,
+   "gs5_pct": 1.6033,
+   "vix": 14.83
+  },
+  "2014T2": {
+   "embig_pb": 153.4,
+   "embig_fin_pb": 144,
+   "n_dias_embig": 65,
+   "gs5_pct": 1.6567,
+   "vix": 12.74
+  },
+  "2014T3": {
+   "embig_pb": 150.2,
+   "embig_fin_pb": 169,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.7,
+   "vix": 13.07
+  },
+  "2014T4": {
+   "embig_pb": 182.7,
+   "embig_fin_pb": 196,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.6033,
+   "vix": 16.07
+  },
+  "2015T1": {
+   "embig_pb": 220.1,
+   "embig_fin_pb": 222,
+   "n_dias_embig": 64,
+   "gs5_pct": 1.4533,
+   "vix": 16.56
+  },
+  "2015T2": {
+   "embig_pb": 216.6,
+   "embig_fin_pb": 233,
+   "n_dias_embig": 65,
+   "gs5_pct": 1.5233,
+   "vix": 13.74
+  },
+  "2015T3": {
+   "embig_pb": 269,
+   "embig_fin_pb": 318,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.5533,
+   "vix": 19.31
+  },
+  "2015T4": {
+   "embig_pb": 292.7,
+   "embig_fin_pb": 317,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.5867,
+   "vix": 17.03
+  },
+  "2016T1": {
+   "embig_pb": 355.2,
+   "embig_fin_pb": 295,
+   "n_dias_embig": 65,
+   "gs5_pct": 1.3733,
+   "vix": 20.49
+  },
+  "2016T2": {
+   "embig_pb": 286.3,
+   "embig_fin_pb": 257,
+   "n_dias_embig": 65,
+   "gs5_pct": 1.2433,
+   "vix": 15.68
+  },
+  "2016T3": {
+   "embig_pb": 238.2,
+   "embig_fin_pb": 221,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.1267,
+   "vix": 13.23
+  },
+  "2016T4": {
+   "embig_pb": 236.3,
+   "embig_fin_pb": 225,
+   "n_dias_embig": 65,
+   "gs5_pct": 1.61,
+   "vix": 14.1
+  },
+  "2017T1": {
+   "embig_pb": 201.8,
+   "embig_fin_pb": 192,
+   "n_dias_embig": 65,
+   "gs5_pct": 1.9433,
+   "vix": 11.69
+  },
+  "2017T2": {
+   "embig_pb": 195.8,
+   "embig_fin_pb": 200,
+   "n_dias_embig": 65,
+   "gs5_pct": 1.81,
+   "vix": 11.43
+  },
+  "2017T3": {
+   "embig_pb": 196.8,
+   "embig_fin_pb": 185,
+   "n_dias_embig": 65,
+   "gs5_pct": 1.8167,
+   "vix": 10.94
+  },
+  "2017T4": {
+   "embig_pb": 181.7,
+   "embig_fin_pb": 173,
+   "n_dias_embig": 65,
+   "gs5_pct": 2.07,
+   "vix": 10.31
+  },
+  "2018T1": {
+   "embig_pb": 170.3,
+   "embig_fin_pb": 180,
+   "n_dias_embig": 65,
+   "gs5_pct": 2.5367,
+   "vix": 17.35
+  },
+  "2018T2": {
+   "embig_pb": 187.7,
+   "embig_fin_pb": 197,
+   "n_dias_embig": 65,
+   "gs5_pct": 2.7667,
+   "vix": 15.34
+  },
+  "2018T3": {
+   "embig_pb": 180.2,
+   "embig_fin_pb": 168,
+   "n_dias_embig": 65,
+   "gs5_pct": 2.8133,
+   "vix": 12.86
+  },
+  "2018T4": {
+   "embig_pb": 197.1,
+   "embig_fin_pb": 228,
+   "n_dias_embig": 66,
+   "gs5_pct": 2.8767,
+   "vix": 21.05
+  },
+  "2019T1": {
+   "embig_pb": 193.8,
+   "embig_fin_pb": 184,
+   "n_dias_embig": 64,
+   "gs5_pct": 2.4667,
+   "vix": 16.47
+  },
+  "2019T2": {
+   "embig_pb": 185.7,
+   "embig_fin_pb": 181,
+   "n_dias_embig": 65,
+   "gs5_pct": 2.1167,
+   "vix": 15.18
+  },
+  "2019T3": {
+   "embig_pb": 178.5,
+   "embig_fin_pb": 183,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.63,
+   "vix": 15.96
+  },
+  "2019T4": {
+   "embig_pb": 177.1,
+   "embig_fin_pb": 161,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.6167,
+   "vix": 13.99
+  },
+  "2020T1": {
+   "embig_pb": 230.2,
+   "embig_fin_pb": 376,
+   "n_dias_embig": 65,
+   "gs5_pct": 1.1567,
+   "vix": 31.22
+  },
+  "2020T2": {
+   "embig_pb": 337.2,
+   "embig_fin_pb": 293,
+   "n_dias_embig": 65,
+   "gs5_pct": 0.3567,
+   "vix": 34.49
+  },
+  "2020T3": {
+   "embig_pb": 256.2,
+   "embig_fin_pb": 269,
+   "n_dias_embig": 66,
+   "gs5_pct": 0.2733,
+   "vix": 25.81
+  },
+  "2020T4": {
+   "embig_pb": 222.6,
+   "embig_fin_pb": 206,
+   "n_dias_embig": 66,
+   "gs5_pct": 0.3733,
+   "vix": 25.62
+  },
+  "2021T1": {
+   "embig_pb": 218.1,
+   "embig_fin_pb": 216,
+   "n_dias_embig": 64,
+   "gs5_pct": 0.6033,
+   "vix": 23.2
+  },
+  "2021T2": {
+   "embig_pb": 233.5,
+   "embig_fin_pb": 247,
+   "n_dias_embig": 65,
+   "gs5_pct": 0.84,
+   "vix": 18
+  },
+  "2021T3": {
+   "embig_pb": 275.5,
+   "embig_fin_pb": 301,
+   "n_dias_embig": 66,
+   "gs5_pct": 0.7967,
+   "vix": 18.29
+  },
+  "2021T4": {
+   "embig_pb": 319.3,
+   "embig_fin_pb": 353,
+   "n_dias_embig": 66,
+   "gs5_pct": 1.18,
+   "vix": 19.28
+  },
+  "2022T1": {
+   "embig_pb": 363.6,
+   "embig_fin_pb": 338,
+   "n_dias_embig": 64,
+   "gs5_pct": 1.82,
+   "vix": 25.37
+  },
+  "2022T2": {
+   "embig_pb": 372.5,
+   "embig_fin_pb": 446,
+   "n_dias_embig": 65,
+   "gs5_pct": 2.9467,
+   "vix": 27.4
+  },
+  "2022T3": {
+   "embig_pb": 420.1,
+   "embig_fin_pb": 460,
+   "n_dias_embig": 66,
+   "gs5_pct": 3.23,
+   "vix": 24.79
+  },
+  "2022T4": {
+   "embig_pb": 422.4,
+   "embig_fin_pb": 369,
+   "n_dias_embig": 65,
+   "gs5_pct": 4,
+   "vix": 25
+  },
+  "2023T1": {
+   "embig_pb": 389.2,
+   "embig_fin_pb": 382,
+   "n_dias_embig": 65,
+   "gs5_pct": 3.8,
+   "vix": 20.68
+  },
+  "2023T2": {
+   "embig_pb": 393.9,
+   "embig_fin_pb": 366,
+   "n_dias_embig": 65,
+   "gs5_pct": 3.6933,
+   "vix": 16.44
+  },
+  "2023T3": {
+   "embig_pb": 331,
+   "embig_fin_pb": 339,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.3133,
+   "vix": 15.01
+  },
+  "2023T4": {
+   "embig_pb": 316.3,
+   "embig_fin_pb": 272,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.42,
+   "vix": 15.29
+  },
+  "2024T1": {
+   "embig_pb": 302.5,
+   "embig_fin_pb": 292,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.1233,
+   "vix": 13.71
+  },
+  "2024T2": {
+   "embig_pb": 300.2,
+   "embig_fin_pb": 305,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.46,
+   "vix": 13.98
+  },
+  "2024T3": {
+   "embig_pb": 317.9,
+   "embig_fin_pb": 317,
+   "n_dias_embig": 66,
+   "gs5_pct": 3.79,
+   "vix": 17.07
+  },
+  "2024T4": {
+   "embig_pb": 319.5,
+   "embig_fin_pb": 330,
+   "n_dias_embig": 66,
+   "gs5_pct": 4.13,
+   "vix": 17.36
+  },
+  "2025T1": {
+   "embig_pb": 327.8,
+   "embig_fin_pb": 356,
+   "n_dias_embig": 64,
+   "gs5_pct": 4.25,
+   "vix": 18.52
+  },
+  "2025T2": {
+   "embig_pb": 363.2,
+   "embig_fin_pb": 349,
+   "n_dias_embig": 65,
+   "gs5_pct": 3.9633,
+   "vix": 23.56
+  },
+  "2025T3": {
+   "embig_pb": 291.3,
+   "embig_fin_pb": 263,
+   "n_dias_embig": 66,
+   "gs5_pct": 3.8,
+   "vix": 15.98
+  },
+  "2025T4": {
+   "embig_pb": 264,
+   "embig_fin_pb": 275,
+   "n_dias_embig": 66,
+   "gs5_pct": 3.6733,
+   "vix": 17.75
+  },
+  "2026T1": {
+   "embig_pb": 270.5,
+   "embig_fin_pb": 282,
+   "n_dias_embig": 64,
+   "gs5_pct": 3.77,
+   "vix": 20.43
+  },
+  "2026T2": {
+   "embig_pb": 225.8,
+   "embig_fin_pb": 190,
+   "n_dias_embig": 65,
+   "gs5_pct": 4.1,
+   "vix": 18.31
+  },
+  "2026T3": {
+   "embig_pb": 188.7,
+   "embig_fin_pb": 198,
+   "n_dias_embig": 47,
+   "gs5_pct": 4.5033,
+   "vix": 16.06
+  }
+ }
+}

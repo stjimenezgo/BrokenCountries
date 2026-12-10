@@ -1,0 +1,2493 @@
+[
+ {
+  "id": "cede-resultados-electorales-1958-2023",
+  "nombre": "Resultados electorales de Colombia (repositorio CEDE: v2.0 en DataHub Uniandes; documento CEDE 2026-16, v1.1.1)",
+  "tipo": "panel",
+  "productor": "Universidad de los Andes, CEDE (S. Torres, A. Barinas-Forero, W. Forero-Mesa, J. E. Sánchez, M. Tibavisco)",
+  "url": "https://doi.org/10.71590/R2KLKI",
+  "url_datos": "https://datahub.uniandes.edu.co/dataset.xhtml?persistentId=doi:10.71590/R2KLKI",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "dta y tab/csv: 258 archivos (un archivo por elección y corporación, carpetas por corporación y *_csv), más Partidos_Electorales.dta y Diccionario_electorales.pdf",
+  "cobertura": {
+   "desde": 1958,
+   "hasta": 2023,
+   "huecos": "Recupera el 95 % de las contiendas ordinarias de 1958-2023 (Tabla 1 del documento CEDE 2026-16); no incluye elecciones atípicas. Según los archivos: Presidencia, Senado, Cámara y asambleas desde 1958; concejos desde 1972; alcaldías desde 1988; gobernaciones desde 1991; 2023 solo trae las locales (alcaldías, gobernaciones, asambleas y concejos). Hay años sin archivo por corporación: ver la Tabla 1 del documento. El portal publica la versión 2.0 (abr-2026); el documento describe la 1.1.1 (feb-2026)."
+  },
+  "unidad": "municipio-opción de voto-elección (una fila por opción de voto en cada municipio; código DANE de 5 dígitos)",
+  "variables": [
+   "id_electoral",
+   "ano",
+   "tipo_eleccion",
+   "fecha_eleccion",
+   "coddpto y codmpio (DANE) y sus versiones *_anti",
+   "departamento y municipio",
+   "circunscripcion",
+   "codigo_partido (se une con Partidos_Electorales.dta)",
+   "tipo_lista",
+   "codigo_lista",
+   "en_lista",
+   "primer_apellido, segundo_apellido y nombres",
+   "votos",
+   "elegido",
+   "(el número de columnas cambia según el año: 18 a 23 en los .tab de alcaldías)"
+  ],
+  "modulos": [
+   "politica",
+   "territorio",
+   "alianzas"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Abierta, sin registro y con licencia CC0 en el DataHub de la Universidad de los Andes (Dataverse): 258 archivos, ninguno restringido. Es la única fuente encontrada que junta 1958-2023 en una sola estructura para todas las corporaciones y con código DANE (codmpio) para cruzar con territorio. Cubre el hueco municipal de 1970-1990: Presidencia, Senado, Cámara y asambleas desde 1958, concejos desde 1972, alcaldías de 1988 y 1990. Cuidados: (1) el sitio protege los archivos con un desafío de prueba de trabajo: curl y WebFetch reciben 403; un navegador real lo pasa en pocos segundos y, desde esa sesión, /api/access/datafile/<id> entrega los archivos; (2) los CSV traen comas dentro de comillas (por ejemplo «BOGOTA, D.C.»): usar un lector CSV de verdad, no dividir por comas; (3) en el Senado de 1970 el campo codigo_partido solo trae Partido Liberal y Partido Conservador (la ANAPO figura bajo listas conservadoras) y contar filas con elegido = 1 da 134 candidatos-lista, no los 118 curules de Georgetown: leer el diccionario antes de contar curules; (4) hay nombres de candidatos: trabajar con agregados. Comprobación cruzada: la suma municipal de la presidencial de 1970 (982 municipios) da Pastrana 1.625.025, Rojas 1.561.468, Betancur 471.350 y Sourdis 336.286, idéntica a los totales nacionales de Georgetown (Dávila y Bejarano). Antecedente: Pachón y Sánchez (2014), que llegaba a 2011; el documento 2026-16 lo cuenta como el primer repositorio. La versión 1.0 (ene-2022) se compartía bajo petición.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: IDEAS HTTP 200 con resumen; el PDF del documento CEDE 2026-16 (72 pp.) da 403 a curl por desafío de prueba de trabajo, pero con navegador real (Playwright) se descargó y se leyó (128 bases, 95 % de las contiendas, unidad opción de voto por municipio, código DANE, v1.0 ene-2022); el repositorio en datahub.uniandes.edu.co (doi:10.71590/R2KLKI, v2.0, CC0 1.0, 258 archivos sin restricción) se abrió con navegador y se descargaron 1970_presidencia.csv (6.944 filas, 21 variables) y 1970_senado.csv (24.127 filas); totales de la presidencial de 1970 iguales a los de Georgetown. La página personal del autor sigue en 404.",
+   "fecha": "2026-12"
+  },
+  "cita": "Torres, S., Barinas-Forero, A., Forero-Mesa, W., Sánchez, J. E. y Tibavisco, M. (2026). Resultados electorales de Colombia. Documentos CEDE 2026-16, Universidad de los Andes. Versión 1.1.1 (18-feb-2026). RePEc:col:000089:022385. Datos: Centro de Estudios sobre Desarrollo Económico (2026). Resultados Electorales de Colombia, versión 2.0. DataHub Uniandes, doi:10.71590/R2KLKI."
+ },
+ {
+  "id": "cede-pachon-sanchez-2014-resultados-1958-2011",
+  "nombre": "Base de datos sobre resultados electorales CEDE, 1958-2011",
+  "tipo": "panel",
+  "productor": "Universidad de los Andes, CEDE (M. Pachón y F. Sánchez)",
+  "url": "https://ideas.repec.org/p/col/000089/012058.html",
+  "url_datos": "https://repositorio.uniandes.edu.co/bitstream/handle/1992/8503/dcede2014-29.pdf",
+  "acceso": "solicitud",
+  "licencia": null,
+  "formato": "pdf (documentación); los datos no se localizaron",
+  "cobertura": {
+   "desde": 1958,
+   "hasta": 2011,
+   "huecos": "No verificado."
+  },
+  "unidad": "municipio-eleccion (por confirmar)",
+  "variables": [
+   "elecciones de alcaldes, gobernadores, concejales, asambleístas, Cámara, Senado y Presidencia (según el resumen)"
+  ],
+  "modulos": [
+   "politica",
+   "territorio"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Es la base de la que salen los datos electorales municipales del paquete de replicación de Fergusson, Querubín, Ruiz y Vargas (2021), según el Readme.txt de ese paquete (resultados municipales de la Registraduría compilados por Pachón y Sánchez, 2014). Sirve de puente: el paquete trae las elecciones de alcalde de 1997, 2000, 2003, 2007 y 2011 listas para usar. El documento CEDE 2026-16 (sección 1) lo confirma como el primer repositorio sistemático (iniciado en 2009, publicado en 2014). Sus datos 1958-2011 quedan cubiertos por «Resultados electorales de Colombia» v2.0, que sí está abierta (doi:10.71590/R2KLKI): usar esa y dejar esta entrada solo como documentación del antecedente.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "verif-F07: IDEAS HTTP 200 con resumen y enlace al PDF; el PDF da 403 a curl (desafío de prueba de trabajo) y carga en navegador real, pero no se leyó; los datos de 2014 no se localizaron aparte: los reemplaza el repositorio v2.0 abierto.",
+   "fecha": "2026-12"
+  },
+  "cita": "Pachón, M. y Sánchez, F. (2014). Base de datos sobre resultados electorales CEDE, 1958-2011. Documentos CEDE 12058 (archivo dcede2014-29), Universidad de los Andes. RePEc:col:000089:012058."
+ },
+ {
+  "id": "cede-partidos-politicos-1958-2022",
+  "nombre": "Una caracterización histórica de los partidos políticos de Colombia: 1958-2022",
+  "tipo": "panel",
+  "productor": "Universidad de los Andes, CEDE (N. Cabra-Ruiz, S. Torres, L. Wills-Otero, V. Castilla-Gutiérrez)",
+  "url": "https://datoscede.uniandes.edu.co/catalogo-de-datos/",
+  "url_datos": "https://doi.org/10.57924/XNHDBQ",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "tab, txt y xlsx (clasificacion_partidos_v1) más diccionario en PDF y más de 100 PDF con fuentes primarias de cada agrupación (DataHub Uniandes, doi:10.57924/XNHDBQ, versión 1.1 del 22-nov-2023)",
+  "cobertura": {
+   "desde": 1958,
+   "hasta": 2022,
+   "huecos": "Solo las agrupaciones con registro electoral en esos años."
+  },
+  "unidad": "partido-movimiento-coalicion",
+  "variables": [
+   "codigo_partido (se une con las bases electorales)",
+   "nombre",
+   "coalicion y partidos_coalicion",
+   "tradicional",
+   "temporalidad (años de existencia, p. ej. «1848-2022»)",
+   "gradonac (grado de nacionalización)",
+   "ideologia, paso_ideologia, justificacion_ideologia",
+   "grupo_representativo_1 y 2 con paso y justificación",
+   "part_alcaldia, part_asamblea, part_camara, part_concejo, part_gobernacion, part_presidencia (1.ª y 2.ª vuelta) y part_senado (participación por corporación)",
+   "fuente_ideologia y fuente_gr"
+  ],
+  "modulos": [
+   "politica",
+   "religion",
+   "alianzas"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Clasifica todos los partidos, movimientos y coaliciones que compitieron en concejos, alcaldías, asambleas, gobernaciones, Cámara, Senado y Presidencia con registro entre 1958 y 2022. Es la pieza que permite tratar «partido» como actor con ideología, base identitaria (incluye grupos religiosos y étnicos) y nacionalización en vez de un nombre. El catálogo de datos de CEDE dice que los usuarios externos deben pedirla por correo, pero la versión 1.1 está publicada abierta en el DataHub (CC0, sin archivos restringidos). Los códigos numéricos de ideología y de grupo representativo hay que leerlos en «Diccionario Partidos Políticos en Colombia.pdf» antes de usarlos. La carpeta SharePoint que citaba la ficha anterior exige usuario institucional (redirige al inicio de sesión de Microsoft).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: catálogo CEDE HTTP 200 (descripción leída); IDEAS 020943 HTTP 200 con resumen; documento CEDE 2023-36 (9,3 MB) descargado con navegador real y verificadas las cinco dimensiones; DataHub doi:10.57924/XNHDBQ (v1.1, CC0 1.0, archivos sin restricción) abierto con navegador y leídos el encabezado y las dos primeras filas de clasificacion_partidos_v1.txt.",
+   "fecha": "2026-12"
+  },
+  "cita": "Cabra Ruiz, N., Torres, S., Wills Otero, L. y Castilla Gutiérrez, V. (2023). Una caracterización histórica de los partidos políticos de Colombia: 1958-2022. Documentos CEDE 2023-36 (RePEc:col:000089:020943), Universidad de los Andes. Datos: doi:10.57924/XNHDBQ (DataHub Uniandes)."
+ },
+ {
+  "id": "cede-colombian-politicians-archive-1958-2022",
+  "nombre": "The Colombian Politicians Archive: 1958-2022",
+  "tipo": "panel",
+  "productor": "Universidad de los Andes, CEDE (J. F. Agudelo, N. Cabra-Ruiz, S. Torres)",
+  "url": "https://ideas.repec.org/p/col/000089/023796.html",
+  "url_datos": "https://doi.org/10.71590/TY2LEG",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0 (versión pública); la versión restringida con cédula y SISBEN se pide a Datos CEDE",
+  "formato": "tab (csv, 278 MB), dta en español (21 MB) y dta en inglés, con diccionarios en PDF (DataHub Uniandes, doi:10.71590/TY2LEG, v1.0 publicada el 1-dic-2026)",
+  "cobertura": {
+   "desde": 1958,
+   "hasta": 2022,
+   "huecos": "Candidatos a cargos de elección popular; no incluye designados ni elecciones atípicas. No hay información de candidatos a concejos antes de 1990; en 1990 solo los concejales electos de las capitales; entre 1992 y 1997 las listas son parciales y dominadas por electos. En listas cerradas los votos están a nivel de lista: unos 59.000 registros con elegido = 1 tienen votos cero o faltantes (documento CEDE 2026-54)."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "id_candidato",
+   "nombres y apellidos (Procuraduría, Registraduría y CEDE)",
+   "genero_registraduria y genero_modelo",
+   "anio_nacimiento y lugar de nacimiento",
+   "ano, tipo_eleccion, circunscripcion, fecha_eleccion",
+   "departamento, municipio, codmpio, coddpto (DANE)",
+   "id_electoral (enlaza con los resultados) y codigo_partido",
+   "codigo_lista, tipo_lista, en_lista",
+   "edad, votos, elegido",
+   "indicador_sancion, sancion, indicador_inhabilidad, inhabilidad (44 variables en la versión pública según el documento)"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Sigue a cada candidato a lo largo de 64 años (661.725 candidaturas de 452.404 personas, según el resumen): permite medir carreras políticas, rotación, dinastías y paso entre cargos. La versión pública está abierta en el DataHub (CC0); la restringida añade número de cédula y variables del SISBEN y se concede a solicitud. Hay datos personales (nombres y sanciones de la Procuraduría): usarla de forma agregada, sin nombrar personas.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: IDEAS HTTP 200 con resumen (cifras leídas); documento CEDE 2026-54 descargado con navegador real y leído (44 variables, versiones pública y restringida, huecos de cobertura); DataHub doi:10.71590/TY2LEG (v1.0, CC0 1.0, 5 archivos sin restricción) abierto con navegador y leídos el encabezado y dos filas del .tab por petición de rango.",
+   "fecha": "2026-12"
+  },
+  "cita": "Agudelo, J. F., Cabra-Ruiz, N. y Torres, S. (2026). The Colombian Politicians Archive: 1958-2022. Documentos CEDE 2026-54, Universidad de los Andes. RePEc:col:000089:023796. Datos: doi:10.71590/TY2LEG (DataHub Uniandes)."
+ },
+ {
+  "id": "georgetown-pdba-colombia-resultados",
+  "nombre": "Political Database of the Americas: resultados electorales de Colombia",
+  "tipo": "serie",
+  "productor": "Georgetown University, Center for Latin American Studies (con la OEA); fuente de los cuadros: Dávila y Bejarano (1998)",
+  "url": "https://pdba.georgetown.edu/Elecdata/Col/colombia.html",
+  "url_datos": "https://pdba.georgetown.edu/Elecdata/Col/legis70_98.html",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 1826,
+   "hasta": 2010,
+   "huecos": "Presidenciales 1826-2010; Cámara 1931-1990 (porcentaje por partido); Senado y Cámara 1970-1998 (curules por partido); alcaldías 1988-1997 por región. Última actualización de la portada: 26-nov-2007. legis70_98.html dice «Actualizada: 23-ago-2001»; muni88_97.html, 24-ago-2001."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "votos presidenciales por candidato y partido",
+   "curules por partido en Senado y Cámara 1970-1998",
+   "porcentaje de alcaldías por partido y región 1988-1997",
+   "resultados regionales de 1994"
+  ],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "curules del Partido Liberal en el Senado",
+    "valor": "45 (1970), 66 (1974), 62 (1978), 63 (1982), 58 (1986), 66 (1990), 57 (1991), 57 (1994), 48 (1998)",
+    "unidad": "curules",
+    "contexto": "total del Senado: 118, 112, 112, 114, 114, 114, 102, 102, 102",
+    "donde": "legis70_98.html, cuadro SENADO"
+   },
+   {
+    "nombre": "curules del Partido Conservador en el Senado",
+    "valor": "33 (1970), 37 (1974), 49 (1978), 49 (1982), 43 (1986), 39 (1990), 25 (1991), 31 (1994), 25 (1998)",
+    "unidad": "curules",
+    "contexto": "ANAPO: 38 curules en 1970 y 7 en 1974",
+    "donde": "legis70_98.html, cuadro SENADO"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Cubre el hueco 1970-1990 solo a escala nacional y regional, no municipal. Las tablas son HTML estático, sin descarga estructurada: hay que transcribirlas. Los cuadros tomados de Dávila y Bejarano (1998) agrupan terceros partidos de forma distinta cada año, así que la fragmentación hay que recalcularla con cuidado.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a portada, pres1826_1990, legis70_98, leg31_90 y muni88_97; descargado y leído legis70_98.html: las 9 cifras de curules liberales, las 9 conservadoras, ANAPO 38 y 7 y los totales del Senado (118, 112, 112, 114, 114, 114, 102, 102, 102) coinciden con el catálogo; los totales presidenciales de 1970 (pres1826_1990.html: 1.625.025 y 1.561.468) coinciden con la suma municipal del CEDE.",
+   "fecha": "2026-12"
+  },
+  "cita": "Georgetown University y OEA. Political Database of the Americas: Colombia, Resultados Electorales. https://pdba.georgetown.edu/Elecdata/Col/colombia.html. Cuadros 1970-1998 de Dávila, A. y Bejarano, A. M. (1998). Elecciones y democracia en Colombia 1997-1998. Bogotá: Universidad de los Andes."
+ },
+ {
+  "id": "datosgov-registraduria-senado-2018-por-mesa",
+  "nombre": "Resultados electorales 2018, Senado de la República (por mesa)",
+  "tipo": "microdatos",
+  "productor": "Registraduría Nacional del Estado Civil, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/75f2-fe2s",
+  "url_datos": "https://www.datos.gov.co/resource/75f2-fe2s.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2018,
+   "hasta": 2018,
+   "huecos": "Solo una elección."
+  },
+  "unidad": "mesa de votación",
+  "variables": [
+   "ncircunscripcion",
+   "ndepto",
+   "nmpio",
+   "zz",
+   "pp",
+   "npuesto",
+   "mesa",
+   "partido",
+   "candidato",
+   "votos"
+  ],
+  "modulos": [
+   "politica",
+   "territorio"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "5.191.659 filas. Es lo único de la Registraduría que se encontró abierto y estructurado en datos.gov.co; la serie histórica no está ahí. Sirve para armar la geografía del voto por partido a escala de mesa y puesto, y para medir concentración local (útil contra los resultados de Acemoglu, Robinson y Santos).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 5.191.659; 10 columnas (ncircunscripcion, ndepto, nmpio, zz, pp, npuesto, mesa, partido, candidato, votos); licencia CC BY-SA 4.0; datos actualizados el 15-mar-2021. Las filas de votos nulos y en blanco no traen partido.",
+   "fecha": "2026-12"
+  },
+  "cita": "Registraduría Nacional del Estado Civil. Resultados electorales 2018 Senado de la República. datos.gov.co, conjunto 75f2-fe2s."
+ },
+ {
+  "id": "datosgov-registraduria-camara-2018-por-mesa",
+  "nombre": "Resultados electorales 2018, Cámara de Representantes (por mesa)",
+  "tipo": "microdatos",
+  "productor": "Registraduría Nacional del Estado Civil, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/vkjr-c6fe",
+  "url_datos": "https://www.datos.gov.co/resource/vkjr-c6fe.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2018,
+   "hasta": 2018,
+   "huecos": "Solo una elección."
+  },
+  "unidad": "mesa de votación",
+  "variables": [
+   "ncircunscripcion",
+   "ndepto",
+   "nmpio",
+   "zz",
+   "pp",
+   "npuesto",
+   "mesa",
+   "partido",
+   "candidato",
+   "votos"
+  ],
+  "modulos": [
+   "politica",
+   "territorio"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "4.135.369 filas. Misma estructura que la del Senado.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 4.135.369; mismas 10 columnas; licencia CC BY-SA 4.0; datos actualizados el 9-feb-2021.",
+   "fecha": "2026-12"
+  },
+  "cita": "Registraduría Nacional del Estado Civil. Resultados electorales 2018 Cámara de Representantes. datos.gov.co, conjunto vkjr-c6fe."
+ },
+ {
+  "id": "registraduria-historico-resultados",
+  "nombre": "Registraduría Nacional: resultados históricos y estadísticas electorales",
+  "tipo": "portal",
+  "productor": "Registraduría Nacional del Estado Civil",
+  "url": "https://www.registraduria.gov.co/",
+  "url_datos": "https://observatorio.registraduria.gov.co/historico-resultados.html",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "visor web (no se encontró descarga masiva)",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "No verificado."
+  },
+  "unidad": "por confirmar",
+  "variables": [],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Fuente primaria de todos los resultados. El sitio rechaza clientes automáticos (HTTP 403 a curl y a WebFetch por un desafío de conexión), pero abre en un navegador real: la página «Histórico de resultados electorales» (/-Historico-de-resultados-electorales-.html) lista Elecciones de Autoridades Territoriales, Presidente y Vicepresidente, Congreso, atípicas, consejos de juventud, «Datos abiertos» y un botón «Consultar datos» que lleva al visor del Observatorio Electoral (observatorio.registraduria.gov.co/historico-resultados.html, con el ancla elecciones_2015_1997). No se halló descarga masiva ni se pudo comprobar desde qué año llegan las series del visor, así que para el histórico largo es mejor el repositorio del CEDE (CC0) y, para 2018, los conjuntos de datos.gov.co. Una prueba de abrir /-Historico-de-Resultados-.html (ruta que usaba la ficha anterior) agotó el tiempo: la ruta vigente es la de «resultados-electorales».",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "verif-F07: curl da 403 (desafío de conexión) en el portal; con navegador real abre el portal, la página «Histórico de resultados electorales» y el visor del Observatorio Electoral (HTTP 200 visual); no se encontró un archivo descargable ni se leyó una serie.",
+   "fecha": "2026-12"
+  },
+  "cita": "Registraduría Nacional del Estado Civil. https://www.registraduria.gov.co/"
+ },
+ {
+  "id": "datosgov-registraduria-programas-gobierno-electos",
+  "nombre": "Programas de gobierno de gobernadores y alcaldes elegidos",
+  "tipo": "documento",
+  "productor": "Registraduría Nacional del Estado Civil, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/h236-q58p",
+  "url_datos": "https://www.datos.gov.co/resource/h236-q58p.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2019,
+   "hasta": 2019,
+   "huecos": "1.132 filas, todas con a_o = 2019 (elección territorial de 2019, periodo 2020-2023): 1.100 alcaldías y 32 gobernaciones. Un solo periodo."
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "a_o",
+   "corporacion",
+   "departamento",
+   "municipio",
+   "agrupacion_politica",
+   "nombre_del_elegido",
+   "progama_de_gobierno"
+  ],
+  "modulos": [
+   "politica",
+   "estado"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Texto del programa de gobierno de cada elegido en 2019 (1.100 alcaldías y 32 gobernaciones: cobertura casi completa de ese periodo): sirve para cruzar promesas locales con lo que se ejecutó. Un solo corte: no sirve para series.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 1.132; columnas a_o, corporacion, departamento, municipio, agrupacion_politica, nombre_del_elegido, progama_de_gobierno; todas las filas con a_o = 2019 (GOBERNADOR 32, ALCALDIA 1.100); CC BY-SA 4.0, actualizado el 28-dic-2022.",
+   "fecha": "2026-12"
+  },
+  "cita": "Registraduría Nacional del Estado Civil. Programas de gobierno elegidos gobernadores y alcaldes. datos.gov.co, conjunto h236-q58p."
+ },
+ {
+  "id": "vdem-v16-country-year-colombia",
+  "nombre": "V-Dem Country-Year Full+Others v16 (Colombia 1789-2025)",
+  "tipo": "indice",
+  "productor": "Varieties of Democracy Institute, Universidad de Gotemburgo",
+  "url": "https://v-dem.net/data/the-v-dem-dataset/",
+  "url_datos": "https://v-dem.net/media/datasets/V-Dem-CY-FullOthers-v16_csv.zip",
+  "acceso": "abierto",
+  "licencia": "CC BY-SA 4.0",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 1789,
+   "hasta": 2025,
+   "huecos": "237 años-país para Colombia, pero varios indicadores empiezan después: v2svstterr desde 1830 (196 obs.), v2xnp_client desde 1810, v2smpolsoc y v2smpolhate solo desde 2000, v2xps_party desde 1821. v2x_regime, v2cacamps y v2mecenefm empiezan en 1900 (126 observaciones); v2elvotbuy, v2elintim y v2elpeace en 1821 (203)."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "v2x_polyarchy",
+   "v2x_regime",
+   "v2svstterr",
+   "v2xnp_client",
+   "v2elvotbuy",
+   "v2psprlnks",
+   "v2xps_party",
+   "v2pscohesv",
+   "v2psplats",
+   "v2cacamps",
+   "v2smpolsoc",
+   "v2smpolhate",
+   "v2x_jucon",
+   "v2juhcind",
+   "v2xlg_legcon",
+   "v2x_cspart",
+   "v2x_execorr",
+   "v2elintim",
+   "v2elpeace",
+   "v2mecenefm",
+   "v2meharjrn",
+   "v2clkill",
+   "v2cltort",
+   "v2clrelig",
+   "v2csrlgrep"
+  ],
+  "modulos": [
+   "politica",
+   "territorio",
+   "sociedad",
+   "medios",
+   "religion",
+   "opinion"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Valores medidos en la descarga: v2svstterr (% del territorio bajo control efectivo del Estado) mínimo 62,0 en 1998 y máximo 87,0 en 2021 (1948-2025); 66,2 en 1990, 71,0 en 2002, 86,8 en 2022. v2xnp_client (índice de clientelismo, más alto = más clientelismo) máximo 0,805 en 1978, 0,752 en 1970, 0,757 en 1990, 0,574 en 2024. v2xps_party (institucionalización de partidos) 0,65 en 1948, mínimo 0,245 en 2000, 0,552 en 2016. v2pscohesv (cohesión de bancadas) de −0,57 en 1970 a −3,12 en 2002 y +0,31 en 2016. v2x_jucon (límites judiciales al Ejecutivo) 0,237 en 1953, 0,574 en 1970, 0,815 en 2002, 0,846 en 2025. v2x_polyarchy 0,097 en 1954, 0,350 en 1970, 0,516 en 1991, 0,711 en 2023. v2cacamps (polarización política, más alto = más polarizado) 2,66 en 1948, 0,19 en 1958, 0,46 en 1970, 0,78 en 2002, 1,89 en 2025. Son juicios de expertos agregados con un modelo de medición, con incertidumbre que viene en las columnas *_codelow y *_codehigh: usarlos como tendencia, no como cifra exacta. El archivo pesa 26,9 MB comprimido y 406 MB descomprimido (4.618 columnas).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: descargado el zip (26.867.425 bytes; trae CSV de 406 MB, codebook.pdf, cautionary_notes y suggested_citation), leído el CSV por flujo (4.618 columnas) y extraídas las 237 filas de Colombia; recalculados todos los valores citados en la nota y en la tabla 4.2 de la nota F07 (v2svstterr 62,0 en 1998 y 87,0 en 2021; v2xnp_client 0,805 en 1978; v2xps_party 0,245 en 2000; v2pscohesv −3,122 en 2002; v2x_jucon 0,846 en 2025; v2x_polyarchy 0,711 en 2023; v2cacamps 1,892 en 2025), todos coinciden; inicio de cada indicador comprobado; codebook v16 del zip confirma los nombres de v2svstterr, v2xnp_client, v2cacamps, v2elvotbuy, v2pscohesv, v2x_jucon y v2smpolsoc.",
+   "fecha": "2026-12"
+  },
+  "cita": "Coppedge, M. et al. (2026). V-Dem [Country-Year/Country-Date] Dataset v16. Varieties of Democracy (V-Dem) Project. https://doi.org/10.23696/vdemds26. Con Pemstein, D. et al. (2026) para el modelo de medición."
+ },
+ {
+  "id": "vdem-vparty-v2",
+  "nombre": "V-Party (Varieties of Party Identity and Organization) v2",
+  "tipo": "panel",
+  "productor": "Varieties of Democracy Institute",
+  "url": "https://v-dem.net/data/v-party-dataset/",
+  "url_datos": "https://v-dem.net/data/v-party-dataset/country-party-date-v2/",
+  "acceso": "registro_gratuito",
+  "licencia": null,
+  "formato": "csv",
+  "cobertura": {
+   "desde": 1970,
+   "hasta": 2019,
+   "huecos": "Evaluaciones de expertos desde 1970 para «la mayoría de los partidos en la mayoría de los países»; resultados electorales y curules desde 1900. Colombia figura en la lista de unidades de codificación con 13 partidos (entre ellos PDA, Conservador, Liberal, Alianza Democrática M-19, Centro Democrático, Alianza Verde, PIN, ANAPO, Nuevo Liberalismo, Cambio Radical y Partido de la U) según el PDF de unidades; los años codificados de cada uno no se revisaron."
+  },
+  "unidad": "partido-anual",
+  "variables": [
+   "v2xpa_popul",
+   "v2pariglef",
+   "v2paclient",
+   "v2paactcom"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Da a cada partido colombiano una posición económica izquierda-derecha, un índice de populismo, clientelismo y fuerza organizativa local, con 4 o más codificadores por unidad. Se usa para asignar tipos a los actores partidos del modelo. Termina en 2019: no cubre los partidos de 2022-2026 (Pacto Histórico, etc.). La descarga se hace por un formulario que pide correo electrónico, género y aceptar la política de privacidad (formatos SPSS, Stata, CSV o R); no hay enlace directo al zip y las rutas de zip probadas dan 404.",
+  "verificado": {
+   "estado": "requiere_registro",
+   "como": "verif-F07: página de descarga HTTP 200: formulario con correo, género y consentimiento antes de bajar (no se envió ningún dato personal); codebook v2 y lista de unidades descargados: Colombia (V-Dem id 15) con 13 unidades de codificación en la p. 175 del PDF de unidades; v2xpa_popul, v2pariglef, v2paclient y v2paactcom confirmadas en el codebook; evaluaciones de expertos desde 1970 y resultados desde 1900; el zip no se descargó.",
+   "fecha": "2026-12"
+  },
+  "cita": "Lindberg, S. I., Düpont, N., Higashijima, M. et al. (2022). Codebook Varieties of Party Identity and Organization (V-Party) V2. Varieties of Democracy (V-Dem) Project. https://doi.org/10.23696/vpartydsv2"
+ },
+ {
+  "id": "archigos-lideres-1875-2025",
+  "nombre": "Archigos: base de líderes políticos (v4.1 con datos hasta 2015; la v5.0 hasta 2025 está anunciada, sin enlace de datos)",
+  "tipo": "panel",
+  "productor": "H. E. Goemans, K. S. Gleditsch, G. Chiozza (Universidad de Rochester)",
+  "url": "https://www.rochester.edu/college/faculty/hgoemans/data.htm",
+  "url_datos": "https://www.rochester.edu/college/faculty/hgoemans/Archigos_4.1_stata14.dta",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "dta",
+  "cobertura": {
+   "desde": 1875,
+   "hasta": 2015,
+   "huecos": "El archivo descargable (v4.1, Stata 14) termina el 31-dic-2015: 3.409 filas de líderes, 28 variables, 45 mandatos de Colombia. La página anuncia la v5.0 («actualizada hasta el 31-dic-2025») y menciona la v4.2, pero los enlaces a sus datos y al PDF de casos dan 404; no se encontró un archivo de datos posterior a 2015."
+  },
+  "unidad": "lider-mandato",
+  "variables": [
+   "leader",
+   "startdate, enddate (y eindate, eoutdate)",
+   "entry y exit (forma de entrada y de salida del cargo; versiones numéricas numentry, numexit)",
+   "exitcode",
+   "prevtimesinoffice",
+   "posttenurefate",
+   "gender, yrborn, yrdied",
+   "fties y ftcur (parentesco con líder anterior, desde v4.1)"
+  ],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Una fila por líder y mandato. Sirve para fijar la duración de los mandatos y la frecuencia de salidas irregulares hasta 2015. Para 2016-2025 hay que codificar a mano mientras no aparezca el archivo de la v5.0 (la página anuncia descripciones de casos de casi 1.000 páginas, cuyo PDF da 404).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: la página de datos responde 200; descargado y leído el .dta de la v4.1 (2.905.898 bytes): 3.409 filas, 28 variables, startdate máx. 2015-12-29, enddate máx. 2015-12-31; Colombia 45 mandatos (último: Santos, «Still in Office»); Archigos_5.0.pdf, Archigos_4.1 y Archigos_4.2 dan 404.",
+   "fecha": "2026-12"
+  },
+  "cita": "Goemans, H. E., Gleditsch, K. S. y Chiozza, G. (2009). Introducing Archigos: A Data Set of Political Leaders. Journal of Peace Research 46(2): 269-283."
+ },
+ {
+  "id": "dpi-2020-database-of-political-institutions",
+  "nombre": "Database of Political Institutions 2020 (DPI)",
+  "tipo": "panel",
+  "productor": "Banco Interamericano de Desarrollo",
+  "url": "https://publications.iadb.org/en/database-political-institutions-2020-dpi2020",
+  "url_datos": "https://data.iadb.org/files/download/82e70da3-2b61-4a34-a869-d0a84a54587d",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "dta (5,4 MB), xlsx (4,3 MB) y diccionario csv; metadatos en CKAN",
+  "cobertura": {
+   "desde": 1975,
+   "hasta": 2020,
+   "huecos": "Más de 180 países; Colombia tiene 46 años (1975-2020). Hay una edición más nueva (DPI 2023) anunciada en la página; no se probó."
+  },
+  "unidad": "país-anual",
+  "variables": [
+   "system (presidencial o parlamentario)",
+   "yrsoffc y finittrm (años en el cargo y término fijo)",
+   "execrlc (partido del Ejecutivo: derecha, centro, izquierda)",
+   "allhouse (el partido del Ejecutivo controla todas las cámaras)",
+   "numgov y govfrac (partidos del gobierno y fraccionamiento)",
+   "oppfrac y herfopp (fraccionamiento de la oposición)",
+   "prtyin (años del partido en el poder)",
+   "pluralty y pr (regla electoral)",
+   "checks (controles y contrapesos)",
+   "polariz y maj"
+  ],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Confirmado el 5-dic-2026: la URL que traía la ficha anterior (…/database-political-institutions-2020) da 404; la correcta es la de la entrada. Candidata de la lista de pistas del encargo (sistema presidencial, partidos en coalición, fraccionamiento). Los datos están abiertos en data.iadb.org (DOI 10.60966/gn3s-at31 y 10.18235/0003049). La página no lista autores (los metadatos dicen «Department of Research and Chief Economist»): la cita sin autores individuales es la verificada. La licencia no se leyó. En 2019-2020 Colombia aparece con ceros en oppfrac y herfopp = 1: revisar esos años antes de usarlos.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: la URL de la ficha daba 403 a curl y 404 en navegador; la ruta correcta (…-2020-dpi2020) abre en navegador real; descargados dpi2020.dta (5.375.373 bytes) y el diccionario (6.116 bytes): 8.200 filas, 129 variables, Colombia 46 años 1975-2020, variables listadas leídas en el dta.",
+   "fecha": "2026-12"
+  },
+  "cita": "Banco Interamericano de Desarrollo, Department of Research and Chief Economist. The Database of Political Institutions (DPI): 2020. IDB Open Data, doi:10.60966/gn3s-at31 (también doi:10.18235/0003049). https://publications.iadb.org/en/database-political-institutions-2020-dpi2020"
+ },
+ {
+  "id": "ead-aprobacion-presidencial-colombia-1994-2018",
+  "nombre": "Executive Approval Database: aprobación presidencial trimestral de Colombia 1994-2018",
+  "tipo": "serie",
+  "productor": "Executive Approval Project (R. E. Carlin, J. Hartlyn, T. Hellwig, G. J. Love, C. Martínez-Gallardo, M. M. Singer, J. S. Gómez-Cruces, H. Sert)",
+  "url": "https://executiveapproval.org/",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/8121436",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0 (paquete de replicación en Harvard Dataverse)",
+  "formato": "tsv",
+  "cobertura": {
+   "desde": 1994,
+   "hasta": 2018,
+   "huecos": "Cuatro observaciones por año (enero, abril, julio y noviembre), 100 en total; la serie está suavizada. No hay nada anterior a 1994 ni posterior a 2018 en este archivo. La versión EAD 3.0 (113 países; versiones anual, trimestral y mensual) se anuncia en el sitio del proyecto, cuya página de descarga se genera con JavaScript y no se pudo leer."
+  },
+  "unidad": "nacional-trimestral",
+  "variables": [
+   "Approval_Smoothed",
+   "lag_approval",
+   "q_inflation",
+   "q_growth",
+   "election",
+   "elected",
+   "enpp",
+   "vol_tot",
+   "vdem_polyarchy",
+   "bci_corruption"
+  ],
+  "modulos": [
+   "politica",
+   "opinion"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "persistencia trimestral de la aprobación (AR(1) simple)",
+    "valor": 0.94,
+    "unidad": "coeficiente",
+    "contexto": "Estimación propia por mínimos cuadrados, sin controles, n = 99, Colombia 1994-2018. Sobrestima la persistencia porque la serie está suavizada",
+    "donde": "cálculo propio sobre el archivo «M-G et al CPS.tab», columnas Approval_Smoothed y lag_approval"
+   },
+   {
+    "nombre": "aprobación media 1994-2018",
+    "valor": 49.2,
+    "unidad": "% de aprobación",
+    "contexto": "Media de las 100 observaciones de Colombia",
+    "donde": "cálculo propio sobre el mismo archivo"
+   },
+   {
+    "nombre": "aprobación mínima",
+    "valor": 24.5,
+    "unidad": "% de aprobación",
+    "contexto": "enero de 2018",
+    "donde": "cálculo propio sobre el mismo archivo"
+   },
+   {
+    "nombre": "aprobación máxima",
+    "valor": 73.8,
+    "unidad": "% de aprobación",
+    "contexto": "julio de 2008",
+    "donde": "cálculo propio sobre el mismo archivo"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Es el archivo «M-G et al CPS.tab» del paquete de replicación de Martínez-Gallardo, Love, Hartlyn, Carlin, Hellwig y Singer, «Executive Approval Dynamics in Presidential and Parliamentary Democratic Regimes» (Comparative Political Studies): 40 países, 5.481 filas, de las cuales 100 son de Colombia. Mezcla encuestas de varias casas encuestadoras: los niveles dependen de cómo se armonizó la serie. La ecuación de aprobación del modelo actual (0,45 + 0,33·tanh(x)) sale entre 12 % y 78 %; la serie observada va de 24,5 % a 73,8 %.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: descargado «M-G et al CPS.tab» (1.135.512 bytes; Dataverse: CC0 1.0, publicado 17-ene-2024); 5.481 filas y 40 países; Colombia 100 observaciones (4 por año: ene, abr, jul y nov; 1994-01 a 2018-11); recalculados: media 49,24 %, mínimo 24,48 % (2018-01), máximo 73,77 % (2008-07), AR(1) con 99 pares = 0,937 (se redondea a 0,94); variables comprobadas en el encabezado.",
+   "fecha": "2026-12"
+  },
+  "cita": "Love, G. J., Martínez-Gallardo, C., Hartlyn, J., Carlin, R. E., Hellwig, T. y Singer, M. M. Replication data for «Executive Approval Dynamics in Presidential and Parliamentary Democratic Regimes» (Comparative Political Studies). Harvard Dataverse, doi:10.7910/DVN/VNOSXU. Base: Carlin, R. E., Hartlyn, J., Hellwig, T., Love, G. J., Martínez-Gallardo, C., Singer, M. M., Gómez-Cruces, J. S. y Sert, H. (2023). Executive Approval Database 3.0."
+ },
+ {
+  "id": "carlin-etal-2018-aprobacion-presidentes-latinoamericanos",
+  "nombre": "Public support for Latin American presidents: the cyclical model in comparative perspective (artículo y datos)",
+  "tipo": "replicacion",
+  "productor": "R. E. Carlin, J. Hartlyn, T. Hellwig, G. J. Love, C. Martínez-Gallardo, M. M. Singer",
+  "url": "https://doi.org/10.7910/DVN/PQB8F8",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3157842",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "dta",
+  "cobertura": {
+   "desde": 1994,
+   "hasta": 2016,
+   "huecos": "Colombia: 90 trimestres con aprobación, 1994-T1 a 2016-T2 (nivel medio 55,7, mínimo 28,7, máximo 80,1: distinto del EAD suavizado, media 49,2; no se armonizaron). El archivo trae 19 países (18 latinoamericanos más EE. UU.), 3.165 filas, 2.320 con aprobación (2.012 en América Latina). La cifra «324 encuestas» de la versión anterior de esta ficha no se pudo confirmar en el archivo."
+  },
+  "unidad": "nacional-trimestral",
+  "variables": [
+   "approval",
+   "mc_approval",
+   "presidentialelection",
+   "std_ticker",
+   "q_grow_pc",
+   "q_log_inflation"
+  ],
+  "modulos": [
+   "politica",
+   "opinion"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Demuestra el ciclo de aprobación (luna de miel tras la elección, caída, repunte al final del mandato) para América Latina. La especificación está en «r&p analyses.do» (línea 40): xtreg con efectos fijos por país de la aprobación y su rezago sobre la elección presidencial (rezagos 0 a 2 y adelantos 1 y 2), crecimiento trimestral per cápita e inflación (ambos con rezago). Los valores de los coeficientes no se extrajeron: la página del artículo devuelve 403 y no hay Stata en el entorno. Pendiente: reestimar con los datos de Colombia o leer la tabla del artículo.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: Dataverse (CC0 1.0): «r&p data.dta» (263.349 bytes) y «r&p analyses.do» (9.511 bytes) descargados; leído el dta con pandas (16 variables, 3.165 filas); confirmada la especificación xtreg del .do; la página del artículo (doi:10.1177/2053168018787690) no se abrió (403).",
+   "fecha": "2026-12"
+  },
+  "cita": "Carlin, R. E., Hartlyn, J., Hellwig, T., Love, G. J., Martínez-Gallardo, C. y Singer, M. M. (2018). Public support for Latin American presidents: the cyclical model in comparative perspective. Research & Politics 5(3). doi:10.1177/2053168018787690. Datos: doi:10.7910/DVN/PQB8F8."
+ },
+ {
+  "id": "invamer-poll",
+  "nombre": "Invamer Poll",
+  "tipo": "encuesta",
+  "productor": "Invamer S.A.S.",
+  "url": "https://www.invamer.com.co/es/producto/Invamer-Poll",
+  "url_datos": "https://invamerpoll.s3.us-east-2.amazonaws.com/invamer_poll_168_agosto.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "No hay cifras descargables. La única edición enlazada (168, agosto de 2025) se publicó sin datos: dice que por primera vez en más de 30 años no se hizo el estudio porque la nueva ley de encuestas no permite publicarlo con sus especificaciones, y sus gráficos dicen «Lo sentimos, debido a la nueva ley… no nos es posible». Las ediciones anteriores no están enlazadas y las rutas S3 probadas (167, 166, 165) dan 403."
+  },
+  "unidad": "nacional-por-edicion",
+  "variables": [
+   "aprobación de la gestión del Presidente",
+   "aprobación de gobernadores y alcaldes",
+   "favorabilidad de figuras públicas",
+   "estado de ánimo del país"
+  ],
+  "modulos": [
+   "politica",
+   "opinion"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "El PDF de la edición 168 solo trae la ficha técnica y las páginas de gráficos vacías; las cifras de aprobación, favorabilidad y estado de ánimo no están en él. La interrupción de 2025 deja sin serie de aprobación abierta después de 2018: el archivo EAD termina ahí. Lo de que la ley sea inconstitucional es la opinión de la empresa, no un hecho verificado aquí. El nombre anterior «Colombia Opina» no se confirmó en el sitio ni en el PDF y se quitó del nombre. La página del producto dice que el Invamer Poll cumple 30 años midiendo la opinión. Para usarla habría que pedir las ediciones anteriores a la empresa.",
+  "verificado": {
+   "estado": "no_encontrado",
+   "como": "verif-F07: página HTTP 200; el PDF de la edición 168 (2.231.466 bytes) descargado y leído: no contiene cifras (edición no realizada); no se halló ninguna serie ni edición anterior descargable; rutas S3 de ediciones vecinas: 403.",
+   "fecha": "2026-12"
+  },
+  "cita": "Invamer. Invamer Poll No. 168, agosto de 2025. https://invamerpoll.s3.us-east-2.amazonaws.com/invamer_poll_168_agosto.pdf"
+ },
+ {
+  "id": "cne-cuentas-claras-portal",
+  "nombre": "Cuentas Claras: aplicativo del CNE para ingresos y gastos de campañas",
+  "tipo": "portal",
+  "productor": "Consejo Nacional Electoral",
+  "url": "https://www.cnecuentasclaras.gov.co/",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2011,
+   "hasta": 2026,
+   "huecos": "El selector de consulta pública va de 2011 a 2022; organizaciones políticas 2011-2021; medios de comunicación 2015-2021; los procesos de Territoriales 2023, Consultas internas 2025, Congreso y Consultas 2026, CITREP 2026 y Presidencia 2026 (1.ª y 2.ª vuelta) están en aplicativos aparte (app.cne.gov.co y app_cng_2026.cne.gov.co). No se vio descarga masiva ni API."
+  },
+  "unidad": "candidato-campana",
+  "variables": [
+   "ingresos y gastos por campaña",
+   "organizaciones políticas",
+   "gastos en medios"
+  ],
+  "modulos": [
+   "politica",
+   "estado",
+   "medios"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "ADVERTENCIA: el dominio cnecuentasclaras.com (con .com) redirige a un sitio ajeno (kellivancestudio.com); el oficial es el .gov.co. El portal enlaza una «Consulta de Datos Abiertos Rendición de Informes Contables» (búsqueda de datos.gov.co por «Consejo Nacional Electoral») y dos tableros (ingresos y gastos). La Misión de Observación Electoral y Transparencia por Colombia publican informes con los datos de 2026 (ver entradas siguientes); según un resultado de búsqueda sobre un informe de la MOE del primer trimestre de 2026, la consulta pública no estaba accesible entonces (no verificado: el enlace del informe ya redirige a la portada de la MOE).",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "verif-F07: HTTP 200 al portal; leída la portada (menús por proceso 2023-2026, selectores de año, enlace a datos abiertos); https://www.cnecuentasclaras.com/ (con .com) redirige a kellivancestudio.com (confirmado); no se probaron los aplicativos app.cne.gov.co.",
+   "fecha": "2026-12"
+  },
+  "cita": "Consejo Nacional Electoral. Cuentas Claras. https://www.cnecuentasclaras.gov.co/"
+ },
+ {
+  "id": "datosgov-cne-ingresos-cuentas-claras-2019",
+  "nombre": "Base de ingresos de Cuentas Claras, elecciones locales 2019",
+  "tipo": "microdatos",
+  "productor": "Consejo Nacional Electoral, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/jgra-rz2t",
+  "url_datos": "https://www.datos.gov.co/resource/jgra-rz2t.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2019,
+   "hasta": 2019,
+   "huecos": "Solo elecciones territoriales de 2019."
+  },
+  "unidad": "registro-de-ingreso",
+  "variables": [
+   "can_identificacion",
+   "cnd_nombre",
+   "cla_nombre",
+   "dep_nombre",
+   "mun_nombre",
+   "org_nombre",
+   "nombre_candidato",
+   "tpe_nombre",
+   "ing_valor",
+   "tid_nombre",
+   "partido_coalicion",
+   "ing_fecha_comprobante",
+   "ing_concepto"
+  ],
+  "modulos": [
+   "politica",
+   "estado"
+  ],
+  "usos": [
+   "calibracion"
+  ],
+  "parametros": [],
+  "calidad": "baja",
+  "notas": "188.171 filas. La suma bruta de ing_valor da $53,5 billones (53.518.656.672.010), cifra inverosímil para campañas locales: hay valores erróneos, registros no monetarios o duplicados. Requiere limpieza antes de cualquier cuenta. Las filas identifican personas (aportantes y candidatos): trabajar solo con agregados.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 188.171; suma de ing_valor 53.518.656.672.010; 20 columnas, entre ellas las 13 listadas; CC BY-SA 4.0; actualizado el 19-nov-2021.",
+   "fecha": "2026-12"
+  },
+  "cita": "Consejo Nacional Electoral. Base ingresos cuentas claras 2019. datos.gov.co, conjunto jgra-rz2t."
+ },
+ {
+  "id": "datosgov-cne-gastos-congreso-2022",
+  "nombre": "Gastos de campañas al Congreso 2022 (Cuentas Claras)",
+  "tipo": "microdatos",
+  "productor": "Consejo Nacional Electoral, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/983a-bsim",
+  "url_datos": "https://www.datos.gov.co/resource/983a-bsim.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2022,
+   "hasta": 2022,
+   "huecos": "Solo gastos del Congreso 2022; sin ingresos."
+  },
+  "unidad": "registro-de-gasto",
+  "variables": [
+   "cnd_nombre",
+   "cla_nombre",
+   "dep_nombre",
+   "org_nombre",
+   "nombre_candidato",
+   "nombre_gasto",
+   "tipo_persona",
+   "gas_valor",
+   "gas_concepto",
+   "tipo_propaganda"
+  ],
+  "modulos": [
+   "politica",
+   "estado",
+   "medios"
+  ],
+  "usos": [
+   "calibracion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "167.088 filas. Permite medir cuánto de la campaña se va a propaganda y a medios. Con el conjunto de 2019 no se puede armar una serie larga: solo hay dos cortes sueltos.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 167.088; 14 columnas, entre ellas las 10 listadas; CC BY-SA 4.0; actualizado el 10-ago-2022.",
+   "fecha": "2026-12"
+  },
+  "cita": "Consejo Nacional Electoral. Gastos congreso 2022. datos.gov.co, conjunto 983a-bsim."
+ },
+ {
+  "id": "transparencia-por-colombia-tableros-financiacion",
+  "nombre": "Tableros de financiación a la política 2015-2022 (Transparencia por Colombia)",
+  "tipo": "portal",
+  "productor": "Transparencia por Colombia",
+  "url": "https://transparenciacolombia.org.co/",
+  "url_datos": "https://www.monitorciudadano.co/elecciones-contratos/ingresos-historicos/",
+  "acceso": "abierto",
+  "licencia": "Creative Commons (según el documento de gobernanza de datos)",
+  "formato": "visor Power BI en el sitio El Monitor Ciudadano (monitorciudadano.co); el PDF explicativo está en url del documento",
+  "cobertura": {
+   "desde": 2015,
+   "hasta": 2022,
+   "huecos": "Según el documento: ingresos 2015-2021 (Territoriales 2015, Congreso 2018, Presidencia 2018, Territoriales 2019 y funcionamiento de partidos 2016-2021), gastos 2015-2021, tablero de Congreso 2022, tablero de Presidencia 2022 (cuatro fases) y «Elecciones y contratos» (contratos 2018-2022; cruces de Territoriales 2019, legislativas 2018, presidenciales 2018 y partidos 2016-2018). La página de ingresos dice fecha de corte agosto de 2024."
+  },
+  "unidad": "candidato-campana",
+  "variables": [
+   "ingresos de campañas desde Cuentas Claras",
+   "cruce con contratación pública (SECOP I y II)"
+  ],
+  "modulos": [
+   "politica",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Los tableros son visores Power BI; el documento dice que los datos son descargables en formatos abiertos, pero en las páginas de los visores no se vio un botón de descarga (no verificado). Cruza financiadores de campaña con contratistas del Estado (SECOP): útil para medir captura y retorno de la financiación. El documento aclara que no es fuente oficial y que el material usa licencia libre Creative Commons (el sitio dice CC-BY-SA). Direcciones de los visores (el documento las da todas): /ingresos-historicos/ (200), /financiacion-congreso22 (200), /financiacion-presidencia22/ (200), /visor/ (200); /gastos-historicos/ da 404. Informe de la presidencial de 2026: https://transparenciacolombia.org.co/wp-content/uploads/2026/06/Tercer-Informe-de-financiamiento-de-las-campanas-a-la-presidencia-2026.pdf (HTTP 200, leído): las 14 candidaturas de primera vuelta registraron ingresos por $107.571.046.657 al 9-jun-2026, con plazo hasta el 30-jun para el informe definitivo.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "verif-F07: PDF explicativo (2.118.254 bytes) descargado y leído (URLs de los visores, años y licencia); portal y visores HTTP 200 (el de gastos-historicos da 404); informe de 2026 (638.907 bytes) descargado y leída la cifra de 14 candidaturas e ingresos; no se halló descarga de datos.",
+   "fecha": "2026-12"
+  },
+  "cita": "Transparencia por Colombia. Explicación de tableros: tableros de financiación a la política. 2023."
+ },
+ {
+  "id": "moe-libros-resultados-electorales",
+  "nombre": "MOE: libros «Resultados electorales en Colombia» (2015, Congreso 2018, presidencial 2018 y 2022, locales 2023)",
+  "tipo": "documento",
+  "productor": "Misión de Observación Electoral (MOE)",
+  "url": "https://moe.org.co/",
+  "url_datos": "https://moe.org.co/wp-content/uploads/2024/02/Resultados-Electorales-en-Colombia-Elecciones-de-Autoridades-Locales-2023.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2015,
+   "hasta": 2023,
+   "huecos": "Cortes sueltos; no son una serie."
+  },
+  "unidad": "municipio-por-eleccion",
+  "variables": [
+   "resultados y análisis por elección",
+   "riesgos electorales"
+  ],
+  "modulos": [
+   "politica",
+   "territorio"
+  ],
+  "usos": [
+   "validacion",
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "El libro de 2023 (marzo de 2024, ISBN 978-628-96230-0-0, 225 páginas, PDF de 82 MB: por encima del tope de 50 MB, no se guardó) se leyó por su índice: candidaturas, orden público, participación, resultados de alcaldías, gobernaciones, concejos, asambleas y JAL, resultados de mujeres, grupos étnicos y LGBTIQ+, votos en blanco y nulos y datos departamentales. Los PDF de 2015, Congreso 2018, presidencial 2018 y 2022 respondieron 200 en la verificación anterior (no se reprobaron: sus URL no están en la ficha). Útiles para contrastar la base del CEDE con una fuente independiente y para el vínculo entre riesgo electoral y violencia (capítulo de alteraciones al orden público del libro de 2023).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 application/pdf al libro de 2023; descargado (82 MB), extraído el texto de las 225 páginas y leído el índice y la introducción; el PDF se borró por superar los 50 MB; los otros cuatro libros no tienen URL en la ficha y no se reprobaron.",
+   "fecha": "2026-12"
+  },
+  "cita": "Misión de Observación Electoral. Resultados electorales en Colombia: elecciones de autoridades locales 2023. Bogotá, 2024."
+ },
+ {
+  "id": "congreso-visible-uniandes",
+  "nombre": "Congreso Visible (Universidad de los Andes)",
+  "tipo": "portal",
+  "productor": "Universidad de los Andes, Congreso Visible",
+  "url": "https://congresovisible.uniandes.edu.co/",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 1998,
+   "hasta": 2026,
+   "huecos": "Congresistas y proyectos «desde 1998» (según la portada). No se encontró descarga ni API: /api/ devuelve 404."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "hojas de vida y actividad de congresistas",
+   "proyectos de ley con autores, ponentes y trámite",
+   "votaciones",
+   "control político",
+   "conflictos de interés"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "La portada anuncia en el cuatrienio actual 339 leyes sancionadas, 978 controles políticos y 2.610 proyectos. Para votaciones nominales y bancadas es la fuente natural, pero no hay acceso estructurado verificado: habría que raspar el sitio o pedirla al equipo. Comprobadas las secciones /votaciones, /congresistas y /proyectos-de-ley (HTTP 200). La página de proyectos trae el listado de cuatrienios de 1998-2002 a 2026-2030, lo que respalda la cobertura 1998-2026.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "verif-F07: HTTP 200 a portada, /votaciones, /congresistas y /proyectos-de-ley; /api/ da 404; portada leída (339 leyes, 978 controles políticos, 2.610 proyectos de ley, «desde 1998»); sin descarga.",
+   "fecha": "2026-12"
+  },
+  "cita": "Congreso Visible, Universidad de los Andes. https://congresovisible.uniandes.edu.co/"
+ },
+ {
+  "id": "datosgov-senado-votaciones-plenaria",
+  "nombre": "Votaciones de las sesiones plenarias del Senado de la República",
+  "tipo": "microdatos",
+  "productor": "Senado de la República, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/ucmr-52df",
+  "url_datos": "https://www.datos.gov.co/resource/ucmr-52df.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2017,
+   "hasta": 2024,
+   "huecos": "Fechas observadas entre 2017-02-14 y 2024-09-25, aunque la descripción del conjunto dice «segundo semestre de 2020 hasta el 1 de mayo de 2021»; la cobertura real es irregular y por revisar."
+  },
+  "unidad": "voto-individual",
+  "variables": [
+   "fecha",
+   "fullname",
+   "proyecto",
+   "vote"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "votos «Sí» sobre el total de votos registrados",
+    "valor": 0.96,
+    "unidad": "proporción",
+    "contexto": "16.096 «Si» (así está escrito en el campo) y 637 «No» de 16.733 filas; solo hay Sí y No: no se ven ausencias ni abstenciones. Cálculo propio",
+    "donde": "conjunto ucmr-52df, agrupación por vote"
+   }
+  ],
+  "calidad": "media",
+  "notas": "16.733 votos de 202 senadores sobre 233 proyectos. Con el directorio de senadores (partido y votos obtenidos) se pueden armar bloques de votación y medir cohesión de bancada y coaliciones de hecho. Cobertura baja: 233 proyectos en siete años es una fracción de lo votado.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 16.733; 202 nombres distintos y 233 proyectos; vote = Si 16.096 y No 637 (0,962); fechas 2017-02-14 a 2024-09-25; CC BY-SA 4.0; actualizado el 29-oct-2024.",
+   "fecha": "2026-12"
+  },
+  "cita": "Senado de la República. Votaciones sesiones plenaria Senado de la República. datos.gov.co, conjunto ucmr-52df."
+ },
+ {
+  "id": "datosgov-senado-directorio-2018-2022",
+  "nombre": "Directorio de senadores de la República (periodo 2018-2022)",
+  "tipo": "microdatos",
+  "productor": "Senado de la República, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/sjwx-dr6n",
+  "url_datos": "https://www.datos.gov.co/resource/sjwx-dr6n.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2018,
+   "hasta": 2022,
+   "huecos": "Un solo periodo; última actualización de los datos en julio de 2021."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "periodo",
+   "nombre",
+   "g_nero",
+   "a_o_de_nacimiento",
+   "codigo_dane",
+   "departamento_de_nacimiento",
+   "partido",
+   "n_mero_de_votos",
+   "comisi_n_constitucional"
+  ],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "calibracion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "106 filas. Composición medida para 2018-2022: Centro Democrático 18 (más 1 registrado como 2018-2020), Cambio Radical 16, Liberal 14, Partido de la U 13, Conservador 13, Alianza Verde 9, Comunes 5, Polo Democrático Alternativo 5, Colombia Justa y Libre 3, Mira 3. No se verificó si el directorio cubre todas las curules del Senado ni los reemplazos: la última actualización es de julio de 2021.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 106; 17 columnas; partido: CD 19 (18 + 1 de 2018-2020), CR 16, Liberal 14, Conservador 13, de la U 13, Verde 9, Comunes 5, Polo 5, Mira 3, Colombia Justa y Libre 3 y otros 6; actualizado el 14-jul-2021.",
+   "fecha": "2026-12"
+  },
+  "cita": "Senado de la República. Directorio de senadores de la República. datos.gov.co, conjunto sjwx-dr6n."
+ },
+ {
+  "id": "datosgov-camara-proyectos-de-ley",
+  "nombre": "Proyectos de ley del Congreso (registro de la Cámara de Representantes)",
+  "tipo": "microdatos",
+  "productor": "Cámara de Representantes, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/kcxp-nxum",
+  "url_datos": "https://www.datos.gov.co/resource/kcxp-nxum.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2026,
+   "huecos": "Legislaturas 2010-2011 a 2026-2027 (6.606 proyectos); 1 fila de 2009-2010."
+  },
+  "unidad": "proyecto-de-ley",
+  "variables": [
+   "no_c_mara",
+   "no_senado",
+   "fecha_c_mara",
+   "proyecto",
+   "t_tulo",
+   "objeto_del_proyecto",
+   "tipo_de_ley",
+   "autores",
+   "estado_de_ley",
+   "origen_de_ley",
+   "comisi_n_es_",
+   "legislatura"
+  ],
+  "modulos": [
+   "politica",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "proporción de proyectos concluidos que terminan en ley o acto legislativo",
+    "valor": 0.183,
+    "unidad": "proporción",
+    "contexto": "888 (859 «Ley» y 29 «Acto Legislativo») de 4.851 concluidos (3.420 archivados, 543 retirados, 859 ley, 29 acto). Cálculo propio; los proyectos en trámite quedan fuera",
+    "donde": "conjunto kcxp-nxum, agrupación por estado_de_ley, 5-dic-2026"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Permite estimar la probabilidad de que un proyecto prospere y el tiempo en trámite, por tipo de ley y autor. Hay que depurar: «Archivado» incluye proyectos que se acumularon o que caducaron por tránsito de legislatura. El Senado publica su propio registro (feim-cysj, 2.274 filas) con campos distintos (n_senado, n_camara, titulo, autor, f_presentado, comision, estado). El campo fecha_c_mara es texto con errores («0019 Feb 27 12:00:00 AM», «No Aplica»): limpiar antes de tomar fechas.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 6.606; estados: Archivado 3.420, Retirado 543, Ley 859 y Acto Legislativo 29 (888 de 4.851 = 0,183); legislaturas 2010-2011 a 2026-2027 más 1 de 2009-2010 y 1 «No Aplica»; actualizado el 17-sep-2026.",
+   "fecha": "2026-12"
+  },
+  "cita": "Cámara de Representantes. Proyectos de ley. datos.gov.co, conjunto kcxp-nxum."
+ },
+ {
+  "id": "datosgov-camara-representantes-2026-2027",
+  "nombre": "Representantes a la Cámara, periodo 2026-2027",
+  "tipo": "microdatos",
+  "productor": "Cámara de Representantes, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/5pt5-nxdp",
+  "url_datos": "https://www.datos.gov.co/resource/5pt5-nxdp.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2026,
+   "hasta": 2027,
+   "huecos": "Solo el periodo en curso."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "apelidos_y_nombre",
+   "partido_o_movimiento",
+   "circunscripcion",
+   "comision_const"
+  ],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "calibracion"
+  ],
+  "parametros": [],
+  "calidad": "baja",
+  "notas": "362 filas con las columnas desalineadas (el campo «apelidos_y_nombre» contiene la circunscripción, «partido_o_movimiento» a veces el partido y a veces otra cosa) y cada congresista parece ocupar dos filas. El conteo bruto de filas por partido es: Pacto Histórico 66 (más 16 «Coalición Pacto Histórico»), Centro Democrático 60, Liberal 48, Conservador 40, de la U 26, Cambio Radical 24, Alianza Verde 16. Dividir entre dos es solo una inferencia: hay que depurar y cotejar con la Registraduría antes de usarlo como condición inicial del Congreso 2026-2030.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 362; columnas _, apelidos_y_nombre, partido_o_movimiento, circunscripcion, comision_const, comision_legal; filas por partido: Pacto Histórico 66 (+16 «Coalición»), CD 60, Liberal 48, Conservador 40, de la U 26, CR 24, Verde 16; actualizado el 11-nov-2026.",
+   "fecha": "2026-12"
+  },
+  "cita": "Cámara de Representantes. Representantes periodo 2026-2027. datos.gov.co, conjunto 5pt5-nxdp."
+ },
+ {
+  "id": "datosgov-consejo-estado-perdida-investidura-1991-2022",
+  "nombre": "Pérdidas de investidura de congresistas 1991-2022",
+  "tipo": "microdatos",
+  "productor": "Consejo de Estado, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/r6w4-eyn9",
+  "url_datos": "https://www.datos.gov.co/resource/r6w4-eyn9.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 1991,
+   "hasta": 2021,
+   "huecos": "El título dice 1991-2022 y los datos se actualizaron en feb-2022, pero la decisión más reciente es del 14-dic-2021. Hay otro conjunto más pequeño (pywa-cq2f, 30 filas) con campos algo distintos."
+  },
+  "unidad": "proceso-judicial",
+  "variables": [
+   "procedimiento",
+   "a_o_de_la_decisi_n",
+   "instancia",
+   "cargo_del_investigado",
+   "circunscripci_n_territorial",
+   "per_odo_del_cargo",
+   "partido_pol_tico",
+   "causales",
+   "decisi_n"
+  ],
+  "modulos": [
+   "politica",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "procesos de pérdida de investidura decretados",
+    "valor": 85,
+    "unidad": "procesos",
+    "contexto": "Al menos 85 de 658 (DECRETA 81, CONFIRMA DECRETA 2, DECRETA EN PRIMERA INSTANCIA 2); DENIEGA 372 y RECHAZA 95. Cálculo propio sobre las 12 categorías más frecuentes de la columna decisi_n",
+    "donde": "conjunto r6w4-eyn9, agrupación por decisi_n"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "658 procesos. Por año de la decisión: pico de 101 en 2000 y entre 1 y 41 los demás años. Es un control judicial de la conducta del legislador que el modelo actual no tiene. No contiene nombres en los campos usados aquí: trabajar siempre de forma agregada.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 658; 22 columnas; decisión: DENIEGA 372, RECHAZA 95, DECRETA 81, NIEGA 36, CONFIRMA DECRETA 2 y DECRETA EN PRIMERA INSTANCIA 2 (85 decretadas); pico de 101 en 2000 (siguiente: 41 en 1994); años 1991 a 2021.",
+   "fecha": "2026-12"
+  },
+  "cita": "Consejo de Estado. Pérdidas de investidura de congresistas 1991-2022. datos.gov.co, conjunto r6w4-eyn9."
+ },
+ {
+  "id": "datosgov-presidencia-normativa-nacional",
+  "nombre": "Normativa Nacional con sanción presidencial (Presidencia de la República)",
+  "tipo": "microdatos",
+  "productor": "Departamento Administrativo de la Presidencia de la República, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/88h2-dykw",
+  "url_datos": "https://www.datos.gov.co/resource/88h2-dykw.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2016,
+   "hasta": 2026,
+   "huecos": "La descripción dice «desde el 1 de enero de 2016» y se cumple: 11.992 de las 12.030 filas son de 2016 a 2026 (881 en 2016 y 807 en 2026, parcial); solo hay cinco filas anteriores (1991, 2000, 2011, 2013 y 2015). No sirve como serie histórica anterior a 2016."
+  },
+  "unidad": "norma",
+  "variables": [
+   "titulo",
+   "descripcion",
+   "tipo",
+   "fecha",
+   "url"
+  ],
+  "modulos": [
+   "politica",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "12.030 registros: 10.538 decretos, 856 leyes, 328 resoluciones, 101 directivas, 30 actos legislativos. Sirve para medir cuánto del marco jurídico lo mueve el Ejecutivo por decreto y cuánto el Congreso por ley, y la cadencia de actos legislativos.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 12.030; tipo: DECRETOS 10.538, LEYES 856, RESOLUCIONES 328, DIRECTIVAS 101, RESOLUCIONES DE NOMBRAMIENTOS 89, CIRCULARES 59, ACTOS LEGISLATIVOS 30 y otros; por año de fecha: 2016 881, 2017 1.178, … 2026 807 y 1 fila en 1991, 2000, 2011, 2013 y 2015; actualizado el 31-ago-2026.",
+   "fecha": "2026-12"
+  },
+  "cita": "Departamento Administrativo de la Presidencia de la República. Normativa Nacional. datos.gov.co, conjunto 88h2-dykw."
+ },
+ {
+  "id": "datosgov-corte-constitucional-sentencias",
+  "nombre": "Sentencias proferidas por la Corte Constitucional, 1992-2026",
+  "tipo": "microdatos",
+  "productor": "Corte Constitucional, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/v2k4-2t8s",
+  "url_datos": "https://www.datos.gov.co/resource/v2k4-2t8s.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 1992,
+   "hasta": 2026,
+   "huecos": "Hasta octubre de 2026 (actualización del 3-nov-2026). Solo sentencias tipo T (revisión de tutelas), C y SU: no incluye la decisión (exequible o inexequible) ni el tema."
+  },
+  "unidad": "sentencia",
+  "variables": [
+   "proceso",
+   "expediente_tipo",
+   "expediente_numero",
+   "magistrado_a",
+   "sala",
+   "sentencia_tipo",
+   "sentencia",
+   "fecha_sentencia",
+   "sv_spv",
+   "av_apv"
+  ],
+  "modulos": [
+   "politica",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "sentencias de constitucionalidad (tipo C) por año",
+    "valor": "52 (1992), 204 (1993), 347 (1996), 394 (2000), 339 (2002), 261 (2005), 182 (2010), 151 (2015), 110 (2018), 216 (2019), 118 (2022), 101 (2024)",
+    "unidad": "sentencias por año",
+    "contexto": "7.597 de 29.551 (T: 21.287; SU: 667). 2026 parcial: 108. Cálculo propio",
+    "donde": "conjunto v2k4-2t8s, filtro sentencia_tipo = C, agrupado por año"
+   },
+   {
+    "nombre": "origen de las sentencias C",
+    "valor": "6.367 demandas de inconstitucionalidad; 505 leyes aprobatorias de tratados; 404 decretos legislativos; 164 objeciones de inconstitucionalidad; 60 proyectos de ley estatutaria",
+    "unidad": "sentencias",
+    "contexto": "Cálculo propio",
+    "donde": "conjunto v2k4-2t8s, filtro sentencia_tipo = C, agrupado por proceso"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "29.551 filas. Da la cadencia del control constitucional (cuántas leyes y decretos revisa por año y de qué tipo) pero no el sentido del fallo: para tasas de inexequibilidad hay que leer cada sentencia en la relatoría (https://www.corteconstitucional.gov.co/relatoria/, HTTP 200) o usar los conjuntos temáticos de las dos entradas siguientes. El campo del magistrado ponente permite medir la rotación del tribunal.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 29.551 (T 21.287, C 7.597, SU 667); fechas 1992-02-25 a 2026-10-30; C por año recalculadas (52 en 1992, 204 en 1993, 347 en 1996, 394 en 2000, 339 en 2002, 261 en 2005, 182 en 2010, 151 en 2015, 110 en 2018, 216 en 2019, 118 en 2022, 101 en 2024 y 108 en 2026 parcial) y por proceso (6.367 demandas, 505 tratados, 404 decretos legislativos, 164 objeciones de inconstitucionalidad, 60 estatutarias); todas coinciden con el catálogo.",
+   "fecha": "2026-12"
+  },
+  "cita": "Corte Constitucional. Sentencias proferidas por la Corte Constitucional. datos.gov.co, conjunto v2k4-2t8s (actualización 03/11/2026)."
+ },
+ {
+  "id": "datosgov-corte-constitucional-exhortos-al-congreso",
+  "nombre": "Sentencias de la Corte Constitucional con exhortos al Congreso de la República",
+  "tipo": "microdatos",
+  "productor": "Corte Constitucional, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/fbtr-7k2r",
+  "url_datos": "https://www.datos.gov.co/resource/fbtr-7k2r.json",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "json",
+  "cobertura": {
+   "desde": 1994,
+   "hasta": 2026,
+   "huecos": "Primera sentencia 27-oct-1994 (C-473/94) y última 23-sep-2026; hasta septiembre de 2026 (actualización del 2-oct-2026)."
+  },
+  "unidad": "sentencia",
+  "variables": [
+   "sentencia_tipo",
+   "sentencia",
+   "fecha_sentencia",
+   "entidad",
+   "exhorto",
+   "enlace"
+  ],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "203 filas: cada una es un mandato de la Corte al Congreso para legislar (por ejemplo, regular la huelga en servicios esenciales, sentencia C-473/94; definir el régimen de regalías, C-221/97). Con la fecha de cada exhorto y la fecha de la ley que lo cumple se mide el rezago legislativo. Los textos vienen con la codificación de caracteres dañada (UTF-8 leído como Latin-1) en la respuesta JSON.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 203; fechas 1994-10-27 a 2026-09-23; leídas C-473/94 (huelga en servicios esenciales) y C-221/97 (regalías), ambas con el exhorto citado en la nota; sin licencia declarada.",
+   "fecha": "2026-12"
+  },
+  "cita": "Corte Constitucional. Sentencias que contienen exhortos dirigidos al Congreso de la República. datos.gov.co, conjunto fbtr-7k2r (actualización 01/10/2026)."
+ },
+ {
+  "id": "datosgov-corte-constitucional-decretos-emergencia-covid",
+  "nombre": "Control de constitucionalidad de los decretos legislativos durante la emergencia del Covid-19",
+  "tipo": "microdatos",
+  "productor": "Corte Constitucional, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/2y49-6wik",
+  "url_datos": "https://www.datos.gov.co/resource/2y49-6wik.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2020,
+   "hasta": 2020,
+   "huecos": "Solo la emergencia de 2020."
+  },
+  "unidad": "decreto-legislativo",
+  "variables": [
+   "decreto_legislativo",
+   "emergencia",
+   "sector",
+   "tema",
+   "articulos_por_decreto",
+   "sentencia",
+   "decision",
+   "articulos_exequibles",
+   "articulos_cond_expinex",
+   "articulos_inexequibles"
+  ],
+  "modulos": [
+   "politica",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "artículos declarados inexequibles sobre el total de artículos de los decretos legislativos de la emergencia",
+    "valor": 0.111,
+    "unidad": "proporción",
+    "contexto": "98 inexequibles, 80 condicionados y 707 exequibles de 885 artículos en 115 decretos; por decreto: 57 exequibles, 51 exequibles parcial o condicionadamente y 7 inexequibles. Cálculo propio sumando las columnas",
+    "donde": "conjunto 2y49-6wik, columnas articulos_exequibles, articulos_cond_expinex, articulos_inexequibles, decision"
+   },
+   {
+    "nombre": "decretos legislativos declarados inexequibles en su totalidad",
+    "valor": 0.061,
+    "unidad": "proporción",
+    "contexto": "7 de 115 decretos (decision = «Inexequibilidad»). Cálculo propio",
+    "donde": "conjunto 2y49-6wik, agrupación por decision"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "115 decretos legislativos con la decisión y el número de artículos exequibles, condicionados e inexequibles. Es la única base abierta encontrada con tasas de inexequibilidad por artículo: sirve de ancla para el parámetro «probabilidad de que la Corte tumbe una norma del Ejecutivo» en periodos de excepción.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 115; 14 columnas; suma de articulos_por_decreto 885 = 707 + 80 + 98; decision: Exequibilidad 57, Exequibilidad parcial/condicionada 51, Inexequibilidad 7; licencia CC BY-SA 4.0; actualizado el 7-dic-2020.",
+   "fecha": "2026-12"
+  },
+  "cita": "Corte Constitucional. Control de constitucionalidad de los decretos legislativos durante el estado de emergencia derivado de la pandemia del Covid-19. datos.gov.co, conjunto 2y49-6wik."
+ },
+ {
+  "id": "datosgov-corte-constitucional-fast-track-paz",
+  "nombre": "Sentencias Fast Track y Marco Jurídico para la Paz",
+  "tipo": "microdatos",
+  "productor": "Corte Constitucional, vía datos.gov.co",
+  "url": "https://www.datos.gov.co/d/3ipn-fy7x",
+  "url_datos": "https://www.datos.gov.co/resource/3ipn-fy7x.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0 International",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2017,
+   "hasta": 2018,
+   "huecos": "46 sentencias, del 9-mar-2017 (C-160/17) al 10-oct-2018."
+  },
+  "unidad": "sentencia",
+  "variables": [
+   "proceso",
+   "sentencia",
+   "fecha_sentencia",
+   "magistrado_a",
+   "asunto",
+   "sintesis",
+   "tema"
+  ],
+  "modulos": [
+   "politica",
+   "territorio"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Decisiones de la Corte sobre la implementación del Acuerdo de Paz con síntesis y tema. Útiles para modelar el cuello de botella judicial de la paz.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 a url y url_datos (JSON); API Socrata: conteo 46; 10 columnas; fechas 2017-03-09 a 2018-10-10; primera fila C-160/17 (Decreto Ley 2204 de 2016) con síntesis; actualizado el 26-ago-2025.",
+   "fecha": "2026-12"
+  },
+  "cita": "Corte Constitucional. Sentencias Fast Track y Marco Jurídico para la Paz. datos.gov.co, conjunto 3ipn-fy7x."
+ },
+ {
+  "id": "ley-1909-2018-estatuto-de-la-oposicion",
+  "nombre": "Ley Estatutaria 1909 de 2018: Estatuto de la Oposición Política",
+  "tipo": "documento",
+  "productor": "Congreso de la República (texto en la Secretaría del Senado)",
+  "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1909_2018.html",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2018,
+   "hasta": 2026,
+   "huecos": null
+  },
+  "unidad": "nacional-anual",
+  "variables": [],
+  "modulos": [
+   "politica",
+   "medios",
+   "alianzas"
+  ],
+  "usos": [
+   "estructura",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "plazo para declararse en oposición, independiente o de gobierno",
+    "valor": 1,
+    "unidad": "mes",
+    "contexto": "Dentro del mes siguiente al inicio del Gobierno; los partidos que inscribieron al elegido quedan como de gobierno",
+    "donde": "Art. 6"
+   },
+   {
+    "nombre": "plazo para entregar información oficial a la oposición",
+    "valor": 5,
+    "unidad": "días",
+    "contexto": "Desde la presentación de la solicitud",
+    "donde": "Art. 16"
+   },
+   {
+    "nombre": "financiación adicional para la oposición",
+    "valor": 0.05,
+    "unidad": "fracción del monto de funcionamiento permanente de los partidos con personería",
+    "contexto": "Partida adicional del Fondo Nacional de Financiación Política, repartida entre las organizaciones en oposición al Gobierno nacional",
+    "donde": "Art. 12"
+   },
+   {
+    "nombre": "curules para quienes siguen en votos a la fórmula presidencial",
+    "valor": 1,
+    "unidad": "curul en el Senado para quien sigue en votos al Presidente electo y 1 en la Cámara para quien sigue al Vicepresidente electo",
+    "contexto": "Derecho personal por el periodo de las corporaciones; integran las comisiones primeras",
+    "donde": "Art. 24"
+   },
+   {
+    "nombre": "inhabilidad para ser designado en cargos de autoridad",
+    "valor": 12,
+    "unidad": "meses",
+    "contexto": "Directivos y candidatos avalados de organizaciones en oposición no pueden ser designados en cargos de autoridad del Gobierno mientras se mantenga la declaración, ni dentro de los 12 meses siguientes a su retiro de la organización",
+    "donde": "Art. 29"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "32 artículos. Define tres posiciones (gobierno, independiente, oposición) y derechos de la oposición: financiación adicional, medios del Estado, réplica, mesas directivas, agenda, curules a quienes siguen en votos al Presidente y al Vicepresidente, información oficial (Art. 16), y transparencia en los planes plurianuales de inversión de los planes de desarrollo (Art. 22: publicar programas, proyectos y los congresistas autores de modificaciones). El texto de la Secretaría del Senado indica «Última actualización: 30 de noviembre de 2026» y señala partes condicionalmente exequibles. La declaración vigente de cada partido (ante el CNE) no se encontró como base abierta.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 solo sobre http:// (la ruta https:// no respondió en la verificación anterior); texto descargado (75.525 bytes) y leídos los arts. 6 (declaración dentro del mes siguiente al inicio del Gobierno), 12 (5 % del monto de funcionamiento permanente), 16 (5 días), 22, 24 (curul en Senado y en Cámara) y 29 (12 meses); art. 32 deroga los arts. 32 a 35 y 50 de la Ley 130; «Última actualización: 30 de noviembre de 2026» confirmada.",
+   "fecha": "2026-12"
+  },
+  "cita": "Colombia. Ley Estatutaria 1909 de 2018 (9 de julio), por medio de la cual se adoptan el Estatuto de la Oposición Política y algunos derechos a las organizaciones políticas independientes. Diario Oficial 50.649."
+ },
+ {
+  "id": "acto-legislativo-01-2003-reforma-politica",
+  "nombre": "Acto Legislativo 01 de 2003: reforma política (listas únicas, umbral y cifra repartidora)",
+  "tipo": "documento",
+  "productor": "Congreso de la República (texto en la Secretaría del Senado)",
+  "url": "http://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_01_2003.html",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2003,
+   "hasta": 2009,
+   "huecos": "Modificado por el Acto Legislativo 01 de 2009."
+  },
+  "unidad": "nacional-anual",
+  "variables": [],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "estructura",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "umbral para repartir curules en el Senado",
+    "valor": 0.02,
+    "unidad": "fracción de los votos sufragados",
+    "contexto": "Para las demás corporaciones, 50 % del cuociente electoral; las curules se reparten con cifra repartidora entre las listas que superen el mínimo",
+    "donde": "Art. 12 (nuevo art. 263 de la Constitución)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Primer cambio del régimen electoral después de 1991: lista y candidato único por partido, umbral y cifra repartidora. Explica el paso de la fragmentación de listas de los años noventa a bancadas; se aplicó desde las elecciones de 2006 (esto último no se verificó en el texto).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200; texto descargado y leído: art. 12 (nuevo art. 263): cifra repartidora con un mínimo no inferior al 2 % de los votos sufragados para Senado o 50 % del cuociente en las demás corporaciones; el art. 108 de la Constitución (en el mismo acto) fija también el 2 % para conservar la personería jurídica.",
+   "fecha": "2026-12"
+  },
+  "cita": "Colombia. Acto Legislativo 01 de 2003 (3 de julio), por el cual se adopta una reforma política constitucional."
+ },
+ {
+  "id": "acto-legislativo-01-2009-reforma-politica",
+  "nombre": "Acto Legislativo 01 de 2009: reforma política (umbral del 3 % y transfuguismo)",
+  "tipo": "documento",
+  "productor": "Congreso de la República (texto en la Secretaría del Senado)",
+  "url": "http://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_01_2009.html",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2009,
+   "hasta": 2026,
+   "huecos": null
+  },
+  "unidad": "nacional-anual",
+  "variables": [],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "estructura",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "umbral para repartir curules en el Senado",
+    "valor": 0.03,
+    "unidad": "fracción de los votos sufragados",
+    "contexto": "Para las demás corporaciones, 50 % del cuociente electoral",
+    "donde": "Art. 11 (art. 263 de la Constitución)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Sube el umbral del 2 % al 3 % para el Senado. El texto trata también las listas con voto preferente o cerradas y el reemplazo de faltas absolutas. La parte sobre transfuguismo no se leyó.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200; texto descargado y leído: art. 11 (art. 263 de la Constitución): umbral del 3 % para Senado y 50 % del cuociente en las demás; la personería jurídica también pasa al 3 %.",
+   "fecha": "2026-12"
+  },
+  "cita": "Colombia. Acto Legislativo 01 de 2009 (14 de julio), por el cual se modifican y adicionan unos artículos de la Constitución Política de Colombia."
+ },
+ {
+  "id": "ley-1475-2011-partidos-y-financiacion",
+  "nombre": "Ley 1475 de 2011: organización de los partidos, procesos electorales y financiación estatal",
+  "tipo": "documento",
+  "productor": "Congreso de la República (texto en la Secretaría del Senado)",
+  "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1475_2011.html",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2011,
+   "hasta": 2026,
+   "huecos": null
+  },
+  "unidad": "nacional-anual",
+  "variables": [],
+  "modulos": [
+   "politica",
+   "estado"
+  ],
+  "usos": [
+   "estructura",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "umbral de votación para recibir reposición estatal en corporaciones públicas",
+    "valor": 0.5,
+    "unidad": "fracción del umbral de la respectiva corporación",
+    "contexto": "Lista con el 50 % o más del umbral",
+    "donde": "Art. 21 (financiación estatal para las campañas electorales)"
+   },
+   {
+    "nombre": "votación mínima para recibir reposición en gobernaciones y alcaldías",
+    "valor": 0.04,
+    "unidad": "fracción de los votos válidos",
+    "contexto": "Candidato con el 4 % o más",
+    "donde": "Art. 21 (financiación estatal para las campañas electorales)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Art. 10, numeral 5: es falta de los directivos inscribir candidatos condenados (o que lleguen a serlo durante el periodo) por delitos de vinculación a grupos armados ilegales, narcotráfico, contra los mecanismos de participación democrática o de lesa humanidad. Art. 12, numeral 6 (condicionalmente exequible): ante condenas ejecutoriadas por esos delitos, el partido que inscribió al condenado no puede presentar candidato en la siguiente elección en la misma circunscripción (si faltan menos de 18 meses, tampoco terna). El párrafo siguiente del art. 12 dice que el partido pierde la personería jurídica si, al restarle los votos de los congresistas condenados por los delitos del numeral 5 del art. 10, no alcanza el umbral, con devolución de la financiación estatal en proporción a esos votos. Es la regla que traslada la sanción de la persona a la organización política. El texto de la Secretaría del Senado ya incluye reformas posteriores (por ejemplo, un numeral 7 añadido por la Ley 2453 de 2025). Los parámetros de financiación (50 % del umbral y 4 %) están en el art. 21; no se verificaron los demás artículos.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200; texto descargado (121.196 bytes) y leídos: art. 21 (50 % del umbral para corporaciones y 4 % de los votos válidos para gobernador o alcalde), art. 10 numeral 5 (candidatos condenados por vínculos con grupos armados) y, en el art. 12 (numeral 6 y párrafo siguiente), la regla de no presentar candidato y de pérdida de personería con devolución de financiación.",
+   "fecha": "2026-12"
+  },
+  "cita": "Colombia. Ley 1475 de 2011 (14 de julio), por la cual se adoptan reglas de organización y funcionamiento de los partidos y movimientos políticos, de los procesos electorales y se dictan otras disposiciones."
+ },
+ {
+  "id": "acto-legislativo-02-2015-equilibrio-de-poderes",
+  "nombre": "Acto Legislativo 02 de 2015: equilibrio de poderes y prohibición de la reelección presidencial",
+  "tipo": "documento",
+  "productor": "Congreso de la República (texto en la Secretaría del Senado)",
+  "url": "http://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_02_2015.html",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2015,
+   "hasta": 2026,
+   "huecos": null
+  },
+  "unidad": "nacional-anual",
+  "variables": [],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "estructura",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "umbral para repartir curules en el Senado",
+    "valor": 0.03,
+    "unidad": "fracción de los votos válidos",
+    "contexto": "Redacción del acto: 3 % de los votos válidos para Senado o 50 % del cuociente en las demás corporaciones; voto preferente con los votos solo por partido contados para umbral y cifra repartidora",
+    "donde": "Art. 21 (artículo 263 de la Constitución, renumerado)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Prohíbe la reelección presidencial: la prohibición solo puede reformarse por referendo de iniciativa popular o asamblea constituyente. Cierra el ciclo abierto por la reelección inmediata de 2005 (Acto Legislativo 02 de 2004, cuyo texto no se pudo leer). Contiene también reglas de voto preferente.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200; texto descargado y leídos: art. 21 (3 % de los votos válidos para Senado y 50 % del cuociente en las demás corporaciones; voto preferente) y art. 197 de la Constitución (sin reelección presidencial; solo reformable por referendo de iniciativa popular o asamblea constituyente); los arts. 15 a 18 del acto figuran como inexequibles.",
+   "fecha": "2026-12"
+  },
+  "cita": "Colombia. Acto Legislativo 02 de 2015 (1 de julio), por medio del cual se adopta una reforma de equilibrio de poderes y reajuste institucional."
+ },
+ {
+  "id": "ley-130-1994-estatuto-basico-partidos",
+  "nombre": "Ley 130 de 1994: estatuto básico de los partidos y movimientos políticos",
+  "tipo": "documento",
+  "productor": "Congreso de la República (texto en la Secretaría del Senado)",
+  "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0130_1994.html",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 1994,
+   "hasta": 2018,
+   "huecos": "Los artículos 32 a 35 y 50 fueron derogados por la Ley 1909 de 2018."
+  },
+  "unidad": "nacional-anual",
+  "variables": [],
+  "modulos": [
+   "politica"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Primer estatuto de partidos de la Constitución de 1991 (incluye financiación estatal y oposición que luego se rehicieron). Comprobado en el texto: los arts. 32 a 35 figuran derogados por el art. 32 de la Ley 1909 de 2018; el art. 50 no se localizó en el texto descargado. No se leyó el resto del articulado.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200; texto descargado (83.261 bytes), leído el título y los arts. 32 a 35 (derogados); el resto no se leyó.",
+   "fecha": "2026-12"
+  },
+  "cita": "Colombia. Ley 130 de 1994 (23 de marzo), por la cual se dicta el estatuto básico de los partidos y movimientos políticos, se dictan normas sobre su financiación y la de las campañas electorales y se dictan otras disposiciones."
+ },
+ {
+  "id": "constitucion-1991-rev-2015-constitute",
+  "nombre": "Constitución de Colombia de 1991 (rev. 2015), texto en Constitute",
+  "tipo": "documento",
+  "productor": "Comparative Constitutions Project, vía Constitute (Oxford University Press)",
+  "url": "https://www.constituteproject.org/constitution/Colombia_2015",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 1991,
+   "hasta": 2015,
+   "huecos": "Texto con las reformas hasta 2015; las posteriores no están. Para el texto vigente usar la Secretaría del Senado."
+  },
+  "unidad": "nacional-anual",
+  "variables": [],
+  "modulos": [
+   "politica",
+   "estado",
+   "religion"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Texto en inglés traducido por el Instituto Max Planck, con etiquetas temáticas del Comparative Constitutions Project (por ejemplo, el tema de la religión): permite buscar y comparar derechos, poderes y procedimientos. Solo se verificó el título y el comienzo del preámbulo.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: HTTP 200 text/html a https://www.constituteproject.org/constitution/Colombia_2015; título «Colombia 1991 (rev. 2015)» leído; no se leyó el articulado.",
+   "fecha": "2026-12"
+  },
+  "cita": "Constitute. Colombia 1991 (rev. 2015). Comparative Constitutions Project, Oxford University Press. https://www.constituteproject.org/constitution/Colombia_2015"
+ },
+ {
+  "id": "cev-caso-parapolitica-2022",
+  "nombre": "Comisión de la Verdad: Caso Parapolítica",
+  "tipo": "documento",
+  "productor": "Comisión para el Esclarecimiento de la Verdad",
+  "url": "https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2006,
+   "hasta": 2022,
+   "huecos": "Solo senadores, representantes y gobernadores con sentencia condenatoria; no cubre concejales, alcaldes ni diputados."
+  },
+  "unidad": "sentencia",
+  "variables": [
+   "sentencia, fecha, movimiento político, departamento y bloque paramilitar de cada condenado (cuadros 2.1 en adelante)"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas",
+   "territorio"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "sentencias condenatorias analizadas, 2006-2022",
+    "valor": 88,
+    "unidad": "sentencias",
+    "contexto": "35 contra senadores, 37 contra representantes a la Cámara y 16 contra gobernadores; 18 de los 32 departamentos; 12 partidos y movimientos; 16 estructuras de las AUC",
+    "donde": "sección 2 «El fenómeno en datos», pp. 21-23"
+   },
+   {
+    "nombre": "proporción de congresistas influidos, según los jefes de las AUC",
+    "valor": 0.35,
+    "unidad": "fracción de congresistas en ambas cámaras",
+    "contexto": "Afirmación de los jefes de las AUC citada por el informe: no es un hallazgo judicial; el informe la presenta como dicho de los paramilitares",
+    "donde": "introducción, p. 6"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Informe oficial; hay cuadros con el nombre de cada condenado, su partido, su departamento y el bloque. Respetar la regla del encargo: usar solo agregados e hitos con fallo judicial, con el estado del proceso (el informe reconoce procesos todavía abiertos y condenados admitidos en la JEP).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: PDF descargado (1.397.793 bytes; 205 pp.) y leídas la introducción (p. 6: 35 % «en palabras de los jefes de las AUC», no hallazgo judicial; 88 sentencias entre 2006 y 2022) y la sección 2 (pp. 21-23: 35 contra senadores, 37 contra representantes y 16 contra gobernadores; 18 de 32 departamentos; 12 partidos y movimientos; 16 estructuras de las AUC); todo coincide con la ficha.",
+   "fecha": "2026-12"
+  },
+  "cita": "Comisión para el Esclarecimiento de la Verdad (2022). Caso Parapolítica. Bogotá. https://www.comisiondelaverdad.co/sites/default/files/descargables/2022-08/Caso%20Parapoli%CC%81tica.pdf"
+ },
+ {
+  "id": "corte-suprema-ictj-parapolitica-2007-2010",
+  "nombre": "Procesos contra aforados constitucionales (parapolítica): compilación de autos y sentencias de la Corte Suprema, dic-2007 a sep-2010",
+  "tipo": "documento",
+  "productor": "Corte Suprema de Justicia, Sala de Casación Penal, con el Centro Internacional para la Justicia Transicional (ICTJ)",
+  "url": "https://cortesuprema.gov.co/corte/wp-content/uploads/publicaciones/procesoaforados.pdf",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2007,
+   "hasta": 2010,
+   "huecos": "Dic-2007 a sep-2010; 455 páginas más un CD-ROM."
+  },
+  "unidad": "auto-o-sentencia",
+  "variables": [
+   "autos y sentencias de la Sala de Casación Penal"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "La fuente primaria judicial de la primera ola. Sirve para describir el mecanismo (acuerdos, apoyo electoral, contraprestaciones) con citas de los fallos. Compilación de 2010 (ISBN 978-958-99465-3-4). No se extrajeron cifras.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: PDF descargado (3.353.681 bytes) y leídas portada y ficha editorial: 455 p. + 1 CD-ROM, ISBN 978-958-99465-3-4, diciembre de 2010, editores Gonzalez Lemus y Bernal Sarmiento; no se extrajeron cifras.",
+   "fecha": "2026-12"
+  },
+  "cita": "Corte Suprema de Justicia y ICTJ (2010). Procesos contra aforados constitucionales -parapolítica-: compilación de decisiones de la Corte Suprema de Justicia, diciembre de 2007 a septiembre de 2010. Bogotá: Centro Internacional para la Justicia Transicional."
+ },
+ {
+  "id": "acemoglu-robinson-santos-2013-monopolio-violencia",
+  "nombre": "The Monopoly of Violence: Evidence from Colombia (versión NBER W15578 y artículo del JEEA)",
+  "tipo": "estudio",
+  "productor": "D. Acemoglu, J. A. Robinson, R. J. Santos",
+  "url": "https://www.nber.org/papers/w15578",
+  "url_datos": "https://www.nber.org/system/files/working_papers/w15578/w15578.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1991,
+   "hasta": 2006,
+   "huecos": "Ataques de actores armados 1997-2005 (CEDE) y desplazamiento 1997-2006 (Acción Social); resultados de Senado, Cámara y Presidencia 1991-2006."
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "ataques paramilitares y guerrilleros por 1.000 habitantes",
+   "votación de terceros partidos",
+   "concentración electoral (votación de la lista ganadora)",
+   "votaciones nominales de dos leyes en el Senado"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas",
+   "territorio"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "efecto de alta presencia paramilitar sobre la votación de terceros partidos al Senado en 2002",
+    "valor": 13.71,
+    "unidad": "puntos porcentuales",
+    "contexto": "Alta presencia = ataques sobre el percentil 75 (1997-2005); error estándar 1,98; en 2006: 14,54 (e.e. 1,99); el voto medio de terceros antes de 2001 era cerca de 15 %. Las estimaciones con la medida continua dan 20,97 (3,14) y 22,10 (3,19)",
+    "donde": "Tabla 3, col. 4 (p. 55 del PDF de NBER)"
+   },
+   {
+    "nombre": "efecto sobre la votación de terceros en la Cámara",
+    "valor": 8,
+    "unidad": "puntos porcentuales (aproximado)",
+    "contexto": "Tras el involucramiento político de las AUC; el texto lo da como cercano a 8",
+    "donde": "Tabla 4 (p. 56 del PDF) y texto que la sigue"
+   },
+   {
+    "nombre": "efecto sobre la concentración de la votación de la lista ganadora en 2002",
+    "valor": 4.5,
+    "unidad": "puntos porcentuales (punto medio de 4 a 5)",
+    "contexto": "Antes de 2001 la lista ganadora sacaba cerca de 30 %; el efecto desaparece en 2006",
+    "donde": "Tabla 6 (p. 58 del PDF) y texto"
+   },
+   {
+    "nombre": "votos adicionales del candidato presidencial ganador en municipios de alta presencia paramilitar",
+    "valor": 11.45,
+    "unidad": "puntos porcentuales",
+    "contexto": "Comparado con el ganador de 1998; error estándar 1,67; más fuerte en 2006",
+    "donde": "Tabla 7, col. 4 (p. 59 del PDF)"
+   },
+   {
+    "nombre": "relación entre la votación de la lista en áreas paramilitares y la proporción de sus senadores arrestados",
+    "valor": 1.38,
+    "unidad": "coeficiente",
+    "contexto": "Error estándar 0,42",
+    "donde": "Tabla 8, col. 2 (p. 60 del PDF)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Son asociaciones estimadas por los autores con diseños de diferencias; no establecen responsabilidad de ninguna persona. Es el parámetro más citado para la transición de «violencia» a «control del voto». La última cifra viene de la versión de trabajo del NBER: puede diferir de la del JEEA (2013, vol. 11, pp. 5-44). No se encontró paquete de replicación: los datos de conflicto son del CEDE (solicitud) y los de elecciones, de la Registraduría.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: PDF del NBER (w15578, dic-2009; 946.153 bytes, 68 pp.) descargado y leído el texto de las secciones 4 y 5 y de las tablas 3 a 8: Tabla 3 col. 4 (p. 55): 13,71 (e.e. 1,98) en 2002 y 14,54 (1,99) en 2006; col. 1: 20,97 (3,14) y 22,10 (3,19); Cámara ≈ 8 (Tabla 4, p. 56, texto); concentración 4-5 puntos (Tabla 6, p. 58; lista ganadora ≈ 30 % antes de 2001); Tabla 7 col. 4 (p. 59): 11,45 (1,67); Tabla 8 col. 2 (p. 60): 1,38 (0,42); datos de CEDE 1997-2005 y Acción Social 1997-2006 confirmados en la sección de datos. Todos coinciden con la ficha.",
+   "fecha": "2026-12"
+  },
+  "cita": "Acemoglu, D., Robinson, J. A. y Santos, R. J. (2013). The Monopoly of Violence: Evidence from Colombia. Journal of the European Economic Association 11(S1): 5-44. NBER Working Paper 15578."
+ },
+ {
+  "id": "fergusson-robinson-torvik-vargas-2016-need-for-enemies",
+  "nombre": "The Need for Enemies",
+  "tipo": "estudio",
+  "productor": "L. Fergusson, J. A. Robinson, R. Torvik, J. F. Vargas",
+  "url": "https://www.nber.org/papers/w18313",
+  "url_datos": "https://ragnarto.folk.ntnu.no/EnemiesEJ.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2002,
+   "hasta": 2009,
+   "huecos": "Eventos del conflicto 2002-2009 a partir de Noche y Niebla (CINEP) y 305 Consejos Comunales del presidente (2002-2010)."
+  },
+  "unidad": "municipio-mensual",
+  "variables": [
+   "acciones militares del gobierno por municipio-día",
+   "ataques guerrilleros",
+   "visitas del Presidente (Consejos Comunales)",
+   "población rural, pobreza (NBI), distancias"
+  ],
+  "modulos": [
+   "politica",
+   "territorio",
+   "alianzas"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "caída de la actividad militar del gobierno tras las tres mayores derrotas de las FARC (efecto «Post»)",
+    "valor": -0.00121,
+    "unidad": "acciones por municipio-día",
+    "contexto": "Error estándar 0,000131; media previa de 0,00211 por día, que cae a 0,00074 (alrededor de un tercio); efectos fijos por municipio",
+    "donde": "Tabla 3, panel (d), col. 1 (p. 1038)"
+   },
+   {
+    "nombre": "caída adicional en municipios visitados por el Presidente (Consejos Comunales)",
+    "valor": -0.00148,
+    "unidad": "acciones por municipio-día",
+    "contexto": "Error estándar 0,000515. Los tres eventos son la muerte de Raúl Reyes, la muerte de Marulanda y el rescate de Ingrid Betancourt; con controles geográficos y de departamento el término sigue negativo y significativo en los paneles individuales (en el panel (a): −0,00139 y −0,00132)",
+    "donde": "Tabla 3, panel (d), col. 1 (p. 1038)"
+   },
+   {
+    "nombre": "actividad del gobierno antes y después, municipios con y sin Consejos Comunales",
+    "valor": "0,00421 a 0,00152 con; 0,00187 a 0,00065 sin",
+    "unidad": "acciones por municipio-día",
+    "contexto": "Ventana de 12 meses antes y después de las tres derrotas de las FARC",
+    "donde": "Tabla 1 y texto de las secciones 3.2 y 3.3 (pp. 1033-1036)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Muestra que quien gana votos por combatir al enemigo tiene incentivos a no acabar la tarea: la caída es mayor donde el voto es más sensible. Es una pieza para el módulo de incentivos de los políticos en un conflicto. El artículo dice que sus datos y programas están en el sitio de la revista (Economic Journal): esa página devuelve 403 a curl, así que el paquete no se pudo verificar. El valor de la media de 0,00211 viene del texto; no se reprodujeron los resultados.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: PDF de NTNU (308.200 bytes, 38 pp.) descargado y leídos Tabla 1 (pp. 1033-1034 del artículo: 0,00211 → 0,00074 en general; 0,00421 → 0,00152 con Consejos; 0,00187 → 0,00065 sin ellos; 305 Consejos Comunales) y Tabla 3 (p. 1038): panel (d) col. 1: Post −0,00121 (0,000131) y CC×post −0,00148 (0,000515); panel (a) cols. 2-3: −0,00139 y −0,00132. El paquete de la revista (Wiley) no se pudo abrir.",
+   "fecha": "2026-12"
+  },
+  "cita": "Fergusson, L., Robinson, J. A., Torvik, R. y Vargas, J. F. (2016). The Need for Enemies. The Economic Journal 126(593): 1018-1054. doi:10.1111/ecoj.12174. NBER Working Paper 18313."
+ },
+ {
+  "id": "dube-naidu-2015-bases-bullets-ballots",
+  "nombre": "Bases, Bullets and Ballots: the effect of U.S. military aid on political conflict in Colombia",
+  "tipo": "estudio",
+  "productor": "O. Dube y S. Naidu",
+  "url": "https://www.nber.org/papers/w20213",
+  "url_datos": "https://data.nber.org/data-appendix/w20213/140611_SI_appendix.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1988,
+   "hasta": 2005,
+   "huecos": "936 municipios con datos de conflicto del CERAC y del CEDE; 34 municipios con bases militares (32 en la muestra)."
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "ataques paramilitares, guerrilleros y del gobierno",
+   "ayuda militar y antinarcóticos de EE. UU. (USAID Greenbook)",
+   "índice de Golosov de competitividad política",
+   "homicidios en años electorales"
+  ],
+  "modulos": [
+   "politica",
+   "externo",
+   "territorio",
+   "alianzas"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "efecto de la ayuda de EE. UU. sobre los ataques paramilitares en municipios con base (MCO)",
+    "valor": 0.0015,
+    "unidad": "ataques adicionales por cada 1 % más de ayuda",
+    "contexto": "Equivale a 1,5 % por encima de la media de 0,103 ataques; con la ayuda creciendo 92 % anual en promedio entre 1988 y 2005, implica un aumento diferencial de 138 %",
+    "donde": "Tabla I, col. 1 (texto pp. 18-19 del PDF)"
+   },
+   {
+    "nombre": "efecto de la ayuda sobre los ataques paramilitares (variables instrumentales)",
+    "valor": 3,
+    "unidad": "% más de ataques por cada 1 % más de ayuda",
+    "contexto": "En municipios con base frente a sin base; para ataques del gobierno: 2,6 %",
+    "donde": "Tabla I, cols. 4-6 (texto p. 19 del PDF)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Artículo publicado en el Journal of Politics 77(1): 249-267 (2015). La ayuda de EE. UU. aumentó los ataques paramilitares, no los guerrilleros, y los homicidios paramilitares en años electorales, sobre todo donde la competencia política es mayor. El apéndice de datos del NBER solo contiene el apéndice de información suplementaria y un readme, no los datos. Sirve para el módulo externo y para el vínculo entre fuerzas armadas, grupos armados ilegales y elecciones.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: PDF del NBER (w20213; 513.018 bytes) y apéndice SI (220.633 bytes) descargados; leídos: 936 municipios, 34 con bases (32 en la muestra), CERAC, Golosov, USAID Greenbook; Tabla I col. 1 = 0,150 → «0,0015 más sobre una media de 0,103» y ayuda +92 % anual (1988-2005) → +138 %; IV cols. 4-6: 3 % paramilitares y 2,6 % gobierno. Coinciden con la ficha.",
+   "fecha": "2026-12"
+  },
+  "cita": "Dube, O. y Naidu, S. (2015). Bases, Bullets, and Ballots: The Effect of U.S. Military Aid on Political Conflict in Colombia. The Journal of Politics 77(1): 249-267. NBER Working Paper 20213."
+ },
+ {
+  "id": "fergusson-querubin-ruiz-vargas-2021-real-winners-curse",
+  "nombre": "Replication data for: The Real Winner's Curse (alcaldías 1997-2011, municipios)",
+  "tipo": "replicacion",
+  "productor": "L. Fergusson, P. Querubín, N. A. Ruiz, J. F. Vargas",
+  "url": "https://doi.org/10.7910/DVN/KQU3RR",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3465784",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "tsv",
+  "cobertura": {
+   "desde": 1997,
+   "hasta": 2011,
+   "huecos": "Cinco elecciones de alcalde (1997, 2000, 2003, 2007, 2011); 9.216 filas (pares ganador-segundo) de 1.006 municipios."
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "year",
+   "muni_code",
+   "vote_share",
+   "left_mayor",
+   "right_mayor",
+   "parvio_ip4_pc",
+   "votes",
+   "party_code",
+   "pobl_tot",
+   "indrural",
+   "altura",
+   "coca94d",
+   "Violencia_48_a_53"
+  ],
+  "modulos": [
+   "politica",
+   "territorio",
+   "alianzas"
+  ],
+  "usos": [
+   "parametro",
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "efecto de la elección ajustada de un partido de izquierda excluido sobre eventos violentos de paramilitares",
+    "valor": 1,
+    "unidad": "desviación estándar",
+    "contexto": "Diseño de regresión discontinua; no hay efecto sobre la guerrilla ni cuando ganan la derecha u otros partidos nuevos",
+    "donde": "resumen del artículo (metadatos de Dataverse); la tabla exacta no se extrajo: pendiente"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Paquete completo con 5 archivos de datos (complete_sample, Incumbency, RDD_BL_fco, RDD_new_fco, RDD_right_fco), libros de códigos en PDF y los .do de cada tabla. Los resultados electorales vienen de la Registraduría compilados por Pachón y Sánchez (2014) y la violencia de Restrepo, Vargas y Spagat (2003) actualizada por la Universidad del Rosario hasta 2014. Incluye un indicador de La Violencia 1948-1953 por municipio. El código de municipio sigue el código DANE de 4 o 5 dígitos (por ejemplo 5002 para Abejorral). Es una de las pocas fuentes municipales con elecciones locales listas para usar.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: Dataverse (38 archivos; sin licencia declarada): descargado complete_sample.tab (1.955.588 bytes): 9.216 filas, 1.006 municipios, años 1997, 2000, 2003, 2007 y 2011; variables comprobadas; el efecto de +1 desviación estándar viene del resumen del artículo, no de una tabla: pendiente.",
+   "fecha": "2026-12"
+  },
+  "cita": "Fergusson, L., Querubín, P., Ruiz, N. A. y Vargas, J. F. (2021). The Real Winner's Curse. American Journal of Political Science 65(1): 52-68. doi:10.1111/ajps.12508. Datos: doi:10.7910/DVN/KQU3RR."
+ },
+ {
+  "id": "daly-alcaldes-con-vinculos-paramilitares",
+  "nombre": "Replication data for: How Do Violent Politicians Govern? The Case of Paramilitary-Tied Mayors in Colombia",
+  "tipo": "replicacion",
+  "productor": "S. Z. Daly",
+  "url": "https://doi.org/10.7910/DVN/K1A9U0",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/5342288",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "tsv",
+  "cobertura": {
+   "desde": 1981,
+   "hasta": 2019,
+   "huecos": "Datos originales de alcaldes vinculados a paramilitares de 1988 a 2015, derivados de 42.000 páginas de sentencias de la Corte Suprema. Panel de 1.128 municipios con 40.464 filas; 358 filas con tratamiento (alcalde vinculado ganó por margen estrecho)."
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "criminal_pact",
+   "para_mov",
+   "treatment",
+   "Thefts",
+   "Robberies_P",
+   "Bodily_Harm",
+   "Education",
+   "Infant",
+   "Police_R",
+   "Education_spend",
+   "fiscal",
+   "Corruption",
+   "log_attacks_FARC_pp",
+   "log_attacks_AUC_pp",
+   "log_FARC_control",
+   "log_AUC_control"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas",
+   "estado",
+   "territorio"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Con regresión discontinua en elecciones ajustadas, el resumen dice que ser gobernado por un alcalde vinculado a una milicia reduce la inseguridad y el delito, pero perjudica otros bienes públicos, sobre todo la educación. No se extrajeron valores de las tablas. El libro de códigos está en Codebook.tab. Variables derivadas de sentencias judiciales: tratar solo en agregado y con el estado del proceso.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: Dataverse (9 archivos; sin licencia declarada): descargado «Replication data.tab» (5.232.477 bytes): 40.464 filas, 1.128 municipios, años 1981-2019, treatment = 1 en 358 filas, 39 columnas (las 16 de la ficha existen); el resumen del artículo confirma 1988-2015 y las 42.000 páginas de sentencias de la Corte Suprema.",
+   "fecha": "2026-12"
+  },
+  "cita": "Daly, S. Z. (2021). Replication data for: How Do Violent Politicians Govern? The Case of Paramilitary-Tied Mayors in Colombia. Harvard Dataverse, doi:10.7910/DVN/K1A9U0."
+ },
+ {
+  "id": "nieto-matiz-alcaldes-paramilitares-capacidad-fiscal",
+  "nombre": "Replication data for: When the state becomes complicit: mayors, criminal actors, and the deliberate weakening of the local state in Colombia",
+  "tipo": "replicacion",
+  "productor": "C. Nieto-Matiz",
+  "url": "https://doi.org/10.7910/DVN/NRO1SV",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6574537",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "otro (R, .rda)",
+  "cobertura": {
+   "desde": 2007,
+   "hasta": null,
+   "huecos": "Municipios con elecciones de 2007 ajustadas; los años de impuestos posteriores no se verificaron."
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "recaudo del impuesto predial",
+   "avalúos catastrales",
+   "formalización de tierras",
+   "instituciones judiciales locales"
+  ],
+  "modulos": [
+   "politica",
+   "estado",
+   "tierra",
+   "alianzas"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Según el resumen, la victoria de un alcalde afín a los paramilitares en 2007 redujo el recaudo del predial en los años siguientes y debilitó el catastro y la justicia local. Une los módulos de política, capacidad fiscal local y tierra. Archivo .rda de 203.565 bytes con libro de códigos en PDF; no se abrió porque no hay R en el entorno. El libro de códigos no define quién es un alcalde «afín a los paramilitares»: la clasificación es del artículo (a nivel de partido ganador) y su base judicial no se verificó aquí; usar solo en agregado.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: Dataverse (CC0 1.0, 5 archivos): descargado crimcollusion_colombia_main.rda (203.565 bytes, gzip de R; no se abrió: sin R) y leído el libro de códigos en PDF; el resumen del artículo confirma el efecto sobre el predial en 2007.",
+   "fecha": "2026-12"
+  },
+  "cita": "Nieto-Matiz, C. (2022). Replication data for: When the state becomes complicit. Harvard Dataverse, doi:10.7910/DVN/NRO1SV."
+ },
+ {
+  "id": "arjona-chacon-garcia-montoya-asesinatos-politicos",
+  "nombre": "Replication materials for: The Impact of Political Assassinations on Turnout: Evidence from Colombia",
+  "tipo": "replicacion",
+  "productor": "A. Arjona, M. Chacón, L. García-Montoya",
+  "url": "https://doi.org/10.7910/DVN/CHXJRF",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/10806936",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "tsv",
+  "cobertura": {
+   "desde": 1934,
+   "hasta": 2023,
+   "huecos": "El panel de muertes y atentados contra políticos locales tiene filas solo para municipios-año con eventos (1.966 filas); el resumen habla de cerca de 2.000 asesinatos entre 1980 y 2023."
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "mayor_kills",
+   "mayor_att",
+   "council_kills",
+   "council_att",
+   "candidate_kills",
+   "candidate_att",
+   "exmayor_kills",
+   "any_kills",
+   "any_att"
+  ],
+  "modulos": [
+   "politica",
+   "territorio",
+   "sociedad"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "muertes de políticos locales en el archivo, por año (suma de any_kills)",
+    "valor": "11 (1980), 24 (1985), 125 (1988), 84 (1990), 61 (1995), 111 (2000), 108 (2002), 39 (2005), 19 (2010), 14 (2015), 16 (2019), 11 (2020)",
+    "unidad": "asesinatos por año",
+    "contexto": "Total del archivo: 1.876. Cálculo propio sobre kill_panel_calendar_year.tab",
+    "donde": "kill_panel_calendar_year.tab"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Único conjunto abierto encontrado de violencia dirigida contra candidatos y funcionarios locales con base municipal desde 1934. Según el resumen, los asesinatos reducen la participación a corto y mediano plazo, incluso después del acuerdo de paz. Incluye además coordenadas, un panel de variables municipales (panel_datos_municipales.tab, 41.516 filas) y variables de posconflicto. El código municipal es el DANE (codemun).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: Dataverse (CC0 1.0, 14 archivos): descargado kill_panel_calendar_year.tab (226.118 bytes): 1.966 filas, año 1934 a 2023, suma de any_kills 1.876; recalculados 11 (1980), 24 (1985), 125 (1988), 84 (1990), 61 (1995), 111 (2000), 108 (2002), 39 (2005), 19 (2010), 14 (2015), 16 (2019), 11 (2020); resumen: casi 2.000 asesinatos 1980-2023.",
+   "fecha": "2026-12"
+  },
+  "cita": "Arjona, A., Chacón, M. y García-Montoya, L. (2025). Replication materials for «The Impact of Political Assassinations on Turnout: Evidence from Colombia». Harvard Dataverse, doi:10.7910/DVN/CHXJRF."
+ },
+ {
+  "id": "rueda-2017-compra-de-votos-tamano-de-mesa",
+  "nombre": "Replication data for: Small Aggregates, Big Manipulation: Vote Buying Enforcement and Collective Monitoring",
+  "tipo": "replicacion",
+  "productor": "M. R. Rueda",
+  "url": "https://doi.org/10.7910/DVN/K6ZOOW",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/2796070",
+  "acceso": "abierto",
+  "licencia": "CC0 (según los términos de uso del conjunto)",
+  "formato": "otro (zip con datos, Stata y Matlab)",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "Años y cobertura no verificados; usa reportes de monitores y encuestas de Colombia."
+  },
+  "unidad": "mesa de votación",
+  "variables": [
+   "tamaño medio de la mesa de votación",
+   "reportes de manipulación electoral de monitores y ciudadanos",
+   "encuesta de compra de votos"
+  ],
+  "modulos": [
+   "politica",
+   "sociedad"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Datasets.zip pesa 34,4 MB. Resultado según el resumen: correlación negativa robusta entre el tamaño medio de la mesa y varias medidas de compra de votos. Sirve para el módulo de clientelismo (oferta de votos y control del corredor político). No se descargó.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: Dataverse (8 archivos; términos: CC0): descargado Datasets.zip (34.441.128 bytes) y listado su contenido (Amelia_MI_datasets, Controls, etc., con .dta y .xls); no se abrieron los datos; el resumen confirma la correlación negativa entre tamaño de mesa y compra de votos.",
+   "fecha": "2026-12"
+  },
+  "cita": "Rueda, M. R. (2017). Small Aggregates, Big Manipulation: Vote Buying Enforcement and Collective Monitoring. American Journal of Political Science 61(1): 163-177. doi:10.1111/ajps.12260. Datos: doi:10.7910/DVN/K6ZOOW."
+ },
+ {
+  "id": "duque-salazar-2026-elites-locales-candidatos-con-vinculos-armados",
+  "nombre": "Replication data for: Bulwarks or Enablers? Political Elites' Attitudes to Political Candidates with Armed Group Linkages",
+  "tipo": "replicacion",
+  "productor": "J. D. Duque-Salazar, S. Håkansson, H. Fjelde",
+  "url": "https://doi.org/10.7910/DVN/ITJEUS",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/14195403",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "otro (R, .rds)",
+  "cobertura": {
+   "desde": null,
+   "hasta": 2026,
+   "huecos": "Experimento con 11.392 élites políticas locales de Colombia; año de campo no verificado."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "preferencias de selectores de candidatos",
+   "rumor de vínculos con grupos armados",
+   "experiencia, trayectoria, apoyo popular y avales"
+  ],
+  "modulos": [
+   "politica",
+   "alianzas"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Según el resumen, los candidatos con rumores de vínculos con grupos armados reciben una penalización significativa de los selectores locales, pero otros rasgos la compensan en parte. Da un parámetro de cuánto pesa la sospecha de vínculos armados frente a la experiencia al elegir candidatos. Archivo .rds de 664 KB; no se abrió. El resumen se leyó solo en parte.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: Dataverse (CC0 1.0, publicado 9-oct-2026; 4 archivos): descargado Survey_data.rds (664.003 bytes; gzip de R, no abierto); el resumen completo confirma el experimento con 11.392 élites locales y la penalización por rumores de vínculos armados.",
+   "fecha": "2026-12"
+  },
+  "cita": "Duque-Salazar, J. D., Håkansson, S. y Fjelde, H. (2026). Replication data for: Bulwarks or Enablers? Harvard Dataverse, doi:10.7910/DVN/ITJEUS."
+ },
+ {
+  "id": "lara-rodriguez-plebiscito-2016-municipal",
+  "nombre": "Why does a nation choose to remain at civil war? (plebiscito de 2016 por municipio)",
+  "tipo": "panel",
+  "productor": "J. S. Lara-Rodríguez",
+  "url": "https://doi.org/10.7910/DVN/KRQQY8",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6081614",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 2016,
+   "hasta": 2016,
+   "huecos": "1.122 municipios; archivo con separador «;» y codificación Latin-1. El resultado no viene en votos sino en porcentajes."
+  },
+  "unidad": "municipio-anual",
+  "variables": [
+   "Yes",
+   "No",
+   "Yes_dummy",
+   "No_dummy",
+   "FARC",
+   "Paras",
+   "Voter_turn",
+   "Victims",
+   "Rural_pove",
+   "Coca",
+   "Distance",
+   "Population"
+  ],
+  "modulos": [
+   "politica",
+   "territorio",
+   "opinion"
+  ],
+  "usos": [
+   "validacion",
+   "calibracion"
+  ],
+  "parametros": [
+   {
+    "nombre": "promedio simple del voto «Sí» entre municipios",
+    "valor": 52.4,
+    "unidad": "% de los votos",
+    "contexto": "Cálculo propio sobre 1.122 municipios; 546 (49 %) con «Sí» menor a 50 %; ponderado por población: 51,0 %",
+    "donde": "Geo_data.csv, columna Yes"
+   },
+   {
+    "nombre": "promedio del «Sí» en municipios con presencia de las FARC (índice > 0) y sin ella",
+    "valor": "54,9 frente a 50,2",
+    "unidad": "% de los votos",
+    "contexto": "514 y 608 municipios; cálculo propio. Correlación del «Sí» con pobreza rural: 0,51; con participación: −0,23",
+    "donde": "Geo_data.csv, columnas Yes, FARC, Rural_pove, Voter_turn"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Es una compilación de un tercero, no la fuente oficial: sirve de patrón de validación (el «Sí» fue mayor donde hubo más conflicto y pobreza rural), pero los resultados oficiales por municipio y puesto deben salir de la Registraduría (no verificada) o de la base del CEDE. El código de municipio (MPIO_CCNCT) es el DANE, sin cero inicial en departamentos de un dígito.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: Dataverse (CC0 1.0): descargado Geo_data.csv (222.800 bytes; «;» y Latin-1): 1.122 filas; recalculados: Yes medio 52,38, 546 con menos de 50, ponderado por población 51,05, FARC>0 514 con 54,9 y 608 sin ella con 50,2, correlaciones 0,51 (pobreza rural) y −0,23 (participación); todo coincide.",
+   "fecha": "2026-12"
+  },
+  "cita": "Lara-Rodríguez, J. S. (2022). Why does a nation choose to remain at civil war? Harvard Dataverse, doi:10.7910/DVN/KRQQY8."
+ },
+ {
+  "id": "munoz-pachon-2020-plebiscito-perfiles-de-votantes",
+  "nombre": "«Paz sí, pero no así»? Voter Profiles and Attitudes Toward the 2016 Colombian Peace Agreement (encuesta y LAPOP 2016)",
+  "tipo": "encuesta",
+  "productor": "M. Muñoz y M. Pachón",
+  "url": "https://doi.org/10.7910/DVN/GJNY3C",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3985741",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "tsv (.tab; 1.385 filas y 131 columnas en LAPS-colombpeaceatts.tab)",
+  "cobertura": {
+   "desde": 2016,
+   "hasta": 2016,
+   "huecos": "Encuesta antes del plebiscito, muestra presencial de Bogotá y muestra en línea; más el archivo LAPOP Colombia 2016."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "predisposiciones políticas",
+   "actitudes frente al acuerdo",
+   "componentes: pro-gobierno, derecha conservadora, identidad evangélica"
+  ],
+  "modulos": [
+   "politica",
+   "opinion",
+   "religion"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Con análisis de componentes principales identifica tres perfiles de votante: pro-gobierno, derecha conservadora y con identidad religiosa evangélica. Útil para el módulo de religión y política. La muestra de Bogotá no es nacional.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F07: Dataverse (CC0 1.0; 3 archivos): descargado LAPS-colombpeaceatts.tab (883.217 bytes): 1.385 filas y 131 columnas; el resumen confirma la encuesta de Bogotá más la muestra en línea y los tres perfiles (pro-gobierno, derecha conservadora, identidad evangélica).",
+   "fecha": "2026-12"
+  },
+  "cita": "Muñoz, M. y Pachón, M. (2020). «Paz sí, pero no así»? Voter Profiles and Attitudes Toward the 2016 Colombian Peace Agreement. Harvard Dataverse, doi:10.7910/DVN/GJNY3C."
+ }
+]

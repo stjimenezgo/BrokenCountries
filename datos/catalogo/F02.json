@@ -1,0 +1,2325 @@
+[
+  {
+    "id": "f02-junguito-rincon-2004-series-fiscales-1899-2003",
+    "nombre": "La política fiscal en el siglo XX en Colombia (series fiscales del gobierno, 1899-2003)",
+    "tipo": "estudio",
+    "productor": "Roberto Junguito (Fedesarrollo) y Hernán Rincón (Banco de la República), Borradores de Economía n.º 318",
+    "url": "https://www.banrep.gov.co/docum/ftp/borra318.pdf",
+    "url_datos": "https://www.banrep.gov.co/docum/ftp/borra318.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1899,
+      "hasta": 2003,
+      "huecos": "1899-1903 casi todo «ND»; el Anexo 3 trae las series solo como tabla dentro del PDF (sin xlsx descargable); 1960-1963 son ejecución presupuestal reclasificada a OEC"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "balance primario (% PIB)",
+      "balance total (% PIB)",
+      "saldo de la deuda (% PIB)",
+      "carga tributaria: directos e indirectos (% PIB)",
+      "tamaño del gasto: primario e intereses (% PIB)",
+      "PIB real",
+      "base monetaria",
+      "IPC",
+      "tasa de cambio",
+      "exportaciones",
+      "importaciones",
+      "términos de intercambio"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Carga tributaria media del gobierno nacional en el siglo XX",
+        "valor": 5,
+        "unidad": "% del PIB",
+        "contexto": "Impuestos nacionales; cambio fuerte desde mediados de los noventa",
+        "donde": "Resumen, p. 1"
+      },
+      {
+        "nombre": "Carga tributaria en 2003",
+        "valor": 14,
+        "unidad": "% del PIB",
+        "contexto": "Tras reformas sucesivas e incompletas",
+        "donde": "Resumen, p. 1"
+      },
+      {
+        "nombre": "Saldo de la deuda del gobierno en 2003",
+        "valor": 54,
+        "unidad": "% del PIB",
+        "contexto": "El autor lo llama «sin precedente en el siglo»",
+        "donde": "Resumen, p. 1"
+      },
+      {
+        "nombre": "Balance total del gobierno en 1970",
+        "valor": -0.7,
+        "unidad": "% del PIB",
+        "contexto": "Verificado por verif-F02 contra la tabla del Anexo 3: balance total -0,7, balance primario -0,2, saldo de la deuda 16,7 en 1970",
+        "donde": "Anexo 3, «Las cifras del período 1970-1980»"
+      },
+      {
+        "nombre": "Saldo de la deuda del gobierno en 1970",
+        "valor": 16.7,
+        "unidad": "% del PIB",
+        "contexto": "Coincide con la serie «d» del FMI para 1970 (16,7)",
+        "donde": "Anexo 3, «Las cifras del período 1970-1980»"
+      },
+      {
+        "nombre": "Tamaño del gasto del gobierno en 1970",
+        "valor": 10.0,
+        "unidad": "% del PIB",
+        "contexto": "Primario 9,5 e intereses 0,5. El FMI-FPP da en 1970 el mismo gasto (10,0), intereses (0,5), balance primario (-0,2) y deuda (16,7): hasta 1999 FPP es esta misma serie del gobierno central",
+        "donde": "Anexo 3, «Las cifras del período 1970-1980»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Base de casi toda la serie larga que usan después el FMI y el Banco de la República. Metodología OEC (operaciones efectivas de caja) reconstruida: fuentes 1905-1979 son las Memorias del Ministro del Tesoro, los Informes Financieros del Contralor y la Revista del Banco de la República; 1980-2003, CONFIS y Banco de la República. También figura en F03 como junguito-rincon-2004 (allí por su valor de estructura); aquí se cataloga por las series del Anexo 3. Cobertura: gobierno central, no gobierno general.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 application/pdf (784.816 bytes; el HEAD de banrep.gov.co devuelve text/html y el GET sí el PDF); pdftotext. Resumen p. 1 (carga tributaria media 5 %, 14 % en 2003, deuda 54 % del PIB) y Anexo 3, «Las cifras del período 1970-1980», leídos: balance primario -0,2, balance total -0,7, saldo de la deuda 16,7, carga tributaria 8,9, tamaño del gasto 10,0 (primario 9,5; intereses 0,5). Todo coincide con el catálogo. 1899-1903 son «ND» como dice el catálogo. La cita de 2007 (Robinson y Urrutia, pp. 239-308) se confirmó en las bibliografías de Ricciulli et al. (2023) y Perez-Reyna y Osorio-Rodríguez (2016).",
+      "fecha": "2026-12"
+    },
+    "cita": "Junguito, R. y Rincón, H. (2004). La política fiscal en el siglo XX en Colombia. Borradores de Economía n.º 318, Banco de la República, 6 de agosto de 2004. Versión posterior en J. Robinson y M. Urrutia (eds.), Economía colombiana del siglo XX, Banco de la República, 2007, pp. 239-308."
+  },
+  {
+    "id": "f02-rincon-berthel-gomez-2003-balance-fiscal-estructural",
+    "nombre": "Balance fiscal estructural y cíclico del Gobierno Nacional Central de Colombia, 1980-2002",
+    "tipo": "estudio",
+    "productor": "Hernán Rincón, Jenny Berthel y Miguel Gómez, Banco de la República (Borradores de Economía n.º 246)",
+    "url": "https://www.banrep.gov.co/docum/ftp/borra246.pdf",
+    "url_datos": "https://www.banrep.gov.co/docum/ftp/borra246.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1980,
+      "hasta": 2002,
+      "huecos": null
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "elasticidad de los ingresos tributarios al PIB",
+      "elasticidad de las ventas internas y externas de Ecopetrol",
+      "participación de las transferencias territoriales en los ingresos corrientes",
+      "balance estructural y cíclico, total y primario"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Elasticidad de los ingresos tributarios al PIB",
+        "valor": "alrededor de 0,8 a mediados de los ochenta; por encima de 1 a finales de los noventa",
+        "unidad": "elasticidad (log-log, mínimos cuadrados recursivos)",
+        "contexto": "La elasticidad no es constante ni unitaria; la prueba de elasticidad unitaria no se rechaza, pero la de estabilidad sí",
+        "donde": "Gráfica 4, p. 17"
+      },
+      {
+        "nombre": "Elasticidad de los ingresos tributarios al PIB, Box-Cox no restringido evaluado en las medias",
+        "valor": 1.77,
+        "unidad": "elasticidad",
+        "contexto": "Comparar con la estimación recursiva; el modelo doble-log no se rechaza al 1 %",
+        "donde": "Anexo 3, salida 1, p. 30"
+      },
+      {
+        "nombre": "Elasticidad de las ventas internas de Ecopetrol respecto al PIB rezagado (η)",
+        "valor": 1.91,
+        "unidad": "elasticidad",
+        "contexto": "Componente cíclico de los excedentes financieros de Ecopetrol",
+        "donde": "Sección 5.1, p. 18"
+      },
+      {
+        "nombre": "Elasticidad de las ventas externas de Ecopetrol respecto al precio de exportación (θ)",
+        "valor": 1.44,
+        "unidad": "elasticidad",
+        "contexto": "Idem",
+        "donde": "Sección 5.1, p. 18"
+      },
+      {
+        "nombre": "Participación de las transferencias territoriales en los ingresos corrientes de la Nación, 1980 (κ)",
+        "valor": 0.22,
+        "unidad": "fracción",
+        "contexto": "15 % de los ingresos corrientes como situado fiscal más 25 % del IVA a municipios (0,28 × 0,25 = 0,07); elasticidad resultante de las transferencias µ1980 = 0,17",
+        "donde": "Sección 5.2, p. 18"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Estudio de 2003: no cubre 2003-2026 ni la regla fiscal de 2011. Útil como parámetro de la reacción de los ingresos al ciclo y de la rigidez creada por las transferencias de la Ley 60 de 1993 y anteriores. El resumen concluye que el balance fiscal del gobierno central es básicamente estructural. Advertencia de verif-F02: el texto (p. 16) dice que las pruebas se inclinaron por la forma doble-log y que la elasticidad unitaria no se rechaza, así que el 1,77 (Box-Cox no restringido evaluado en las medias) no debe usarse como valor central; la serie de la Gráfica 4 es una estimación recursiva y solo se lee en el gráfico (no hay tabla de valores).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 application/pdf (375.995 bytes; el HEAD devuelve text/html); pdftotext. Los cinco parámetros coinciden con el texto: Gráfica 4 (p. 17: 0,8 a mediados de los ochenta, por encima de 1 a finales de los noventa), Box-Cox no restringido 1,77 (Anexo 3, salida 1, p. 30; nota 2/: «elasticidad evaluada en las medias»), η = 1,91 y θ = 1,44 (sección 5.1, p. 18) y κ = 0,22 con µ1980 = 0,17 (sección 5.2, p. 18).",
+      "fecha": "2026-12"
+    },
+    "cita": "Rincón, H., Berthel, J. y Gómez, M. (2003). Balance fiscal estructural y cíclico del Gobierno Nacional Central de Colombia, 1980-2002. Borradores de Economía n.º 246, Banco de la República, 6 de junio de 2003."
+  },
+  {
+    "id": "f02-avella-2007-hechos-finanzas-publicas-desde-1923",
+    "nombre": "Algunos hechos característicos de las finanzas públicas en Colombia desde la primera misión Kemmerer (1923)",
+    "tipo": "estudio",
+    "productor": "Mauricio Avella Gómez, Banco de la República (Borradores de Economía n.º 469)",
+    "url": "https://www.banrep.gov.co/sites/default/files/publicaciones/archivos/borra469.pdf",
+    "url_datos": "https://www.banrep.gov.co/sites/default/files/publicaciones/archivos/borra469.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1923,
+      "hasta": 2003,
+      "huecos": "La tabla de quiebres cubre 1925-2003"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "PIB",
+      "poder de compra de las exportaciones",
+      "importaciones",
+      "financiamiento externo neto",
+      "gasto del gobierno",
+      "tasa media de impuestos",
+      "deuda pública interna",
+      "inflación"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Fechas de quiebre estructural (Bai-Perron) de las series macro-fiscales",
+        "valor": "PIB: 1943 y 1980; gasto del gobierno: 1943; tasa media de impuestos: 1983; deuda interna: 1981; financiamiento externo neto: 1981; inflación: 1990",
+        "unidad": "años",
+        "contexto": "Los quiebres se concentran en la primera mitad de los cuarenta (Segunda Guerra) y de los ochenta (crisis de deuda)",
+        "donde": "Tabla 1, p. 6"
+      },
+      {
+        "nombre": "Participación de la agricultura en el PIB",
+        "valor": "50 % hacia 1929-1933; 40 % al final de la Segunda Guerra; 22 % a mediados de los ochenta; 15 % a fines del siglo XX",
+        "unidad": "% del PIB",
+        "contexto": "Cambio estructural de fondo que el modelo actual no tiene",
+        "donde": "Sección A, pp. 6-7"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Estudio estilizado con series históricas; su valor está en las fechas de quiebre para validar que el modelo reproduce los cambios de régimen (1943, 1981-1983, 1990). Estima los quiebres con un método estadístico, no con una narrativa institucional.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 application/pdf (609.013 bytes) en /sites/default/files/publicaciones/archivos/; la ruta /docum/ftp/borra469.pdf devuelve 404 (confirmado). Tabla 1 (p. 6, «Break dates», muestra 1925-2003) y sección A (pp. 6-7) leídas: PIB 1943 y 1980, gasto del gobierno 1943, tasa media de impuestos 1983, deuda interna 1981, financiamiento externo neto 1981, inflación 1990, y la agricultura de 50 %, 40 %, 22 % y 15 % coinciden con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Avella Gómez, M. (2007). Some stylized facts on public finance in Colombia since the first Kemmerer mission (1923) / Algunos hechos característicos de las finanzas públicas en Colombia desde la primera misión Kemmerer (1923). Borradores de Economía n.º 469, Banco de la República, marzo de 2007."
+  },
+  {
+    "id": "f02-perez-reyna-osorio-2016-historia-fiscal-y-monetaria-1963-2012",
+    "nombre": "The Fiscal and Monetary History of Colombia: 1963-2012",
+    "tipo": "estudio",
+    "productor": "David Perez-Reyna (Universidad de los Andes) y Daniel Osorio-Rodríguez (Banco de la República); marco de Kehoe et al. (2013)",
+    "url": "https://bfi.uchicago.edu/wp-content/uploads/Colombia_0.pdf",
+    "url_datos": "https://bfi.uchicago.edu/wp-content/uploads/Colombia_0.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1963,
+      "hasta": 2012,
+      "huecos": "El documento es de enero de 2016; no cubre 2013-2026"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "déficit primario del gobierno central",
+      "fuentes de financiamiento: deuda externa, emisión monetaria, deuda interna",
+      "precio del café",
+      "términos de intercambio",
+      "inflación",
+      "crecimiento del PIB"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Regímenes de financiamiento del déficit primario",
+        "valor": "deuda externa 1963-1975; emisión monetaria 1976-1991; deuda interna 1991-2012",
+        "unidad": "periodos",
+        "contexto": "Patrón que el modelo debe reproducir si abre la historia",
+        "donde": "Introducción, p. 2"
+      },
+      {
+        "nombre": "Déficit presupuestal máximo del periodo",
+        "valor": 6,
+        "unidad": "% del PIB",
+        "contexto": "Hacia finales de los noventa; el gobierno no cayó en incumplimiento de su deuda externa ni interna en 1963-2012",
+        "donde": "Introducción, p. 2"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Ponencia de trabajo (BFI Chicago), no publicada en revista según el documento; el argumento central es que las malas políticas fiscal y monetaria fueron la excepción y que el bajo crecimiento relativo viene de otras causas. Las series las toma de Junguito y Rincón (2007) y del Banco de la República.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 application/pdf (335.568 bytes); pdftotext. Introducción, p. 2: tres períodos de financiamiento del déficit primario (deuda externa 1963-1975, emisión 1976-1991, deuda interna 1991-2012), déficit de alrededor de 6 % del PIB al final de los noventa y sin incumplimiento de la deuda externa ni interna. Coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Perez-Reyna, D. y Osorio-Rodríguez, D. (2016, 5 de enero). The Fiscal and Monetary History of Colombia: 1963-2012. Documento preparado para la conferencia Monetary and Fiscal History of Latin America, Becker Friedman Institute, Universidad de Chicago."
+  },
+  {
+    "id": "f02-ricciulli-bonet-perez-2023-finanzas-territoriales-1923-2020",
+    "nombre": "Cien años de finanzas públicas territoriales en Colombia (series de ingresos y gastos de municipios, departamentos y nación, 1923-2020)",
+    "tipo": "estudio",
+    "productor": "Danilo Ricciulli-Marín, Jaime Bonet-Morón y Gerson Javier Pérez-Valbuena, Banco de la República; revista Lecturas de Economía (Universidad de Antioquia)",
+    "url": "https://revistas.udea.edu.co/index.php/lecturasdeeconomia/article/view/354059",
+    "url_datos": "https://revistas.udea.edu.co/index.php/lecturasdeeconomia/article/download/354059/20811732",
+    "acceso": "abierto",
+    "licencia": "CC BY-NC-SA 4.0 (declarada en la carátula del PDF)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1923,
+      "hasta": 2020,
+      "huecos": "Los gastos no se empalman entre períodos (lo dice el anexo); sin deuda subnacional de toda la serie; las series de ingresos y gastos solo salen en figuras del artículo (Figuras 1-4, 6-9, 11-15, 18, 21-23), no en una tabla de datos; las tablas A1-A4 del anexo son listas de FUENTES y de reclasificación a OEC (en imagen), no los datos"
+    },
+    "unidad": "nivel de gobierno-anual (municipios, departamentos y nación); mapas departamentales solo en años sueltos",
+    "variables": [
+      "ingresos de municipios, departamentos y gobierno nacional (base OEC)",
+      "gastos por componente y por departamento"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Fases de la hacienda territorial",
+        "valor": "1910-1920: autonomía fiscal subnacional; 1930: reformas centralizadoras; 1960-1990: más transferencias, institutos descentralizados y estatuto tributario territorial; 1991 en adelante: descentralización de la Constitución",
+        "unidad": "fases",
+        "contexto": "Periodización para armar el calendario de reglas del modelo",
+        "donde": "Resumen del artículo"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la única serie centenaria de la hacienda territorial que encontré. Las fuentes son los anuarios y los Informes Financieros de la Contraloría, el DANE, las ejecuciones del DNP y la serie del gobierno central de Junguito y Rincón (2007); antes de 1990 son ejecuciones presupuestales reclasificadas a OEC, con los entes descentralizados fuera. La página no ofrece archivo de datos: hay que pedirlos a los autores (Banco de la República) o digitalizar los anexos A1-A4. Corrección de verif-F02: el PDF completo es descargable sin registro (el catálogo decía «solicitud»). Las tablas A1-A4 describen las fuentes de cada serie, no traen los valores: para tener las cifras hay que digitalizar las figuras o pedirlas a los autores. Los mapas de impuestos per cápita (Figuras 5, 10, 16, 19, 20) son departamentales o municipales solo para 1924, 1943, 2000 y 2020.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): La página del artículo y el DOI https://doi.org/10.17533/udea.le.n100a354059 dan 200; el PDF (meta citation_pdf_url, 3,3 MB) se descargó y se leyó con pdftotext: resumen con las cuatro fases (1910-1920, 1930, 1960-1990, 1991 en adelante), período 1923-2020, Lecturas de Economía n.º 100, pp. 85-133, autores y DOI coinciden. Anexo: tablas A1-A4 son tablas de fuentes (en imagen), no de datos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ricciulli-Marín, D., Bonet-Morón, J. y Pérez-Valbuena, G. J. (2023). Cien años de finanzas públicas territoriales en Colombia. Lecturas de Economía, n.º 100, pp. 85-133. https://doi.org/10.17533/udea.le.n100a354059"
+  },
+  {
+    "id": "f02-rojas-balance-estudios-historia-fiscal-siglo-xx",
+    "nombre": "Los estudios en historia fiscal de Colombia sobre el siglo XX (balance de 40 estudios, 1970-2018)",
+    "tipo": "estudio",
+    "productor": "Ángela Milena Rojas Rivera (RePEc, serie col/000196)",
+    "url": "https://ideas.repec.org/p/col/000196/017180.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1970,
+      "hasta": 2018,
+      "huecos": "Documento de 2018 (Borradores del Departamento de Economía, Universidad de Antioquia, CIE); el texto completo está en el repositorio de la Universidad de Antioquia, que responde 403 con un desafío anti-bot"
+    },
+    "unidad": "documento (balance de literatura)",
+    "variables": [
+      "inventario de estudios de historia fiscal por método, autor y enfoque"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "No es una base de datos: es el mapa de la literatura. Reporta que hay estudios de calidad sobre visiones de conjunto, los años veinte y treinta, tributación y la construcción de las series del Gobierno Nacional Central, y un déficit de estudios de finanzas públicas regionales. Sirve para decidir qué leer antes de calibrar.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F02 (5-dic-2026): GET 200 de la ficha de IDEAS: resumen leído (40 estudios, 1970-2018; política fiscal 46 %, historia fiscal 28 %, derecho público 12,8 % y economía política 12,8 %; déficit de estudios regionales); citación sugerida: 2018, Borradores Departamento de Economía 17180, Universidad de Antioquia, CIE. El PDF (bibliotecadigital.udea.edu.co) devuelve 403 con página de desafío; no se intentó eludir.",
+      "fecha": "2026-12"
+    },
+    "cita": "Rojas Rivera, Á. M. (2018). Los estudios en historia fiscal de Colombia sobre el siglo XX. Borradores Departamento de Economía n.º 17180, Universidad de Antioquia, CIE. RePEc: col/000196/017180. https://ideas.repec.org/p/col/000196/017180.html"
+  },
+  {
+    "id": "f02-banrep-series-historicas-sector-publico",
+    "nombre": "Series estadísticas históricas de Colombia: sector público (finanzas del Gobierno Nacional Central, balance fiscal, deuda, desde 1923)",
+    "tipo": "serie",
+    "productor": "Banco de la República (base construida para los 100 años del Banco)",
+    "url": "https://www.banrep.gov.co/es/estadisticas-economicas/series-historicas/sector-publico",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1923,
+      "hasta": 2024,
+      "huecos": "Cobertura declarada según resultados de búsqueda, no leída en el sitio; la serie es un empalme de series históricas del DNP con las actuales del Ministerio de Hacienda"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "situación presupuestal del GNC",
+      "balance fiscal del GNC (caja)",
+      "deuda interna del GNC",
+      "financiamiento del sector público no financiero",
+      "deuda bruta del SPNF"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es probablemente la fuente oficial más completa de la serie fiscal larga, pero NO pude abrirla: el sitio del Banco de la República (www.banrep.gov.co) devuelve un desafío anti-bot (Radware) a curl y a WebFetch. Las descripciones (frecuencia anual desde 1923; fuentes 1924-1995 de la revista de los 75 años del Banco; 1998-1999 de la Revista vol. 76, n.º 914) vienen de resultados de búsqueda. No se intentó eludir el bloqueo. Alternativa abierta: Junguito y Rincón (2004), FMI-FPP y las rutas /sites/default/files/ del mismo Banco, que sí responden.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F02 (5-dic-2026): Reverificado: curl (HEAD y GET con seguimiento de redirecciones) y WebFetch reciben la redirección a validate.perfdrive.com (Radware), tanto en /series-historicas/sector-publico como en /series-estadisticas-historicas-colombia; el contenido no se pudo leer. No se intentó eludir el bloqueo. Sigue sin confirmarse que la página exista con la cobertura 1923-2024 (viene de resultados de búsqueda). No forma parte de la columna vertebral hasta abrirla.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. Series estadísticas históricas de Colombia, sección 7 «Sector público» y notas metodológicas. https://www.banrep.gov.co/es/estadisticas-economicas/series-estadisticas-historicas-colombia"
+  },
+  {
+    "id": "f02-fmi-public-finances-modern-history-colombia",
+    "nombre": "FMI, Public Finances in Modern History Database (FPP): ingresos, gasto, intereses, balance primario y deuda bruta de Colombia, 1905-2024",
+    "tipo": "api",
+    "productor": "Fondo Monetario Internacional, Fiscal Affairs Department (base de Mauro, Romeu, Binder y Zaman); API del DataMapper",
+    "url": "https://www.imf.org/external/datamapper/FPP@FPP/COL",
+    "url_datos": "https://www.imf.org/external/datamapper/api/v1/rev/COL",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "json",
+    "cobertura": {
+      "desde": 1905,
+      "hasta": 2024,
+      "huecos": "Balance primario, gasto primario e intereses desde 1906 y con huecos en 1907-1922, 1927-1928, 1933-1939 y 1941-1944; ingreso, gasto y deuda sin huecos 1905-2024"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "rev: ingresos del gobierno (% PIB)",
+      "exp: gasto (% PIB)",
+      "prim_exp: gasto primario (% PIB)",
+      "ie: intereses (% PIB)",
+      "pb: balance primario (% PIB)",
+      "d: deuda pública bruta (% PIB)"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Ingresos del gobierno",
+        "valor": "9,3 (1970); 8,7 (1990); 11,3 (1995); 12,3 (1999); 23,6 (2000); 28,4 (2024)",
+        "unidad": "% del PIB",
+        "contexto": "CORTE DE COBERTURA entre 1999 y 2000: el salto de 12,3 a 23,6 no es fiscal, es el paso del gobierno central al gobierno general",
+        "donde": "API v1, indicador rev, país COL"
+      },
+      {
+        "nombre": "Gasto del gobierno",
+        "valor": "10,0 (1970); 9,4 (1990); 13,6 (1995); 19,3 (1999); 26,6 (2000); 34,6 (2024)",
+        "unidad": "% del PIB",
+        "contexto": "Mismo corte de cobertura en 2000",
+        "donde": "API v1, indicador exp, país COL"
+      },
+      {
+        "nombre": "Deuda pública bruta",
+        "valor": "16,7 (1970); 8,0 (1980); 16,7 (1990); 29,6 (1999); 38,0 (2000); 65,3 (2020); 61,2 (2024)",
+        "unidad": "% del PIB",
+        "contexto": "Coincide con Junguito y Rincón en 1970 (16,7); difiere de la serie de deuda del gobierno central del GDD del mismo FMI",
+        "donde": "API v1, indicador d, país COL"
+      },
+      {
+        "nombre": "Balance primario",
+        "valor": "-0,2 (1970); 0,3 (1990); 0,8 (2000); 3,3 (2005); -4,2 (2020); -1,9 (2024)",
+        "unidad": "% del PIB",
+        "contexto": "Igual a Junguito y Rincón en 1970 (-0,2)",
+        "donde": "API v1, indicador pb, país COL"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Mejor serie larga abierta y de descarga automática, pero mezcla coberturas: hasta 1999 es gobierno central y desde 2000 gobierno general (salto de 11 puntos de PIB en ingresos). Para calibrar el gobierno central del modelo, usar 1905-1999 con esa lectura y empalmar con la serie del GNC (MinHacienda o DIAN) desde 2000. El API responde sin cabecera User-Agent; con un User-Agent de navegador el FMI devuelve 403. Comprobado por verif-F02: también la deuda «d» salta de 29,6 (1999) a 38,0 (2000) por el mismo cambio de cobertura; usar 1905-1999 (gobierno central, OEC) y 2000-2024 (gobierno general) por separado.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): curl GET sin User-Agent a /api/v1/{rev,exp,pb,d,ie,prim_exp}/COL: JSON 200. rev, exp y d tienen 120 observaciones 1905-2024 sin huecos; pb, ie y prim_exp 1906-2024 con los 29 huecos que lista el catálogo (1907-1922, 1927-1928, 1933-1939, 1941-1944). Valores de 1970, 1990, 1995, 1999, 2000, 2005, 2020 y 2024 recalculados: todos coinciden con los del catálogo. El corte de cobertura de 2000 está comprobado: el Fiscal Monitor del FMI (GGR_G01_GDP_PT y G_X_G01_GDP_PT, gobierno general) da 23,64 y 26,58 en 2000 y 25,87 y 25,89 en 2005, idénticos a FPP; antes de 2000 FPP no coincide con el gobierno general (1990: ingresos 8,7 contra 17,0; 1999: 12,3 contra 22,9) y sí con Junguito y Rincón (1970: gasto 10,0, intereses 0,5, balance primario -0,2, deuda 16,7). El catálogo de indicadores del API confirma que rev, exp, pb, d, ie y prim_exp son del conjunto FPP, en % del PIB.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fondo Monetario Internacional. Public Finances in Modern History Database (diciembre de 2025), vía DataMapper. Base original: Mauro, P., Romeu, R., Binder, A. y Zaman, A. (2013). A Modern History of Fiscal Prudence and Profligacy. IMF Working Paper 13/5."
+  },
+  {
+    "id": "f02-fmi-weo-colombia-balance-y-deuda-gobierno-general",
+    "nombre": "FMI, World Economic Outlook: balance fiscal y deuda bruta del gobierno general de Colombia (con proyecciones)",
+    "tipo": "api",
+    "productor": "Fondo Monetario Internacional (WEO); API del DataMapper",
+    "url": "https://www.imf.org/external/datamapper/api/v1/indicators",
+    "url_datos": "https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/COL",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "json",
+    "cobertura": {
+      "desde": 1982,
+      "hasta": 2031,
+      "huecos": "Balance desde 1982; deuda bruta (GGXWDG_NGDP) desde 1996; los años posteriores a 2024 son proyecciones del FMI"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "GGXCNL_NGDP: préstamo neto/endeudamiento neto del gobierno general (% PIB)",
+      "GGXWDG_NGDP: deuda bruta del gobierno general (% PIB)"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Deuda bruta del gobierno general",
+        "valor": "61,0 (2024); 59,9 (2025); 59,5 (2026); 62,9 (2027); 65,1 (2028); 65,9 (2029)",
+        "unidad": "% del PIB",
+        "contexto": "Estimaciones y proyecciones del FMI desde 2024 en la edición consultada; sirven de trayectoria de referencia, no de dato observado",
+        "donde": "API v1, GGXWDG_NGDP, país COL"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Series armonizadas del FMI para comparar con otros países; para el gobierno central colombiano usar MinHacienda/IRC. Las proyecciones se revisan en cada edición del WEO.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): curl GET sin User-Agent a /api/v1/GGXCNL_NGDP/COL (1982-2031, 50 observaciones) y /api/v1/GGXWDG_NGDP/COL (1996-2031, 36 observaciones): JSON 200. Valores recalculados: deuda 61,0 (2024), 59,9 (2025), 59,5 (2026), 62,9 (2027), 65,1 (2028), 65,9 (2029): coinciden. El catálogo de indicadores los rotula «General government net lending/borrowing» y «General government gross debt», % del PIB, conjunto WEO.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fondo Monetario Internacional. World Economic Outlook Database, vía DataMapper (catálogo de indicadores: https://www.imf.org/external/datamapper/api/v1/indicators; página: https://www.imf.org/external/datamapper/datasets/WEO)."
+  },
+  {
+    "id": "f02-fmi-gdd-deuda-gobierno-central-colombia-1950-2023",
+    "nombre": "FMI, Global Debt Database: deuda del gobierno central y del gobierno general de Colombia (% del PIB)",
+    "tipo": "api",
+    "productor": "Fondo Monetario Internacional (Global Debt Database); API del DataMapper",
+    "url": "https://www.imf.org/external/datamapper/api/v1/indicators",
+    "url_datos": "https://www.imf.org/external/datamapper/api/v1/CG_DEBT_GDP/COL",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "json",
+    "cobertura": {
+      "desde": 1950,
+      "hasta": 2023,
+      "huecos": "CG_DEBT_GDP 1950-2023 (74 observaciones); GG_DEBT_GDP solo 1996-2024; no hay deuda del sector público no financiero para Colombia"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "CG_DEBT_GDP: deuda del gobierno central (% PIB)",
+      "GG_DEBT_GDP: deuda del gobierno general (% PIB)"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Deuda del gobierno central",
+        "valor": "5,6 (1950); 14,4 (1970); 7,3 (1980); 16,6 (1990); 26,4 (2000); 29,5 (2010); 52,4 (2020); 43,9 (2023)",
+        "unidad": "% del PIB",
+        "contexto": "Distinta de la serie «d» de FPP (16,7 en 1970; 38,0 en 2000; 65,3 en 2020): por definición de cobertura, 10 a 13 puntos menos desde 2000",
+        "donde": "API v1, CG_DEBT_GDP, país COL"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Hay tres medidas del FMI de la deuda de Colombia que no coinciden (FPP bruta, GDD gobierno central, GDD gobierno general) y la del Banco Mundial (GC.DOD.TOTL.GD.ZS) da 71,2 % en 2024 frente a 61 % del FMI. Antes de calibrar, fijar una sola definición (deuda bruta del GNC) y documentarla.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): curl GET sin User-Agent: CG_DEBT_GDP/COL 74 observaciones 1950-2023 y GG_DEBT_GDP/COL 29 observaciones 1996-2024; NFPS_DEBT_GDP y PS_DEBT_GDP no traen Colombia (confirmado). Valores del catálogo recalculados (5,6 en 1950; 14,4; 7,3; 16,6; 26,4 en 2000; 29,5 en 2010; 52,4 en 2020; 43,9 en 2023): coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fondo Monetario Internacional. Global Debt Database (septiembre de 2025), vía DataMapper. Base original: Mbaye, S., Moreno Badia, M. y Chae, K. (2018), Global Debt Database: Methodology and Sources, IMF WP/18/111."
+  },
+  {
+    "id": "f02-bm-wdi-finanzas-gobierno-central-colombia",
+    "nombre": "Banco Mundial, WDI: finanzas del gobierno central de Colombia (impuestos, ingresos, gasto, deuda, intereses) y deuda externa",
+    "tipo": "api",
+    "productor": "Banco Mundial (World Development Indicators); datos del FMI GFS",
+    "url": "https://api.worldbank.org/v2/country/COL?format=json",
+    "url_datos": "https://api.worldbank.org/v2/country/COL/indicator/GC.TAX.TOTL.GD.ZS?format=json&per_page=100",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0 (datos abiertos del Banco Mundial)",
+    "formato": "json",
+    "cobertura": {
+      "desde": 1998,
+      "hasta": 2024,
+      "huecos": "Los indicadores GC.* de Colombia solo tienen 1998-2024 (gasto e intereses hasta 2023); DT.DOD.DECT.GN.ZS (deuda externa, % del INB) tiene 1970-2025"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "GC.TAX.TOTL.GD.ZS",
+      "GC.REV.XGRT.GD.ZS",
+      "GC.XPN.TOTL.GD.ZS",
+      "GC.NLD.TOTL.GD.ZS",
+      "GC.DOD.TOTL.GD.ZS",
+      "GC.XPN.INTP.RV.ZS",
+      "GC.TAX.YPKG.RV.ZS",
+      "GC.TAX.GSRV.RV.ZS",
+      "GC.TAX.INTT.RV.ZS",
+      "GC.XPN.COMP.ZS",
+      "DT.DOD.DECT.GN.ZS"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Ingresos tributarios del gobierno central",
+        "valor": "13,7 (1998); 15,3 (2022); 17,5 (2023); 15,2 (2024)",
+        "unidad": "% del PIB",
+        "contexto": "Definición de gobierno central",
+        "donde": "GC.TAX.TOTL.GD.ZS"
+      },
+      {
+        "nombre": "Deuda del gobierno central",
+        "valor": "5,4 (1998); 19,1 (1999); 17,7 (2000); 70,3 (2022); 71,2 (2023); 71,2 (2024)",
+        "unidad": "% del PIB",
+        "contexto": "Los valores de 1998-2000 son claramente parciales (5,4 % en 1998): no usarlos; 71 % en 2024 contra 61 % del FMI",
+        "donde": "GC.DOD.TOTL.GD.ZS"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Cobertura muy corta para el propósito histórico del proyecto; sirve para validar series nacionales contra una fuente internacional y para la estructura de ingresos (renta, bienes y servicios, comercio exterior). FRED publica la misma serie de deuda como DEBTTLCOA188A (verificada: coincide con la del Banco Mundial, con huecos en 2001-2002 y 2004-2007). Hay indicadores que el API no devuelve para Colombia (GC.SRC.TAXR.GD.ZS, GC.BAL.CASH.GD.ZS).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): API v2 consultada para 13 indicadores: 11 devuelven datos (GC.TAX.TOTL.GD.ZS, GC.REV.XGRT.GD.ZS, GC.XPN.TOTL.GD.ZS, GC.NLD.TOTL.GD.ZS, GC.DOD.TOTL.GD.ZS, GC.XPN.INTP.RV.ZS, GC.TAX.YPKG.RV.ZS, GC.TAX.GSRV.RV.ZS, GC.TAX.INTT.RV.ZS, GC.XPN.COMP.ZS, DT.DOD.DECT.GN.ZS) y GC.SRC.TAXR.GD.ZS y GC.BAL.CASH.GD.ZS fallan, como dice el catálogo. Cobertura GC.*: 1998-2024 (21 observaciones en impuestos y deuda; gasto hasta 2023); DT.DOD.DECT.GN.ZS 1970-2025 (56). Valores del catálogo recalculados (impuestos 13,7/15,3/17,5/15,2; deuda 5,4/19,1/17,7/70,3/71,2/71,2): coinciden. El FRED DEBTTLCOA188A coincide con la deuda del Banco Mundial y tiene huecos en 2001-2002 y 2004-2007, como dice el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Mundial. World Development Indicators, Colombia. https://api.worldbank.org/v2/country/COL/indicator/<ID>"
+  },
+  {
+    "id": "f02-dian-recaudo-anual-por-impuesto-1970-2026",
+    "nombre": "DIAN: recaudo anual de los tributos administrados, por tipo de impuesto, 1970-2026",
+    "tipo": "serie",
+    "productor": "DIAN, Subdirección de Estudios Económicos",
+    "url": "https://www.dian.gov.co/dian/cifras/Paginas/EstadisticasRecaudo.aspx",
+    "url_datos": "https://www.dian.gov.co/dian/cifras/EstadisticasRecaudo/Recaudo-anual-por-tipo-de-impuesto-1970-2026.zip",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1970,
+      "hasta": 2026,
+      "huecos": "2026(p) es provisional (corte octubre de 2026); los impuestos nuevos aparecen en ceros antes de crearse"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "actividad interna: renta y complementarios (cuotas y retención), IVA, timbre, GMF, patrimonio, riqueza, consumo, gasolina y ACPM, carbono, CREE, régimen simple, normalización tributaria",
+      "actividad externa: IVA y arancel",
+      "total DIAN",
+      "por clasificar"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Recaudo de la actividad interna",
+        "valor": "7.557 (1970); 244.842.342 (2025); 220.229.481 (2026, provisional)",
+        "unidad": "millones de pesos corrientes de cada año",
+        "contexto": "Fila 1970 y filas 2025 y 2026(p) de la hoja única",
+        "donde": "Hoja «Recaudo anual a octubre 2026», columna «I. Actividad interna»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la serie de impuestos por tipo que más atrás llega en datos abiertos (1970), con las reformas visibles como quiebres: tributos nuevos (GMF, CREE, riqueza, carbono, impuestos saludables) y sus derogatorias. Pesos corrientes: deflactar con el IPC o dividir por el PIB nominal (DANE; ver F01). La cobertura de 1970 a mediados de los ochenta es la del gobierno central. No incluye aportes parafiscales ni contribuciones de seguridad social. La hoja se llama «a octubre 2026»: el nombre del archivo se actualiza cada mes. Matices de verif-F02: 2026(p) cubre solo hasta octubre; la columna «IVA» de 1970-1974 es, según la nota /4 del archivo, el impuesto sobre las ventas (el IVA propiamente dicho se ve desde 1975: la columna pasa de 2.555 a 5.174 millones de 1974 a 1975), así que la participación de 13,2 % en 1970 no es IVA estricto.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 del zip (39.811 bytes), un xlsx de una hoja («Recaudo anual a octubre 2026»; cifras en millones de pesos corrientes; corte 26-nov-2026). Filas 1970-2025 y 2026(p). Valores recalculados: actividad interna 7.557 (1970), 244.842.342 (2025) y 220.229.481 (2026p); renta/interna 78,8 % (1970) y 56,0 % (2025); IVA/interna 13,2 % (1970) y 30,9 % (2025): coinciden con el catálogo y con la nota.",
+      "fecha": "2026-12"
+    },
+    "cita": "DIAN, Subdirección de Estudios Económicos (octubre de 2026). Cifras de recaudo anual de los tributos administrados por la DIAN, 1970-2026. https://www.dian.gov.co/dian/cifras/Paginas/EstadisticasRecaudo.aspx"
+  },
+  {
+    "id": "f02-dian-recaudo-mensual-por-impuesto-2000-2026",
+    "nombre": "DIAN: recaudo mensual por tipo de impuesto, 2000-2026",
+    "tipo": "serie",
+    "productor": "DIAN, Subdirección de Estudios Económicos",
+    "url": "https://www.dian.gov.co/dian/cifras/Paginas/EstadisticasRecaudo.aspx",
+    "url_datos": "https://www.dian.gov.co/dian/cifras/EstadisticasRecaudo/Recaudo-mensual-por-tipo-de-impuesto-2000-2026.zip",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2026,
+      "huecos": null
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "recaudo mensual por impuesto"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Frecuencia que permite el paso trimestral del modelo y la estacionalidad del recaudo. Contenido abierto por verif-F02 (hoja única, 2000-ene a 2026-oct, con filas de total anual intercaladas). Mismas advertencias de pesos corrientes que la serie anual.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 del zip (141.452 bytes); se abrió el xlsx (hoja «Rec mensual a octubre 2026»): filas mensuales de enero de 2000 a octubre de 2026 con filas de total por año, primera columna «A. Internos (1+...+18)», «1. Renta», «2. IVA interno», en millones de pesos corrientes. Confirma la cobertura 2000-2026 del catálogo; el total de 2026(p) (220.229.481) coincide con la serie anual.",
+      "fecha": "2026-12"
+    },
+    "cita": "DIAN, Subdirección de Estudios Económicos. Recaudo mensual por tipo de impuesto 2000-2026."
+  },
+  {
+    "id": "f02-dian-recaudo-bruto-por-seccional-2005-2026",
+    "nombre": "DIAN: recaudo bruto por seccional y tipo de impuesto, 2005-2026",
+    "tipo": "panel",
+    "productor": "DIAN, Subdirección de Estudios Económicos",
+    "url": "https://www.dian.gov.co/dian/cifras/Paginas/EstadisticasRecaudo.aspx",
+    "url_datos": "https://www.dian.gov.co/dian/cifras/EstadisticasRecaudo/Recaudo-bruto-por-seccionales-y-tipo-de-impuesto-2005-2026.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2005,
+      "hasta": 2026,
+      "huecos": "La unidad es la seccional de la DIAN, no el municipio ni el departamento"
+    },
+    "unidad": "seccional DIAN-anual",
+    "variables": [
+      "recaudo bruto por seccional y por impuesto"
+    ],
+    "modulos": [
+      "fiscal",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Único dato abierto de dónde se recauda. Probablemente se atribuye al domicilio fiscal del contribuyente (la sede), así que concentra en las ciudades principales lo producido en otras regiones; no mide la base tributaria regional (supuesto por verificar, no se abrió la nota metodológica del archivo). Contenido abierto por verif-F02: no hay nota metodológica en la hoja sobre cómo se asigna el recaudo a la seccional; el supuesto de domicilio fiscal sigue sin verificar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 xlsx (217.151 bytes); se abrió la hoja «octubre_2026» (1.098 filas): bloques anuales 2005-2025 y 2026(p), 51 nombres de seccional (incluye aduanas), 22 columnas de impuestos más «por clasificar» y total (renta cuotas, IVA declaraciones, retenciones, externos, seguridad democrática, patrimonio, riqueza, GMF, CREE, simple, etc.) y total; cifras preliminares a octubre de 2026 publicadas el 30-nov-2026. Confirma 2005-2026 y la unidad seccional.",
+      "fecha": "2026-12"
+    },
+    "cita": "DIAN, Subdirección de Estudios Económicos. Recaudo bruto por seccionales y tipo de impuesto 2005-2026."
+  },
+  {
+    "id": "f02-pte-ejecucion-pgn-2000-2026-precios-corrientes-y-constantes",
+    "nombre": "Portal de Transparencia Económica: ejecución del Presupuesto General de la Nación 2000-2026 (apropiaciones, compromisos, obligaciones y pagos)",
+    "tipo": "serie",
+    "productor": "Ministerio de Hacienda y Crédito Público, Dirección General del Presupuesto Público Nacional",
+    "url": "https://www.pte.gov.co/cifras-presupuestales",
+    "url_datos": "https://www.pte.gov.co/documents/d/pte/2-1-a-ejecucion-pgn-2000-2026-precios-corrientes-a-30-de-noviembre?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2026,
+      "huecos": "2026 a 30 de noviembre (parcial). La versión a precios constantes es https://www.pte.gov.co/documents/d/pte/2-1-b-ejecucion-pgn-2000-2026-precios-constantes-a-30-de-noviembre?download=true"
+    },
+    "unidad": "sector-anual",
+    "variables": [
+      "apropiaciones por fuente (Nación y recursos propios)",
+      "compromisos, obligaciones y pagos por concepto (funcionamiento, servicio de la deuda, inversión)",
+      "ejecución sectorial y por fuente"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Participación de la inversión en las apropiaciones totales del PGN",
+        "valor": "15,1 (2000); 12,5 (2003); 23,1 (2013); 19,1 (2024); 15,3 (2026*)",
+        "unidad": "% del total (funcionamiento + deuda + inversión)",
+        "contexto": "Calculada por verif-F02 sobre el Cuadro 1; mínimo 12,5 (2003) y máximo 23,1 (2013) en 2000-2026",
+        "donde": "Hoja «C1 Aprop Resumen 2000-2026», filas I a V"
+      },
+      {
+        "nombre": "Participación del funcionamiento y del servicio de la deuda en las apropiaciones del PGN",
+        "valor": "funcionamiento 52,2 (2000), 68,5 (2020), 66,9 (2026*); deuda 32,7 (2000), 38,1 (2003), 17,3 (2020), 17,8 (2026*)",
+        "unidad": "% del total",
+        "contexto": "Calculada por verif-F02; la suma de ambos va de 76,9 % a 87,5 % en todos los años 2000-2026",
+        "donde": "Hoja «C1 Aprop Resumen 2000-2026»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Cadena presupuestal nacional (apropiación → compromiso → obligación → pago) por sector, 26 años, en un solo libro con 16 cuadros (2000-2018 y 2019-2026 por separado). No es por entidad: la ejecución por entidad solo está en la foto del conjunto xjxk-qhsc de datos.gov.co (F03: mhcp-pgn-ejecucion-presupuestal). Cuidado con las unidades: el encabezado del Cuadro 1 dice «millones de pesos», pero las cifras (26.426 para el funcionamiento de 2000) están en miles de millones (confirmado por verif-F02: el total del PGN de 2000 es 50.594 miles de millones, es decir, 50,6 billones). La hoja «Deflactores» trae el deflactor de cada año para llevar a precios de 2026.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 xlsx corrientes (1.489.718 bytes) y constantes (1.826.542 bytes, 200). 27 hojas: Indice, Deflactores (27/01/2026) y cuadros C1-C16 (C2 «por compromisos, obligaciones y pagos»). Cuadro 1: totales 50.594 (2000) y 543.234 (2026*), con corte a 30 de noviembre; participaciones recalculadas: inversión 15,1 % (2000), 12,5 % (2003), 23,1 % (2013), 19,1 % (2024), 15,3 % (2026*); funcionamiento 52,2 % (2000), 68,5 % (2020), 66,9 % (2026*); servicio de la deuda 32,7 % (2000), 38,1 % (2003), 17,3 % (2020), 17,8 % (2026*); lo que no es inversión va de 76,9 % (2013) a 87,5 % (2003). Todo coincide con la nota. Trampa de unidades confirmada: encabezado «millones de pesos» con cifras en miles de millones.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público, DGPPN. Ejecución PGN 2000-2026 a precios corrientes y constantes (corte 30 de noviembre de 2026), Portal de Transparencia Económica, Cifras Presupuestales."
+  },
+  {
+    "id": "f02-pte-rezago-presupuestal-pgn-2000-2025",
+    "nombre": "Portal de Transparencia Económica: rezago presupuestal del PGN (reservas presupuestales y cuentas por pagar), 2000-2025, por fuente y por sector",
+    "tipo": "serie",
+    "productor": "Ministerio de Hacienda y Crédito Público, DGPPN, Subdirección de Análisis y Consolidación Presupuestal",
+    "url": "https://www.pte.gov.co/cifras-presupuestales",
+    "url_datos": "https://www.pte.gov.co/documents/d/pte/2-3-rezago-presupuestal-pgn-a-31-dic-1?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2025,
+      "huecos": null
+    },
+    "unidad": "sector-anual",
+    "variables": [
+      "rezago presupuestal constituido cada año",
+      "reservas presupuestales",
+      "cuentas por pagar",
+      "pago del rezago, por fuente y por sector"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Rezago presupuestal sobre el presupuesto total del PGN",
+        "valor": "10,3 (2000); 5,2 (2007); 11,3 (2012); 7,9 (2017); 13,0 (2024)",
+        "unidad": "% del presupuesto total",
+        "contexto": "Rezago (reservas + cuentas por pagar) de la vigencia t constituido en t+1; calculada y leída por verif-F02",
+        "donde": "Hojas «C1. Rezago Presupuestal 00-18» y «C2. Rezago Presupuestal 19-25», fila «% REZAGO / PRESUPUESTO TOTAL»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Mide el desfase entre comprometer y pagar que el modelo hoy no tiene (cada peso gastado se vuelve bien público). El libro trae 16 cuadros (rezago, reservas, cuentas por pagar, pago del rezago) separados en 2000-2018 y 2019-2025. Valores en miles de millones de pesos corrientes. Primer dato leído: funcionamiento, rezago de 2000 constituido en 2001, $3.045 miles de millones corrientes. Aclaración de verif-F02: «2000-2025» es el año de constitución del rezago (rezago de la vigencia t, constituido en t+1); la vigencia 2018 aparece en ambos libros (C1 hasta 2017 y C2 desde 2018). El rezago sobre el presupuesto total sube a 13,0 % en la vigencia 2024 (rezago de 61.684 miles de millones sobre 475.196), el valor más alto de la serie.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 xlsx (323.500 bytes); 17 hojas (índice y cuadros C1-C16). C1 (rezago de 2000-2017, constituido en 2001-2018): fila «% rezago / presupuesto total» 10,3 (2000), 5,2 (2007), 11,3 (2012), 7,9 (2017); mínimo 5,2 y máximo 11,3 en 2000-2017: coincide con la nota. C2 (rezago de 2018-2024, constituido en 2019-2025): 9,9; 6,7; 8,7; 6,7; 8,0; 8,2 y 13,0 % en 2024. Valores en miles de millones corrientes.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público, DGPPN. Rezago presupuestal PGN 2000-2025 (a 31 de diciembre), Portal de Transparencia Económica."
+  },
+  {
+    "id": "f02-pte-perdidas-de-apropiacion-y-ajustes-electorales-pgn-2000-2025",
+    "nombre": "Portal de Transparencia Económica: pérdidas de apropiación del PGN, 2000-2025, y decretos de aplazamiento y reducción de año electoral",
+    "tipo": "serie",
+    "productor": "Ministerio de Hacienda y Crédito Público, DGPPN, Subdirección de Análisis y Consolidación Presupuestal",
+    "url": "https://www.pte.gov.co/cifras-presupuestales",
+    "url_datos": "https://www.pte.gov.co/documents/d/pte/2-2-perdidas-de-apropiacion-pgn-2000-2025-1?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2025,
+      "huecos": "La hoja de decretos cubre solo los años electorales 2002, 2006, 2010, 2014 y 2018"
+    },
+    "unidad": "sector-anual",
+    "variables": [
+      "pérdidas de apropiación por tipo de gasto, fuente y sector",
+      "decretos de aplazamiento, reducción o desaplazamiento y su monto"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Decreto 325 de 2010: aplazamiento de apropiaciones del PGN",
+        "valor": 5822158789420,
+        "unidad": "pesos corrientes de 2010",
+        "contexto": "Año electoral; unas 5,8 billones de pesos",
+        "donde": "Hoja «ajustes año electoral»"
+      },
+      {
+        "nombre": "Decreto 2461 de 2014: reducción de apropiaciones del PGN",
+        "valor": 6227532988377,
+        "unidad": "pesos corrientes de 2014",
+        "contexto": "Año electoral; unas 6,2 billones de pesos",
+        "donde": "Hoja «ajustes año electoral»"
+      },
+      {
+        "nombre": "Decreto 662 de 2018: aplazamiento de apropiaciones",
+        "valor": 2000000000000,
+        "unidad": "pesos corrientes de 2018",
+        "contexto": "Año electoral; el decreto 2470 de 2018 redujo otros 2.918.285.844.572 pesos",
+        "donde": "Hoja «ajustes año electoral»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Lo que el presupuesto aprobado no alcanza a ejecutar y se pierde: indicador directo de la capacidad de ejecución de la Nación. Las pérdidas se leen mejor como proporción de la apropiación (hoja de ejecución del mismo portal). Valores en miles de millones de pesos corrientes salvo la hoja de decretos, que viene en pesos. Los decretos son una medida observable del ajuste fiscal en año electoral; también están los de 2002 (decreto 712: reduce y aplaza unas 1,26 billones de pesos; decreto 1374: aplaza unas 2,26 billones). El monto de la hoja se asume en pesos corrientes del año del decreto.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 xlsx (201.899 bytes); 12 hojas (índice, «ajustes año electoral», C.1-C.10). Hoja de ajustes leída: Decreto 325 de 2010 (aplaza) 5.822.158.789.420; Decreto 2461 de 2014 (reduce) 6.227.532.988.377; Decreto 662 de 2018 (aplaza) 2.000.000.000.000 y Decreto 2470 de 2018 (reduce) 2.918.285.844.572; Decreto 712 de 2002 1.260.582.004.537 y Decreto 1374 de 2002 2.260.993.416.123; 2006 «no hubo decretos». Los tres parámetros del catálogo coinciden. Cuadro 1: pérdidas/presupuesto sin deuda 8,3 % (2000) y 1,1 % (2017).",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público, DGPPN. Pérdidas de apropiación PGN 2000-2025, Portal de Transparencia Económica."
+  },
+  {
+    "id": "f02-pte-sgp-y-transferencias-territoriales-1986-2026",
+    "nombre": "Portal de Transparencia Económica: detalle del Sistema General de Participaciones (2002-2026) y transferencias territoriales (1986-2026)",
+    "tipo": "serie",
+    "productor": "Ministerio de Hacienda y Crédito Público, DGPPN",
+    "url": "https://www.pte.gov.co/cifras-presupuestales",
+    "url_datos": "https://www.pte.gov.co/documents/d/pte/2-4-detalle-sistema-general-de-participaciones-sgp-2?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1986,
+      "hasta": 2026,
+      "huecos": "La hoja de apropiaciones del SGP empieza en 2002; la de «Transf Territo» (retenciones de educación, cajas de previsión, participación en IVA, situado fiscal, FEC, participación en ICN, SGP) va de 1986 a 2026"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "SGP por sectores: educación, salud, propósito general, agua potable, asignaciones especiales",
+      "transferencias territoriales por mecanismo histórico"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Mide la rigidez de las transferencias territoriales con la secuencia de regímenes: participación en el IVA y situado fiscal, participación en los ingresos corrientes (Ley 60 de 1993) y SGP (A.L. 01 de 2001 y Ley 715 de 2001). Trampa de unidades: la hoja de transferencias mezcla millones y miles de millones de pesos (la fila 2026 trae 88.352, en miles de millones, frente a 81.984.183 millones en 2025). Aclarar la unidad por fila antes de usar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 xlsx (83.802 bytes); dos hojas. «Apropiaciones de SGP» desde 2002; «Transf Territo - SGP» desde 1986 (fila 1986: 142.373,2 en millones) hasta 2026. Trampa de unidades confirmada: 2025 = 81.984.182,6 (millones) y 2026 = 88.352,5 (miles de millones), con el encabezado «miles de millones».",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público, DGPPN. Detalle del Sistema General de Participaciones y transferencias territoriales, Portal de Transparencia Económica."
+  },
+  {
+    "id": "f02-pte-gasto-social-2000-2027",
+    "nombre": "Portal de Transparencia Económica: distribución del gasto social del PGN, 2000-2027",
+    "tipo": "serie",
+    "productor": "Ministerio de Hacienda y Crédito Público, DGPPN",
+    "url": "https://www.pte.gov.co/cifras-presupuestales",
+    "url_datos": "https://www.pte.gov.co/documents/d/pte/2-5-detalle-gasto-social-2000-2027?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2027,
+      "huecos": "El último año es el proyecto de presupuesto"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "trabajo y seguridad social",
+      "educación",
+      "salud",
+      "agua potable y saneamiento ambiental",
+      "vivienda social",
+      "cultura, deporte y recreación",
+      "gasto social total y % del presupuesto sin deuda"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Gasto social en miles de millones de pesos. Las pensiones y otros pagos de seguridad social están en «trabajo y seguridad social», lo que explica su peso. Fuente para la palanca de transferencias y la rigidez del gasto. Correcciones de verif-F02: (1) todas las cifras son del proyecto de presupuesto presentado al Congreso cada año (art. 350 de la Constitución), no de la ejecución; el catálogo solo marcaba así el último año. (2) La nota (3) del libro dice que desde 2021 las contribuciones inherentes a la nómina se reclasificaron de protección social a gastos de personal: la serie tiene un corte metodológico en 2021 y el % de gasto social sobre el PGN no es comparable antes y después.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 xlsx (35.201 bytes); hoja única «Distribución del Gasto Social», 2000-2027, miles de millones. Trae seis rubros (trabajo y seguridad social, educación, salud, agua potable y saneamiento, vivienda social, cultura/deporte/recreación) y la fila «Presupuesto sin deuda». El título del libro es «PROYECTO DE PRESUPUESTO GENERAL DE LA NACIÓN»: todas las cifras son del proyecto presentado al Congreso.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público, DGPPN. Detalle del gasto social 2000-2027, Portal de Transparencia Económica."
+  },
+  {
+    "id": "f02-pte-libro-aspectos-generales-proceso-presupuestal-2023",
+    "nombre": "Aspectos generales del proceso presupuestal colombiano (libro de la DGPPN, edición 2023)",
+    "tipo": "documento",
+    "productor": "Ministerio de Hacienda y Crédito Público, Dirección General del Presupuesto Público Nacional",
+    "url": "https://www.pte.gov.co/herramientas/publicaciones",
+    "url_datos": "https://www.pte.gov.co/documents/d/pte/libro-de-aspectos-generales-del-proceso-presupuestal-colombiano",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2023,
+      "hasta": 2023,
+      "huecos": "Edición 2023: la portada dice «2023», la presentación dice «En la presente edición 2023» y el pie «Bogotá, D.C. 2023»; recoge normas hasta la vigencia 2022 y el proyecto de ley de 2024 (Cuadro 8). El catálogo decía 2021 por error"
+    },
+    "unidad": "documento",
+    "variables": [
+      "marco jurídico",
+      "ciclo presupuestal",
+      "plan financiero",
+      "POAI",
+      "Marco Fiscal de Mediano Plazo",
+      "Marco de Gasto de Mediano Plazo",
+      "regla fiscal"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Describe la cadena plan → presupuesto: capítulo 2 (sistema presupuestal; ciclo presupuestal desde la p. 92), capítulo 3 (interacción con el sistema macroeconómico: MFMP, MGMP y regla fiscal, pp. 117-148, con la regla fiscal desde la p. 130) y capítulo 4 (programación, desde la p. 149). Es la fuente de estructura para modelar apropiación, compromiso, obligación, pago, vigencias futuras y reservas. 15 MB. Verif-F02 leyó la portada, los créditos, la presentación y el índice (números de página del índice confirmados); el cuerpo de los capítulos no se leyó.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 application/pdf (15.388.254 bytes); pdftotext de las 30 primeras páginas: portada «2023», créditos (Ministro Ricardo Bonilla González; Directora General del Presupuesto Público Nacional Claudia Marcela Numa Páez), texto «En la presente edición 2023» y «Bogotá, D.C. 2023»; índice: 2.8 Ciclo presupuestal p. 92; 3.2 MFMP/MGMP/regla fiscal p. 117; 3.2.3 Regla fiscal p. 130; capítulo 4 p. 149. Corrige la edición: 2023, no 2021 (se cambió el id).",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público, DGPPN (2023). Aspectos generales del proceso presupuestal colombiano. Portal de Transparencia Económica, Herramientas, Publicaciones."
+  },
+  {
+    "id": "f02-irc-deuda-gnc-historico-mensual",
+    "nombre": "Portal del Inversionista (Crédito Público): perfil de deuda bruta del GNC e histórico total de deuda, archivos mensuales",
+    "tipo": "serie",
+    "productor": "Ministerio de Hacienda y Crédito Público, Dirección General de Crédito Público y Tesoro Nacional (Investor Relations Colombia)",
+    "url": "https://www.irc.gov.co/deuda-publica/perfil-deuda-publica-gnc",
+    "url_datos": "https://www.irc.gov.co/documents/d/guest/historico-total-octubre2026?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xls",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2026,
+      "huecos": "Verif-F02: la hoja «Saldos» va de jun-2001 a oct-2026 (mensual, 305 filas). La carpeta «Histórico» tiene 103 archivos (pares «Histórico Total» y «Perfil Deuda Bruta GNC» desde 2022, aprox.), pero cada «Histórico Total» ya contiene toda la serie desde 2001, así que basta con el archivo más reciente"
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "saldos de deuda bruta del GNC: interna, externa y total, en millones de COP y de USD, con composición interna/externa (%)",
+      "composición por fuente (interna, externa, total), por tasa, por moneda y por perfil de vencimientos",
+      "indicadores y servicio de deuda (hojas «Indicadores» y «Gráfica servicio deuda»)"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Abierto por verif-F02 con Excel en solo lectura (21 hojas: Indice principal, Saldos, Composición, Fuente - interna/externa/total, Tasa - interna/externa/total, Moneda - interna/externa/total, Perfil - interna/externa/total, Indicadores y gráficas de servicio). Hoja «Saldos»: oct-2026 deuda total 1.200.238.998 millones de COP (interna 78,2 %, externa 21,8 %) y 377.079 millones de USD; jun-2001 73.077.029 millones de COP. El título de la hoja dice «COP billones» pero las columnas están en millones (trampa de unidades). Es deuda bruta del GNC, no del sector público; sirve para calibrar plazos y reparto interno/externo. El archivo se actualiza cada mes (fecha de corte 31/10/2026) y trae «fecha de última revisión de formato: 30/11/2017».",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 application/vnd.ms-excel (9.803.776 bytes; cabecera OLE2 válida); abierto con Excel en solo lectura y macros desactivadas: hoja «Saldos» de jun-2001 a oct-2026, filas leídas (jun-01 a dic-02 y ago-26 a oct-26) y hoja «Indice principal» (fecha de corte 31/10/2026, mensual, fuente Subdirección de Riesgo de la DGCPTN). La página del perfil lista 103 archivos históricos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público. Histórico Total de deuda del GNC, octubre de 2026. Portal del Inversionista, https://www.irc.gov.co/deuda-publica/perfil-deuda-publica-gnc"
+  },
+  {
+    "id": "f02-irc-calificacion-credito-historica-1993-2026",
+    "nombre": "Calificación de crédito histórica de largo plazo en moneda extranjera de Colombia (Moody's, S&P, Fitch, DBRS, R&I), 1993-2026",
+    "tipo": "serie",
+    "productor": "Ministerio de Hacienda y Crédito Público, Portal del Inversionista (Investor Relations Colombia)",
+    "url": "https://www.irc.gov.co/calificacion-crediticia",
+    "url_datos": "https://www.irc.gov.co/documents/d/guest/historico-calificacion-largo-plazo-agosto-2026?download=true",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1993,
+      "hasta": 2026,
+      "huecos": "Moody's desde 4-ago-1993, S&P desde 21-jun-1993, Fitch desde 14-dic-1993 (antes de 2000, calificado por D&Ph), DBRS desde 2006, R&I desde 2012"
+    },
+    "unidad": "evento (cambio de calificación por agencia)",
+    "variables": [
+      "calificación y perspectiva por agencia y fecha"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Calificación de largo plazo en moneda extranjera vigente en el portal",
+        "valor": "Fitch BB (estable, 16-dic-2025); Moody's Baa3 (estable, 26-jun-2025); S&P BB- (estable, 8-abr-2026; moneda local BB); DBRS BB (High) (28-ago-2026); R&I BBB (21-oct-2024)",
+        "unidad": "escala de agencia",
+        "contexto": "Moody's pasó de Baa2 a Baa3 el 26-jun-2025 (último renglón de su columna en el histórico)",
+        "donde": "Página de calificación crediticia y PDF «Histórico Calificación Largo Plazo - Agosto 2026»"
+      },
+      {
+        "nombre": "Fechas de Moody's de largo plazo en moneda extranjera (PDF «Histórico Calificación Largo Plazo - Agosto 2026»)",
+        "valor": "Ba1 4-ago-1993; Baa3 19-sep-1995 (grado de inversión); Ba2 11-ago-1999 (lo pierde); Ba1 19-jun-2008; Baa3 31-may-2011 (lo recupera); Baa3 positiva 8-jul-2013; Baa2 28-jul-2014; Baa2 negativa 22-feb-2018; Baa2 estable 23-may-2019; Baa2 negativa 3-dic-2020; Baa2 estable 6-oct-2021; Baa2 negativa 27-jun-2022; Baa2 estable 26-jun-2023; Baa2 negativa 27-jun-2024; Baa3 estable 26-jun-2025",
+        "unidad": "escala de Moody's y fecha de la decisión",
+        "contexto": "Corrige la nota anterior, que ponía Baa2 desde el 8-jul-2013: ese día solo cambió la perspectiva de Baa3 a positiva; el ascenso a Baa2 fue el 28-jul-2014. Las fechas salen alineadas con pdftotext -table",
+        "donde": "PDF, columnas «Moody's»"
+      },
+      {
+        "nombre": "Pérdida y recuperación del grado de inversión por S&P y Fitch (mismo PDF)",
+        "valor": "S&P: BB+ 21-sep-1999 (pierde); BBB- 16-mar-2011 (recupera); BBB 24-abr-2013; BBB- 11-dic-2017; BB+ 19-may-2021 (pierde); BB negativa 26-jun-2025. Fitch: BB+ 17-mar-2000 (pierde); BBB- 22-jun-2011 (recupera); BBB 10-dic-2013; BBB- negativa 1-abr-2020; BB+ 1-jul-2021 (pierde); BB+ negativa 6-mar-2025",
+        "unidad": "escala de la agencia y fecha",
+        "contexto": "El PDF de agosto de 2026 está desactualizado frente a la página: no trae S&P BB- (8-abr-2026), Fitch BB (16-dic-2025) ni R&I BBB (21-oct-2024); su última fila de S&P es BB negativa (26-jun-2025), de Fitch BB+ negativa (6-mar-2025) y de R&I BBB (13-feb-2015)",
+        "donde": "PDF, columnas S&P y Fitch"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Datos oficiales del emisor. El PDF es una tabla de cinco agencias con dos columnas cada una (calificación y fecha) que con pdftotext -layout sale desordenada; con pdftotext -table (xpdf) las filas quedan alineadas y las fechas de las cinco agencias se leen bien (verif-F02). Para los renglones recientes hay que completar con la tabla de la página, porque el PDF no está al día (el portal ofrece también «Escala General de la Calificación de la Deuda de LP»). Es la entrada que fija el precipicio del grado de inversión del mercado de deuda del modelo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 application/pdf (44.452 bytes); pdftotext -table: tabla de cinco agencias alineada (Moody's 21 renglones desde 4-ago-93 hasta 26-jun-25; S&P 21-jun-93; Fitch 14-dic-93, con nota de D&Ph antes de 2000; DBRS 11-dic-06 hasta 28-ago-26; R&I 18-dic-12 hasta 13-feb-15). La página (https://www.irc.gov.co/conoce-colombia/calificacion-crediticia, 200) trae la tabla vigente: Fitch BB estable 16-dic-25; Moody's Baa3 estable 26-jun-25; S&P BB- (moneda local BB) estable 8-abr-26; R&I BBB estable 21-oct-24; DBRS BB (High) estable 28-ago-26: coincide con el catálogo. Error corregido: Moody's pasó a Baa2 el 28-jul-2014, no el 8-jul-2013.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público (agosto de 2026). Calificación de crédito histórica de largo plazo en moneda extranjera de Colombia. Portal del Inversionista."
+  },
+  {
+    "id": "f02-minhacienda-ingresos-pgn-por-vigencia",
+    "nombre": "MinHacienda: ingresos generales de la Nación por vigencia (rubro y fuente), 2019-2026",
+    "tipo": "api",
+    "productor": "Ministerio de Hacienda y Crédito Público (datos.gov.co, conjunto 22f3-gynv)",
+    "url": "https://www.datos.gov.co/d/22f3-gynv",
+    "url_datos": "https://www.datos.gov.co/resource/22f3-gynv.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2026,
+      "huecos": "2026 parcial; 26.334 filas"
+    },
+    "unidad": "rubro-mensual",
+    "variables": [
+      "anio",
+      "numeromes",
+      "codigorubro",
+      "nombrerubro",
+      "niveles 1 a 10 del rubro",
+      "aforoinicial",
+      "modificacionesaforo",
+      "aforovigente",
+      "saldocausado",
+      "recaudoefectivoperiodo",
+      "recaudoefectivoacumulado",
+      "devolucionespagadasacumulado",
+      "recaudoefectivoacumuladoneto"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Ingresos del PGN por rubro y mes, con aforo (previsto) frente a recaudo efectivo: sirve para calibrar el error de pronóstico del recaudo. Solo desde 2019, así que no ayuda con la historia larga.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): API Socrata: count(*) = 26.334; filas por año 2019 a 2026: 3.377; 3.405; 3.344; 3.235; 3.355; 3.425; 3.391; 2.802 (2026 parcial). Las 40 columnas de la ficha incluyen todas las variables del catálogo (ninguna inexistente). Ficha: Ingresos por Vigencia.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público. Ingresos por Vigencia. datos.gov.co, conjunto 22f3-gynv (actualizado el 19-nov-2026)."
+  },
+  {
+    "id": "f02-minhacienda-ingresos-desagregados-por-vigencia",
+    "nombre": "MinHacienda: ingresos desagregados de la Nación por vigencia, entidad y concepto, 2019-2026",
+    "tipo": "api",
+    "productor": "Ministerio de Hacienda y Crédito Público (datos.gov.co, conjunto 34ig-aigy)",
+    "url": "https://www.datos.gov.co/d/34ig-aigy",
+    "url_datos": "https://www.datos.gov.co/resource/34ig-aigy.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2026,
+      "huecos": "2026 parcial; 1,43 millones de filas"
+    },
+    "unidad": "entidad-concepto-mensual",
+    "variables": [
+      "anio",
+      "numeromes",
+      "codigoentidad",
+      "nombreentidadcatalogo",
+      "nombreentidadsector",
+      "codigorubro",
+      "conceptoingreso",
+      "nombreconceptoingreso",
+      "niveles del rubro",
+      "codigofuente"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Mismo universo que 22f3-gynv pero desagregado por entidad y concepto de ingreso: permite ver cuánto de los ingresos de las entidades nacionales no son impuestos. Archivo grande: consultar por API con filtros.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): API Socrata: count(*) = 1.431.744; filas por año 2019 a 2026 (170.028 a 192.966; 2026: 148.341). La ficha tiene 75 columnas y todas las variables del catálogo existen.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público. Ingresos Desagregados por Vigencia. datos.gov.co, conjunto 34ig-aigy (actualizado el 19-nov-2026)."
+  },
+  {
+    "id": "f02-minhacienda-mfmp-plan-financiero-cierres-fiscales",
+    "nombre": "Marco Fiscal de Mediano Plazo, Plan Financiero y cierres fiscales del Gobierno Nacional Central (MinHacienda)",
+    "tipo": "documento",
+    "productor": "Ministerio de Hacienda y Crédito Público",
+    "url": "https://www.minhacienda.gov.co/web/portal/politica-fiscal/documentos-planeacion-financiera/marco-fiscal-mediano-plazo",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2026,
+      "huecos": "El MFMP es obligatorio desde la Ley 819 de 2003; el año de inicio de los cierres fiscales y de las series de gasto tributario no se verificó"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "proyecciones macro-fiscales a 10 años",
+      "regla fiscal y metas",
+      "pasivos contingentes",
+      "gasto tributario",
+      "pasivo pensional",
+      "cierres fiscales anuales"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "entrada",
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "La fuente oficial más rica en parámetros fiscales (gasto tributario, pensiones, pasivos contingentes), pero NO pude abrirla: www.minhacienda.gov.co responde con un desafío anti-bot (Radware) a curl y a WebFetch, y no se intentó eludirlo. Las URL de las tres secciones (MFMP, Plan Financiero, Cierres fiscales) se tomaron de la página de Cifras Presupuestales del portal PTE, que sí abre. Los años de cada documento están pendientes. El libro del PTE (f02-pte-libro-aspectos-generales-proceso-presupuestal-2023) describe el MFMP en el cap. 3.2.1.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F02 (5-dic-2026): Reverificado: curl (HEAD y GET) recibe la redirección a validate.perfdrive.com (Radware); no se intentó eludir. No se pudo leer la página ni los archivos; las cifras que se atribuyen al MFMP (gasto tributario, pensiones, pasivos contingentes) siguen sin respaldo. No forma parte de la columna vertebral hasta abrirla.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público. Marco Fiscal de Mediano Plazo (anual, Ley 819 de 2003, art. 1); Plan Financiero; Cierres fiscales del Gobierno Nacional Central."
+  },
+  {
+    "id": "f02-carf-informes-y-herramientas-regla-fiscal",
+    "nombre": "Comité Autónomo de la Regla Fiscal (CARF): informes de seguimiento fiscal, pronunciamientos y herramientas de proyección de deuda",
+    "tipo": "portal",
+    "productor": "Comité Autónomo de la Regla Fiscal",
+    "url": "https://www.carf.gov.co",
+    "url_datos": "https://www.carf.gov.co/herramientas",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2022,
+      "hasta": 2026,
+      "huecos": "El portal lista actas desde 2022; la creación del comité por la Ley 2155 de 2021 NO se confirmó en el texto del Senado (verif-F02) y los informes anteriores no se verificaron"
+    },
+    "unidad": "documento",
+    "variables": [
+      "seguimiento fiscal",
+      "conceptos técnicos",
+      "herramienta de proyección de la deuda neta del GNC (xlsx y pdf)"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "estructura",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Instancia independiente que evalúa el cumplimiento de la regla fiscal: sirve para el mecanismo de regla fiscal (ancla de deuda y cláusula de escape). La página «Herramientas» lista una plantilla en Excel de proyección de deuda (julio de 2024) y presentaciones en PDF. Informes y series no abiertos en esta pasada.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F02 (5-dic-2026): GET 200 de la portada y de /herramientas: la portada lista pronunciamientos y comunicados de noviembre de 2026 y el menú de actas 2022-2024; /herramientas lista 5 archivos (plantilla y herramienta de proyección de la deuda del GNC en xlsx, presentaciones en pdf, 2023-2024). No se descargó ningún archivo. No se pudo confirmar la creación del comité por la Ley 2155 de 2021: el texto de esa ley en la Secretaría del Senado (148 KB, hasta el art. 42) no menciona la regla fiscal ni el comité.",
+      "fecha": "2026-12"
+    },
+    "cita": "Comité Autónomo de la Regla Fiscal. https://www.carf.gov.co"
+  },
+  {
+    "id": "f02-reinhart-rogoff-incumplimiento-externo-colombia",
+    "nombre": "Reinhart y Rogoff, «This Time Is Different»: apéndice de datos de incumplimientos y reestructuraciones de la deuda externa (Colombia 1826-1944 y otros países)",
+    "tipo": "estudio",
+    "productor": "Carmen Reinhart y Kenneth Rogoff",
+    "url": "https://carmenreinhart.com/this-time-is-different/",
+    "url_datos": "https://carmenreinhart.com/wp-content/uploads/2020/02/179_data5.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1826,
+      "hasta": 2012,
+      "huecos": "El libro de cálculo documenta defaults y reestructuraciones de 1800 a 2012 «as of May 2013» y trae dummies por año de 1800 a 2014; el libro impreso (2009) llegaba a 2008. Para Colombia el dummy vale 1 solo en 1826-1944"
+    },
+    "unidad": "episodio de incumplimiento (país)",
+    "variables": [
+      "episodios de incumplimiento y reestructuración de la deuda externa por país",
+      "inflación y crisis bancarias"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Años con incumplimiento de la deuda externa soberana de Colombia (dummy de incumplimiento = 1)",
+        "valor": "1826-1845; 1850-1861; 1873; 1880-1896; 1900-1904; 1932-1944. Ninguno de 1945 a 2014",
+        "unidad": "años",
+        "contexto": "El dummy tiene huecos (1846-1849 y 1897-1899) dentro de los episodios 1826-1861 y 1880-1904 que el catálogo resumía como rangos continuos. Causas anotadas en el catálogo anterior: guerra de independencia y desorden civil; depresión comercial y guerra civil; la Depresión (no verificadas en esta pasada)",
+        "donde": "Hoja «ExternalDefaultDummys», fila «Colombia» (columnas por año 1800-2014); también «Default Duration» y «TranquilPeriods»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Apéndice de datos del libro de 2009, actualizado a mayo de 2013 según la hoja README. Corrección de verif-F02: la hoja «Table_6.4» es solo una imagen (un título y un dibujo EMF) y NO trae filas de Colombia; las fechas salen de «ExternalDefaultDummys». Coincide con el resultado de Perez-Reyna y Osorio-Rodríguez (sin incumplimiento en 1963-2012). Las listas corresponden a deuda externa soberana, no interna. El mismo libro trae las hojas Maddison_66, S&P_External y otras.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 xlsx (2.044.713 bytes), 18 hojas. «Table_6.4» solo tiene un título y una imagen (sin filas de Colombia; el catálogo anterior decía haber leído sus filas). Colombia se leyó en «ExternalDefaultDummys» (fila 53, años 1800-2014): dummy = 1 en 1826-1845, 1850-1861, 1873, 1880-1896, 1900-1904 y 1932-1944; 0 de 1945 a 2014. README: «external sovereign defaults and restructurings, 1800-2012, as of May 2013».",
+      "fecha": "2026-12"
+    },
+    "cita": "Reinhart, C. M. y Rogoff, K. S. (2009). This Time Is Different: Eight Centuries of Financial Folly. Princeton University Press. Apéndice de datos: https://carmenreinhart.com/this-time-is-different/"
+  },
+  {
+    "id": "f02-suameca-banrep-portal-series-economicas",
+    "nombre": "SUAMECA (Banco de la República): portal de series económicas, con deuda externa y, por localizar, spread soberano y TES",
+    "tipo": "portal",
+    "productor": "Banco de la República",
+    "url": "https://suameca.banrep.gov.co/estadisticas-economicas/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "api",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura por serie por verificar; el portal es una aplicación Angular y no se extrajo el catálogo"
+    },
+    "unidad": "nacional-diario y mensual",
+    "variables": [
+      "deuda externa pública y privada (serie 4160)",
+      "spread EMBI de Colombia (serie por localizar)",
+      "tasa de interés de los TES (serie por localizar)"
+    ],
+    "modulos": [
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Aquí debería estar el EMBI Colombia (spread soberano) y los rendimientos de los TES, que son la entrada del mercado de deuda. No pude localizarlos: el cupo de búsquedas web se agotó y el portal es una aplicación de una sola página sin catálogo en HTML. Pendiente: identificar los códigos de serie del EMBI y de los TES y probar la API del Banco.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F02 (5-dic-2026): GET 200 de la portada (HTML de 10 KB de una aplicación de página única); no se obtuvieron valores ni catálogo de series. Los códigos del EMBI y de los TES siguen sin localizar; la serie 4160 de deuda externa no se abrió. No forma parte de la columna vertebral hasta tener series con valores.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. SUAMECA, Estadísticas económicas. https://suameca.banrep.gov.co/estadisticas-economicas/"
+  },
+  {
+    "id": "f02-cgr-chip-presupuesto-gastos-historico-2008-2020",
+    "nombre": "Contraloría General (CHIP): presupuesto de gastos ordinarios histórico de las entidades públicas, municipios y departamentos, 2008-2020",
+    "tipo": "api",
+    "productor": "Contraloría General de la República, con datos del CHIP de la Contaduría General (datos.gov.co, conjunto i4a7-qxuj)",
+    "url": "https://www.datos.gov.co/d/i4a7-qxuj",
+    "url_datos": "https://www.datos.gov.co/resource/i4a7-qxuj.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2020,
+      "huecos": "2008 con solo 60.926 filas (carga inicial); sin 2021-2022 (entre este conjunto y el CUIPO desde 2023); 26,5 millones de filas"
+    },
+    "unidad": "municipio-trimestral",
+    "variables": [
+      "ano",
+      "periodotrimestral",
+      "codigochip",
+      "codigodepartamento",
+      "codigomunicipio",
+      "codigocuenta",
+      "codigorecurso",
+      "codigodestinorecurso",
+      "valorapropiacioninicial",
+      "valorapropiaciondefinitiva",
+      "valorcompromisos",
+      "valorobligaciones",
+      "valorpagos"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Gasto territorial con la cadena completa (apropiación inicial y definitiva, compromiso, obligación, pago) por entidad, trimestre y cuenta, según el CHIP: cubre el FUT de 2008 a 2020. Autorreporte de las entidades; sin verificación independiente. Valores en pesos corrientes de cada año. La serie anterior a 2008 (1984-2012) la cataloga F03 (dnp-ejecuciones-presupuestales-territoriales-*). Observación de verif-F02: 2020 trae 1,79 millones de filas frente a 2,62 millones en 2019; puede ser una carga incompleta del último año y conviene comparar antes de calibrar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): API Socrata: count(*) = 26.485.784; filas por año: 2008 60.926; 2009 1.798.767; 2019 2.623.953; 2020 1.788.318 (coincide con el catálogo). Las 26 columnas incluyen todas las variables del catálogo. Observación: 2020 tiene 0,8 millones de filas menos que 2019.",
+      "fecha": "2026-12"
+    },
+    "cita": "Contraloría General de la República. Presupuesto de Gastos Ordinarios Histórico. datos.gov.co, conjunto i4a7-qxuj."
+  },
+  {
+    "id": "f02-cgr-cuipo-ejecucion-gastos-2023-2026",
+    "nombre": "Contraloría (OVCF): CUIPO, ejecución de gastos de las entidades públicas, 2023-2026",
+    "tipo": "api",
+    "productor": "Contraloría General de la República, Observatorio de Vigilancia y Control Fiscal (datos.gov.co, conjunto 4f7r-epif)",
+    "url": "https://www.datos.gov.co/d/4f7r-epif",
+    "url_datos": "https://www.datos.gov.co/resource/4f7r-epif.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2023,
+      "hasta": 2026,
+      "huecos": "13,2 millones de filas; años 2023 a 2026 (2026 parcial); sin 2021-2022"
+    },
+    "unidad": "entidad-periodo-cuenta",
+    "variables": [
+      "periodo",
+      "codigo_entidad",
+      "cuenta",
+      "bpin",
+      "ambito_nombre",
+      "nom_seccion_presupuestal",
+      "nom_sector",
+      "nom_programatico_mga",
+      "nom_fuentes_financiacion",
+      "nom_politica_publica",
+      "nom_terceros",
+      "compromisos",
+      "obligaciones",
+      "pagos"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Sucesor del FUT: formato CUIPO (Categoría Única de Información del Presupuesto Ordinario) con proyecto BPIN, política pública y tercero (beneficiario), lo que permite cruzar con Mapa de Inversiones y SECOP. Autorreporte. Incluye el nombre del tercero: usar solo agregados.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): API Socrata: count(*) = 13.175.689; el campo periodo trae 15 cortes trimestrales (20230301 a 20260901; 2026 llega al tercer trimestre). Las 31 columnas incluyen todas las variables del catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Contraloría General de la República, OVCF. CUIPO - Ejecución de Gastos. datos.gov.co, conjunto 4f7r-epif."
+  },
+  {
+    "id": "f02-cgr-cuipo-ejecucion-ingresos-2023-2026",
+    "nombre": "Contraloría (OVCF): CUIPO, ejecución de ingresos de las entidades públicas, 2023-2026",
+    "tipo": "api",
+    "productor": "Contraloría General de la República, Observatorio de Vigilancia y Control Fiscal (datos.gov.co, conjunto 9axr-9gnb)",
+    "url": "https://www.datos.gov.co/d/9axr-9gnb",
+    "url_datos": "https://www.datos.gov.co/resource/9axr-9gnb.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2023,
+      "hasta": 2026,
+      "huecos": "2,8 millones de filas; 2026 parcial"
+    },
+    "unidad": "entidad-periodo-cuenta",
+    "variables": [
+      "periodo",
+      "codigo_entidad",
+      "cuenta",
+      "ambito_nombre",
+      "aplica_destinacion_especifica",
+      "nom_fuentes_financiacion",
+      "nom_tipo_norma_destinacion",
+      "recaudo_vac_ss",
+      "recaudo_vac_cs",
+      "total_recaudo"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Los ingresos territoriales por cuenta, con la marca de destinación específica y la norma que la crea: es la medida directa de las rentas con destinación específica (la rigidez del gasto). Autorreporte.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): API Socrata: count(*) = 2.799.002; 15 cortes trimestrales de 20230301 a 20260901. Las 30 columnas incluyen todas las variables del catálogo (aplica_destinacion_especifica, nom_tipo_norma_destinacion, total_recaudo).",
+      "fecha": "2026-12"
+    },
+    "cita": "Contraloría General de la República, OVCF. CUIPO - Ejecución de Ingresos. datos.gov.co, conjunto 9axr-9gnb."
+  },
+  {
+    "id": "f02-cgr-icld-ley-617-2011-2020",
+    "nombre": "Contraloría: certificación de ingresos corrientes de libre destinación y relación gastos de funcionamiento/ICLD (Ley 617 de 2000), departamentos y municipios, 2011-2020",
+    "tipo": "api",
+    "productor": "Contraloría General de la República (datos.gov.co, conjunto vztn-viv4)",
+    "url": "https://www.datos.gov.co/d/vztn-viv4",
+    "url_datos": "https://www.datos.gov.co/resource/vztn-viv4.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2020,
+      "huecos": "Unas 1.125 entidades por año; 11.243 filas"
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "codigochip",
+      "categoria",
+      "vigencia",
+      "limitelegalgastodepartamentomunicipio",
+      "totalicldnetodepartamentomunicipio",
+      "totalgastosfuncionamientodepartamentomunicipio",
+      "indicadorley617gficlddepartamentomunicipio",
+      "límites de gasto de asambleas, concejos, personerías y contralorías"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Mide el cumplimiento de la Ley 617 de 2000, que topa el gasto de funcionamiento territorial por categoría de municipio: una regla que el modelo puede aplicar tal cual y verificar con estos datos. Pesos corrientes. Es una certificación oficial de la Contraloría, no un autorreporte.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): API Socrata: count(*) = 11.243; filas por vigencia 2011-2020 entre 1.107 y 1.132 (unas 1.125 entidades por año). Las 24 columnas incluyen todas las variables del catálogo. Ficha: Certificación de ICLD (Ley 617 de 2000).",
+      "fecha": "2026-12"
+    },
+    "cita": "Contraloría General de la República. Certificación de ICLD (Ley 617 de 2000). datos.gov.co, conjunto vztn-viv4."
+  },
+  {
+    "id": "f02-cgr-registro-deuda-publica",
+    "nombre": "Contraloría: Registro de Deuda Pública (contratos de crédito y emisiones de bonos, saldos y flujos de las entidades públicas)",
+    "tipo": "api",
+    "productor": "Contraloría General de la República (datos.gov.co, conjunto 9ksa-mf4g)",
+    "url": "https://www.datos.gov.co/d/9ksa-mf4g",
+    "url_datos": "https://www.datos.gov.co/resource/9ksa-mf4g.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 1944,
+      "hasta": 2020,
+      "huecos": "El conteo del API devuelve exactamente 100.000 filas: posible truncamiento del conjunto; casi todos los cierres contables van de 1985 a 2020 (pocos contratos anteriores)"
+    },
+    "unidad": "contrato de crédito-cierre contable",
+    "variables": [
+      "cierreperiodocontable",
+      "tipodeuda",
+      "codigochip",
+      "entidad",
+      "codigounicocontrato",
+      "valordesembolososcop",
+      "valoramortizacionescop",
+      "saldodeudacop",
+      "saldodeudausd",
+      "valorinterescop",
+      "valorcomisionescop"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Deuda de todas las entidades públicas, no solo del gobierno central: sirve para el endeudamiento territorial (Ley 358 de 1997, semáforo). El tope exacto de 100.000 filas obliga a verificar la completitud antes de agregar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): API Socrata: count(*) = 100.000 exactos; cierreperiodocontable mínimo 19441201 y máximo 20201201 (campo de texto); por año: 1 en 1944, 2 en 1966, 1 en 1980, 389 en 1985, 22.583 en 1990, 7.082 en 2018 y 864 en 2020. Las 22 columnas incluyen todas las variables del catálogo. La suma por año da 100.000: el tope es real, queda por saber si está cortado.",
+      "fecha": "2026-12"
+    },
+    "cita": "Contraloría General de la República. Registro de Deuda Pública. datos.gov.co, conjunto 9ksa-mf4g."
+  },
+  {
+    "id": "f02-dnp-mapa-inversiones-ejecucion-financiera-proyectos",
+    "nombre": "DNP, Mapa Inversiones: ejecución financiera de los proyectos de inversión pública (valor vigente, comprometido, obligado y pagado por vigencia)",
+    "tipo": "api",
+    "productor": "Departamento Nacional de Planeación (datos.gov.co, conjunto v4ap-cvae)",
+    "url": "https://www.datos.gov.co/d/v4ap-cvae",
+    "url_datos": "https://www.datos.gov.co/resource/v4ap-cvae.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2026,
+      "huecos": "1,08 millones de filas; pocos registros antes de 2012 (2012: 9.072); vigencias anómalas aisladas (1900, 201, 202, 213, 215, 219, 220, 2103) y vigencias futuras programadas hasta 2075 (2027: 67.303; 2030: 2.161; 2040: 170): el campo vigencia mezcla ejecución y programación, así que hay que filtrar por vigencia <= año corriente"
+    },
+    "unidad": "proyecto-vigencia",
+    "variables": [
+      "bpin",
+      "sector",
+      "fuentedefinanciaci_n",
+      "horizonte",
+      "vigencia",
+      "valorsolicitado",
+      "valorinicial",
+      "valorvigente",
+      "valorcomprometido",
+      "valorobligado",
+      "valorpagado",
+      "entidadresponsable"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Complementa la ficha del proyecto (F03: dnp-mapa-inversiones-proyectos) con el desembolso por año: aquí se puede medir el tramo comprometido-obligado-pagado por proyecto. La etiqueta del plan de desarrollo está en cf9k-55fw (F03): 398 proyectos de Prosperidad para Todos, 101.383 de Todos por un Nuevo País, 166.887 del Pacto por Colombia y 261.348 de Colombia Potencia Mundial de la Vida (conteo propio, 5-dic-2026).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): API Socrata: count(*) = 1.079.610; filas por vigencia (2008: 1.332; 2012: 9.072; 2021: 106.379; 2025: 129.502; 2026: 124.657) y vigencias futuras hasta 2075 y valores anómalos (1900, 201, 202, 213, 215, 219, 220, 2103). Las 18 columnas incluyen todas las variables del catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Departamento Nacional de Planeación. DNP-EjecucionFinancieraProy (Mapa Inversiones). datos.gov.co, conjunto v4ap-cvae."
+  },
+  {
+    "id": "f02-dnp-liquidacion-regalias-municipal-2012-2021",
+    "nombre": "DNP, Mapa Inversiones: liquidación de regalías por municipio y recurso natural no renovable, 2012-2021",
+    "tipo": "api",
+    "productor": "Departamento Nacional de Planeación (datos.gov.co, conjunto huta-f6fb)",
+    "url": "https://www.datos.gov.co/d/huta-f6fb",
+    "url_datos": "https://www.datos.gov.co/resource/huta-f6fb.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2012,
+      "hasta": 2021,
+      "huecos": "53.397 filas; 2019-2021 con menos filas que 2012-2018; ver si faltan municipios"
+    },
+    "unidad": "municipio-recurso-periodo",
+    "variables": [
+      "vigencia",
+      "periodo",
+      "departamento",
+      "municipio",
+      "tiporecursonatural",
+      "recursonatural",
+      "unidadmedida",
+      "cantidadextraida",
+      "regaliasliquidadas"
+    ],
+    "modulos": [
+      "fiscal",
+      "territorio",
+      "ilegal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Cantidad extraída y regalías liquidadas por municipio productor: la entrada territorial de la bonanza de commodities y la base para ahorro de bonanza. Pesos corrientes. Cubre solo la era del Sistema General de Regalías (desde 2012).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): API Socrata: count(*) = 53.397; filas por vigencia 2012 a 2021: 5.594; 6.944; 6.518; 6.573; 5.540; 7.178; 7.154; 3.038; 3.401; 1.457 (2019-2021 con muchas menos filas, como dice el catálogo). Las 9 columnas coinciden con las variables.",
+      "fecha": "2026-12"
+    },
+    "cita": "Departamento Nacional de Planeación. DNP-Liquidación (Mapa Inversiones). datos.gov.co, conjunto huta-f6fb."
+  },
+  {
+    "id": "f02-minhacienda-sgr-ejecucion-presupuestal-2025-2026",
+    "nombre": "MinHacienda: ejecución presupuestal de regalías (SGR), bienio 2025-2026, por entidad territorial y fondo",
+    "tipo": "api",
+    "productor": "Ministerio de Hacienda y Crédito Público (datos.gov.co, conjunto g4qj-2p2e)",
+    "url": "https://www.datos.gov.co/d/g4qj-2p2e",
+    "url_datos": "https://www.datos.gov.co/resource/g4qj-2p2e.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2025,
+      "hasta": 2026,
+      "huecos": "Una sola vigencia (bienio 2025-2026), 5.358 filas"
+    },
+    "unidad": "entidad territorial-fondo",
+    "variables": [
+      "vigencia",
+      "codigofondo",
+      "nombrefondo",
+      "codigodanedepartamento",
+      "codigodaneentidad",
+      "nombrebolsaregional",
+      "presupuestosgrinversion",
+      "numeroproyectosaprobados",
+      "recursosaprobadosasignadosspgr"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Foto del bienio vigente (presupuesto SGR frente a recursos aprobados): sirve para el rezago entre aprobar y ejecutar proyectos de regalías, pero solo en un corte. El histórico de ingresos y gastos del SGR 2016-2018 sigue en la Contraloría (F03: cgr-sgr-presupuesto-historico-2016-2018, y el de ingresos en f02-cgr-sgr-ingresos-historico-2016-2018).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): API Socrata: count(*) = 5.358; una sola vigencia, «Vigencia 2025 - 2026». Las 11 columnas incluyen todas las variables del catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público. Ejecución Presupuestal de Regalías. datos.gov.co, conjunto g4qj-2p2e (actualizado el 4-dic-2026)."
+  },
+  {
+    "id": "f02-cgr-sgr-ingresos-historico-2016-2018",
+    "nombre": "Contraloría: presupuesto de ingresos del Sistema General de Regalías, histórico, 2016-2018",
+    "tipo": "api",
+    "productor": "Contraloría General de la República (datos.gov.co, conjunto rr3v-r3jc)",
+    "url": "https://www.datos.gov.co/d/rr3v-r3jc",
+    "url_datos": "https://www.datos.gov.co/resource/rr3v-r3jc.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2018,
+      "huecos": "El conteo es exactamente 100.000: posible truncamiento; bienal"
+    },
+    "unidad": "municipio-trimestral",
+    "variables": [
+      "ano",
+      "periodotrimestral",
+      "codigochip",
+      "codigodepartamento",
+      "codigomunicipio",
+      "codigorecurso",
+      "valorpresupuestoinicial",
+      "valorpresupuestodefinitivo",
+      "valorrecaudo",
+      "codigobpinsgr",
+      "nombreproyecto"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Pareja de ingresos del conjunto de gastos wtyw-nhcv (catalogado por F03). Solo tres años y un posible tope de filas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): API Socrata: count(*) = 100.000 exactos; filas por año 2016: 11.560; 2017: 34.175; 2018: 54.265 (suman 100.000: el tope es real). Las 24 columnas incluyen todas las variables del catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Contraloría General de la República. Presupuesto de Ingresos del Sistema General de Regalías (SGR) Histórico. datos.gov.co, conjunto rr3v-r3jc."
+  },
+  {
+    "id": "f02-cede-catalogo-finanzas-territoriales-y-panel-municipal",
+    "nombre": "CEDE (Universidad de los Andes): Panel Municipal 1993-2023, ejecuciones departamentales del DNP 2003-2010 y FUT 2011-2012",
+    "tipo": "panel",
+    "productor": "Centro de Estudios sobre Desarrollo Económico (CEDE), Universidad de los Andes, con datos del DNP",
+    "url": "https://datoscede.uniandes.edu.co/catalogo-de-datos/",
+    "url_datos": null,
+    "acceso": "solicitud",
+    "licencia": null,
+    "formato": "dta",
+    "cobertura": {
+      "desde": 1993,
+      "hasta": 2023,
+      "huecos": "Panel Municipal: 1993-2023; ejecuciones departamentales: 2003-2010; FUT: 2011 y 2012. Las variables de finanzas municipales del panel y la serie de operaciones efectivas de caja desde 1984 que sugiere el encargo NO se pudieron confirmar"
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "agricultura",
+      "buen gobierno",
+      "características de los municipios",
+      "conflicto y violencia",
+      "educación",
+      "salud",
+      "ingresos, gastos de funcionamiento, inversión y servicio de la deuda de los departamentos"
+    ],
+    "modulos": [
+      "territorio",
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "El catálogo del CEDE dice que los usuarios de la Universidad entran con su cuenta y que los externos piden las bases por correo. La descripción del panel no menciona finanzas públicas, así que no se puede afirmar que traiga las OEC municipales. Las ejecuciones municipales 1984-1999 y 2000-2012 (xls y xlsx) ya las cataloga F03 desde el sitio del DNP, que es la vía abierta. Este registro deja constancia de lo que el CEDE ofrece y de lo que queda sin confirmar.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F02 (5-dic-2026): GET 200 del catálogo del CEDE (HTML de 120 KB) leído: «Panel Municipal CEDE» 1993-2023, cobertura municipal, temas de agricultura, buen gobierno, características generales, conflicto y violencia, educación y salud (sin finanzas); «Ejecuciones departamentales» 2003-2010 (DNP, formato largo) y «Formulario Único Territorial» 2011-2012. Uniandinos descargan con su usuario y los externos piden las bases por correo. Todo coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Centro de Estudios sobre Desarrollo Económico, Universidad de los Andes. Catálogo de datos. https://datoscede.uniandes.edu.co/catalogo-de-datos/"
+  },
+  {
+    "id": "f02-ibp-open-budget-survey-colombia-2006-2023",
+    "nombre": "International Budget Partnership, Open Budget Survey: Colombia (transparencia, participación y control presupuestal), 2006-2023",
+    "tipo": "indice",
+    "productor": "International Budget Partnership",
+    "url": "https://internationalbudget.org/open-budget-survey/country-results/2023/colombia",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2006,
+      "hasta": 2023,
+      "huecos": "Encuesta bienal o trienal: 2006, 2008, 2010, 2012, 2015, 2017, 2019, 2021 y 2023; la página muestra el puntaje de transparencia solo de 2012 en adelante"
+    },
+    "unidad": "nacional (encuesta periódica)",
+    "variables": [
+      "puntaje de transparencia presupuestal",
+      "puntaje de participación pública",
+      "puntaje de supervisión (control)",
+      "cuestionario y resumen por país"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal"
+    ],
+    "usos": [
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Puntaje de transparencia presupuestal de Colombia",
+        "valor": "58 (2012); 57 (2015); 50 (2017); 47 (2019); 50 (2021); 50 (2023)",
+        "unidad": "puntos de 0 a 100",
+        "contexto": "Cae 11 puntos entre 2012 y 2019 (58 a 47) y se recupera 3 hasta 2021 (corrige «8 puntos» del catálogo); 2023 = 50, puesto 61 de 125 países, promedio mundial 45 y de la OCDE 67; el umbral de «suficiente» es 61",
+        "donde": "Página del país, gráfico histórico"
+      },
+      {
+        "nombre": "Puntaje de participación pública (2023) y de supervisión (2023)",
+        "valor": "20 y 70",
+        "unidad": "puntos de 0 a 100",
+        "contexto": "La participación es muy baja frente a la supervisión",
+        "donde": "Página del país (OBS 2023): Transparency 50, Public Participation 20, Oversight 70"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Medida externa y comparable de qué tan abierto es el presupuesto; útil como validación del mecanismo de transparencia que reduce la fuga. Solo seis puntos con valor en la página. La página ofrece el resumen y el cuestionario de 2023 en PDF y enlaces a los países de 2019 y 2021 (los PDF no se descargaron; la disponibilidad desde 2006 no se verificó).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F02 (5-dic-2026): HEAD devuelve 500 pero GET 200 (137 KB) de la página del país, leída: Transparency 50, Public Participation 20, Oversight 70 en 2023; serie de transparencia 58 (2012), 57 (2015), 50 (2017), 47 (2019), 50 (2021), 50 (2023); 125 países, puesto 61. Los PDF no se descargaron. Corrección: la caída 2012-2019 es de 11 puntos, no de 8.",
+      "fecha": "2026-12"
+    },
+    "cita": "International Budget Partnership. Open Budget Survey 2023, Colombia. https://internationalbudget.org/open-budget-survey/country-results/2023/colombia"
+  },
+  {
+    "id": "f02-transparencia-internacional-ipc-historico",
+    "nombre": "Transparencia Internacional: Índice de Percepción de la Corrupción (serie histórica, con Colombia)",
+    "tipo": "indice",
+    "productor": "Transparency International",
+    "url": "https://www.transparency.org/en/cpi/2025",
+    "url_datos": "https://images.transparencycdn.org/images/CPI2025_Results.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2012,
+      "hasta": 2025,
+      "huecos": "La hoja «CPI Timeseries 2012 - 2025» es la serie comparable; la hoja «CPI Historical» (formato largo, con las fuentes) tiene el mismo rango 2012-2025, no llega más atrás (verif-F02)"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "puntaje del IPC (0-100)",
+      "posición"
+    ],
+    "modulos": [
+      "estado",
+      "opinion"
+    ],
+    "usos": [
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "IPC de Colombia en 2025",
+        "valor": 37,
+        "unidad": "puntos de 0 a 100",
+        "contexto": "Posición 99 entre 182 países; -2 frente al año anterior",
+        "donde": "Hojas «CPI2025» y «CPI Timeseries 2012 - 2025», fila Colombia (puntaje 37, puesto 99, 182 países; 2024: 39 y puesto 92)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Percepción de expertos y empresarios, no medida de desvío de fondos. Útil para validar tendencias de la percepción de corrupción frente al modelo, no para calibrar la fuga. El libro (3 MB) trae seis hojas: CPI2025, CPI Timeseries 2012-2025, promedios regionales, cambios significativos, tendencias e histórico.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 xlsx (3.071.002 bytes; la URL redirige a files.transparencycdn.org), 6 hojas leídas con lector propio: CPI2025 fila Colombia: puntaje 37, puesto 99, 182 países, error estándar 2,22; serie 2012-2025 (36, 36, 37, 37, 37, 37, 36, 37, 39, 39, 39, 40, 39, 37); tendencia a un año -2. «CPI Historical» solo cubre 2012-2025. El archivo dice «EMBARGOED UNTIL 10.02.2026». Coincide con el catálogo salvo la nota sobre la hoja histórica.",
+      "fecha": "2026-12"
+    },
+    "cita": "Transparency International (2026). Corruption Perceptions Index 2025. https://www.transparency.org/en/cpi/2025"
+  },
+  {
+    "id": "f02-wider-grd-government-revenue-dataset",
+    "nombre": "UNU-WIDER Government Revenue Dataset (GRD): ingresos del gobierno y tributación, comparable entre países",
+    "tipo": "panel",
+    "productor": "UNU-WIDER (con ICTD)",
+    "url": "https://www.wider.unu.edu/project/government-revenue-dataset",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2025,
+      "huecos": "Edición 2025 (noviembre de 2025); el rango de años y la inclusión de Colombia NO se confirmaron en la página"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "ingresos totales y tributarios con y sin recursos naturales",
+      "gobierno central y general"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Base armonizada de ingresos que corrige diferencias de cobertura entre fuentes; en Colombia es la mejor candidata para contrastar el ingreso del modelo con el comparable internacional. Pendiente confirmar que incluye a Colombia y desde qué año. La página del proyecto remite a https://www2.wider.unu.edu/crm/content/grd-data-download (formulario corto; esa dirección responde 403 a curl y a WebFetch, por eso no se declara como url_datos). DOI de la edición: 10.35188/UNU-WIDER/GRD-2025.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F02 (5-dic-2026): curl a la página del proyecto y al DOI devuelve 403 (bloqueo a clientes automáticos); WebFetch sí leyó la página: edición 2025 (DOI 10.35188/UNU-WIDER/GRD-2025, actualizada en noviembre de 2025), Stata y Excel, descarga con un formulario corto. La página no dice el rango de años ni si Colombia está incluida. La cobertura queda sin verificar.",
+      "fecha": "2026-12"
+    },
+    "cita": "UNU-WIDER. Government Revenue Dataset, edición 2025. https://doi.org/10.35188/UNU-WIDER/GRD-2025"
+  },
+  {
+    "id": "f02-ciat-data-portal-tributario",
+    "nombre": "CIAT Data: recaudo, gastos tributarios, alícuotas e instrumentos tributarios de los países miembros (incluye Colombia)",
+    "tipo": "portal",
+    "productor": "Centro Interamericano de Administraciones Tributarias (CIAT)",
+    "url": "https://www.ciat.org/ciatdata/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2026,
+      "huecos": "El rango de años por serie y la cobertura de Colombia no se confirmaron en la portada; hay una ficha de país (https://www.ciat.org/colombia) y un módulo de gastos tributarios actualizado a 2025"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "recaudo nacional y subnacional",
+      "gastos tributarios",
+      "alícuotas históricas",
+      "fichas fiscales"
+    ],
+    "modulos": [
+      "fiscal"
+    ],
+    "usos": [
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Posible fuente de los gastos tributarios de Colombia comparables con los del MFMP, y de las alícuotas históricas (renta, IVA). No se abrió ninguno de los módulos, solo la portada. Las estimaciones de evasión (IVA y renta) de CEPAL/CIAT/DIAN no se localizaron.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F02 (5-dic-2026): GET 200 de la portada (158 KB) y de /colombia: la portada lista Fichas Fiscales (hasta agosto de 2026), alícuotas históricas, Observatorio de Reformas Fiscales (julio de 2026), evolución de la recaudación nacional y subnacional, Reporte de Recaudación (2025) y gastos tributarios (2025); no se abrió ningún módulo ni se comprobó la cobertura de Colombia.",
+      "fecha": "2026-12"
+    },
+    "cita": "CIAT. CIATData. https://www.ciat.org/ciatdata/"
+  },
+  {
+    "id": "f02-marco-constitucion-1991-hacienda-publica",
+    "nombre": "Constitución Política de 1991: título XII (régimen económico y de la hacienda pública), arts. 345-373, y reformas de las transferencias, las regalías y la sostenibilidad fiscal",
+    "tipo": "documento",
+    "productor": "Congreso de la República de Colombia, Secretaría del Senado (compilación de normas con notas de vigencia)",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/constitucion_politica_1991.html",
+    "url_datos": "http://www.secretariasenado.gov.co/senado/basedoc/constitucion_politica_1991.html",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1991,
+      "hasta": null,
+      "huecos": "Norma vigente con reformas posteriores; la cobertura temporal es la de su vigencia, no una serie de datos"
+    },
+    "unidad": "documento (norma)",
+    "variables": [
+      "arts. 346-355 (presupuesto)",
+      "arts. 356-357 (situado fiscal, SGP)",
+      "arts. 360-361 (regalías)",
+      "art. 364 (endeudamiento)",
+      "art. 334 (sostenibilidad fiscal, A.L. 03 de 2011)"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Base constitucional del reparto de recursos entre la Nación y los territorios y del presupuesto. Las reformas de 2001 (A.L. 01: nuevo SGP con tope de crecimiento), 2007 (A.L. 04: recomposición del SGP), 2011 (A.L. 03: sostenibilidad fiscal; A.L. 05: Sistema General de Regalías) son los cambios de regla que más afectan la rigidez presupuestal. Otras normas del grupo, verificadas en el mismo sitio: El texto compilado no distingue qué reforma modificó cada artículo; ver los actos legislativos 01 de 2001, 04 de 2007, 03 y 05 de 2011 (verificados): http://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_01_2001.html, http://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_04_2007.html, http://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_03_2011.html, http://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_05_2011.html.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 text/html (con rango) de la URL principal y de cada norma complementaria citada en las notas (22 páginas de secretariasenado.gov.co, todas 200); el título de cada página lleva el nombre de la norma esperada y se leyó el «por la cual» de las leyes 715/2001, 617/2000, 1473/2011, 1530/2012, 1176/2007, 819/2003, 358/1997, 60/1993, 2155/2021 y del Decreto 111/1996.",
+      "fecha": "2026-12"
+    },
+    "cita": "Constitución Política de Colombia de 1991 (texto vigente), Secretaría del Senado."
+  },
+  {
+    "id": "f02-marco-estatuto-organico-presupuesto-y-ley-planeacion",
+    "nombre": "Estatuto Orgánico del Presupuesto (Decreto 111 de 1996, que compila las leyes 38 de 1989, 179 de 1994 y 225 de 1995) y Ley Orgánica del Plan de Desarrollo (Ley 152 de 1994)",
+    "tipo": "documento",
+    "productor": "Congreso de la República de Colombia, Secretaría del Senado (compilación de normas con notas de vigencia)",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/decreto_0111_1996.html",
+    "url_datos": "http://www.secretariasenado.gov.co/senado/basedoc/decreto_0111_1996.html",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1989,
+      "hasta": null,
+      "huecos": "Norma vigente con reformas posteriores; la cobertura temporal es la de su vigencia, no una serie de datos"
+    },
+    "unidad": "documento (norma)",
+    "variables": [
+      "programación, aprobación, ejecución y control del presupuesto",
+      "plan financiero y plan operativo anual de inversiones",
+      "reservas presupuestales y cuentas por pagar",
+      "plan nacional de desarrollo y plan de inversiones"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Define las reglas del juego de la cadena plan → presupuesto → ejecución que el modelo debe respetar (anualidad, programación integral, reservas, vigencias futuras). Lo que el Estatuto estipula y lo que ocurre (rezago, pérdidas de apropiación) se puede medir con f02-pte-rezago-presupuestal-pgn-2000-2025. Otras normas del grupo, verificadas en el mismo sitio: Ley 152 de 1994 en http://www.secretariasenado.gov.co/senado/basedoc/ley_0152_1994.html; Ley 179 de 1994 en http://www.secretariasenado.gov.co/senado/basedoc/ley_0179_1994.html; Ley 225 de 1995 en http://www.secretariasenado.gov.co/senado/basedoc/ley_0225_1995.html.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 text/html (con rango) de la URL principal y de cada norma complementaria citada en las notas (22 páginas de secretariasenado.gov.co, todas 200); el título de cada página lleva el nombre de la norma esperada y se leyó el «por la cual» de las leyes 715/2001, 617/2000, 1473/2011, 1530/2012, 1176/2007, 819/2003, 358/1997, 60/1993, 2155/2021 y del Decreto 111/1996.",
+      "fecha": "2026-12"
+    },
+    "cita": "Decreto 111 de 1996, por el cual se compilan la Ley 38 de 1989, la Ley 179 de 1994 y la Ley 225 de 1995 que conforman el Estatuto Orgánico del Presupuesto. Ley 152 de 1994, Ley Orgánica del Plan de Desarrollo."
+  },
+  {
+    "id": "f02-marco-transferencias-territoriales-sgp",
+    "nombre": "Normas de las transferencias territoriales: Ley 60 de 1993, Ley 715 de 2001 (SGP) y Ley 1176 de 2007",
+    "tipo": "documento",
+    "productor": "Congreso de la República de Colombia, Secretaría del Senado (compilación de normas con notas de vigencia)",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0715_2001.html",
+    "url_datos": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0715_2001.html",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1993,
+      "hasta": null,
+      "huecos": "Norma vigente con reformas posteriores; la cobertura temporal es la de su vigencia, no una serie de datos"
+    },
+    "unidad": "documento (norma)",
+    "variables": [
+      "distribución de competencias entre niveles",
+      "porcentaje de los ingresos corrientes de la Nación transferido",
+      "distribución por sector: educación, salud, agua, propósito general",
+      "criterios de distribución"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Define la rigidez de las transferencias: Ley 60 de 1993 (participación en los ingresos corrientes de la Nación), Ley 715 de 2001 (SGP, con tope de crecimiento por el A.L. 01 de 2001) y Ley 1176 de 2007 (A.L. 04 de 2007). Con la serie f02-pte-sgp-y-transferencias-territoriales-1986-2026 se contrasta la regla escrita con la ejecución. Otras normas del grupo, verificadas en el mismo sitio: Ley 60 de 1993 en http://www.secretariasenado.gov.co/senado/basedoc/ley_0060_1993.html; Ley 1176 de 2007 en http://www.secretariasenado.gov.co/senado/basedoc/ley_1176_2007.html; la participación en el IVA (Ley 14 de 1983 y Ley 12 de 1986) no se encontró en el mismo sitio.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 text/html (con rango) de la URL principal y de cada norma complementaria citada en las notas (22 páginas de secretariasenado.gov.co, todas 200); el título de cada página lleva el nombre de la norma esperada y se leyó el «por la cual» de las leyes 715/2001, 617/2000, 1473/2011, 1530/2012, 1176/2007, 819/2003, 358/1997, 60/1993, 2155/2021 y del Decreto 111/1996.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ley 715 de 2001, por la cual se dictan normas orgánicas en materia de recursos y competencias de conformidad con los artículos 151, 288, 356 y 357 de la Constitución. Ley 60 de 1993. Ley 1176 de 2007."
+  },
+  {
+    "id": "f02-marco-disciplina-fiscal-territorial",
+    "nombre": "Normas de disciplina fiscal territorial: Ley 358 de 1997 (endeudamiento), Ley 617 de 2000 (gastos de funcionamiento) y Ley 819 de 2003 (responsabilidad y transparencia fiscal)",
+    "tipo": "documento",
+    "productor": "Congreso de la República de Colombia, Secretaría del Senado (compilación de normas con notas de vigencia)",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0617_2000.html",
+    "url_datos": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0617_2000.html",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1997,
+      "hasta": null,
+      "huecos": "Norma vigente con reformas posteriores; la cobertura temporal es la de su vigencia, no una serie de datos"
+    },
+    "unidad": "documento (norma)",
+    "variables": [
+      "indicadores de capacidad de pago (intereses/ahorro operacional, saldo de la deuda/ingresos corrientes)",
+      "límites de gasto de funcionamiento por categoría de municipio",
+      "Marco Fiscal de Mediano Plazo (art. 1 Ley 819)",
+      "vigencias futuras"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Reglas que el modelo puede codificar directamente para los municipios y departamentos y contrastar con los datos de f02-cgr-icld-ley-617-2011-2020 y f02-cgr-registro-deuda-publica. La Ley 819 creó el Marco Fiscal de Mediano Plazo, que MinHacienda publica cada año. Otras normas del grupo, verificadas en el mismo sitio: Ley 358 de 1997 en http://www.secretariasenado.gov.co/senado/basedoc/ley_0358_1997.html; Ley 819 de 2003 en http://www.secretariasenado.gov.co/senado/basedoc/ley_0819_2003.html.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 text/html (con rango) de la URL principal y de cada norma complementaria citada en las notas (22 páginas de secretariasenado.gov.co, todas 200); el título de cada página lleva el nombre de la norma esperada y se leyó el «por la cual» de las leyes 715/2001, 617/2000, 1473/2011, 1530/2012, 1176/2007, 819/2003, 358/1997, 60/1993, 2155/2021 y del Decreto 111/1996.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ley 617 de 2000, por la cual se reforma parcialmente la Ley 136 de 1994, el Decreto 1222 de 1986, se adiciona la Ley Orgánica de Presupuesto... Ley 358 de 1997. Ley 819 de 2003."
+  },
+  {
+    "id": "f02-marco-regla-fiscal-y-comite-autonomo",
+    "nombre": "Regla fiscal: Acto Legislativo 03 de 2011 (sostenibilidad fiscal), Ley 1473 de 2011 y Ley 2155 de 2021 (Ley de Inversión Social; creación del Comité Autónomo de la Regla Fiscal por verificar)",
+    "tipo": "documento",
+    "productor": "Congreso de la República de Colombia, Secretaría del Senado (compilación de normas con notas de vigencia)",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1473_2011.html",
+    "url_datos": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1473_2011.html",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": null,
+      "huecos": "Norma vigente con reformas posteriores; la cobertura temporal es la de su vigencia, no una serie de datos"
+    },
+    "unidad": "documento (norma)",
+    "variables": [
+      "regla fiscal de balance estructural",
+      "ancla de deuda",
+      "cláusula de escape",
+      "metas de déficit y de deuda"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Texto del mecanismo de `regla fiscal` y de su vigilancia (CARF). Mide la restricción que el modelo impone al gobierno cuando hay suficiente información de cumplimiento (ver f02-carf-informes-y-herramientas-regla-fiscal). Otras normas del grupo, verificadas en el mismo sitio: A.L. 03 de 2011 en http://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_03_2011.html; Ley 2155 de 2021 en http://www.secretariasenado.gov.co/senado/basedoc/ley_2155_2021.html; la suspensión de la regla de 2020 y su reactivación no se verificaron en estos textos. Advertencia de verif-F02: el título «(que crea el Comité Autónomo de la Regla Fiscal)» NO se pudo confirmar en el texto de la Ley 2155 de 2021 de la Secretaría del Senado (148 KB, llega al art. 42 y no menciona «regla fiscal» ni el comité); tampoco la portada del CARF cita la ley. Verificar contra el Diario Oficial antes de usarlo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 text/html (con rango) de la URL principal y de cada norma complementaria citada en las notas (22 páginas de secretariasenado.gov.co, todas 200); el título de cada página lleva el nombre de la norma esperada y se leyó el «por la cual» de las leyes 715/2001, 617/2000, 1473/2011, 1530/2012, 1176/2007, 819/2003, 358/1997, 60/1993, 2155/2021 y del Decreto 111/1996.",
+      "fecha": "2026-12"
+    },
+    "cita": "Acto Legislativo 03 de 2011, por el cual se establece el principio de la sostenibilidad fiscal. Ley 1473 de 2011. Ley 2155 de 2021 (Ley de Inversión Social)."
+  },
+  {
+    "id": "f02-marco-regalias-fondo-nacional-y-sgr",
+    "nombre": "Normas de las regalías: Ley 141 de 1994 (Fondo Nacional de Regalías), Acto Legislativo 05 de 2011 y Ley 1530 de 2012 (Sistema General de Regalías)",
+    "tipo": "documento",
+    "productor": "Congreso de la República de Colombia, Secretaría del Senado (compilación de normas con notas de vigencia)",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1530_2012.html",
+    "url_datos": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1530_2012.html",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1994,
+      "hasta": null,
+      "huecos": "Norma vigente con reformas posteriores; la cobertura temporal es la de su vigencia, no una serie de datos"
+    },
+    "unidad": "documento (norma)",
+    "variables": [
+      "distribución de las regalías entre regiones productoras y no productoras",
+      "fondos del SGR: ahorro, compensación, desarrollo regional",
+      "órganos colegiados de administración y decisión (OCAD)",
+      "ahorro pensional territorial"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Regímenes de las regalías antes (directas a los productores) y después de 2012 (reparto nacional con ahorro). Estructura para el mecanismo de ahorro de bonanza y el diseño de la distribución territorial de la renta de commodities. Otras normas del grupo, verificadas en el mismo sitio: Ley 141 de 1994 en http://www.secretariasenado.gov.co/senado/basedoc/ley_0141_1994.html; A.L. 05 de 2011 en http://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_05_2011.html.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 text/html (con rango) de la URL principal y de cada norma complementaria citada en las notas (22 páginas de secretariasenado.gov.co, todas 200); el título de cada página lleva el nombre de la norma esperada y se leyó el «por la cual» de las leyes 715/2001, 617/2000, 1473/2011, 1530/2012, 1176/2007, 819/2003, 358/1997, 60/1993, 2155/2021 y del Decreto 111/1996.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ley 1530 de 2012, por la cual se regula la organización y el funcionamiento del Sistema General de Regalías. Ley 141 de 1994. Acto Legislativo 05 de 2011."
+  },
+  {
+    "id": "f02-marco-contratacion-y-anticorrupcion",
+    "nombre": "Normas de contratación y anticorrupción: Ley 80 de 1993 (Estatuto General de Contratación), Ley 1150 de 2007 y Ley 1474 de 2011 (Estatuto Anticorrupción)",
+    "tipo": "documento",
+    "productor": "Congreso de la República de Colombia, Secretaría del Senado (compilación de normas con notas de vigencia)",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0080_1993.html",
+    "url_datos": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0080_1993.html",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1993,
+      "hasta": null,
+      "huecos": "Norma vigente con reformas posteriores; la cobertura temporal es la de su vigencia, no una serie de datos"
+    },
+    "unidad": "documento (norma)",
+    "variables": [
+      "modalidades de selección (licitación, selección abreviada, concurso, contratación directa, mínima cuantía)",
+      "inhabilidades e incompatibilidades",
+      "garantías, multas y sanciones",
+      "inhabilidad por corrupción y medidas de prevención"
+    ],
+    "modulos": [
+      "fiscal",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Define las modalidades cuya proporción mide SECOP (contratación directa frente a competitiva) y las sanciones que registran los conjuntos de multas y de antecedentes disciplinarios (F03: secop-i-multas-sanciones, pgn-siri-antecedentes). Las reformas de 2007 y 2011 son los cortes de régimen que hay que respetar al leer series de contratación. Otras normas del grupo, verificadas en el mismo sitio: Ley 1150 de 2007 en http://www.secretariasenado.gov.co/senado/basedoc/ley_1150_2007.html; Ley 1474 de 2011 en http://www.secretariasenado.gov.co/senado/basedoc/ley_1474_2011.html.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F02 (5-dic-2026): GET 200 text/html (con rango) de la URL principal y de cada norma complementaria citada en las notas (22 páginas de secretariasenado.gov.co, todas 200); el título de cada página lleva el nombre de la norma esperada y se leyó el «por la cual» de las leyes 715/2001, 617/2000, 1473/2011, 1530/2012, 1176/2007, 819/2003, 358/1997, 60/1993, 2155/2021 y del Decreto 111/1996.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ley 80 de 1993, por la cual se expide el Estatuto General de Contratación de la Administración Pública. Ley 1150 de 2007. Ley 1474 de 2011, por la cual se dictan normas orientadas a fortalecer los mecanismos de prevención, investigación y sanción de actos de corrupción."
+  }
+]

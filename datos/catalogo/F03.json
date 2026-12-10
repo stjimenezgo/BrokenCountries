@@ -1,0 +1,2190 @@
+[
+  {
+    "id": "dnp-mdm-municipal",
+    "nombre": "Medición de Desempeño Municipal (MDM), DNP",
+    "tipo": "indice",
+    "productor": "Departamento Nacional de Planeación (DNP)",
+    "url": "https://www.dnp.gov.co/LaEntidad_/subdireccion-general-descentralizacion-desarrollo-territorial/direccion-ordenamiento-desarrollo-territorial/Paginas/mediciones-de-desempeno-territorial-y-eficacia.aspx",
+    "url_datos": "https://www.datos.gov.co/api/views/nkjx-rsq7/rows.csv?accessType=DOWNLOAD",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "csv|xlsx",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2021,
+      "huecos": "datos.gov.co (conjunto nkjx-rsq7) trae 2016-2020: 1.101 municipios × 4 indicadores × 5 años = 22.020 filas. 2021 solo en el xlsx del DNP (https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Territorial/MDM/2021/MDM%20-%202021.xlsx; la ruta sin «/2021/» da página de error): 1.102 filas, 4 hojas. El CSV de datos.gov.co trae solo 4 indicadores (MDM, componente de gestión, componente de resultados y grupo de dotaciones iniciales); las dimensiones (movilización de recursos, ejecución de recursos, gobierno abierto, ordenamiento territorial, educación, salud, servicios y seguridad) salen solo del xlsx. La página del DNP no enlaza resultados 2019, pero el conjunto sí trae 2019. Las circulares del DNP citan resultados 2022 y 2023 que no ubiqué como archivo."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "MDM (0-100)",
+      "componente de gestión",
+      "componente de resultados",
+      "grupo de dotaciones iniciales (Ciudades, G1 a G5)",
+      "movilización de recursos",
+      "ejecución de recursos",
+      "gobierno abierto",
+      "ordenamiento territorial",
+      "educación",
+      "salud",
+      "servicios",
+      "código DANE municipal",
+      "seguridad (solo en el xlsx 2021)"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "MDM, promedio municipal",
+        "valor": "47,8 (2016); 49,0 (2017); 50,2 (2018); 54,4 (2019); 50,8 (2020); 51,4 (2021, xlsx, 1.102 municipios)",
+        "unidad": "puntos 0-100",
+        "contexto": "Calculado por el agente F03 sobre el CSV (1.101 municipios por año), no publicado así por el DNP. Mínimo 2,0 y máximo 86,8 en 2019. El de 2021 sale del xlsx del DNP (mínimo 5,9 y máximo 83,7), verificado por el agente verif-F03.",
+        "donde": "datos.gov.co nkjx-rsq7, indicador = «MDM»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Mide gestión y resultados teniendo en cuenta las dotaciones iniciales del municipio (compara entre pares, no entre todos). No es comparable con el Índice de Desempeño Integral 2006-2017: cambian los componentes. El salto de 2019 (54,4) y la caída de 2020 piden revisar si hubo cambio de método antes de leerlo como tendencia. Es una medición del DNP sobre datos reportados por los municipios (FUT, SGP, SGR, DANE, MEN).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 csv. CSV descargado (1,9 MB): 22.020 filas = 4 indicadores × 1.101 municipios × 2016-2020; recalculé el MDM medio por año (47,8; 49,0; 50,2; 54,4; 50,8; mín. 2,0 y máx. 86,8 en 2019): coinciden. Abrí MDM-2021.xlsx (ruta /MDM/2021/; media 51,4; dimensiones confirmadas). Licencia CC BY-SA 4.0 en los metadatos.",
+      "fecha": "2026-12"
+    },
+    "cita": "DNP (2016-2021). Medición de Desempeño Municipal (MDM). Bogotá: Departamento Nacional de Planeación. Datos abiertos: datos.gov.co, conjunto nkjx-rsq7; anexos en colaboracion.dnp.gov.co/CDT/Desarrollo Territorial/MDM/."
+  },
+  {
+    "id": "dnp-mdd-departamental",
+    "nombre": "Medición de Desempeño Departamental (MDD), DNP",
+    "tipo": "indice",
+    "productor": "Departamento Nacional de Planeación (DNP)",
+    "url": "https://www.dnp.gov.co/LaEntidad_/subdireccion-general-descentralizacion-desarrollo-territorial/direccion-ordenamiento-desarrollo-territorial/Paginas/mediciones-de-desempeno-territorial-y-eficacia.aspx",
+    "url_datos": "https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Territorial/MDD/MDD%20-%202021.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx|pdf",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2021,
+      "huecos": "Solo dos vigencias con archivo (2020 y 2021) más un visor Power BI sin año. Serie muy corta. Archivos: https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Territorial/MDD/MDD%20-%202020.xlsx y .../MDD%20-%202021.xlsx. El de 2021 trae 32 departamentos (MDD medio 65,2) con las dimensiones de movilización de recursos, ejecución de recursos, gobierno abierto y planeación estratégica (gestión) y educación, salud, servicios públicos, seguridad y convivencia, niñez y juventud, trabajo y medio ambiente (resultados)."
+    },
+    "unidad": "departamento-anual",
+    "variables": [
+      "puntaje MDD",
+      "componentes de gestión y de resultados",
+      "dimensiones de capacidad departamental"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Útil para la capa departamental (32 unidades) que coordina entre Nación y municipios. Dos años no sirven para calibrar dinámica; sirven para comparar niveles con el MDM municipal.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url_datos 200 xlsx; url 200 html. xlsx 2020 y 2021 con 200 (el de 2021 se descargó y abrió: 4 hojas, 32 departamentos, MDD medio 65,2; 2020 tiene otra estructura de columnas).",
+      "fecha": "2026-12"
+    },
+    "cita": "DNP (2020-2021). Medición de Desempeño Departamental. Bogotá: DNP."
+  },
+  {
+    "id": "dnp-idi-desempeno-integral-2006-2017",
+    "nombre": "Índice de Desempeño Integral municipal (2006-2017), base histórica DNP",
+    "tipo": "indice",
+    "productor": "Departamento Nacional de Planeación (DNP), Dirección de Desarrollo Territorial",
+    "url": "https://www.dnp.gov.co/LaEntidad_/subdireccion-general-descentralizacion-desarrollo-territorial/direccion-ordenamiento-desarrollo-territorial/Paginas/mediciones-de-desempeno-territorial-y-eficacia.aspx",
+    "url_datos": "https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Territorial/MDM/Base%20Desempe%C3%B1o%20Integral%202006-2017.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2006,
+      "hasta": 2017,
+      "huecos": "13.212 filas (gobernaciones + municipios); 1.097 municipios en 2006 y 1.101 desde 2009. La evaluación de 2005 está aparte (informe y anexo xls)."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "eficacia total (cumplimiento de metas del plan de desarrollo)",
+      "eficiencia total",
+      "cumplimiento de requisitos legales",
+      "capacidad administrativa",
+      "indicador de desempeño fiscal",
+      "gestión",
+      "índice integral (0-100)",
+      "rango del índice (crítico, bajo, medio, satisfactorio, sobresaliente)",
+      "código DANE",
+      "región"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Índice integral, promedio de municipios",
+        "valor": "60,1 (2006); 57,0 (2007); 58,8 (2008); 62,1 (2009); 63,7 (2010); 62,5 (2011); 63,4 (2012); 68,1 (2013); 70,3 (2014); 71,4 (2015); 71,9 (2016); 72,8 (2017)",
+        "unidad": "puntos 0-100",
+        "contexto": "Calculado por el agente F03 sobre la hoja «Base Desempeño Integral». Incluye solo filas con año y código DANE.",
+        "donde": "xlsx hoja 2, columna «Indice Integral»"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la única serie de desempeño municipal que cubre 2006-2017 con componentes. El componente de eficacia compara el avance de metas de producto del plan de desarrollo local, que es autorreportado por el municipio: el alza sostenida (60 a 73) puede reflejar mejor reporte y no solo mejor gestión. Origen legal: leyes 617 de 2000 y 715 de 2001. Se enlaza con el MDM (2016 en adelante) por código DANE, con quiebre de método. Verificación: la hoja «Introducción» dice «Gobernaciones + Municipios», pero las 13.212 filas son solo municipios (códigos DANE 5001 a 99773; 1.097 en 2006, 1.098 en 2007-2008 y 1.101 desde 2009); el desempeño integral de las gobernaciones no está en esta base.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url_datos 200 xlsx; url 200 html. xlsx descargado (2,1 MB), hoja «Base Desempeño Integral»: 13.212 filas; recalculé el promedio del Índice Integral por año y coinciden las 12 cifras (60,1 a 72,8).",
+      "fecha": "2026-12"
+    },
+    "cita": "DNP (2018). Base Desempeño Integral 2006-2017 (Cálculos DDDR-GET). Bogotá: DNP. Metodología descrita en García Villegas y Espinosa (2013), cap. «El desempeño integral de los municipios»."
+  },
+  {
+    "id": "dnp-idf-desempeno-fiscal",
+    "nombre": "Índice de Desempeño Fiscal (IDF) de departamentos y municipios, DNP",
+    "tipo": "indice",
+    "productor": "Departamento Nacional de Planeación (DNP), Dirección de Descentralización y Fortalecimiento Fiscal",
+    "url": "https://www.dnp.gov.co/LaEntidad_/subdireccion-general-descentralizacion-desarrollo-territorial/direccion-descentralizacion-fortalecimiento-fiscal/Paginas/informacion-fiscal-y-financiera.aspx",
+    "url_datos": "https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Territorial/Base%20Desempe%C3%B1o%20Fiscal%20Oficial%202006%20-%202014%20Marzo.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx|xls|pdf",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2023,
+      "huecos": "Base histórica 2000-2014 (metodología original). 2015-2022 en anexos anuales xlsx. 2019 es piloto de la nueva metodología; desde 2020 el resultado oficial es la nueva (80 % resultados fiscales, 20 % gestión financiera) y los grupos de capacidades iniciales. 2024 solo en presentación y visor. 987 entidades en 2000, 1.133 desde 2010. El xlsx de 2023 (https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Territorial/Desempeno_Fiscal/ResultadosIDF_Nueva_MetodologIa_2023_Act.xlsx) trae 1.102 municipios con el Nuevo IDF y sus componentes (resultados fiscales, gestión financiera, bonos)."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "% de ingresos corrientes destinados a funcionamiento",
+      "magnitud de la deuda",
+      "% de ingresos por transferencias",
+      "% de ingresos propios",
+      "% del gasto destinado a inversión",
+      "capacidad de ahorro",
+      "indicador fiscal (0-100)",
+      "nivel de desempeño",
+      "posición nacional y departamental",
+      "código DANE y código FUT-CGN"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Indicador fiscal, promedio de entidades (metodología original)",
+        "valor": "53,8 (2000); 56,3 (2002); 58,7 (2005); 62,3 (2007); 66,8 (2010); 67,3 (2013); 68,9 (2014)",
+        "unidad": "puntos 0-100",
+        "contexto": "Calculado por el agente F03 sobre la base 2000-2014 (departamentos y municipios mezclados).",
+        "donde": "xlsx hoja «Base Desempeño Fiscal», columna «Indicador fiscal»"
+      },
+      {
+        "nombre": "IDF nuevo, promedio municipal 2023",
+        "valor": "56,67",
+        "unidad": "puntos 0-100",
+        "contexto": "Cifra del DNP en su nota de prensa de resultados 2023; las transferencias superan el 60 % del ingreso municipal medio",
+        "donde": "nota de prensa DNP (la página trae fechas contradictorias: 13-sep-2023 en el texto y 16-sep-2024 en el encabezado)"
+      },
+      {
+        "nombre": "Nuevo IDF, promedio municipal 2023 (calculado sobre el xlsx)",
+        "valor": "57,57 con bonos y 57,51 sin bonos (1.102 municipios); dependencia media de las transferencias 67,5 % (1.078 municipios con dato)",
+        "unidad": "puntos 0-100; % del ingreso",
+        "contexto": "Calculado por el agente verif-F03 sobre ResultadosIDF_Nueva_MetodologIa_2023_Act.xlsx. Difiere del 56,67 de la nota de prensa citada arriba (el archivo se llama «_Act», actualizado): para calibrar usar el xlsx, no la nota.",
+        "donde": "xlsx hoja «Municipios 2023», columnas «Nuevo IDF» y «Dependencia de las Transferencias»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es el único indicador oficial de gestión fiscal territorial con serie desde 2000 (Ley 617 de 2000, art. 79). El quiebre metodológico de 2019-2020 impide empalmar sin ajuste: el promedio sube de 54 a 69 en la serie vieja y es 56,7 en la nueva, pero no son la misma escala. El índice mide resultados fiscales (dependencia de transferencias, ahorro, deuda), no calidad del gasto.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url_datos 200 xlsx; url 200 html. base 2000-2014 descargada (3,7 MB; 16.995 filas de departamentos y municipios); recalculé el indicador fiscal medio (53,8; 56,3; 58,7; 62,3; 66,8; 67,3; 68,9): coinciden; 987 entidades en 2000 y 1.133 desde 2010. Abrí también el xlsx 2023 (nueva metodología, 1.102 municipios): media 57,6, no 56,67.",
+      "fecha": "2026-12"
+    },
+    "cita": "DNP (2014-2024). Índice de Desempeño Fiscal. Bogotá: DNP, Dirección de Descentralización y Fortalecimiento Fiscal. Base Desempeño Fiscal 2000-2014 (Cálculos DDTS)."
+  },
+  {
+    "id": "dnp-ejecuciones-presupuestales-territoriales-2000-2012",
+    "nombre": "Ejecuciones presupuestales municipales y departamentales 2000-2012 (formato corto), DNP",
+    "tipo": "panel",
+    "productor": "Departamento Nacional de Planeación (GAFDT-DDTS), con datos de la Contraloría General de la República y el FUT",
+    "url": "https://www.dnp.gov.co/LaEntidad_/subdireccion-general-descentralizacion-desarrollo-territorial/direccion-descentralizacion-fortalecimiento-fiscal/Paginas/informacion-fiscal-y-financiera.aspx",
+    "url_datos": "https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Territorial/Ejecuciones%20Presupuestales%202000-2012%20WEB%20V4-9-2013.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2012,
+      "huecos": "Versión de septiembre de 2013. Millones de pesos corrientes (hay que deflactar). Después de 2012 pasan a FUT y CUIPO, con otro formato y cuentas."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "ingresos totales",
+      "ingresos tributarios",
+      "transferencias (SGP)",
+      "gastos totales",
+      "gastos de funcionamiento",
+      "inversión por sectores",
+      "servicio de la deuda",
+      "código DANE"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Hoja «Municipios» (rango A1:R36336, ≈1.100 municipios × cuentas) y hoja «Departamentos» (A1:R1379). Es la base para medir cuánto del gasto territorial es inversión y cuánto depende de transferencias, año por año. Los valores son lo que el municipio reporta ejecutado: no dice qué se volvió obra ni cuánto se fugó. Verificado: 1.101 municipios × 33 cuentas (ingresos corrientes y de capital, funcionamiento, intereses, inversión, financiamiento), columnas A2000 a A2012.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url_datos 200 xlsx; url 200 html. xlsx descargado (5,7 MB) y abierto: hoja Municipios 36.336 filas = 1.101 municipios × 33 cuentas, hoja Departamentos 1.379 filas; columnas A2000-A2012 en millones de pesos corrientes (versión 4-sep-2013).",
+      "fecha": "2026-12"
+    },
+    "cita": "DNP (2013). Ejecuciones presupuestales municipales y departamentales 2000-2012. Formato preparado por el GAFDT-DDTS-DNP, versión 4-sep-2013. Bogotá: DNP."
+  },
+  {
+    "id": "dnp-ejecuciones-presupuestales-territoriales-1984-1999",
+    "nombre": "Ejecuciones presupuestales de municipios (1984-1992 y 1993-1999) y departamentos (1984-2005), DNP-Contraloría",
+    "tipo": "panel",
+    "productor": "Departamento Nacional de Planeación; datos originales de la Contraloría General de la República",
+    "url": "https://www.dnp.gov.co/LaEntidad_/subdireccion-general-descentralizacion-desarrollo-territorial/direccion-descentralizacion-fortalecimiento-fiscal/Paginas/informacion-fiscal-y-financiera.aspx",
+    "url_datos": "https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Territorial/Copia%20de%20EjecucionesPresupuestalesMunicipios%201984-1992.xls",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xls",
+    "cobertura": {
+      "desde": 1984,
+      "hasta": 2005,
+      "huecos": "Tres archivos xls (formato Excel 97-2003, OLE2/BIFF8): municipios 1984-1992 (url_datos), municipios 1993-1999 (https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Territorial/Copia%20de%20EjecucionesPresupuestales%20Municipios%201993-1999.xls) y departamentos 1984-2005 (https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Territorial/Copia%20de%20EjecucionesPresupuestales%20Departamentos%201984-2005.xls). Abiertos por el verificador con un lector BIFF propio (no hay Excel ni librería xls en el equipo): en los dos de municipios hay 1.099 entidades con 33 cuentas cada una (≈36.235 filas), en millones de pesos corrientes; el de departamentos trae 32 departamentos con 43 cuentas para 1984-2005 (fuente indicada en el archivo: Banco de la República, CGR, MinHacienda y DNP). Municipios con «INGRESOS TOTALES» distinto de cero por año: 945 a 967 en 1984-1992, 969 (1993), 976 (1994), 976 (1995), 910 (1996), 791 (1997), 933 (1998) y 904 (1999): cobertura de 72 a 89 % de los 1.101 municipios, con el mínimo en 1997. La estructura de cuentas es casi la de 2000-2012: aquí no se separa la sobretasa a la gasolina y existe «otros gastos corrientes» (2.3), que 2000-2012 no trae."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "ingresos y gastos municipales por cuenta (estructura no inspeccionada)"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es de lo poco que existe a escala municipal antes de 1990 y cubre el cambio de 1986 (cesión del IVA, elección popular de alcaldes) y el de 1991 (SGP). Cobertura municipal incompleta (ver huecos): hay que tratar los ceros como dato faltante. TRAMPA MEDIDA: en 1996 cambia la clasificación de las transferencias. Hasta 1995 las transferencias del nivel nacional (cuenta 1.3.1) pesan 42 % del ingreso total y los ingresos corrientes 96 %; en 1996 caen a 6 % y 51 %, porque pasan a «ingresos de capital, transferencias nacionales» (cuenta 4.2: de 2 % a 23 %). Para una serie de dependencia de transferencias hay que sumar 1.3.1 y 4.2 en todos los años (la suma aun así baja de 45 % a 29 % entre 1995 y 1996: no tratar 1996 como continuo).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 xls; otra url 200 xls; otra url 200 xls. los tres xls responden 200 application/vnd.ms-excel; descargados (6,0; 6,1 y 0,5 MB) y ABIERTOS con un lector BIFF8 propio: cuentas, años y cobertura por año medidos (ver huecos); detecté un quiebre de clasificación en 1996.",
+      "fecha": "2026-12"
+    },
+    "cita": "DNP (s. f.). Ejecuciones presupuestales de municipios 1984-1992 y 1993-1999 y de departamentos 1984-2005 (fuente: Contraloría General de la República). Bogotá: DNP."
+  },
+  {
+    "id": "dnp-ciffit-fut-cuipo",
+    "nombre": "FUT (2012-2020), CUIPO y AESGPRI (2021-2024): ejecución presupuestal territorial, portal CIFFIT del DNP",
+    "tipo": "panel",
+    "productor": "DNP, con el Formulario Único Territorial (Contaduría General de la Nación) y el CUIPO",
+    "url": "https://ciffit.dnp.gov.co/",
+    "url_datos": "https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Territorial/Desempeno_Fiscal/2019_FUTIngresos.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2012,
+      "hasta": 2024,
+      "huecos": "Un archivo por año y por tipo (ingresos, gastos de funcionamiento, gastos de inversión, servicio de la deuda). El patrón de URL cambia entre 2012-2020 (FUT), 2021-2023 (CUIPO) y 2024 (CIFFIT_ArchivosConsolidados). Las cuentas cambian con el paso de FUT a CUIPO."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "programación y ejecución de ingresos",
+      "programación y ejecución de gastos de funcionamiento e inversión",
+      "servicio de la deuda"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Programación frente a ejecución permite medir el cumplimiento presupuestal por municipio. Muchos municipios reportan tarde o mal (el propio DNP lo usa para el IDF). Hay que armar la serie uniendo seis o siete formatos. Verificado con FUTIngresos 2019 (11,3 MB, hoja REPORTE_INFORMACION): una fila por entidad y concepto con presupuesto inicial, definitivo y recaudo; la página del DNP lista además AESGPRI 2023-12 y 2024-06.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html (GET; HEAD 405); url_datos 200 xlsx. ciffit.dnp.gov.co: HEAD 405 pero GET 200 (portal «CIFFIT»); descargué 2019_FUTIngresos.xlsx (11,3 MB) y lo abrí; la página del DNP lista los archivos FUT 2012-2020, CUIPO 2021-2023 y AESGPRI 2023-2024.",
+      "fecha": "2026-12"
+    },
+    "cita": "DNP (2012-2024). Información fiscal y financiera: FUT, CUIPO y AESGPRI de entidades territoriales. Portal CIFFIT. Bogotá: DNP."
+  },
+  {
+    "id": "dnp-mapa-inversiones-proyectos",
+    "nombre": "Mapa de Inversiones: proyectos de inversión pública (BPIN) con valor, obligación, pago y plan de desarrollo",
+    "tipo": "panel",
+    "productor": "Departamento Nacional de Planeación (DNP)",
+    "url": "https://mapainversiones.dnp.gov.co",
+    "url_datos": "https://www.datos.gov.co/resource/cf9k-55fw.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "Corte actual (actualizado el 3-dic-2026), sin historia previa a 2010. El proyecto trae el plan de desarrollo al que se etiqueta: 2010-2014 apenas 398 proyectos; 2014-2018: 101.383; 2018-2022: 166.887; 2022-2026: 261.348; sin etiqueta: 1.975."
+    },
+    "unidad": "proyecto",
+    "variables": [
+      "bpin",
+      "nombre y objetivo del proyecto",
+      "estado (Formulación, Viable, En Ejecución, Terminado, Desaprobado…)",
+      "sector",
+      "entidad responsable",
+      "plan de desarrollo nacional",
+      "valor total, valor vigente, valor obligado y valor pagado",
+      "total de beneficiarios"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Proyectos por estado (corte dic-2026)",
+        "valor": "531.991 proyectos: Formulación 176.762; En Ejecución 160.038; Viable 156.842; Terminado 32.103; No viable 2.271; Desaprobado 1.905; Aprobado 1.816; No aprobado 254",
+        "unidad": "número de proyectos",
+        "contexto": "Calculado por el agente F03 con $group sobre la API. Solo 6 % de los proyectos están terminados.",
+        "donde": "datos.gov.co cf9k-55fw, campo estadoproyecto"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es el único lugar donde el plan de desarrollo se une a proyectos con ejecución financiera. Cubre inversión de la Nación y regalías; no cubre toda la inversión territorial propia. Un proyecto en estado «Formulación» o «Viable» es una idea registrada, no plata gastada: no sumar valor total como si fuera gasto. Verificado: el conjunto (DNP-proyectos_datos_basicos) no trae municipio ni fechas del proyecto; solo la entidad responsable y su código, así que la ubicación territorial hay que inferirla de la entidad.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API Socrata 200 application/json; conteo 531.991, reparto por estado (176.762; 160.038; 156.842; 32.103; 2.271; 1.905; 1.816; 254) y por plan (398; 101.383; 166.887; 261.348; 1.975 sin plan): coinciden. Metadatos: CC BY-SA 4.0, actualizado 3-dic-2026.",
+      "fecha": "2026-12"
+    },
+    "cita": "DNP (2016-2026). DNP-proyectos_datos_basicos (Mapa Inversiones). datos.gov.co, conjunto cf9k-55fw."
+  },
+  {
+    "id": "dnp-sgr-proyectos-ejecucion",
+    "nombre": "Proyectos del Sistema General de Regalías con ejecución física y financiera (DNP-ProyectosSGR)",
+    "tipo": "panel",
+    "productor": "Departamento Nacional de Planeación (DNP)",
+    "url": "https://www.sgr.gov.co",
+    "url_datos": "https://www.datos.gov.co/resource/mzgh-shtp.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2012,
+      "hasta": 2026,
+      "huecos": "Corte actual (20-oct-2026), 35.010 proyectos. No trae fecha de inicio ni de terminación como campo propio, así que no da una serie anual."
+    },
+    "unidad": "proyecto",
+    "variables": [
+      "código bpin",
+      "estado",
+      "valor total",
+      "sector",
+      "entidad ejecutora y su código DANE",
+      "ejecución física (%)",
+      "ejecución financiera (%)",
+      "OCAD",
+      "interventor",
+      "marca de proyecto de paz, grupo étnico o covid"
+    ],
+    "modulos": [
+      "estado",
+      "territorio",
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Ejecución física y financiera promedio por estado del proyecto",
+        "valor": "Terminado (27.528 proyectos, $111,6 billones): física 98,5 % y financiera 96,3 %. En ejecución (6.206, $53,9 billones): física 61,0 % y financiera 67,2 %. Desaprobado (1.276, $4,0 billones): física 1,7 % y financiera 0 %",
+        "unidad": "% del proyecto",
+        "contexto": "Calculado por el agente F03 con avg() sobre la API (los proyectos sin dato quedan fuera del promedio). En los proyectos en ejecución la plata va 6 puntos adelante de la obra.",
+        "donde": "datos.gov.co mzgh-shtp, campos ejecucionfisica y ejecucionfinanciera"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Mide la cadena presupuesto-obra para el gasto de inversión descentralizado con regalías. La ejecución física es reportada por el ejecutor (con interventor), no medida por un tercero. Sirve para calibrar el desfase entre gasto y obra y su dispersión por ejecutor, no para medir fuga.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; conteo 35.010; por estado: terminado 27.528 ($111,6 billones; física 98,5 %, financiera 96,3 %), en ejecución 6.206 ($53,9 billones; 61,0 % y 67,2 %), desaprobado 1.276 ($4,0 billones; 1,7 % y 0 %): coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "DNP (2022-2026). DNP-ProyectosSGR. datos.gov.co, conjunto mzgh-shtp."
+  },
+  {
+    "id": "cgr-sgr-presupuesto-historico-2016-2018",
+    "nombre": "Presupuesto de gastos e ingresos del SGR, histórico 2016-2018 (compromisos, obligaciones y pagos por proyecto) y ejecución 2025-2026",
+    "tipo": "panel",
+    "productor": "Contraloría General de la República (CHIP) y Ministerio de Hacienda",
+    "url": "https://www.datos.gov.co/d/wtyw-nhcv",
+    "url_datos": "https://www.datos.gov.co/resource/wtyw-nhcv.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2018,
+      "huecos": "Histórico bienal: solo 2016, 2017 y 2018 (gastos wtyw-nhcv; ingresos rr3v-r3jc). La ejecución más reciente (g4qj-2p2e, MinHacienda) es solo la vigencia 2025-2026, 5.358 filas. Entre 2019 y 2024 no hay archivo equivalente en datos.gov.co. VERIFICADO: no es un bienio completo. El conjunto de gastos tiene exactamente 100.000 filas (el de ingresos rr3v-r3jc también): 2016 solo trae el trimestre 4 (14.041 filas), 2017 los cuatro trimestres (38.005) y 2018 los trimestres 1 a 3 completos más 1.291 filas del cuarto (47.954). Parece truncado en el tope de 100.000 filas de la descarga; última actualización 28-ene-2021."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "apropiación inicial y definitiva",
+      "compromisos",
+      "obligaciones",
+      "pagos",
+      "código BPIN del proyecto",
+      "departamento y municipio",
+      "recurso y destino"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Sirve para ver la cadena apropiación-compromiso-obligación-pago de regalías con detalle de proyecto en un bienio. Datos reportados por las entidades en el CHIP, sin auditoría.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url_datos 200 json; url 200 html. API 200; conteo 100.000 (tope); por año/trimestre: 2016 T4 14.041; 2017 38.005; 2018 47.954 (T4 con solo 1.291): coinciden pero revelan truncamiento.",
+      "fecha": "2026-12"
+    },
+    "cita": "Contraloría General de la República (2020). Presupuesto de Gastos del Sistema General de Regalías (SGR) Histórico. datos.gov.co, conjuntos wtyw-nhcv y rr3v-r3jc; Ministerio de Hacienda, Ejecución Presupuestal de Regalías (g4qj-2p2e)."
+  },
+  {
+    "id": "mhcp-pgn-ejecucion-presupuestal",
+    "nombre": "Ejecución del Presupuesto General de la Nación por entidad y por rubro (apropiación, compromisos, obligaciones y pagos)",
+    "tipo": "panel",
+    "productor": "Ministerio de Hacienda y Crédito Público",
+    "url": "https://www.datos.gov.co/d/xjxk-qhsc",
+    "url_datos": "https://www.datos.gov.co/resource/xjxk-qhsc.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2026,
+      "hasta": 2026,
+      "huecos": "Corte único (4-dic-2026), 611 filas por entidad (xjxk-qhsc) y 3.900 por rubro a quinto nivel (bpij-5vy9). Sin columna de año: no es una serie. Para la historia hay que ir a SIIF-Nación o al Portal de Transparencia Económica (no verificado)."
+    },
+    "unidad": "entidad-anual",
+    "variables": [
+      "fuente de financiación (Nación, Propios)",
+      "situación de fondos",
+      "recurso presupuestal",
+      "sector y entidad",
+      "apropiación vigente",
+      "compromisos",
+      "obligaciones",
+      "pagos"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal"
+    ],
+    "usos": [
+      "estructura",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Cadena presupuestal del PGN, corte 4-dic-2026",
+        "valor": "Apropiación vigente $543,2 billones; compromisos 87,1 %; obligaciones 78,5 %; pagos 78,3 % de la apropiación (solo Nación: 87,3 %, 79,0 % y 78,8 %)",
+        "unidad": "% de la apropiación vigente",
+        "contexto": "Calculado por el agente F03 sumando las 611 filas. La vigencia no está en las columnas; es la corriente (2026).",
+        "donde": "datos.gov.co xjxk-qhsc"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Muestra la cadena que el modelo debe tener (apropiación, compromiso, obligación, pago) y su orden de magnitud al cierre de año. Una sola foto: no sirve para estimar dispersión interanual ni la brecha entre lo presupuestado y lo ejecutado en el pasado.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url_datos 200 json; url 200 html. API 200; 611 filas; recalculé: apropiación vigente $543,2 billones, compromisos 87,1 %, obligaciones 78,5 %, pagos 78,3 % (solo Nación 87,3 / 79,0 / 78,8 %): coinciden; metadatos con última actualización 4-dic-2026.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público (2026). Ejecución Presupuestal del Presupuesto General de la Nación. datos.gov.co, conjuntos xjxk-qhsc y bpij-5vy9."
+  },
+  {
+    "id": "mhcp-pte-transparencia-economica",
+    "nombre": "Portal de Transparencia Económica (PTE), Ministerio de Hacienda",
+    "tipo": "portal",
+    "productor": "Ministerio de Hacienda y Crédito Público",
+    "url": "https://www.pte.gov.co/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No lo exploré: solo comprobé que el portal responde. No sé si ofrece descarga de series históricas de ejecución del PGN."
+    },
+    "unidad": "entidad-anual",
+    "variables": [
+      "ejecución presupuestal del PGN (a confirmar)",
+      "contratación asociada (a confirmar)"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Pista para la historia de ejecución del PGN. Pendiente de explorar.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html. HTTP 200 text/html; título «Portal de Transparencia Económica - PTE - Minhacienda»; contenido no explorado.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Hacienda y Crédito Público. Portal de Transparencia Económica. https://www.pte.gov.co/"
+  },
+  {
+    "id": "funcion-publica-furag-mipg",
+    "nombre": "FURAG / MIPG: Índice de Desempeño Institucional por entidad (nacional y territorial)",
+    "tipo": "panel",
+    "productor": "Departamento Administrativo de la Función Pública (DAFP)",
+    "url": "https://www1.funcionpublica.gov.co/web/mipg/resultado-historico-2023",
+    "url_datos": "https://www.datos.gov.co/resource/daed-z4fw.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2022,
+      "hasta": 2025,
+      "huecos": "(Corregido por verif-F03: «desde» pasa de 2018 a 2022, que es lo descargable.) datos.gov.co (daed-z4fw, 1.011.662 filas) trae 2022-2025. 2018-2021 solo aparecen como páginas de resultados históricos (2018 a 2024) y visores Power BI, sin archivo que yo verificara. El nombre del índice cambia de texto entre años (mayúsculas, «INDICE GENERAL DE DESEMPEÑO INSTITUCIONAL»): hay que filtrar por varias variantes."
+    },
+    "unidad": "entidad-anual",
+    "variables": [
+      "código SIGEP",
+      "entidad, sector y orden (nacional o territorial)",
+      "puntaje de la entidad",
+      "promedio, mínimo, quintil y percentil del grupo par",
+      "índices por política de gestión y desempeño (talento humano, integridad, planeación, gestión presupuestal, contratación pública, transparencia, control interno…)",
+      "índice desagregado"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Índice de Desempeño Institucional, promedio por orden",
+        "valor": "Nacional: 81,4 (2022); 84,4 (2023); 86,5 (2024); 88,7 (2025). Territorial: 57,9 (2022); 55,7 (2023); 58,4 (2024); 65,8 (2025)",
+        "unidad": "puntos 0-100",
+        "contexto": "Calculado por el agente F03: 152-163 entidades nacionales y ≈2.800 territoriales por año, filtrando por tres variantes del nombre del índice. Brecha nacional-territorial de 23 a 29 puntos (23,4 en 2022; 28,7 en 2023; 28,2 en 2024; 22,9 en 2025). Verificado por verif-F03.",
+        "donde": "datos.gov.co daed-z4fw, campo puntaje_entidad"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es una autoevaluación diligenciada por la propia entidad (FURAG), no una medición externa, así que el puntaje alto puede premiar al que mejor reporta. La brecha entre orden nacional y territorial es la medida más directa de capacidad desigual dentro del Estado (23 a 29 puntos de brecha en 2022-2025). Serie corta y con cambios de cuestionario.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; 1.011.662 filas; recalculé el promedio del índice IDI por orden y año: nacional 81,4; 84,4; 86,5; 88,7 (152-163 entidades) y territorial 57,9; 55,7; 58,4; 65,8 (2.802-2.859): coinciden. Vigencias solo 2022-2025.",
+      "fecha": "2026-12"
+    },
+    "cita": "Departamento Administrativo de la Función Pública (2022-2025). Formulario Único de Reporte de Avances de la Gestión (FURAG), Modelo Integrado de Planeación y Gestión. datos.gov.co, conjunto daed-z4fw."
+  },
+  {
+    "id": "funcion-publica-sigep-servidores",
+    "nombre": "SIGEP: servidores públicos con vinculación activa (registros sin nombres)",
+    "tipo": "microdatos",
+    "productor": "Departamento Administrativo de la Función Pública (DAFP)",
+    "url": "https://www.funcionpublica.gov.co/web/sigep",
+    "url_datos": "https://www.datos.gov.co/resource/2jzx-383z.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2026,
+      "hasta": 2026,
+      "huecos": "Corte único (20-oct-2026), 272.228 registros. Excluye planta privada, uniformados, docentes y trabajadores oficiales. Cobertura parcial del empleo público: depende de quién se registra en el SIGEP. No es serie."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "sexo",
+      "departamento y municipio de nacimiento",
+      "meses de experiencia pública, privada, docente e independiente",
+      "nivel educativo",
+      "entidad y municipio de la entidad",
+      "naturaleza jurídica",
+      "tipo de nombramiento (carrera, provisional, libre nombramiento…)",
+      "nivel jerárquico",
+      "asignación básica",
+      "fecha de vinculación"
+    ],
+    "modulos": [
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Permite estimar la mezcla de tipos de nombramiento, la escala salarial y la experiencia por nivel y orden. No tiene nombres. Existe además «Puestos Sensibles a la Corrupción» (5u9e-g5w9, 24.744 filas, corte 2022) que sí trae nombres e identificación: no usarlo salvo agregados.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; conteo 272.228 (corte 20-oct-2026); columnas leídas de los metadatos: sexo, nacimiento, experiencia, nivel educativo, entidad, tipo de nombramiento, nivel jerárquico, salario y fecha de vinculación; sin nombres ni documento.",
+      "fecha": "2026-12"
+    },
+    "cita": "Departamento Administrativo de la Función Pública (2026). Conjunto servidores públicos, SIGEP. datos.gov.co, conjunto 2jzx-383z."
+  },
+  {
+    "id": "funcion-publica-sigep-caracterizacion",
+    "nombre": "Caracterización del empleo público por entidad (SIGEP, Rama Ejecutiva nacional y territorial)",
+    "tipo": "panel",
+    "productor": "Departamento Administrativo de la Función Pública (DAFP)",
+    "url": "https://www.funcionpublica.gov.co/web/sigep",
+    "url_datos": "https://www.datos.gov.co/resource/h8rs-jxum.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2026,
+      "hasta": 2026,
+      "huecos": "Una sola foto (septiembre de 2026), 4.166 entidades. Sin historia."
+    },
+    "unidad": "entidad-anual",
+    "variables": [
+      "entidad, NIT, orden y sector",
+      "departamento y municipio (DIVIPOLA)",
+      "tipo de vinculación",
+      "género",
+      "nivel educativo",
+      "edad",
+      "experiencia laboral",
+      "salario mensual promedio"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Útil para repartir el empleo público por municipio y nivel. Para la historia hay que usar WWBI (2001-2020) y, para 1995, los empleados públicos por municipio de Acemoglu, García-Jimeno y Robinson.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; conteo 4.166, todas con año 2026 mes 9.",
+      "fecha": "2026-12"
+    },
+    "cita": "Departamento Administrativo de la Función Pública (2026). Caracterización del Empleo Público. datos.gov.co, conjunto h8rs-jxum."
+  },
+  {
+    "id": "funcion-publica-plan-anual-vacantes",
+    "nombre": "Plan Anual de Vacantes: empleos de carrera vacantes por entidad y nivel (2019-2025)",
+    "tipo": "panel",
+    "productor": "Departamento Administrativo de la Función Pública (DAFP)",
+    "url": "https://www.datos.gov.co/d/tmed-kwfh",
+    "url_datos": "https://www.datos.gov.co/resource/tmed-kwfh.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2025,
+      "huecos": "10.581 filas, años 2019 a 2025 (854 filas en 2019, 2.414 en 2024 y 2025). El conjunto trae vacantes por nivel jerárquico, no el desglose en provisionalidad, encargo y sin proveer que sí está en el informe 2025 en PDF."
+    },
+    "unidad": "entidad-anual",
+    "variables": [
+      "entidad y orden",
+      "nivel asesor, profesional, técnico y asistencial",
+      "total de vacantes"
+    ],
+    "modulos": [
+      "estado"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Cobertura creciente de entidades entre 2019 y 2024: el aumento de filas no es todo aumento de vacantes. El informe en PDF (ver funcion-publica-plan-anual-vacantes-2025-informe) da la provisionalidad.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; conteo 10.581; por año 854 (2019), 1.345, 1.118, 1.195, 1.241, 2.414 (2024) y 2.414 (2025).",
+      "fecha": "2026-12"
+    },
+    "cita": "Departamento Administrativo de la Función Pública (2019-2025). Plan Anual de Vacantes. datos.gov.co, conjunto tmed-kwfh."
+  },
+  {
+    "id": "funcion-publica-plan-anual-vacantes-2025-informe",
+    "nombre": "Plan Anual de Vacantes 2025: vacantes definitivas de carrera en provisionalidad, encargo y sin proveer (datos de 2024)",
+    "tipo": "documento",
+    "productor": "Departamento Administrativo de la Función Pública (DAFP), Dirección de Empleo Público, con datos de la CNSC",
+    "url": "https://www1.funcionpublica.gov.co/documents/418537/42087565/2025-08-29_Plan_anual_vacantes_2025_cnsc.pdf/bac4e1f6-1bb2-289d-3236-adb07d57054c",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2024,
+      "hasta": 2024,
+      "huecos": "Una vigencia (encuesta 2025 sobre 2024). Hay informes de años anteriores (por ejemplo el Plan Anual de Vacantes 2014) que no comparé."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "vacantes definitivas de carrera por tipo de provisión",
+      "orden nacional y territorial",
+      "nivel jerárquico",
+      "gobernaciones y alcaldías",
+      "vacantes ofertadas por año",
+      "procesos de selección de la CNSC"
+    ],
+    "modulos": [
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Vacantes definitivas de carrera, orden nacional, 2024",
+        "valor": "51.574 en total: provisionalidad 25.149 (48,8 %), encargo 7.648 (14,8 %), sin proveer 18.777 (36,4 %)",
+        "unidad": "empleos de carrera vacantes",
+        "contexto": "Los porcentajes los calculó el agente F03 sobre las cifras de la tabla",
+        "donde": "Tabla 2, pág. 29-30 del PDF"
+      },
+      {
+        "nombre": "Vacantes definitivas de carrera, orden territorial, 2024",
+        "valor": "52.950 en total: provisionalidad 34.395 (65,0 %), encargo 7.728 (14,6 %), sin proveer 10.827 (20,4 %)",
+        "unidad": "empleos de carrera vacantes",
+        "contexto": "Los porcentajes los calculó el agente F03. En el nivel asistencial territorial 17.228 de 23.923 vacantes están en provisionalidad.",
+        "donde": "Tabla 5, pág. 44-45 del PDF"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Mide el uso de la provisionalidad (funcionarios sin carrera ocupando cargos de carrera), canal por el que el empleo público se vuelve inestable o clientelista. La extracción de texto desordenó las cabeceras de la tabla: los totales coinciden con la suma de las tres columnas, y el verificador sí leyó el total de empleos de carrera: 114.064 nacionales y 128.278 territoriales. CUIDADO: los porcentajes 48,8 % y 65,0 % son sobre las VACANTES definitivas (51.574 y 52.950), no sobre todos los empleos de carrera; sobre el total, la provisionalidad es 22,05 % (nacional) y 26,8 % (territorial: 34.395 de 128.278).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 pdf. PDF 200 (2,8 MB) descargado; Tablas 2 y 5 leídas con pdftotext: 25.149 / 7.648 / 18.777 = 51.574 (nacional) y 34.395 / 7.728 / 10.827 = 52.950 (territorial); asistencial territorial 17.228 de 23.923: coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "Departamento Administrativo de la Función Pública (agosto de 2025). Plan Anual de Vacantes 2025 (encuesta sobre la vigencia 2024). Bogotá: Función Pública."
+  },
+  {
+    "id": "funcion-publica-planta-empleos-nacional",
+    "nombre": "Cantidad de empleos y tipos de planta por entidad, Rama Ejecutiva del orden nacional",
+    "tipo": "panel",
+    "productor": "Departamento Administrativo de la Función Pública (DAFP)",
+    "url": "https://www.datos.gov.co/d/fvq4-wwtz",
+    "url_datos": "https://www.datos.gov.co/resource/fvq4-wwtz.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2025,
+      "hasta": 2025,
+      "huecos": "VERIFICADO: las 295 filas tienen anio_aplicar = 2025, es una foto de un solo año (actualizada el 27-nov-2025), no una serie 2019-2025. Solo orden nacional."
+    },
+    "unidad": "entidad (foto 2025)",
+    "variables": [
+      "planta permanente, temporal, transitoria, trabajadores oficiales, privada y docente",
+      "total de planta",
+      "empleos de libre nombramiento, de carrera, de período fijo, temporales y de elección popular"
+    ],
+    "modulos": [
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "La composición de la planta (carrera frente a libre nombramiento) es el insumo para modelar rotación política de la burocracia nacional.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url_datos 200 json; url 200 html. API 200; conteo 295; todas con anio_aplicar = 2025.",
+      "fecha": "2026-12"
+    },
+    "cita": "Departamento Administrativo de la Función Pública (2025). Cantidad de empleos y tipos de planta por entidad. datos.gov.co, conjunto fvq4-wwtz."
+  },
+  {
+    "id": "cnsc-carrera-administrativa",
+    "nombre": "Comisión Nacional del Servicio Civil: procesos de selección, registro público de carrera y Observatorio de Carrera Administrativa",
+    "tipo": "portal",
+    "productor": "Comisión Nacional del Servicio Civil (CNSC)",
+    "url": "https://www.cnsc.gov.co/datos-de-interes",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html|pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No encontré una serie histórica descargable de provisionalidad ni de concursos. En mis consultas al catálogo de datos.gov.co solo aparecieron de la CNSC los activos de información. El portal del concurso (simo.cnsc.gov.co) responde, pero no lo exploré."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "vacantes ofertadas por año",
+      "entidades que hicieron concurso",
+      "estado de los procesos de selección",
+      "registro público de carrera"
+    ],
+    "modulos": [
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "El Plan Anual de Vacantes 2025 (tablas 16 a 18) trae el histórico de vacantes ofertadas y de entidades que hicieron concurso. Para la historia previa a 2019 hay que pedirla a la CNSC.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F03 (5-dic-2026). HTTP: otra url 200 html; url 200 html. HTTP 200 en /datos-de-interes (título «Datos de Interés | CNSC») y en la raíz; sin serie descargable verificada.",
+      "fecha": "2026-12"
+    },
+    "cita": "Comisión Nacional del Servicio Civil. Portal institucional. https://www.cnsc.gov.co/"
+  },
+  {
+    "id": "secop-integrado",
+    "nombre": "SECOP Integrado: procesos de compra pública de SECOP I y II que terminaron en contrato",
+    "tipo": "microdatos",
+    "productor": "Agencia Nacional de Contratación Pública - Colombia Compra Eficiente",
+    "url": "https://www.datos.gov.co/d/rpmr-utcd",
+    "url_datos": "https://www.datos.gov.co/resource/rpmr-utcd.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2026,
+      "huecos": "23.173.129 filas (corte 4-dic-2026). Las fechas de firma van de 2000 a 2099: hay fechas erróneas que filtrar. SECOP I empieza en 2008 con volumen bajo; el volumen real llega con SECOP I desde 2015-2018 y SECOP II desde 2015. Antes de 2008 no existe contratación electrónica."
+    },
+    "unidad": "contrato",
+    "variables": [
+      "nivel y nombre de la entidad, NIT",
+      "departamento y municipio de la entidad",
+      "modalidad de contratación (directa, licitación, mínima cuantía…)",
+      "tipo de contrato",
+      "objeto",
+      "fecha de firma, de inicio y de fin",
+      "valor del contrato",
+      "contratista y su documento",
+      "origen (SECOP I o II)"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es la tabla central de la contratación: sirve para medir la proporción de contratación directa, la concentración de contratistas por entidad y el calendario electoral de la contratación (picos antes de la Ley de Garantías). No dice si el contrato se ejecutó bien ni si hubo fuga. El Banco Mundial (2022) calculó con esta tabla que la contratación directa fue el 78 % de los procesos de 2021. Hay duplicados entre SECOP I y II y contratos sin valor real (convenios interadministrativos). Los datos incluyen nombres y documentos de contratistas: usar agregados.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url_datos 200 json; url 200 html. API 200; conteo 23.173.129; fecha de firma mín. 2000-01-01 y máx. 2099-12-30 (fechas basura confirmadas). Metadatos: CC BY-SA 4.0.",
+      "fecha": "2026-12"
+    },
+    "cita": "Agencia Nacional de Contratación Pública (2026). SECOP Integrado. datos.gov.co, conjunto rpmr-utcd."
+  },
+  {
+    "id": "secop-ii-contratos",
+    "nombre": "SECOP II - Contratos Electrónicos (95 campos, con pagos, facturación y ejecución)",
+    "tipo": "microdatos",
+    "productor": "Agencia Nacional de Contratación Pública - Colombia Compra Eficiente",
+    "url": "https://www.datos.gov.co/d/jbjy-vk9h",
+    "url_datos": "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2026,
+      "huecos": "5.754.936 filas (corte 5-dic-2026); la firma más antigua es de junio de 2015. SECOP II reemplaza a SECOP I de forma gradual, así que los primeros años están incompletos."
+    },
+    "unidad": "contrato",
+    "variables": [
+      "entidad, orden, sector y rama",
+      "estado del contrato",
+      "modalidad de contratación y su justificación",
+      "tipo de contrato",
+      "fechas de firma, inicio y fin",
+      "proveedor adjudicado, si es pyme",
+      "valor del contrato, valor facturado, valor pagado, valor pendiente de pago y de ejecución",
+      "pago adelantado y anticipo",
+      "origen de los recursos (regalías, SGP, propios…)"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Es la tabla con la que se puede medir ejecución del contrato (pagado frente a valor) y pagos adelantados. Gallego, Rivero y Martínez (2021) usaron datos de contratos colombianos para predecir investigaciones. La entrada de información corre por cuenta de la entidad.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; conteo 5.754.936; firma desde 2015-06-11 hasta 2026-12-03. Metadatos: CC BY-SA 4.0.",
+      "fecha": "2026-12"
+    },
+    "cita": "Agencia Nacional de Contratación Pública (2026). SECOP II - Contratos Electrónicos. datos.gov.co, conjunto jbjy-vk9h."
+  },
+  {
+    "id": "secop-ii-procesos",
+    "nombre": "SECOP II - Procesos de Contratación (con o sin adjudicación)",
+    "tipo": "microdatos",
+    "productor": "Agencia Nacional de Contratación Pública - Colombia Compra Eficiente",
+    "url": "https://www.datos.gov.co/d/p6dx-8zbt",
+    "url_datos": "https://www.datos.gov.co/resource/p6dx-8zbt.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2026,
+      "huecos": "9.120.521 filas (corte 5-dic-2026). Procesos adjudicados o no."
+    },
+    "unidad": "proceso",
+    "variables": [
+      "entidad y departamento",
+      "modalidad",
+      "precio base",
+      "fases y fechas de publicación",
+      "proveedores invitados, que manifestaron interés y que respondieron",
+      "respuestas externas",
+      "duración"
+    ],
+    "modulos": [
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Incluye el número de oferentes por proceso, que sirve para medir competencia (un solo oferente es señal de riesgo) y los procesos desiertos. Unir con SECOP II contratos por id del proceso.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; conteo 9.120.521. Metadatos: CC BY-SA 4.0.",
+      "fecha": "2026-12"
+    },
+    "cita": "Agencia Nacional de Contratación Pública (2026). SECOP II - Procesos de Contratación. datos.gov.co, conjunto p6dx-8zbt."
+  },
+  {
+    "id": "secop-i-procesos",
+    "nombre": "SECOP I - Procesos de Compra Pública (desde 2018, con filas anteriores)",
+    "tipo": "microdatos",
+    "productor": "Agencia Nacional de Contratación Pública - Colombia Compra Eficiente",
+    "url": "https://www.datos.gov.co/d/f789-7hwg",
+    "url_datos": "https://www.datos.gov.co/resource/f789-7hwg.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2026,
+      "huecos": "6.498.775 filas. Por año de firma: 988 (2008), 3.130 (2015), 95.342 (2017), 1.049.522 (2018), 1.144.774 (2019), 960.745 (2020), 965.618 (2021), 604.285 (2022), 337.270 (2023), 288.637 (2024), 267.129 (2025). El conjunto dice «desde el 1 de enero de 2018»; lo anterior es residual. Años de firma imposibles (2075-2099) en un puñado de filas."
+    },
+    "unidad": "proceso",
+    "variables": [
+      "año de cargue y de firma",
+      "entidad y nivel",
+      "modalidad y causal de contratación directa",
+      "objeto y tipo de contrato",
+      "municipio de ejecución",
+      "cuantía del proceso",
+      "contratista",
+      "UNSPSC (grupo, familia y clase)"
+    ],
+    "modulos": [
+      "estado"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La caída de 2022 a 2025 es migración a SECOP II, no menos contratación. Para series de largo plazo no sirve; sí para una foto 2018-2021. Trae la causal de contratación directa, útil para separar contratos de prestación de servicios.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; conteo 6.498.775; por año de firma: 2018-2021 suman ≈4,1 millones y hay años espurios 2075-2099 (confirmado). Metadatos: CC BY-SA 4.0.",
+      "fecha": "2026-12"
+    },
+    "cita": "Agencia Nacional de Contratación Pública (2026). SECOP I - Procesos de Compra Pública. datos.gov.co, conjunto f789-7hwg."
+  },
+  {
+    "id": "secop-i-multas-sanciones",
+    "nombre": "Multas y sanciones a contratistas registradas en SECOP I",
+    "tipo": "eventos",
+    "productor": "Agencia Nacional de Contratación Pública - Colombia Compra Eficiente",
+    "url": "https://www.datos.gov.co/d/4n4q-k399",
+    "url_datos": "https://www.datos.gov.co/resource/4n4q-k399.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "1.718 registros: muy pocos frente a 6,5 millones de procesos en SECOP I. Subregistro evidente (las entidades no publican todas las multas)."
+    },
+    "unidad": "evento",
+    "variables": [
+      "entidad y nivel",
+      "municipio",
+      "número de resolución",
+      "contratista (nombre y documento)",
+      "número de contrato",
+      "valor de la sanción",
+      "fechas de publicación y de firmeza"
+    ],
+    "modulos": [
+      "estado"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "baja",
+    "notas": "Sirve como cota inferior de cuánta sanción efectiva recibe el contratista incumplido: es muy baja. Trae nombres de contratistas, usar agregados por entidad o municipio.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; conteo 1.718; publicación del 28-ene-2010 al 23-nov-2026. Metadatos: CC BY-SA 4.0.",
+      "fecha": "2026-12"
+    },
+    "cita": "Agencia Nacional de Contratación Pública (2026). Multas y Sanciones SECOP I. datos.gov.co, conjunto 4n4q-k399."
+  },
+  {
+    "id": "pgn-siri-antecedentes",
+    "nombre": "SIRI: antecedentes disciplinarios (sanciones certificables contra servidores públicos y particulares con función pública)",
+    "tipo": "eventos",
+    "productor": "Procuraduría General de la Nación",
+    "url": "https://www.datos.gov.co/d/iaeu-rcn6",
+    "url_datos": "https://www.datos.gov.co/resource/iaeu-rcn6.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2025,
+      "hasta": 2025,
+      "huecos": "Solo sanciones con efectos jurídicos entre el 1-ene-2025 y el 31-dic-2025: 41.931 registros, 25.930 de miembros de la fuerza pública y 15.691 de servidores públicos. No es una serie histórica. El Banco Mundial (2022) muestra una serie 2003-2020 de sanciones por cargo que no está como archivo."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "tipo de inhabilidad",
+      "calidad de la persona",
+      "cargo",
+      "departamento y municipio de los hechos",
+      "sanción y duración",
+      "entidad, departamento y municipio del sancionado",
+      "fecha de efectos jurídicos"
+    ],
+    "modulos": [
+      "estado"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Trae nombres y documentos de personas: usar solo conteos por entidad, cargo y municipio, y solo como hechos con sanción en firme. Es el mejor registro público de la sanción efectiva a funcionarios: la sanción por servidor y por año sería el parámetro de «castigo esperado» del modelo, con la reserva de que la fuerza pública pesa el 62 % del total y de que falta el denominador (el número de servidores por entidad sale del SIGEP).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; conteo 41.931; efectos jurídicos del 01/01/2025 al 31/12/2025; trae nombres y número de identificación (no se leyeron ni copiaron).",
+      "fecha": "2026-12"
+    },
+    "cita": "Procuraduría General de la Nación (2025). Antecedentes de SIRI (Sistema de Información de Registro de Sanciones e Inhabilidades). datos.gov.co, conjunto iaeu-rcn6."
+  },
+  {
+    "id": "pgn-ita-transparencia",
+    "nombre": "ITA: Índice de Transparencia y Acceso a la Información (autodiagnóstico y auditoría de los sujetos obligados de la Ley 1712 de 2014)",
+    "tipo": "indice",
+    "productor": "Procuraduría General de la Nación",
+    "url": "https://www.datos.gov.co/d/im79-n45d",
+    "url_datos": "https://www.datos.gov.co/resource/im79-n45d.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2026,
+      "huecos": "515.988 filas por sujeto, dimensión y categoría. Periodos: 2019 segundo semestre, 2020, 2022, 2023, 2024, 2025 y 2026 (no hay 2021). Parece haber tomado el lugar del Índice de Gobierno Abierto (IGA, 2009-2016), que no encontré como archivo; la sucesión no la confirmé."
+    },
+    "unidad": "entidad-anual",
+    "variables": [
+      "periodo de medición",
+      "departamento y municipio",
+      "naturaleza jurídica, orden y tipo de entidad",
+      "sujeto obligado",
+      "indicador de autodiagnóstico y de auditoría",
+      "dimensión, categoría, puntajes y pesos"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Mide cumplimiento de publicar información, no corrupción. Es en gran parte autodiagnóstico; la auditoría de la Procuraduría cubre una muestra. Útil para estimar cumplimiento formal de normas entre entidades y municipios, que el modelo necesita como proxy de «cumplimiento de reglas».",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; conteo 515.988; periodos 2019 sem. 2 (42.009), 2020, 2022, 2023, 2024, 2025 y 2026 (sin 2021): la suma coincide.",
+      "fecha": "2026-12"
+    },
+    "cita": "Procuraduría General de la Nación (2019-2026). ITA - Índice de Transparencia y Acceso a la Información. datos.gov.co, conjunto im79-n45d."
+  },
+  {
+    "id": "pgn-integra-legalidad",
+    "nombre": "INTEGRA: Índice Integral de Legalidad (capacidad frente a amenaza de corrupción institucional) por entidad territorial",
+    "tipo": "indice",
+    "productor": "Procuraduría General de la Nación",
+    "url": "https://www.datos.gov.co/d/i594-3uqz",
+    "url_datos": "https://www.datos.gov.co/resource/i594-3uqz.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2017,
+      "hasta": 2018,
+      "huecos": "Solo 2017 (3.845 filas) y 2018 (1.518 filas), aunque el conjunto se actualizó en agosto de 2026. 5.363 filas en total."
+    },
+    "unidad": "entidad territorial-anual (varias por municipio)",
+    "variables": [
+      "código DANE del municipio",
+      "orden y sector",
+      "subíndices de talento humano, misional, control interno, transparencia, gestión documental, planeación, contratación y financiero",
+      "subíndice de amenaza",
+      "protección",
+      "índice INTEGRA"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Según su descripción, INTEGRA 2.0 equipara indicadores de capacidad de la entidad con un subíndice de amenaza (no revisé de qué está hecha la amenaza). Es de los pocos índices que ya junta capacidad y amenaza por entidad, la lógica que el modelo quiere. Dos años: sirve para validar el patrón espacial, no la dinámica. Verificado: la unidad es la entidad (alcaldía, concejo, personería…), no el municipio: en 2017 hay 3.374 entidades de orden municipal en 1.082 municipios (más 174 departamentales, 78 distritales y 219 nacionales) y en 2018, 1.392 territoriales en 1.078 municipios (más 126 nacionales). INTEGRA medio 66,9 (2017) y 65,7 (2018).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; 5.363 filas = 3.845 (2017) + 1.518 (2018); recuento por orden territorial y municipios distintos medido; INTEGRA medio 66,9 y 65,7.",
+      "fecha": "2026-12"
+    },
+    "cita": "Procuraduría General de la Nación (2017-2018). INTEGRA (Índice Integral de Legalidad). datos.gov.co, conjunto i594-3uqz."
+  },
+  {
+    "id": "pgn-iga-gobierno-abierto",
+    "nombre": "IGA: Índice de Gobierno Abierto de la Procuraduría (municipios y departamentos, 2009-2016)",
+    "tipo": "indice",
+    "productor": "Procuraduría General de la Nación",
+    "url": "https://www.procuraduria.gov.co/",
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "pdf|xlsx",
+    "cobertura": {
+      "desde": 2009,
+      "hasta": 2016,
+      "huecos": "No encontré un archivo público descargable. Las fuentes secundarias mencionan resultados para 2009-2010, 2010-2011, 2013-2014 y 2016-2017 con 1.101 municipios; los años exactos están sin confirmar."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "índice de gobierno abierto (organización de la información, visibilidad, diálogo)"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Sería la serie municipal de transparencia con más cobertura antes del ITA, pero no pude acceder a ella. Las páginas de procuraduria.gov.co que probé devuelven 404 y el informe 2010-2011 citado por Ámbito Jurídico devuelve 403. Pedir a la Delegada para la Descentralización de la Procuraduría.",
+    "verificado": {
+      "estado": "no_encontrado",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html. portal procuraduria.gov.co 200 (solo portal); 3 búsquedas en el catálogo Socrata de datos.gov.co («Índice de Gobierno Abierto», «Gobierno Abierto IGA», «Transparencia ITEP») no devuelven ningún conjunto IGA; no pude repetir la búsqueda web (cupo de búsquedas agotado).",
+      "fecha": "2026-12"
+    },
+    "cita": "Procuraduría General de la Nación. Índice de Gobierno Abierto (IGA), 2009-2016. Sin URL verificada."
+  },
+  {
+    "id": "agr-auditorias-hallazgos",
+    "nombre": "Auditorías de las contralorías territoriales: hallazgos fiscales, penales y disciplinarios y puntuación de riesgo (Auditoría General de la República)",
+    "tipo": "eventos",
+    "productor": "Auditoría General de la República, con información del SIA de las contralorías",
+    "url": "https://www.datos.gov.co/d/3rrm-mhwy",
+    "url_datos": "https://www.datos.gov.co/resource/3rrm-mhwy.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (metadatos de datos.gov.co)",
+    "formato": "json|csv|api",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2022,
+      "huecos": "31.103 auditorías (3rrm-mhwy; años de rendición 2018-2022: 5.157, 5.590, 6.518, 7.026 y 6.812) y 25.464 con puntuación de riesgo (dp4i-zsax; periodos auditados 2018-2022). Cobertura de las contralorías regionales, no de la CGR."
+    },
+    "unidad": "entidad-anual",
+    "variables": [
+      "año de rendición y periodo auditado",
+      "contraloría y entidad auditada (NIT)",
+      "origen de la auditoría",
+      "cantidad y cuantía de hallazgos fiscales",
+      "hallazgos disciplinarios y penales",
+      "calificación de los estados financieros y de la gestión",
+      "cálculo de riesgo fiscal, penal y general"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Medida administrativa de control, no de corrupción: depende de cuán activa y capaz sea la contraloría (hallazgos bajos pueden indicar control débil, no entidades limpias). Solo ≈160-280 hallazgos fiscales al año en todo el país en este conjunto, lo que indica mucho subregistro o consolidación parcial. La Contraloría General de la República tiene un conjunto de Responsabilidad Fiscal (jr8e-e8tu) de solo 60 filas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200; 31.103 filas por año de rendición (5.157; 5.590; 6.518; 7.026; 6.812 en 2018-2022); hallazgos fiscales por año 180; 278; 234; 178; 159 (el catálogo dice 160 a 280): coincide.",
+      "fecha": "2026-12"
+    },
+    "cita": "Auditoría General de la República (2024). Auditorías - Componente Fiscal y Auditorías - Puntuación de Riesgo. datos.gov.co, conjuntos 3rrm-mhwy y dp4i-zsax."
+  },
+  {
+    "id": "cgr-obras-inconclusas-diagnostico",
+    "nombre": "Diagnóstico Nacional de Elefantes Blancos y Obras Inconclusas, Contraloría General de la República",
+    "tipo": "documento",
+    "productor": "Contraloría General de la República (CGR)",
+    "url": "https://www.contraloria.gov.co",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf|html",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2024,
+      "huecos": "Solo conozco cifras de prensa: corte 22-ene-2024, 1.795 proyectos «sin utilidad pública y social» por $21,1 billones (1.070 elefantes blancos u obras inconclusas por $6,1 billones y 725 proyectos críticos por $14 billones; la suma de valores da $20,1 billones, no $21,1: lo dice así la fuente secundaria). Otras cifras de prensa: 1.054 y $7,02 billones (2023); más de 1.400 y $25 billones (cifra antigua). Departamentos con más proyectos: Cundinamarca 175, Antioquia 154, Valle 144, Santander 110, Tolima 103; transporte concentra $10,2 billones."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "proyectos inconclusos o sin utilidad",
+      "valor",
+      "departamento y sector",
+      "estado (elefante blanco, obra inconclusa, proyecto crítico)"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Obras públicas inconclusas o sin utilidad (CGR, corte 22-ene-2024)",
+        "valor": "1.795 proyectos; $21,1 billones (según Infobae)",
+        "unidad": "proyectos y pesos corrientes de 2024",
+        "contexto": "Cifra de la CGR reportada por Infobae el 20-feb-2024; no pude abrir el informe original (el sitio de la Contraloría bloquea a curl con 403 y el artículo no enlaza el diagnóstico)",
+        "donde": "https://www.infobae.com/colombia/2024/02/20/elefantes-blancos-en-colombia-superaron-los-20-billones-contraloria-hizo-un-fuerte-llamado-a-los-alcaldes/"
+      }
+    ],
+    "calidad": "baja",
+    "notas": "Es el único cálculo agregado de obras fallidas, pero lo conozco solo por prensa. Las cifras cambian por corte y por definición (proyectos críticos suman o no). Pedir a la CGR el Registro Nacional de Obras Civiles Inconclusas (Ley 1882 de 2018) y su serie 2018-2024. Sin series previas a 2018. Verificado en Infobae (20-feb-2024): a corte 22-ene-2024, 1.795 proyectos sin utilidad pública por $21,1 billones, de ellos 1.070 elefantes blancos u obras inconclusas ($6,1 billones) y 725 proyectos críticos ($14 billones). El diagnóstico original de la CGR sigue sin abrirse (403).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 403 html (GET; HEAD 403); otra url 200 html. contraloria.gov.co responde 403 a curl y a WebFetch; la nota de Infobae (200) confirma las cifras: 1.795 proyectos, $21,1 billones, corte 22-ene-2024 (1.070 + 725 proyectos); el documento original no se pudo abrir.",
+      "fecha": "2026-12"
+    },
+    "cita": "Contraloría General de la República (2024). Diagnóstico Nacional de Elefantes Blancos y Obras Inconclusas, corte 22-ene-2024. Citado por Infobae (20-feb-2024)."
+  },
+  {
+    "id": "transparencia-colombia-itep",
+    "nombre": "Índice de Transparencia de las Entidades Públicas (ITEP) 2002-2016: nacional, departamental y municipal",
+    "tipo": "indice",
+    "productor": "Corporación Transparencia por Colombia",
+    "url": "https://transparenciacolombia.org.co",
+    "url_datos": "https://transparenciacolombia.org.co/wp-content/uploads/2023/04/ITEP_15annios.pdf",
+    "acceso": "abierto",
+    "licencia": "© Corporación Transparencia por Colombia; informes de libre lectura",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2002,
+      "hasta": 2016,
+      "huecos": "Ocho mediciones nacionales: 2002 (88 entidades), 2003 (146), …, 2013-2014 y 2015-2016 (75 del nivel nacional, 32 gobernaciones y 32 contralorías). Municipal: 2004 piloto (146 municipios), 2005-2006 (252), 2008-2009 (148), 2013-2014 (41) y 2015-2016 (28 capitales). La muestra municipal es por conveniencia y cambia en cada ronda: no es panel. Los puntajes por entidad no están en archivo público; el sitio indicedetransparencia.org.co no resuelve."
+    },
+    "unidad": "entidad-anual",
+    "variables": [
+      "índice (0-100) y nivel de riesgo de corrupción",
+      "factor visibilidad",
+      "factor institucionalidad",
+      "factor control y sanción",
+      "indicador de contratación y proponentes"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "ITEP 2015-2016, puntaje promedio por nivel",
+        "valor": "Nacional 68,2; departamental 61,5; municipal 56,86 (sobre 100)",
+        "unidad": "puntos 0-100",
+        "contexto": "Cifra citada por el Banco Mundial (2022) del informe ITEP 2015-2016",
+        "donde": "Banco Mundial (2022), Anticorrupción, p. 10"
+      },
+      {
+        "nombre": "ITEP municipal, entidades con riesgo muy alto y alto",
+        "valor": "Riesgo muy alto 22 % → 28 % y riesgo alto 21 % → 29 % entre 2013-2014 y 2015-2016",
+        "unidad": "% de municipios evaluados",
+        "contexto": "Muestra pequeña (41 y 28 municipios): no es una tendencia nacional",
+        "donde": "Banco Mundial (2022), Anticorrupción, p. 10"
+      },
+      {
+        "nombre": "ITEP, indicador de contratación",
+        "valor": "Nacional 67,9 → 73,1; departamental 54,7 → 60,9; municipal 58,4 → 62,4 (2013-2014 → 2015-2016)",
+        "unidad": "puntos 0-100",
+        "contexto": "El indicador mira manual de contratación, planeación, recurrencia de contratación directa, interventoría y número de proponentes",
+        "donde": "ITEP_15annios.pdf, p. 21-22"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Mide riesgo de corrupción (condiciones institucionales), no corrupción ocurrida. Metodología y muestras cambian: sirve para validar que el nivel nacional puntúa mejor que el municipal (consistente con el FURAG), no para series. Los municipios evaluados son los del área de trabajo del cooperante (Unión Europea).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url_datos 200 pdf; url 200 html. ITEP_15annios.pdf 200 application/pdf (0,7 MB; abril de 2017) descargado: indicador de contratación 67,9→73,1; 54,7→60,9; 58,4→62,4 (PDF p. 22) coinciden; 68,2 / 61,5 / 56,86 y 22→28 %, 21→29 % están en el documento del Banco Mundial en la p. 10.",
+      "fecha": "2026-12"
+    },
+    "cita": "Corporación Transparencia por Colombia (2017). De hallazgos a la institucionalidad colombiana: Índice de Transparencia de las Entidades Públicas, 15 años de hallazgos. Bogotá, abril de 2017. Y: Índice de Transparencia Municipal, resultados 2015-abril 2016 (Colección Observatorio de Integridad n.º 17), marzo de 2017."
+  },
+  {
+    "id": "dnp-sinergia-evaluaciones",
+    "nombre": "SINERGIA: repositorio de evaluaciones de política pública del DNP y seguimiento al Plan Nacional de Desarrollo",
+    "tipo": "portal",
+    "productor": "Departamento Nacional de Planeación (DNP), Sinergia",
+    "url": "https://sinergia20app.dnp.gov.co/evaluaciones",
+    "url_datos": "https://sinergia.dnp.gov.co/abierta",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html|pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No conté las evaluaciones ni exploré el repositorio: solo comprobé que las páginas responden y que el portal enlaza «Sinergia Abierta», el seguimiento del PND (/pnd) y los ODS (ods.dnp.gov.co). La página de evaluaciones antigua (sinergia.dnp.gov.co/Paginas/Internas/Evaluaciones/Evaluaciones.aspx) devuelve 404."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "evaluaciones de políticas y programas (resultados, impacto, operaciones)",
+      "indicadores de seguimiento a las metas del PND"
+    ],
+    "modulos": [
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "El seguimiento a metas del PND (meta frente a avance) es el insumo directo para contrastar «prometido frente a logrado» por plan, y las evaluaciones de impacto traen efectos estimados de programas concretos. Pendiente de explorar a fondo.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 html; otra url 200 html. HTTP 200 en sinergia20app.dnp.gov.co/evaluaciones («SINERGIA v2.0»), sinergia.dnp.gov.co/abierta («Sinergia Abierta») y sinergia.dnp.gov.co; contenido no explorado.",
+      "fecha": "2026-12"
+    },
+    "cita": "Departamento Nacional de Planeación. SINERGIA, Sistema Nacional de Evaluación de Gestión y Resultados. https://sinergia.dnp.gov.co"
+  },
+  {
+    "id": "agr-2015-state-capacity-network",
+    "nombre": "Acemoglu, García-Jimeno y Robinson (2015), «State Capacity and Economic Development: A Network Approach»: paquete de replicación con presencia estatal por municipio",
+    "tipo": "replicacion",
+    "productor": "Daron Acemoglu (MIT), Camilo García-Jimeno y James A. Robinson; American Economic Review",
+    "url": "https://www.nber.org/papers/w19813",
+    "url_datos": "https://economics.mit.edu/sites/default/files/inline-files/aer_2014_044_web_materials%20%281%29.zip",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "mat|m|dta|pdf",
+    "cobertura": {
+      "desde": 1560,
+      "hasta": 2008,
+      "huecos": "(Verif-F03: es un corte transversal, no municipio-año.) Corte transversal de unos 1.000 municipios con variables de distintos años: presencia estatal c. 1995, violencia 1988-2004, bienes públicos 1992-2008, variables históricas de 1560, 1843 y 1918. No es panel. Los datos vienen en un archivo MATLAB v5 (State_Capacity_Network_Work.mat, 14,7 MB) y no en csv: hay que leerlo con MATLAB, Octave o scipy. El zip trae además el diccionario, instrucciones, apéndice en línea y 25 programas .m."
+    },
+    "unidad": "municipio-foto",
+    "variables": [
+      "S: 26 variables de presencia estatal (empleados públicos municipales y nacionales, juzgados, notarías, oficinas de telecomunicaciones y de correo, hospitales, centros de salud, colegios, bibliotecas, estaciones de bomberos, cárceles, oficinas de recaudo, densidad vial pavimentada y no pavimentada)",
+      "Yv: 17 variables de violencia (ataques de FARC, ELN, guerrilla y paramilitares 1988-2004; tasa de homicidios 1990-2004)",
+      "Yg: 15 variables de bienes públicos (matrícula, mortalidad infantil, acueducto, alcantarillado, electricidad, vacunación, no pobres 1993 y 2005, calidad de vida, empleo formal por sector, recaudo per cápita 2002)",
+      "Ygini: Gini de la tierra 2002",
+      "C: presencia estatal colonial",
+      "H: variables históricas (esclavos 1843, encomiendas 1560, minas, población 1843)",
+      "G: controles geográficos",
+      "Ev: variabilidad electoral liberal 1974-94",
+      "Adj: matriz de adyacencia entre municipios",
+      "DaneCodes"
+    ],
+    "modulos": [
+      "estado",
+      "territorio",
+      "parametros"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro",
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Complementariedad estratégica de la capacidad estatal entre municipios vecinos (pendiente de la respuesta óptima)",
+        "valor": "≈0,02 (error estándar 0,003); entre columnas OLS, IV y GMM va de 0,016 a 0,022",
+        "unidad": "elasticidad: log de agencias propias frente a log de agencias de los vecinos",
+        "contexto": "Pasar el número de agencias de un vecino de la mediana (10) al promedio (21) sube 1,5 % las agencias propias en el efecto parcial; los efectos de equilibrio, con realimentación en la red, son mucho mayores",
+        "donde": "Tabla 3 (documento de trabajo NBER 19813, p. 41; en el AER 2015 p. 2383-2384, no comprobado) y texto"
+      },
+      {
+        "nombre": "Contrafactual: llevar a la mediana todos los municipios por debajo de la mediana de capacidad (agencias locales de 10)",
+        "valor": "Equilibrio general: agencias 10 → 20,6; calidad de vida 48,0 → 58,2; cobertura de servicios públicos 53,3 → 73,7; población fuera de la pobreza 57,1 → 68,3; matrícula secundaria 56,6 → 82,4. Equilibrio parcial: calidad de vida 48,0 → 49,0; servicios 53,3 → 57,2; no pobres 57,1 → 60,0; secundaria 56,6 → 59,2",
+        "unidad": "mediana de cada indicador (índices y %)",
+        "contexto": "Modelo lineal estimado por GMM en sistema. En el equilibrio parcial entre 43 % y 55 % del efecto viene del contagio entre vecinos; en el equilibrio general el 74-90 % es efecto de red. Panel II (modelo no lineal): el documento de trabajo NBER lo da con MLE (equilibrio general: agencias 10 → 28,8; no pobres 57,1 → 70,0; secundaria 56,6 → 76,4); el catálogo traía «SMM, 71,3», que no se pudo comprobar porque no se consiguió la versión AER",
+        "donde": "Tabla 5, panel I (documento de trabajo NBER 19813, p. 44; en el AER 2015 p. 2389, no comprobado)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es el único paquete público con presencia estatal por municipio (agencias, empleados, juzgados, notarías, bancos) y su relación con violencia y bienes públicos. La presencia estatal es de c. 1995-2000: no hay serie temporal, pero sí un corte de la era del conflicto fuerte, apto para calibrar la capacidad inicial por municipio del modelo y la complementariedad entre vecinos. La identificación usa presencia colonial y distancia a caminos reales como instrumentos: la causalidad es creíble pero el efecto de red es de largo plazo. Ver también el paquete de apéndice en línea. Verificación: el diccionario del zip confirma 26 variables de presencia estatal (S), 17 de violencia (Yv), 15 de bienes públicos (Yg) y 25 programas .m; N = 975 a 1.017 municipios según la columna de la Tabla 3.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 zip. zip 200 (15,9 MB) descargado; diccionario e instrucciones leídos; .mat de MATLAB 5.0 (14,7 MB); Crossref confirma doi:10.1257/aer.20140044 (AER 105(8): 2364-2409). Contrasté los parámetros con el documento de trabajo NBER 19813 (ene-2014): Tabla 3 (pendientes 0,016 a 0,022; 0,020 con e.e. 0,003) y Tabla 5 panel I (48,0→58,2; 53,3→73,7; 57,1→68,3; 56,6→82,4; efecto de red 74,5 a 90,2 %) coinciden. La versión AER no se consiguió (aeaweb devuelve HTML): paginación AER y panel II SMM sin verificar.",
+      "fecha": "2026-12"
+    },
+    "cita": "Acemoglu, D., García-Jimeno, C. y Robinson, J. A. (2015). State Capacity and Economic Development: A Network Approach. American Economic Review, 105(8), 2364-2409. doi:10.1257/aer.20140044. NBER Working Paper 19813. Replicación: aer_2014_044_web_materials.zip (archivo de datos de Acemoglu, MIT)."
+  },
+  {
+    "id": "garcia-villegas-espinosa-2013",
+    "nombre": "García Villegas y Espinosa (2013), «El derecho al Estado: los efectos legales del apartheid institucional en Colombia»",
+    "tipo": "documento",
+    "productor": "Dejusticia (Centro de Estudios de Derecho, Justicia y Sociedad)",
+    "url": "https://dialnet.unirioja.es/descarga/libro/738828.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Descarga gratuita autorizada por Dejusticia (texto de la página legal del libro)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2012,
+      "huecos": "Libro de 172 págs.: el índice de desempeño de la justicia local usa 2005-2011 sobre 848 municipios; el de desempeño integral usa el del DNP desde 2005; la presencia de actores armados es 2000-2012 para las guerrillas (73 %, 167 de 229 municipios) y 2000-2006 para los paramilitares (55 %). Los puntajes municipales solo vienen en mapas y tablas resumen, no en archivo. La página de la editorial (dejusticia.org) devuelve 403 a curl."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "indicador de desempeño de la justicia local (IDJL, 0-100: 60 % eficacia de la persecución de homicidios y 40 % presencia de jueces por población y territorio)",
+      "desempeño integral municipal (DNP)",
+      "presencia de guerrillas y paramilitares (CERAC)",
+      "pobreza y ruralidad por municipio"
+    ],
+    "modulos": [
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "estructura",
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Municipios con desempeño de justicia local bajo o muy bajo",
+        "valor": "375 de 848 municipios (44 %): muy bajo 136, bajo 239, medio 356, alto 97, muy alto 20",
+        "unidad": "número de municipios",
+        "contexto": "Índice IDJL 2005-2011, fuentes CSJ y Fiscalía; categorías por distancia a la media nacional en desviaciones estándar",
+        "donde": "Tabla 1, cap. sobre justicia local (hacia p. 83-84 del libro)"
+      },
+      {
+        "nombre": "Superposición de municipios débiles institucionalmente con presencia armada",
+        "valor": "De 229 municipios con bajo desempeño integral y bajo desempeño de justicia, 55 % registró presencia paramilitar entre 2000 y 2006, 18 puntos menos que con presencia de guerrillas (≈73 %)",
+        "unidad": "% de municipios",
+        "contexto": "Cruce descriptivo (no causal) con la base CERAC; la presencia guerrillera se concentra donde no hay capacidad de justicia ni de servicios Verificado: el 73 % (167 de 229) es de presencia guerrillera entre 2000 y 2012; el 55 % paramilitar es de 2000 a 2006.",
+        "donde": "Capítulo sobre desempeño integral y conflicto, hacia la p. 115"
+      },
+      {
+        "nombre": "Correlación entre ruralidad y desempeño integral",
+        "valor": "−0,387 (Pearson, significativa)",
+        "unidad": "coeficiente de correlación",
+        "contexto": "Municipios más rurales tienen menor desempeño integral",
+        "donde": "nota 56"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la base conceptual del «apartheid institucional»: presencia y eficacia institucional desiguales entre centro y periferia, con autocorrelación espacial del índice de justicia (índice de Moran 0,073, significativo al 99 %). Descriptivo, sin identificación causal. El índice IDJL no está disponible como tabla; reconstruirlo requiere los datos del Consejo Superior de la Judicatura y la Fiscalía.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 pdf. PDF 200 (8,4 MB; 87 páginas de pliego = 172 págs.) descargado; pdftotext: Tabla 1 (136; 239; 356; 97; 20 = 848), «375 de 848», 229 municipios, 55 % paramilitar 2000-2006, 73 % (167 de 229) guerrilla 2000-2012, Pearson −0,387 (nota 56) y Moran 0,073055 coinciden. Licencia: «puede ser descargado gratuitamente en dejusticia.org».",
+      "fecha": "2026-12"
+    },
+    "cita": "García Villegas, M. y Espinosa R., J. R. (2013). El derecho al Estado: los efectos legales del apartheid institucional en Colombia. Bogotá: Dejusticia. ISBN 978-958-58228-2-5 (digital)."
+  },
+  {
+    "id": "ppi-colombia-undp-2024",
+    "nombre": "Castañeda, Guerrero y Ruiz (2024), «How Likely Are We to Achieve the SDGs at the Current Pace? Public Budgets and Policy Priorities in Colombia» (Policy Priority Inference aplicado a Colombia)",
+    "tipo": "estudio",
+    "productor": "PNUD (UNDP Development Futures Series), con Gonzalo Castañeda (CIDE), Omar Guerrero (Alan Turing Institute) y Mauricio Ruiz (UN DESA)",
+    "url": "https://www.undp.org/sites/g/files/zskgke326/files/2024-03/undp-dfs-how-likely-are-we-to-achieve-the-sdgs-at-the-current-pace.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "© PNUD 2024; sin licencia abierta declarada",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2022,
+      "huecos": "Indicadores de desarrollo 2000-2022; etiquetado de presupuesto con ODS solo para 2020, 2021 y 2022, extrapolado hacia atrás. Los datos de entrada y los parámetros calibrados para Colombia no vienen con el documento (de 9 págs.). Existe otra versión anterior (INFF, 22-dic-2022) sin autores visibles y un informe del PNUD Colombia de 2023 sobre el marco de monitoreo ODS que devuelve 403."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "indicadores ODS de Colombia con metas 2030",
+      "presupuesto etiquetado por meta ODS",
+      "red de interdependencias entre indicadores",
+      "factores de gobernanza (probabilidad de detección de corrupción, severidad de sanción)"
+    ],
+    "modulos": [
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Convergencia de indicadores ODS al ritmo actual",
+        "valor": "18 % llegan a su meta en 2030; otro 15 % entre 2030 y 2040; 67 % no llegan en 2030 ni 2040",
+        "unidad": "% de indicadores ODS nacionales",
+        "contexto": "Modelo PPI calibrado: replica los hechos estilizados con margen pequeño en más del 92 % de las simulaciones Monte Carlo. El ejercicio previo de 2020 daba 36 %, 21 % y 42 %",
+        "donde": "p. 4 y nota 11"
+      },
+      {
+        "nombre": "Respuesta de los indicadores a +20 % del presupuesto",
+        "valor": "Los indicadores que alcanzan la meta en 2030 pasan de 18 % a 20 %; los cuellos de botella estructurales (no responden a más plata) son cerca del 65 % de los indicadores",
+        "unidad": "% de indicadores",
+        "contexto": "Con aumentos anuales reales de 5, 10, 15 y 20 % del presupuesto. Los indicadores que sí responden son pobreza monetaria, mortalidad por infecciones respiratorias bajas, matemáticas de 5.º grado, saneamiento adecuado y capacidad instalada renovable. La nota 12 da 43 %→45 % para otro corte (inconsistencia interna del documento)",
+        "donde": "p. 1, p. 4-5 y nota 12"
+      },
+      {
+        "nombre": "Reasignar presupuesto frente a aumentarlo",
+        "valor": "La reasignación entre indicadores acelera más que un aumento general; la inflexibilidad presupuestal legal limita la reasignación (sin cifra)",
+        "unidad": "cualitativo",
+        "contexto": "Resultado complementario «disponible a pedido»; no se publicó la cifra",
+        "donde": "nota 12 de las notas finales (p. 9)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Responde a la pregunta de si PPI existe aplicado a Colombia: sí, con el PNUD Colombia y datos del presupuesto con etiquetas ODS, no con el DNP. Dato clave para el módulo `estado`: la mayoría de los indicadores no responde a más gasto, es decir, la ineficiencia del paso gasto-resultado domina. Es un modelo calibrado por simulación, no una estimación causal; los resultados dependen de la red de interdependencias estimada con sparsebn.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 pdf. PDF 200 (1,0 MB, febrero de 2024; Castañeda, Guerrero y Ruiz); leído completo con pdftotext: 18 %, 15 %, 67 %, ≈65 % de cuellos de botella, 18 → 20 % con +20 % del presupuesto, nota 10 (92 % de simulaciones), nota 11 (36/21/42 de 2020) y nota 12 (43 → 45 %, reasignación sin cifra) coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "Castañeda, G., Guerrero, O. y Ruiz, M. (febrero de 2024). How Likely Are We to Achieve the SDGs at the Current Pace? Public Budgets and Policy Priorities in Colombia. UNDP Global Policy Network Brief, Development Futures Series. Nueva York: PNUD."
+  },
+  {
+    "id": "ppi-metodo-y-codigo",
+    "nombre": "Policy Priority Inference (PPI): método, paquete de Python y repositorio de datos y notebooks",
+    "tipo": "replicacion",
+    "productor": "Omar A. Guerrero (Alan Turing Institute) y Gonzalo Castañeda (CIDE)",
+    "url": "https://policypriority.org/publications/",
+    "url_datos": "https://github.com/oguerrer/ppi4sd",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "python|ipynb|pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "El repositorio ppi4sd trae datos y notebooks de México; la versión vigente del paquete en PyPI es policy-priority-inference 3.0.7 (https://pypi.org/project/policy-priority-inference/). No trae los datos calibrados de Colombia. La licencia no aparece en los metadatos de PyPI ni de GitHub (la búsqueda indicaba MIT). Verificado en la API de GitHub: el repositorio es oguerrer/PPI4SD (carpetas Code con ppi.py y calibration.py, National_data, Subnational_data; último push 9-mar-2021)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "indicadores de desarrollo (I0, Imax, Imin)",
+      "parámetros estructurales alfa, beta y frontera",
+      "matriz de interdependencias R",
+      "gobernanza: estado de derecho (rl) y calidad del seguimiento (qm)",
+      "presupuesto asignado por indicador"
+    ],
+    "modulos": [
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Modelo de agentes en que cada responsable de política asigna recursos con inercia y ante interdependencias, y una fracción se pierde por ineficiencia, corrupción y mala supervisión, gobernada por indicadores de estado de derecho y control (los WGI). Es un esqueleto reutilizable para el paso presupuesto-resultado del módulo `estado`: mecánicamente se puede traducir a JavaScript. Verifiqué que el artículo base (Data & Policy, 2020, doi:10.1017/dap.2020.18) existe (el DOI resuelve en Crossref; la «versión en arXiv 1902.00430» del catálogo original era un error: ese número es «Quantifying the Coherence of Development Policy Priorities», de Guerrero y Castañeda, otro artículo); el resumen es mío, sin haber leído las ecuaciones.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; otra url 200 html; url_datos 200 html. policypriority.org/publications, github.com/oguerrer/ppi4sd y pypi.org 200; la API de GitHub lista Code, National_data y Subnational_data (datos de México); PyPI policy-priority-inference 3.0.7; Crossref confirma doi:10.1017/dap.2020.18 (Data & Policy 2, 2020). arXiv 1902.00430 NO es ese artículo (corregido). Ecuaciones no leídas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Guerrero, O. A. y Castañeda, G. (2020). Policy priority inference: A computational framework to analyze the allocation of resources for the sustainable development goals. Data & Policy, 2. doi:10.1017/dap.2020.18. Código: github.com/oguerrer/ppi4sd y pypi.org/project/policy-priority-inference."
+  },
+  {
+    "id": "hanson-sigman-state-capacity",
+    "nombre": "Hanson y Sigman (2021), índice de capacidad estatal 1960-2015 (extractiva, coercitiva y administrativa) para 177 países, con sus variables de origen",
+    "tipo": "panel",
+    "productor": "Jonathan K. Hanson (Universidad de Míchigan) y Rachel Sigman (Universidad de Syracuse); Journal of Politics",
+    "url": "https://doi.org/10.7910/DVN/IFZXQX",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/4103950",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "tab|do|R",
+    "cobertura": {
+      "desde": 1960,
+      "hasta": 2015,
+      "huecos": "Colombia tiene 56 años de índice (1960-2015). Hay un salto en la serie de Colombia entre 1990 y 1995 (−0,05 a 0,36) que parece venir de la entrada de nuevos indicadores y no de un cambio real; antes de 1995 casi solo entra recaudo tributario/PIB, censos y variables de V-Dem. Los componentes del Banco Mundial (WGI) solo existen desde 1996. HEAD a la URL de datos da 403 (URL prefirmada de S3); GET descarga. Verificado: el archivo trae 188 códigos de país y 175 con índice de capacidad (no 177); el salto de Colombia es de 0,02 en 1991 a 0,24 en 1992; el paquete incluye código de replicación en Stata, R y BUGS."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "Capacity (índice latente, desviaciones estándar) y Capacity_sd",
+      "recaudo tributario sobre PIB (taxrev_gdp)",
+      "eficacia del gobierno WGI (wgi_ge)",
+      "calidad burocrática y corrupción del ICRG",
+      "frecuencia de censos",
+      "capacidad policial y paramilitar",
+      "calidad de la administración pública V-Dem (v2clrspct)",
+      "capacidad fiscal V-Dem (v2stfisccap)"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal",
+      "parametros"
+    ],
+    "usos": [
+      "entrada",
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Índice latente bayesiano comparado entre países, con incertidumbre por observación. Valores de Colombia leídos del archivo: −0,167 (1960), −0,156 (1970), −0,073 (1980), −0,048 (1990), 0,364 (1995), 0,167 (2000), 0,441 (2005), 0,488 (2010) y 0,618 (2015); el recaudo/PIB va de 7,9 % (1960) a 20,1 % (2015). Es la única serie nacional de capacidad estatal que cubre 1970-1990. Mide capacidad de Estado nacional, no territorial. La caída 1995-2000 coincide con el cambio de insumos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 202 html (GET; HEAD 202); url_datos 200 tab (GET; HEAD 403). API de Dataverse 200 (licencia CC0 1.0; versión 1, 10-dic-2020); descargué HansonSigman_source.tab (2,5 MB; 8.837 filas; 56 años de Colombia): Capacity −0,17 (1960) → 0,62 (2015) coincide; Crossref confirma doi:10.1086/715066 (JoP 83(4): 1495-1510). doi.org del dataset responde 202 (reto del WAF).",
+      "fecha": "2026-12"
+    },
+    "cita": "Hanson, J. K. y Sigman, R. (2021). Leviathan's Latent Dimensions: Measuring State Capacity for Comparative Political Research. Journal of Politics, 83(4), 1495-1510. doi:10.1086/715066. Datos: Harvard Dataverse, doi:10.7910/DVN/IFZXQX (versión 1, 10-dic-2020)."
+  },
+  {
+    "id": "wb-wgi-colombia",
+    "nombre": "Indicadores de Gobernanza Mundial (WGI) del Banco Mundial: eficacia del gobierno y control de la corrupción, Colombia",
+    "tipo": "api",
+    "productor": "Banco Mundial (Kaufmann y Kraay)",
+    "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+    "url_datos": "https://api.worldbank.org/v2/country/COL/indicator/GOV_WGI_GE.EST?format=json&per_page=200&source=3",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0 (Banco Mundial, datos abiertos)",
+    "formato": "json|api",
+    "cobertura": {
+      "desde": 1996,
+      "hasta": 2025,
+      "huecos": "27 observaciones: faltan 1997, 1999 y 2001 (la medición era bienal hasta 2002). Para otros indicadores cambiar el código: GOV_WGI_CC.EST (control de la corrupción, probado); los demás deberían seguir el patrón GOV_WGI_<código>.EST (no los probé). Los códigos sin prefijo, como GE.EST, no funcionan con la API v2 y source=3."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "eficacia del gobierno (estimación −2,5 a +2,5)",
+      "control de la corrupción",
+      "estado de derecho",
+      "calidad regulatoria"
+    ],
+    "modulos": [
+      "estado",
+      "opinion"
+    ],
+    "usos": [
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Valores de Colombia leídos con la API (actualización 25-sep-2026): eficacia del gobierno −0,03 (1996), −0,41 (1998), −0,44 (2000), −0,04 (2023), −0,04 (2024), −0,09 (2025); control de la corrupción −0,52 (1996), −0,59 (1998), −0,63 (2000), −0,28 (2024), −0,31 (2025). Es percepción agregada de expertos y encuestas, con intervalos amplios: diferencias de 0,1 no son significativas. Alimenta a PPI como proxy de gobernanza.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200 application/json; GOV_WGI_GE.EST y GOV_WGI_CC.EST con 27 observaciones 1996-2025 (sin 1997, 1999 y 2001); eficacia −0,03 (1996), −0,44 (2000), −0,09 (2025): coinciden; fuente 3 «Worldwide Governance Indicators», actualizada 25-sep-2026.",
+      "fecha": "2026-12"
+    },
+    "cita": "Kaufmann, D. y Kraay, A. Worldwide Governance Indicators, edición 2026. Banco Mundial, fuente 3 de la API (actualizada el 25-sep-2026)."
+  },
+  {
+    "id": "wb-wwbi-colombia",
+    "nombre": "Indicadores Mundiales de Burocracia (WWBI) del Banco Mundial: empleo público y masa salarial, Colombia",
+    "tipo": "api",
+    "productor": "Banco Mundial",
+    "url": "https://www.worldbank.org/en/data/interactive/2019/05/21/worldwide-bureaucracy-indicators-dashboard",
+    "url_datos": "https://api.worldbank.org/v2/country/COL/indicator/BI.EMP.TOTL.PB.ZS?format=json&per_page=200",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0 (Banco Mundial, datos abiertos)",
+    "formato": "json|api",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2022,
+      "huecos": "Empleo público sobre empleo total (BI.EMP.TOTL.PB.ZS): 18 años entre 2001 y 2020, con huecos. Masa salarial sobre gasto público (BI.WAG.TOTL.PB.ZS): 23 años, 2000-2022. La fuente 64 de la API tiene 302 indicadores (por sector, género, educación y formalidad); solo revisé estos dos."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "empleo público como % del empleo total (en fracción: 0,0417 = 4,2 %)",
+      "masa salarial como % del gasto público",
+      "empleo público por sector, género, educación y formalidad (indicadores BI.EMP.*)"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Empleo público sobre empleo total, Colombia",
+        "valor": "6,8 % (2001); 7,0 % (2002); 6,8 % (2003); 3,9 % (2015); 4,0 % (2016); 3,8 % (2017); 4,2 % (2020)",
+        "unidad": "% del empleo total",
+        "contexto": "Leído de la API. La caída de 7 % a 4 % entre 2003 y 2015 puede reflejar un cambio de encuesta de hogares y de la definición de empleo público, no solo menos funcionarios",
+        "donde": "API BI.EMP.TOTL.PB.ZS, fuente 64"
+      },
+      {
+        "nombre": "Masa salarial como % del gasto público, Colombia",
+        "valor": "22,9 % (2000-2001); 23,7 % (2002); 15,5 % (2019); 16,1 % (2020); 15,6 % (2021); 15,3 % (2022)",
+        "unidad": "% del gasto público",
+        "contexto": "Leído de la API",
+        "donde": "API BI.WAG.TOTL.PB.ZS, fuente 64"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Se calcula con encuestas de hogares (no verifiqué cuáles usa para Colombia), así que el empleo público de la encuesta no coincide con el SIGEP. Es la única serie larga de empleo público como proporción del empleo. Antes de 2001 no existe aquí.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; url_datos 200 json. API 200 (fuente 64, actualizada 24-feb-2025): BI.EMP.TOTL.PB.ZS con 18 observaciones 2001-2020 (faltan 2018-2019): 6,8 % (2001), 7,0 % (2002), 6,8 % (2003), 3,9 % (2015), 4,0 %, 3,8 % y 4,2 % (2020); BI.WAG.TOTL.PB.ZS con 23 observaciones 2000-2022: 22,9 % → 15,3 %: coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Mundial. Worldwide Bureaucracy Indicators (WWBI), fuente 64 de la API de indicadores. Consultado el 5-dic-2026."
+  },
+  {
+    "id": "dane-edi-edid",
+    "nombre": "Encuesta sobre Ambiente y Desempeño Institucional Nacional y Departamental (EDI-EDID), DANE",
+    "tipo": "encuesta",
+    "productor": "Departamento Administrativo Nacional de Estadística (DANE)",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/gobierno/encuesta-sobre-ambiente-y-desempeno-institucional-nacional-edi",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/GOB-Microdatos",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx|xls|pdf|microdatos",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2025,
+      "huecos": "Ediciones 2003-2004 y 2005 solo como páginas html; boletín desde 2007; anexo con comparativo 2009-2019 y total nacional por año; no hay edición 2020. La encuesta 2025 cubrió 26.742 servidores de 201 organizaciones nacionales y, aparte, 11.425 de 32 gobernaciones, 30 alcaldías y el Distrito Capital. El archivo «Comparativo 2009-2021» del DANE devuelve 404."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "experiencia personal de trabajo",
+      "gestión del talento humano",
+      "uso de tecnología",
+      "gestión de la entidad",
+      "rendición de cuentas",
+      "prevención de prácticas irregulares (factores, a quién denunciar, razones para no denunciar)"
+    ],
+    "modulos": [
+      "estado",
+      "opinion"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Factor que más influye en las prácticas irregulares (% de servidores)",
+        "valor": "Falta de apropiación del Código de Integridad: 21,0 % (nacional), 21,6 % (gobernaciones), 24,7 % (alcaldías); falta de controles: 17,1 %, 18,4 % y 18,5 %",
+        "unidad": "% de servidores",
+        "contexto": "EDI-EDID 2025; opción única",
+        "donde": "Boletín técnico 2025 (https://www.dane.gov.co/files/operaciones/EDI/bol-EDI-EDID-2025.pdf), Gráfico 24, p. 22-23 del PDF"
+      },
+      {
+        "nombre": "Razón para no denunciar un caso de corrupción propio de la entidad",
+        "valor": "Temor a represalias laborales: 15,0 % (nacional), 14,1 % (gobernaciones), 12,5 % (alcaldías); temor a represalias contra la vida: 9,1 %, 11,4 % y 12,0 %; «ninguna razón me impediría denunciar»: 54,6 %, 45,0 % y 47,2 %",
+        "unidad": "% de servidores",
+        "contexto": "EDI-EDID 2025. Primera instancia a la que acudirían: jefe inmediato 40,5 %, 38,2 % y 42,1 %",
+        "donde": "Boletín técnico 2025, Gráficos 25 y 26, p. 23-25 del PDF"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Única encuesta nacional a funcionarios con serie larga (2003-2025): mide por dentro del Estado percepciones de clima, talento humano y prácticas irregulares. Es percepción, no hechos. Los microdatos anonimizados están en el catálogo de microdatos del DANE (no verifiqué si exige registro). Útil como parámetro de la probabilidad de denuncia interna y de tolerancia a la irregularidad.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url_datos 200 html; url 200 html. boletín 2025 (29 págs.) descargado y leído; todas las cifras de los Gráficos 24, 25 y 26 coinciden; muestra 26.742 nacionales + 11.425 territoriales; el catálogo GOB-Microdatos (200, 64 operaciones) lista EDID 2010-2013 y 2023 entre otras; no verifiqué si los microdatos exigen registro.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2003-2025). Encuesta sobre Ambiente y Desempeño Institucional Nacional y Departamental (EDI-EDID). Boletín técnico 2025, Bogotá: DANE."
+  },
+  {
+    "id": "wb-notas-anticorrupcion-2022",
+    "nombre": "Banco Mundial (2022), «Colombia: Notas sectoriales de política: Anticorrupción»",
+    "tipo": "documento",
+    "productor": "Banco Mundial",
+    "url": "https://documents1.worldbank.org/curated/en/099630009012241486/pdf/P17786901d43e104f0b736055f13240e649.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2022,
+      "huecos": "Nota de política de unas 20 págs. con gráficos de datos de LAPOP 2007-2021, Procuraduría 2003-2020, Monitor Ciudadano de la Corrupción 2016-2020 y SECOP Integrado 2021; las series de los gráficos no vienen como tabla. La fecha (2022) sale de los metadatos del PDF."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "sanciones por cargo (Procuraduría)",
+      "casos de corrupción en la prensa por entidad y departamento",
+      "contratación directa por modalidad",
+      "puntajes ITEP"
+    ],
+    "modulos": [
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "parametro",
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Contratación directa en las compras públicas",
+        "valor": "78 % de los procesos en 2021; en el orden central más de la mitad de la contratación directa es para servicios profesionales y en el territorial el 80 %",
+        "unidad": "% de procesos",
+        "contexto": "Calculado con SECOP Integrado; la compra pública pesa más de un tercio del PGN (≈10 % del PIB)",
+        "donde": "figura de contratación directa y texto, p. 12"
+      },
+      {
+        "nombre": "Casos de corrupción reportados en prensa que involucran gobiernos municipales",
+        "valor": "27,4 %",
+        "unidad": "% de los casos",
+        "contexto": "Fuente del Banco Mundial: Monitor Ciudadano de la Corrupción (hechos de corrupción en la prensa, 2016-2020/21); no es una tasa de corrupción, es composición de los casos que salen en prensa",
+        "donde": "texto y figura de casos en prensa, p. 10"
+      },
+      {
+        "nombre": "Ganancias de la corrupción (estimación del GAFI, 2017)",
+        "valor": "«se cree que» ≈ USD 7.500 millones al año, casi 10 % del presupuesto del gobierno para 2017",
+        "unidad": "USD por año",
+        "contexto": "Cifra de opinión de evaluadores, no medición; el propio informe del GAFI la presenta como creencia",
+        "donde": "primera sección de la nota, citando el Informe de Evaluación Mutua del GAFI 2017, p. 32"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Síntesis útil del marco institucional anticorrupción (Comisión Nacional de Moralización, Secretaría de Transparencia, Contraloría, Procuraduría) y del diagnóstico de captura local. Mezcla datos oficiales y de opinión; cada cifra remite a su fuente. No es un estudio de impacto.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 pdf. PDF 200 (0,7 MB) descargado y leído con pdftotext: 78 % en 2021 (p. 12; figura 6: 29.874 de 38.300), >50 % y 80 % por servicios profesionales (p. 12), 27,4 % de casos en prensa (p. 10), ITEP 68,2 / 61,5 / 56,86 y 22→28 %, 21→29 % (p. 10), GAFI USD 7.500 millones (p. 2, cita p. 32): coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Mundial (2022). Colombia: Notas sectoriales de política: Anticorrupción. Washington, D.C.: Banco Mundial."
+  },
+  {
+    "id": "imf-fte-colombia-2018",
+    "nombre": "FMI (2018), «Colombia: Fiscal Transparency Evaluation» (Country Report 18/250)",
+    "tipo": "documento",
+    "productor": "Fondo Monetario Internacional, Departamento de Asuntos Fiscales",
+    "url": "https://www.imf.org/-/media/files/publications/cr/2018/cr18250-colombiafte.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2012,
+      "hasta": 2017,
+      "huecos": "Misión de abril-mayo de 2017, texto con hechos hasta mayo de 2018. Solo leí los primeros 100.000 de 153.888 caracteres, vía WebFetch de la versión .md; el PDF y la página del FMI devuelven 403 a curl. Verif-F03 leyó el PDF completo (el WebFetch devuelve el binario, que se leyó con pdftotext)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "credibilidad presupuestal (presupuesto inicial frente a final)",
+      "unidades extrapresupuestales",
+      "gestión de la inversión pública y APP",
+      "pasivos contingentes",
+      "gobiernos subnacionales"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal"
+    ],
+    "usos": [
+      "parametro",
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Cambio del presupuesto final frente al aprobado",
+        "valor": "−3 % (2016: de COP 216 a 210 billones), −4 % (2015), −3 % (2014), +2 % (2013), +1 % (2012)",
+        "unidad": "% del presupuesto aprobado",
+        "contexto": "Las reducciones siguieron a faltantes de ingreso",
+        "donde": "Sección «Budgeting and Forecasting, Credibility»"
+      },
+      {
+        "nombre": "Rentas con destinación específica y unidades extrapresupuestales",
+        "valor": "Rentas de destinación específica ≈ 7 % de los ingresos del gobierno central; unas 111 unidades extrapresupuestales con gasto de 9,74 % (2014) y 10,25 % (2015) del gasto del PGN",
+        "unidad": "% de ingresos y de gasto",
+        "contexto": "Rigidez presupuestal acotada a la vista del FMI; el 7 % no incluye transferencias territoriales ni pensiones",
+        "donde": "Sección «Comprehensiveness of Budget Documentation», Tabla 9"
+      },
+      {
+        "nombre": "Adjudicación directa y renegociación de contratos",
+        "valor": "40 % del valor de los contratos en 2016 por adjudicación directa; las renegociaciones de concesiones viales de 1993-2010 (25 concesiones evaluadas, 430 modificaciones) costaron en promedio el 280 % del costo inicial del contrato",
+        "unidad": "% del valor contratado y % del costo inicial",
+        "contexto": "La segunda cifra es estimación del DNP, citada por el FMI",
+        "donde": "Secciones «Public Investment Management and PPPs» y «Fiscal risk analysis (PPPs)»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Evaluación técnica externa con la regla PEFA/Código de Transparencia Fiscal. Los valores de los parámetros se extrajeron por WebFetch con citas literales de cada pasaje, pero no los comparé contra el PDF. La cifra del 7 % de rentas de destinación específica contrasta con la de «cerca de la mitad de los impuestos nacionales» de 1981 (Junguito y Rincón, 2004): cambiaron la definición y la Constitución de 1991.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 403 html (GET; HEAD 403). curl 403; WebFetch trae el PDF binario (1,7 MB) y lo leí con pdftotext: 111 unidades extrapresupuestales y Tabla 9 (110 en 2014; 111 en 2015; 9,74 % y 10,25 % del gasto del PGN), rentas con destinación específica ≈7 %, Tabla 14 (−3; −4; −3; +2; +1 %), 40 % del valor por adjudicación directa en 2016 y 280 % de las renegociaciones: coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fondo Monetario Internacional (2018). Colombia: Fiscal Transparency Evaluation. IMF Country Report No. 18/250. Washington, D.C.: FMI."
+  },
+  {
+    "id": "junguito-rincon-2004",
+    "nombre": "Junguito y Rincón (2004), «La política fiscal en el siglo XX en Colombia»",
+    "tipo": "documento",
+    "productor": "Banco de la República",
+    "url": "https://www.banrep.gov.co/docum/ftp/borra318.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1899,
+      "hasta": 2003,
+      "huecos": "Construye series fiscales del gobierno 1899-2003 en anexos que no vienen como tabla descargable en el PDF. HEAD devuelve content-type text/html, pero GET descarga un PDF."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "ingresos, gastos, déficit y deuda del gobierno",
+      "carga tributaria",
+      "transferencias territoriales (situado fiscal, cesión de IVA)",
+      "rentas de destinación específica"
+    ],
+    "modulos": [
+      "estado",
+      "fiscal"
+    ],
+    "usos": [
+      "estructura",
+      "parametro",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Situado fiscal (Ley 46 de 1971)",
+        "valor": "13 % (1973), 14 % (1974) y 15 % desde 1975 de los ingresos ordinarios de la Nación; antes de la ley las transferencias eran cerca del 7,2 % (1964-1971)",
+        "unidad": "% de los ingresos ordinarios del gobierno nacional",
+        "contexto": "Reparto 74 % educación primaria y 26 % salud; si los ingresos crecían más de 15 % sobre el promedio de tres años, el porcentaje podía subir hasta 2 puntos",
+        "donde": "Sección sobre la administración Pastrana (1970-1974)"
+      },
+      {
+        "nombre": "Rentas de destinación especial distintas de las transferencias",
+        "valor": "Cerca de la mitad de los impuestos nacionales",
+        "unidad": "% de los impuestos nacionales",
+        "contexto": "Diagnóstico de la Misión Bird-Wiesner de 1981",
+        "donde": "Sección «El informe de la Misión Bird-Wiesner de 1981»"
+      },
+      {
+        "nombre": "Carga tributaria nacional",
+        "valor": "≈5 % del PIB en promedio del siglo XX; 14 % en 2003",
+        "unidad": "% del PIB",
+        "contexto": "Resumen del documento; el gasto del gobierno está en su nivel más alto del siglo, con deuda de 54 % del PIB",
+        "donde": "Resumen"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Fuente del origen histórico de la rigidez: cómo la Ley 46 de 1971, la cesión del IVA (1986) y la Constitución de 1991 ataron el gasto. Es del módulo `fiscal`, pero soporta el parámetro de rigidez del módulo `estado`. Verificar contra el cuadro de anexos antes de citar cifras de series.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 pdf (GET; HEAD da html). GET descarga un PDF de 29 págs. (HEAD da text/html); pdftotext: 13 %, 14 % y 15 % (1973-1975), 7,2 % (1964-1971), 74 / 26 %, «cerca de la mitad de los impuestos nacionales» (Bird-Wiesner), carga de ≈5 % y 14 % del PIB, deuda 54 %: coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "Junguito, R. y Rincón, H. (2004). La política fiscal en el siglo XX en Colombia. Borradores de Economía n.º 318. Bogotá: Banco de la República, 6 de agosto de 2004."
+  },
+  {
+    "id": "gallego-rivero-martinez-2021",
+    "nombre": "Gallego, Rivero y Martínez (2021), «Preventing rather than punishing: an early warning model of malfeasance in public procurement»",
+    "tipo": "estudio",
+    "productor": "Universidad del Rosario (documento de trabajo n.º 16724, 2018); International Journal of Forecasting",
+    "url": "https://ideas.repec.org/p/col/000092/016724.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Modelo de aprendizaje automático sobre más de 2 millones de contratos públicos de Colombia para predecir cuáles enfrentan investigaciones por corrupción o ineficiencias de ejecución. No pude leer el texto: el repositorio de la Universidad del Rosario bloquea la descarga con un reto anti-bots, así que no extraje tasas base ni importancia de variables."
+    },
+    "unidad": "contrato",
+    "variables": [
+      "características del contrato y de la entidad como predictores",
+      "contratos con investigación o con ineficiencia"
+    ],
+    "modulos": [
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Tiene la tasa base de contratos con sanciones o investigaciones y los factores de riesgo (modalidad, valor, entidad) que servirían para calibrar la probabilidad de desvío en el modelo. Pendiente de leer el artículo. Verificado el DOI 10.1016/j.ijforecast.2020.06.006 con Crossref (International Journal of Forecasting 37(1), 360-377).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html. RePEc 200 («Preventing rather than Punishing: An Early Warning Model of Malfeasance in Public Procurement», DT 16724, Universidad del Rosario, 2018); Crossref confirma doi:10.1016/j.ijforecast.2020.06.006 (IJF 37(1): 360-377); el PDF del repositorio no se pudo abrir y el artículo no se leyó.",
+      "fecha": "2026-12"
+    },
+    "cita": "Gallego, J., Rivero, G. y Martínez, J. D. (2021). Preventing rather than punishing: An early warning model of malfeasance in public procurement. International Journal of Forecasting, 37(1), 360-377. doi:10.1016/j.ijforecast.2020.06.006. Documento de trabajo n.º 16724, Universidad del Rosario (2018)."
+  },
+  {
+    "id": "cede-observatorio-municipal",
+    "nombre": "Datos CEDE (Universidad de los Andes): Observatorio Municipal y catálogo de datos municipales",
+    "tipo": "portal",
+    "productor": "Centro de Estudios sobre Desarrollo Económico (CEDE), Facultad de Economía, Universidad de los Andes",
+    "url": "https://datoscede.uniandes.edu.co/observatorio-municipal/",
+    "url_datos": null,
+    "acceso": "solicitud",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No pude ver el contenido de las páginas (solo menús): ni variables, ni años, ni cómo bajar el panel municipal. El portal dice que los conjuntos son públicos, restringidos a usuarios de la universidad o de consulta en sala con autorización previa."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "a confirmar: indicadores fiscales, de conflicto, de educación y de gobierno por municipio"
+    ],
+    "modulos": [
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "El panel municipal del CEDE es lo que cita DIAGNOSTICO-MOTOR.md como dato candidato. Lo cubre más a fondo la nota del módulo `territorio`; lo dejo aquí como pista sin verificar.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html; otra url 200 html. datoscede.uniandes.edu.co y /observatorio-municipal/ 200 («Datos CEDE - Facultad de Economía | Uniandes»); contenido no explorado; acceso por solicitud no verificado.",
+      "fecha": "2026-12"
+    },
+    "cita": "CEDE, Universidad de los Andes. Datos CEDE. https://datoscede.uniandes.edu.co/"
+  },
+  {
+    "id": "dnp-terridata",
+    "nombre": "TerriData: indicadores territoriales del DNP por municipio y departamento",
+    "tipo": "portal",
+    "productor": "Departamento Nacional de Planeación (DNP)",
+    "url": "https://terridata.dnp.gov.co/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html|xlsx",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Solo comprobé que el portal responde. No exploré qué indicadores trae (gestión, finanzas, MDM, IDF) ni su formato de descarga."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "a confirmar: indicadores territoriales por dimensión"
+    ],
+    "modulos": [
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Posible vía única para bajar series municipales de varios productores con el mismo código DANE. Pendiente de explorar.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F03 (5-dic-2026). HTTP: url 200 html. terridata.dnp.gov.co 200 («TerriData»); contenido no explorado.",
+      "fecha": "2026-12"
+    },
+    "cita": "Departamento Nacional de Planeación. TerriData. https://terridata.dnp.gov.co/"
+  }
+]

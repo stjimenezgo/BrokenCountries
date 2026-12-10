@@ -1,0 +1,2606 @@
+[
+  {
+    "id": "simci-coca-municipal-2001-2024",
+    "nombre": "Detección de cultivos de coca (hectáreas) por municipio, 2001-2024",
+    "tipo": "panel",
+    "productor": "Observatorio de Drogas de Colombia (Ministerio de Justicia y del Derecho), con el censo SIMCI de UNODC y el Gobierno de Colombia",
+    "url": "https://www.datos.gov.co/d/acs4-3wgp",
+    "url_datos": "https://www.datos.gov.co/resource/acs4-3wgp.csv?$limit=5000",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2024,
+      "huecos": "Formato ancho (una columna por año). 319 filas: municipios y 16 corregimientos departamentales de Amazonas, Guainía y Vaupés. Celda vacía = sin coca detectada. La serie está revisada hacia atrás (2001 suma 136.918 ha; el informe de 2003 publicó 144.800). No existe serie municipal pública anterior a 2001."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "coddepto",
+      "departamento",
+      "codmpio",
+      "municipio",
+      "_2001 ... _2024 (hectáreas netas con coca a 31 de diciembre)"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Participación de los 10 municipios con más coca en el área nacional",
+        "valor": 0.543,
+        "unidad": "fracción",
+        "contexto": "Cálculo propio sobre la tabla descargada; 2001. Otros años: 2008 = 0,349; 2013 = 0,415; 2017 = 0,439; 2024 = 0,470",
+        "donde": "columnas _2001, _2008, _2013, _2017, _2024"
+      },
+      {
+        "nombre": "Municipios con coca (área > 0)",
+        "valor": "164 (2001); 206 (2008); 203 (2013); 186 (2017); 181 (2023); 180 (2024)",
+        "unidad": "municipios",
+        "contexto": "Cálculo propio sobre la tabla descargada",
+        "donde": "conteo de celdas > 0 por columna"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es el eje del módulo: fija dónde está la coca y cómo se mueve. Los totales anuales de la tabla cuadran con las cifras nacionales publicadas por UNODC/SIMCI (2013: 48.189 ha; 2022: 230.028; 2023: 252.572; 2024: 261.386). El área es lo estable de la serie; la producción potencial de cocaína está en revisión (ver unodc-simci-monitoreo-coca-2024). Las columnas 2001-2019 vienen como texto y 2020 como número: hay que convertir. El censo mide área cultivada neta a fin de año, no cosechada ni productiva.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: CSV completo por la API Socrata (319 filas, 28 columnas; licencia CC BY-SA 4.0 en los metadatos). Recalculado: totales 136.918 (2001), 48.189 (2013), 171.495 (2017), 230.028 (2022), 252.572 (2023) y 261.386 ha (2024); 10 municipios con más coca = 0,543 / 0,349 / 0,415 / 0,439 / 0,470 (2001, 2008, 2013, 2017, 2024); municipios con coca 164 / 206 / 203 / 186 / 181 / 180. Todo coincide con el catálogo. Tumaco (31.300) y Tibú (25.911) en 2024 coinciden con el informe SIMCI 2024.",
+      "fecha": "2026-12"
+    },
+    "cita": "Observatorio de Drogas de Colombia, Ministerio de Justicia y del Derecho (2026). Detección de Cultivos de Coca (hectáreas), 2001-2024. datos.gov.co, conjunto acs4-3wgp. Datos del Sistema Integrado de Monitoreo de Cultivos Ilícitos (SIMCI), UNODC y Gobierno de Colombia."
+  },
+  {
+    "id": "simci-coca-densidad-celdas-2001-2024",
+    "nombre": "Densidad de cultivos de coca en celdas de 1 km², 2001-2024",
+    "tipo": "panel",
+    "productor": "Observatorio de Drogas de Colombia (Ministerio de Justicia y del Derecho), con el SIMCI de UNODC",
+    "url": "https://www.datos.gov.co/d/v3rx-q7t3",
+    "url_datos": "https://www.datos.gov.co/resource/v3rx-q7t3.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "json",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2024,
+      "huecos": "Solo hay celdas con coca en algún año; las demás no figuran. El nombre de las columnas cambia en 2004, 2022-2024 (areacoca2004, coca2022_, areacoca2023, areacoca2024)."
+    },
+    "unidad": "celda-1km-anual",
+    "variables": [
+      "the_geom (multipolígono)",
+      "grilla1",
+      "areacoca_2001 ... areacoca2024 (hectáreas de coca por celda)"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "119.154 celdas de 1,00 × 1,00 km (medido sobre la geometría de la primera fila). Sirve para dinámica espacial (difusión, enclaves, vecindad) que el dato municipal no muestra, y para reproducir el diseño en celdas de Mejía, Restrepo y Rozo. Descargar completo exige paginar con $limit y $offset de la API Socrata.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: API Socrata: conteo 119.154 celdas; una fila de muestra y los metadatos (26 columnas con los nombres irregulares areacoca_2001 … areacoca2004 … coca2022_ … areacoca2024; licencia CC BY-SA 4.0). No se descargó la tabla entera (geometrías).",
+      "fecha": "2026-12"
+    },
+    "cita": "Observatorio de Drogas de Colombia, Ministerio de Justicia y del Derecho (2026). Densidad de Cultivos de Coca, 2001-2024. datos.gov.co, conjunto v3rx-q7t3."
+  },
+  {
+    "id": "unodc-simci-monitoreo-coca-2024",
+    "nombre": "Monitoreo de territorios con presencia de cultivos de coca 2024 (informe SIMCI, junio de 2026)",
+    "tipo": "documento",
+    "productor": "UNODC y Gobierno de Colombia (SIMCI)",
+    "url": "https://www.biesimci.org/index.php?id=62",
+    "url_datos": "https://biesimci.org/fileadmin/2026/documentos/monitoreo_de_los_cultivos_de_coca_2024.pdf",
+    "acceso": "abierto",
+    "licencia": "Reproducción total o parcial para fines educativos y no lucrativos con crédito (aviso del informe)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2024,
+      "huecos": "El indicador de producción potencial de clorhidrato de cocaína no se publicó en este informe (ver notas)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "área neta con coca por región",
+      "incautaciones de cocaína",
+      "laboratorios destruidos",
+      "erradicación manual",
+      "convergencia coca-EVOA-deforestación"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Área neta con coca 2024",
+        "valor": 261000,
+        "unidad": "ha",
+        "contexto": "+3,5 % frente a 2023 (253.000 ha)",
+        "donde": "Resumen de resultados (tabla)"
+      },
+      {
+        "nombre": "Área por región 2024",
+        "valor": "Pacífico 121.612; Putumayo-Caquetá 49.190; Catatumbo 48.739; Central 34.348; Meta-Guaviare 7.138; Orinoquía 253; Amazonía 103; Sierra Nevada 3",
+        "unidad": "ha",
+        "contexto": "Las 8 regiones SIMCI",
+        "donde": "Resumen de resultados (tabla)"
+      },
+      {
+        "nombre": "Incautaciones de cocaína",
+        "valor": 889201,
+        "unidad": "kg",
+        "contexto": "2024 (2023: 746.285 kg)",
+        "donde": "Resumen de resultados, esfuerzos de interdicción"
+      },
+      {
+        "nombre": "Laboratorios ilegales destruidos",
+        "valor": 5226,
+        "unidad": "unidades",
+        "contexto": "2024 (2023: 5.218)",
+        "donde": "Resumen de resultados"
+      },
+      {
+        "nombre": "Erradicación manual forzosa de coca",
+        "valor": 9403,
+        "unidad": "ha",
+        "contexto": "2024",
+        "donde": "Resumen de resultados"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Corte de método explícito: el preámbulo (mesas técnicas del 13 al 17 de abril de 2026 en Viena) dice que la estimación de producción potencial de 2023 concentró en un solo año cambios de rendimiento de hasta cuatro años en algunas zonas, y que el indicador no se publica en 2024 hasta actualizar la metodología. Por eso el salto de +53 % en la producción potencial de 2023 no debe usarse como dinámica real. Usar el área, no el rendimiento, como variable de estado.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: PDF de 7 MB descargado y leído. Las 8 regiones suman 261.386 ha (121.612 + 49.190 + 48.739 + 34.348 + 7.138 + 253 + 103 + 3), igual que el censo municipal; incautaciones 889.201 kg (2023: 746.285), laboratorios 5.226, erradicación forzosa 9.403 ha, y el preámbulo (mesas de abril de 2026) sobre el indicador de producción potencial coinciden con el catálogo. La página biesimci.org id=62 enlaza el PDF.",
+      "fecha": "2026-12"
+    },
+    "cita": "UNODC-SIMCI (2026). Monitoreo de territorios con presencia de cultivos de coca 2024. Bogotá: UNODC-SIMCI, junio de 2026."
+  },
+  {
+    "id": "unodc-simci-monitoreo-coca-2023",
+    "nombre": "Monitoreo de territorios con presencia de cultivos de coca 2023 (informe completo y resumen de resultados)",
+    "tipo": "documento",
+    "productor": "UNODC y Gobierno de Colombia (SIMCI)",
+    "url": "https://www.biesimci.org/index.php?id=62",
+    "url_datos": "https://biesimci.org/fileadmin/2025/documentos/Informe_de_Monitoreo.pdf",
+    "acceso": "abierto",
+    "licencia": "Uso no comercial con crédito; reproducción comercial prohibida sin permiso del editor (aviso del informe)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2023,
+      "huecos": "Rendimiento y producción potencial de 2023 en revisión (ver unodc-simci-monitoreo-coca-2024). El resumen corto está en https://www.unodc.org/documents/crop-monitoring/Colombia/Colombia_monitoreo_2023.pdf"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "área con coca por región",
+      "rendimiento de hoja por ha",
+      "producción potencial de hoja y de clorhidrato",
+      "enclaves productivos",
+      "zonas de concentración y desconcentración",
+      "coca en zonas de manejo especial"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Rendimiento de hoja fresca",
+        "valor": 8.5,
+        "unidad": "t/ha/año",
+        "contexto": "2023; 2022 fue 6,4. En revisión (ver 2024)",
+        "donde": "Resumen de resultados 2023 (tabla final)"
+      },
+      {
+        "nombre": "Producción potencial de clorhidrato de cocaína",
+        "valor": 2664,
+        "unidad": "t",
+        "contexto": "2023 (IC 2.367-3.219 t); 2022: 1.738 t. Indicador en revisión",
+        "donde": "Resumen de resultados 2023 (tabla final)"
+      },
+      {
+        "nombre": "Rendimiento de clorhidrato por ha cosechada",
+        "valor": 10.7,
+        "unidad": "kg/ha",
+        "contexto": "2023; 2022: 7,8",
+        "donde": "Resumen de resultados 2023 (tabla final)"
+      },
+      {
+        "nombre": "Participación de los 15 enclaves productivos",
+        "valor": "39 % del área en 14 % del territorio con coca",
+        "unidad": "fracción",
+        "contexto": "2023",
+        "donde": "Resumen ejecutivo, hallazgo sobre aumento y enclaves"
+      },
+      {
+        "nombre": "Coca que se mantiene en los mismos territorios de los últimos 10 años",
+        "valor": 0.895,
+        "unidad": "fracción",
+        "contexto": "2023",
+        "donde": "Hallazgo 3 del resumen"
+      },
+      {
+        "nombre": "Zonas de concentración",
+        "valor": "80 % de la coca en 50 % del territorio con coca",
+        "unidad": "fracción",
+        "contexto": "2023",
+        "donde": "Hallazgo 3 del resumen"
+      },
+      {
+        "nombre": "Coca en zonas de manejo especial",
+        "valor": 0.48,
+        "unidad": "fracción",
+        "contexto": "2023 (parques nacionales, resguardos, reservas forestales de ley segunda y tierras de comunidades negras)",
+        "donde": "Resumen ejecutivo, párrafo sobre zonas de manejo especial"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Rica en estructura (enclaves, concentración, agroindustrialización) pero con el indicador de producción potencial reconocido como defectuoso en 2023. El informe completo pesa unos 48 MB.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: URL del informe completo: 200 application/pdf (48 MB; no se descargó). Se descargó y leyó el resumen oficial (17 MB, unodc.org/…/Colombia_monitoreo_2023.pdf): 8,5 t/ha (2022: 6,4), 2.664 t de clorhidrato (IC 2.367-3.219; 2022: 1.738, +53 %), 10,7 kg/ha, 15 enclaves con 39 % del área en 14 % del territorio, 89,5 % en los mismos territorios, 80 % de la coca en 50 % del territorio, 48 % en zonas de manejo especial: todo coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "UNODC-SIMCI (2025). Monitoreo de territorios con presencia de cultivos de coca 2023. Bogotá: UNODC-SIMCI, febrero de 2025."
+  },
+  {
+    "id": "unodc-colombia-coca-survey-2013",
+    "nombre": "Colombia: Coca Cultivation Survey 2013 (precios, ingresos por hectárea y valor de la producción de finca)",
+    "tipo": "documento",
+    "productor": "UNODC y Gobierno de Colombia (SIMCI)",
+    "url": "https://www.unodc.org/documents/crop-monitoring/Colombia/Colombia_coca_cultivation_survey_2013.pdf",
+    "url_datos": "https://www.unodc.org/documents/crop-monitoring/Colombia/Colombia_coca_cultivation_survey_2013.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2013,
+      "huecos": "Tablas de precios 2008/2009-2013; las del periodo reciente salen en informes aparte de precios (UNODC, 2022-2023) que no se localizaron."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "precio de hoja de coca, pasta, base y clorhidrato (COP y USD por kg)",
+      "ingreso potencial por ha",
+      "valor de la producción de finca",
+      "hogares con coca"
+    ],
+    "modulos": [
+      "ilegal"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Precio del clorhidrato de cocaína en ciudades",
+        "valor": 2521,
+        "unidad": "USD/kg",
+        "contexto": "2013 (COP 4,71 millones/kg; +5,9 % en COP frente a 2012)",
+        "donde": "Tabla 24"
+      },
+      {
+        "nombre": "Precio de la base de cocaína en sitio de producción",
+        "valor": 1432,
+        "unidad": "USD/kg",
+        "contexto": "2013 (COP 2,62 millones/kg)",
+        "donde": "Tabla 24"
+      },
+      {
+        "nombre": "Precio de la pasta básica en sitio de producción",
+        "valor": 1011,
+        "unidad": "USD/kg",
+        "contexto": "2013 (COP 1,89 millones/kg)",
+        "donde": "Tabla 24"
+      },
+      {
+        "nombre": "Precio de la hoja fresca",
+        "valor": 1.1,
+        "unidad": "USD/kg",
+        "contexto": "2013 (COP 2.014/kg; -22 % frente a 2012)",
+        "donde": "Tabla 24 y texto"
+      },
+      {
+        "nombre": "Ingreso bruto potencial por ha vendiendo hoja",
+        "valor": 5922,
+        "unidad": "USD/ha/año",
+        "contexto": "2013",
+        "donde": "Tabla 25"
+      },
+      {
+        "nombre": "Valor bruto de la producción de finca (hoja, pasta y base)",
+        "valor": 313.4,
+        "unidad": "millones USD",
+        "contexto": "2013; neto de costos 193,6 millones USD",
+        "donde": "Tabla 26"
+      },
+      {
+        "nombre": "Hogares con ingresos de coca",
+        "valor": 61700,
+        "unidad": "hogares",
+        "contexto": "2013, unos 5 miembros por hogar, unos 1.000 USD por persona al año",
+        "donde": "Sección de ingresos, p. 60"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La mejor fuente pública de precios y márgenes por etapa de la cadena. La tabla 24 extraída del PDF viene desordenada: solo se cita 2013, que coincide con el texto. Los precios de clorhidrato son de grandes ciudades y de pureza desconocida. Para precios más recientes la página «Precios» del SIMCI (biesimci.org, id=122) trae la evolución 2015-2018 y remite a informes específicos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: PDF de 8 MB descargado y leído: USD 2.521/kg de clorhidrato (COP 4.710.658; +5,9 %), base USD 1.432 (COP 2.616.344), pasta USD 1.011 (COP 1.889.093), hoja USD 1,1 (COP 2.014; -22 %), ingreso potencial por ha USD 5.922 (tabla 25), valor de la producción de finca 313,4 y neto 193,6 millones USD (tabla 26), 61.700 hogares (p. 61): todo coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "UNODC y Gobierno de Colombia (2014). Colombia: Coca Cultivation Survey 2013. Bogotá: UNODC-SIMCI."
+  },
+  {
+    "id": "unodc-colombia-coca-survey-2002",
+    "nombre": "Colombia: Coca Survey for 2002 (serie de coca 1994-2002 y aspersión por departamento 1994-2003)",
+    "tipo": "documento",
+    "productor": "UNODC (Programa de Monitoreo de Cultivos Ilícitos) con la Policía Antinarcóticos y la DNE",
+    "url": "https://unodc.org/documents/publications/colombia_coca_report_2003-09-25_www.pdf",
+    "url_datos": "https://unodc.org/documents/publications/colombia_coca_report_2003-09-25_www.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1994,
+      "hasta": 2003,
+      "huecos": "Los años 1994-1998 son estimaciones del gobierno de EE. UU.; desde 1999 mide el SIMCI. No son comparables entre sí (nota del informe)."
+    },
+    "unidad": "departamento-anual",
+    "variables": [
+      "coca por departamento (1999-2002)",
+      "aspersión aérea por departamento (1994-2003)",
+      "incautaciones y laboratorios 1996-2002",
+      "coca en la región andina 1994-2002"
+    ],
+    "modulos": [
+      "ilegal",
+      "externo"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Coca en Colombia (serie del informe)",
+        "valor": "44.700 (1994); 50.900 (1995); 67.200 (1996); 79.400 (1997); 101.800 (1998); 160.100 (1999); 163.300 (2000); 144.800 (2001); 102.000 (2002)",
+        "unidad": "ha",
+        "contexto": "Colombia, Perú y Bolivia suman 201.400 ha en 1994 y 173.100 en 2002",
+        "donde": "Tabla 2"
+      },
+      {
+        "nombre": "Hectáreas asperjadas en todo el país",
+        "valor": "3.871 (1994); 23.915 (1995); 18.519 (1996); 41.861 (1997); 66.029 (1998); 43.111 (1999); 58.073 (2000); 94.153 (2001); 130.364 (2002); 88.543 (2003, hasta el 31 de julio)",
+        "unidad": "ha",
+        "contexto": "Fila «Total» de la tabla; la extracción del PDF desordena columnas, verificar contra el original. El texto del informe confirma 94.000 ha en 2001 y unas 130.000 en 2002",
+        "donde": "Tabla 23"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Conecta la serie de EE. UU. de los noventa con el SIMCI. Salto metodológico explícito en 1998-1999 (101.800 a 160.100 ha). Las tablas por departamento salieron del PDF con columnas desalineadas: no copiar números sueltos sin revisarlos en el original.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: PDF de 1,7 MB descargado y leído: tabla 2 (Colombia 44.700 … 102.000 ha; región andina 201.400 y 173.100) y tabla 23 (aspersión 3.871 en 1994 … 130.364 en 2002 y 88.543 hasta julio de 2003) coinciden con el catálogo. Los totales de aspersión 1994-2002 se reproducen (diferencia máxima de 1 ha por redondeo) sumando los municipios del paquete de Gelvez (ver esa entrada).",
+      "fecha": "2026-12"
+    },
+    "cita": "UNODC (2003). Colombia: Coca Survey for 2002. Bogotá y Viena: UNODC, 25 de septiembre de 2003."
+  },
+  {
+    "id": "incsr-colombia-estadisticas-1992-2000",
+    "nombre": "INCSR 2000, Colombia: cuadro «Colombia Statistics (1992-2000)»",
+    "tipo": "documento",
+    "productor": "Departamento de Estado de EE. UU. (Bureau for International Narcotics and Law Enforcement Affairs)",
+    "url": "https://2009-2017.state.gov/j/inl/rls/nrcrpt/2000/index.htm",
+    "url_datos": "https://2009-2017.state.gov/j/inl/rls/nrcrpt/2000/883.htm",
+    "acceso": "abierto",
+    "licencia": "Documento del gobierno de EE. UU. (dominio público)",
+    "formato": "html",
+    "cobertura": {
+      "desde": 1992,
+      "hasta": 2000,
+      "huecos": "Erradicación y cultivo estimado de 1998 y 1999 sin dato en el cuadro."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "coca: cosecha potencial (ha)",
+      "erradicación (ha)",
+      "cultivo estimado (ha)",
+      "clorhidrato potencial (t)",
+      "amapola y cannabis",
+      "incautaciones de cocaína, base y basuco (t)",
+      "arrestos"
+    ],
+    "modulos": [
+      "ilegal",
+      "externo"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Coca, cosecha potencial",
+        "valor": "37.100 (1992); 39.700 (1993); 44.700 (1994); 50.900 (1995); 67.200 (1996); 79.500 (1997); 101.800 (1998); 122.500 (1999); 136.200 (2000)",
+        "unidad": "ha",
+        "contexto": "Serie de EE. UU. Para 1999 el SIMCI de UNODC midió 160.100 ha: la diferencia es de método",
+        "donde": "Cuadro «Colombia Statistics (1992-2000)», sección Colombia"
+      },
+      {
+        "nombre": "Clorhidrato de cocaína potencial",
+        "valor": "60 (1992); 65 (1993); 70 (1994); 230 (1995); 300 (1996); 350 (1997); 435 (1998); 520 (1999); 580 (2000)",
+        "unidad": "t",
+        "contexto": "Rendimientos de hoja revisados desde 1995 con encuestas de campo (nota 1 del cuadro)",
+        "donde": "Mismo cuadro"
+      },
+      {
+        "nombre": "Incautaciones de clorhidrato de cocaína",
+        "valor": "31,92 (1992); 21,76 (1993); 30,0 (1994); 21,5 (1995); 23,5 (1996); 34,0 (1997); 54,7 (1998); 22,73 (1999); 69,0 (2000)",
+        "unidad": "t",
+        "contexto": "Policía y militares; 2000 incluye 24 t en operaciones marítimas",
+        "donde": "Mismo cuadro"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Ojo: las cifras de «Potential Harvest» son cosecha potencial; el mismo cuadro trae «Estimated Cultivation» (183.200 ha en 2000, 98.500 en 1997), que es mayor y no se usa aquí. Único cuadro anual gratuito que cubre los noventa en una sola fuente. Es nacional, de método distinto al SIMCI (estimación de EE. UU. con muestreo): no empalmar con la serie SIMCI sin un factor de enlace (1999: 122.500 frente a 160.100). El INCSR de los ochenta y principios de los noventa no está en línea en state.gov; solo las ediciones desde 1999 (índices en 2001-2009.state.gov y 2009-2017.state.gov).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: curl sin cabeceras de navegador: HEAD 403; con User-Agent de navegador responde (206/200). Página 883.htm descargada (270 KB) y cuadro «Colombia Statistics (1992-2000)» leído: cosecha potencial 37.100 (1992) … 136.200 (2000); clorhidrato potencial 60 … 580 t; incautaciones de clorhidrato 31,92 … 69,00 t: coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "U.S. Department of State, Bureau for International Narcotics and Law Enforcement Affairs (2001). International Narcotics Control Strategy Report 2000 (issued March 1, 2001), South America, Colombia Statistics (1992-2000)."
+  },
+  {
+    "id": "incsr-departamento-de-estado-informes",
+    "nombre": "International Narcotics Control Strategy Report (INCSR): índice de volúmenes y archivos",
+    "tipo": "portal",
+    "productor": "Departamento de Estado de EE. UU.",
+    "url": "https://www.state.gov/international-narcotics-control-strategy-reports/",
+    "url_datos": "https://2009-2017.state.gov/j/inl/rls/nrcrpt/index.htm",
+    "acceso": "abierto",
+    "licencia": "Documento del gobierno de EE. UU. (dominio público)",
+    "formato": "html",
+    "cobertura": {
+      "desde": 1999,
+      "hasta": 2025,
+      "huecos": "Volúmenes anteriores a 1999 (los de los ochenta) no están en el sitio; el archivo 1997-2001.state.gov devolvió 403 a las pruebas. Las cifras de coca de los ochenta salen citadas en GAO/NSIAD-89-24."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "estimación de EE. UU. de cultivo de coca y de producción potencial de cocaína en Colombia",
+      "incautaciones",
+      "erradicación",
+      "ayuda de EE. UU."
+    ],
+    "modulos": [
+      "ilegal",
+      "externo"
+    ],
+    "usos": [
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La estimación de EE. UU. (ONDCP/CNC) y la de UNODC difieren en nivel y en tendencia desde 1999; sirven para contrastar, no para mezclar. Los capítulos por país traen un cuadro de estadísticas con coca, erradicación, incautaciones y arrestos. Índices por época: 2001-2009.state.gov/p/inl/rls/nrcrpt (1999-2008), 2009-2017.state.gov, 2017-2021.state.gov y 2021-2025.state.gov.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: Sin cabeceras de navegador state.gov devuelve 403; con User-Agent de navegador el índice actual responde 200 (173 KB) y el de archivo 2009-2017 responde 206/200. Los INCSR recientes (2023-2025) no se leyeron.",
+      "fecha": "2026-12"
+    },
+    "cita": "U.S. Department of State. International Narcotics Control Strategy Reports (serie anual, ediciones 1999-2025)."
+  },
+  {
+    "id": "gao-nsiad-89-24-colombia-bolivia-1988",
+    "nombre": "GAO/NSIAD-89-24, Drug Control: U.S.-Supported Efforts in Colombia and Bolivia (noviembre de 1988)",
+    "tipo": "documento",
+    "productor": "U.S. General Accounting Office (hoy Government Accountability Office)",
+    "url": "https://www.ojp.gov/pdffiles1/Digitization/117503NCJRS.pdf",
+    "url_datos": "https://www.ojp.gov/pdffiles1/Digitization/117503NCJRS.pdf",
+    "acceso": "abierto",
+    "licencia": "Documento del gobierno de EE. UU. (dominio público)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1981,
+      "hasta": 1987,
+      "huecos": "Solo nacional; las cifras anuales de 1981-1984 están en el gráfico 2.2, no en texto."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "coca cultivada y erradicada (INCSR 1985-1988)",
+      "producción potencial de cocaína y marihuana",
+      "ayuda antinarcóticos de EE. UU."
+    ],
+    "modulos": [
+      "ilegal",
+      "externo"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Coca cultivada en Colombia",
+        "valor": "15.500 (1985); 25.000 (1987)",
+        "unidad": "ha",
+        "contexto": "Estimaciones del Departamento de Estado citadas por GAO; la coca de Colombia era entonces pequeña frente a Perú y Bolivia",
+        "donde": "Cap. 2, p. 21"
+      },
+      {
+        "nombre": "Coca erradicada manualmente",
+        "valor": 457,
+        "unidad": "ha",
+        "contexto": "1987, cerca de 2 % del cultivo; la erradicación es manual porque no había herbicida aéreo seguro y eficaz para coca; el gráfico 2.2 (1981-1987) trae la serie",
+        "donde": "Cap. 2, p. 22 y Figura 2.2"
+      },
+      {
+        "nombre": "Producción potencial de cocaína y marihuana",
+        "valor": "130 t de cocaína y 5.595 t de marihuana",
+        "unidad": "t",
+        "contexto": "1987",
+        "donde": "Cap. 2, primera página (pp. 14-15)"
+      },
+      {
+        "nombre": "Ayuda antinarcóticos de EE. UU. a Colombia",
+        "valor": "más de 50 millones de USD entre 1984 y 1988; 10 millones presupuestados para 1989",
+        "unidad": "USD",
+        "contexto": "Control de narcóticos (INM)",
+        "donde": "Cap. 2, p. 22"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Cubre la franja más escasa (1980s) con una fuente verificable. Para 1970-1980 (marihuana, bonanza marimbera) no se halló ninguna serie en línea. La coca de los ochenta se concentraba en procesar pasta importada de Perú y Bolivia, no en cultivar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: PDF de 4,4 MB (83 páginas) descargado y leído: coca de 15.500 ha (1985) y 25.000 (1987), 457 ha erradicadas a mano, potencial de 130 t de cocaína y 5.595 t de marihuana, más de USD 50 millones de ayuda 1984-1988 y 10 millones presupuestados para 1989: coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "U.S. General Accounting Office (1988). Drug Control: U.S.-Supported Efforts in Colombia and Bolivia. GAO/NSIAD-89-24, noviembre de 1988."
+  },
+  {
+    "id": "gao-09-71-plan-colombia-2008",
+    "nombre": "GAO-09-71, Plan Colombia: Drug Reduction Goals Were Not Fully Met, but Security Has Improved",
+    "tipo": "documento",
+    "productor": "U.S. Government Accountability Office",
+    "url": "https://www.gao.gov/products/gao-09-71",
+    "url_datos": "https://www.gao.gov/assets/gao-09-71.pdf",
+    "acceso": "abierto",
+    "licencia": "Documento del gobierno de EE. UU. (dominio público)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2008,
+      "huecos": null
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "ayuda de EE. UU. al Plan Colombia por componente",
+      "metas de reducción de coca y cocaína",
+      "indicadores de seguridad"
+    ],
+    "modulos": [
+      "ilegal",
+      "externo",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Ayuda de EE. UU. al Plan Colombia desde el año fiscal 2000",
+        "valor": "más de 6.000 millones de USD",
+        "unidad": "USD",
+        "contexto": "Texto de la página del informe; meta original: reducir 50 % la producción de drogas en 6 años",
+        "donde": "Página del producto GAO-09-71"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Mejía (2016) y Mejía, Restrepo y Rozo citan este informe para el gasto: 585 millones USD en erradicación, 62,5 en interdicción aérea, 89,3 en interdicción costera y fluvial y 152,7 en interdicción de la policía entre 2000 y 2008 (según la versión de trabajo de 2014 de esos autores). El PDF devuelve 403 a curl; la página sí se leyó con WebFetch.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F05, 5-dic-2026: WebFetch leyó la página del producto: título, publicación el 6 de octubre de 2008, «over $6 billion» desde el año fiscal 2000, meta de reducir 50 % en 6 años, PDF de 115 páginas. Tanto la página como /assets/gao-09-71.pdf responden 403 a curl, aun con cabeceras de navegador. Las cifras por componente (585; 62,5; 89,3; 152,7 millones USD) se confirmaron en la versión de trabajo de Mejía, Restrepo y Rozo (p. 8 del PDF), no en el GAO.",
+      "fecha": "2026-12"
+    },
+    "cita": "U.S. Government Accountability Office (2008). Plan Colombia: Drug Reduction Goals Were Not Fully Met, but Security Has Improved; U.S. Agencies Need More Detailed Plans for Reducing Assistance. GAO-09-71, publicado el 6 de octubre de 2008."
+  },
+  {
+    "id": "mindefensa-erradicacion-manual-2007-2026",
+    "nombre": "Erradicación (manual forzosa) de cultivos ilícitos por municipio y fecha",
+    "tipo": "eventos",
+    "productor": "Ministerio de Defensa Nacional (Policía Nacional y Fuerzas Militares), publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/p72f-qcvk",
+    "url_datos": "https://www.datos.gov.co/resource/p72f-qcvk.csv",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2007,
+      "hasta": 2026,
+      "huecos": "2026 llega hasta el 31 de octubre. Incluye coca, amapola y marihuana; los totales de coca antes de 2007 no existen aquí."
+    },
+    "unidad": "municipio-diario",
+    "variables": [
+      "fecha_hecho",
+      "cod_depto",
+      "departamento",
+      "cod_muni",
+      "municipio",
+      "tipo_de_cultivo",
+      "cantidad",
+      "unidad (ha)"
+    ],
+    "modulos": [
+      "ilegal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Hectáreas de coca erradicadas por año",
+        "valor": "66.390 (2007); 96.004 (2008); 60.557 (2009); 43.800 (2010); 22.120 (2013); 11.814 (2014); 52.001 (2017); 94.606 (2019); 130.147 (2020); 103.257 (2021); 68.893 (2022); 20.325 (2023); 9.403 (2024); 8.051 (2025)",
+        "unidad": "ha",
+        "contexto": "Cálculo propio sumando «cantidad» por año y tipo de cultivo = COCA",
+        "donde": "agregación sobre la tabla"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es solo erradicación manual: los totales coinciden con la variable errad_manual del panel de Campos, Nieto-Matiz y Schenoni (2008: 96.003 ha) y con el informe SIMCI 2023 (20.325 ha en 2023). La aspersión aérea está en otro conjunto (ver mindefensa-aspersion-aerea-2003-2015). Las cifras se actualizan con la validación PREVER. 6 filas de 2012 vienen sin cantidad (las cuenta como cero la suma).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: API Socrata: conteo 146.232 y CSV completo (13 MB) descargado. Suma de «cantidad» solo para COCA, por año: 66.390 (2007), 96.004 (2008), 43.800 (2010), 22.120 (2013), 52.001 (2017), 94.606 (2019), 130.147 (2020), 103.257 (2021), 68.893 (2022), 20.325 (2023), 9.403 (2024), 8.051 (2025): igual que el catálogo y que SIMCI 2024 (20.325 y 9.403). 6 filas de 2012 vienen sin cantidad. Fechas 2007-01 a 2026-10-31. Licencia CC BY-SA 4.0 en los metadatos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional (2026). ERRADICACIÓN. datos.gov.co, conjunto p72f-qcvk."
+  },
+  {
+    "id": "mindefensa-aspersion-aerea-2003-2015",
+    "nombre": "Aspersión aérea de cultivos ilícitos (hectáreas asperjadas) por municipio y fecha",
+    "tipo": "eventos",
+    "productor": "Ministerio de Defensa Nacional (Policía Nacional y Fuerzas Militares), publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/uvrw-m4tm",
+    "url_datos": "https://www.datos.gov.co/resource/uvrw-m4tm.csv",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2015,
+      "huecos": "La serie termina el 30 de septiembre de 2015, con 2015 incompleto. Antes de 2003 solo hay totales departamentales (UNODC 2003, tabla 23)."
+    },
+    "unidad": "municipio-diario",
+    "variables": [
+      "fecha_hecho",
+      "cod_depto",
+      "departamento",
+      "cod_muni",
+      "municipio",
+      "cantidad",
+      "unidad (ha asperjadas)"
+    ],
+    "modulos": [
+      "ilegal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Hectáreas asperjadas por año",
+        "valor": "135.811 (2003); 139.612 (2004); 140.400 (2005); 172.252 (2006); 153.134 (2007); 133.496 (2008); 104.772 (2009); 101.940 (2010); 103.302 (2011); 100.678 (2012); 47.052 (2013); 55.554 (2014); 36.494 (2015, parcial)",
+        "unidad": "ha",
+        "contexto": "Cálculo propio sumando «cantidad» por año",
+        "donde": "agregación sobre la tabla"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Los totales coinciden con Mejía (2016: 172.000 ha en 2006 y 104.000 en 2009) y con el panel de Campos et al. (2006: 172.025). La palanca principal de Plan Colombia; su efecto sobre coca es pequeño según Mejía, Restrepo y Rozo. No se verificó aquí la fecha de la suspensión legal; los datos sí terminan en septiembre de 2015.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: API Socrata: conteo 9.889 y CSV completo descargado. Totales por año iguales al catálogo (172.252 ha en 2006; 104.772 en 2009; 36.494 en 2015) y a Campos et al. (2006: 172.025). Última fecha del conjunto: 30-sep-2015. Licencia CC BY-SA 4.0.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional (2026). ASPERSIÓN. datos.gov.co, conjunto uvrw-m4tm."
+  },
+  {
+    "id": "mindefensa-incautaciones-cocaina-2010-2026",
+    "nombre": "Incautaciones de clorhidrato de cocaína (kg) por municipio y fecha",
+    "tipo": "eventos",
+    "productor": "Ministerio de Defensa Nacional (Policía Nacional y Fuerzas Militares), publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/26zg-9p9r",
+    "url_datos": "https://www.datos.gov.co/resource/26zg-9p9r.csv",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "2026 llega hasta el 31 de octubre."
+    },
+    "unidad": "municipio-diario",
+    "variables": [
+      "fecha_hecho",
+      "cod_depto",
+      "departamento",
+      "cod_muni",
+      "municipio",
+      "cantidad (kg)",
+      "unidad (columna con valores numéricos sucios; usar «cantidad»)"
+    ],
+    "modulos": [
+      "ilegal",
+      "estado"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Incautaciones de cocaína por año",
+        "valor": "157.148 (2010); 148.077 (2014); 253.591 (2015); 434.730 (2017); 505.683 (2020); 669.340 (2021); 659.134 (2022); 746.285 (2023); 889.201 (2024); 984.526 (2025)",
+        "unidad": "kg",
+        "contexto": "Cálculo propio; 2022, 2023 y 2024 coinciden exactamente con las cifras de los informes SIMCI",
+        "donde": "agregación sobre la tabla"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Sirve de proxy de esfuerzo de interdicción y de flujo (con un supuesto sobre la tasa de incautación: 27 % de la producción potencial según Mejía 2016). La columna «unidad» contiene números en lugar de texto; se ignora. 26 filas traen cod_muni «SIN ESTABLECER».",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: API Socrata: conteo 156.187 y CSV completo (12 MB) descargado. Totales por año iguales al catálogo (157.148 kg en 2010; 746.285 en 2023; 889.201 en 2024; 984.526 en 2025), a SIMCI 2024 (2023 y 2024) y al anexo WDR 2024 de UNODC (2018-2022: 413.383; 428.418; 505.683; 669.340; 659.134 kg). 26 filas con cod_muni «SIN ESTABLECER».",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional (2026). INCAUTACIONES DE COCAÍNA. datos.gov.co, conjunto 26zg-9p9r."
+  },
+  {
+    "id": "mindefensa-incautaciones-base-coca-2010-2026",
+    "nombre": "Incautaciones de pasta y base de cocaína (kg) por municipio y fecha",
+    "tipo": "eventos",
+    "productor": "Ministerio de Defensa Nacional (Policía Nacional y Fuerzas Militares), publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/nxbk-nikm",
+    "url_datos": "https://www.datos.gov.co/resource/nxbk-nikm.csv",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "2026 llega hasta el 31 de octubre."
+    },
+    "unidad": "municipio-diario",
+    "variables": [
+      "fecha_hecho",
+      "cod_depto",
+      "departamento",
+      "cod_muni (contiene el nombre del departamento, no un código DANE)",
+      "municipio",
+      "cantidad (kg)",
+      "unidad"
+    ],
+    "modulos": [
+      "ilegal",
+      "estado"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Incautaciones de pasta y base por año",
+        "valor": "106.822 (2010); 41.120 (2014); 52.421 (2017); 74.194 (2020); 106.728 (2022); 99.356 (2023); 75.418 (2024)",
+        "unidad": "kg",
+        "contexto": "Cálculo propio",
+        "donde": "agregación sobre la tabla"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Trampa: cod_muni NO es un código DANE: en las 177.570 filas trae el nombre del departamento; para ubicar el municipio hay que unir por cod_depto + nombre de municipio (municipio). Complementa la incautación de cocaína con la fase de transformación en el territorio productor; sirve para ubicar dónde se decomisa antes de la fase final.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: API Socrata: conteo 177.570 y CSV completo (16 MB) descargado. Totales por año iguales al catálogo (106.822 kg en 2010; 106.728 en 2022; 99.356 en 2023; 75.418 en 2024) y al anexo WDR 2024 (2018-2022). Hallazgo: en las 177.570 filas cod_muni contiene el NOMBRE del departamento, no un código DANE; unir por cod_depto + nombre de municipio.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional (2026). INCAUTACIONES DE BASE DE COCA. datos.gov.co, conjunto nxbk-nikm."
+  },
+  {
+    "id": "mindefensa-laboratorios-destruidos-2010-2026",
+    "nombre": "Destrucción de infraestructura de producción de drogas ilícitas (laboratorios) por municipio y fecha",
+    "tipo": "eventos",
+    "productor": "Ministerio de Defensa Nacional (Policía Nacional y Fuerzas Militares), publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/s29y-2xjd",
+    "url_datos": "https://www.datos.gov.co/resource/s29y-2xjd.csv",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "2026 llega hasta el 31 de octubre."
+    },
+    "unidad": "municipio-diario",
+    "variables": [
+      "fecha_hecho",
+      "cod_depto",
+      "departamento",
+      "cod_muni",
+      "municipio",
+      "cantidad",
+      "unidad_de_medida"
+    ],
+    "modulos": [
+      "ilegal",
+      "estado"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Laboratorios destruidos por año",
+        "valor": "2.589 (2010); 2.367 (2014); 3.853 (2015); 4.835 (2016); 5.494 (2019); 5.779 (2021); 5.237 (2023); 5.261 (2024)",
+        "unidad": "unidades",
+        "contexto": "Cálculo propio. Los informes SIMCI dan 5.218-5.242 (2023) y 5.226 (2024): pequeñas diferencias por actualización",
+        "donde": "agregación sobre la tabla"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Palanca que Mejía (2016) considera la más eficaz: un laboratorio destruido se asocia a unas 3 ha menos de coca (estudio en curso de Cote y Mejía, no publicado). Aquí está la exposición municipal para calibrarla.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: API Socrata: conteo 38.314 y CSV completo descargado. Totales por año iguales al catálogo (2.589 en 2010; 5.494 en 2019; 5.237 en 2023; 5.261 en 2024). SIMCI 2024 da 5.226 para 2024 y 5.218 para 2023: diferencia de 0,7 % por actualización, ya anotada en el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional (2026). DESTRUCCIÓN DE INFRAESTRUCTURA DE PRODUCCIÓN DE DROGAS ILÍCITAS. datos.gov.co, conjunto s29y-2xjd."
+  },
+  {
+    "id": "pnis-avance-atencion-art",
+    "nombre": "Avance de atención del Programa Nacional Integral de Sustitución de Cultivos Ilícitos (PNIS), por municipio",
+    "tipo": "panel",
+    "productor": "Agencia de Renovación del Territorio (ART), publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/v4pt-rnn9",
+    "url_datos": "https://www.datos.gov.co/resource/v4pt-rnn9.csv",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2026,
+      "hasta": 2026,
+      "huecos": "Una sola fecha de corte (9 de septiembre de 2026); solo 56 municipios. No es una serie temporal."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "divipola_municipal",
+      "pagos_asistencia_alimentaria",
+      "asistencia_tecnica_integral",
+      "autosostenimiento_y_seguridad",
+      "proyectos_productivos (corto y largo plazo)",
+      "recolectores",
+      "fecha_de_corte"
+    ],
+    "modulos": [
+      "ilegal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Mide familias atendidas por componente en el punto de corte; no trae la historia de inscripción ni de pagos. El dato de sustitución voluntaria como serie sigue pendiente de hallarse (ver «Qué falta»).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: API Socrata: 56 filas, corte 2026-09-09, columnas divipola_municipal, pagos_asistencia_alimentaria, asistencia_técnica_integral, autosostenimiento_y_seguridad, proyectos_productivos (corto y largo) y recolectores: igual que el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Agencia de Renovación del Territorio (2026). Avance_Atencion_PNIS. datos.gov.co, conjunto v4pt-rnn9."
+  },
+  {
+    "id": "evoa-minenergia-municipio-2018-2020",
+    "nombre": "Explotación de oro de aluvión con evidencia (EVOA) por municipio, 2018-2020, por figura legal",
+    "tipo": "panel",
+    "productor": "Ministerio de Minas y Energía con el sistema EVOA de UNODC-SIMCI, publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/g48d-yu62",
+    "url_datos": "https://www.datos.gov.co/resource/g48d-yu62.csv?$limit=2000",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2020,
+      "huecos": "Solo tres cortes. Las ediciones 2014, 2016 y 2021-2023 existen en informes PDF (ver unodc-evoa-colombia-2023). Existe también la versión por departamento: https://www.datos.gov.co/resource/ub8r-2956.csv"
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "a_o",
+      "codigo_departamento",
+      "departamento",
+      "codigo_municipio",
+      "municipio",
+      "hectareas_con_permisos",
+      "hectareas_en_transito_a (legalidad)",
+      "hectareas_explotacion_ilicita",
+      "total_evidencia_explotacion"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Hectáreas con evidencia de explotación de oro de aluvión (nacional)",
+        "valor": "92.046 (2018); 98.028 (2019); 100.752 (2020)",
+        "unidad": "ha",
+        "contexto": "De ellas con permiso: 25.802; 26.615; 24.677. En tránsito a la legalidad: 6.989; 6.686; 6.876. Ilícita: 59.255; 64.727; 69.198",
+        "donde": "suma de la tabla departamental (35 filas)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la única medida municipal pública de minería ilegal con teledetección. Mide superficie con evidencia, no oro producido. Chocó (26.183 ha ilícitas en 2018; 29.878 en 2020) y Antioquia (18.627 y 19.842) concentran la mayor parte.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: API Socrata: 298 filas municipales (100, 97 y 101 por año). Sumas recalculadas: total 92.046 / 98.028 / 100.752 ha; con permiso 25.802 / 26.615 / 24.677; en tránsito 6.989 / 6.686 / 6.876; ilícita 59.255 / 64.727 / 69.198 (64 % a 69 % del total): igual que el catálogo y que la figura 3 del informe EVOA 2023.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Minas y Energía (2021). Explotación de Oro de Aluvión (EVOA) por Municipio. datos.gov.co, conjunto g48d-yu62. Datos de UNODC-SIMCI, Minminas y Minambiente."
+  },
+  {
+    "id": "unodc-evoa-colombia-2023",
+    "nombre": "Colombia. Explotación de oro de aluvión: evidencias a partir de percepción remota 2023",
+    "tipo": "documento",
+    "productor": "UNODC, Ministerio de Minas y Energía y Ministerio de Ambiente (SIMCI)",
+    "url": "https://www.biesimci.org/index.php?id=62",
+    "url_datos": "https://biesimci.org/fileadmin/2025/documentos/evidencias_de_explotacion_de_oro_de_aluvion_2023.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2014,
+      "hasta": 2023,
+      "huecos": "Las cifras de EVOA en tierra por año salen en gráficos; el informe tiene versiones anteriores (2014 a 2022) que no se descargaron."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "hectáreas con EVOA por figura legal",
+      "territorio afectado acumulado",
+      "áreas abandonadas",
+      "producción de oro de la ANM frente a exportaciones del DANE",
+      "regalías por oro",
+      "EVOA en tierras de comunidades negras e indígenas",
+      "pérdida de cobertura"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "EVOA en tierra, total y fracción ilícita",
+        "valor": "98.028 ha (2019; ilícita 64.727); 100.752 (2020; ilícita 69.198); 98.567 (2021); 94.733 (2022); 105.060 (2023; ilícita 79.631 = 76 %)",
+        "unidad": "ha",
+        "contexto": "Nacional",
+        "donde": "Resumen (pp. 11-12) y Figura 3"
+      },
+      {
+        "nombre": "Concentración de la EVOA en 2023",
+        "valor": "3 departamentos = 85 % de la EVOA; 10 municipios = 50 %; con permisos 20.672 ha (20 %), en tránsito a la legalidad 4.757 ha (4 %)",
+        "unidad": "fracción y ha",
+        "contexto": "2023; variación frente al año anterior: 2021 -2 % (98.567 ha), 2022 -4 % (94.733 ha), 2023 +11 % (105.060 ha)",
+        "donde": "Resumen (pp. 11-12)"
+      },
+      {
+        "nombre": "Territorio afectado acumulado 2014-2023",
+        "valor": 182428,
+        "unidad": "ha",
+        "contexto": "77.368 ha abandonadas o en sucesión de pastos y 105.060 activas; 65 % de origen ilícito",
+        "donde": "Resumen (pp. 11-13)"
+      },
+      {
+        "nombre": "Exceso de exportaciones de oro frente a la producción reportada a la ANM",
+        "valor": 21,
+        "unidad": "t/año",
+        "contexto": "Promedio 2020-2022, años de precio alto; según el informe las exportaciones exceden la producción reportada en la mayoría de los años desde 2010, con excepción de 2014-2016",
+        "donde": "Sección de ilegalidad y trazabilidad, Figura 6"
+      },
+      {
+        "nombre": "Regalías por oro",
+        "valor": "COP 134 mil millones (2014); COP 399 mil millones (2023); +198 %",
+        "unidad": "COP corrientes",
+        "contexto": "Atribuido sobre todo al precio del oro",
+        "donde": "Figura 8"
+      },
+      {
+        "nombre": "Pérdida de cobertura vegetal por EVOA ilícita",
+        "valor": 32100,
+        "unidad": "ha",
+        "contexto": "Vegetación primaria y arbórea secundaria perdida desde 2018",
+        "donde": "Resumen"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "El informe liga explícitamente la minería ilícita con grupos armados y con la brecha producción-exportaciones, útil para la parte de rentas del módulo. La causalidad (precio del oro a expansión) no se estima en el informe; solo se describe.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: PDF de 39 MB descargado y leído: 105.060 ha en 2023 (79.631 ilícitas = 76 %), 98.567 (2021), 94.733 (2022), 182.428 ha acumuladas (77.368 abandonadas), 20.672 con permiso, 4.757 en tránsito, 85 % en tres departamentos, 32.100 ha de vegetación perdida, exceso de exportaciones de 21 t/año en 2020-2022, regalías COP 134 mil millones (2014) y 399 mil millones (2023, +198 %); sistema de monitoreo «diseñado e implementado desde 2016»: todo coincide.",
+      "fecha": "2026-12"
+    },
+    "cita": "UNODC, Ministerio de Minas y Energía y Ministerio de Ambiente (2025). Colombia. Explotación de oro de aluvión: evidencias a partir de percepción remota 2023. Bogotá: UNODC-SIMCI."
+  },
+  {
+    "id": "mindefensa-capturas-mineria-ilegal-2010-2026",
+    "nombre": "Capturas por minería ilegal (art. 332 del Código Penal) por municipio y fecha",
+    "tipo": "eventos",
+    "productor": "Ministerio de Defensa Nacional (Policía Nacional y Fuerzas Militares), publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/3wcs-8xp9",
+    "url_datos": "https://www.datos.gov.co/resource/3wcs-8xp9.csv",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "Comienza el 9 de agosto de 2010; 2026 llega hasta el 29 de octubre."
+    },
+    "unidad": "municipio-diario",
+    "variables": [
+      "fecha_hecho",
+      "cod_depto",
+      "departamento",
+      "cod_muni",
+      "municipio",
+      "cantidad (personas capturadas)",
+      "unidad_de_medida"
+    ],
+    "modulos": [
+      "ilegal",
+      "estado"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Personas capturadas por minería ilegal por año",
+        "valor": "398 (2010, parcial); 1.861 (2012); 2.560 (2016); 1.772 (2018); 1.193-1.935 (2019-2023); 1.148 (2024)",
+        "unidad": "personas",
+        "contexto": "Cálculo propio",
+        "donde": "agregación sobre la tabla"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Mide actividad policial, no minería. Cruza con EVOA para estimar probabilidad de sanción por hectárea ilícita.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: API Socrata: conteo 6.220 y CSV completo descargado. Fechas 2010-08-09 a 2026-10-29. Totales por año iguales al catálogo (398 en 2010; 1.861 en 2012; 2.560 en 2016; 1.935 en 2020; 1.193 en 2023; 1.148 en 2024). La columna unidad_de_medida trae números (como en incautaciones), no texto.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional (2026). CAPTURAS POR MINERÍA ILEGAL. datos.gov.co, conjunto 3wcs-8xp9."
+  },
+  {
+    "id": "mindefensa-minas-intervenidas-2010-2026",
+    "nombre": "Minas intervenidas por explotación ilícita, por municipio y fecha",
+    "tipo": "eventos",
+    "productor": "Ministerio de Defensa Nacional (Policía Nacional y Fuerzas Militares), publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/gr35-i7pm",
+    "url_datos": "https://www.datos.gov.co/resource/gr35-i7pm.csv",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": null
+    },
+    "unidad": "municipio-diario",
+    "variables": [
+      "fecha_hecho",
+      "cod_depto",
+      "departamento",
+      "cod_muni",
+      "municipio",
+      "clase_de_bien",
+      "cantidad",
+      "unidad_de_medida"
+    ],
+    "modulos": [
+      "ilegal",
+      "estado"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "16.774 filas. Un conjunto hermano trae incautaciones y destrucciones de maquinaria de explotación ilícita: https://www.datos.gov.co/resource/dxs6-mdeg.csv (8.012 filas, 2010-2026, el campo clase_de_bien distingue el tipo).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: API Socrata: conteo 16.774 (igual que el catálogo) y metadatos; el hermano dxs6-mdeg tiene 8.012 filas. No se descargó el CSV ni se agregaron totales.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional (2026). MINAS INTERVENIDAS. datos.gov.co, conjunto gr35-i7pm."
+  },
+  {
+    "id": "anm-volumen-explotacion-regalias-2012",
+    "nombre": "Volumen de explotación de minerales asociado a pagos de regalías (oro, plata, carbón, otros), por municipio",
+    "tipo": "panel",
+    "productor": "Agencia Nacional de Minería (ANM), publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/r85m-vv6c",
+    "url_datos": "https://www.datos.gov.co/resource/r85m-vv6c.csv",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2012,
+      "hasta": 2026,
+      "huecos": "Datos preliminares según el titular minero, exportador o comercializador que reporta. Solo producción que paga regalías: la ilegal no figura."
+    },
+    "unidad": "municipio-trimestral",
+    "variables": [
+      "codigo_dane",
+      "nombre_municipio",
+      "recurso_natural (ORO, PLATA, PLATINO, CARBON...)",
+      "trimestre",
+      "a_o_liquidado",
+      "unidad_medida (gramos para oro)",
+      "contraprestacion",
+      "regalias_pagadas",
+      "volumenes_de_explotacion"
+    ],
+    "modulos": [
+      "ilegal",
+      "fiscal",
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Producción de oro reportada a la ANM (suma de volumenes_de_explotacion)",
+        "valor": "66,2 (2012); 56,0 (2013); 57,9 (2014); 59,7 (2015); 63,3 (2016); 43,3 (2017); 36,0 (2018); 38,3 (2019); 49,5 (2020); 58,1 (2021); 54,7 (2022); 61,3 (2023); 62,0 (2024)",
+        "unidad": "t",
+        "contexto": "Cálculo propio: gramos de oro de las filas con recurso_natural = ORO, sumados por a_o_liquidado y divididos por 10^6; 2025 (51,3) y 2026 (53,6) pueden estar incompletos (datos preliminares)",
+        "donde": "agregación sobre la tabla filtrada a ORO"
+      },
+      {
+        "nombre": "Regalías pagadas por oro (suma de regalias_pagadas)",
+        "valor": "188,0 (2012); 133,8 (2014); 222,8 (2016); 147,0 (2019); 295,9 (2020); 368,1 (2022); 479,3 (2023); 552,1 (2024)",
+        "unidad": "mil millones COP corrientes",
+        "contexto": "Cálculo propio; no coincide con el informe EVOA en 2023 (399)",
+        "donde": "agregación sobre la tabla filtrada a ORO"
+      }
+    ],
+    "calidad": "media",
+    "notas": "79.151 filas, 14.066 de oro (todas en gramos). Es la contraparte legal del EVOA: la brecha entre producción reportada y exportaciones (21 t por año en 2020-2022 según UNODC) estima el oro sin registro. Trampa: volumenes_de_explotacion y regalias_pagadas son texto con comas de miles («6,732.20») y algunas celdas «- 0»; con las comas retiradas la suma por año funciona. Verificado en la corrida: las regalías de oro suman COP 133,8 mil millones en 2014, como el informe EVOA (134), pero 479,3 mil millones en 2023 frente a 399 del informe: definiciones distintas o cifras preliminares; no mezclar sin confirmar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: API Socrata: conteo 79.151; CSV filtrado a ORO (14.066 filas, todas en gramos) descargado. Con las comas de miles retiradas, la suma por año sí funciona (ver parámetros). Licencia CC BY-SA 4.0.",
+      "fecha": "2026-12"
+    },
+    "cita": "Agencia Nacional de Minería (2026). ANM Volumen de Explotación de Minerales Asociados a Pagos de Regalías. datos.gov.co, conjunto r85m-vv6c."
+  },
+  {
+    "id": "anm-rucom-legalizacion-formalizacion",
+    "nombre": "Solicitudes de legalización o formalización de minería de hecho (RUCOM, Decreto 933)",
+    "tipo": "panel",
+    "productor": "Agencia Nacional de Minería (ANM), publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/7amp-4swy",
+    "url_datos": "https://www.datos.gov.co/resource/7amp-4swy.csv?$limit=5000",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 (declarada en el conjunto de datos.gov.co)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "El conjunto no trae fecha por fila: no se puede delimitar el periodo."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "codigo_expediente",
+      "mineral",
+      "municipio",
+      "departamento",
+      "codigo_dane",
+      "nota_decreto_933"
+    ],
+    "modulos": [
+      "ilegal",
+      "estado"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "baja",
+    "notas": "3.449 expedientes. Contiene nombres de personas: usar solo agregados. Mide intención de formalizarse, no el flujo real hacia la legalidad. Sin fechas por fila no sirve como serie; sí como conteo municipal.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: API Socrata: conteo 3.449 y una fila de muestra. Confirmado que trae nombre_persona (nombres de personas): usar solo agregados.",
+      "fecha": "2026-12"
+    },
+    "cita": "Agencia Nacional de Minería (2026). ANM RUCOM Explotador Minero Autorizado: Solicitudes de Legalización/Formalización. datos.gov.co, conjunto 7amp-4swy."
+  },
+  {
+    "id": "unodc-minjusticia-ffi-coca-2020-2022",
+    "nombre": "Boletín técnico: estimación de los flujos financieros ilícitos (FFI) asociados al mercado ilícito de la cocaína en Colombia, 2020-2022",
+    "tipo": "documento",
+    "productor": "UNODC-SIMCI, Ministerio de Justicia y del Derecho, DANE, UIAF, DNP, Fiscalía, Policía y Ministerio de Defensa (equipo interinstitucional)",
+    "url": "https://www.biesimci.org/index.php?id=192",
+    "url_datos": "https://biesimci.org/fileadmin/2024/documentos/Boletin-tecnico.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2022,
+      "huecos": "Solo tres años; metodología de cuentas (cuadro contable coherente). Dos escenarios de FFI entrantes."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "valor agregado del mercado de la cocaína",
+      "consumo intermedio",
+      "FFI entrantes (límite inferior y superior)",
+      "FFI salientes (insumos importados)",
+      "valor de las incautaciones"
+    ],
+    "modulos": [
+      "ilegal",
+      "economia",
+      "externo"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Valor agregado del mercado de la cocaína",
+        "valor": "COP 21 billones (USD 4.955 millones)",
+        "unidad": "COP y USD corrientes",
+        "contexto": "2022; 83 % de las actividades principales (agrícola, agroindustrial, industrial y narcomenudeo)",
+        "donde": "Infografía de datos clave, p. 3"
+      },
+      {
+        "nombre": "Consumo intermedio del mercado de la cocaína",
+        "valor": "COP 12 billones (USD 2.836 millones), 59 % de la demanda total",
+        "unidad": "COP y USD corrientes",
+        "contexto": "2022",
+        "donde": "p. 3"
+      },
+      {
+        "nombre": "Valor de lo incautado",
+        "valor": "COP 2,0 billones (USD 486 millones); 86 % clorhidrato",
+        "unidad": "COP y USD corrientes",
+        "contexto": "2022",
+        "donde": "p. 3"
+      },
+      {
+        "nombre": "FFI salientes (insumos químicos importados)",
+        "valor": "222 (2020); 289 (2021); 375 (2022)",
+        "unidad": "millones USD",
+        "contexto": "Equivale a unos 8 % de la oferta del mercado en 2022; 39 % de la demanda de sustancias químicas es externa",
+        "donde": "Figura 1"
+      },
+      {
+        "nombre": "FFI entrantes (exportación de clorhidrato), banda inferior-superior",
+        "valor": "1.352-12.067 (2020); 1.390-10.572 (2021); 1.949-16.060 (2022)",
+        "unidad": "millones USD",
+        "contexto": "Dos escenarios: clorhidrato exportable y exportaciones disponibles",
+        "donde": "Figura 2"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Ancla macroeconómica del módulo: de cuánta plata se habla y cuánto entra al país. La banda es ancha (8 veces entre el límite inferior y el superior); calibrar a un rango, no a un punto. El monto de la prensa de octubre de 2026 («cerca de USD 16.500 millones» de rentas de los grupos criminales) coincide con el límite superior de 2022, pero no trae método en la nota de Fedesarrollo que lo cita.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: PDF de 3,6 MB (21 páginas) descargado y leído: COP 21 billones (USD 4.955 millones), consumo intermedio COP 12 billones (USD 2.836 millones; 59 %), incautado COP 2,0 billones (USD 486 millones; 86 % clorhidrato), FFI salientes 222 / 289 / 375 millones USD, FFI entrantes 1.352-12.067 / 1.390-10.572 / 1.949-16.060: todo coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "UNODC-SIMCI y Gobierno de Colombia (2024). Boletín técnico. Estimación de los flujos financieros ilícitos (FFI) asociados al mercado ilícito de la cocaína en Colombia 2020-2022. Bogotá: UNODC."
+  },
+  {
+    "id": "uiaf-enr-libro-evaluacion-nacional-riesgo",
+    "nombre": "Evaluación Nacional del Riesgo de lavado de activos, financiación del terrorismo y proliferación de armas (ENR), versión pública 2022-2023",
+    "tipo": "documento",
+    "productor": "Unidad de Información y Análisis Financiero (UIAF)",
+    "url": "https://www.uiaf.gov.co/index.php/sistema-nacional-ala-cft/evaluaciones-nacionales-de-riesgo",
+    "url_datos": "https://www.uiaf.gov.co/sites/default/files/2025-02/Libro%20Evaluaci%C3%B3n%20Nacional%20del%20Riesgo%20%28ENR%29%20Digital.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2022,
+      "hasta": 2023,
+      "huecos": "La página lista además ediciones de 2013, 2016 y 2019, que no se leyeron. Es evaluación cualitativa: no trae montos de lavado."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "calificación de amenaza de lavado por delito fuente (21 delitos)",
+      "vulnerabilidades por sector",
+      "riesgo residual"
+    ],
+    "modulos": [
+      "ilegal",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Amenaza de lavado: delitos fuente mejor calificados (ENR 2022-2023)",
+        "valor": "minería ilegal y explotación ilícita de yacimientos = mayor amenaza y en aumento; tráfico de drogas, contrabando, favorecimiento de contrabando y delitos contra la administración pública = amenaza medio alta",
+        "unidad": "ordinal (metodología ENR del Banco Mundial)",
+        "contexto": "5 de 21 delitos en nivel medio alto (24 %) y 16 en medio (76 %); el contrabando investigado crece desde la Ley 1762 de 2015, que lo hizo delito fuente",
+        "donde": "Cap. IV, 4.2.1.1 y Gráfico 4"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Sirve de contraste cualitativo sobre qué economías ilegales pesan más en el lavado, no de calibración numérica. El portal estadístico de la UIAF (https://www.uiaf.gov.co/index.php/sistema-estadistico-ala/cft) publica solo documentos técnicos y plantillas de reporte del sistema estadístico ALA/CFT; no se hallaron series de reportes de operaciones sospechosas ni de lavado en datos abiertos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: PDF de 11 MB descargado: portada «Versión pública 2022 - 2023»; la sección 4.2.1.1 dice que de los 21 delitos fuente cinco quedaron en riesgo medio alto (24 %) y 16 en medio: coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Unidad de Información y Análisis Financiero (2025). Evaluación Nacional del Riesgo de Lavado de Activos, Financiación del Terrorismo y Proliferación de Armas de Destrucción Masiva, versión pública 2022-2023 (ENR Digital). Bogotá: UIAF."
+  },
+  {
+    "id": "rand-2019-gasto-usuarios-drogas-2006-2016",
+    "nombre": "What America's Users Spend on Illegal Drugs, 2006-2016 (gasto de consumidores de cocaína y otras drogas en EE. UU.)",
+    "tipo": "documento",
+    "productor": "RAND Corporation (Midgette, Davenport, Caulkins y Kilmer) para ONDCP",
+    "url": "https://www.rand.org/pubs/research_reports/RR3140.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2006,
+      "hasta": 2016,
+      "huecos": "Solo EE. UU.; no cubre Europa, el otro gran mercado."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "gasto anual de usuarios en cocaína",
+      "consumo",
+      "precio por gramo puro"
+    ],
+    "modulos": [
+      "ilegal",
+      "externo"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Demanda externa de cocaína: acota el tamaño del mercado destino que alimenta la oferta colombiana. La página informa un gasto conjunto de unos 150.000 millones USD en 2016 para cocaína, heroína, marihuana y metanfetamina y que el consumo de cocaína cayó de 2006 a 2010; no desglosa cocaína por año en la página, está en el informe.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F05, 5-dic-2026: WebFetch leyó la página: título, autores (Midgette, Davenport, Caulkins, Kilmer), 20-ago-2019, unos USD 150.000 millones en 2016 para las cuatro drogas y caída fuerte del consumo de cocaína 2006-2010; ofrece PDF y apéndices. curl recibe 403 (HEAD) y solo la página con User-Agent de navegador; el PDF no se bajó.",
+      "fecha": "2026-12"
+    },
+    "cita": "Midgette, G., Davenport, S., Caulkins, J. P. y Kilmer, B. (2019). What America's Users Spend on Illegal Drugs, 2006-2016. RAND Research Report RR-3140, publicado el 20 de agosto de 2019."
+  },
+  {
+    "id": "biesimci-simci-portal",
+    "nombre": "BIESIMCI: portal del Sistema Integrado de Monitoreo de Cultivos Ilícitos (informes, estadísticas, precios, geoservicios)",
+    "tipo": "portal",
+    "productor": "UNODC-SIMCI con el Gobierno de Colombia",
+    "url": "https://www.biesimci.org/",
+    "url_datos": "https://geoserver.rocol.org/geoserver/Censo/wms?request=getcapabilities",
+    "acceso": "abierto",
+    "licencia": "Términos del portal: https://www.biesimci.org/index.php?id=31",
+    "formato": "wms",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2024,
+      "huecos": "Las páginas de precios, rendimientos y flujos describen el último censo; las series largas están en informes PDF."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "censo anual de coca (informes y mapas)",
+      "Estadísticas municipales (id=128)",
+      "Precios (id=122)",
+      "Producción y rendimiento (id=125)",
+      "Flujos financieros ilícitos (id=192)",
+      "EVOA (SAI, id=136)",
+      "servicio WMS de capas del censo"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio"
+    ],
+    "usos": [
+      "estructura",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es el portal oficial de publicaciones del SIMCI y de la serie del censo, con historial de informes (id=188). La página «Estadísticas municipales» se carga con scripts y quedó vacía en la prueba: las tablas municipales completas se bajan de datos.gov.co. El WMS devolvió el XML de capacidades pero las capas no se inspeccionaron.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F05, 5-dic-2026: La página principal responde 200. El GetCapabilities del WMS responde 404 a HEAD pero 200 text/xml (62 KB) a GET: lista capas del censo (CEN_AREA_AFECTADA, CEN_CRONICICDAD, CEN_CC_DEPTO, CEN_PERMANENCIA, CEN_PRODUC y otras). Las páginas id=62 y id=192 enlazan los PDF de los informes 2023, 2024, EVOA 2023 y el boletín FFI. Sin descarga masiva de capas.",
+      "fecha": "2026-12"
+    },
+    "cita": "UNODC-SIMCI. BIESIMCI, portal del proyecto SIMCI. Bogotá."
+  },
+  {
+    "id": "odc-minjusticia-portal-sidco",
+    "nombre": "Observatorio de Drogas de Colombia (ODC), sistema de información SIDCO",
+    "tipo": "portal",
+    "productor": "Ministerio de Justicia y del Derecho",
+    "url": "https://odc.minjusticia.gov.co/odc",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1999,
+      "hasta": 2024,
+      "huecos": "Cobertura anunciada, no verificada: no se pudo abrir el sitio."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "cultivos de coca",
+      "incautaciones",
+      "precios",
+      "consumo",
+      "indicadores de oferta y demanda"
+    ],
+    "modulos": [
+      "ilegal"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es el dueño oficial de la serie municipal de coca (publica en datos.gov.co) y de tablas de precios y consumo. Desde esta red la conexión al puerto 443 se agotó (curl) y WebFetch recibió ECONNREFUSED; la URL antigua minjusticia.gov.co/programas/observatorio-de-drogas-de-colombia redirige aquí. Reintentar desde otra red antes de dar la ODC por perdida.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F05, 5-dic-2026: minjusticia.gov.co/programas-co/ODC responde 302 hacia odc.minjusticia.gov.co/odc; el DNS resuelve (186.86.242.159) pero la conexión HTTPS se rechaza (código 000 con curl; ECONNREFUSED con WebFetch) en varios intentos desde esta red, y www.odc.gov.co tampoco abre. La página SIDCO de minjusticia.gov.co responde 200. No se verifica el contenido; no es columna vertebral (el censo está en datos.gov.co).",
+      "fecha": "2026-12"
+    },
+    "cita": "Observatorio de Drogas de Colombia, Ministerio de Justicia y del Derecho. Sistema de Información de Drogas de Colombia (SIDCO)."
+  },
+  {
+    "id": "unodc-wdr-2024-anexo-incautaciones-2018-2022",
+    "nombre": "World Drug Report 2024, anexo estadístico: incautaciones de drogas 2018-2022 por país",
+    "tipo": "serie",
+    "productor": "UNODC",
+    "url": "https://www.unodc.org/unodc/en/data-and-analysis/wdr2024-drug-market-trends.html",
+    "url_datos": "https://www.unodc.org/documents/data-and-analysis/WDR_2024/Annex/7.1._Drug_seizures_2018-2022.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2022,
+      "huecos": "Respuestas de los países al cuestionario anual; cobertura desigual."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "incautaciones por país y por tipo de droga (cocaína, clorhidrato, crack, etc.)"
+    ],
+    "modulos": [
+      "ilegal",
+      "externo"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Contrasta las incautaciones de Colombia con las de otros países de tránsito y de destino, para el lado de la demanda externa. El mismo anexo trae precios y prevalencias; solo se abrió el archivo de incautaciones. Hay un portal de datos de UNODC (https://dataunodc.un.org/, redirige a data.unodc.org) cuyo contenido no se exploró.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: xlsx de 0,5 MB descargado y abierto (hoja «Export», 11.015 filas): Colombia, clorhidrato 2018-2022 = 413.383; 428.418; 505.683; 669.340; 659.134 kg y base 42.387; 59.325; 74.194; 88.655; 106.728 kg: idénticos a los totales de MinDefensa recalculados.",
+      "fecha": "2026-12"
+    },
+    "cita": "UNODC (2024). World Drug Report 2024, Statistical Annex 7.1: Drug seizures 2018-2022. Viena: UNODC."
+  },
+  {
+    "id": "worldbank-cmo-precio-oro-anual-1960-2025",
+    "nombre": "World Bank Commodity Markets (Pink Sheet): precio anual del oro, 1960-2025",
+    "tipo": "serie",
+    "productor": "Banco Mundial (Prospects Group)",
+    "url": "https://www.worldbank.org/en/research/commodity-markets",
+    "url_datos": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Annual.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1960,
+      "hasta": 2025,
+      "huecos": "La URL del xlsx cambia en cada edición mensual: reencontrarla desde la página principal. Hay versión mensual en el mismo sitio."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "oro (USD por onza troy), nominal y real",
+      "café arábica y otros productos (útiles para el módulo externo)"
+    ],
+    "modulos": [
+      "ilegal",
+      "externo"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Entrada exógena del módulo de oro: la expansión de EVOA y las regalías siguen el precio. Verificado el oro: 35 (1960), 608 (1980), 383 (1990), 279 (2000), 1.225 (2010), 1.770 (2020), 2.388 (2024), 3.442 (2025) USD por onza, nominales. El precio de la cocaína y de la coca no vive aquí.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: xlsx de 0,4 MB (actualizado el 2-sep-2026) abierto, hoja «Annual Prices (Nominal)», columna Gold (USD/onza troy), 66 años 1960-2025: 35 (1960), 608 (1980), 383 (1990), 279 (2000), 1.225 (2010), 1.770 (2020), 2.388 (2024) y 3.442 (2025): igual que el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "World Bank (2026). Commodity Markets Outlook, Pink Sheet, serie histórica anual (CMO-Historical-Data-Annual.xlsx), edición de diciembre de 2026."
+  },
+  {
+    "id": "campos-nieto-matiz-schenoni-aspersion-violencia-panel",
+    "nombre": "Replication Data for «Spraying Conflict: Aerial Drug Eradication and Armed Violence in Colombia» (panel municipal 2000-2015)",
+    "tipo": "replicacion",
+    "productor": "Juan Felipe Campos, Camilo Nieto-Matiz y Luis Schenoni (Harvard Dataverse)",
+    "url": "https://doi.org/10.7910/DVN/S2K8HA",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/10994409",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (declarada en Harvard Dataverse)",
+    "formato": "tab",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2015,
+      "huecos": "Sin 2016 en adelante (la aspersión terminó). La procedencia de los eventos de violencia por tipo de actor no figura en el resumen del conjunto; está en el artículo."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "codmpio",
+      "year",
+      "errad_aerea",
+      "errad_manual",
+      "errad_total",
+      "coca_hist_2000_2015",
+      "eventos de violencia por actor (insurgentes; paramilitares y crimen organizado)",
+      "homicidios múltiples",
+      "violencia contra el Estado",
+      "pop_tot",
+      "MPI_2005",
+      "total_expenditure",
+      "cov_light_mean",
+      "cov_precip",
+      "cov_dist",
+      "regiones naturales"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de la aspersión aérea sobre la violencia",
+        "valor": "positivo y significativo en violencia total, turf wars y victimización de civiles; insurgentes responden menos que paramilitares y crimen organizado",
+        "unidad": "cualitativo",
+        "contexto": "Resumen del artículo; los coeficientes no se extrajeron todavía",
+        "donde": "Resumen del conjunto de datos; ver bjps25_analysis.do para las especificaciones"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Panel de 1.122 municipios × 16 años (17.952 filas, 82 variables). Reúne en un archivo hectáreas asperjadas y erradicadas a mano por municipio y año con violencia por actor: la mejor base lista para calibrar el vínculo política antidroga a conflicto. Las hectáreas asperjadas por año coinciden con la fuente MinDefensa (2006: 172.025). Los archivos de código se llaman bjps25: probablemente British Journal of Political Science 2025; la revista no se verificó.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: Dataverse API: 2 archivos (7,8 MB), licencia CC0, publicado 14-jul-2025. Tab descargado: 17.952 filas, 1.122 municipios, 2000-2015, 82 columnas; suma de errad_aerea 2006 = 172.025 ha y de errad_manual 2008 = 96.003 ha, igual que MinDefensa.",
+      "fecha": "2026-12"
+    },
+    "cita": "Campos, J. F., Nieto-Matiz, C. y Schenoni, L. (2025). Replication Data for: Spraying Conflict: Aerial Drug Eradication and Armed Violence in Colombia. Harvard Dataverse, doi:10.7910/DVN/S2K8HA."
+  },
+  {
+    "id": "dion-russler-2008-replicacion-coca-departamental",
+    "nombre": "Replication data for «Eradication Efforts, the State, Displacement and Poverty: Explaining Coca Cultivation in Colombia during Plan Colombia»",
+    "tipo": "replicacion",
+    "productor": "Michelle L. Dion y Catherine Russler (Harvard Dataverse)",
+    "url": "https://doi.org/10.7910/DVN/KV19NN",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3131506",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (declarada en Harvard Dataverse)",
+    "formato": "tab",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2005,
+      "huecos": "Departamental (32 departamentos × 6 años = 192 filas); no municipal."
+    },
+    "unidad": "departamento-anual",
+    "variables": [
+      "cocax100 (coca)",
+      "spray (aspersión)",
+      "displaced",
+      "poverty",
+      "pubinfra",
+      "roads",
+      "schools",
+      "corrupt",
+      "agroecon",
+      "capgdp",
+      "indig93"
+    ],
+    "modulos": [
+      "ilegal",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Mecanismo de la aspersión sobre la coca",
+        "valor": "reduce la coca sobre todo por desplazamiento; menos coca donde hay más presencia estatal; relación no lineal con pobreza (más coca con pobreza intermedia)",
+        "unidad": "cualitativo",
+        "contexto": "Resumen del artículo; coeficientes en los archivos de resultados del paquete (modelresults031307complete.log), no extraídos",
+        "donde": "Resumen y log de resultados"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Paquete antiguo (2008) pero incluye los .do y logs: reproducible. Panel departamental: sirve para el nivel nacional-regional, no para el municipal.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: Dataverse API: 29 archivos (1,2 MB), CC0. Tab descargado: 192 filas, 32 departamentos, 2000-2005; columnas cocax100, spray, displaced, poverty, etc. El PDF del artículo viene en el paquete y su resumen dice que la aspersión reduce la coca «primarily through creation of significant displacement». Crossref: JLAS 40(3): 399-421, DOI correcto.",
+      "fecha": "2026-12"
+    },
+    "cita": "Dion, M. L. y Russler, C. (2008). Eradication Efforts, the State, Displacement and Poverty: Explaining Coca Cultivation in Colombia during Plan Colombia. Journal of Latin American Studies 40(3): 399-421, doi:10.1017/S0022216X08004380. Datos: Harvard Dataverse, doi:10.7910/DVN/KV19NN."
+  },
+  {
+    "id": "angrist-kugler-2008-replicacion",
+    "nombre": "Replication data for «Rural Windfall or a New Resource Curse? Coca, Income and Civil Conflict in Colombia»",
+    "tipo": "replicacion",
+    "productor": "Joshua D. Angrist y Adriana D. Kugler (Harvard Dataverse)",
+    "url": "https://doi.org/10.7910/DVN/IBHUAX",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/1311342",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (declarada en Harvard Dataverse)",
+    "formato": "dta (zip) y tab",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2000,
+      "huecos": "Departamental. El paquete no trae el área de coca por departamento (ninguna variable de coca en data00.tab ni en table7_14growing.do); la clasificación de regiones cocaleras está en los .do y la fuente de coca remite a los informes de EE. UU. y la DNE."
+    },
+    "unidad": "departamento-anual",
+    "variables": [
+      "dep_ocu",
+      "year",
+      "sex",
+      "age",
+      "death",
+      "violent",
+      "disease",
+      "accident",
+      "homicide",
+      "populati",
+      "GSP por departamento",
+      "indicadores farc94 y tot95 (Tabla 10)"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Cubre 1990-2000, que es el tramo difícil. data00.tab: 12.544 filas de datos (33 departamentos, edad y sexo) de mortalidad por causa. Los indicadores farc94 y tot95 son binarios por departamento; su definición exacta no se verificó. Comprimido en data.zip (0,9 MB) junto a pop_sex, GSP y data_urban_alt.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: Dataverse API: 16 archivos (2,6 MB), CC0. readme: recrea las tablas 1, 2, 7, 8 y 9 y las figuras 3 a 5. data00.tab descargado: 12.544 filas de datos (33 departamentos, 1990-2000). Crossref confirma REStat 90(2): 191-215 del artículo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Angrist, J. D. y Kugler, A. D. (2008). Rural Windfall or a New Resource Curse? Coca, Income, and Civil Conflict in Colombia. Review of Economics and Statistics 90(2): 191-215. Datos: Harvard Dataverse, doi:10.7910/DVN/IBHUAX."
+  },
+  {
+    "id": "romero-saavedra-2021-mineria-ilegal-reforma-replicacion",
+    "nombre": "Replication Data for «Local Incentives and National Tax Evasion: The Response of Illegal Mining to a Tax Reform in Colombia»",
+    "tipo": "replicacion",
+    "productor": "Mauricio Romero y Santiago Saavedra (Harvard Dataverse)",
+    "url": "https://doi.org/10.7910/DVN/NML0MG",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/4892591",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (declarada en Harvard Dataverse)",
+    "formato": "zip",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "El rango de años no se verificó: solo se leyeron metadatos. El conjunto pesa unos 24 GB (24.197 MB en 15 archivos; NO1-NO10.rar de 1,7 a 2,6 GB cada uno, 23,6 GB en total), que no se descargaron. url_datos apunta al código (0,5 MB)."
+    },
+    "unidad": "otra: celda de imagen satelital con agregación municipal (no verificada)",
+    "variables": [
+      "minas ilegales detectadas con aprendizaje automático sobre imágenes de satélite",
+      "participación de las regalías devuelta al municipio minero",
+      "figuras de ordenamiento"
+    ],
+    "modulos": [
+      "ilegal",
+      "fiscal",
+      "territorio"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de reducir la parte de las regalías que vuelve al municipio minero",
+        "valor": "aumenta la minería ilegal (signo positivo; la magnitud no se extrajo)",
+        "unidad": "cualitativo",
+        "contexto": "Diferencias en diferencias con detección satelital",
+        "donde": "Resumen del artículo en IDEAS (EER 138: 103843): signo confirmado, sin magnitudes en el resumen; coeficientes pendientes de leer en el artículo"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Único estudio hallado que conecta una regla fiscal (distribución de regalías) con minería ilegal por municipio; vincula los módulos fiscal e ilegal. Para el módulo conviene leer el artículo y bajar solo YES.zip (62 MB, sobre el límite práctico) o el archivo de formas (Shapes.zip, 11 MB). El código (0,5 MB, verificado) incluye 04_DiDCountries.do y 08_doubleLassoPeru.do, lo que sugiere una comparación con otros países (Perú); no se confirmó en el texto.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: Dataverse API: 15 archivos que suman 24.197 MB (CC0). Se descargó solo el código (ReplicateCode_EEREV-D-20-01269R1.zip, 0,5 MB: do-files de Stata y scripts de R) y se leyó su ReadMe; los datos (NO1-NO10.rar, YES.zip, Shapes.zip) no se bajaron por tamaño. Crossref confirma EER 138: 103843. El resumen en IDEAS confirma el signo («reducing the share of revenue transferred back to mining municipalities leads to an increase in illegal mining») y no trae magnitudes.",
+      "fecha": "2026-12"
+    },
+    "cita": "Romero, M. y Saavedra, S. (2021). Local incentives and national tax evasion: The response of illegal mining to a tax reform. European Economic Review 138: 103843, doi:10.1016/j.euroecorev.2021.103843. Datos: Harvard Dataverse, doi:10.7910/DVN/NML0MG."
+  },
+  {
+    "id": "alvarez-homicidio-actores-ilegales-2012-2019",
+    "nombre": "Homicide and illegal actors in Colombia 2012-2019 (panel mensual municipal con coca, actores armados y PNIS)",
+    "tipo": "panel",
+    "productor": "Giovanny Alvarez (Harvard Dataverse)",
+    "url": "https://doi.org/10.7910/DVN/0AIRTM",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/10215654",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (declarada en Harvard Dataverse)",
+    "formato": "tab",
+    "cobertura": {
+      "desde": 2012,
+      "hasta": 2019,
+      "huecos": "Reúne cinco fuentes sin que el resumen diga cuáles; las variables de grupo armado son indicadores de presencia, no de intensidad."
+    },
+    "unidad": "municipio-mensual",
+    "variables": [
+      "id",
+      "year",
+      "month",
+      "cocah2 (hectáreas de coca)",
+      "homicideraw",
+      "pop",
+      "farc",
+      "eln",
+      "agc",
+      "dissidents",
+      "pnis",
+      "indigenous",
+      "black",
+      "school_enrollment",
+      "dropout_1to5",
+      "dropout_6to11",
+      "urban_pop",
+      "rural_pop",
+      "gvamillion",
+      "gvapc"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "96.712 filas y 24 variables. Cubre la transición del acuerdo de paz (2016): permite ver el vacío de poder tras la FARC y el papel de PNIS. Antes de usarlo conviene rastrear la procedencia de cada variable.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: Dataverse API: 1 archivo (11,8 MB), CC0, publicado 30-ago-2024. Tab descargado: 96.712 filas y 24 columnas, años 2012-2019, igual que el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Alvarez, G. (2024). Homicide and illegal actors in Colombia 2012-2019. Harvard Dataverse, doi:10.7910/DVN/0AIRTM."
+  },
+  {
+    "id": "gelvez-costos-electorales-guerra-drogas",
+    "nombre": "Replication Data for «The Electoral Costs of the War on Drugs» (aspersión aérea y elecciones)",
+    "tipo": "replicacion",
+    "productor": "Juan David Gelvez (Harvard Dataverse)",
+    "url": "https://doi.org/10.7910/DVN/CXVHL6",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/14153527",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (declarada en Harvard Dataverse)",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1994,
+      "hasta": 2022,
+      "huecos": "Dos hojas: db_presidents.xlsx (elecciones presidenciales de 2002, 2006 y 2010; 3.351 filas) y db_mayors.xlsx (alcaldes de 2003, 2007, 2011 y 2015; 3.527 filas). Las columnas de erradicación son series anuales por municipio: aerea_1994 … aerea_2015 y manual_1998 … manual_2022; manual_2022 suma solo 18.176 ha frente a 68.893 de MinDefensa (incompleto). Los municipios por elección son 1.112, 1.117 y 1.122."
+    },
+    "unidad": "municipio-elección (con series anuales de erradicación en columnas)",
+    "variables": [
+      "codmpio",
+      "ano (año de la elección)",
+      "aerea_1994 … aerea_2015 (ha asperjadas por municipio y año)",
+      "manual_1998 … manual_2022 (ha erradicadas a mano por municipio y año)",
+      "total_votos, porcentaje_votos, ganador_apellido, uribista_winner (presidenciales)",
+      "votos_derecha, porc_votos_derecha, ideologia_mayor_tm1 (alcaldes)",
+      "indicadores de tratamiento: t_aerea, t_manual, year_treated_aerea",
+      "controles: pobl_tot, indrural, pib_total, altura, discapital, tpobc_FARC/ELN/AUC, H_Coca_mayor3, homicidios"
+    ],
+    "modulos": [
+      "ilegal",
+      "politica",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Aspersión aérea municipal 1994-2002 (hectáreas asperjadas por año, suma de los municipios)",
+        "valor": "3.871 (1994); 23.915 (1995); 18.519 (1996); 41.861 (1997); 66.029 (1998); 43.111 (1999); 58.074 (2000); 94.153 (2001); 130.364 (2002)",
+        "unidad": "ha",
+        "contexto": "Cálculo propio sobre las columnas aerea_YYYY de db_presidents.xlsx (filas de 2010, 1.122 municipios). Coincide con el total nacional de UNODC 2003, tabla 23 (diferencia máxima de 1 ha). Cubre el hueco de aspersión municipal anterior a 2003, que el conjunto de MinDefensa (desde 2003) no tiene. 2003-2015 coincide con MinDefensa dentro de 0,2 % (p. ej. 2006: 171.997 frente a 172.252; 2008: 133.394 frente a 133.496)",
+        "donde": "columnas aerea_1994 … aerea_2002 de db_presidents.xlsx"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Une la política antidroga con la competencia electoral municipal, un vínculo que el módulo político necesita (los actores disputan el territorio también en las urnas). Hallazgo de la verificación: el archivo trae la aspersión por municipio desde 1994 y la erradicación manual desde 1998, así que sirve también como serie de entrada de política para los noventa. Resumen del artículo: la exposición a la aspersión reduce el voto por candidatos que apoyan la política; el castigo crece en el tiempo en presidenciales y no aparece en alcaldías. Falta leer el artículo para extraer los coeficientes. Publicado en Dataverse el 1 de noviembre de 2026; db_presidents.xlsx pesa 1,5 MB y db_mayors.xlsx 0,6 MB.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: Dataverse API: 5 archivos (2,2 MB), CC0, publicado 1-nov-2026; README leído; db_presidents.xlsx y db_mayors.xlsx descargados y abiertos. Presidenciales: 3.351 filas (1.112, 1.117 y 1.122 municipios en 2002, 2006 y 2010); alcaldes: 3.527 filas (2003, 2007, 2011 y 2015). Las columnas aerea_1994 … aerea_2015 y manual_1998 … manual_2022 son hectáreas por municipio: sumadas reproducen los totales de UNODC 2003 para 1994-2002 (diferencia máxima de 1 ha) y los de MinDefensa para 2003-2015 (dentro de 0,2 %; manual 2022 incompleto).",
+      "fecha": "2026-12"
+    },
+    "cita": "Gelvez, J. D. (2026). Replication Data for: The Electoral Costs of the War on Drugs. Harvard Dataverse, doi:10.7910/DVN/CXVHL6."
+  },
+  {
+    "id": "lara-rodriguez-countryside-at-war-1122-municipios",
+    "nombre": "Replication Data for «Structure of a Countryside at War: The case of Colombia» (13 variables por municipio, años 2010)",
+    "tipo": "replicacion",
+    "productor": "Juan Sebastián Lara-Rodríguez (Harvard Dataverse)",
+    "url": "https://doi.org/10.7910/DVN/F1OUKL",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6373746",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (declarada en Harvard Dataverse)",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2019,
+      "huecos": "Corte transversal de la década de 2010. El archivo 4.1 trae UBN 2011, MPI 2018 y pobreza rural 2011 y 2018 para 1.122 municipios; el año de las otras 13 variables (14 xlsx en total) no se verificó."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "pobreza rural",
+      "progreso técnico rural",
+      "Gini rural",
+      "importaciones agroalimentarias",
+      "homicidios",
+      "ataques subversivos",
+      "desplazamiento forzado",
+      "cultivos de coca",
+      "infraestructura",
+      "educación superior agrícola",
+      "distancia",
+      "población y área"
+    ],
+    "modulos": [
+      "ilegal",
+      "tierra",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "1.122 municipios. Pega coca, conflicto y estructura agraria (Gini rural, productividad). Los 14 xlsx son capítulos de una tesis; se abrió solo el archivo 4.1 (variable de respuesta: pobreza rural). url_datos apunta a la variable de respuesta.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: Dataverse API: 14 archivos xlsx (4,1 MB), CC0, descripción «13 variables por 1.122 municipios». Se abrió «4.1. Response variable.xlsx» (url_datos): 1.122 municipios con UBN 2011, MPI 2018 y pobreza rural 2011 y 2018. Los otros 13 archivos no se abrieron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Lara-Rodríguez, J. S. (2022). Replication Data for: Structure of a Countryside at War: The case of Colombia. Harvard Dataverse, doi:10.7910/DVN/F1OUKL."
+  },
+  {
+    "id": "mejia-restrepo-2016-jebo-economia-guerra-drogas",
+    "nombre": "The economics of the war on illegal drug production and trafficking (Mejía y Restrepo, 2016)",
+    "tipo": "estudio",
+    "productor": "Daniel Mejía (Universidad de los Andes) y Pascual Restrepo (MIT)",
+    "url": "https://ideas.repec.org/a/eee/jeborg/v126y2016ipap255-275.html",
+    "url_datos": null,
+    "acceso": "pago",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Rango de datos no verificado (solo se leyó el resumen). La versión de trabajo CEDE 2008-19 calibra con promedios 1999-2000 frente a 2005-2006 y está abierta (ver entrada propia)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "modelo de la cadena producción-tráfico con conflicto por insumos escasos (tierra y rutas)"
+    ],
+    "modulos": [
+      "ilegal",
+      "parametros",
+      "externo"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Costo marginal para EE. UU. de reducir 1 kg de cocaína en el mercado minorista, subsidiando erradicación",
+        "valor": 940000,
+        "unidad": "USD/kg",
+        "contexto": "Plan Colombia, calibración del modelo",
+        "donde": "Resumen del artículo (IDEAS y ScienceDirect)"
+      },
+      {
+        "nombre": "Costo marginal para EE. UU. de reducir 1 kg de cocaína en el mercado minorista, subsidiando interdicción en Colombia",
+        "valor": 175000,
+        "unidad": "USD/kg",
+        "contexto": "Plan Colombia, calibración del modelo",
+        "donde": "Resumen del artículo"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Estructura en la que se puede apoyar el módulo: etapas (hoja, pasta, base, cocaína, tráfico), conflicto por tierra y rutas con grupos armados como actores, y desplazamiento a otros países productores. Texto completo con suscripción: solo se leyó el resumen. El mismo modelo en versión abierta es el documento CEDE 2008-19.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F05, 5-dic-2026: IDEAS (WebFetch): JEBO 126(PA): 255-275, 2016; el resumen dice «$940,000» por kg con erradicación y «$175,000» con interdicción en Colombia. Crossref confirma el DOI 10.1016/j.jebo.2015.11.003. Texto completo de pago, no leído.",
+      "fecha": "2026-12"
+    },
+    "cita": "Mejía, D. y Restrepo, P. (2016). The economics of the war on illegal drug production and trafficking. Journal of Economic Behavior & Organization 126(A): 255-275, doi:10.1016/j.jebo.2015.11.003."
+  },
+  {
+    "id": "mejia-restrepo-2008-cede-2008-19-calibracion",
+    "nombre": "The War on Illegal Drug Production and Trafficking: An Economic Evaluation of Plan Colombia (Documento CEDE 2008-19)",
+    "tipo": "estudio",
+    "productor": "Daniel Mejía y Pascual Restrepo (Universidad de los Andes, CEDE)",
+    "url": "https://www.banrep.gov.co/sites/default/files/eventos/archivos/dcede2008-19.pdf",
+    "url_datos": "https://www.banrep.gov.co/sites/default/files/eventos/archivos/dcede2008-19.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1999,
+      "hasta": 2006,
+      "huecos": "Versión de trabajo de 2008; la versión publicada en 2016 reparametriza. Los símbolos griegos de las tablas se perdieron en la extracción; los valores se asignaron por el orden de las descripciones."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "datos de calibración antes y después de Plan Colombia (Tabla 1)",
+      "parámetros calibrados (Tabla 2)"
+    ],
+    "modulos": [
+      "ilegal",
+      "parametros"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Elasticidad precio de la demanda mayorista de cocaína",
+        "valor": 0.64,
+        "unidad": "adimensional",
+        "contexto": "Calibración baseline, CEDE 2008-19",
+        "donde": "Tabla 2"
+      },
+      {
+        "nombre": "Eficiencia relativa de los productores de droga en el conflicto por la tierra",
+        "valor": 3.36,
+        "unidad": "adimensional",
+        "contexto": "Calibración baseline",
+        "donde": "Tabla 2"
+      },
+      {
+        "nombre": "Eficiencia relativa de los traficantes en el conflicto por las rutas",
+        "valor": 0.24,
+        "unidad": "adimensional",
+        "contexto": "Calibración baseline",
+        "donde": "Tabla 2"
+      },
+      {
+        "nombre": "Costo neto para Colombia por dólar que reciben los productores",
+        "valor": 0.55,
+        "unidad": "USD por USD",
+        "contexto": "Calibración baseline; para traficantes: 0,02",
+        "donde": "Tabla 2"
+      },
+      {
+        "nombre": "Fracción del gasto de erradicación que paga Colombia",
+        "valor": 0.586,
+        "unidad": "fracción",
+        "contexto": "Calibración baseline; interdicción: 0,329",
+        "donde": "Tabla 2"
+      },
+      {
+        "nombre": "Área con coca antes y después de Plan Colombia",
+        "valor": "161.700 ha (promedio 1999-2000) a 82.000 ha (2005-2006)",
+        "unidad": "ha",
+        "contexto": "Datos de UNODC",
+        "donde": "Tabla 1"
+      },
+      {
+        "nombre": "Productividad de cocaína por hectárea",
+        "valor": "4,25 kg/ha/año a 7,6 kg/ha/año",
+        "unidad": "kg/ha/año",
+        "contexto": "Datos de UNODC; antes y después de Plan Colombia",
+        "donde": "Tabla 1"
+      },
+      {
+        "nombre": "Gasto en Plan Colombia",
+        "valor": "Colombia 420 millones USD a 567 millones USD; EE. UU. 0 a 465 millones USD",
+        "unidad": "USD",
+        "contexto": "DNP; promedio antes (1999-2000) y después (2005-2006)",
+        "donde": "Tabla 1"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Versión abierta del modelo estructural. Los valores sirven de punto de partida del rango de calibración, no de valores finales: la versión publicada y el análisis de robustez (Tablas 5 y 6) varían. Confirmar cada valor en el original antes de fijarlo en el modelo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: PDF de 0,9 MB (59 páginas) descargado y leído: en las tablas 1 y 2 cada valor aparece en la misma línea que su descripción (no hay ambigüedad de símbolos): 0,64; 3,36; 0,24; 0,55; 0,02; 0,586; 0,329; 161.700 → 82.000 ha; 4,25 → 7,6 kg/ha/año; gasto USD 420 → 567 millones (Colombia) y 0 → 465 millones (EE. UU.): todo coincide. El servidor declara text/html pero el archivo es un PDF válido.",
+      "fecha": "2026-12"
+    },
+    "cita": "Mejía, D. y Restrepo, P. (2008). The War on Illegal Drug Production and Trafficking: An Economic Evaluation of Plan Colombia. Documentos CEDE 2008-19, Universidad de los Andes, octubre de 2008."
+  },
+  {
+    "id": "mejia-restrepo-rozo-2017-wber-aspersion",
+    "nombre": "On the Effects of Enforcement on Illegal Markets: Evidence from a Quasi-Experiment in Colombia (Mejía, Restrepo y Rozo)",
+    "tipo": "estudio",
+    "productor": "Daniel Mejía, Pascual Restrepo y Sandra V. Rozo",
+    "url": "https://ideas.repec.org/a/oup/wbecrv/v31y2017i2p570-594..html",
+    "url_datos": "https://www.cedlas.econo.unlp.edu.ar/wp/wp-content/uploads/rozo-mejia-restrepo.pdf",
+    "acceso": "abierto",
+    "licencia": "Artículo publicado: CC BY-NC-ND 3.0 IGO (repositorio del Banco Mundial, doi:10.1596/30965)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2010,
+      "huecos": "Datos de celdas de 1 km² del SIMCI no son públicos (agradecen a SIMCI de UNODC). url_datos es la versión de trabajo de julio de 2014."
+    },
+    "unidad": "celda-1km-anual",
+    "variables": [
+      "coca por celda de 1 km²",
+      "aspersión aérea por celda",
+      "distancia a la frontera con Ecuador"
+    ],
+    "modulos": [
+      "ilegal",
+      "parametros",
+      "estado"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Hectáreas de coca que se reducen por hectárea asperjada (versión publicada)",
+        "valor": "0.022 a 0.03",
+        "unidad": "ha de coca por ha asperjada",
+        "contexto": "Regresión discontinua en la franja de 10 km con Ecuador y diferencias en diferencias condicionales",
+        "donde": "Resumen del artículo (World Bank Economic Review 31(2))"
+      },
+      {
+        "nombre": "Hectáreas de coca que se reducen por hectárea asperjada (versión de trabajo, julio 2014)",
+        "valor": "0.02 a 0.065",
+        "unidad": "ha de coca por ha asperjada",
+        "contexto": "Misma identificación; las cifras cambiaron en la versión publicada",
+        "donde": "Resumen y p. 1 del documento"
+      },
+      {
+        "nombre": "Efecto de +10 puntos porcentuales en la probabilidad de aspersión de una celda",
+        "valor": "-0.35 a -0.65",
+        "unidad": "ha de coca por km²",
+        "contexto": "Regresión discontinua difusa, años 2006, 2008 y 2010; la diferencias en diferencias da unos -0,2",
+        "donde": "Tabla 2 y sección de costo-efectividad"
+      },
+      {
+        "nombre": "Hectáreas que hay que asperjar por hectárea de coca eliminada",
+        "valor": "15.4 a 50",
+        "unidad": "ha asperjadas por ha",
+        "contexto": "Versión de trabajo",
+        "donde": "Sección de costo-efectividad"
+      },
+      {
+        "nombre": "Costo directo para EE. UU. por hectárea asperjada",
+        "valor": 750,
+        "unidad": "USD/ha",
+        "contexto": "Cifra de Walsh et al. (2008). Por cada dólar de EE. UU., Colombia gasta unos 2,2",
+        "donde": "Sección de costo-efectividad"
+      },
+      {
+        "nombre": "Costo total de eliminar una hectárea de coca por aspersión",
+        "valor": "37000 a 120000",
+        "unidad": "USD/ha",
+        "contexto": "EE. UU. y Colombia; solo EE. UU.: 11.550-37.500. Una hectárea produce unos 6 kg de cocaína al año, que costarían 12.000 USD en la finca",
+        "donde": "Sección de costo-efectividad"
+      },
+      {
+        "nombre": "Elasticidad de la cocaína en mercados de consumo respecto a la coca cultivada",
+        "valor": 0.004,
+        "unidad": "% por % (1 % menos de coca = 0,004 % menos de cocaína)",
+        "contexto": "Citado de Mejía y Restrepo (2013)",
+        "donde": "Sección de costo-efectividad (nota 13)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "El parámetro central para la palanca «aspersión» del módulo; la cifra citada depende de la versión: usar el rango publicado (0,022-0,03) como central y el de trabajo como extremo. Identificación creíble (cuasiexperimento) pero local a la frontera con Ecuador.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: Versión de trabajo (julio de 2014, 0,5 MB) descargada y leída: 0,02 a 0,065 ha (resumen), 0,35-0,65 ha por km² por cada 10 puntos (tabla 2), 15,4-50 ha asperjadas, USD 750 por ha (EE. UU.), USD 11.550-37.500 (EE. UU.) y 37.000-120.000 (ambos), 2,2 dólares de Colombia por cada uno de EE. UU., elasticidad 0,004 (nota 13), 6 kg y USD 12.000: todo coincide. IDEAS: WBER 31(2): 570-594, resumen publicado «0.022 to 0.03 hectares».",
+      "fecha": "2026-12"
+    },
+    "cita": "Mejía, D., Restrepo, P. y Rozo, S. V. (2017). On the Effects of Enforcement on Illegal Markets: Evidence from a Quasi-Experiment in Colombia. The World Bank Economic Review 31(2): 570-594, doi:10.1596/30965."
+  },
+  {
+    "id": "mejia-restrepo-2013-bushes-and-bullets",
+    "nombre": "Bushes and Bullets: Illegal Cocaine Markets and Violence in Colombia (Documentos CEDE)",
+    "tipo": "estudio",
+    "productor": "Daniel Mejía y Pascual Restrepo",
+    "url": "https://ideas.repec.org/p/col/000089/011934.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1994,
+      "hasta": 2008,
+      "huecos": "Solo se leyó el resumen; el documento en PDF no se localizó en una URL estable (el repositorio de la Universidad de los Andes no se probó)."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "homicidios",
+      "desplazamiento forzado",
+      "ataques insurgentes",
+      "minas antipersonal",
+      "índice de aptitud del suelo para coca"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Elasticidad de los homicidios respecto al valor del cultivo de coca del municipio",
+        "valor": 0.125,
+        "unidad": "% por %",
+        "contexto": "+10 % en el valor de la coca da +1,25 % en homicidios",
+        "donde": "Resumen (IDEAS 011934)"
+      },
+      {
+        "nombre": "Elasticidad del desplazamiento forzado respecto al valor del cultivo de coca",
+        "valor": 0.3,
+        "unidad": "% por %",
+        "contexto": "+10 % da +3 %",
+        "donde": "Resumen"
+      },
+      {
+        "nombre": "Elasticidad de los ataques insurgentes respecto al valor del cultivo de coca",
+        "valor": 0.2,
+        "unidad": "% por %",
+        "contexto": "+10 % da +2 %",
+        "donde": "Resumen"
+      },
+      {
+        "nombre": "Elasticidad de los incidentes con minas respecto al valor del cultivo de coca",
+        "valor": 0.1,
+        "unidad": "% por %",
+        "contexto": "+10 % da +1 %",
+        "donde": "Resumen"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "El PDF está enlazado desde IDEAS en https://repositorio.uniandes.edu.co/bitstream/handle/1992/8457/dcede2013-53.pdf, pero el repositorio responde un desafío anti-bots (403) a curl: abrir desde un navegador. Instrumento: índice de aptitud del suelo (altitud, erosión, aptitud, precipitación) por un aumento de la demanda de cocaína colombiana en 1994-2000. Mejía (2016) resume el mismo trabajo así: el aumento de 200 % en el mercado de cocaína entre 1994 y 2008 produjo unos 3.800 homicidios adicionales al año, 25 % del total. Es el vínculo coca a violencia que el módulo territorial necesita.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F05, 5-dic-2026: IDEAS (WebFetch): Documentos CEDE 11934, 2013; el resumen dice que +10 % en el valor de la coca da +1,25 % en homicidios, +3 % en desplazamiento, +2 % en ataques insurgentes y +1 % en minas: coincide con el catálogo. El PDF (repositorio de la Universidad de los Andes) responde 403 con un desafío anti-bots a curl.",
+      "fecha": "2026-12"
+    },
+    "cita": "Mejía, D. y Restrepo, P. (2013). Bushes and Bullets: Illegal Cocaine Markets and Violence in Colombia. Documentos CEDE, Universidad de los Andes, RePEc:col:000089:011934."
+  },
+  {
+    "id": "mejia-2016-brookings-plan-colombia-costos",
+    "nombre": "Plan Colombia: An Analysis of Effectiveness and Costs (Mejía, Brookings, 2016)",
+    "tipo": "estudio",
+    "productor": "Daniel Mejía (Universidad de los Andes) para la Brookings Institution",
+    "url": "https://www.brookings.edu/wp-content/uploads/2016/07/Mejia-Colombia-final.pdf",
+    "url_datos": "https://www.brookings.edu/wp-content/uploads/2016/07/Mejia-Colombia-final.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1994,
+      "hasta": 2013,
+      "huecos": "Síntesis de evaluaciones; cifras de segunda mano con sus propias notas al pie."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "cadena de valor de la cocaína 2008 y 2013",
+      "costos y efectividad de aspersión, erradicación manual e interdicción",
+      "violencia asociada"
+    ],
+    "modulos": [
+      "ilegal",
+      "parametros",
+      "estado"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Gasto antidrogas como parte del PIB",
+        "valor": "EE. UU. 540 millones USD/año y Colombia 812 millones USD/año, 2000-2008, = 1,2 % del PIB",
+        "unidad": "USD y % PIB",
+        "contexto": "Con cifras de GAO y DNP",
+        "donde": "p. 4"
+      },
+      {
+        "nombre": "Valor del negocio de producción y tráfico de cocaína",
+        "valor": "7.500 millones USD en 2008 (2,3 % del PIB); 4.500 millones USD en 2013",
+        "unidad": "USD",
+        "contexto": "Cifra de Mejía y Rico (2013)",
+        "donde": "p. 8, Figura 5"
+      },
+      {
+        "nombre": "Cadena de valor 2008",
+        "valor": "hoja ~0,21 % del PIB; base ~0,35 %; cocaína ~0,7 % (rango 0,41-1 %)",
+        "unidad": "% PIB",
+        "contexto": "Valor de la producción en el origen; rendimiento de 5,5 t de hoja por ha, 1,3 kg de base por t de hoja, insumos químicos de 530 USD por kg de base",
+        "donde": "pp. 7-8"
+      },
+      {
+        "nombre": "Ingreso bruto del cultivador por hectárea de coca (venta de hoja)",
+        "valor": "8,1 millones COP al año (unos 4.000 USD), 47 % de ganancia neta",
+        "unidad": "COP y USD",
+        "contexto": "2008",
+        "donde": "p. 7"
+      },
+      {
+        "nombre": "Hogares con coca",
+        "valor": "160.000 (2008) a 82.000 (2013)",
+        "unidad": "hogares",
+        "contexto": "UNODC. Discrepancia: el censo UNODC 2013 da 61.700 hogares con ingresos de coca en 2013 (65.300 en 2012), no 82.000; Mejía lo calcula por su cuenta (nota 15 del texto). Para 2013 usar 61.700",
+        "donde": "p. 7"
+      },
+      {
+        "nombre": "Efecto de la aspersión",
+        "valor": "0,02 a 0,065 ha menos de coca por ha asperjada; costo 2.400 USD por ha asperjada; 57.150 USD por ha eliminada; 32 ha asperjadas por ha eliminada; costo marginal de 240.000 USD por kg de cocaína retirado del mercado minorista",
+        "unidad": "ha y USD",
+        "contexto": "Con el supuesto de eficacia de 4,2 %: mide distinto que Mejía, Restrepo y Rozo (750 USD solo del lado de EE. UU.)",
+        "donde": "pp. 8-9"
+      },
+      {
+        "nombre": "Efecto de destruir un laboratorio",
+        "valor": "≈ 3 ha menos de coca por laboratorio destruido",
+        "unidad": "ha por laboratorio",
+        "contexto": "Estudio en curso de Cote y Mejía (no publicado en la fecha)",
+        "donde": "p. 12"
+      },
+      {
+        "nombre": "Tasa de incautación",
+        "valor": "27 % de la producción potencial desde 2000; 1.842 t de cocaína incautadas",
+        "unidad": "% y t",
+        "contexto": "UNODC 2013",
+        "donde": "p. 10"
+      },
+      {
+        "nombre": "Homicidios por el mercado de cocaína",
+        "valor": "3.800 adicionales al año (≈ 25 % del total) por el aumento de 200 % del mercado entre 1994 y 2008; 57.000 en total",
+        "unidad": "homicidios",
+        "contexto": "Mejía y Restrepo (2013)",
+        "donde": "p. 13"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Compendio útil, de lectura rápida, con enlace a las fuentes originales. Es síntesis: cuando el valor se vaya a fijar en el modelo hay que ir a la fuente primaria. Las cifras de costo por hectárea difieren entre trabajos por supuesto de eficacia y de quién paga.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: PDF de 0,8 MB (18 páginas) descargado y leído completo. Verificados con su página: gasto USD 540 y 812 millones al año (p. 4), valor del negocio USD 7.500 millones en 2008 (2,3 % del PIB) y 4.500 millones en 2013 (p. 8), cadena de valor (pp. 7-8), USD 8.103.000 COP por ha (p. 7), aspersión USD 2.400 por ha, 4,2 % de eficacia, USD 57.150, 32 ha y USD 240.000 por kg (pp. 8-9), 27 % de incautación (p. 10), tres hectáreas por laboratorio, 3.800 homicidios (25 %) de 57.000. Una discrepancia: 82.000 hogares con coca en 2013 contra 61.700 del censo UNODC 2013 (ver parámetros).",
+      "fecha": "2026-12"
+    },
+    "cita": "Mejía, D. (2016). Plan Colombia: An Analysis of Effectiveness and Costs. Improving Global Drug Policy: Comparative Perspectives and UNGASS 2016, Brookings Institution."
+  },
+  {
+    "id": "angrist-kugler-2008-restat-coca-conflicto",
+    "nombre": "Rural Windfall or a New Resource Curse? Coca, Income, and Civil Conflict in Colombia (Angrist y Kugler, 2008)",
+    "tipo": "estudio",
+    "productor": "Joshua D. Angrist (MIT) y Adriana D. Kugler",
+    "url": "https://ideas.repec.org/a/tpr/restat/v90y2008i2p191-215.html",
+    "url_datos": "https://www.nber.org/system/files/working_papers/w11219/w11219.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2000,
+      "huecos": "url_datos es la versión de trabajo NBER w11219; las cifras de la versión publicada (REStat 90(2)) pueden diferir."
+    },
+    "unidad": "departamento-anual",
+    "variables": [
+      "mortalidad por edad y sexo",
+      "empleo e ingresos rurales (encuestas de hogares)",
+      "eventos de conflicto"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Ingreso total de las drogas ilegales en Colombia como parte del PIB",
+        "valor": "4 % a 6 %",
+        "unidad": "% del PIB",
+        "contexto": "Primera mitad de los noventa; estimación de Steiner (1998) citada por los autores",
+        "donde": "Nota 1, p. 2"
+      },
+      {
+        "nombre": "Efecto del cierre del puente aéreo sobre la producción colombiana de hoja",
+        "valor": "+50 % de 1993 a 1994",
+        "unidad": "%",
+        "contexto": "Tras los derribos aéreos de 1994 y la decisión de EE. UU. de 1993; el precio de la base cayó 50 % en general y hasta 80 % en algunas zonas (testimonio de 1996 citado por los autores)",
+        "donde": "Figura 1 y texto, pp. 4-5"
+      },
+      {
+        "nombre": "Efecto sobre la mortalidad en la región cocalera (sin productores medianos)",
+        "valor": "1995: 0,236 (EE 0,131) sin ponderar y 0,183 (EE 0,103) ponderado, sin productores medianos (col. 5); 0,102 (EE 0,096) y 0,141 (EE 0,081) con productores medianos (col. 1)",
+        "unidad": "log puntos",
+        "contexto": "Región cocalera, sin tendencias departamentales. En 1994 el efecto con productores medianos (col. 1, sin ponderar) es 0,123 (+12,3 %, EE 0,120), no significativo, y 0,026 en 1993 (verificación de la especificación); sin medianos (col. 5) 1994 = 0,209 (EE 0,162). El texto dice que el efecto ponderado de 1995 es significativo y que el sin ponderar lo es desde 1997.",
+        "donde": "Tabla 7, columnas 1 y 5, paneles A (sin ponderar) y B (ponderado), p. 46 del PDF NBER; texto en pp. 24-25"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Choque de oferta andina (cierre del puente aéreo Perú-Colombia) como fuente de variación exógena de la coca colombiana; resultado: ganancias rurales modestas y más violencia donde había guerrilla previa. La versión NBER es de 2005; el artículo se publicó en 2008. Valores a confirmar contra la versión publicada.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: Versión NBER w11219 (0,6 MB, 54 páginas) descargada y leída: nota 1 (Steiner: 4-6 % del PIB), +50 % de la producción colombiana de 1993 a 1994, caída del precio de la base de 50 % y de hasta 80 % en algunas zonas, y la tabla 7 (releída en modo «raw» porque la extracción en capas desordena las filas). Corregida la cifra de la tabla 7 (ver parámetros). Crossref: REStat 90(2): 191-215.",
+      "fecha": "2026-12"
+    },
+    "cita": "Angrist, J. D. y Kugler, A. D. (2008). Rural Windfall or a New Resource Curse? Coca, Income, and Civil Conflict in Colombia. Review of Economics and Statistics 90(2): 191-215. Versión de trabajo: NBER Working Paper 11219."
+  },
+  {
+    "id": "dube-vargas-2013-restud-precios-conflicto",
+    "nombre": "Commodity Price Shocks and Civil Conflict: Evidence from Colombia (Dube y Vargas, 2013)",
+    "tipo": "estudio",
+    "productor": "Oeindrila Dube (Harvard, luego Chicago) y Juan F. Vargas (Universidad del Rosario)",
+    "url": "https://ideas.repec.org/a/oup/restud/v80y2013i4p1384-1421.html",
+    "url_datos": "https://cgdev.org/doc/events/1.28.09/Dube_commodities_conflict.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1988,
+      "hasta": 2005,
+      "huecos": "url_datos es la versión de trabajo de noviembre de 2008. No se encontró paquete de replicación público del artículo de 2013."
+    },
+    "unidad": "municipio-anual",
+    "variables": [
+      "ataques guerrilleros y paramilitares, combates y bajas (CERAC)",
+      "precio del café y del petróleo",
+      "salarios agrícolas",
+      "ingresos municipales por recursos"
+    ],
+    "modulos": [
+      "ilegal",
+      "territorio",
+      "externo",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de la caída de 68 % del precio del café (1997-2003) en el municipio cafetero medio, frente a no cafeteros",
+        "valor": "guerrilla +4 %; paramilitares +7 %; combates +8 %; bajas +6 % (cifras de la introducción); el cuerpo del texto (p. 18, sobre las medias 1994-2005) da +4 %, +6 %, +7 % y +6 % en el mismo orden",
+        "unidad": "% adicional de eventos",
+        "contexto": "Versión de trabajo de 2008; el mecanismo es el costo de oportunidad (menor salario)",
+        "donde": "Introducción, p. 18 y Tablas II y III"
+      },
+      {
+        "nombre": "Elasticidad del salario agrícola real respecto al precio real del café",
+        "valor": 0.18,
+        "unidad": "% por %",
+        "contexto": "Municipio cafetero medio frente a los no cafeteros; la caída de 68 % bajó el salario 12 % más",
+        "donde": "Tabla V, columna 2"
+      },
+      {
+        "nombre": "Efecto del alza de 137 % del precio del petróleo (1998-2005) sobre ataques paramilitares",
+        "valor": "+13 % (municipio productor medio); +27 % (municipio por donde pasa el oleoducto)",
+        "unidad": "% adicional de eventos",
+        "contexto": "Mecanismo de rapacidad: más ingreso municipal para disputar",
+        "donde": "Tabla IV"
+      },
+      {
+        "nombre": "Elasticidad del ingreso municipal de capital respecto al precio del petróleo",
+        "valor": "0.04 (productor); 0.17 (oleoducto)",
+        "unidad": "% por %",
+        "contexto": "El alza de 137 % dio 5 % y 23 % más ingresos",
+        "donde": "Tabla VI"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Dos canales opuestos: ingreso laboral que baja violencia (costo de oportunidad) y renta capturable que la sube (rapacidad). Es la base para cualquier regla de «renta disputable» en el módulo. El artículo controla por coca (datos de la DNE de 1994 y de UNODC de 1999 a 2004): muestra que la caída del café no produjo más siembra de coca en la región cafetera y reproduce el hallazgo de Angrist y Kugler de que la coca elevó las bajas en los municipios cocaleros, pero con un efecto independiente de los otros choques. La versión de 2013 tiene los mismos ejes pero cifras que deben confirmarse.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F05, 5-dic-2026: Versión de trabajo del 12-nov-2008 (1,6 MB) descargada y leída: -68 % del café 1997-2003, +137 % del petróleo 1998-2005, elasticidad del salario 0,18 y caída de 12 %, petróleo +13 % y +27 % en ataques paramilitares, ingreso municipal 0,04 y 0,17 (+5 % y +23 %): coinciden. IDEAS y Crossref: REStud 80(4): 1384-1421. Una discrepancia interna de la versión de trabajo (ver parámetros).",
+      "fecha": "2026-12"
+    },
+    "cita": "Dube, O. y Vargas, J. F. (2013). Commodity Price Shocks and Civil Conflict: Evidence from Colombia. The Review of Economic Studies 80(4): 1384-1421, doi:10.1093/restud/rdt009. Versión de trabajo del 12 de noviembre de 2008."
+  },
+  {
+    "id": "rozo-2018-restat-murder-bad-for-business",
+    "nombre": "Is Murder Bad for Business? Evidence from Colombia (Rozo, 2018)",
+    "tipo": "estudio",
+    "productor": "Sandra V. Rozo",
+    "url": "https://ideas.repec.org/a/tpr/restat/v100y2018i5p769-782.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Solo se leyó el resumen; años y tamaño de muestra no verificados."
+    },
+    "unidad": "empresa",
+    "variables": [
+      "precios y producción de plantas (encuesta anual manufacturera, según el resumen)",
+      "violencia municipal",
+      "gasto en seguridad",
+      "votación por Uribe en 2002"
+    ],
+    "modulos": [
+      "ilegal",
+      "economia",
+      "territorio",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "elasticidad del producto de las plantas a la tasa de homicidios (corregida en 2026)",
+        "valor": "−0,084 / −0,128 / −0,133 (EE 0,069 / 0,076 / 0,082)",
+        "unidad": "elasticidad",
+        "contexto": "variables instrumentales con F de primera etapa de 5,5-6,8; el intervalo incluye el cero; original −0,20",
+        "donde": "Fe de erratas, REStat 108(3): 862 (2026), Tabla 1 corregida"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Une violencia con precios y producción de las empresas: el eslabón entre `ilegal` y `economia`. Mayor violencia baja precios de producto más que los de insumos, reduce producción y expulsa empresas; los salarios reales caen. El resumen no da elasticidades: leer el artículo. El erratum de mayo de 2026 existe (REStat 108(3): 862): conviene leerlo antes de fijar valores. [Integración de brechas, 5-dic-2026] Brecha 03: el PDF es de acceso abierto (CC BY 4.0) y se leyó completo con su fe de erratas del 21-may-2026 (REStat 108(3): 862): la elasticidad del producto de las plantas a los homicidios pasa de −0,20 a −0,084 / −0,128 / −0,133 (EE 0,069-0,082; F de primera etapa 5,5-6,8: instrumento débil), el número de firmas queda sin identificar (F ≈ 0) y la elasticidad agregada de −0,39 ya no existe. Mide homicidio común en 317 municipios urbanos, no conflicto armado. Las cifras corregidas salen de una sola copia (HTML de MIT Press; el PDF de la fe de erratas dio 403).",
+    "verificado": {
+      "estado": "leido",
+      "como": "verif-F05, 5-dic-2026: IDEAS (WebFetch): REStat 100(5): 769-782, diciembre de 2018, con el resumen (violencia baja precios de producto más que los de insumos, menos producción, salidas de empresas); sin elasticidades en el resumen. Crossref confirma la referencia y el erratum 10.1162/rest.x.1676 (REStat 108(3): 862, mayo de 2026). Texto de pago, no leído. | Brecha 03 (5-dic-2026): artículo y fe de erratas leídos (HTML de MIT Press); paquete de replicación doi:10.7910/DVN/8PTX1L.",
+      "fecha": "2026-12"
+    },
+    "cita": "Rozo, S. V. (2018). Is Murder Bad for Business? Evidence from Colombia. Review of Economics and Statistics 100(5): 769-782, doi:10.1162/rest_a_00735."
+  },
+  {
+    "id": "steiner-1998-colombia-income-drug-trade",
+    "nombre": "Colombia's Income from the Drug Trade (Steiner, 1998)",
+    "tipo": "estudio",
+    "productor": "Roberto Steiner",
+    "url": "https://doi.org/10.1016/s0305-750x(98)00028-x",
+    "url_datos": null,
+    "acceso": "pago",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Rango de años del estudio no verificado: solo se conoce por cita."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "ingreso nacional por drogas ilegales",
+      "repatriación de capitales"
+    ],
+    "modulos": [
+      "ilegal",
+      "economia",
+      "externo"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Ingreso de Colombia por las drogas ilegales",
+        "valor": "4 % a 6 % del PIB",
+        "unidad": "% del PIB",
+        "contexto": "Primera mitad de los noventa, según cita de Angrist y Kugler (2008, nota 1)",
+        "donde": "Citado en Angrist y Kugler, p. 2"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la estimación clásica del tamaño de la economía de las drogas antes del SIMCI; se conoce por cita. Falta leerla: si trae la serie 1980-1996, cubre el hueco de los ochenta. Ver también Thoumi (2002), Annals of the AAPSS 582: 102-116.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F05, 5-dic-2026: Crossref confirma la referencia (World Development 26(6): 1013-1031, junio de 1998, autor Steiner) y el DOI resuelve a la página de Elsevier (200). Texto de pago, no leído. El 4-6 % del PIB en la primera mitad de los noventa se verificó en la nota 1 de Angrist y Kugler (p. 4 del PDF NBER).",
+      "fecha": "2026-12"
+    },
+    "cita": "Steiner, R. (1998). Colombia's Income from the Drug Trade. World Development 26(6): 1013-1031, doi:10.1016/s0305-750x(98)00028-x."
+  }
+]

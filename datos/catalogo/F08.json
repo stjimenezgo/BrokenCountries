@@ -1,0 +1,3264 @@
+[
+  {
+    "id": "cinep-bdls-luchas-sociales",
+    "nombre": "Base de Datos de Luchas Sociales en Colombia (BDLS) del Cinep: tableros públicos por periodo",
+    "tipo": "eventos",
+    "productor": "Cinep/Programa por la Paz",
+    "url": "https://cinep.org.co/base-de-datos-de-luchas-sociales/",
+    "url_datos": "https://cinep.org.co/luchas/1975-1980/index.html",
+    "acceso": "abierto",
+    "licencia": "El sitio permite usar el contenido total o parcial citando a Cinep/Programa por la Paz; los microdatos se piden por correo al SIG del Cinep",
+    "formato": "html (gráficos ApexCharts con descarga CSV/PNG/SVG); un tablero por periodo en https://cinep.org.co/luchas/<periodo>/index.html",
+    "cobertura": {
+      "desde": 1975,
+      "hasta": 2019,
+      "huecos": "Los 9 tableros cubren 1975-1980, 1981-1985, ..., 2011-2015 y 2016-2019; 2020-2026 no está publicado. Los tableros agregan por periodo: sin año, mes ni municipio. El primero cubre 6 años y el último 4. Para 1975-1985 y 1991-2019 la base de microdatos existe pero se pide al SIG."
+    },
+    "unidad": "evento (lucha social) con ubicación, actores, motivos y adversarios; publicado agregado por periodo quinquenal y por departamento, ámbito, convocante, participante, motivo, adversario y tipo de lucha",
+    "variables": [
+      "departamento",
+      "ámbito (submunicipal, municipal, subregional, regional, departamental, nacional, internacional)",
+      "convocante (sindical, cívica, campesina, étnica, estudiantil, gremial, autoridades, iglesias, desplazados/víctimas, ONG de derechos humanos y paz, LGBTI, femenina, reclusos, independientes)",
+      "participantes (asalariados, pobladores urbanos, campesinos, grupos étnicos, estudiantes, gremios, desplazados, etc.)",
+      "motivo (tierra y vivienda, pliegos laborales, servicios públicos, infraestructura, servicios sociales, incumplimiento de pactos, derechos, políticas, ambientales, autoridades, solidaridad, conmemoración, contra otras protestas)",
+      "adversario (ejecutivo nacional/departamental/municipal, empresas mixtas, órganos normativos/judiciales/de control, fuerza pública, grupos armados irregulares, entes privados)",
+      "tipo de lucha (paro, bloqueo de vías, movilización, invasión, disturbio, toma de entidades, huelga de hambre, resistencia civil)"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "territorio",
+      "estado",
+      "ilegal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "luchas_por_periodo",
+        "valor": {
+          "1975-1980": 3015,
+          "1981-1985": 2382,
+          "1986-1990": 2418,
+          "1991-1995": 1808,
+          "1996-2000": 2480,
+          "2001-2005": 2696,
+          "2006-2010": 3839,
+          "2011-2015": 4687,
+          "2016-2019": 2775
+        },
+        "unidad": "luchas sociales por periodo",
+        "contexto": "Suma de las categorías de la pestaña Ámbitos; las pestañas Convocantes, Participantes, Motivos, Adversarios y Tipos de Luchas suman lo mismo. Promedio anual: 503, 476, 484, 362, 496, 539, 768, 937 y 694 (los periodos 1 y 9 duran 6 y 4 años). Forma de U entre 1975 y 1995 y alza desde 1996. Suma 1975-2015 = 23.325, contra 22.988 que cita una reseña del libro de 2019",
+        "donde": "cada tablero, pestaña Ámbitos"
+      },
+      {
+        "nombre": "tipo_paro",
+        "valor": {
+          "1975-1980": 1240,
+          "1981-1985": 895,
+          "1986-1990": 1053,
+          "1991-1995": 774,
+          "1996-2000": 930,
+          "2001-2005": 422,
+          "2006-2010": 432,
+          "2011-2015": 528,
+          "2016-2019": 350
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "Pasa de 41% del total en 1975-1980 a 11% en 2011-2015; la categoría Paro no separa huelga laboral de paro cívico o agrario",
+        "donde": "pestaña Tipos de Luchas"
+      },
+      {
+        "nombre": "tipo_movilizacion",
+        "valor": {
+          "1975-1980": 803,
+          "1981-1985": 492,
+          "1986-1990": 465,
+          "1991-1995": 572,
+          "1996-2000": 986,
+          "2001-2005": 1507,
+          "2006-2010": 2226,
+          "2011-2015": 2572,
+          "2016-2019": 1762
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "De 27% a 55% del total entre 1975-1980 y 2011-2015",
+        "donde": "pestaña Tipos de Luchas"
+      },
+      {
+        "nombre": "tipo_bloqueo_de_vias",
+        "valor": {
+          "1975-1980": 114,
+          "1981-1985": 94,
+          "1986-1990": 106,
+          "1991-1995": 160,
+          "1996-2000": 281,
+          "2001-2005": 311,
+          "2006-2010": 654,
+          "2011-2015": 1006,
+          "2016-2019": 449
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "Crece 9 veces entre 1975-1980 y 2011-2015",
+        "donde": "pestaña Tipos de Luchas"
+      },
+      {
+        "nombre": "tipo_invasion",
+        "valor": {
+          "1975-1980": 437,
+          "1981-1985": 638,
+          "1986-1990": 532,
+          "1991-1995": 127,
+          "1996-2000": 27,
+          "2001-2005": 59,
+          "2006-2010": 96,
+          "2011-2015": 164,
+          "2016-2019": 57
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "Invasiones de tierra y vivienda: pico en 1981-1985 y desplome desde 1991",
+        "donde": "pestaña Tipos de Luchas"
+      },
+      {
+        "nombre": "motivo_tierra_y_vivienda",
+        "valor": {
+          "1975-1980": 482,
+          "1981-1985": 735,
+          "1986-1990": 626,
+          "1991-1995": 189,
+          "1996-2000": 73,
+          "2001-2005": 82,
+          "2006-2010": 170,
+          "2011-2015": 281,
+          "2016-2019": 97
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "31% del total en 1981-1985 y 3% en 1996-2000",
+        "donde": "pestaña Motivos"
+      },
+      {
+        "nombre": "motivo_pliegos_laborales",
+        "valor": {
+          "1975-1980": 347,
+          "1981-1985": 253,
+          "1986-1990": 185,
+          "1991-1995": 201,
+          "1996-2000": 124,
+          "2001-2005": 59,
+          "2006-2010": 94,
+          "2011-2015": 109,
+          "2016-2019": 69
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "Caen 83% entre 1975-1980 y 2001-2005",
+        "donde": "pestaña Motivos"
+      },
+      {
+        "nombre": "motivo_incumplimiento_de_pactos",
+        "valor": {
+          "1975-1980": 377,
+          "1981-1985": 396,
+          "1986-1990": 442,
+          "1991-1995": 309,
+          "1996-2000": 647,
+          "2001-2005": 380,
+          "2006-2010": 546,
+          "2011-2015": 723,
+          "2016-2019": 485
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "Protestas por acuerdos previos no cumplidos; es el vínculo directo entre promesas de plan y movilización",
+        "donde": "pestaña Motivos"
+      },
+      {
+        "nombre": "motivo_derechos",
+        "valor": {
+          "1975-1980": 203,
+          "1981-1985": 158,
+          "1986-1990": 451,
+          "1991-1995": 326,
+          "1996-2000": 587,
+          "2001-2005": 821,
+          "2006-2010": 870,
+          "2011-2015": 646,
+          "2016-2019": 391
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "Sube con el conflicto armado (1986-2010)",
+        "donde": "pestaña Motivos"
+      },
+      {
+        "nombre": "convocante_sindical",
+        "valor": {
+          "1975-1980": 879,
+          "1981-1985": 703,
+          "1986-1990": 825,
+          "1991-1995": 651,
+          "1996-2000": 877,
+          "2001-2005": 553,
+          "2006-2010": 581,
+          "2011-2015": 567,
+          "2016-2019": 361
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "Cae de 29% a 13% del total entre 1975-1980 y 2016-2019",
+        "donde": "pestaña Convocantes"
+      },
+      {
+        "nombre": "convocante_gremial",
+        "valor": {
+          "1975-1980": 79,
+          "1981-1985": 52,
+          "1986-1990": 39,
+          "1991-1995": 79,
+          "1996-2000": 162,
+          "2001-2005": 93,
+          "2006-2010": 93,
+          "2011-2015": 117,
+          "2016-2019": 43
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "Gremios (agro, transporte, comercio): pico en 1996-2000",
+        "donde": "pestaña Convocantes"
+      },
+      {
+        "nombre": "convocante_campesina",
+        "valor": {
+          "1975-1980": 82,
+          "1981-1985": 84,
+          "1986-1990": 166,
+          "1991-1995": 92,
+          "1996-2000": 87,
+          "2001-2005": 45,
+          "2006-2010": 44,
+          "2011-2015": 82,
+          "2016-2019": 58
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "Pico 1986-1990",
+        "donde": "pestaña Convocantes"
+      },
+      {
+        "nombre": "convocante_etnica",
+        "valor": {
+          "1975-1980": 56,
+          "1981-1985": 24,
+          "1986-1990": 22,
+          "1991-1995": 24,
+          "1996-2000": 20,
+          "2001-2005": 65,
+          "2006-2010": 59,
+          "2011-2015": 46,
+          "2016-2019": 27
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "Movimientos étnicos como convocante",
+        "donde": "pestaña Convocantes"
+      },
+      {
+        "nombre": "convocante_sin_informacion",
+        "valor": {
+          "1975-1980": 900,
+          "1981-1985": 762,
+          "1986-1990": 651,
+          "1991-1995": 320,
+          "1996-2000": 398,
+          "2001-2005": 684,
+          "2006-2010": 1514,
+          "2011-2015": 2075,
+          "2016-2019": 1231
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "De 30% a 44% del total entre 1975-1980 y 2011-2019: la base pierde resolución sobre quién convoca",
+        "donde": "pestaña Convocantes"
+      },
+      {
+        "nombre": "adversario_grupos_armados_irregulares",
+        "valor": {
+          "1986-1990": 222,
+          "1991-1995": 188,
+          "1996-2000": 484,
+          "2001-2005": 664,
+          "2006-2010": 420,
+          "2011-2015": 236,
+          "2016-2019": 70
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "Protestas dirigidas contra un grupo armado: pico en 2001-2005 (25% del total). Se omiten 1975-1985 porque las etiquetas de esos dos tableros no cuadran con los valores",
+        "donde": "pestaña Adversarios"
+      },
+      {
+        "nombre": "ambito_submunicipal",
+        "valor": {
+          "1975-1980": 2083,
+          "1981-1985": 1509,
+          "1986-1990": 1307,
+          "1991-1995": 820,
+          "1996-2000": 1150,
+          "2001-2005": 1742,
+          "2006-2010": 2797,
+          "2011-2015": 3594,
+          "2016-2019": 2034
+        },
+        "unidad": "luchas por periodo",
+        "contexto": "De 45% (1991-1995) a 77% (2011-2015) del total son luchas de barrio, vereda o comunidad; solo 5% a 10% son de ámbito nacional",
+        "donde": "pestaña Ámbitos"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Base construida con prensa nacional y regional (22 periódicos regionales y nacionales en 2013 según el informe especial del Cinep sobre ese año), radio, televisión, redes y fuentes directas; mide visibilidad, no el universo de protestas. Los tableros se actualizan sin aviso. Los totales de 2016-2019 pueden estar incompletos (promedio anual 694 contra 937 en 2011-2015). Para microdatos con municipio y fecha hay que escribir a sig@cinep.org.co.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET a los 9 tableros cinep.org.co/luchas/<periodo>/index.html (200 text/html) y lectura de las series ApexCharts incrustadas. Los 16 parámetros del catálogo coinciden con las series (totales por periodo, tipo, motivo, convocante, adversario, ámbito); la suma de cada pestaña es igual en los 9 periodos y 1975-2015 suma 23.325. Las etiquetas de Adversarios de 1975-1985 no cuadran con los valores (15 valores y 14 o 16 etiquetas): omitidas con razón. La página principal responde 200.",
+      "fecha": "2026-12"
+    },
+    "cita": "Cinep/Programa por la Paz. Base de Datos de Luchas Sociales en Colombia, 1975-2019. Bogotá. https://cinep.org.co/base-de-datos-de-luchas-sociales/ (consultado 5-dic-2026)."
+  },
+  {
+    "id": "cinep-libro-cuando-la-copa-se-rebosa",
+    "nombre": "Cuando la copa se rebosa. Luchas sociales en Colombia, 1975-2015 (muestra del libro con la introducción metodológica de la BDLS)",
+    "tipo": "estudio",
+    "productor": "Cinep/Programa por la Paz (Archila, García, Parra, Restrepo)",
+    "url": "https://www.cinep.org.co/publi-files/PDFS/20190406_Cuando_la_copa_se_rebosa-muestra.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Muestra pública del editor; libro completo por compra o edición electrónica 2022",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1975,
+      "hasta": 2015,
+      "huecos": "El archivo público es solo la muestra (índice, prólogo e introducción); los capítulos 1 a 4 con las gráficas no están"
+    },
+    "unidad": "estudio nacional con base de eventos",
+    "variables": [
+      "trayectoria de las luchas",
+      "control de las protestas y represión (Gráfica 2: eventos de represión 1975-2015)",
+      "visiones de desarrollo",
+      "espacio de las protestas"
+    ],
+    "modulos": [
+      "sociedad",
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "protestas_1975_2015",
+        "valor": 22988,
+        "unidad": "protestas",
+        "contexto": "NO VERIFICADO: cifra que una reseña atribuye a Archila (promedio 561 por año); no está en la muestra del libro. Los tableros públicos de la BDLS suman 23.325 luchas para 1975-2015 (337 más), así que no usar 22.988 como objetivo de calibración sin leer el capítulo 1.",
+        "donde": "capítulo 1 (pendiente de leer)",
+        "estado": "no_verificado"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "El libro es la referencia para leer la BDLS: forma de U de la protesta, relación entre protesta y represión de la Policía y acuerdos incumplidos. El índice anuncia gráficas de actores, motivos, adversarios, modalidades y eventos de represión que sirven de calibración.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: PDF de la muestra (852 KB, 200 application/pdf) leído con pdftotext: índice, prólogo e introducción; confirma título, autores, ISBN 978-958-644-245-9, año 2019 y la Gráfica 2 «Eventos de represión, 1975-2015». La cifra de 22.988 protestas NO aparece en la muestra y no se pudo confirmar: queda marcada como no verificada.",
+      "fecha": "2026-12"
+    },
+    "cita": "Archila Neira, M., García Velandia, M. C., Parra Gómez, J., Restrepo Rodríguez, A. M. (2019). Cuando la copa se rebosa. Luchas sociales en Colombia, 1975-2015. Bogotá: Cinep/Programa por la Paz."
+  },
+  {
+    "id": "cinep-informe-especial-protestas-2013",
+    "nombre": "Informe especial del Cinep: luchas sociales en Colombia durante 2013",
+    "tipo": "documento",
+    "productor": "Cinep/Programa por la Paz",
+    "url": "https://mronline.org/wp-content/uploads/2019/12/informe-especial-cinep-protestas-2013_opt-1.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Informe público del Cinep (copia alojada por MR Online)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2013,
+      "hasta": 2013,
+      "huecos": "Un solo año"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "luchas por tipo, actor, motivo y departamento en 2013",
+      "paro agrario y paro cafetero"
+    ],
+    "modulos": [
+      "sociedad",
+      "tierra",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "luchas_2013",
+        "valor": 1027,
+        "unidad": "luchas sociales",
+        "contexto": "El mayor número anual registrado por la BDLS hasta 2013; la base se alimenta de 22 periódicos regionales y nacionales, noticieros de radio y televisión",
+        "donde": "primera página y nota 1"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Año del paro agrario y de los paros de transportadores y cafeteros: sirve para anclar el máximo anual de la BDLS (1.027) y revisar cómo se codifica el ciclo de protesta.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: PDF de 1,5 MB (200 application/pdf) leído con pdftotext: «registró 1.027 protestas en Colombia durante 2013, el mayor número registrado por la Base» y nota 1 con 22 periódicos regionales y nacionales, radio y televisión. Coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Cinep/Programa por la Paz (2014). Informe especial: luchas sociales en Colombia 2013. Bogotá."
+  },
+  {
+    "id": "cinep-sig-portal",
+    "nombre": "Sistema de Información General (SIG) del Cinep: archivo de prensa, actores y dinámicas del conflicto, escenarios de diálogo",
+    "tipo": "portal",
+    "productor": "Cinep/Programa por la Paz",
+    "url": "https://cinep.org.co/bases-de-datos-sistema-de-informacion-general-sig/",
+    "url_datos": null,
+    "acceso": "solicitud",
+    "licencia": "Acceso por solicitud al SIG; contenido citable con fuente",
+    "formato": "html; consulta en línea y tableros ArcGIS",
+    "cobertura": {
+      "desde": 1979,
+      "hasta": 2026,
+      "huecos": "El Archivo Digital de Prensa va desde 1979; el Sistema de Información de Escenarios de Diálogo y Negociación (SIEDN) desde 2012"
+    },
+    "unidad": "registro de prensa, evento y escenario de diálogo",
+    "variables": [
+      "Archivo Digital de Prensa (10 fuentes)",
+      "Base de Datos de Actores y Dinámicas del Conflicto (categorías de victimización del Banco de Datos)",
+      "SIEDN: iniciativas nacionales, regionales y municipales donde varios actores sociales interactúan para transformar conflictos"
+    ],
+    "modulos": [
+      "sociedad",
+      "alianzas",
+      "politica"
+    ],
+    "usos": [
+      "validacion",
+      "estructura"
+    ],
+    "calidad": "media",
+    "notas": "El SIEDN (desde 2012) es la única base verificada de pactos y escenarios de diálogo entre actores sociales; sirve al módulo de alianzas, pero solo cubre el periodo reciente.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: curl GET a la página (200) y lectura del texto: Archivo Digital de Prensa (10 fuentes, desde 1979; acceso por correo a sig@cinep.org.co), Actores y Dinámicas del Conflicto, BDLS (desde 1975, «Ir a la base»), Banco de Datos DDHH y Violencia Política con SIVeL (desde 2000; antes del 2000 por correo), SIEDN (desde 2012) y Datapaz. Coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Cinep/Programa por la Paz. Sistema de Información General | Bases de Datos. https://cinep.org.co/bases-de-datos-sistema-de-informacion-general-sig/ (consultado 5-dic-2026).",
+    "parametros": []
+  },
+  {
+    "id": "cinep-datapaz",
+    "nombre": "Datapaz: Base de Datos de Acciones Colectivas por la Paz (Cinep)",
+    "tipo": "eventos",
+    "productor": "Cinep/Programa por la Paz",
+    "url": "https://datapaz.cinep.org.co/",
+    "url_datos": null,
+    "acceso": "solicitud",
+    "licencia": "Base bajo suscripción según el SIG del Cinep",
+    "formato": "html (requiere cuenta)",
+    "cobertura": {
+      "desde": 1979,
+      "hasta": null,
+      "huecos": "El SIG dice que cuenta con soporte desde 1979 hasta hoy; el alcance real no se pudo ver sin cuenta"
+    },
+    "unidad": "acción colectiva en favor de la paz y contra la violencia",
+    "variables": [
+      "no verificadas: la página pública solo muestra el ingreso a la cuenta"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Se anota porque mide la movilización civil por la paz, el contrapeso social del conflicto. Sin cuenta no se verificó nada más.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F08: curl -sIL a datapaz.cinep.org.co: redirige a /accounts/login/?next=/ (200 text/html). Exige cuenta; la base figura «bajo suscripción» en la página del SIG.",
+      "fecha": "2026-12"
+    },
+    "cita": "Cinep/Programa por la Paz. Datapaz. https://datapaz.cinep.org.co/ (consultado 5-dic-2026).",
+    "parametros": []
+  },
+  {
+    "id": "noche-y-niebla-sivel",
+    "nombre": "Banco de Datos de Derechos Humanos y Violencia Política (Cinep y Justicia y Paz): revista Noche y Niebla y base SIVeL",
+    "tipo": "eventos",
+    "productor": "Cinep/Programa por la Paz y Comisión Intereclesial de Justicia y Paz",
+    "url": "https://www.nocheyniebla.org/",
+    "url_datos": "https://base.nocheyniebla.org/casos/",
+    "acceso": "abierto",
+    "licencia": "Consulta pública en línea; sin licencia explícita verificada",
+    "formato": "html (SIVeL 2.2.0, búsqueda avanzada) y pdf (revistas Noche y Niebla n.º 65 a 72)",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2026,
+      "huecos": "El portal público registra desde 2000; el banco existe desde 1988 y antes del 2000 (hasta los años 60) se pide al Cinep. Los casos de cada año crecen con las actualizaciones"
+    },
+    "unidad": "caso de violencia política con víctimas, presuntos autores y lugar",
+    "variables": [
+      "violaciones de derechos humanos",
+      "infracciones al DIH",
+      "hechos de violencia político-social",
+      "acciones bélicas",
+      "víctima, sector social, presunto autor, lugar"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "politica",
+      "medios"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "casos_publicados",
+        "valor": {
+          "2022": 1039,
+          "2023": 967,
+          "2024": 813
+        },
+        "unidad": "casos",
+        "contexto": "El caso 2023 pasó de 947 a 967 por actualizaciones",
+        "donde": "Análisis nacional 2024, p. 1"
+      },
+      {
+        "nombre": "victimizaciones_individuales",
+        "valor": {
+          "2022": 1738,
+          "2023": 1277,
+          "2024": 1315
+        },
+        "unidad": "victimizaciones",
+        "contexto": "Los casos bajan pero las victimizaciones por caso suben",
+        "donde": "Análisis nacional 2024, p. 1"
+      },
+      {
+        "nombre": "lideres_sociales_entre_muertos_2024",
+        "valor": 28.5,
+        "unidad": "% de las 452 víctimas fatales (129)",
+        "contexto": "23,5% en 2023",
+        "donde": "Análisis nacional 2024, nota 3"
+      }
+    ],
+    "calidad": "media",
+    "notas": "El propio banco advierte que no sigue de forma exhaustiva ni estadística. Registra solo lo que sale en prensa y denuncias; el conteo de casos baja mientras la gravedad por caso sube. El sitio informó un acceso indebido a su WordPress el 16-oct-2026.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl a base.nocheyniebla.org/casos/ (200 text/html; contiene «48187»); PDF Analisis-nacional-2024.pdf (101 KB, 200 application/pdf) descargado y leído con pdftotext: 813 casos en 2024, 967 en 2023 (antes 947), 1.039 en 2022; 1.738, 1.277 y 1.315 victimizaciones; 452 víctimas fatales, 129 (28,5%) líderes sociales, 23,5% en 2023. Coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Cinep y Justicia y Paz. Banco de Datos de Derechos Humanos y Violencia Política. Noche y Niebla; base SIVeL. https://www.nocheyniebla.org/ ; Ballesteros Gómez, A. (2025). ¿La violencia política en Colombia disminuye? Análisis del registro de casos de 2024. Noche y Niebla."
+  },
+  {
+    "id": "ens-sinderh-violencia-antisindical",
+    "nombre": "SINDERH: Sistema de Información de Derechos Humanos de la Escuela Nacional Sindical (violencia antisindical)",
+    "tipo": "eventos",
+    "productor": "Escuela Nacional Sindical (ENS)",
+    "url": "https://www.ens.org.co/",
+    "url_datos": "https://uniglobalunion.org/wp-content/uploads/informe_violencia_antisindical_ens_sept_05.09.2018.pdf",
+    "acceso": "solicitud",
+    "licencia": "Informes públicos; microdatos por convenio o solicitud a la ENS",
+    "formato": "pdf (informes) y base interna",
+    "cobertura": {
+      "desde": 1971,
+      "hasta": 2022,
+      "huecos": "La Comisión de la Verdad usa la base entre 1971 y 2022; la ENS cita 1973 o 1986 como arranque según el informe. Sin microdatos públicos"
+    },
+    "unidad": "hecho violatorio contra sindicalistas (persona, sindicato, municipio, presunto autor)",
+    "variables": [
+      "homicidio",
+      "amenaza",
+      "desplazamiento forzado",
+      "atentado",
+      "desaparición",
+      "secuestro",
+      "hostigamiento",
+      "detención arbitraria",
+      "tortura",
+      "sindicato, sector y presunto autor"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "politica",
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "violaciones_acumuladas_1973_ago2018",
+        "valor": 14771,
+        "unidad": "violaciones a la vida, libertad e integridad",
+        "contexto": "Incluye 3.166 homicidios, 404 atentados, 239 desapariciones, 7.269 amenazas de muerte y 1.900 desplazamientos; 2.836 de las víctimas mortales son hombres, 330 mujeres y 921 dirigentes",
+        "donde": "ENS, Violencia antisindical en 2018, p. 2"
+      },
+      {
+        "nombre": "homicidios_1995_1996_1997",
+        "valor": {
+          "1995": 237,
+          "1996": 275,
+          "1997": 182
+        },
+        "unidad": "sindicalistas asesinados",
+        "contexto": "694 en tres años: el periodo más letal para el movimiento sindical",
+        "donde": "Comisión de la Verdad, Caso Sindicalismo, capítulo 2"
+      },
+      {
+        "nombre": "victimas_y_hechos_1971_2022",
+        "valor": {
+          "personas": 12078,
+          "hechos": 15481
+        },
+        "unidad": "personas sindicalizadas y hechos registrados",
+        "contexto": "Cifras de la ENS citadas por la Comisión de la Verdad; cerca de 700 sindicatos con al menos una víctima y 322 con un miembro asesinado",
+        "donde": "Comisión de la Verdad, Caso Sindicalismo, introducción"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la serie más larga de violencia contra un sector organizado. HRDAG estima que entre 1999 y 2008 hasta 30% de los homicidios quedó fuera de las bases existentes, así que la serie ENS es piso y no techo. Críticos de la ENS afirman que sus conteos incluyen muertes ajenas a la actividad sindical (HRDAG, 2012, p. 1). El CNMH registra menos (ver cnmh-sievcac-asesinatos-selectivos).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: PDF de ENS (uniglobalunion.org, 184 KB, 200 application/pdf) leído: «desde el 1 de enero de 1973 hasta el 27 de agosto de 2018 ... 14.771 violaciones ... 3.166 homicidios, 404 atentados, 239 desapariciones forzadas, 7.269 amenazas de muerte y 1.900 desplazamientos; 2.836 hombres, 330 mujeres y 921 dirigentes». Los 237, 275 y 182 de 1995-1997 y los 12.078 / 15.481 de 1971-2022 se leyeron en la Comisión de la Verdad (entrada cev-caso-sindicalismo). www.ens.org.co da 429 a curl (desafío anti-bot) y abre en navegador. Los microdatos siguen por solicitud.",
+      "fecha": "2026-12"
+    },
+    "cita": "Escuela Nacional Sindical (2018). Violencia antisindical en 2018: crece la arremetida contra activistas y líderes sindicales (informe con datos SINDERH al 27-ago-2018). Medellín; Comisión de la Verdad (2022). Caso Sindicalismo."
+  },
+  {
+    "id": "ens-sislab-censo-sindical",
+    "nombre": "SISLAB: Sistema de Información Laboral y Sindical de la ENS (censo sindical, reportes semestrales 2007-2020)",
+    "tipo": "panel",
+    "productor": "Escuela Nacional Sindical (ENS)",
+    "url": "https://www.ens.org.co/reportes-sislab/",
+    "url_datos": "https://www.ens.org.co/wp-content/uploads/2025/09/Reporte-Sislab-2018-2020.pdf",
+    "acceso": "abierto",
+    "licencia": "Reportes públicos de la ENS; sin licencia explícita",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2020,
+      "huecos": "El censo guarda historia desde 1990, pero los reportes públicos son semestrales desde diciembre de 2007 hasta 2020 (el último agrupa 2018-2020); sin reporte público para 1990-2006 ni 2021-2026"
+    },
+    "unidad": "sindicato y afiliados por clase, naturaleza, departamento y sección económica",
+    "variables": [
+      "número de sindicatos activos",
+      "afiliados",
+      "clase (gremio, empresa, industria, oficios varios)",
+      "departamento",
+      "sección de actividad económica"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "sindicatos_y_afiliados",
+        "valor": {
+          "2005": {
+            "sindicatos": 2768,
+            "afiliados": 831047
+          },
+          "2017": {
+            "sindicatos": 5523,
+            "afiliados": 1028764
+          },
+          "2018": {
+            "sindicatos": 6082,
+            "afiliados": 1086113
+          },
+          "2020": {
+            "sindicatos": 6580,
+            "afiliados": 1103543
+          }
+        },
+        "unidad": "sindicatos activos y afiliados",
+        "contexto": "Alimentado por MinTrabajo, la CUT y los sindicatos. No se calculó la tasa; contrastar con la de la OIT (4,7% en 2019). La cifra de 2005 sale del primer reporte (dic-2007), que rotula sus tablas «a 2005»; la de 2017, del reporte SISLAB-2017_2 (Tabla 1)",
+        "donde": "Reporte Sislab 2018-2020, Tabla 1 (2018 y 2020); Reporte SISLAB-2017_2, Tabla 1 (2017); Reporte SISLAB a dic-2007, tabla «a 2005»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es el censo de afiliación más largo. Conviene contrastarlo con la tasa de la OIT: los denominadores (ocupados, asalariados, asalariados formales) cambian la cifra entre 3,6% y 10,3%, según un documento de la ANDI. Los reportes de 2007 a 2017 son semestrales; el de 2018-2020 es el más reciente. El primer reporte (dic-2007) ya trae la tabla «a 2005», así que hay un corte previo a 2007.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: con Playwright, ens.org.co/reportes-sislab/ lista 21 PDF (dic-2007 a 2018-2020); curl GET directo a los PDF de wp-content da 200 application/pdf (Reporte-Sislab-2018-2020, 2 MB; 01-SISLAB-A-DIC-2007; SISLAB-2017_2). Tabla 1 del reporte 2018-2020: 6.082 sindicatos y 1.086.113 afiliados (2018); 6.580 y 1.103.543 (2020). Se agregaron dos cortes leídos en los PDF: 2005 y 2017.",
+      "fecha": "2026-12"
+    },
+    "cita": "Escuela Nacional Sindical. Sislab: Sistema de Información Laboral y Sindical. Reporte 2018-2020. Medellín, 2025. https://www.ens.org.co/reportes-sislab/"
+  },
+  {
+    "id": "hrdag-subregistro-homicidios-sindicalistas",
+    "nombre": "Estimación del total de homicidios contra sindicalistas en Colombia, 1999-2008 (HRDAG/Benetech)",
+    "tipo": "estudio",
+    "productor": "Human Rights Data Analysis Group (Guzmán, Guberek, Price)",
+    "url": "https://hrdag.org/wp-content/uploads/2013/02/uv-estimates-paper-ES.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Documento de trabajo público (abril de 2012)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1999,
+      "hasta": 2008,
+      "huecos": "Solo 10 años; usa tres bases (ENS, Vicepresidencia, Comisión Colombiana de Juristas)"
+    },
+    "unidad": "nacional-anual, con cortes por departamento y sector sindical",
+    "variables": [
+      "homicidios observados",
+      "homicidios estimados",
+      "intervalo de confianza 95%",
+      "subregistro"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "total_homicidios_estimado_1999_2008",
+        "valor": 1674,
+        "unidad": "homicidios",
+        "contexto": "Intervalo 95%: 1.503 a 1.845; método de estimación por sistemas múltiples (Rcapture)",
+        "donde": "Sección de validación, p. 23 del texto (p. 24 del PDF): suma de los estimados anuales del Cuadro 4 (Cuadro 1 en p. 10)"
+      },
+      {
+        "nombre": "subregistro_maximo",
+        "valor": 30,
+        "unidad": "% de homicidios fuera de todas las bases",
+        "contexto": "'en algunos lugares y en determinados periodos'; el subregistro correlaciona 0,74 con el nivel de homicidios",
+        "donde": "Introducción p. 1; correlación 0,74 con el nivel de homicidios en p. 10"
+      },
+      {
+        "nombre": "cifra_ens_1986_2010",
+        "valor": 2857,
+        "unidad": "sindicalistas asesinados",
+        "contexto": "Cifra publicada por la ENS en 2011 para 25 años; el diario El Espectador daba 2.819",
+        "donde": "Introducción p. 1"
+      },
+      {
+        "nombre": "homicidios_por_ano_observados_y_estimados",
+        "valor": {
+          "1999": {
+            "observados": 95,
+            "estimados": 124,
+            "ic95": [
+              108,
+              152
+            ]
+          },
+          "2000": {
+            "observados": 187,
+            "estimados": 237,
+            "ic95": [
+              206,
+              316
+            ]
+          },
+          "2001": {
+            "observados": 258,
+            "estimados": 386,
+            "ic95": [
+              308,
+              620
+            ]
+          },
+          "2002": {
+            "observados": 255,
+            "estimados": 323,
+            "ic95": [
+              283,
+              418
+            ]
+          },
+          "2003": {
+            "observados": 133,
+            "estimados": 173,
+            "ic95": [
+              143,
+              288
+            ]
+          },
+          "2004": {
+            "observados": 117,
+            "estimados": 126,
+            "ic95": [
+              119,
+              140
+            ]
+          },
+          "2005": {
+            "observados": 80,
+            "estimados": 86,
+            "ic95": [
+              81,
+              96
+            ]
+          },
+          "2006": {
+            "observados": 87,
+            "estimados": 90,
+            "ic95": [
+              87,
+              96
+            ]
+          },
+          "2007": {
+            "observados": 44,
+            "estimados": 49,
+            "ic95": [
+              44,
+              66
+            ]
+          },
+          "2008": {
+            "observados": 65,
+            "estimados": 80,
+            "ic95": [
+              69,
+              105
+            ]
+          }
+        },
+        "unidad": "homicidios de sindicalistas por año (observados en la unión de las tres bases y estimados por sistemas múltiples)",
+        "contexto": "Subregistro anual = 1 - observados/estimados: 23%, 21%, 33%, 21%, 23%, 7%, 7%, 3%, 10% y 19%, coherente con los porcentajes del Cuadro 1. Los observados suman 1.321 y los estimados 1.674",
+        "donde": "Cuadro 4, p. 23 del texto (p. 24 del PDF)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Sirve para decidir cuánto inflar una serie observada de violencia. El Cuadro 1 (p. 10) trae el subregistro anual (de 3% a 33%) pero sale deformado del PDF; las cifras anuales limpias están en el Cuadro 4 (p. 23) y ya se copiaron al parámetro homicidios_por_ano_observados_y_estimados.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: PDF de 1,8 MB (200 application/pdf) leído con pdftotext: total estimado «1,674 (IC del 95 % (1,503, 1,845))» en la p. 23 del texto (p. 24 del PDF); «hasta un 30 %» en la p. 1; correlación 0,74 en la p. 10; cifra de la ENS 2.857 (1986-2010) y 2.819 de El Espectador en la p. 1. La suma de los estimados anuales del Cuadro 4 (p. 23) da 1.674. Se corrigió la ubicación («Anexo A» era incorrecta) y se agregó la serie anual observada y estimada.",
+      "fecha": "2026-12"
+    },
+    "cita": "Guzmán, D., Guberek, T., Price, M. (2012). Estimación del total de homicidios contra sindicalistas en Colombia, 1999-2008. Programa de Derechos Humanos de Benetech, borrador del 8-abr-2012."
+  },
+  {
+    "id": "cev-caso-sindicalismo",
+    "nombre": "Caso Sindicalismo (Comisión para el Esclarecimiento de la Verdad)",
+    "tipo": "documento",
+    "productor": "Comisión de la Verdad",
+    "url": "https://www.comisiondelaverdad.co/sites/default/files/2022-08/Caso%20Sindicalismo-pdf-2.3MB.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Informe público de la Comisión de la Verdad",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1971,
+      "hasta": 2022,
+      "huecos": null
+    },
+    "unidad": "informe de caso con series nacionales y casos representativos",
+    "variables": [
+      "violencia antisindical por año, sector, presunto autor y territorio",
+      "casos de salud, educación, telecomunicaciones y palma",
+      "estigmatización y exterminio del movimiento sindical"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "sindicatos_con_victimas",
+        "valor": {
+          "sindicatos_con_al_menos_un_hecho": 700,
+          "sindicatos_con_un_asesinado": 322
+        },
+        "unidad": "sindicatos",
+        "contexto": "Conteo aproximado según el informe",
+        "donde": "introducción"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Reconstruye con SINDERH las causas: estigmatización, paramilitarismo y reestructuración del Estado. Útil como estructura del mecanismo violencia → debilitamiento sindical.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: PDF de 2,3 MB (200 application/pdf) leído con pdftotext: «unos 700 sindicatos ... 322 han visto morir asesinado a alguno de sus miembros»; «12.078 personas sindicalizadas ... 15.481 hechos registrados entre los años de 1971 y 2022» (Sinderh de la ENS); «237 sindicalistas asesinados en 1995, 275 en 1996 y 182 en 1997 ... 694». Coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Comisión para el Esclarecimiento de la Verdad (2022). Caso Sindicalismo. Bogotá."
+  },
+  {
+    "id": "ilostat-densidad-sindical",
+    "nombre": "Tasa de afiliación sindical (ILOSTAT, indicador ILR_TUMT_NOC_RT_A): Colombia",
+    "tipo": "serie",
+    "productor": "Organización Internacional del Trabajo (ILOSTAT)",
+    "url": "https://ilostat.ilo.org/",
+    "url_datos": "https://rplumber.ilo.org/data/indicator/?id=ILR_TUMT_NOC_RT_A&ref_area=COL&type=code&format=.csv",
+    "acceso": "abierto",
+    "licencia": "Datos de ILOSTAT: términos de la OIT (uso libre con atribución)",
+    "formato": "csv (API)",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2019,
+      "huecos": "12 años; antes de 2008 no hay serie en ILOSTAT. Hay un salto de 4,3% a 6,5% entre 2012 y 2013 que parece de método"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "afiliados a sindicatos como % de empleados"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "densidad_sindical",
+        "valor": {
+          "2008": 3.818,
+          "2009": 3.378,
+          "2010": 3.555,
+          "2011": 3.672,
+          "2012": 4.265,
+          "2013": 6.524,
+          "2014": 5.744,
+          "2015": 5.409,
+          "2016": 5.247,
+          "2017": 4.773,
+          "2018": 4.703,
+          "2019": 4.653
+        },
+        "unidad": "% de empleados",
+        "contexto": "Fuente de la OIT: EA:13418",
+        "donde": "CSV de la API, columna obs_value"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Cobertura corta. Para los años 1970-2007 no hay serie verificada; el censo de la ENS (desde 1990) y la literatura histórica son las alternativas. La página principal de ILOSTAT devuelve 403 a curl, pero la API responde.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET a rplumber.ilo.org (200, CSV de 12 filas, fuente EA:13418, 2008-2019); los 12 valores del catálogo coinciden. La misma API con HEAD devuelve 405 (usar GET). El portal ilostat.ilo.org da 403 a curl y un desafío anti-bot en el navegador («Un momento…»).",
+      "fecha": "2026-12"
+    },
+    "cita": "OIT. ILOSTAT: Trade union density rate (%), indicador ILR_TUMT_NOC_RT_A, Colombia. https://ilostat.ilo.org/ (API consultada 5-dic-2026)."
+  },
+  {
+    "id": "ilostat-cobertura-negociacion-colectiva",
+    "nombre": "Cobertura de la negociación colectiva (ILOSTAT, ILR_CBCT_NOC_RT_A): Colombia",
+    "tipo": "serie",
+    "productor": "Organización Internacional del Trabajo (ILOSTAT)",
+    "url": "https://ilostat.ilo.org/",
+    "url_datos": "https://rplumber.ilo.org/data/indicator/?id=ILR_CBCT_NOC_RT_A&ref_area=COL&type=code&format=.csv",
+    "acceso": "abierto",
+    "licencia": "Términos de ILOSTAT (uso libre con atribución)",
+    "formato": "csv (API)",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2016,
+      "huecos": "Quiebre grave: 0,9% en 2012 y 10,7% en 2013 por cambio de fuente o de método"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "empleados cubiertos por convenio colectivo, % de empleados"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "cobertura_negociacion",
+        "valor": {
+          "2008": 0.8,
+          "2009": 1.1,
+          "2010": 0.7,
+          "2011": 1.0,
+          "2012": 0.9,
+          "2013": 10.7,
+          "2014": 12.3,
+          "2015": 14.5,
+          "2016": 15.7
+        },
+        "unidad": "% de empleados",
+        "contexto": "No usar 2008-2012 junto con 2013-2016 sin aclarar el cambio de fuente (nota S9:66 de la OIT)",
+        "donde": "CSV de la API"
+      }
+    ],
+    "calidad": "baja",
+    "notas": "Valores incoherentes con la afiliación sindical (4% a 6%): una cobertura de 15,7% con 5% de afiliados solo sería posible con convenios extendidos. Tratarlo como cota alta.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET a la API (200, CSV de 9 filas, 2008-2016); los 9 valores coinciden (0,7 a 1,1 en 2008-2012 y 10,7 a 15,7 en 2013-2016). HEAD da 405; el portal da 403 a curl.",
+      "fecha": "2026-12"
+    },
+    "cita": "OIT. ILOSTAT: Collective bargaining coverage rate (%), indicador ILR_CBCT_NOC_RT_A, Colombia. https://ilostat.ilo.org/"
+  },
+  {
+    "id": "ilostat-huelgas",
+    "nombre": "Huelgas y cierres patronales (ILOSTAT, STR_TSTR_ECO_NB_A y STR_WORK_ECO_NB_A): Colombia 1978-1994 y 2002-2008",
+    "tipo": "serie",
+    "productor": "Organización Internacional del Trabajo (ILOSTAT), con datos del Ministerio del Trabajo",
+    "url": "https://ilostat.ilo.org/",
+    "url_datos": "https://rplumber.ilo.org/data/indicator/?id=STR_TSTR_ECO_NB_A&ref_area=COL&type=code&format=.csv",
+    "acceso": "abierto",
+    "licencia": "Términos de ILOSTAT (uso libre con atribución)",
+    "formato": "csv (API)",
+    "cobertura": {
+      "desde": 1978,
+      "hasta": 2008,
+      "huecos": "Faltan 1995-2001 y todo después de 2008; los trabajadores involucrados (STR_WORK_ECO_NB_A) solo van de 1978 a 1993; las series de días no trabajados no tienen datos de Colombia"
+    },
+    "unidad": "nacional-anual (con corte por actividad económica)",
+    "variables": [
+      "número de huelgas y cierres",
+      "trabajadores involucrados (miles)"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "huelgas_y_cierres",
+        "valor": {
+          "1978": 266,
+          "1979": 137,
+          "1980": 261,
+          "1981": 219,
+          "1982": 149,
+          "1983": 139,
+          "1984": 147,
+          "1985": 87,
+          "1986": 80,
+          "1987": 79,
+          "1988": 251,
+          "1989": 117,
+          "1990": 283,
+          "1991": 234,
+          "1992": 638,
+          "1993": 292,
+          "1994": 154,
+          "2002": 35,
+          "2003": 15,
+          "2004": 12,
+          "2005": 18,
+          "2006": 8,
+          "2007": 7,
+          "2008": 3
+        },
+        "unidad": "huelgas por año",
+        "contexto": "Colapso de 283 en 1990 a 3 en 2008; coherente con la caída de los pliegos laborales y de las convocatorias sindicales en la BDLS",
+        "donde": "CSV STR_TSTR_ECO_NB_A, clasificación ECO_AGGREGATE_TOTAL"
+      },
+      {
+        "nombre": "trabajadores_en_huelga_miles",
+        "valor": {
+          "1978": 22.628,
+          "1979": 29.712,
+          "1980": 30.915,
+          "1981": 22.56,
+          "1982": 60.119,
+          "1983": 85.112,
+          "1984": 30.624,
+          "1985": 10.481,
+          "1986": 12.371,
+          "1987": 6.559,
+          "1988": 24.569,
+          "1989": 19.78,
+          "1990": 20.348,
+          "1992": 23.578,
+          "1993": 9.879
+        },
+        "unidad": "miles de trabajadores",
+        "contexto": "Pico en 1983 (85 mil)",
+        "donde": "CSV STR_WORK_ECO_NB_A, ECO_AGGREGATE_TOTAL"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Cuenta solo huelgas laborales formales registradas por el ministerio; no incluye paros cívicos, agrarios ni bloqueos, que la BDLS sí cuenta. El hueco 1995-2001 coincide con el periodo de mayor violencia antisindical.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET a STR_TSTR_ECO_NB_A y STR_WORK_ECO_NB_A (200). Filtrando ECO_AGGREGATE_TOTAL, los 24 valores de huelgas y los 15 de trabajadores del catálogo coinciden (huelgas 1978-1994 y 2002-2008; trabajadores 1978-1990, 1992 y 1993; 1991 sin dato). HEAD da 405; el portal da 403 a curl.",
+      "fecha": "2026-12"
+    },
+    "cita": "OIT. ILOSTAT: Number of strikes and lockouts by economic activity (STR_TSTR_ECO_NB_A), Colombia. https://ilostat.ilo.org/"
+  },
+  {
+    "id": "ilostat-sdg-8-8-2-derechos-laborales",
+    "nombre": "ODS 8.8.2: cumplimiento nacional de los derechos laborales, libertad sindical y negociación colectiva (ILOSTAT, SDG_0882_NOC_RT_A)",
+    "tipo": "indice",
+    "productor": "Organización Internacional del Trabajo (ILOSTAT)",
+    "url": "https://ilostat.ilo.org/",
+    "url_datos": "https://rplumber.ilo.org/data/indicator/?id=SDG_0882_NOC_RT_A&ref_area=COL&type=code&format=.csv",
+    "acceso": "abierto",
+    "licencia": "Términos de ILOSTAT (uso libre con atribución)",
+    "formato": "csv (API)",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2024,
+      "huecos": "Solo 10 años"
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "índice de cumplimiento (0 = mejor; 10 = peor)"
+    ],
+    "modulos": [
+      "sociedad",
+      "estado"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "indice_incumplimiento",
+        "valor": {
+          "2015": 4.14,
+          "2016": 4.48,
+          "2017": 5.04,
+          "2018": 4.66,
+          "2019": 5.02,
+          "2020": 5.02,
+          "2021": 5.56,
+          "2022": 5.77,
+          "2023": 6.31,
+          "2024": 6.11
+        },
+        "unidad": "índice 0-10 (más alto = peor)",
+        "contexto": "Empeora de 4,1 a 6,3 entre 2015 y 2023",
+        "donde": "CSV de la API"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Índice por codificación de textos y fuentes de la OIT; mide marco legal y práctica, no afiliación.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET a la API (200, CSV de 10 filas, fuente XA:15840, 2015-2024); los 10 valores coinciden (4,14 en 2015 a 6,31 en 2023 y 6,11 en 2024). HEAD da 405; el portal da 403 a curl.",
+      "fecha": "2026-12"
+    },
+    "cita": "OIT. ILOSTAT: SDG indicator 8.8.2, Colombia. https://ilostat.ilo.org/"
+  },
+  {
+    "id": "mintrabajo-sanciones-asociacion-sindical",
+    "nombre": "Sanciones por conductas atentatorias contra el derecho de asociación sindical (MinTrabajo, datos.gov.co)",
+    "tipo": "serie",
+    "productor": "Ministerio del Trabajo",
+    "url": "https://www.datos.gov.co/d/bgt6-3icu",
+    "url_datos": "https://www.datos.gov.co/resource/bgt6-3icu.json",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "json (API SODA), csv",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Corte por dirección territorial; sin año de los hechos ni de la sanción"
+    },
+    "unidad": "dirección territorial del Ministerio (37 filas)",
+    "variables": [
+      "sanciones ejecutoriadas y no ejecutoriadas: número y valor en pesos"
+    ],
+    "modulos": [
+      "sociedad",
+      "estado"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Sirve para ver la capacidad de sanción del Estado frente a la violación de la libertad sindical: pocas sanciones y valores bajos. Sin serie temporal.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET a la API SODA datos.gov.co/resource/bgt6-3icu.json (200 application/json): count = 37 filas por dirección territorial, sin columna de año; licencia CC BY-SA 4.0 según la ficha.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio del Trabajo. Sanciones ejecutoriadas y no ejecutoriadas por conductas atentatorias contra el derecho de asociación sindical. Datos Abiertos Colombia. https://www.datos.gov.co/d/bgt6-3icu",
+    "parametros": []
+  },
+  {
+    "id": "oecd-reviews-labour-colombia",
+    "nombre": "OECD Reviews of Labour Market and Social Policies: Colombia (2022 y 2024), capítulos sobre diálogo social, sindicatos y violencia antisindical",
+    "tipo": "documento",
+    "productor": "OCDE",
+    "url": "https://www.oecd.org/en/publications/oecd-reviews-of-labour-market-and-social-policies-colombia-2024_6ed40726-en/full-report/component-6.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "OCDE: términos de la publicación",
+    "formato": "html, pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No se pudo abrir el texto; los años de los datos quedan sin verificar"
+    },
+    "unidad": "informe de país",
+    "variables": [
+      "afiliación sindical",
+      "cobertura de negociación",
+      "homicidios de sindicalistas por la Fiscalía y la ENS",
+      "diálogo social"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "calidad": "alta",
+    "notas": "Las búsquedas indicaron que el informe cita 8 casos de homicidio de sindicalistas en 2023 según la Fiscalía y una baja de amenazas, desplazamientos y torturas según la ENS. No se verificó en el texto. Verificación 5-dic-2026: Crossref lista también una edición de 2026 (doi 10.1787/bf7ac38f-en, 13-jul-2026) que esta entrada no cubre.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F08: oecd.org responde 403 a curl GET y a WebFetch, tanto en la URL del catálogo como en la página de la publicación; texto sin leer y las cifras de las notas siguen sin verificar. Crossref confirma que existen las ediciones 2024 (doi 10.1787/6ed40726-en, 11-jun-2024) y 2022 (10.1787/efa41fd3-en, 1-jun-2022) con el título «OECD Reviews of Labour Market and Social Policies: Colombia». Abrir con navegador.",
+      "fecha": "2026-12"
+    },
+    "cita": "OECD (2022; 2024). OECD Reviews of Labour Market and Social Policies: Colombia. París: OECD Publishing.",
+    "parametros": []
+  },
+  {
+    "id": "andi-erlc-2023",
+    "nombre": "Informe de seguimiento de relaciones laborales colectivas, ERLC 2023 (ANDI)",
+    "tipo": "documento",
+    "productor": "Asociación Nacional de Empresarios de Colombia (ANDI)",
+    "url": "https://andi.com.co/Uploads/Informe%20de%20seguimiento%20relaciones%20laborales%20colectivas%20-%20ERLC%202023.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Documento del gremio, sin licencia explícita",
+    "formato": "pdf (6 MB, casi todo gráficos)",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2023,
+      "huecos": "El texto extraíble es mínimo; las series están en imágenes"
+    },
+    "unidad": "nacional",
+    "variables": [
+      "tasa de sindicalización de ocupados, asalariados y asalariados formales",
+      "comparación internacional",
+      "convención, laudo, pacto y contrato sindical",
+      "negociación por rama"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia"
+    ],
+    "usos": [
+      "validacion",
+      "estructura"
+    ],
+    "calidad": "media",
+    "notas": "Visión del gremio empresarial; útil para ver las tres definiciones de tasa de sindicalización. Una búsqueda sugiere que la tasa varía entre 3,6% y 10,3% según el denominador; confirmar en las gráficas.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: curl GET al PDF (6 MB, 200 application/pdf). pdftotext extrae solo etiquetas de gráficas: aparecen el título «Tasa de sindicalización» 2008-2024 con tres definiciones (ocupados, asalariados, asalariados formales) y valores sueltos como 3,56% y 10,3%, sin poder asignarlos a cada serie y año. El rango 3,6%-10,3% es plausible pero sigue sin confirmar en las gráficas.",
+      "fecha": "2026-12"
+    },
+    "cita": "ANDI (2023). Informe de seguimiento relaciones laborales colectivas, ERLC 2023. Bogotá.",
+    "parametros": []
+  },
+  {
+    "id": "fnc-precios-area-produccion",
+    "nombre": "Precios del café, área cultivada y producción (Federación Nacional de Cafeteros, Dirección de Investigaciones Económicas)",
+    "tipo": "serie",
+    "productor": "Federación Nacional de Cafeteros de Colombia (FNC)",
+    "url": "https://federaciondecafeteros.org/estadisticas-cafeteras/",
+    "url_datos": "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Diciembre-2026.xlsx",
+    "acceso": "abierto",
+    "licencia": "Publicación del gremio; sin licencia explícita",
+    "formato": "xlsx (11 hojas: índice y 10 de datos)",
+    "cobertura": {
+      "desde": 1913,
+      "hasta": 2026,
+      "huecos": "El precio interno cambió de factor de rendimiento el 7-ago-2023 (94 a 88): no comparable con el histórico anterior sin ajuste. Inicios por serie: precio externo anual 1913 (civil) y 1913/14 (cafetero); precio interno mensual 1944; producción mensual 1956; precio interno diario 2003; área por departamento 2002"
+    },
+    "unidad": "nacional-diario, mensual y anual (precio, área por departamento y tecnificación, producción, valor de la cosecha)",
+    "variables": [
+      "precio interno por carga de 125 kg",
+      "precio externo ex-dock",
+      "precio OIC",
+      "área cultivada por departamento",
+      "producción mensual",
+      "valor de la cosecha"
+    ],
+    "modulos": [
+      "sociedad",
+      "externo",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "calidad": "alta",
+    "notas": "Es la trayectoria que mueve al gremio cafetero (la FNC es gremio y actor político). Los paros cafeteros y la capacidad de cabildeo se pueden relacionar con el precio. Puede duplicarse con el agente de externo/economía.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET al xlsx (466 KB, 200) y lectura de las 11 hojas con zipfile/XML: precio externo ex-dock anual civil desde 1913 y cafetero desde 1913/14 (hasta 2025 y 2025/26); precio interno mensual desde 1944-01; diario desde 2003-01-02 hasta 2026-12-04; producción mensual desde 1956-01; precio OIC desde 2000-01; área departamental 2002-2025. La nota del cambio del factor de rendimiento (94 a 88 el 7-ago-2023) está en la hoja Índice.",
+      "fecha": "2026-12"
+    },
+    "cita": "Federación Nacional de Cafeteros de Colombia. Precios del café, área cultivada y producción (diciembre de 2026). https://federaciondecafeteros.org/estadisticas-cafeteras/",
+    "parametros": []
+  },
+  {
+    "id": "fedegan-cifras-referencia",
+    "nombre": "Cifras de referencia del sector ganadero (Fedegán, Fondo Nacional del Ganado)",
+    "tipo": "portal",
+    "productor": "Federación Colombiana de Ganaderos (Fedegán)",
+    "url": "https://www.fedegan.org.co/estadisticas/cifras-de-referencia",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Publicación del gremio; sin licencia explícita",
+    "formato": "html, tableros interactivos",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2026,
+      "huecos": "No se verificó el año de inicio de cada serie"
+    },
+    "unidad": "nacional (con cortes por departamento)",
+    "variables": [
+      "inventario ganadero",
+      "producción",
+      "precios",
+      "costos de producción",
+      "consumo",
+      "importaciones y exportaciones",
+      "abigeato"
+    ],
+    "modulos": [
+      "sociedad",
+      "tierra",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "calidad": "media",
+    "notas": "Fedegán es de los gremios con más peso sobre la tierra. Las series de hato sirven para el módulo de tierra; el peso político del gremio no se puede medir con estas cifras.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: curl GET a la página (200 text/html); el menú lista Inventario Ganadero, Producción, Precios, Costos de Producción, Consumo, Importaciones y exportaciones y Abigeato; no hay descarga de datos ni se leyó ninguna serie.",
+      "fecha": "2026-12"
+    },
+    "cita": "Fedegán. Cifras de referencia del sector ganadero. https://www.fedegan.org.co/estadisticas/cifras-de-referencia",
+    "parametros": []
+  },
+  {
+    "id": "sac-portal",
+    "nombre": "Sociedad de Agricultores de Colombia (SAC): portal del gremio agrícola",
+    "tipo": "portal",
+    "productor": "Sociedad de Agricultores de Colombia",
+    "url": "https://sac.org.co/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No se verificaron series ni informes descargables"
+    },
+    "unidad": "no verificada",
+    "variables": [
+      "no verificadas"
+    ],
+    "modulos": [
+      "sociedad",
+      "tierra",
+      "economia"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "calidad": "media",
+    "notas": "Se deja como pista para el cabildeo agrario. Para datos de paros agrarios y gremiales se usa la BDLS (convocante gremial, participante gremios).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: curl GET a sac.org.co (200 text/html; «SAC – Sociedad de Agricultores de Colombia», «más de 150 años»); sin series ni informes descargables comprobados.",
+      "fecha": "2026-12"
+    },
+    "cita": "Sociedad de Agricultores de Colombia. https://sac.org.co/ (consultado 5-dic-2026).",
+    "parametros": []
+  },
+  {
+    "id": "acled-colombia",
+    "nombre": "ACLED: eventos de protesta, disturbios y violencia política en Colombia",
+    "tipo": "eventos",
+    "productor": "Armed Conflict Location and Event Data (ACLED)",
+    "url": "https://acleddata.com/",
+    "url_datos": "https://acleddata.com/conflict-data/download-data-files",
+    "acceso": "registro_gratuito",
+    "licencia": "Términos y condiciones de ACLED (cuenta myACLED; límites de descarga y de uso comercial según el nivel de acceso)",
+    "formato": "csv, xlsx, API",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2026,
+      "huecos": "Colombia entra en enero de 2018 (tabla de cobertura de ACLED); no hay 1970-2017. Una nota de ACLED dice que la violencia del crimen organizado aún no está completa para Colombia"
+    },
+    "unidad": "evento-georreferenciado (con departamento y municipio)",
+    "variables": [
+      "tipo y subtipo de evento (Protests, Riots, Violence against civilians, Battles...)",
+      "actor1, actor2, actores asociados",
+      "admin1, admin2, admin3",
+      "latitud y longitud",
+      "muertos",
+      "fuente"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "politica"
+    ],
+    "usos": [
+      "validacion",
+      "entrada"
+    ],
+    "calidad": "alta",
+    "notas": "Es la fuente con la que se puede fechar al día los paros de 2019 y 2021 y su geografía. Solo sirve para el periodo reciente: la dinámica de 1970-2017 sigue en la BDLS.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "verif-F08: curl GET a acleddata.com y a la página de descarga (200); la página methodology/countrytime-period-coverage lista «Colombia | South America | 1/2018-Present». Los datos exigen cuenta y no se descargaron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Raleigh, C., Linke, A., Hegre, H., Karlsen, J. (2010). Introducing ACLED. Journal of Peace Research 47(5). Datos: ACLED, https://acleddata.com/ (consultado 5-dic-2026).",
+    "parametros": []
+  },
+  {
+    "id": "mass-mobilization-clark-regan",
+    "nombre": "Mass Mobilization Protest Data (Clark y Regan)",
+    "tipo": "eventos",
+    "productor": "Binghamton University y University of Notre Dame",
+    "url": "https://massmobilization.github.io/",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/4291456?format=original",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "csv (15 MB, todos los países)",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2020,
+      "huecos": "Colombia solo registra 141 eventos en 31 años (entre 1 y 12 por año)"
+    },
+    "unidad": "evento de protesta contra el gobierno (50 o más manifestantes)",
+    "variables": [
+      "país",
+      "año",
+      "fechas",
+      "ubicación",
+      "participantes",
+      "identidad",
+      "demandas",
+      "violencia de manifestantes",
+      "respuesta del Estado"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "eventos_colombia",
+        "valor": 141,
+        "unidad": "eventos 1990-2020",
+        "contexto": "Promedio 4,5 por año contra 360 a 940 por año en la BDLS del Cinep: entre 0,5% y 1,3% de lo que registra el Cinep",
+        "donde": "mmALL_073120_csv.tab, filas country = Colombia"
+      },
+      {
+        "nombre": "respuesta_del_estado_colombia",
+        "valor": {
+          "ignora": 93,
+          "dispersion": 29,
+          "concesion": 10,
+          "muertes": 6,
+          "arrestos": 1,
+          "vacio": 2
+        },
+        "unidad": "eventos (primera respuesta)",
+        "contexto": "Violencia de los manifestantes en 14 de 141 eventos (10%)",
+        "donde": "columnas stateresponse1 y protesterviolence"
+      }
+    ],
+    "calidad": "baja",
+    "notas": "Para Colombia solo recoge hitos nacionales (paros y marchas). No sirve para calibrar frecuencias. Solo sirve como comparador internacional de respuestas del Estado a la protesta.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: GET al CSV de Dataverse (datafile 4291456, 15 MB, 200 text/csv; licencia CC0 1.0): 17.145 filas y 166 países; Colombia tiene 141 eventos entre 1990 y 2020 (de 1 a 12 por año); primera respuesta del Estado: ignora 93, dispersión 29, concesión 10, muertes 6, arrestos 1 y vacío 2; violencia de manifestantes en 14. Coincide con el catálogo. HEAD al enlace S3 da 403 (la firma sirve solo para GET).",
+      "fecha": "2026-12"
+    },
+    "cita": "Clark, D., Regan, P. (2016). Mass Mobilization Protest Data. Harvard Dataverse, https://doi.org/10.7910/DVN/HTTWYL."
+  },
+  {
+    "id": "navco-1-3-campanas",
+    "nombre": "NAVCO: campañas de resistencia violenta y no violenta (lista 1.3 y paquete 2.1)",
+    "tipo": "panel",
+    "productor": "Erica Chenoweth y colaboradores (Harvard Kennedy School)",
+    "url": "https://dataverse.harvard.edu/dataverse/navco",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3769104?format=original",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "xlsx (lista 1.3), dta/xls (NAVCO 2.1)",
+    "cobertura": {
+      "desde": 1899,
+      "hasta": 2019,
+      "huecos": "Solo campañas 'maximalistas' (derrocar el régimen, secesión o expulsar ocupante): Colombia tiene 3. NAVCO 3.0 (eventos 1990-2011) no incluye Colombia entre sus 26 países"
+    },
+    "unidad": "campaña (nacional) y campaña-año",
+    "variables": [
+      "campaña",
+      "país",
+      "año de inicio y fin",
+      "objetivo",
+      "éxito, éxito parcial, fracaso, en curso",
+      "violenta o no violenta"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "tasa_de_exito_no_violentas",
+        "valor": 46.9,
+        "unidad": "% de 320 campañas",
+        "contexto": "Calculado sobre la lista NAVCO 1.3 (1900-2019); 150 de 320; 50,0% en 1970-1989 y 46,7% en 1990-2019",
+        "donde": "NAVCO 1.3 List.tab, columnas SUCCESS, NONVIOL"
+      },
+      {
+        "nombre": "tasa_de_exito_violentas",
+        "valor": 23.2,
+        "unidad": "% de 302 campañas",
+        "contexto": "70 de 302; 27,7% en 1970-1989 y 18,2% en 1990-2019",
+        "donde": "NAVCO 1.3 List.tab, columnas SUCCESS, VIOL"
+      },
+      {
+        "nombre": "campanas_colombia",
+        "valor": 3,
+        "unidad": "campañas",
+        "contexto": "La Violencia (1948-1958, fracaso), anti-Rojas (1957, éxito, no violenta) y FARC/ELN/M-19 (1964-2016, fracaso)",
+        "donde": "NAVCO 1.3 List.tab"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Sirve como parámetro externo (probabilidad de éxito de campañas). La tasa de éxito se calculó aquí a partir de la lista; difiere del 53% y 26% de Chenoweth y Stephan (2011), que usaban NAVCO 1.0 (1900-2006).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: GET a la lista NAVCO 1.3 (datafile 3769104, xlsx de 65 KB, 200) y cálculo sobre el XML: 622 campañas (1899-2019); no violentas 150 de 320 = 46,9% y violentas 70 de 302 = 23,2%; 1970-1989: 50,0% y 27,7%; 1990-2019: 46,7% y 18,2%; Colombia 3 campañas (La Violencia, anti-Rojas, FARC/ELN/M-19). Además NAVCO 3.0 (doi 10.7910/DVN/INNYEO) trae 26 archivos de país, sin Colombia.",
+      "fecha": "2026-12"
+    },
+    "cita": "Chenoweth, E., Shay, C. W. (2020). List of Campaigns in NAVCO 1.3. Harvard Dataverse, https://doi.org/10.7910/DVN/ON9XND; Chenoweth, E., Stephan, M. (2011). Why Civil Resistance Works. Columbia University Press."
+  },
+  {
+    "id": "gdelt-eventos",
+    "nombre": "GDELT: eventos codificados desde prensa mundial (CAMEO: protesta, represión)",
+    "tipo": "eventos",
+    "productor": "The GDELT Project",
+    "url": "https://www.gdeltproject.org/data.html",
+    "url_datos": "http://data.gdeltproject.org/gdeltv2/lastupdate.txt",
+    "acceso": "abierto",
+    "licencia": "Uso libre según los términos publicados por el proyecto (confirmar en la página de datos)",
+    "formato": "csv comprimido, BigQuery, API",
+    "cobertura": {
+      "desde": 1979,
+      "hasta": 2026,
+      "huecos": "GDELT 1.0 va de 1979 a 2013 (un solo archivo de 1,09 GB: http://data.gdeltproject.org/events/GDELT.MASTERREDUCEDV2.1979-2013.zip, 1.088.704.384 bytes); GDELT 2.0 desde 2015 con actualización cada 15 minutos. No se descargó ninguna muestra"
+    },
+    "unidad": "evento-georreferenciado (diario)",
+    "variables": [
+      "CAMEO raíz 14 (protesta)",
+      "CAMEO 17 y 18 (coerción, ataque)",
+      "actores",
+      "lugar",
+      "tono"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "medios"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "calidad": "baja",
+    "notas": "Genera ruido: duplica eventos, depende de la prensa en inglés y confunde actores. La API de documentos limita a una consulta cada 5 segundos. Útil solo para contrastar fechas de picos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET a data.gdeltproject.org/gdeltv2/lastupdate.txt (200 text/plain; apunta a export, mentions y gkg del 5-dic-2026 14:30) y HEAD al archivo reducido 1979-2013 (200 application/zip, 1.088.704.384 bytes). No se descargó ninguna muestra.",
+      "fecha": "2026-12"
+    },
+    "cita": "Leetaru, K., Schrodt, P. (2013). GDELT: Global Data on Events, Language, and Tone, 1979-2012. ISA Annual Convention. https://www.gdeltproject.org/",
+    "parametros": []
+  },
+  {
+    "id": "carnegie-global-protest-tracker",
+    "nombre": "Global Protest Tracker (Carnegie Endowment): protestas antigubernamentales significativas desde 2017",
+    "tipo": "eventos",
+    "productor": "Carnegie Endowment for International Peace",
+    "url": "https://carnegieendowment.org/features/global-protest-tracker",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html (mapa y lista)",
+    "cobertura": {
+      "desde": 2017,
+      "hasta": 2026,
+      "huecos": "Sin descarga; Colombia aparece con los paros de nov-2019 y la protesta contra la reforma tributaria de abr-2021"
+    },
+    "unidad": "protesta significativa (nacional)",
+    "variables": [
+      "país",
+      "fecha de inicio",
+      "causa",
+      "resumen"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Sirve como lista de control de los grandes picos recientes; no es una base de eventos analizable.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: WebFetch a la página (200): «112 significant antigovernment protests ... in the last twelve months» (cifra mundial) y unas 15 entradas de Colombia, entre ellas National strikes (nov-2019) y 2021 tax proposal protests (abr-2021). Sin enlace de descarga de datos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Carnegie Endowment for International Peace. Global Protest Tracker. https://carnegieendowment.org/features/global-protest-tracker (consultado 5-dic-2026).",
+    "parametros": []
+  },
+  {
+    "id": "civicus-monitor-colombia",
+    "nombre": "CIVICUS Monitor: calificación del espacio cívico de Colombia",
+    "tipo": "indice",
+    "productor": "CIVICUS",
+    "url": "https://monitor.civicus.org/country/colombia/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "CIVICUS: términos del sitio",
+    "formato": "html",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2025,
+      "huecos": "La calificación vigente figura «bajo revisión»; la tabla anual de 2025 dice «reprimido»"
+    },
+    "unidad": "nacional-anual (calificación cualitativa)",
+    "variables": [
+      "calificación: abierto, estrechado, obstruido, reprimido, cerrado"
+    ],
+    "modulos": [
+      "sociedad",
+      "medios"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "calificacion",
+        "valor": {
+          "2018": "reprimido",
+          "2019": "reprimido",
+          "2020": "reprimido",
+          "2021": "reprimido",
+          "2022": "reprimido",
+          "2023": "reprimido",
+          "2024": "reprimido",
+          "2025": "reprimido"
+        },
+        "unidad": "categoría",
+        "contexto": "Ocho años seguidos (2018-2025) en «reprimido»; la página marca la calificación vigente como «bajo revisión»",
+        "donde": "página del país"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Escala cualitativa de 5 niveles: poca variación; solo valida el nivel, no la dinámica.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET a la página (200 text/html): la tabla trae ocho años (2025 a 2018) y las ocho calificaciones dicen «repressed»; la calificación vigente figura «Rating under review». Se corrigió el catálogo: el rango es 2018-2025, no 2018-2024.",
+      "fecha": "2026-12"
+    },
+    "cita": "CIVICUS Monitor. Colombia. https://monitor.civicus.org/country/colombia/ (consultado 5-dic-2026)."
+  },
+  {
+    "id": "vdem-sociedad-civil",
+    "nombre": "V-Dem v16: índice de participación de la sociedad civil e indicadores de organizaciones civiles (CSO)",
+    "tipo": "indice",
+    "productor": "Varieties of Democracy (V-Dem Institute, Universidad de Gotemburgo)",
+    "url": "https://v-dem.net/data/the-v-dem-dataset/",
+    "url_datos": "https://ourworldindata.org/grapher/civil-society-participation-index.csv",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "csv, dta, rds, sav (V-Dem); csv (Our World in Data, solo el índice agregado)",
+    "cobertura": {
+      "desde": 1789,
+      "hasta": 2025,
+      "huecos": "El CSV de Our World in Data trae el índice agregado v2x_cspart y puede ser de una versión anterior a la v16 (marzo de 2026)"
+    },
+    "unidad": "nacional-anual (expertos)",
+    "variables": [
+      "v2x_cspart (índice de participación de la sociedad civil)",
+      "v2cseeorgs (entrada y salida de OSC)",
+      "v2csreprss (represión de OSC)",
+      "v2cscnsult (consulta a OSC)",
+      "v2csstruc (estructura)",
+      "v2csprtcpt (entorno participativo)",
+      "v2csgender (participación de mujeres)",
+      "v2csantimv (movimientos antisistema)",
+      "v2csanmvch (carácter)",
+      "v2csrlgrep (represión de organizaciones religiosas)",
+      "v2csrlgcon (consulta a organizaciones religiosas)"
+    ],
+    "modulos": [
+      "sociedad",
+      "religion",
+      "politica",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "v2x_cspart_colombia",
+        "valor": {
+          "1900": 0.243,
+          "1950": 0.253,
+          "1960": 0.391,
+          "1970": 0.421,
+          "1980": 0.501,
+          "1990": 0.575,
+          "1995": 0.716,
+          "2005": 0.737,
+          "2010": 0.784,
+          "2015": 0.839,
+          "2018": 0.824,
+          "2020": 0.753,
+          "2022": 0.784,
+          "2023": 0.779,
+          "2024": 0.758
+        },
+        "unidad": "índice 0-1",
+        "contexto": "Sube de 0,42 (1970) a 0,84 (2015) y baja a 0,75 (2020); en 1990-1995 sube de 0,58 a 0,72 en pleno pico de violencia antisindical: mide libertad formal de organizarse, no la seguridad de sus líderes",
+        "donde": "CSV de Our World in Data, filas COL"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la única serie anual continua para 1970-2025 sobre sociedad civil, pero está construida por expertos y suaviza choques: el índice sube cuando la violencia contra sindicalistas llega a su pico (1995-1997). Úsese para tendencia de largo plazo y no para validar eventos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET al CSV de Our World in Data (1,1 MB, 200 text/csv): 237 filas de Colombia 1789-2025 y los 15 valores del catálogo coinciden con el CSV; la página de V-Dem muestra la v16 (marzo de 2026); el codebook v16 (PDF 3,6 MB) contiene los 11 códigos de variable citados (v2x_cspart, v2cseeorgs, v2csreprss, v2cscnsult, v2csstruc, v2csprtcpt, v2csgender, v2csantimv, v2csanmvch, v2csrlgrep, v2csrlgcon).",
+      "fecha": "2026-12"
+    },
+    "cita": "Coppedge, M. et al. V-Dem Dataset v16 (marzo de 2026). Varieties of Democracy Project. https://v-dem.net/data/the-v-dem-dataset/ ; Our World in Data, Civil society participation index."
+  },
+  {
+    "id": "lapop-americasbarometer",
+    "nombre": "Barómetro de las Américas (LAPOP): participación en protestas y organizaciones, Colombia",
+    "tipo": "encuesta",
+    "productor": "LAPOP Lab / Center for Global Democracy, Vanderbilt University",
+    "url": "https://www.vanderbilt.edu/cgd/data-access/",
+    "url_datos": "http://datasets.americasbarometer.org/database/",
+    "acceso": "abierto",
+    "licencia": "Datos públicos y gratuitos según la página de acceso",
+    "formato": "dta, csv, sav",
+    "cobertura": {
+      "desde": 2004,
+      "hasta": 2023,
+      "huecos": "Rondas bienales; los códigos de los ítems (protesta, reuniones de comités, junta de mejoras, partidos) no se confirmaron en el cuestionario"
+    },
+    "unidad": "individuo",
+    "variables": [
+      "participó en una manifestación o protesta",
+      "participación en reuniones de organizaciones religiosas, de padres, juntas comunales y asociaciones",
+      "confianza en instituciones",
+      "apoyo a la democracia"
+    ],
+    "modulos": [
+      "sociedad",
+      "opinion",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "calidad": "alta",
+    "notas": "Coincide con el módulo de opinión. Sirve para fijar qué parte de la población participa en protestas y juntas; la base se actualiza con cada ronda y los enlaces cambian.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: curl GET a la página de acceso de Vanderbilt (200: «free, unrestricted») y a ddl3.americasbarometer.org (200); no se descargó ningún archivo ni se comprobaron las olas de Colombia.",
+      "fecha": "2026-12"
+    },
+    "cita": "LAPOP Lab (Vanderbilt). AmericasBarometer. https://www.vanderbilt.edu/cgd/data-access/",
+    "parametros": []
+  },
+  {
+    "id": "wvs-colombia",
+    "nombre": "Encuesta Mundial de Valores (WVS): afiliación a organizaciones y acción política, Colombia",
+    "tipo": "encuesta",
+    "productor": "World Values Survey Association",
+    "url": "https://www.worldvaluessurvey.org/wvs.jsp",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Términos de la asociación WVS",
+    "formato": "dta, sav, csv",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No se verificaron las olas de Colombia"
+    },
+    "unidad": "individuo",
+    "variables": [
+      "pertenencia activa a organizaciones (iglesia, sindicato, partido, ambientales, profesionales)",
+      "firmó peticiones, asistió a manifestaciones, boicot"
+    ],
+    "modulos": [
+      "sociedad",
+      "opinion",
+      "religion"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "calidad": "alta",
+    "notas": "Pista: las olas que incluyen a Colombia no se confirmaron; verificar en la lista de países por ola antes de usarla.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F08: curl GET a worldvaluessurvey.org/wvs.jsp (200 text/html; la página nombra la ola 8 pero no lista países). No se comprobaron las olas de Colombia ni se descargó nada.",
+      "fecha": "2026-12"
+    },
+    "cita": "Haerpfer, C. et al. (eds.). World Values Survey. JD Systems Institute y WVSA Secretariat. https://www.worldvaluessurvey.org/",
+    "parametros": []
+  },
+  {
+    "id": "latinobarometro",
+    "nombre": "Latinobarómetro: participación, confianza y protesta, Colombia",
+    "tipo": "encuesta",
+    "productor": "Corporación Latinobarómetro",
+    "url": "https://www.latinobarometro.org/",
+    "url_datos": "https://www.latinobarometro.org/latOnline.jsp",
+    "acceso": "registro_gratuito",
+    "licencia": "Términos de la Corporación Latinobarómetro",
+    "formato": "dta, sav; análisis en línea",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No se verificó el año de la primera ola de Colombia ni las preguntas de protesta"
+    },
+    "unidad": "individuo",
+    "variables": [
+      "confianza en instituciones",
+      "disposición a protestar",
+      "apoyo a la democracia"
+    ],
+    "modulos": [
+      "sociedad",
+      "opinion",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Corresponde sobre todo al agente de opinión; aquí se deja como cruce.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: curl GET a la página y al análisis en línea (200 text/html; la página de análisis es JavaScript y no muestra olas ni países); sin descarga ni comprobación de las olas de Colombia.",
+      "fecha": "2026-12"
+    },
+    "cita": "Corporación Latinobarómetro. https://www.latinobarometro.org/",
+    "parametros": []
+  },
+  {
+    "id": "dane-ecp-cultura-politica",
+    "nombre": "Encuesta de Cultura Política (ECP), DANE",
+    "tipo": "encuesta",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/gobierno/cultura-politica",
+    "url_datos": "https://www.dane.gov.co/files/operaciones/ECP/anex-ECP-CapitalSocial-2023.xls",
+    "acceso": "abierto",
+    "licencia": "Datos abiertos del DANE (atribución)",
+    "formato": "xls (anexos), pdf; microdatos en el catálogo central del DANE",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2023,
+      "huecos": "La encuesta es bienal; los resultados desagregados por región llegan desde 2019. Las ediciones anteriores no se verificaron"
+    },
+    "unidad": "individuo (18 años y más; 64.770 personas y 23.145 hogares en 2023)",
+    "variables": [
+      "participación",
+      "capital social (confianza, facilidad de organizarse)",
+      "elecciones y partidos",
+      "democracia",
+      "percepción de corrupción",
+      "servicio al ciudadano"
+    ],
+    "modulos": [
+      "sociedad",
+      "opinion",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "organizarse_facil_o_muy_facil",
+        "valor": 18.7,
+        "unidad": "% de personas de 18 años y más",
+        "contexto": "Capital social 2023",
+        "donde": "página de la ECP 2023"
+      },
+      {
+        "nombre": "confia_en_fuerzas_militares",
+        "valor": 24.9,
+        "unidad": "% de personas",
+        "contexto": "Institución en la que más confían; ECP 2023",
+        "donde": "página de la ECP 2023"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Única encuesta oficial sobre capital social y participación. Sin serie de largo plazo verificada.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET a la página de la ECP (200): «el 18,7% considera que es fácil y muy fácil organizarse», Fuerzas Militares 24,9%, recolección oct-dic 2023 con 64.770 personas de 18 años y más y 23.145 hogares, periodicidad bienal. El anexo anex-ECP-CapitalSocial-2023.xls responde 200 application/vnd.ms-excel (1,3 MB) y no se abrió.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2024). Encuesta de Cultura Política (ECP) 2023. Bogotá."
+  },
+  {
+    "id": "rues-esal-confecamaras",
+    "nombre": "RUES: Personas naturales, jurídicas y entidades sin ánimo de lucro (Confecámaras, datos.gov.co)",
+    "tipo": "microdatos",
+    "productor": "Confecámaras (Registro Único Empresarial y Social)",
+    "url": "https://www.datos.gov.co/d/c82u-588k",
+    "url_datos": "https://www.datos.gov.co/resource/c82u-588k.json",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "json (API SODA), csv",
+    "cobertura": {
+      "desde": 1996,
+      "hasta": 2026,
+      "huecos": "Casi sin entidades antes de 1996 (123 matrículas de las siete formas de ESAL entre 1971 y 1995); el pico de 1996-1997 es de registro, no de creación. Las juntas de acción comunal casi no están (418 registros contra 63.833 organizaciones de acción comunal)"
+    },
+    "unidad": "registro de matrícula (9.466.228 filas; incluye ESAL, sociedades y personas naturales)",
+    "variables": [
+      "cámara de comercio",
+      "organización jurídica (fundaciones, corporaciones, asociaciones agropecuarias y campesinas, entidades ambientalistas, juntas, asociaciones indígenas, cooperativas, mutuales)",
+      "fecha de matrícula",
+      "fecha de renovación",
+      "estado",
+      "CIIU"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "esal_siete_formas_registros",
+        "valor": {
+          "total": 203084,
+          "activas": 170561,
+          "canceladas": 17206
+        },
+        "unidad": "registros",
+        "contexto": "Cuenta de siete formas jurídicas de ESAL (fundaciones, corporaciones, demás organizaciones civiles, asociaciones agropecuarias y campesinas, ambientalistas, juntas, asociación agropecuaria territorial municipal)",
+        "donde": "consulta SODA agrupada por organizacion_juridica y estado_matricula"
+      },
+      {
+        "nombre": "esal_nuevas_por_ano",
+        "valor": {
+          "1997": 10043,
+          "2001": 7286,
+          "2008": 7356,
+          "2016": 7889,
+          "2020": 5152,
+          "2024": 7818
+        },
+        "unidad": "matrículas por año",
+        "contexto": "Sin tendencia: de 5.000 a 8.000 al año desde 1998; la caída de 2020 es de la pandemia",
+        "donde": "consulta SODA por año de fecha_matricula"
+      },
+      {
+        "nombre": "organizaciones_por_forma",
+        "valor": {
+          "asociaciones_agropecuarias_y_campesinas": 12678,
+          "entidades_ambientalistas": 1334,
+          "asociaciones_creadas_en_comunidades_indigenas": 75326,
+          "asociaciones_de_utilidad_comun": 72861,
+          "fundaciones": 51387,
+          "corporaciones": 40882
+        },
+        "unidad": "registros",
+        "contexto": "Total de cada forma jurídica en la base completa (activos y cancelados)",
+        "donde": "consulta SODA agrupada por organizacion_juridica"
+      },
+      {
+        "nombre": "esal_siete_formas_desglose",
+        "valor": {
+          "demas_organizaciones_civiles_corporaciones_fundaciones": 95996,
+          "fundaciones": 51387,
+          "corporaciones": 40882,
+          "asociaciones_agropecuarias_y_campesinas": 12678,
+          "entidades_ambientalistas": 1334,
+          "juntas_de_accion_comunal": 418,
+          "asociacion_agropecuaria_territorial_municipal": 389
+        },
+        "unidad": "registros (activos y cancelados)",
+        "contexto": "Suma 203.084. NO incluye las «asociaciones de utilidad común» (72.861) ni las creadas para actividades en comunidades indígenas (75.326) que figuran en organizaciones_por_forma: el universo ESAL del RUES es mayor que el de las siete formas",
+        "donde": "consulta SODA agrupada por organizacion_juridica"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Los registros son de 'persona jurídica': no mide actividad ni afiliados. Antes de 1996 la ESAL no pasaba por las cámaras (hipótesis: Decreto 2150 de 1995, sin verificar). Para 1970-1995 hay que acudir a personerías jurídicas de gobernaciones y del Ministerio de Justicia: sin datos digitales encontrados. Verificación: el conjunto tiene además formas de ESAL fuera de las siete, como utilidad común (72.861), comunidades indígenas (75.326), padres de familia (4.957 y 4.208), cooperativas y mutuales; no sumar organizaciones_por_forma con el total de las siete.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: API SODA datos.gov.co c82u-588k (CC BY-SA 4.0): 9.466.228 filas. Las siete formas son «demás organizaciones civiles, corporaciones, fundaciones» 95.996, fundaciones 51.387, corporaciones 40.882, asociaciones agropecuarias y campesinas 12.678, ambientalistas 1.334, juntas de acción comunal 418 y asociación agropecuaria territorial municipal 389 = 203.084 (activas 170.561, canceladas 17.206). Matrículas por año (1997 10.043; 2001 7.286; 2008 7.356; 2016 7.889; 2020 5.152; 2024 7.818) y 123 matrículas en 1971-1995 coinciden; mínimo 5.152 y máximo 7.889 de 1998 a 2025.",
+      "fecha": "2026-12"
+    },
+    "cita": "Confecámaras. Personas Naturales, Personas Jurídicas y Entidades Sin Animo de Lucro (RUES). Datos Abiertos Colombia, https://www.datos.gov.co/d/c82u-588k (consultado 5-dic-2026)."
+  },
+  {
+    "id": "dane-esales-2016-2017",
+    "nombre": "Estadística del Registro de Entidades sin Ánimo de Lucro (ESALES) 2016-2017, microdatos del DANE",
+    "tipo": "microdatos",
+    "productor": "Unidad Administrativa Especial de Organizaciones Solidarias (UAEOS), publicado por el DANE",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/474",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": "Catálogo Central de Datos del DANE (acceso bajo solicitud en la plataforma)",
+    "formato": "microdatos DDI",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2017,
+      "huecos": "Solo un corte"
+    },
+    "unidad": "entidad sin ánimo de lucro",
+    "variables": [
+      "tipo de entidad",
+      "ubicación",
+      "actividad"
+    ],
+    "modulos": [
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "calidad": "media",
+    "notas": "El DANE indica que Confecámaras creó los procedimientos para que todas las cámaras reportaran las ESAL; sirve de universo de 2016-2017 para cotejar el RUES. Las variables exactas no se verificaron.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: curl GET a la ficha del catálogo central (200): «ESALES-2016-2017», creada el 17-jul-2017, 43.874 visitas y 7.016 descargas. Sin descarga de los microdatos.",
+      "fecha": "2026-12"
+    },
+    "cita": "UAEOS (2017). Estadística del Registro de Entidades sin Ánimo de Lucro, ESALES 2016-2017. DANE, Catálogo Central de Datos, https://microdatos.dane.gov.co/index.php/catalog/474",
+    "parametros": []
+  },
+  {
+    "id": "dian-esal-regimen-tributario-especial",
+    "nombre": "Entidades sin ánimo de lucro del Régimen Tributario Especial (DIAN, datos.gov.co)",
+    "tipo": "serie",
+    "productor": "DIAN",
+    "url": "https://www.datos.gov.co/d/8tdc-u2ga",
+    "url_datos": "https://www.datos.gov.co/resource/8tdc-u2ga.json",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "json (API SODA), csv",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2022,
+      "huecos": "Solo 5 listados anuales"
+    },
+    "unidad": "entidad (NIT y razón social) por año",
+    "variables": [
+      "NIT",
+      "razón social",
+      "año"
+    ],
+    "modulos": [
+      "sociedad",
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "entidades_por_ano",
+        "valor": {
+          "2018": 106643,
+          "2019": 92849,
+          "2020": 49168,
+          "2021": 46203,
+          "2022": 45175
+        },
+        "unidad": "entidades en el régimen especial",
+        "contexto": "Cae 58% entre 2018 y 2022",
+        "donde": "consulta SODA agrupada por año"
+      }
+    ],
+    "calidad": "media",
+    "notas": "El salto a la baja mezcla salidas reales y reglas de calificación; falta la norma que lo explica. Útil para la base tributaria de las ESAL.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: API SODA 8tdc-u2ga (CC BY-SA 4.0): 340.038 filas; conteo por año a_o: 2018 106.643; 2019 92.849; 2020 49.168; 2021 46.203; 2022 45.175. Caída 2018-2022 = 57,6%. Coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "DIAN. Entidades sin ánimo de lucro del Régimen Tributario Especial. Datos Abiertos Colombia, https://www.datos.gov.co/d/8tdc-u2ga"
+  },
+  {
+    "id": "conpes-3955-accion-comunal",
+    "nombre": "CONPES 3955 de 2018: Estrategia para el fortalecimiento de la acción comunal en Colombia",
+    "tipo": "documento",
+    "productor": "DNP y Ministerio del Interior",
+    "url": "https://colaboracion.dnp.gov.co/CDT/Conpes/Econ%C3%B3micos/3955.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Documento oficial público",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1958,
+      "hasta": 2018,
+      "huecos": "Cifras con corte a noviembre de 2018"
+    },
+    "unidad": "nacional",
+    "variables": [
+      "organizaciones de acción comunal por grado",
+      "afiliados",
+      "participación de mujeres y jóvenes",
+      "estructura de la acción comunal"
+    ],
+    "modulos": [
+      "sociedad",
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "organizaciones_de_accion_comunal",
+        "valor": 63833,
+        "unidad": "organizaciones (nov-2018)",
+        "contexto": "Con 6.498.321 afiliados, más de 13% de la población",
+        "donde": "CONPES 3955, introducción"
+      },
+      {
+        "nombre": "afiliados_a_accion_comunal",
+        "valor": 6498321,
+        "unidad": "personas (nov-2018)",
+        "contexto": "Fuente: Ministerio del Interior",
+        "donde": "CONPES 3955, introducción"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La acción comunal (Ley 743 de 2002; desde 1958) es la capa organizada más extensa del territorio y la que sufre más asesinatos de líderes (ver De-Arteaga y Boecking, 2019). Sin serie histórica de afiliación.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: PDF de 486 KB (200 application/pdf) leído con pdftotext: «63.833 Organizaciones de Acción Comunal ... aproximadamente 6.498.321 residentes ... más del 13 % de la población» (introducción y diagnóstico, según el Ministerio del Interior, 2018). Coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "DNP (2018). Documento CONPES 3955: Estrategia para el fortalecimiento de la acción comunal en Colombia. Bogotá."
+  },
+  {
+    "id": "de-arteaga-boecking-jac-2019",
+    "nombre": "Killings of social leaders in the Colombian post-conflict: data analysis for investigative journalism (De-Arteaga y Boecking)",
+    "tipo": "estudio",
+    "productor": "Universidad Carnegie Mellon (arXiv)",
+    "url": "https://arxiv.org/abs/1906.08206",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "arXiv",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2012,
+      "hasta": 2017,
+      "huecos": "Registros de la Fiscalía General de la Nación"
+    },
+    "unidad": "homicidio de líder en proceso de la Fiscalía",
+    "variables": [
+      "homicidios de líderes de Juntas de Acción Comunal",
+      "municipio",
+      "año"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Muestra un aumento fuerte de homicidios de líderes de JAC tras el acuerdo de paz. No se extrajo la tabla de cifras.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: API de arXiv (200): título, autores y resumen coinciden («official records ... General Attorney's Office spanning 2012 to 2017», aumento de homicidios de líderes de Juntas de Acción Comunal). El PDF no se descargó ni se extrajeron cifras; la entrada no tiene parámetros.",
+      "fecha": "2026-12"
+    },
+    "cita": "De-Arteaga, M., Boecking, B. (2019). Killings of social leaders in the Colombian post-conflict: Data analysis for investigative journalism. arXiv:1906.08206.",
+    "parametros": []
+  },
+  {
+    "id": "cnmh-sievcac-asesinatos-selectivos",
+    "nombre": "SIEVCAC: víctimas de asesinatos selectivos (Centro Nacional de Memoria Histórica, datos.gov.co)",
+    "tipo": "eventos",
+    "productor": "Centro Nacional de Memoria Histórica (Observatorio de Memoria y Conflicto)",
+    "url": "https://centrodememoriahistorica.gov.co/observatorio-de-memoria-y-conflicto/",
+    "url_datos": "https://www.datos.gov.co/resource/djr9-7s3i.json",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "json (API SODA), csv",
+    "cobertura": {
+      "desde": 1944,
+      "hasta": 2026,
+      "huecos": "Solo casos que el CNMH vincula al conflicto armado. 163.661 de 184.942 víctimas (88%) no traen el tipo de población vulnerable. Corte 30-sep-2026; 1.672 víctimas traen año 0 (sin fecha) y 2026 es parcial (116 hasta el corte); los conteos 1970-2026 excluyen esas filas"
+    },
+    "unidad": "víctima con municipio DANE, año, mes y día",
+    "variables": [
+      "código DANE del municipio",
+      "año, mes, día",
+      "sexo",
+      "etnia",
+      "ocupación",
+      "tipo de población vulnerable",
+      "militante político",
+      "fuerza o grupo armado",
+      "edad",
+      "latitud y longitud"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "politica",
+      "medios",
+      "religion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "victimas_con_etiqueta_sindical",
+        "valor": 1406,
+        "unidad": "víctimas 1970-2026 (SINDICALISTA + LÍDER SINDICAL)",
+        "contexto": "Pico de 114 en 2001; 22 en 1986, 84 en 1988, 92 en 1992, 88 en 1996. Muy por debajo de la ENS (3.166 homicidios 1973-2018)",
+        "donde": "consulta SODA por tipo_de_poblaci_n_vulnerable y año"
+      },
+      {
+        "nombre": "victimas_lideres_comunitarios_campesinos_indigenas_defensores",
+        "valor": 4194,
+        "unidad": "víctimas 1970-2026",
+        "contexto": "LÍDER COMUNITARIO, CAMPESINO, INDÍGENA, AUTORIDAD INDÍGENA, LÍDER CÍVICO y DEFENSOR DE DDHH; entre 100 y 170 al año entre 1996 y 2005 y de nuevo entre 2016 y 2025",
+        "donde": "consulta SODA"
+      },
+      {
+        "nombre": "victimas_periodistas",
+        "valor": 217,
+        "unidad": "víctimas 1979-2026",
+        "contexto": "Pico de 14 en 2001",
+        "donde": "consulta SODA"
+      },
+      {
+        "nombre": "victimas_por_ano_total",
+        "valor": {
+          "1985": 1440,
+          "1990": 4095,
+          "1995": 6693,
+          "2000": 13208,
+          "2002": 16159,
+          "2005": 6624,
+          "2010": 1048,
+          "2015": 392,
+          "2018": 568,
+          "2022": 720,
+          "2025": 460
+        },
+        "unidad": "víctimas de asesinatos selectivos",
+        "contexto": "Curva del conflicto: máximo en 2002",
+        "donde": "consulta SODA por año"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la única base abierta con municipio y año para 1970-1990 que distingue sindicalistas, líderes campesinos, indígenas, concejales, periodistas y miembros de comunidades religiosas. Hay 1.105 municipios con registros desde 1970. Subregistra frente a la ENS y a Indepaz. Comparte tablas con otras modalidades (SIEVCAC: masacres, desaparición, etc.).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: API SODA djr9-7s3i (CC BY-SA 4.0, corte 30-09-2026): count = 184.942; año y tipo de población coinciden con el catálogo (1985 1.440; 1990 4.095; 1995 6.693; 2000 13.208; 2002 16.159; 2005 6.624; 2010 1.048; 2015 392; 2018 568; 2022 720; 2025 460; 163.661 sin etiqueta = 88%). De 1970 a 2026: sindicalistas 1.406 (SINDICALISTA 1.042 + LÍDER SINDICAL 388 es 1.430 en toda la tabla; pico 114 en 2001), líderes 4.194 y periodistas 217 (primer año 1979, pico 14 en 2001); 1.105 municipios con registros desde 1970 (813 de 1970 a 1990).",
+      "fecha": "2026-12"
+    },
+    "cita": "Centro Nacional de Memoria Histórica. SIEVCAC - Víctimas AS Asesinatos Selectivos (corte 30-sep-2026). Datos Abiertos Colombia, https://www.datos.gov.co/d/djr9-7s3i"
+  },
+  {
+    "id": "cnmh-iniciativas-memoria-historica",
+    "nombre": "Iniciativas de Memoria Histórica acompañadas por el CNMH (organizaciones sociales y de víctimas)",
+    "tipo": "serie",
+    "productor": "Centro Nacional de Memoria Histórica",
+    "url": "https://www.datos.gov.co/d/vra9-evf3",
+    "url_datos": "https://www.datos.gov.co/resource/vra9-evf3.json",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "json (API SODA), csv",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2021,
+      "huecos": "Solo 166 registros; año de inicio del acompañamiento sin verificar"
+    },
+    "unidad": "iniciativa u organización acompañada",
+    "variables": [
+      "año de inicio del acompañamiento",
+      "departamento y municipio",
+      "carácter del actor social",
+      "tipo de apoyo",
+      "enfoques"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "calidad": "baja",
+    "notas": "Muestra pequeña y no representativa; sirve para ver qué tipo de actor social (víctimas, comunidades, étnicos) hace memoria.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: API SODA vra9-evf3 (CC BY-SA 4.0): 166 filas y 37 columnas según la ficha.",
+      "fecha": "2026-12"
+    },
+    "cita": "Centro Nacional de Memoria Histórica. Iniciativas de Memoria Histórica Acompañadas por el CNMH. Datos Abiertos Colombia, https://www.datos.gov.co/d/vra9-evf3",
+    "parametros": []
+  },
+  {
+    "id": "unidad-victimas-ruv-cifras",
+    "nombre": "Registro Único de Víctimas (RUV): cifras de víctimas por hechos, municipal (Unidad para las Víctimas, datos.gov.co)",
+    "tipo": "serie",
+    "productor": "Unidad para la Atención y Reparación Integral a las Víctimas",
+    "url": "https://www.unidadvictimas.gov.co/registro-unico-de-victimas-ruv/",
+    "url_datos": "https://www.datos.gov.co/resource/9qih-4vkc.json",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "json (API SODA), csv",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2026,
+      "huecos": "La tabla de datos.gov.co solo trae el año en curso (11.566.909 filas, actualización mensual); el histórico se pide en la página de la Unidad"
+    },
+    "unidad": "municipio-hecho victimizante (con etnia, sexo, ciclo vital, discapacidad)",
+    "variables": [
+      "municipio de ocurrencia",
+      "hecho victimizante",
+      "etnia",
+      "sexo",
+      "ciclo vital",
+      "personas por ocurrencia, declaración y ubicación",
+      "eventos"
+    ],
+    "modulos": [
+      "territorio",
+      "sociedad",
+      "estado"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "calidad": "media",
+    "notas": "Se anota aquí por el peso político de las organizaciones de víctimas (Ley 1448 de 2011) y por el desglose étnico. Es el insumo principal del módulo de territorio, no de este.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: API SODA 9qih-4vkc: 11.566.909 filas; la ficha dice «Información del Año en Curso» con actualización mensual y remite al histórico en la Unidad; una fila de muestra trae fecha_corte 31/07/2024.",
+      "fecha": "2026-12"
+    },
+    "cita": "Unidad para las Víctimas. Cifras de víctimas por hechos municipal. Datos Abiertos Colombia, https://www.datos.gov.co/d/9qih-4vkc",
+    "parametros": []
+  },
+  {
+    "id": "somos-defensores-siaddhh",
+    "nombre": "Informes anuales y semestrales del Programa Somos Defensores (SIADDHH): agresiones contra personas defensoras de derechos humanos",
+    "tipo": "documento",
+    "productor": "Programa Somos Defensores",
+    "url": "https://somosdefensores.org/informes-anuales/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Informes públicos de la ONG",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1999,
+      "hasta": 2025,
+      "huecos": "La organización nace en 1999; el año de arranque de la serie SIADDHH no se verificó. Informes anuales hasta el de 2025 (publicado en abril de 2026)"
+    },
+    "unidad": "nacional-anual con desglose por departamento y tipo de agresión",
+    "variables": [
+      "homicidios",
+      "amenazas",
+      "atentados",
+      "detenciones",
+      "desapariciones",
+      "autor presunto",
+      "sector"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "calidad": "media",
+    "notas": "Fuente de los datos del estudio de Prem et al. sobre asesinatos de líderes. Sin base descargable verificada: toca extraer tablas de los informes.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: curl GET a la página (200): lista el informe anual 2025 («Promesas rotas», 14-abr-2026), el 2024 («Sin protección», 10-abr-2025) y el 2023 («Puntos suspensivos», 16-may-2024). No se leyó ningún informe.",
+      "fecha": "2026-12"
+    },
+    "cita": "Programa Somos Defensores. Informes anuales. https://somosdefensores.org/informes-anuales/",
+    "parametros": []
+  },
+  {
+    "id": "indepaz-lideres-asesinados",
+    "nombre": "Observatorio de Indepaz: asesinatos de líderes sociales y defensores de derechos humanos (balance 2025)",
+    "tipo": "serie",
+    "productor": "Instituto de Estudios para el Desarrollo y la Paz (Indepaz)",
+    "url": "https://indepaz.org.co/",
+    "url_datos": "https://indepaz.org.co/wp-content/uploads/2026/01/Comunidades-en-medio-de-la-violencia-balance-2025-2_compressed.pdf",
+    "acceso": "abierto",
+    "licencia": "Informes públicos de la ONG",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2025,
+      "huecos": "La serie del informe empieza en 2016 (firma del acuerdo); antes no hay"
+    },
+    "unidad": "nacional-anual (con departamentos y municipios afectados)",
+    "variables": [
+      "asesinatos de líderes y defensores",
+      "meses",
+      "departamentos",
+      "firmantes del acuerdo",
+      "masacres"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "lideres_asesinados",
+        "valor": {
+          "2016": 109,
+          "2017": 163,
+          "2018": 249,
+          "2019": 218,
+          "2020": 252,
+          "2021": 165,
+          "2022": 187,
+          "2023": 188,
+          "2024": 173,
+          "2025": 187
+        },
+        "unidad": "asesinatos por año",
+        "contexto": "En años de elección presidencial los asesinatos tienden a subir (2018 y 2022)",
+        "donde": "Indepaz, balance 2025, gráfica 'Asesinato de personas líderes y defensoras de DDHH (2016-2025)'"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Conteo propio con fuentes de organizaciones, víctimas y medios, verificado después; otras fuentes (Defensoría, Fiscalía, ONU) dan cifras distintas. Sirve de piso reciente, no de serie larga.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: PDF de 4,9 MB (200 application/pdf) leído con pdftotext: la serie 2016-2025 aparece como texto («109 163 249 218 252 165 187 188 173 187») y el informe cita 249 en 2018 y 252 en 2020. Coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Indepaz (2026). Comunidades en medio de la violencia: balance 2025. Observatorio de Indepaz, Bogotá."
+  },
+  {
+    "id": "defensoria-alertas-tempranas",
+    "nombre": "Sistema de Alertas Tempranas de la Defensoría del Pueblo",
+    "tipo": "portal",
+    "productor": "Defensoría del Pueblo",
+    "url": "https://www.defensoria.gov.co/alertas-tempranas",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Documentos oficiales públicos",
+    "formato": "pdf (alertas y reportes)",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2026,
+      "huecos": "No se verificaron el año de inicio ni la lista de alertas"
+    },
+    "unidad": "alerta por municipio o región",
+    "variables": [
+      "alertas tempranas",
+      "riesgo de violaciones masivas de derechos",
+      "grupos de riesgo (líderes, comunidades étnicas, campesinas)"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "validacion",
+      "estructura"
+    ],
+    "calidad": "media",
+    "notas": "Es la fuente oficial de riesgo sobre líderes y comunidades. No se probó la descarga de alertas.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: curl GET a la página (200 text/html, 498 KB): «Alertas Tempranas - Defensoría»; no se leyó ninguna alerta ni hay base descargable verificada.",
+      "fecha": "2026-12"
+    },
+    "cita": "Defensoría del Pueblo. Alertas tempranas. https://www.defensoria.gov.co/alertas-tempranas",
+    "parametros": []
+  },
+  {
+    "id": "indepaz-temblores-paro-2021-cifras",
+    "nombre": "Cifras de la violencia en el marco del Paro Nacional 2021 (Indepaz y Temblores ONG, junio de 2021)",
+    "tipo": "documento",
+    "productor": "Indepaz y Temblores ONG",
+    "url": "https://openfuture.eu/wp-content/uploads/2022/11/202211_informe-violencias-en-el-marco-del-paro-nacional-2021.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Documento público de las ONG (copia alojada por Open Future)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2021,
+      "hasta": 2021,
+      "huecos": "Corte 28-abr a 28-jun-2021; la cifra de muertos cambia según el conteo (Fiscalía da menos)"
+    },
+    "unidad": "evento: homicidio, lesión ocular, violencia sexual, detención arbitraria, por departamento y municipio",
+    "variables": [
+      "homicidios por presunto autor",
+      "detenciones arbitrarias",
+      "violencia física",
+      "violencia ocular",
+      "violencia sexual",
+      "departamento y municipio"
+    ],
+    "modulos": [
+      "sociedad",
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "homicidios_en_el_marco_del_paro",
+        "valor": 75,
+        "unidad": "personas asesinadas",
+        "contexto": "44 con presunta autoría de la fuerza pública; 73 hombres y 2 mujeres",
+        "donde": "diapositiva 'Cifras alianza Indepaz-Temblores'"
+      },
+      {
+        "nombre": "detenciones_arbitrarias",
+        "valor": 1832,
+        "unidad": "casos",
+        "contexto": "Además 1.468 casos de violencia física y 3.486 de violencia policial; 83 víctimas de violencia ocular y 28 de violencia sexual",
+        "donde": "ídem"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Parte interesada (ONG) con triangulación declarada: defensores en terreno, testimonios, prensa y documentos oficiales. El gobierno informó 26 muertos y 979 heridos en mayo de 2021, según una búsqueda: sin fuente primaria verificada. El texto se rotula como del 2022 por la copia, pero el contenido es de junio de 2021.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: PDF (200 application/pdf) leído con pdftotext: «Desde el 28 de abril hasta el 28 de junio de 2021»; 75 asesinatos (44 con presunta autoría de la fuerza pública; 73 hombres y 2 mujeres), 1.832 detenciones arbitrarias, 1.468 violencia física, 3.486 violencia policial, 83 violencia ocular y 28 violencia sexual. Coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Indepaz y Temblores ONG (2021). Cifras de la violencia en el marco del Paro Nacional 2021. Observatorio de Conflictividades y DDHH, junio de 2021."
+  },
+  {
+    "id": "temblores-indepaz-paiis-informe-cidh-2021",
+    "nombre": "Informe de Temblores ONG, Indepaz y PAIIS a la CIDH sobre el uso de la fuerza pública en las protestas del 28-abr al 31-may de 2021",
+    "tipo": "documento",
+    "productor": "Temblores ONG, Indepaz y PAIIS",
+    "url": "https://derecho.uniandes.edu.co/wp-content/uploads/2024/04/informe-cidh-version-conjuntafinal.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Documento público",
+    "formato": "pdf (342 KB)",
+    "cobertura": {
+      "desde": 2021,
+      "hasta": 2021,
+      "huecos": "Cuatro semanas del paro"
+    },
+    "unidad": "informe jurídico con casos",
+    "variables": [
+      "uso de armas de fuego",
+      "armamento de letalidad reducida",
+      "gases",
+      "detenciones",
+      "violencia sexual",
+      "traumas oculares",
+      "desapariciones"
+    ],
+    "modulos": [
+      "sociedad",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "calidad": "media",
+    "notas": "Describe el patrón de fuerza pública contra manifestantes con estándares de la Corte IDH; sirve de estructura del mecanismo de represión.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: PDF de 342 KB (200 application/pdf) leído con pdftotext: portada «protestas acontecidas entre el 28 de abril y el 31 de mayo de 2021» y tabla de contenidos (introducción, estándares de la Corte IDH, incumplimiento del Estado). Sin cifras extraídas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Temblores ONG, Indepaz, PAIIS (2021). Informe a la CIDH sobre la violación sistemática de la Convención Americana en las protestas del 28 de abril al 31 de mayo de 2021.",
+    "parametros": []
+  },
+  {
+    "id": "temblores-bolillo-dios-y-patria",
+    "nombre": "Bolillo, Dios y Patria: informe sobre violencia policial en Colombia (Temblores ONG)",
+    "tipo": "documento",
+    "productor": "Temblores ONG",
+    "url": "https://www.temblores.org/bolillo-dios-y-patria",
+    "url_datos": "https://www.temblores.org/_files/ugd/7bbd97_f40a2b21f9074a208575720960581284.pdf",
+    "acceso": "abierto",
+    "licencia": "Documento público de la ONG",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Periodo del informe no verificado"
+    },
+    "unidad": "casos de violencia policial",
+    "variables": [
+      "homicidios, lesiones y detenciones por policías"
+    ],
+    "modulos": [
+      "sociedad",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "calidad": "media",
+    "notas": "Afirma que la violencia policial es estructural y no de unos pocos oficiales. Sin lectura del contenido. Verificación: el periodo analizado es 2017-2019 (texto del informe).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: PDF de 13,9 MB (200 application/pdf) descargado y leído con pdftotext (créditos y apertura): el informe estudia la violencia policial contra la ciudadanía durante 2017, 2018 y 2019 y el Código Nacional de Policía (2017). Periodo corregido de «sin verificar» a 2017-2019.",
+      "fecha": "2026-12"
+    },
+    "cita": "Temblores ONG. Bolillo, Dios y Patria. https://www.temblores.org/bolillo-dios-y-patria",
+    "parametros": []
+  },
+  {
+    "id": "mininterior-resguardos-indigenas-2020",
+    "nombre": "Resguardos indígenas a nivel nacional 2020 (Ministerio del Interior, datos.gov.co)",
+    "tipo": "serie",
+    "productor": "Ministerio del Interior",
+    "url": "https://www.datos.gov.co/d/epzt-64uw",
+    "url_datos": "https://www.datos.gov.co/resource/epzt-64uw.json",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "json (API SODA), csv",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2020,
+      "huecos": "Un solo corte (31-dic-2020)"
+    },
+    "unidad": "resguardo por municipio (966 filas)",
+    "variables": [
+      "departamento",
+      "municipio",
+      "código DANE del resguardo",
+      "nombre del resguardo",
+      "población proyectada"
+    ],
+    "modulos": [
+      "sociedad",
+      "tierra",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "poblacion_proyectada_en_resguardos",
+        "valor": 1221534,
+        "unidad": "personas (suma de 966 filas resguardo-municipio)",
+        "contexto": "Corte 31-dic-2020; un resguardo en varios municipios suma una fila por cada uno",
+        "donde": "suma de total_poblaci_n_proyecci"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Foto de un año; no hay serie de titulación. La serie de constitución de resguardos con fecha está en la Agencia Nacional de Tierras (ver ant-datos-abiertos-territorios-etnicos).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: API SODA epzt-64uw (CC BY-SA 4.0): 966 filas (842 códigos de resguardo distintos); la suma de total_poblaci_n_proyecci es 1.221.534; la ficha dice «Resguardos a nivel nacional a diciembre 31 de 2020». Coincide con el catálogo.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio del Interior. Resguardos Indígenas a Nivel Nacional 2020. Datos Abiertos Colombia, https://www.datos.gov.co/d/epzt-64uw"
+  },
+  {
+    "id": "ant-datos-abiertos-territorios-etnicos",
+    "nombre": "Datos abiertos de la Agencia Nacional de Tierras: resguardos indígenas formalizados y consejos comunitarios titulados",
+    "tipo": "portal",
+    "productor": "Agencia Nacional de Tierras (ANT)",
+    "url": "https://data-agenciadetierras.opendata.arcgis.com/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Datos abiertos del Estado (licencia por conjunto)",
+    "formato": "shp, geojson, servicios de entidades (ArcGIS)",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2026,
+      "huecos": "No se comprobó el campo de fecha de resolución ni la descarga de la capa"
+    },
+    "unidad": "polígono de territorio colectivo",
+    "variables": [
+      "resguardos indígenas formalizados",
+      "consejos comunitarios titulados"
+    ],
+    "modulos": [
+      "sociedad",
+      "tierra",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "calidad": "media",
+    "notas": "Si la capa trae fecha de resolución de constitución o titulación, da la serie 1990-2025 de territorios étnicos con base en la Constitución de 1991 y la Ley 70 de 1993. Pendiente: abrir la capa con un navegador.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: curl GET al portal ArcGIS (200 text/html). No se verificaron capas ni fechas de titulación (la lectura del servicio devolvió una respuesta vacía en la sesión anterior y no se repitió).",
+      "fecha": "2026-12"
+    },
+    "cita": "Agencia Nacional de Tierras. Portal de Datos Abiertos. https://data-agenciadetierras.opendata.arcgis.com/",
+    "parametros": []
+  },
+  {
+    "id": "dane-autorreconocimiento-etnico",
+    "nombre": "Autorreconocimiento étnico y enfoque diferencial (Censo 2018 y encuestas del DANE)",
+    "tipo": "portal",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/enfoque-diferencial-e-interseccional/autorreconocimiento-etnico",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Datos abiertos del DANE (atribución)",
+    "formato": "pdf, xlsx",
+    "cobertura": {
+      "desde": 2005,
+      "hasta": 2018,
+      "huecos": "Hay una discontinuidad grave entre los censos 2005 y 2018 en la población afrocolombiana"
+    },
+    "unidad": "persona (por departamento y municipio en el censo)",
+    "variables": [
+      "pueblos indígenas",
+      "población negra, afrocolombiana, raizal y palenquera",
+      "población Rrom"
+    ],
+    "modulos": [
+      "sociedad",
+      "tierra",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "poblacion_negra_afro_raizal_palenquera_2018",
+        "valor": 4671160,
+        "unidad": "personas (cifra oficial)",
+        "contexto": "El DANE fijó esa cifra oficial por problemas de la pregunta censal; el DANE publica un análisis de la dinámica intercensal 2005-2018",
+        "donde": "página 'Enfoque Étnico'"
+      },
+      {
+        "nombre": "poblacion_indigena_censos_2005_2018",
+        "valor": {
+          "2005": 1392623,
+          "2018": 1905617
+        },
+        "unidad": "personas que se autorreconocieron indígenas",
+        "contexto": "Aumento de 36,8% entre el Censo 2005 y el Censo 2018",
+        "donde": "página «Enfoque Étnico» del DANE"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Para los movimientos étnicos hace falta el denominador poblacional y su discontinuidad. La cifra oficial afro de 2018 no es el dato censal directo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET a la página (200): «estimó la población Negra, Afrocolombiana, Raizal y Palenquera, con carácter oficial, en 4.671.160 personas para 2018» y «la población indígena aumentó 36,8%, pasando de 1.392.623 a 1.905.617» entre 2005 y 2018. Se agregó el parámetro indígena.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Enfoque étnico: autorreconocimiento étnico. https://www.dane.gov.co/"
+  },
+  {
+    "id": "onic-portal",
+    "nombre": "Organización Nacional Indígena de Colombia (ONIC): portal y comunicados",
+    "tipo": "portal",
+    "productor": "ONIC",
+    "url": "https://www.onic.org.co/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No se encontró base de datos ni serie descargable"
+    },
+    "unidad": "no aplica",
+    "variables": [
+      "comunicados",
+      "denuncias de violencia contra pueblos indígenas",
+      "posición del movimiento indígena"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "tierra"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "calidad": "media",
+    "notas": "Es fuente del actor (qué pide y cómo se organiza), no de series. Para medir su movilización se usan la BDLS (convocante étnico) y el SIEVCAC (líderes indígenas).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: curl GET a la página principal (200 text/html, «ONIC – Organización Nacional Indígena de Colombia»). Sin series.",
+      "fecha": "2026-12"
+    },
+    "cita": "ONIC. https://www.onic.org.co/ (consultado 5-dic-2026).",
+    "parametros": []
+  },
+  {
+    "id": "anzorc-portal",
+    "nombre": "Asociación Nacional de Zonas de Reserva Campesina (ANZORC): portal",
+    "tipo": "portal",
+    "productor": "ANZORC",
+    "url": "https://anzorc.com/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "No se encontró base de datos ni serie descargable"
+    },
+    "unidad": "no aplica",
+    "variables": [
+      "campañas",
+      "asambleas",
+      "coordinadora de mujeres de las ZRC",
+      "guardias campesinas"
+    ],
+    "modulos": [
+      "sociedad",
+      "tierra",
+      "politica"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "calidad": "media",
+    "notas": "Muestra la organización campesina (guardias, asambleas, escuelas). Para medir las zonas de reserva campesina (hectáreas, fechas) hay que ir a la ANT.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F08: curl GET a la página principal (200 text/html, «Anzorc»; menciona Zonas de Reserva Campesina y la Coordinadora Nacional de Mujeres). Sin series.",
+      "fecha": "2026-12"
+    },
+    "cita": "ANZORC. https://anzorc.com/ (consultado 5-dic-2026).",
+    "parametros": []
+  },
+  {
+    "id": "mininterior-dancp-consulta-previa",
+    "nombre": "Dirección de la Autoridad Nacional de Consulta Previa (Ministerio del Interior) y Decreto 2353 de 2019",
+    "tipo": "documento",
+    "productor": "Ministerio del Interior",
+    "url": "https://www.mininterior.gov.co/direccion-de-autoridad-nacional-y-consulta-previa/",
+    "url_datos": "https://www.mininterior.gov.co/wp-content/uploads/2023/05/decreto-2353-del-26-diciembre-de-2019.pdf",
+    "acceso": "abierto",
+    "licencia": "Normas y páginas oficiales",
+    "formato": "html, pdf",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2026,
+      "huecos": "No se encontró serie de consultas por año"
+    },
+    "unidad": "institucional",
+    "variables": [
+      "funciones de la autoridad de consulta previa",
+      "estructura (subdirecciones técnica, de gestión y corporativa)"
+    ],
+    "modulos": [
+      "sociedad",
+      "tierra",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "calidad": "media",
+    "notas": "Estructura institucional (quién decide la consulta) sin datos de consultas realizadas. Para número de consultas por año se debe pedir información al ministerio: pendiente. La jurisprudencia base es la sentencia SU-039 de 1997.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET a la página de la Dirección (200) y al Decreto 2353 del 26-dic-2019 (PDF de 2,8 MB, 200 application/pdf, texto leído: «la consulta previa es un derecho colectivo fundamental»). No hay cifras de consultas por año.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio del Interior. Dirección de la Autoridad Nacional de Consulta Previa; Decreto 2353 de 2019.",
+    "parametros": []
+  },
+  {
+    "id": "corte-constitucional-su039-1997",
+    "nombre": "Sentencia SU-039 de 1997 de la Corte Constitucional: consulta previa a comunidades indígenas",
+    "tipo": "documento",
+    "productor": "Corte Constitucional de Colombia",
+    "url": "https://www.corteconstitucional.gov.co/relatoria/1997/SU039-97.htm",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Jurisprudencia pública",
+    "formato": "html",
+    "cobertura": {
+      "desde": 1997,
+      "hasta": 1997,
+      "huecos": null
+    },
+    "unidad": "sentencia",
+    "variables": [
+      "derecho a la consulta previa",
+      "proyectos en territorios indígenas"
+    ],
+    "modulos": [
+      "sociedad",
+      "tierra",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "calidad": "alta",
+    "notas": "Ancla del marco de juego de la consulta previa (Convenio 169 de la OIT, Ley 21 de 1991). El contenido de la sentencia no se leyó aquí.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: curl GET a la relatoría (200 text/html, 249 KB) y lectura del texto: Sentencia SU-039/97 sobre la consulta previa a la comunidad U'wa y la explotación de recursos en territorios indígenas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Corte Constitucional. Sentencia SU-039 de 1997.",
+    "parametros": []
+  },
+  {
+    "id": "romero-saavedra-titulacion-comunal",
+    "nombre": "Communal Property Rights and Deforestation (Romero y Saavedra): código y datos, titulación colectiva en Colombia",
+    "tipo": "replicacion",
+    "productor": "Mauricio Romero (ITAM) y Santiago Saavedra",
+    "url": "https://doi.org/10.7910/DVN/YMWIAR",
+    "url_datos": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/YMWIAR",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "R, rds, RData (Municipios_GIS.RData: 55 MB)",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2020,
+      "huecos": "Años de la titulación no verificados; el archivo grande se registró como metadato"
+    },
+    "unidad": "polígono de título colectivo y municipio",
+    "variables": [
+      "fecha y área de titulación colectiva",
+      "deforestación",
+      "municipios"
+    ],
+    "modulos": [
+      "tierra",
+      "sociedad",
+      "ilegal"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "efecto_de_la_titulacion_comunal",
+        "valor": "la deforestación bajó dentro de los títulos después de titular, sobre todo en comunidades pequeñas",
+        "unidad": "cualitativo",
+        "contexto": "Diferencias en discontinuidades; el resumen no da el coeficiente",
+        "donde": "resumen del conjunto de datos"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Un parámetro posible (efecto de la titulación comunal sobre uso del bosque) pero falta leer el artículo para tomar la elasticidad.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: API de Dataverse (200 application/json): doi 10.7910/DVN/YMWIAR, CC0 1.0, autores Romero y Saavedra, 6 archivos (Codigo.zip, COD_SZH_Validas.txt, COL_adm0.rds, DIVIPOLA.RData, Municipios_GIS.RData de 55 MB, Sources.docx); es solo el código de replicación. El resumen dice que la deforestación bajó tras la titulación, sobre todo en comunidades pequeñas (diferencias en discontinuidades). Sin descarga de archivos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Romero, M., Saavedra, S. (2020). Replication code for: Communal Property Rights and Deforestation. Harvard Dataverse, https://doi.org/10.7910/DVN/YMWIAR"
+  },
+  {
+    "id": "prem-et-al-matanza-lideres-sociales",
+    "nombre": "Selective Civilian Targeting: The Unintended Consequences of Partial Peace (Prem, Rivera, Romero, Vargas); versión previa 'Killing Social Leaders for Territorial Control' (HiCN WP 289)",
+    "tipo": "estudio",
+    "productor": "Universidad del Rosario y Universidad de Columbia",
+    "url": "https://doi.org/10.1561/100.00020088",
+    "url_datos": "https://hicn.org/wp-content/uploads/2019/01/HiCN-WP-289.pdf",
+    "acceso": "abierto",
+    "licencia": "Documento de trabajo público; artículo en Quarterly Journal of Political Science (acceso del editor)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2017,
+      "huecos": "Muestra de 1.069 municipios de menos de 200.000 habitantes, por semestre, de 2011:1 a 2017:2 (14.966 observaciones; 14 semestres)"
+    },
+    "unidad": "municipio-semestre",
+    "variables": [
+      "asesinatos de líderes sociales (Somos Defensores)",
+      "presencia de las FARC antes del cese al fuego de 2014",
+      "exposición a otros grupos armados",
+      "eficiencia judicial",
+      "solicitudes de restitución de tierras"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "politica"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "efecto_por_desviacion_estandar",
+        "valor": 0.11,
+        "unidad": "líderes asesinados por 100.000 habitantes",
+        "contexto": "Cada desviación estándar (0,325) de exposición a otros grupos armados en zonas antes dominadas por las FARC, tras el cese de 2014; coeficiente 0,348; duplica el promedio previo; significativo al 5%",
+        "donde": "WP 289, Tabla 4 columna 1 (p. 34) y texto de las pp. 15-16"
+      },
+      {
+        "nombre": "probabilidad_de_algun_asesinato",
+        "valor": 1.7,
+        "unidad": "puntos porcentuales",
+        "contexto": "Aumento de 80% sobre la probabilidad previa, significativo al 10%",
+        "donde": "WP 289, Tabla 4 columna 5 (coeficiente 0,052; p. 34) y texto de la p. 16"
+      },
+      {
+        "nombre": "municipios_con_asesinato_por_semestre",
+        "valor": 2.1,
+        "unidad": "% de municipios por semestre",
+        "contexto": "Línea de base de la muestra",
+        "donde": "WP 289, texto de las pp. 10-11 y Tabla 2 (media 0,021 del indicador de algún asesinato)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Identificación: triple diferencia. La versión publicada (QJPS 17, 317-354, 2022) puede tener otras cifras. El proceso de paz incompleto sube la letalidad contra líderes: es el mecanismo que enlaza sociedad con control territorial armado. Hay unos 64.000 consejos comunales locales según el Ministerio del Interior.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: WP HiCN 289 (3,6 MB, 200 application/pdf) leído con pdftotext: Tabla 2 (1.069 municipios; 2,1% de municipios con un asesinato por semestre; exposición a otros grupos armados, desviación estándar 0,325); Tabla 4 columna 1: coeficiente 0,348 (error estándar 0,149, 5%) = 0,11 por 100.000 habitantes y duplica el promedio previo; columna 5: 0,052 (10%), 1,7 puntos y 80% (pp. 15-16). La muestra es 2011:1 a 2017:2 (14.966 observaciones), no 2018. Crossref confirma QJPS 17(3): 317-354 (2022). El editor da 403.",
+      "fecha": "2026-12"
+    },
+    "cita": "Prem, M., Rivera, A. F., Romero, D. A., Vargas, J. F. (2022). Selective Civilian Targeting: The Unintended Consequences of Partial Peace. Quarterly Journal of Political Science 17(3): 317-354. https://doi.org/10.1561/100.00020088"
+  },
+  {
+    "id": "albarracin-et-al-lideres-sociales-orden-local",
+    "nombre": "Local competitive authoritarianism and post-conflict violence: assassination of social leaders in Colombia (Albarracín, Milanese, Valencia, Wolff): datos y código de replicación",
+    "tipo": "replicacion",
+    "productor": "University of Illinois Chicago, Universidad Icesi, PRIF y otros",
+    "url": "https://doi.org/10.7910/DVN/YKL6QK",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/6563792?format=original",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0",
+    "formato": "dta (222 KB) y script R",
+    "cobertura": {
+      "desde": 2017,
+      "hasta": 2019,
+      "huecos": "Corte transversal de 1.123 municipios (993 con todas las variables del modelo base), 270 con al menos un asesinato (asesinatos_new = 1) y 897 asesinatos en total; no es panel. El periodo de asesinatos_new y asesinatos_total no está documentado en los archivos; el script rotula solo las variables _1719 como 2017-2019"
+    },
+    "unidad": "municipio",
+    "variables": [
+      "asesinatos_total y asesinatos_new",
+      "participación electoral",
+      "número efectivo de partidos (nep_mun)",
+      "voto por la izquierda en 2015",
+      "presencia de FARC, paramilitares y bandas criminales",
+      "hectáreas de coca 2016",
+      "producción de oro",
+      "tasa de homicidios",
+      "solicitudes de restitución de tierras"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "territorio"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "hallazgo_cualitativo",
+        "valor": "más asesinatos en municipios con fragmentación partidista intermedia, baja participación electoral y mayor voto por la izquierda",
+        "unidad": "cualitativo",
+        "contexto": "Los coeficientes están en la Tabla 2 del artículo (International Interactions 49(2): 237-267); no se pudo abrir el texto",
+        "donde": "resumen del conjunto de datos y script R"
+      },
+      {
+        "nombre": "muestra_de_replicacion",
+        "valor": {
+          "municipios": 1123,
+          "municipios_con_asesinato": 270,
+          "asesinatos_total": 897,
+          "media_asesinatos_por_municipio": 0.799,
+          "casos_completos_modelo_base": 993,
+          "asesinatos_2017_2019_municipios_con_alguno": 253,
+          "asesinatos_2017_2019_total": 782
+        },
+        "unidad": "conteos del archivo lideres.dta/.tab",
+        "contexto": "Calculados aquí desde el archivo; la media de asesinatos_new es 0,24 (270 de 1.123). Sirven para comprobar que una réplica carga bien los datos",
+        "donde": "lideres.tab del conjunto de datos, columnas asesinatos_new, asesinatos_total, asesinatos_total_1719"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Conecta competencia política local con violencia contra líderes. Se pueden reproducir los modelos logit y de conteo con el script R. El archivo .dta se lee con R o Stata, no con Python estándar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F08: API de Dataverse (doi 10.7910/DVN/YKL6QK, v1 de 8-may-2023, CC0 1.0): lideres.tab/dta (GET con format=original: 200 application/x-stata-14, 222 KB) y script R (16 KB). El archivo tiene 1.123 municipios y 24 variables (asesinatos_new, asesinatos_total, asesinatos_dummy_1719, nep_mun, Participacion, logleft2015, hectaresas_coca16, onzasoro17, tasahom1000, solicitud_RTDAF, FARC_presence y otras); 270 municipios con al menos un asesinato y 897 asesinatos en total; el script corre logit y binomial negativa (Tabla 2). El resumen coincide con el hallazgo cualitativo. Corrección: la muestra es 1.123, no «unos 359». Crossref confirma Int. Interactions 49(2): 237-267. El editor da 403: los coeficientes de la Tabla 2 no se leyeron.",
+      "fecha": "2026-12"
+    },
+    "cita": "Albarracín, J., Milanese, J. P., Valencia, I. H., Wolff, J. (2023). Local competitive authoritarianism and post-conflict violence. International Interactions 49(2): 237-267. https://doi.org/10.1080/03050629.2023.2142218; datos: https://doi.org/10.7910/DVN/YKL6QK"
+  },
+  {
+    "id": "madestam-et-al-2013-protestas",
+    "nombre": "Do Political Protests Matter? Evidence from the Tea Party Movement (Madestam, Shoag, Veuger, Yanagizawa-Drott)",
+    "tipo": "estudio",
+    "productor": "Quarterly Journal of Economics",
+    "url": "https://doi.org/10.1093/qje/qjt021",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Artículo del editor",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2009,
+      "hasta": 2010,
+      "huecos": "Estados Unidos; sin dato de Colombia"
+    },
+    "unidad": "condado de EE. UU.",
+    "variables": [
+      "lluvia el día de las manifestaciones",
+      "asistencia",
+      "votos republicanos 2010",
+      "votos de los legisladores"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "calidad": "alta",
+    "notas": "Estima que una protesta mayor aumenta votos y cambia la política del legislador, con efecto multiplicador mayor a 1. Sirve como cota para el efecto de una movilización sobre el voto, pero fuera de contexto colombiano. Los coeficientes no se extrajeron: pendiente.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F08: Crossref confirma título, autores (Madestam, Shoag, Veuger, Yanagizawa-Drott), QJE 128(4): 1633-1685, 2013; doi.org y academic.oup.com dan 403 a curl. No se leyó el resumen ni las tablas: sin parámetros extraídos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Madestam, A., Shoag, D., Veuger, S., Yanagizawa-Drott, D. (2013). Do Political Protests Matter? Evidence from the Tea Party Movement. Quarterly Journal of Economics 128(4): 1633-1685. https://doi.org/10.1093/qje/qjt021",
+    "parametros": []
+  },
+  {
+    "id": "acemoglu-hassan-tahoun-2018-protestas",
+    "nombre": "The Power of the Street: Evidence from Egypt's Arab Spring (Acemoglu, Hassan, Tahoun)",
+    "tipo": "estudio",
+    "productor": "Review of Financial Studies",
+    "url": "https://doi.org/10.1093/rfs/hhx086",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Artículo del editor",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2013,
+      "huecos": "Egipto; sin dato de Colombia"
+    },
+    "unidad": "día y empresa",
+    "variables": [
+      "protestas en la plaza Tahrir",
+      "retornos de acciones de empresas vinculadas al régimen"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "economia"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "calidad": "alta",
+    "notas": "Mide cuánto vale la protesta para las élites conectadas. Los números no se extrajeron: pendiente.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F08: Crossref confirma título, autores y RFS 31(1): 1-42 (publicado en línea en 2017); doi.org y academic.oup.com dan 403 a curl. Sin lectura del texto: sin parámetros extraídos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Acemoglu, D., Hassan, T. A., Tahoun, A. (2018). The Power of the Street: Evidence from Egypt's Arab Spring. Review of Financial Studies 31(1): 1-42. https://doi.org/10.1093/rfs/hhx086",
+    "parametros": []
+  }
+]

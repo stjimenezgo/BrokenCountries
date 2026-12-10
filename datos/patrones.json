@@ -1,0 +1,2297 @@
+{
+ "version": 1,
+ "fecha": "2026-12-09",
+ "descripcion": "Patrones de calibración y reservados de ARQUITECTURA-MOTOR §4.1 (1 a 39), con su serie, periodo, criterio, tolerancia y estado de verificación. Solo lo que está en estado «verificado» entra al sello (tools/sellar.js, datos/sello.json); lo «por verificar» queda fuera hasta cotejarlo con la fuente primaria.",
+ "reglas": {
+  "verificado": "La cifra o el criterio no lleva marca de pendiente (por verificar, por confirmar, por cotejar, leído del gráfico) en la arquitectura ni en la especificación de su motor, y el motor pasó la verificación de tres lentes; o una revisión posterior la cotejó con el original. E0 no volvió a cotejar contra la fuente primaria: recoge lo que los documentos dan por verificado.",
+  "por_verificar": "Marcada así por los documentos, o de un motor (M11) que todavía no pasa la verificación independiente. Queda fuera del sello. Para entrar: cotejar con la fuente primaria, cambiar su estado y volver a sellar.",
+  "uso": "calibracion y reservado son sellables; ya_no_calibra y no_cuenta no. Un criterio con fecha posterior al corte de su módulo es de validación aunque su patrón sea de calibración (cortes: 2005 nación, 2015 Estado, 2012 territorio, 2014 política); «contexto» no prueba nada.",
+  "tolerancia": "Es la de la primera versión de ARQUITECTURA §4.1. M0.15 las vuelve a fijar como fracción de la variación observada de cada serie y con los tres nulos antes de calibrar; ese cambio altera el sello y obliga a sellar de nuevo.",
+  "sello": "Entran al sello, por patrón sellable, solo los criterios verificados con sus campos de prueba: id, que, valor, unidad, periodo, uso y tolerancia (la propia o la del patrón). Las notas y las bases de verificación no entran: se pueden mejorar sin romper el sello."
+ },
+ "patrones": [
+  {
+   "n": 1,
+   "nombre": "PIB por habitante por década",
+   "uso": "calibracion",
+   "motores": [
+    "M2"
+   ],
+   "fuente": "WDI, USD de 2015 (cálculo de la propuesta A)",
+   "ids_fuente": [
+    "wdi-colombia-api"
+   ],
+   "serie": "WDI NY.GDP.PCAP.KD; cuentas del DANE empalmadas",
+   "periodo": "calibra 1970-2005; valida 2006-2026",
+   "tolerancia": "±0,5 puntos por década (primera versión, por refijar contra el nulo)",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "Los tres nulos pasan el criterio, o M2 no reproduce el signo y el orden de las décadas: el módulo se reporta fallido.",
+   "nota": "El crecimiento medio de 1970-2025 fue +1,9 % al año (contexto, no criterio: mezcla años de calibración y de validación).",
+   "criterios": [
+    {
+     "id": "1.a",
+     "que": "Crecimiento del PIB por habitante en los setenta",
+     "valor": 3.2,
+     "unidad": "% anual",
+     "periodo": "1970-1979",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "1.b",
+     "que": "Crecimiento del PIB por habitante en los ochenta",
+     "valor": 1.2,
+     "unidad": "% anual",
+     "periodo": "1980-1989",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "1.c",
+     "que": "Crecimiento del PIB por habitante en los noventa",
+     "valor": 0.8,
+     "unidad": "% anual",
+     "periodo": "1990-1999",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "1.d",
+     "que": "Crecimiento del PIB por habitante en los dos mil",
+     "valor": 2.6,
+     "unidad": "% anual",
+     "periodo": "2000-2009",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion",
+     "nota": "Pasa el corte de 2005: valida aunque el patrón calibre."
+    },
+    {
+     "id": "1.e",
+     "que": "Crecimiento del PIB por habitante en 2010-2019",
+     "valor": 2.4,
+     "unidad": "% anual",
+     "periodo": "2010-2019",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    },
+    {
+     "id": "1.f",
+     "que": "Crecimiento del PIB por habitante en 2019-2025",
+     "valor": 1.3,
+     "unidad": "% anual",
+     "periodo": "2019-2025",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 2,
+   "nombre": "Caídas del PIB por habitante",
+   "uso": "calibracion",
+   "motores": [
+    "M2"
+   ],
+   "fuente": "WDI",
+   "ids_fuente": [
+    "wdi-colombia-api"
+   ],
+   "serie": "WDI NY.GDP.PCAP.KD; cuentas del DANE empalmadas",
+   "periodo": "calibra 1970-2005; valida 2006-2026",
+   "tolerancia": "Año exacto; magnitud ±40 %",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "M2 no reproduce el año de las caídas o su magnitud fuera de ±40 %.",
+   "criterios": [
+    {
+     "id": "2.a",
+     "que": "Caída pequeña del PIB por habitante en 1982",
+     "valor": -1.4,
+     "unidad": "%",
+     "periodo": "1982",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "2.b",
+     "que": "Caída pequeña del PIB por habitante en 1983",
+     "valor": -0.8,
+     "unidad": "%",
+     "periodo": "1983",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "2.c",
+     "que": "Caída grande del PIB por habitante en 1999",
+     "valor": -5.9,
+     "unidad": "%",
+     "periodo": "1999",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "2.d",
+     "que": "Caída grande del PIB por habitante en 2020",
+     "valor": -8.5,
+     "unidad": "%",
+     "periodo": "2020",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion",
+     "nota": "Posterior al corte de 2005."
+    },
+    {
+     "id": "2.e",
+     "que": "El PIB total solo cae en 1999 y en 2020",
+     "valor": null,
+     "unidad": "años",
+     "periodo": "1970-2025",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion",
+     "nota": "Criterio de años exactos: 1999 y 2020."
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 3,
+   "nombre": "PTF casi plana",
+   "uso": "calibracion",
+   "motores": [
+    "M2"
+   ],
+   "fuente": "PWT 11.0 (T08 la recalculó con la versión 11.0)",
+   "ids_fuente": [
+    "pwt-11-0"
+   ],
+   "serie": "PWT 11.0 rtfpna",
+   "periodo": "calibra 1970-2005",
+   "tolerancia": "Signo por década; ±0,5 puntos",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "M2 no reproduce el signo de la PTF por década.",
+   "criterios": [
+    {
+     "id": "3.a",
+     "que": "Crecimiento de la PTF en los setenta",
+     "valor": 0.8,
+     "unidad": "% anual",
+     "periodo": "1970-1979",
+     "estado": "verificado",
+     "base": "Verificado por T08 con la PWT 11.0 (especificación de M2).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "3.b",
+     "que": "Crecimiento de la PTF en los noventa",
+     "valor": -1.25,
+     "unidad": "% anual",
+     "periodo": "1990-1999",
+     "estado": "verificado",
+     "base": "Verificado por T08 con la PWT 11.0 (especificación de M2).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "3.c",
+     "que": "Crecimiento medio de la PTF en 1970-2019",
+     "valor": -0.15,
+     "unidad": "% anual",
+     "periodo": "1970-2019",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «PWT 10, por recalcular con la 11.0».",
+     "uso": "calibracion"
+    }
+   ],
+   "estado": "parcial"
+  },
+  {
+   "n": 4,
+   "nombre": "Cambio estructural",
+   "uso": "calibracion",
+   "motores": [
+    "M2"
+   ],
+   "fuente": "WDI y GGDC",
+   "ids_fuente": [
+    "wdi-colombia-api",
+    "ggdc-10-sector-2014",
+    "ggdc-etd-2023",
+    "dane-cn-retropolacion-base-2015"
+   ],
+   "serie": "WDI NV.AGR.TOTL.ZS y NV.IND.MANF.ZS hasta 1999; GGDC 10 sectores; ETD; deflactores sectoriales del DANE",
+   "periodo": "calibra 1970-2005 (agro y manufactura del WDI hasta 1999)",
+   "tolerancia": "Cambio dentro de cada serie ±3 puntos",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El cambio dentro de la serie queda fuera de ±3 puntos.",
+   "nota": "El salto a 8,3 % en 2000 es un corte de serie, no un dato: cada serie se compara dentro de su tramo.",
+   "criterios": [
+    {
+     "id": "4.a",
+     "que": "Participación del agro en el PIB, serie vieja",
+     "valor": 25,
+     "unidad": "% del PIB",
+     "periodo": "1970",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion",
+     "nota": "Aproximada («~25 %»)."
+    },
+    {
+     "id": "4.b",
+     "que": "Participación del agro en el PIB, serie vieja",
+     "valor": 13,
+     "unidad": "% del PIB",
+     "periodo": "1999",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion",
+     "nota": "Aproximada («~13 %»)."
+    },
+    {
+     "id": "4.c",
+     "que": "Población urbana (entrada de M7: M2 no la produce)",
+     "valor": 58,
+     "unidad": "% de la población",
+     "periodo": "1970",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "contexto",
+     "nota": "Se lista para completar el patrón; no es salida de M2."
+    },
+    {
+     "id": "4.d",
+     "que": "Población urbana (entrada de M7: M2 no la produce)",
+     "valor": 78.5,
+     "unidad": "% de la población",
+     "periodo": "final del periodo",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "contexto",
+     "nota": "Se lista para completar el patrón; no es salida de M2."
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 5,
+   "nombre": "Deuda del GNC",
+   "uso": "calibracion",
+   "motores": [
+    "M2"
+   ],
+   "fuente": "MinHacienda y Banco de la República",
+   "ids_fuente": [
+    "f02-junguito-rincon-2004-series-fiscales-1899-2003",
+    "f02-fmi-gdd-deuda-gobierno-central-colombia-1950-2023"
+   ],
+   "serie": "gnc_deuda_bruta_pib_compuesta (Junguito y Rincón 2004 y CEPAL); contraste con el FMI",
+   "periodo": "calibra 1970-2005; valida 2006-2026",
+   "tolerancia": "±8 puntos del PIB",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "La deuda del modelo queda fuera de ±8 puntos del PIB en los tramos del patrón.",
+   "criterios": [
+    {
+     "id": "5.a",
+     "que": "La deuda baja hasta mediados de los noventa",
+     "valor": null,
+     "unidad": "dirección",
+     "periodo": "1970-1995",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "5.b",
+     "que": "La deuda salta en 1996-2002",
+     "valor": null,
+     "unidad": "dirección",
+     "periodo": "1996-2002",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "5.c",
+     "que": "La deuda se estabiliza",
+     "valor": null,
+     "unidad": "dirección",
+     "periodo": "2003-2019",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    },
+    {
+     "id": "5.d",
+     "que": "La deuda salta y queda cerca de 60-65 % del PIB",
+     "valor": 62.5,
+     "unidad": "% del PIB (punto medio de 60-65)",
+     "periodo": "2020-2021",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 6,
+   "nombre": "Ningún default; pérdida del grado de inversión",
+   "uso": "reservado",
+   "motores": [
+    "M2"
+   ],
+   "fuente": "Calificadoras; Reinhart y Rogoff",
+   "ids_fuente": [
+    "f02-reinhart-rogoff-incumplimiento-externo-colombia",
+    "f02-irc-calificacion-credito-historica-1993-2026"
+   ],
+   "serie": "Calificaciones S&P y Fitch; incumplimiento externo",
+   "periodo": "reservado 1970-2026 (1999 y 2011 entran a la calibración de M9)",
+   "tolerancia": "Se mide y se reporta la fracción del ensamble con deuda explosiva; ya no es restricción. Fechas ±1 año",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "No es restricción: M2 no da probabilidad de default y solo reporta la fracción del ensamble con deuda explosiva.",
+   "criterios": [
+    {
+     "id": "6.a",
+     "que": "Ningún default explícito",
+     "valor": null,
+     "unidad": "ausencia",
+     "periodo": "1970-2026",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado"
+    },
+    {
+     "id": "6.b",
+     "que": "Pérdida del grado de inversión (S&P y Fitch)",
+     "valor": null,
+     "unidad": "año",
+     "periodo": "2021",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado"
+    },
+    {
+     "id": "6.c",
+     "que": "Rebaja de S&P a BB- el 8-abr-2026",
+     "valor": null,
+     "unidad": "fecha",
+     "periodo": "2026-04-08",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado"
+    },
+    {
+     "id": "6.d",
+     "que": "Pérdida del grado de inversión en 1999",
+     "valor": null,
+     "unidad": "año",
+     "periodo": "1999",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «Por verificar: pérdida en 1999, recuperación en 2011 y las reprogramaciones de los ochenta».",
+     "uso": "reservado",
+     "nota": "M9 usa los regímenes de 1998-2014 para calibrar el spread: este criterio no puede validar."
+    },
+    {
+     "id": "6.e",
+     "que": "Recuperación del grado de inversión en 2011",
+     "valor": null,
+     "unidad": "año",
+     "periodo": "2011",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «por verificar».",
+     "uso": "reservado",
+     "nota": "M9 lo usa para calibrar el spread: no puede validar."
+    },
+    {
+     "id": "6.f",
+     "que": "Reprogramaciones de la deuda de los ochenta",
+     "valor": null,
+     "unidad": "evento",
+     "periodo": "1980-1989",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «por verificar».",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "parcial"
+  },
+  {
+   "n": 7,
+   "nombre": "Inflación",
+   "uso": "calibracion",
+   "motores": [
+    "M2"
+   ],
+   "fuente": "Banco de la República y DANE",
+   "ids_fuente": [],
+   "serie": "IPC dic-dic del Banco de la República (inflacion_ipc_dic_dic en datos/colombia_historico.json)",
+   "periodo": "calibra 1970-2005; valida 2006-2026",
+   "tolerancia": "±5 puntos por década",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "La inflación del modelo queda fuera de ±5 puntos por década. El cambio de ancla de 1999 la cumple por construcción: se juzga con ρ_π contra las desviaciones frente al ancla.",
+   "criterios": [
+    {
+     "id": "7.a",
+     "que": "Inflación de 20 a 30 % hasta mediados de los noventa",
+     "valor": 25,
+     "unidad": "% anual (punto medio de 20-30)",
+     "periodo": "1970-1995",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "7.b",
+     "que": "Inflación de un dígito desde 1999-2000",
+     "valor": null,
+     "unidad": "nivel",
+     "periodo": "2000-2021",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion",
+     "nota": "La parte posterior a 2005 valida."
+    },
+    {
+     "id": "7.c",
+     "que": "Repunte de la inflación",
+     "valor": null,
+     "unidad": "dirección",
+     "periodo": "2022-2023",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 8,
+   "nombre": "Rigidez y recaudo",
+   "uso": "calibracion",
+   "motores": [
+    "M2",
+    "M6"
+   ],
+   "fuente": "Banco de la República, MFMP 2025, DIAN y CARF",
+   "ids_fuente": [
+    "f02-dian-recaudo-anual-por-impuesto-1970-2026",
+    "h1-wb-herrera-olaberria-2020-budget-rigidity",
+    "h1-carf-documento-tecnico-recaudo-por-gestion-2022"
+   ],
+   "serie": "DIAN, recaudo por impuesto; rigidez del gasto primario (Herrera y Olaberría 2020); CARF (evasión del IVA y de la renta)",
+   "periodo": "calibra 1970-2005 (M2) y 2005-2012 (M6); valida 2015-2019 (M6)",
+   "tolerancia": "±10 puntos; año del escalón ±1",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El recaudo del modelo no escalona tras cada reforma o la rigidez queda fuera de ±10 puntos.",
+   "criterios": [
+    {
+     "id": "8.a",
+     "que": "Recaudo en escalones tras cada reforma tributaria",
+     "valor": null,
+     "unidad": "escalón por reforma",
+     "periodo": "1970-2005",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion",
+     "nota": "Año del escalón ±1."
+    },
+    {
+     "id": "8.b",
+     "que": "Inflexibilidad de los ingresos corrientes",
+     "valor": 45,
+     "unidad": "% de los ingresos corrientes",
+     "periodo": "fines de los noventa",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1 y especificación de M2: «por verificar».",
+     "uso": "calibracion"
+    },
+    {
+     "id": "8.c",
+     "que": "Inflexibilidad del gasto primario del GNC",
+     "valor": 86.4,
+     "unidad": "% del gasto primario",
+     "periodo": "2024",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «por verificar».",
+     "uso": "validacion"
+    },
+    {
+     "id": "8.d",
+     "que": "Evasión del IVA (nivel y caída): 30,2 % en 2005 a 23,0 % en 2012",
+     "valor": null,
+     "unidad": "% del recaudo potencial",
+     "periodo": "2005-2012",
+     "estado": "por_verificar",
+     "base": "Cruz (2011) hasta 2010; 2011 y 2012 leídos del gráfico 1 del documento técnico de la CARF, sin tabla.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "8.e",
+     "que": "Evasión de la renta de sociedades: 39,5 % en 2007 a 34,4 % en 2012",
+     "valor": null,
+     "unidad": "%",
+     "periodo": "2007-2012",
+     "estado": "por_verificar",
+     "base": "Ávila y Cruz (2015) citado por la CARF; sin cotejar con el original.",
+     "uso": "calibracion"
+    }
+   ],
+   "estado": "parcial"
+  },
+  {
+   "n": 9,
+   "nombre": "Desempleo e informalidad",
+   "uso": "calibracion",
+   "motores": [
+    "M2",
+    "M6"
+   ],
+   "fuente": "DANE",
+   "ids_fuente": [
+    "wdi-colombia-api",
+    "dane-enh-anexos-1991-2000",
+    "dane-ech-2001-2006",
+    "dane-geih-microdatos"
+   ],
+   "serie": "OIT vía WDI; ENH, ECH y GEIH del DANE",
+   "periodo": "calibra 1975-2005 (M2) y 2001-2012 (M6)",
+   "tolerancia": "Pico ±2 puntos",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El nivel o el pico del desempleo del modelo queda fuera de ±2 puntos.",
+   "criterios": [
+    {
+     "id": "9.a",
+     "que": "Desempleo cercano a 10 %",
+     "valor": 10,
+     "unidad": "% de la fuerza laboral",
+     "periodo": "1975-2025",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "9.b",
+     "que": "Pico de desempleo de cerca de 20 %",
+     "valor": 20,
+     "unidad": "%",
+     "periodo": "2000",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "9.c",
+     "que": "Pico de desempleo de cerca de 16 %",
+     "valor": 16,
+     "unidad": "%",
+     "periodo": "2020",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    },
+    {
+     "id": "9.d",
+     "que": "Informalidad persistente de 55 a 60 % según la definición",
+     "valor": 57.5,
+     "unidad": "% de los ocupados (punto medio de 55-60)",
+     "periodo": "2001-2025",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 10,
+   "nombre": "Gini y pobreza",
+   "uso": "calibracion",
+   "motores": [
+    "M2"
+   ],
+   "fuente": "Banco Mundial y DANE",
+   "ids_fuente": [
+    "f13-pip-colombia-pobreza-ingreso"
+   ],
+   "serie": "PIP (Banco Mundial); MESEP del DANE",
+   "periodo": "calibra 1980-2005; valida 2006-2026",
+   "tolerancia": "Gini ±3 puntos (solo hay 9 datos antes de 2002); dirección de la pobreza",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El Gini queda fuera de ±3 puntos o la pobreza no respeta la dirección ni los cortes de 2002 y 2018.",
+   "criterios": [
+    {
+     "id": "10.a",
+     "que": "Gini",
+     "valor": 55.1,
+     "unidad": "puntos (urbano)",
+     "periodo": "1980",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "10.b",
+     "que": "Gini",
+     "valor": 58.5,
+     "unidad": "puntos",
+     "periodo": "1999",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "10.c",
+     "que": "Gini",
+     "valor": 50.9,
+     "unidad": "puntos",
+     "periodo": "2017",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    },
+    {
+     "id": "10.d",
+     "que": "Gini",
+     "valor": 54.4,
+     "unidad": "puntos",
+     "periodo": "2020",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    },
+    {
+     "id": "10.e",
+     "que": "Gini",
+     "valor": 54.4,
+     "unidad": "puntos",
+     "periodo": "2024",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    },
+    {
+     "id": "10.f",
+     "que": "La pobreza monetaria cae",
+     "valor": null,
+     "unidad": "dirección",
+     "periodo": "2002-2018",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion",
+     "nota": "La parte posterior a 2005 valida. Se respetan los cortes de serie de 2002 y 2018."
+    },
+    {
+     "id": "10.g",
+     "que": "La pobreza monetaria salta",
+     "valor": null,
+     "unidad": "dirección",
+     "periodo": "2020",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 11,
+   "nombre": "Rebaja de parafiscales de 2012",
+   "uso": "reservado",
+   "motores": [
+    "M6",
+    "M9",
+    "M10"
+   ],
+   "fuente": "Kugler, Kugler y Herrera-Prada 2017; Fernández y Villar 2017; demás estudios de la reforma (nota F13)",
+   "ids_fuente": [
+    "f13-kugler-kugler-herrera-2017-reforma-2012-formalidad",
+    "f13-fernandez-villar-2017-parafiscales-informalidad",
+    "f13-bernal-et-al-2017-cambio-parafiscales-renta"
+   ],
+   "serie": "Informalidad de los grupos afectados",
+   "periodo": "reservado 2013-2019",
+   "tolerancia": "Dentro del intervalo de 95 % del metaanálisis",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El efecto del modelo queda fuera del intervalo de 95 % del metaanálisis. El parámetro sale de Kugler y Kugler (2009), otra reforma: es una prueba de verdad.",
+   "criterios": [
+    {
+     "id": "11.a",
+     "que": "La rebaja bajó la informalidad en los grupos afectados (Fernández y Villar)",
+     "valor": -4.8,
+     "unidad": "puntos de informalidad",
+     "periodo": "2013-2019",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado",
+     "nota": "Los demás estudios dan magnitudes distintas: el rango entre ellos es incertidumbre."
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 12,
+   "nombre": "Ejecución y pérdidas",
+   "uso": "ya_no_calibra",
+   "motores": [
+    "M3"
+   ],
+   "fuente": "Ficha 2010; BID 2018; Contraloría 2023-2024",
+   "ids_fuente": [
+    "cgr-obras-inconclusas-diagnostico"
+   ],
+   "serie": "Ejecución presupuestal, SGR y obras inconclusas",
+   "periodo": "sin periodo de calibración",
+   "tolerancia": "±10 puntos; obras en orden de magnitud",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "No aplica: el patrón ya no calibra.",
+   "nota": "Mezcla definiciones distintas, contiene la fuga y su inventario de obras es posterior al corte: sus partes quedan como chequeos de coherencia sin peso.",
+   "criterios": [
+    {
+     "id": "12.a",
+     "que": "La nación ejecuta cerca de 85-90 %",
+     "valor": 87.5,
+     "unidad": "% de lo apropiado",
+     "periodo": "2007-2017",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «todo por verificar».",
+     "uso": "contexto"
+    },
+    {
+     "id": "12.b",
+     "que": "SGR: 55,6 % comprometido frente a 87 % nacional",
+     "valor": 55.6,
+     "unidad": "% comprometido",
+     "periodo": "2012-2014",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «todo por verificar».",
+     "uso": "contexto"
+    },
+    {
+     "id": "12.c",
+     "que": "Ineficiencia del gasto",
+     "valor": 4.8,
+     "unidad": "% del PIB",
+     "periodo": "sin fecha",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «todo por verificar».",
+     "uso": "contexto"
+    },
+    {
+     "id": "12.d",
+     "que": "Obras inconclusas o críticas: de 1.750 a 1.800 por 15-20 billones de pesos",
+     "valor": 1775,
+     "unidad": "obras",
+     "periodo": "2023-2024",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «todo por verificar».",
+     "uso": "contexto"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 13,
+   "nombre": "Indicadores del PND y de los ODS con PPI",
+   "uso": "reservado",
+   "motores": [
+    "M3"
+   ],
+   "fuente": "DNP (Sinergia); fichas",
+   "ids_fuente": [
+    "dnp-sinergia-evaluaciones",
+    "f15-dnp-sinergia-seguimiento-pnd-2022-2026",
+    "ppi-metodo-y-codigo"
+   ],
+   "serie": "Indicadores del PND y de los ODS (solo los que el PNUD no usó); fracción de metas cumplidas por plan",
+   "periodo": "reservado 2016-2025; PPI calibrado en 2000-2015",
+   "tolerancia": "2 de cada 3 indicadores dentro de su banda; metas ±15 puntos (planes desde 1990)",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "Menos de 2 de cada 3 indicadores dentro de su banda.",
+   "criterios": [
+    {
+     "id": "13.a",
+     "que": "Indicadores del PND y de los ODS: al menos dos de cada tres dentro de su banda, con PPI calibrado en 2000-2015 y solo con los indicadores o años que el PNUD no usó",
+     "valor": null,
+     "unidad": "fracción mínima: 2 de 3",
+     "periodo": "2016-2025",
+     "estado": "verificado",
+     "base": "Definición del criterio: no trae cifra observada fija.",
+     "uso": "reservado"
+    },
+    {
+     "id": "13.b",
+     "que": "Fracción de metas cumplidas por plan según las fichas, dentro de ±15 puntos",
+     "valor": 15,
+     "unidad": "± puntos",
+     "periodo": "planes desde 1990",
+     "estado": "verificado",
+     "base": "Definición del criterio: no trae cifra observada fija.",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 14,
+   "nombre": "Ciclo político del gasto municipal",
+   "uso": "reservado",
+   "motores": [
+    "M3"
+   ],
+   "fuente": "Drazen y Eslava",
+   "ids_fuente": [],
+   "serie": "Gasto municipal visible por año electoral (ejecuciones del DNP)",
+   "periodo": "reservado",
+   "tolerancia": "Signo y orden de magnitud",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El modelo no da más gasto visible antes de las elecciones.",
+   "criterios": [
+    {
+     "id": "14.a",
+     "que": "Más gasto visible antes de las elecciones locales",
+     "valor": null,
+     "unidad": "signo +",
+     "periodo": "años electorales",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 15,
+   "nombre": "Homicidios",
+   "uso": "calibracion",
+   "motores": [
+    "M4"
+   ],
+   "fuente": "Banco Mundial con UNODC; HRDAG",
+   "ids_fuente": [
+    "wdi-colombia-api",
+    "hrdag-jep-cev-subregistro-1985-2018"
+   ],
+   "serie": "Serie anual de HRDAG 1993-2012 (total y reparto por responsable); homicidios del Banco Mundial y UNODC",
+   "periodo": "calibra 1993-2012 (D6); valida 2013-2024",
+   "tolerancia": "Picos ±2 años; niveles ±20 %",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El pico queda a más de 2 años o el nivel fuera de ±20 %.",
+   "criterios": [
+    {
+     "id": "15.a",
+     "que": "Tasa de homicidios en 1991",
+     "valor": 85.9,
+     "unidad": "por 100.000",
+     "periodo": "1991",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "contexto",
+     "nota": "Con D6 queda fuera de la ventana (desde 1993): ya no prueba la cuña."
+    },
+    {
+     "id": "15.b",
+     "que": "Tasa de homicidios en 2002",
+     "valor": 70.4,
+     "unidad": "por 100.000",
+     "periodo": "2002",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "15.c",
+     "que": "Tasa de homicidios cerca de 25 desde 2017",
+     "valor": 25,
+     "unidad": "por 100.000",
+     "periodo": "2017-2024",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 16,
+   "nombre": "Expansión armada",
+   "uso": "calibracion",
+   "motores": [
+    "M4"
+   ],
+   "fuente": "Recalculado con el CNMH y los paquetes de replicación",
+   "ids_fuente": [
+    "cnmh-sievcac-datos-gov-co-api",
+    "osorio-2023-presencia-armados-siete-bases"
+   ],
+   "serie": "Fracción de municipios con actividad o presencia armada (bases de Osorio; CNMH)",
+   "periodo": "calibra 1993-2012 (D6: se retira la prueba de 1974-1992)",
+   "tolerancia": "±5 puntos de municipios",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "La fracción de municipios con actividad armada queda fuera de ±5 puntos.",
+   "criterios": [
+    {
+     "id": "16.a",
+     "que": "Actividad armada en cerca de 8 % de los municipios",
+     "valor": 8,
+     "unidad": "% de municipios",
+     "periodo": "1974-1978",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «(por verificar)». Con D6 queda fuera de la ventana.",
+     "uso": "contexto"
+    },
+    {
+     "id": "16.b",
+     "que": "FARC presentes en 10 % de los municipios",
+     "valor": 10,
+     "unidad": "% de municipios",
+     "periodo": "1988-1990",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «(por verificar)». Con D6 queda fuera de la ventana.",
+     "uso": "contexto"
+    },
+    {
+     "id": "16.c",
+     "que": "FARC presentes en 29 % de los municipios",
+     "valor": 29,
+     "unidad": "% de municipios",
+     "periodo": "1998-2000",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «(por verificar)».",
+     "uso": "calibracion"
+    },
+    {
+     "id": "16.d",
+     "que": "Expansión paramilitar",
+     "valor": null,
+     "unidad": "dirección",
+     "periodo": "1997-2002",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «(por verificar)».",
+     "uso": "calibracion"
+    },
+    {
+     "id": "16.e",
+     "que": "Desmovilización de las AUC",
+     "valor": null,
+     "unidad": "dirección",
+     "periodo": "2003-2006",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «(por verificar)».",
+     "uso": "validacion"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 17,
+   "nombre": "Persistencia y contagio de la actividad armada",
+   "uso": "reservado",
+   "motores": [
+    "M4"
+   ],
+   "fuente": "Sánchez y Chacón 2005",
+   "ids_fuente": [
+    "f16-sanchez-chacon-conflicto-estado-descentralizacion-1974-2002"
+   ],
+   "serie": "Probit espacial sobre la presencia simulada, cuadro 3",
+   "periodo": "reservado 1993-2002 (D6: el estudio cubre 1974-2002)",
+   "tolerancia": "Dentro del intervalo publicado",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El rezago espacial o el temporal simulado queda fuera del intervalo publicado.",
+   "criterios": [
+    {
+     "id": "17.a",
+     "que": "Rezago espacial de la actividad de las FARC",
+     "valor": 0.39,
+     "unidad": "coeficiente",
+     "periodo": "1985-2002",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «(por verificar)».",
+     "uso": "reservado"
+    },
+    {
+     "id": "17.b",
+     "que": "Rezago temporal de la actividad de las FARC",
+     "valor": 0.19,
+     "unidad": "coeficiente",
+     "periodo": "1985-2002",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «(por verificar)».",
+     "uso": "reservado"
+    },
+    {
+     "id": "17.c",
+     "que": "Rezago espacial de la actividad del ELN",
+     "valor": 0.31,
+     "unidad": "coeficiente",
+     "periodo": "1985-2002",
+     "estado": "por_verificar",
+     "base": "Especificación de M4; cuadro 3 sin cotejar con el original.",
+     "uso": "reservado"
+    },
+    {
+     "id": "17.d",
+     "que": "Rezago temporal de la actividad del ELN",
+     "valor": 0.13,
+     "unidad": "coeficiente",
+     "periodo": "1985-2002",
+     "estado": "por_verificar",
+     "base": "Especificación de M4; cuadro 3 sin cotejar con el original.",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 18,
+   "nombre": "Café, petróleo y violencia",
+   "uso": "calibracion",
+   "motores": [
+    "M4"
+   ],
+   "fuente": "Dube y Vargas 2013 (versión de revista)",
+   "ids_fuente": [
+    "f13-dube-vargas-2013-commodities-conflicto"
+   ],
+   "serie": "Tabla IV: A (petróleo) y B (café, con variable instrumental), misma regresión sobre datos simulados",
+   "periodo": "calibra 1993-2012 (café comparado con la Tabla II, 1994-2005)",
+   "tolerancia": "Signo y orden de magnitud con la misma regresión sobre datos simulados",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "La regresión sobre datos simulados da otro signo o otro orden de magnitud.",
+   "nota": "D6: el criterio del pacto cafetero de 1989 sale; el petróleo pide reestimar la regresión con 1994-2005; el conteo de criterios de β_c y β_p se rehace al sellar.",
+   "criterios": [
+    {
+     "id": "18.a",
+     "que": "La caída del precio del café sube la violencia en los municipios cafeteros",
+     "valor": null,
+     "unidad": "signo +",
+     "periodo": "1994-2005",
+     "estado": "por_verificar",
+     "base": "Especificación de M4: cifras del borrador de 2008, «marcado hasta cotejar la versión de revista».",
+     "uso": "calibracion"
+    },
+    {
+     "id": "18.b",
+     "que": "El alza del precio del petróleo sube la violencia en los municipios petroleros",
+     "valor": null,
+     "unidad": "signo +",
+     "periodo": "1994-2005",
+     "estado": "por_verificar",
+     "base": "Especificación de M4: cifras del borrador de 2008, «marcado hasta cotejar la versión de revista».",
+     "uso": "calibracion"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 19,
+   "nombre": "Coca",
+   "uso": "calibracion",
+   "motores": [
+    "M4"
+   ],
+   "fuente": "SIMCI/UNODC",
+   "ids_fuente": [
+    "simci-coca-municipal-2001-2024",
+    "unodc-simci-monitoreo-coca-2024"
+   ],
+   "serie": "Coca SIMCI revisada; INCSR con factor de enlace en 1999",
+   "periodo": "calibra 1994-2012; valida 2013-2024",
+   "tolerancia": "Giros ±1 año; niveles ±25 %",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "Los giros quedan a más de 1 año o los niveles fuera de ±25 %.",
+   "criterios": [
+    {
+     "id": "19.a",
+     "que": "Pico de la coca",
+     "valor": 160,
+     "unidad": "miles de ha",
+     "periodo": "hacia 2000",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «~160 mil ha, por confirmar».",
+     "uso": "calibracion"
+    },
+    {
+     "id": "19.b",
+     "que": "Mínimo de la coca",
+     "valor": 48,
+     "unidad": "miles de ha",
+     "periodo": "2012-2013",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion",
+     "nota": "Aproximado («~48 mil ha»)."
+    },
+    {
+     "id": "19.c",
+     "que": "Coca",
+     "valor": 204,
+     "unidad": "miles de ha",
+     "periodo": "2021",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    },
+    {
+     "id": "19.d",
+     "que": "Coca",
+     "valor": 230,
+     "unidad": "miles de ha",
+     "periodo": "2022",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    },
+    {
+     "id": "19.e",
+     "que": "Coca",
+     "valor": 253,
+     "unidad": "miles de ha",
+     "periodo": "2023",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    },
+    {
+     "id": "19.f",
+     "que": "Coca en 2024",
+     "valor": null,
+     "unidad": "miles de ha",
+     "periodo": "2024",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «2024 por confirmar».",
+     "uso": "validacion"
+    }
+   ],
+   "estado": "parcial"
+  },
+  {
+   "n": 20,
+   "nombre": "Desplazamiento",
+   "uso": "calibracion",
+   "motores": [
+    "M4"
+   ],
+   "fuente": "RUV, CNMH",
+   "ids_fuente": [
+    "ruv-desplazamiento-municipal-datos-gov-co",
+    "cnmh-sievcac-datos-gov-co-api"
+   ],
+   "serie": "RUV por año de ocurrencia (corte del 31-oct-2026)",
+   "periodo": "calibra 1994-2012; valida 2013-2024",
+   "tolerancia": "Pico ±2 años",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El pico queda a más de 2 años o no se concentra en las zonas de expansión paramilitar.",
+   "criterios": [
+    {
+     "id": "20.a",
+     "que": "Pico del desplazamiento",
+     "valor": null,
+     "unidad": "año",
+     "periodo": "2000-2002",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "20.b",
+     "que": "El desplazamiento se concentra en las zonas de expansión paramilitar",
+     "valor": null,
+     "unidad": "concentración",
+     "periodo": "2000-2002",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 21,
+   "nombre": "Violencia selectiva donde el dominio es incompleto",
+   "uso": "no_cuenta",
+   "motores": [
+    "M4"
+   ],
+   "fuente": "Kalyvas 2006; CNMH",
+   "ids_fuente": [],
+   "serie": "Chequeo de coherencia: la misma teoría etiqueta las zonas",
+   "periodo": "sin periodo",
+   "tolerancia": "Chequeo de coherencia",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "No cuenta como prueba.",
+   "criterios": [
+    {
+     "id": "21.a",
+     "que": "La violencia selectiva se concentra donde el dominio es incompleto",
+     "valor": null,
+     "unidad": "concentración",
+     "periodo": "sin periodo",
+     "estado": "por_verificar",
+     "base": "No es patrón: chequeo de coherencia (no cuenta).",
+     "uso": "contexto"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 22,
+   "nombre": "Asesinatos de líderes tras el cese al fuego de 2014",
+   "uso": "reservado",
+   "motores": [
+    "M4"
+   ],
+   "fuente": "Prem, Rivera, Romero y Vargas 2022",
+   "ids_fuente": [
+    "prem-et-al-matanza-lideres-sociales"
+   ],
+   "serie": "Asesinatos de líderes sociales por municipio y exposición a las FARC",
+   "periodo": "reservado 2011-2017",
+   "tolerancia": "Signo y orden de magnitud",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El signo o el orden de magnitud del modelo no coinciden.",
+   "criterios": [
+    {
+     "id": "22.a",
+     "que": "Más asesinatos de líderes donde salieron las FARC",
+     "valor": 0.11,
+     "unidad": "por 100.000 por desviación de exposición",
+     "periodo": "2011-2017",
+     "estado": "por_verificar",
+     "base": "Especificación de M4: «versión de trabajo, por cotejar con la publicada».",
+     "uso": "reservado"
+    },
+    {
+     "id": "22.b",
+     "que": "Menos asesinatos de líderes donde hay capacidad estatal",
+     "valor": null,
+     "unidad": "signo -",
+     "periodo": "2011-2017",
+     "estado": "por_verificar",
+     "base": "Especificación de M4: «versión de trabajo, por cotejar con la publicada».",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 23,
+   "nombre": "El anuncio de 2014 y la coca",
+   "uso": "reservado",
+   "motores": [
+    "M4",
+    "M6"
+   ],
+   "fuente": "Prem, Vargas y Mejía 2023",
+   "ids_fuente": [
+    "prem-vargas-mejia-2023-anuncio-coca",
+    "f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica"
+   ],
+   "serie": "Coca por municipio y aptitud",
+   "periodo": "reservado 2014-2018",
+   "tolerancia": "Signo y orden de magnitud",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El signo o el orden de magnitud del modelo no coinciden.",
+   "nota": "El mismo estudio figura con dos ids (artículo y paquete de réplica): M0.11 los une.",
+   "criterios": [
+    {
+     "id": "23.a",
+     "que": "Tras el anuncio de 2014, más coca por desviación de aptitud (109 % de la media previa)",
+     "valor": 0.3,
+     "unidad": "ha de coca por 1.000 ha",
+     "periodo": "2014-2018",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado"
+    },
+    {
+     "id": "23.b",
+     "que": "El aumento es mayor donde había grupos armados",
+     "valor": null,
+     "unidad": "signo +",
+     "periodo": "2014-2018",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 24,
+   "nombre": "Ayuda militar de EE. UU. y ataques paramilitares",
+   "uso": "reservado",
+   "motores": [
+    "M4"
+   ],
+   "fuente": "Dube y Naidu 2015",
+   "ids_fuente": [
+    "dube-naidu-2015-bases-bullets-ballots"
+   ],
+   "serie": "Ataques por municipio con y sin bases; tres versiones de la serie de ayuda",
+   "periodo": "reservado 1993-2005",
+   "tolerancia": "Signo",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El efecto total simulado no tiene el signo del estudio.",
+   "criterios": [
+    {
+     "id": "24.a",
+     "que": "La ayuda militar sube los ataques paramilitares en los municipios con bases",
+     "valor": null,
+     "unidad": "signo +",
+     "periodo": "1993-2005",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado"
+    },
+    {
+     "id": "24.b",
+     "que": "La ayuda militar no mueve los ataques guerrilleros",
+     "valor": null,
+     "unidad": "signo 0",
+     "periodo": "1993-2005",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 25,
+   "nombre": "Parapolítica y voto",
+   "uso": "calibracion",
+   "motores": [
+    "M8"
+   ],
+   "fuente": "Acemoglu, Robinson y Santos 2013, tablas 3 y 4 (valores de la nota F13)",
+   "ids_fuente": [
+    "acemoglu-robinson-santos-2013-replicacion"
+   ],
+   "serie": "Votos del Senado y presidenciales por municipio (réplica de ARS)",
+   "periodo": "calibra 1991-2006",
+   "tolerancia": "Signo y orden de magnitud con la misma regresión sobre datos simulados. Calibra el único multiplicador de M8 y no fija su rango",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "La regresión sobre datos simulados da otro signo u otro orden de magnitud.",
+   "criterios": [
+    {
+     "id": "25.a",
+     "que": "Voto de terceros partidos en el Senado donde la presencia paramilitar era alta, sin controles",
+     "valor": 16.59,
+     "unidad": "puntos",
+     "periodo": "2002",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "25.b",
+     "que": "Voto de terceros partidos en el Senado, sin controles",
+     "valor": 16.18,
+     "unidad": "puntos",
+     "periodo": "2006",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "25.c",
+     "que": "Voto de terceros partidos en el Senado, con controles",
+     "valor": 11.73,
+     "unidad": "puntos",
+     "periodo": "2002",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "25.d",
+     "que": "Voto de terceros partidos en el Senado, con controles",
+     "valor": 7.99,
+     "unidad": "puntos",
+     "periodo": "2006",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    },
+    {
+     "id": "25.e",
+     "que": "Voto del ganador presidencial",
+     "valor": 10.9,
+     "unidad": "puntos",
+     "periodo": "2002-2006",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 26,
+   "nombre": "Violencia contrainsurgente, predial y formalización",
+   "uso": "reservado",
+   "motores": [
+    "M4",
+    "M6"
+   ],
+   "fuente": "Ch, Shapiro, Steele y Vargas 2018",
+   "ids_fuente": [
+    "f14-ch-shapiro-steele-vargas-2018-impuestos-y-conflicto-municipal"
+   ],
+   "serie": "Predial y formalización por municipio y dominio armado",
+   "periodo": "reservado 1993-2013",
+   "tolerancia": "Signo",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El signo no coincide. Fallo previsto en el primer criterio (con el intervalo de ζ_k, M4.26 no puede darlo): se reporta sin agregar parámetros.",
+   "criterios": [
+    {
+     "id": "26.a",
+     "que": "El dominio contrainsurgente se asocia con más predial y formalización",
+     "valor": null,
+     "unidad": "signo +",
+     "periodo": "1993-2013",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado"
+    },
+    {
+     "id": "26.b",
+     "que": "El dominio insurgente se asocia con menos predial y formalización",
+     "valor": null,
+     "unidad": "signo -",
+     "periodo": "1993-2013",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 27,
+   "nombre": "Catálogo de alianzas y rupturas",
+   "uso": "calibracion",
+   "motores": [
+    "M8"
+   ],
+   "fuente": "datos/alianzas_*.json (fallos sobre el hecho, informes oficiales y estudios)",
+   "ids_fuente": [],
+   "serie": "Hechos fechados de alianzas y rupturas, depurados, sin procesos abiertos ni el año en curso",
+   "periodo": "calibra hasta 2012; valida desde 2013",
+   "tolerancia": "Gana a tres nulos fijados de antemano (frecuencia histórica de pares, «todos con el gobierno», fechas permutadas) por fuera de su intervalo de confianza",
+   "nulo": "Frecuencia histórica de pares, «todos con el gobierno» y fechas permutadas.",
+   "rechazo": "No le gana a los tres nulos por fuera de su intervalo de confianza.",
+   "criterios": [
+    {
+     "id": "27.a",
+     "que": "El modelo le gana a los tres nulos fijados de antemano",
+     "valor": null,
+     "unidad": "regla",
+     "periodo": "1970-2012",
+     "estado": "verificado",
+     "base": "Definición del criterio: no trae cifra observada fija.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "27.b",
+     "que": "El modelo le gana a los tres nulos fijados de antemano",
+     "valor": null,
+     "unidad": "regla",
+     "periodo": "2013-2026",
+     "estado": "verificado",
+     "base": "Definición del criterio: no trae cifra observada fija.",
+     "uso": "reservado"
+    },
+    {
+     "id": "27.c",
+     "que": "El catálogo depurado tiene a lo sumo unos 83 hechos distintos de 1956-2026",
+     "valor": 83,
+     "unidad": "hechos",
+     "periodo": "1956-2026",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: la depuración llega con la retroprueba de E5; el conteo es una cota, no una cifra cerrada.",
+     "uso": "calibracion"
+    }
+   ],
+   "estado": "parcial"
+  },
+  {
+   "n": 28,
+   "nombre": "Victorias estrechas de una fuerza antes excluida",
+   "uso": "reservado",
+   "motores": [
+    "M4"
+   ],
+   "fuente": "Fergusson, Querubín, Ruiz y Vargas 2021",
+   "ids_fuente": [
+    "fergusson-querubin-ruiz-vargas-2021-real-winners-curse"
+   ],
+   "serie": "Violencia paramilitar y contrainsurgente tras victorias estrechas, con la exposición construida con la Registraduría y las coaliciones",
+   "periodo": "reservado 1997-2011",
+   "tolerancia": "Signo y orden de magnitud",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El signo o el orden de magnitud no coinciden.",
+   "criterios": [
+    {
+     "id": "28.a",
+     "que": "Tras la victoria estrecha de una fuerza de izquierda antes excluida, la violencia paramilitar sube cerca de una desviación estándar",
+     "valor": 1,
+     "unidad": "desviaciones estándar",
+     "periodo": "1997-2011",
+     "estado": "por_verificar",
+     "base": "Especificación de M4: «la tabla se extrae antes de sellar el criterio»; todavía no se extrajo.",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 29,
+   "nombre": "Aprobación, paros y confianza",
+   "uso": "calibracion",
+   "motores": [
+    "M5",
+    "M6"
+   ],
+   "fuente": "Invamer; CINEP; LAPOP; Latinobarómetro",
+   "ids_fuente": [
+    "ead-aprobacion-presidencial-colombia-1994-2018",
+    "invamer-poll",
+    "cinep-bdls-luchas-sociales",
+    "lapop-americasbarometer-colombia",
+    "latinobarometro-microdatos",
+    "dane-ecp-microdatos"
+   ],
+   "serie": "EAD 3.0 (21 cierres anuales o 85 trimestres); serie anual del CINEP; paros; LAPOP y Latinobarómetro; Encuesta de Cultura Política del DANE",
+   "periodo": "calibra 1993T4-2014T4 (M5); la correlación con la aprobación se mide solo en 2015-2026",
+   "tolerancia": "Correlación ≥ 0,5 con la aprobación, medida solo en 2015-2026; año del paro ±1",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "La correlación con la aprobación queda bajo 0,5 en 2015-2026, o el modelo da falsas alarmas de paro.",
+   "criterios": [
+    {
+     "id": "29.a",
+     "que": "Aprobación presidencial con luna de miel y desgaste (Invamer desde 1994)",
+     "valor": null,
+     "unidad": "forma",
+     "periodo": "1994-2026",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «Invamer, desde 1994, por verificar».",
+     "uso": "calibracion"
+    },
+    {
+     "id": "29.b",
+     "que": "Mínimo de aprobación de 18 % en el paro de 2021",
+     "valor": 18,
+     "unidad": "%",
+     "periodo": "2021",
+     "estado": "por_verificar",
+     "base": "ARQUITECTURA §4.1: «mínimo de 18 % en el paro de 2021, por verificar».",
+     "uso": "validacion"
+    },
+    {
+     "id": "29.c",
+     "que": "Paros nacionales sin falsas alarmas",
+     "valor": null,
+     "unidad": "años de paro",
+     "periodo": "1977, 2013, 2019 y 2021",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "calibracion",
+     "nota": "Año del paro ±1. Los de 2019 y 2021 son posteriores al corte de 2014."
+    },
+    {
+     "id": "29.d",
+     "que": "Confianza interpersonal muy baja y confianza institucional en caída en la década de 2010",
+     "valor": null,
+     "unidad": "dirección",
+     "periodo": "2010-2019",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "validacion"
+    },
+    {
+     "id": "29.e",
+     "que": "Confianza institucional (media de 15 instituciones): de 22,7 a 15,5, razón de 0,683",
+     "valor": 0.683,
+     "unidad": "razón",
+     "periodo": "2019-2021",
+     "estado": "verificado",
+     "base": "Especificación de M6 (Encuesta de Cultura Política del DANE); sin marca de pendiente.",
+     "uso": "calibracion"
+    }
+   ],
+   "estado": "parcial"
+  },
+  {
+   "n": 30,
+   "nombre": "Plebiscito de 2016",
+   "uso": "reservado",
+   "motores": [
+    "M5",
+    "M7"
+   ],
+   "fuente": "Registraduría",
+   "ids_fuente": [
+    "rel-registraduria-historico-plebiscito-2016",
+    "plebiscito-2016-resultados-nacionales"
+   ],
+   "serie": "Resultados del plebiscito por municipio",
+   "periodo": "reservado 2016",
+   "tolerancia": "Correlación ≥ 0,5 por municipio",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "La correlación por municipio queda bajo 0,5.",
+   "criterios": [
+    {
+     "id": "30.a",
+     "que": "Gana el «No»",
+     "valor": 50.2,
+     "unidad": "% de los votos válidos",
+     "periodo": "2016",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado"
+    },
+    {
+     "id": "30.b",
+     "que": "Geografía municipal del voto: correlación del modelo con el voto observado",
+     "valor": 0.5,
+     "unidad": "correlación mínima",
+     "periodo": "2016",
+     "estado": "verificado",
+     "base": "Sin marca de pendiente en ARQUITECTURA-MOTOR §4.1 ni en la especificación de su motor, que pasó la verificación de tres lentes (5-dic).",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "verificado"
+  },
+  {
+   "n": 31,
+   "nombre": "Precio real de la vivienda en tres fases",
+   "uso": "calibracion",
+   "motores": [
+    "M11"
+   ],
+   "fuente": "IPVU real de tres ciudades, base 1990 = 100 (Banco de la República; Escobar y otros 2006)",
+   "ids_fuente": [
+    "escobar-et-al-2006-ipvu"
+   ],
+   "serie": "IPVU real de Cali, Medellín y Bogotá",
+   "periodo": "calibra 1989-2004",
+   "tolerancia": "Por fijar: el libre θ_H se identifica con las tres fases (si no, vuelve a su previo y el mecanismo queda en neutro)",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "θ_H no se identifica: el canal del precio de la vivienda queda en neutro.",
+   "criterios": [
+    {
+     "id": "31.a",
+     "que": "Precio real de la vivienda",
+     "valor": -12.6,
+     "unidad": "%",
+     "periodo": "1989-1992",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "31.b",
+     "que": "Precio real de la vivienda",
+     "valor": 16.6,
+     "unidad": "%",
+     "periodo": "1992-1995",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "31.c",
+     "que": "Precio real de la vivienda",
+     "valor": -23.4,
+     "unidad": "%",
+     "periodo": "1995-2000",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "31.d",
+     "que": "Precio real de la vivienda",
+     "valor": 1.3,
+     "unidad": "%",
+     "periodo": "2000-2004",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "31.e",
+     "que": "Precio real de la vivienda en Cali",
+     "valor": -39.5,
+     "unidad": "%",
+     "periodo": "1994-2001",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "31.f",
+     "que": "Precio real de la vivienda en Medellín",
+     "valor": -45.9,
+     "unidad": "%",
+     "periodo": "1995-2003",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "31.g",
+     "que": "Precio real de la vivienda en Bogotá",
+     "valor": -25.6,
+     "unidad": "%",
+     "periodo": "1996-2000",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 32,
+   "nombre": "Mora y solvencia de 1997-1999",
+   "uso": "calibracion",
+   "motores": [
+    "M11"
+   ],
+   "fuente": "Uribe y Vargas 2002, p. 15",
+   "ids_fuente": [
+    "uribe-vargas-2002-reforma-crisis-consolidacion"
+   ],
+   "serie": "Mora y solvencia de las CAV y del sistema",
+   "periodo": "calibra 1997-1999",
+   "tolerancia": "Se reporta como fallido de estructura y no se le agrega un parámetro (regla 4.5.6)",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "Se espera que falle: la cuña se queda con 78 % a casi 99 % del alza de la mora hipotecaria.",
+   "criterios": [
+    {
+     "id": "32.a",
+     "que": "Mora hipotecaria de las CAV",
+     "valor": 8.7,
+     "unidad": "%",
+     "periodo": "1997",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "32.b",
+     "que": "Mora hipotecaria de las CAV",
+     "valor": 13.3,
+     "unidad": "%",
+     "periodo": "1998",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "32.c",
+     "que": "Mora hipotecaria de las CAV",
+     "valor": 22.1,
+     "unidad": "%",
+     "periodo": "1999",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "32.d",
+     "que": "Mora del sistema",
+     "valor": 7.1,
+     "unidad": "%",
+     "periodo": "1997",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "32.e",
+     "que": "Mora del sistema",
+     "valor": 10.7,
+     "unidad": "%",
+     "periodo": "1998",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "32.f",
+     "que": "Mora del sistema",
+     "valor": 13.8,
+     "unidad": "%",
+     "periodo": "1999",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "32.g",
+     "que": "Solvencia de las CAV",
+     "valor": 10.6,
+     "unidad": "%",
+     "periodo": "1997",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "32.h",
+     "que": "Solvencia de las CAV",
+     "valor": 8.7,
+     "unidad": "%",
+     "periodo": "1998",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "32.i",
+     "que": "Solvencia de las CAV",
+     "valor": 8.7,
+     "unidad": "%",
+     "periodo": "1999",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "32.j",
+     "que": "Solvencia del sistema",
+     "valor": 12.4,
+     "unidad": "%",
+     "periodo": "1997",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "32.k",
+     "que": "Solvencia del sistema",
+     "valor": 10.6,
+     "unidad": "%",
+     "periodo": "1998",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    },
+    {
+     "id": "32.l",
+     "que": "Solvencia del sistema",
+     "valor": 11,
+     "unidad": "%",
+     "periodo": "1999",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "calibracion"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 33,
+   "nombre": "Costo fiscal de la crisis de 1998-2008",
+   "uso": "reservado",
+   "motores": [
+    "M11"
+   ],
+   "fuente": "FOGAFIN 2009, cuadros 17 y 18",
+   "ids_fuente": [
+    "fogafin-2009-crisis-financiera-noventa"
+   ],
+   "serie": "Costo fiscal bruto, recuperado y neto de los rescates",
+   "periodo": "reservado 1998-2008",
+   "tolerancia": "Bruto dentro de ×0,5 y ×2 de 15,4 % del PIB de 1999; el reparto en el orden de FOGAFIN; el neto no se valida aquí (sale del bruto por 1 − ϱ^rec)",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "Si no, M11 no publica cifras de costo fiscal de una crisis.",
+   "nota": "Doble rol con el ancla ϱ^rec resuelto en la revisión del 9-dic por partición por variable: la razón recuperado/desembolsado es el ancla; el nivel bruto es este patrón.",
+   "criterios": [
+    {
+     "id": "33.a",
+     "que": "Costo fiscal bruto de la crisis",
+     "valor": 15.4,
+     "unidad": "% del PIB de 1999",
+     "periodo": "1998-2008",
+     "estado": "verificado",
+     "base": "Verificada en el original (FOGAFIN 2009, cuadros 17 y 18) en la revisión del 9-dic.",
+     "uso": "reservado"
+    },
+    {
+     "id": "33.b",
+     "que": "Costo fiscal recuperado",
+     "valor": 11.3,
+     "unidad": "% del PIB de 1999",
+     "periodo": "1998-2008",
+     "estado": "verificado",
+     "base": "Verificada en el original (FOGAFIN 2009, cuadros 17 y 18) en la revisión del 9-dic.",
+     "uso": "contexto",
+     "nota": "Sale del ancla ϱ^rec: se registra, no valida."
+    },
+    {
+     "id": "33.c",
+     "que": "Costo fiscal neto (bruto menos recuperado)",
+     "valor": 4.1,
+     "unidad": "% del PIB de 1999",
+     "periodo": "1998-2008",
+     "estado": "verificado",
+     "base": "Identidad: 15,4 − 11,3 (con las dos cifras anteriores, verificadas en el original).",
+     "uso": "contexto",
+     "nota": "No valida: es el bruto por (1 − ϱ^rec) y ϱ^rec sale del mismo cuadro (circular)."
+    },
+    {
+     "id": "33.d",
+     "que": "Reparto del costo en pesos constantes de 1999: banca pública 47,9 %, privada 7,0 %, cooperativas 8,0 %, deudores hipotecarios 17,1 % y otras operaciones 20,1 %",
+     "valor": null,
+     "unidad": "% del costo",
+     "periodo": "1998-2008",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "parcial"
+  },
+  {
+   "n": 34,
+   "nombre": "Costo de la crisis de 1982-1986",
+   "uso": "reservado",
+   "motores": [
+    "M11"
+   ],
+   "fuente": "Honohan y Klingebiel (2000); Laeven y Valencia (2008 y 2018)",
+   "ids_fuente": [
+    "honohan-klingebiel-2000-costo-crisis-bancarias",
+    "laeven-valencia-2018-banking-crises",
+    "laeven-valencia-2008-systemic-banking-crises"
+   ],
+   "serie": "Costo bruto de la crisis bancaria",
+   "periodo": "reservado 1982-1986",
+   "tolerancia": "Costo bruto del modelo dentro del intervalo de las medidas disponibles",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "Sin esa cota en la historia no hay cifra de costo para esa crisis.",
+   "criterios": [
+    {
+     "id": "34.a",
+     "que": "Costo de la crisis: cota inferior de las medidas disponibles",
+     "valor": 5,
+     "unidad": "% del PIB",
+     "periodo": "1982-1986",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    },
+    {
+     "id": "34.b",
+     "que": "Costo de la crisis: cota superior de las medidas disponibles",
+     "valor": 13.2,
+     "unidad": "% del PIB",
+     "periodo": "1982-1986",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 35,
+   "nombre": "Resistencia de 2008-2009",
+   "uso": "reservado",
+   "motores": [
+    "M11"
+   ],
+   "fuente": "Banco de la República, Reporte de Estabilidad Financiera de marzo de 2010",
+   "ids_fuente": [],
+   "serie": "Solvencia y mora a diciembre de 2009",
+   "periodo": "reservado 2008-2010",
+   "tolerancia": "Sin crisis bancaria, costo neto menor que 0,1 % del PIB, solvencia sobre 13 % y mora entre 3 % y 7 %",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "Si el motor produce una crisis, sus parámetros de la de 1999 están sobreestimados.",
+   "criterios": [
+    {
+     "id": "35.a",
+     "que": "Solvencia del sistema",
+     "valor": 14.9,
+     "unidad": "%",
+     "periodo": "dic-2009",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    },
+    {
+     "id": "35.b",
+     "que": "Mora del sistema",
+     "valor": 4.6,
+     "unidad": "%",
+     "periodo": "dic-2009",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 36,
+   "nombre": "Bancarización",
+   "uso": "reservado",
+   "motores": [
+    "M11"
+   ],
+   "fuente": "Banca de las Oportunidades y Superfinanciera",
+   "ids_fuente": [
+    "f15-superfinanciera-inclusion-financiera-2021-2026"
+   ],
+   "serie": "Adultos con algún producto financiero",
+   "periodo": "reservado 2010-2023",
+   "tolerancia": "Acceso dentro de ±3 puntos por año; el uso se reporta",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El acceso del modelo queda fuera de ±3 puntos.",
+   "criterios": [
+    {
+     "id": "36.a",
+     "que": "Acceso a productos financieros",
+     "valor": 62,
+     "unidad": "% de los adultos",
+     "periodo": "2010",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    },
+    {
+     "id": "36.b",
+     "que": "Acceso a productos financieros",
+     "valor": 82.5,
+     "unidad": "% de los adultos",
+     "periodo": "2019",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    },
+    {
+     "id": "36.c",
+     "que": "Acceso a productos financieros",
+     "valor": 87.8,
+     "unidad": "% de los adultos",
+     "periodo": "2020",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    },
+    {
+     "id": "36.d",
+     "que": "Acceso a productos financieros",
+     "valor": 92.3,
+     "unidad": "% de los adultos",
+     "periodo": "2022",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    },
+    {
+     "id": "36.e",
+     "que": "Acceso a productos financieros",
+     "valor": 94.6,
+     "unidad": "% de los adultos",
+     "periodo": "2023",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 37,
+   "nombre": "Crédito sobre el PIB",
+   "uso": "reservado",
+   "motores": [
+    "M11"
+   ],
+   "fuente": "Superfinanciera; Banco de la República",
+   "ids_fuente": [],
+   "serie": "Crédito sobre el PIB",
+   "periodo": "reservado 2004-2026",
+   "tolerancia": "Signo y momento; error de nivel menor que el de la persistencia",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "El error de nivel no es menor que el de la persistencia.",
+   "criterios": [
+    {
+     "id": "37.a",
+     "que": "Caídas y recuperaciones del crédito sobre el PIB: signo y momento",
+     "valor": null,
+     "unidad": "años",
+     "periodo": "2009, 2016-2017, 2020 y 2023-2024",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 38,
+   "nombre": "Mora de consumo y total de 2022-2024",
+   "uso": "reservado",
+   "motores": [
+    "M11"
+   ],
+   "fuente": "Superfinanciera (la mora de consumo, vía La República: fuente secundaria)",
+   "ids_fuente": [],
+   "serie": "Mora de consumo y mora total",
+   "periodo": "reservado 2022-2024",
+   "tolerancia": "Signo y orden de magnitud",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "La mora no sube con la tasa de política o no se estabiliza en 2024.",
+   "criterios": [
+    {
+     "id": "38.a",
+     "que": "La mora sube con la tasa de política de 2022-2023",
+     "valor": null,
+     "unidad": "signo +",
+     "periodo": "2022-2023",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    },
+    {
+     "id": "38.b",
+     "que": "La mora se estabiliza",
+     "valor": null,
+     "unidad": "dirección",
+     "periodo": "2024",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado",
+     "nota": "Fuente secundaria para la mora de consumo."
+    }
+   ],
+   "estado": "por_verificar"
+  },
+  {
+   "n": 39,
+   "nombre": "Pandemia: alivios y mora",
+   "uso": "reservado",
+   "motores": [
+    "M11"
+   ],
+   "fuente": "Superfinanciera (programa de acompañamiento a deudores)",
+   "ids_fuente": [],
+   "serie": "Mora y alivios",
+   "periodo": "reservado 2020-2022",
+   "tolerancia": "Signo y orden de magnitud",
+   "nulo": "Media del periodo, tendencia lineal y persistencia (M0.15): un criterio que los tres nulos pasan no cuenta.",
+   "rechazo": "Hay crisis bancaria o la mora pasa de la de 1999.",
+   "criterios": [
+    {
+     "id": "39.a",
+     "que": "Sin crisis bancaria y la mora no pasa de la de 1999",
+     "valor": null,
+     "unidad": "regla",
+     "periodo": "2020-2022",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    },
+    {
+     "id": "39.b",
+     "que": "Programa de acompañamiento a deudores: 9,8 billones de pesos y 695.768 deudores",
+     "valor": 695768,
+     "unidad": "deudores",
+     "periodo": "sep-2020",
+     "estado": "por_verificar",
+     "base": "M11 todavía no pasa la verificación independiente de tres lentes y su cifra no se ha cotejado con la fuente primaria por un tercero.",
+     "uso": "reservado"
+    }
+   ],
+   "estado": "por_verificar"
+  }
+ ],
+ "propuestos": [
+  {
+   "motor": "M2",
+   "nombre": "Migración y distribución (Lombardo y otros 2021)",
+   "ids_fuente": [
+    "lombardo-2021-cedlas-290-exodo-distribucion"
+   ],
+   "serie": "Lombardo y otros (2021): +0,5 puntos de pobreza y +0,002 de Gini por punto de inmigrantes (`lombardo-2021-cedlas-290-exodo-distribucion`)",
+   "periodo": "2013-2019",
+   "criterio": "Con los efectos de Peñaloza-Pacheco como única entrada, el bloque de 20 grupos reproduce la pobreza y el Gini de Lombardo y otros dentro de su intervalo. Es la única prueba del canal migratorio: los eventos de la misma migración lo fijaron.",
+   "estado": "propuesto",
+   "fuera_del_sello": "Lo propone la especificación del motor y decide el arquitecto: no es patrón de calibración ni reservado todavía."
+  },
+  {
+   "motor": "M2",
+   "nombre": "Dividendo de paz y brecha con los pares (T08)",
+   "ids_fuente": [],
+   "serie": "Crecimiento de 2017-2019 (2,37 %); Colombia menos la mediana de 13 pares por década",
+   "periodo": "1980-2019",
+   "criterio": "Con los choques observados, el crecimiento de 2017-2019 queda cerca de 2,4 % y no de 5,9 %; el signo de la brecha con los pares por década es el observado.",
+   "estado": "propuesto",
+   "fuera_del_sello": "Lo propone la especificación del motor y decide el arquitecto: no es patrón de calibración ni reservado todavía."
+  },
+  {
+   "motor": "M5",
+   "nombre": "Reformas de 1998-2014 (Congreso Visible y la Cámara)",
+   "ids_fuente": [
+    "congreso-visible-uniandes",
+    "datosgov-camara-proyectos-de-ley"
+   ],
+   "serie": "Conteo legislativo de iniciativas del Ejecutivo: `congreso-visible-uniandes` y `datosgov-camara-proyectos-de-ley`",
+   "periodo": "1998-2014",
+   "criterio": "Retroprueba: fracción aprobada por tipo dentro del intervalo de 90 % de $p_k$; por celda F, contraste de $\\beta_s=0$ frente a las anclas de juicio de T06 (0,80, 0,55 y 0,30). Va hacia atrás porque las anclas salen de 2018-2025",
+   "estado": "propuesto",
+   "fuera_del_sello": "Lo propone la especificación del motor y decide el arquitecto: no es patrón de calibración ni reservado todavía."
+  },
+  {
+   "motor": "M10",
+   "nombre": "Separación de Q2a frente al FAVAR de Echavarría y otros (2012)",
+   "ids_fuente": [],
+   "serie": "Echavarría, González, López y Rodríguez (2012), Borradores de Economía 728, Cuadro 1, p. 27 (leído en T07; registrar en procedencia.json)",
+   "periodo": "1986-2011",
+   "criterio": "Propuesta, por fijar en patrones.json: χ^eco (solo términos de intercambio, tasa externa y actividad mundial) a 15 puntos o menos de 0,504 en 1986-2011 y el mismo orden de los periodos (2008-2009 mayor que 1986-2011, y este mayor que 1998-2000), con intervalo por bootstrap. Los 15 puntos no tienen evidencia; la diferencia entre el 0,40 de Abrego y Österholm y el 0,504 apenas los respalda. 1986-2005 y 1998-2000 son de la calibración de M2: solo 2008-2009 es posterior a su corte, y con periodos de 2 y 3 años el orden es una prueba débil. Se cuenta aparte del umbral binomial (si entrara, k*(12) = 10). Si falla, la dinámica de Q2a no pasa de media.",
+   "estado": "propuesto",
+   "fuera_del_sello": "Lo propone la especificación del motor y decide el arquitecto: no es patrón de calibración ni reservado todavía."
+  },
+  {
+   "motor": "M3",
+   "nombre": "Prueba de Δ de la reforma del SGR de 2012 (Bonet, Pérez y Marín 2019)",
+   "ids_fuente": [],
+   "serie": "Estimación cuasiexperimental que no esté en el banco (Bonet, Pérez y Marín 2019 y Pérez 2022 solo están en resumen: falta la magnitud)",
+   "periodo": "2012-2015",
+   "criterio": "El Δ del modelo en la inversión ejecutada de municipios productores frente a no productores tiene el signo y el orden de la estimación; si cambia de signo con la forma de la cuña, no se publica como cifra",
+   "estado": "propuesto",
+   "fuera_del_sello": "Lo propone la especificación del motor y decide el arquitecto: no es patrón de calibración ni reservado todavía."
+  },
+  {
+   "motor": "M4",
+   "nombre": "Mejía y Restrepo (2013), «Bushes and Bullets»",
+   "ids_fuente": [
+    "mejia-restrepo-2013-bushes-and-bullets"
+   ],
+   "serie": "Mejía y Restrepo (2013), «Bushes and Bullets» (`mejia-restrepo-2013-bushes-and-bullets`): elasticidades de 0,125 (homicidios), 0,30 (desplazamiento) y 0,20 (ataques insurgentes) al valor de la coca",
+   "periodo": "1994-2008",
+   "criterio": "Signo y orden de magnitud, como patrón reservado nuevo",
+   "estado": "propuesto",
+   "fuera_del_sello": "Lo propone la especificación del motor y decide el arquitecto: no es patrón de calibración ni reservado todavía."
+  }
+ ]
+}

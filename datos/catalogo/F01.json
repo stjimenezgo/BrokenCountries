@@ -1,0 +1,2254 @@
+[
+  {
+    "id": "pwt-11-0",
+    "nombre": "Penn World Table 11.0 (Colombia 1950-2023)",
+    "tipo": "panel",
+    "productor": "Groningen Growth and Development Centre (Universidad de Groninga)",
+    "url": "https://www.rug.nl/ggdc/productivity/pwt/",
+    "url_datos": "https://dataverse.nl/api/access/datafile/554105",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1950,
+      "hasta": 2023,
+      "huecos": "Capital, TFP y servicios de capital empiezan en 1954. La participación del trabajo (labsh) vale 0,472 sin variar entre 1950 y 1970: es extrapolación, no medición."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "rgdpna",
+      "rgdpo",
+      "rgdpe",
+      "pop",
+      "emp",
+      "avh",
+      "hc",
+      "labsh",
+      "rnna",
+      "rkna",
+      "delta",
+      "rtfpna",
+      "ctfp",
+      "irr",
+      "xr",
+      "csh_c",
+      "csh_i",
+      "csh_g",
+      "csh_x",
+      "csh_m"
+    ],
+    "modulos": [
+      "economia",
+      "externo"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Participación del trabajo en el PIB (labsh)",
+        "valor": "0,448 (1990); 0,477 (2000); 0,469 (2010); 0,478 (2023)",
+        "unidad": "fracción del PIB a precios corrientes",
+        "contexto": "Antes de 1980 el valor es constante (0,472) por extrapolación",
+        "donde": "hoja Data, columna labsh, countrycode=COL"
+      },
+      {
+        "nombre": "Crecimiento anual de la PTF a precios nacionales (rtfpna), derivado por el agente",
+        "valor": "+0,70 (1955-1979); -0,78 (1979-2000); +0,02 (2000-2023)",
+        "unidad": "% anual, tasa logarítmica",
+        "contexto": "Cálculo propio a partir de la hoja Data; no es cifra publicada por PWT. Contrastar con Cárdenas (2001): +1,01 y -0,95 puntos",
+        "donde": "hoja Data, columna rtfpna"
+      },
+      {
+        "nombre": "Crecimiento anual del PIB por persona ocupada (rgdpna/emp), derivado por el agente",
+        "valor": "+1,85 (1955-1979); +0,14 (1979-2000); +1,50 (2000-2023)",
+        "unidad": "% anual, tasa logarítmica",
+        "contexto": "Cálculo propio; muestra el estancamiento de la productividad 1979-2000",
+        "donde": "hoja Data, columnas rgdpna y emp"
+      },
+      {
+        "nombre": "Personas ocupadas (emp)",
+        "valor": "3,43 (1950); 5,64 (1970); 10,51 (1990); 18,89 (2010); 22,93 (2023)",
+        "unidad": "millones de personas",
+        "contexto": "Punto de partida de la fuerza laboral histórica del modelo",
+        "donde": "hoja Data, columna emp"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Serie larga comparable entre países, pero construida con precios de PPA extrapolados antes de los primeros puntos de referencia del ICP; las cifras antes de 1970 para capital y participación del trabajo son poco informativas. El PIB de PWT difiere del DANE por el deflactor y la base de PPA. La versión 10.01 sigue disponible para replicar trabajos previos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de pwt110.xlsx (5,8 MB; hoja Data con 74 filas de COL, 1950-2023, 51 columnas); labsh, emp, rtfpna y las tasas derivadas recalculados y coinciden; versión 11.0 (10-oct-2025) y licencia CC-BY-4.0 leídas en la API de Dataverse. HEAD al enlace de datos da 403 (URL firmada del almacén); funciona con GET.",
+      "fecha": "2026-12"
+    },
+    "cita": "Feenstra, R. C., Inklaar, R. y Timmer, M. P. (2015). «The Next Generation of the Penn World Table». American Economic Review 105(10): 3150-3182, doi:10.1257/aer.20130954. Datos: Penn World Table 11.0, Groningen Growth and Development Centre, 2025, doi:10.34894/FABVLR."
+  },
+  {
+    "id": "maddison-project-2023",
+    "nombre": "Maddison Project Database 2023 (PIB per cápita y población de Colombia desde 1800)",
+    "tipo": "serie",
+    "productor": "Groningen Growth and Development Centre (Bolt y van Zanden)",
+    "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023",
+    "url_datos": "https://dataverse.nl/api/access/datafile/421302",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1800,
+      "hasta": 2022,
+      "huecos": "Puntos aislados en 1800, 1820, 1850 y 1860; anual desde 1870 con cuatro saltos posteriores."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "gdppc",
+      "pop"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "PIB per cápita de Colombia",
+        "valor": "3.432 (1950); 4.932 (1970); 7.693 (1990); 14.469 (2022)",
+        "unidad": "dólares de 2011",
+        "contexto": "Trayectoria de largo plazo para validar que el motor reproduce el nivel y la tasa de crecimiento desde 1950",
+        "donde": "hoja Full data, countrycode=COL"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Antes de 1925 el PIB colombiano se apoya en reconstrucciones (GRECO y Banco de la República) con pocos puntos; no usar tasas anuales anteriores a 1900. La cita pide también los trabajos originales cuando se grafica o se usan menos de 12 países.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de mpd2023_web.xlsx (4,9 MB); 157 observaciones de COL 1800-2022 (anual desde 1870); gdppc 3.432 (1950), 4.932 (1970), 7.693 (1990) y 14.469 (2022) recalculados; unidad «Real GDP per capita in 2011$» en la hoja Notes; licencia CC-BY-4.0 en Dataverse. HEAD al enlace firmado da 403; GET funciona.",
+      "fecha": "2026-12"
+    },
+    "cita": "Bolt, J. y van Zanden, J. L. (2024). «Maddison-style estimates of the evolution of the world economy: A new 2023 update». Journal of Economic Surveys 39(2): 631-671, doi:10.1111/joes.12618. Datos: doi:10.34894/INZBF2."
+  },
+  {
+    "id": "ggdc-10-sector-2014",
+    "nombre": "GGDC 10-Sector Database (valor agregado y empleo por sector, Colombia 1950-2011)",
+    "tipo": "panel",
+    "productor": "Groningen Growth and Development Centre (Timmer, de Vries y de Vries)",
+    "url": "https://www.rug.nl/ggdc/structuralchange/previous-sector-database/10-sector-2014",
+    "url_datos": "https://www.rug.nl/ggdc/docs/10sd_jan15_2014.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1950,
+      "hasta": 2011,
+      "huecos": "Valor agregado 1950-2011; el empleo (EMP) solo llega a 2010 (61 años). La página no declara licencia; cita obligatoria."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "VA (precios corrientes)",
+      "VA_Q05 (precios constantes de 2005)",
+      "EMP (personas ocupadas)",
+      "10 sectores: agricultura, minería, manufactura, servicios públicos, construcción, comercio, transporte y comunicaciones, finanzas e inmobiliaria, gobierno, servicios personales"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Participación de la agricultura en el empleo",
+        "valor": "56,4 (1950); 40,3 (1970); 34,8 (1980); 30,3 (1990); 24,6 (2000); 18,6 (2010)",
+        "unidad": "% del empleo total, cálculo propio",
+        "contexto": "Cambio estructural 1950-2010 para la trayectoria histórica del modelo",
+        "donde": "hoja dataset, variable EMP, COL"
+      },
+      {
+        "nombre": "Participación de la agricultura en el valor agregado a precios corrientes",
+        "valor": "32,9 (1950); 23,0 (1970); 18,4 (1980); 14,6 (1990); 10,2 (2000); 7,9 (2010)",
+        "unidad": "% del valor agregado, cálculo propio",
+        "contexto": "Difiere de la serie retropolada del DANE (18,4 % en 1975): ver nota",
+        "donde": "hoja dataset, variable VA, COL"
+      },
+      {
+        "nombre": "Participación de la manufactura en el valor agregado a precios corrientes",
+        "valor": "18,1 (1950); 20,8 (1970); 23,9 (1980); 19,5 (1990); 17,2 (2000); 15,5 (2010)",
+        "unidad": "% del valor agregado, cálculo propio",
+        "contexto": "Pico industrial hacia 1980",
+        "donde": "hoja dataset, variable VA, COL"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Empalma las bases del DANE de 1975, 1994 y 2005; las razones de sectores cambian con la base, por lo que no deben mezclarse con la serie retropolada del DANE sin elegir una. Sustituida por el ETD desde 1990.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de 10sd_jan15_2014.xlsx (1,3 MB; hoja dataset); 185 filas de COL (VA 1950-2011, VA_Q05 1950-2011, EMP 1950-2010); participaciones de agricultura en empleo (56,4; 40,3; 34,8; 30,3; 24,6; 18,6) y en valor agregado (32,9; 23,0; 18,4; 14,6; 10,2; 7,9) y de manufactura (18,1; 20,8; 23,9; 19,5; 17,2; 15,5) recalculadas y coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "Timmer, M. P., de Vries, G. J. y de Vries, K. (2015). «Patterns of Structural Change in Developing Countries». En Weiss, J. y Tribe, M. (eds.), Routledge Handbook of Industry and Development, pp. 65-83. Datos: GGDC 10-Sector Database, enero de 2015."
+  },
+  {
+    "id": "ggdc-etd-2023",
+    "nombre": "GGDC/UNU-WIDER Economic Transformation Database (Colombia, 12 sectores, 1990-2018)",
+    "tipo": "panel",
+    "productor": "Groningen Growth and Development Centre y UNU-WIDER",
+    "url": "https://www.rug.nl/ggdc/structuralchange/etd/",
+    "url_datos": "https://dataverse.nl/api/access/datafile/382704",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2018,
+      "huecos": "Versión de feb-2021 con actualización de sep-2023. Existe además una serie enlazada con las bases antiguas (ETD Linked Series)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "VA (precios corrientes)",
+      "VA_Q15 (precios constantes de 2015)",
+      "EMP (personas ocupadas)",
+      "12 sectores"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Participación de la agricultura en el empleo",
+        "valor": "31,2 (1990); 25,4 (2000); 19,3 (2010); 19,0 (2018)",
+        "unidad": "% de las personas ocupadas, cálculo propio de verif-F01",
+        "contexto": "Continúa el 10-Sector (30,3 en 1990; 24,6 en 2000; 18,6 en 2010) con ~1 punto de diferencia; muy por encima del empleo agrícola modelado de la OIT (19,9 % en 1991)",
+        "donde": "hoja Data, var=EMP, cnt=COL; Agriculture sobre la suma de los 12 sectores"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Mejor desagregación de servicios que el 10-Sector. Para 1990-2018 es la fuente de empleo por sector más consistente con las cuentas nacionales. verif-F01: el libro ETD_230918.xlsx (archivo 382704 del conjunto 10.34894/LCH4CA, versión 2 de 6-oct-2023, CC-BY-4.0) trae Colombia con VA, VA_Q15 y EMP, 29 años (1990-2018) y 12 sectores; la hoja Notes dice «Release: 15 July 2021». VA en millones de pesos corrientes y de 2015; EMP en miles de personas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): descargado ETD_230918.xlsx (835 KB) con GET al archivo 382704 de Dataverse; hoja Data: COL con VA, VA_Q15 y EMP, 1990-2018, 12 sectores más Total; licencia CC-BY-4.0 en la API; participaciones de empleo recalculadas.",
+      "fecha": "2026-12"
+    },
+    "cita": "Kruse, H., Mensah, E., Sen, K. y de Vries, G. (2023). «A Manufacturing (Re)Naissance? Industrialization in the Developing World». IMF Economic Review 71(2): 439-473, doi:10.1057/s41308-022-00183-7. Datos: doi:10.34894/LCH4CA."
+  },
+  {
+    "id": "dane-cn-retropolacion-base-2015",
+    "nombre": "DANE, Cuentas Nacionales: retropolación base 2015 (1975-2013, 12 agrupaciones de actividad)",
+    "tipo": "serie",
+    "productor": "DANE, Dirección de Síntesis y Cuentas Nacionales",
+    "url": "https://sitios.dane.gov.co/retropolacion-cn/",
+    "url_datos": "https://www.dane.gov.co/files/investigaciones/boletines/pib/cuentas-nal-anuales/retropolacion/anexo-retropolacion-base-2015.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1975,
+      "hasta": 2013,
+      "huecos": "El visor llega a 2020 provisional; el anexo Excel trae 1975-2013 y se solapa con la base 2015 desde 2005. Las dos publicaciones pueden diferir en el solape."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "valor agregado por 12 agrupaciones CIIU Rev. 4 (A, B, C, D+E, F, G+H+I, J, K, L, M+N, O+P+Q, R+S+T)",
+      "PIB enfoque producción y gasto (consumo de hogares, gobierno, FBK, FBKF, exportaciones, importaciones)",
+      "precios corrientes y series encadenadas de volumen con año de referencia 2015",
+      "tasas de crecimiento en valor, volumen y precio"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Participación de la agricultura en el valor agregado a precios corrientes",
+        "valor": "18,4 (1975); 15,2 (1980); 12,7 (1990); 8,8 (2000); 6,9 (2010); 5,9 (2013)",
+        "unidad": "% del valor agregado bruto, cálculo propio",
+        "contexto": "Más baja que las series antiguas (GGDC: 23,0 % en 1970; Banco Mundial: 23,9 % en 1975)",
+        "donde": "Cuadro 1, filas A y B.1b"
+      },
+      {
+        "nombre": "Participación de la minería en el valor agregado a precios corrientes",
+        "valor": "1,7 (1975); 3,6 (1985); 8,0 (1990); 6,8 (2000); 9,5 (2010); 11,2 (2013)",
+        "unidad": "% del valor agregado bruto, cálculo propio",
+        "contexto": "Ciclo petrolero y carbonífero para el choque de commodities",
+        "donde": "Cuadro 1, filas B y B.1b"
+      },
+      {
+        "nombre": "Participación de la manufactura en el valor agregado a precios corrientes",
+        "valor": "21,0 (1975); 20,7 (1980); 15,8 (1990); 16,9 (2000); 15,3 (2010); 13,8 (2013)",
+        "unidad": "% del valor agregado bruto, cálculo propio",
+        "contexto": "Desindustrialización relativa desde 1980",
+        "donde": "Cuadro 1, filas C y B.1b"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la serie oficial más larga por rama con base moderna. El DANE retropoló 1975-2013 con índices de volumen Laspeyres y de precios Paasche, modelos de intervención y conciliación oferta-demanda con QSUT del FMI; según la nota metodológica agrupa 61 actividades (la base 2015 tiene 109 ramas, la de 1975 solo 35). El resultado baja el peso de la agricultura frente a las bases antiguas: elegir una serie y documentarlo.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de anexo-retropolacion-base-2015.xlsx (358 KB); hojas Cuadro 1 a 4; Cuadro 1: 12 agrupaciones CIIU Rev. 4, columnas 1975-2013 (39 años), miles de millones de pesos corrientes; participaciones de agricultura, minería y manufactura recalculadas contra la fila B.1b (valor agregado bruto) y coinciden en 1975, 1980, 1985, 1990, 2000 y 2013; se añadió 2010. Cuadro 2 (volumen 2015): manufactura 52.311 (1980), 49.436 (1981), 48.818 (1982).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2020). Retropolación de las Cuentas Nacionales, base 2015 (1975-2013): anexo de datos y nota metodológica, https://www.dane.gov.co/files/investigaciones/boletines/pib/cuentas-nal-anuales/retropolacion/nota-metodologica-retropolacion-base-2015.pdf."
+  },
+  {
+    "id": "dane-cn-anuales-base-2015",
+    "nombre": "DANE, Cuentas Nacionales Anuales base 2015: agregados macroeconómicos 2005-2025pr",
+    "tipo": "serie",
+    "productor": "DANE, Dirección de Síntesis y Cuentas Nacionales",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-anuales",
+    "url_datos": "https://www.dane.gov.co/files/operaciones/PIB/anex-CuentasNalANuales-AgreMacroeconomicos-2025p.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2005,
+      "hasta": 2025,
+      "huecos": "2024 provisional y 2025 preliminar. El cuadro oferta-utilización cubre 2014-2024p (109 ramas)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "PIB por actividad (12, 25 y 61 agrupaciones) a precios corrientes y encadenados de 2015",
+      "gasto de consumo de los hogares por finalidad",
+      "ingreso nacional, ahorro y préstamo neto",
+      "cuadro cruzado por actividad económica y sector institucional (sociedades, gobierno, hogares)"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Año base del motor: aquí están las participaciones por sector y por sector institucional que calibran la Colombia de hoy. El Cuadro 6 (actividad por sector institucional) da el peso de los hogares como productores, útil para la informalidad.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de anex-CuentasNalANuales-AgreMacroeconomicos-2025p.xlsx (303 KB); hojas Índice y Cuadro 1 a 6; el Cuadro 1 (precios corrientes, base 2015, miles de millones) tiene columnas 2005-2023, 2024p y 2025pr.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2026). Cuentas Nacionales Anuales, base 2015: principales agregados macroeconómicos 2005-2025pr."
+  },
+  {
+    "id": "dane-cn-base-1975",
+    "nombre": "DANE, Cuentas Nacionales base 1975 (1965-1995p): PIB por ramas, FBKF, sectores institucionales",
+    "tipo": "serie",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-anuales",
+    "url_datos": "https://www.dane.gov.co/files/investigaciones/pib/anuales/pib_anual_Base1975.zip",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xls",
+    "cobertura": {
+      "desde": 1965,
+      "hasta": 1995,
+      "huecos": "Cuenta de producción por ramas 1970-1995; PIB por ramas 1965-1995; formato .xls antiguo en un ZIP de 0,8 MB."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "PIB por ramas a precios corrientes y constantes de 1975 (1965-95)",
+      "cuenta de producción por ramas (1970-95)",
+      "formación bruta de capital fijo por sectores institucionales (1970-95)",
+      "oferta y demanda finales",
+      "administraciones públicas por subsectores",
+      "índices de precios implícitos y de volumen"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "externo"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Participación de la agricultura en el valor agregado a precios corrientes",
+        "valor": "27,6 (1965); 25,7 (1970); 24,4 (1975); 19,9 (1980); 16,7 (1990); 12,9 (1995)",
+        "unidad": "% del subtotal de valor agregado, cálculo propio de verif-F01",
+        "contexto": "Con esta base la agricultura pesa ~25 % en 1970, como dicen GGDC y WDI; la retropolación base 2015 da 18,4 % en 1975. Hay que elegir una serie",
+        "donde": "xls «PIB por ramas de actividad económica a precios corrientes, 1965-95», fila 1 sobre «Subtotal valor agregado»"
+      },
+      {
+        "nombre": "Participación de minería y manufactura en el valor agregado a precios corrientes",
+        "valor": "minería 4,5 (1965); 2,0 (1970); 1,7 (1975); 2,4 (1980); 9,6 (1990); 5,0 (1995). Manufactura 19,2; 21,2; 23,7; 23,9; 20,6; 19,0 en los mismos años",
+        "unidad": "% del subtotal de valor agregado, cálculo propio de verif-F01",
+        "contexto": "Pico industrial hacia 1980, como en el GGDC 10-Sector (23,9 %)",
+        "donde": "mismo xls, filas 2 y 3"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Cubre los años de los planes de 1970-1994 con la clasificación de la época (35 ramas). Sirve para validar fuera de muestra lo que la retropolación base 2015 suaviza. Los archivos son .xls binarios: hay que leerlos con un lector de BIFF. verif-F01: el xls de PIB por ramas (Hoja1) trae 35 ramas numeradas (01-35) agrupadas en 9 grandes, 1965-1995, en millones de pesos corrientes, con filas de subtotal de valor agregado, derechos e impuestos de importación y PIB.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de pib_anual_Base1975.zip (824 KB; 47 archivos .xls); abierto el xls «PIB por ramas de actividad económica a precios corrientes, 1965-95» con Excel: 35 ramas, años 1965-1995; participaciones recalculadas.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Cuentas Nacionales base 1975, series anuales 1965-1995p (pib_anual_Base1975.zip)."
+  },
+  {
+    "id": "dane-cn-base-1994",
+    "nombre": "DANE, Cuentas Nacionales base 1994 (1990-2005p)",
+    "tipo": "serie",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-anuales",
+    "url_datos": "https://www.dane.gov.co/files/investigaciones/pib/anuales/anuales.zip",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xls",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2005,
+      "huecos": "ZIP de 4,6 MB con 152 archivos .xls (160 entradas con las carpetas matrices/, equilibrios/ y cuadros_publicación/); los años de los nombres van de 1990 a 2005."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "PIB por ramas de actividad a precios corrientes y constantes de 1994 (1990-2005p)",
+      "matrices de oferta y de utilización por año (1990-2005)",
+      "equilibrios oferta-utilización",
+      "cuentas de los sectores institucionales (1994-2005p)"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Base intermedia, útil solo para contrastar con la retropolación en el solape 1990-2005.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de anuales.zip (4,6 MB); abierto el ZIP: 152 archivos .xls (matrices de oferta y utilización 1990-2005, equilibrios, cuentas consolidadas, de producción por ramas, de sectores institucionales); no se leyeron las celdas de los xls.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Cuentas Nacionales base 1994, series anuales 1990-2005p (anuales.zip)."
+  },
+  {
+    "id": "banrep-series-historicas-pib-greco",
+    "nombre": "Banco de la República, series estadísticas históricas: PIB anual desde 1905 (empalme GRECO-DANE)",
+    "tipo": "serie",
+    "productor": "Banco de la República",
+    "url": "https://www.banrep.gov.co/es/estadisticas-economicas/series-estadisticas-historicas-colombia",
+    "url_datos": "https://uba.banrep.gov.co/htmlcommons/SeriesHistoricas/producto-interno-bruto.html",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "api",
+    "cobertura": {
+      "desde": 1905,
+      "hasta": 2021,
+      "huecos": "El visor es un informe SAS Visual Analytics; la exportación se hace desde el navegador. Los años 1905-1921 son empalme del Banco con las tasas de crecimiento de dos series."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "valor agregado por ramas según el año base de cada serie",
+      "demanda agregada y componentes del gasto"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Las notas metodológicas dicen: 1905-1974 viene del libro de GRECO (FCE, 2002); 1975-2021 es la serie del DANE con retropolación base 2015; antes del DANE, el Banco elaboró cuentas desde 1947 y de 1950 a 1981. Las cifras de 1905-1950 son estimaciones de GRECO con una brecha frente a las del DANE.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F01 (5-dic-2026): el sitio banrep.gov.co devuelve el captcha Radware a curl (HEAD y GET); el visor uba.banrep.gov.co responde 200 con un cascarón HTML que incrusta un informe SAS Visual Analytics, sin tabla descargable; no se pudo comprobar la cobertura 1905-2021 ni las variables. La cobertura 1905-1997 sí está comprobada en el Borrador 121 de GRECO (entrada siguiente).",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. «Notas metodológicas de series estadísticas históricas: Producto interno bruto», https://www.banrep.gov.co/es/estadisticas-economicas/series-historicas/producto-interno-bruto."
+  },
+  {
+    "id": "greco-crecimiento-siglo-xx-libro",
+    "nombre": "GRECO, «El crecimiento económico colombiano en el siglo XX» (2002): índice y series",
+    "tipo": "documento",
+    "productor": "Banco de la República y Fondo de Cultura Económica (GRECO: Urrutia, Pontón y Posada)",
+    "url": "https://sidn.ramajudicial.gov.co/SIDN/DOCTRINA/TABLAS%20DE%20CONTENIDO%20Y%20TEXTOS%20COMPLETOS/349%20-%20OTROS%20TEMAS/266_El_crecimiento_economico_colombiano_Banco.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1905,
+      "hasta": 2000,
+      "huecos": "Solo el índice del libro está accesible en esta copia; el texto y los cuadros estadísticos no."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "PIB-GRECO frente a PIB-DANE por sector",
+      "producto potencial y tasa natural de crecimiento",
+      "stock de capital (apéndice 3 del capítulo 3)",
+      "ahorro, inversión y crecimiento (modelos de agente representativo y de generaciones traslapadas)"
+    ],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "estructura",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es la base de la serie larga del Banco de la República. El capítulo 2 explica la brecha entre el PIB de GRECO y el del DANE y los ajustes sectoriales; el capítulo 3 estima el modelo de crecimiento con cointegración. La página de lanzamiento (banrep.gov.co/es/noticias/lanzamiento-libro-crecimiento-economico-2002) aparece en el buscador pero curl recibe el muro Radware.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F01 (5-dic-2026): GET 200 application/pdf (163 KB) del índice del libro (copia en sidn.ramajudicial.gov.co); portada y contenido leídos con pdftotext: capítulos 1 a 3 (nuevas y viejas estimaciones del producto, PIB-GRECO frente a PIB-DANE); el libro completo y sus cuadros no están en esa copia.",
+      "fecha": "2026-12"
+    },
+    "cita": "Urrutia, M. (dir.), Pontón, A. y Posada, C. E. (2002). El crecimiento económico colombiano en el siglo XX. Bogotá: Banco de la República y Fondo de Cultura Económica."
+  },
+  {
+    "id": "greco-desempeno-macro-1905-1997",
+    "nombre": "GRECO, «El desempeño macroeconómico colombiano: series estadísticas 1905-1997» (Borrador de Economía 121, 2.ª versión, feb. 1999)",
+    "tipo": "serie",
+    "productor": "Banco de la República (GRECO)",
+    "url": "https://www.banrep.gov.co/sites/default/files/publicaciones/pdfs/borra121.pdf",
+    "url_datos": "https://www.banrep.gov.co/sites/default/files/publicaciones/pdfs/borra121.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1905,
+      "hasta": 1997,
+      "huecos": "1995-1997 preliminares. Hasta 1925 el PIB es una retropolación con funciones de demanda de dinero y de comercio exterior; 1925-1949 usa las tasas de crecimiento de la CEPAL (1955); 1950-1996 viene de López, Gómez y Rodríguez (1996), a precios constantes de 1975."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "población total y población económicamente activa",
+      "PIB real (base 1975=100), per cápita y en dólares; PIB corriente y deflactor implícito",
+      "dinero y tasas de interés (pasivas, activas, de hipotecas, reales y externas)",
+      "índices de precios, inflación y tasa de cambio",
+      "exportaciones, importaciones, índices quantum y términos de intercambio",
+      "sector público",
+      "PIB e inflación de Estados Unidos"
+    ],
+    "modulos": [
+      "economia",
+      "externo",
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Tablas anuales 1905-1997 con la estimación GRECO (PIB real con 1975=100 en millones de pesos, per cápita, corriente y en dólares). El libro de 2002 reemplaza las series de este borrador (segunda versión, feb-1999), pero este PDF sí contiene los cuadros. El PDF se descarga con GET; una petición HEAD recibe el muro anti-bots del sitio. Es una versión previa de las series GRECO que el Banco de la República usa para 1905-1974 (según las notas del Banco, el empalme sale del libro de 2002).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 application/pdf (512 KB) y pdftotext (5.546 líneas): índice de cuadros 1905-1997, sección 2.2 con las fuentes del PIB (CEPAL 1925-1949; López, Gómez y Rodríguez 1950-1996 a precios de 1975) y la hoja «PIB» con columnas desde 1970 leídas.",
+      "fecha": "2026-12"
+    },
+    "cita": "GRECO (1999). El desempeño macroeconómico colombiano: series estadísticas 1905-1997. Borradores de Economía n.º 121, 2.ª versión. Bogotá: Banco de la República."
+  },
+  {
+    "id": "dane-pib-departamental",
+    "nombre": "DANE, PIB departamental (1990-2025pr) y retropolación 1980-2025; valor agregado municipal 2011-2024",
+    "tipo": "serie",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-departamentales",
+    "url_datos": "https://www.dane.gov.co/files/operaciones/PIB/anex-PIBDep-RetropoDepart-2025pr.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1980,
+      "hasta": 2025,
+      "huecos": "Varias bases: 1990-2003 (base 1994, un .xls por año), 2000-2007 (base 2000), base 2005 (hasta 2016 provisional) y 2005-2025pr (base vigente; la página no nombra el año base). La retropolación departamental 1980-2025 es preliminar. El valor agregado municipal cubre solo 2011-2024 y está en un geovisor."
+    },
+    "unidad": "departamento-anual",
+    "variables": [
+      "PIB por departamento a precios corrientes y en volumen encadenado de 2015, retropolado 1980-2025pr (Cuadros 1 y 2)",
+      "valor agregado por actividad económica y departamento, corriente y encadenado, 1980-2025 (Cuadros 3 y 4; Cuadro 7 con actividades agregadas)",
+      "participaciones y resultados por región",
+      "PIB por habitante (anexo aparte)"
+    ],
+    "modulos": [
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Para las 6 regiones del motor hay que agregar departamentos. Los cambios de base alteran las participaciones de minería (Meta, Casanare, La Guajira) y de los servicios de Bogotá. El geovisor de valor agregado municipal (https://geoportal.dane.gov.co/geovisores/economia/valor-agregado-por-municipio/) se leyó en la página pero no se probó. verif-F01: el enlace de retropolación 1980-2025pr (anex-PIBDep-RetropoDepart-2025pr.xlsx, 2,4 MB, 7 cuadros) responde 200 y se leyó; es el archivo de url_datos. El anexo de la serie 2005-2025pr es anex-PIBDep-Activecono-2025pr.xlsx. La página también enlaza PIB departamental por habitante de base 1975 para 1980-1995 (rutas /files/investigaciones/pib/departamentales/base-1975/PIB-PERCAPITA/), sin probar. Los dos geovisores de geoportal.dane.gov.co (PIB departamental y valor agregado por municipio) responden 200.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de anex-PIBDep-RetropoDepart-2025pr.xlsx (Cuadro 1: PIB corriente por departamento, columnas 1980-2023, 2024p y 2025pr; Cuadro 2: volumen 2015; Cuadros 3-4: valor agregado por actividad) y de anex-PIBDep-Activecono-2025pr.xlsx (835 KB); geovisores con HEAD 200 (contenido dinámico no inspeccionado).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Cuentas Nacionales Departamentales, PIB por departamento, base 2015 y bases anteriores."
+  },
+  {
+    "id": "dane-eam-microdatos",
+    "nombre": "DANE, Encuesta Anual Manufacturera (EAM), microdatos anonimizados 1992-2024",
+    "tipo": "microdatos",
+    "productor": "DANE, Dirección de Metodología y Producción Estadística (DIMPE)",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/563",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/563/download/10179",
+    "acceso": "abierto",
+    "licencia": "Uso estadístico; el DANE pide aceptar los términos al descargar y citar la fuente",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 1992,
+      "hasta": 2024,
+      "huecos": "Catálogos por tramos: 1992-1994 (563), 1995-1999 (492), 2000-2007 (494), 2008-2012 (493), 2013-2015 (491), 2016-2017 (523), luego un catálogo por año (2018 = 650, 2019 = 694, 2020 = 724, 2021 = 802, 2022 = 836, 2023 = 871, 2024 = 888). Antes de 1992 no hay microdatos públicos."
+    },
+    "unidad": "establecimiento",
+    "variables": [
+      "nordemp (id de empresa)",
+      "nordest (id de establecimiento)",
+      "DPTO (código DANE de departamento)",
+      "CIIU2N4 (CIIU Rev. 2; en 1992 el 73 % de los registros trae 4 dígitos y el resto 2 o 3)",
+      "periodo (en el archivo de 1992 vale 2092 en los 7.955 registros: error de captura)",
+      "variables codificadas por cuadro del formulario (C2V23R1 ... C5V52R28): personal, remuneraciones, producción, consumo intermedio, inversión, activos"
+    ],
+    "modulos": [
+      "economia",
+      "territorio",
+      "parametros"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Plantas en la EAM de 1992",
+        "valor": "7.955 registros",
+        "unidad": "establecimientos",
+        "contexto": "Tamaño de la muestra pública más antigua; sirve para calibrar la distribución de tamaño por sector",
+        "donde": "EAM_1992.csv (línea de cabecera más 7.955 filas)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Universo: establecimientos industriales con 10 o más ocupados o ventas sobre un umbral (unos US$35.000 en 1998, según Eslava et al. 2004). Esos estudios usaron la versión interna con precios y cantidades por producto, que el DANE no publica; la versión pública anonimizada no trae precios por producto. Los identificadores nordemp y nordest están, pero no se verificó que sean consistentes entre años (para armar el panel). Cambios de clasificación CIIU Rev. 2, Rev. 3 y Rev. 4 cortan la serie por sector. Los rótulos de cada variable C#V#R# están en el diccionario de datos de cada catálogo. verif-F01: EAM_1992.csv usa «;» como separador y tiene 583 columnas; nordest repite un valor (977831, dos filas con la misma empresa) entre 7.955 filas; 106 códigos CIIU distintos y 23 códigos de departamento (incluye 99). Las tablas del ANDA para la EAM coinciden con la lista de catálogos citada (563, 492, 494, 493, 491, 523, 650, 694, 724, 802, 836, 871, 888).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de EAM_1992.zip (12,5 MB; .sav, .csv y .dta); el CSV tiene 583 columnas y 7.955 filas; variables nordemp, nordest, DPTO, CIIU2N4 y periodo comprobadas; los catálogos EAM del buscador del ANDA coinciden con los citados.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Encuesta Anual Manufacturera (EAM), microdatos anonimizados, Archivo Nacional de Datos (ANDA), https://microdatos.dane.gov.co/index.php/catalog/563."
+  },
+  {
+    "id": "dane-eac-eas-microdatos",
+    "nombre": "DANE, Encuesta Anual de Comercio (EAC 2003-2024) y Encuesta Anual de Servicios (EAS 2013-2019): microdatos",
+    "tipo": "microdatos",
+    "productor": "DANE (DIMPE)",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/692",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/692/download/14174",
+    "acceso": "abierto",
+    "licencia": "Uso estadístico; términos del ANDA",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2003,
+      "hasta": 2024,
+      "huecos": "EAC por años o tramos: 2003-2008 (478), 2009 (480), 2010 (479), 2011 (481), 2012 (482), 2013-2015 (570), 2016 (520), 2017-2018 (647), 2019 (692), 2020 (725), 2021 (798), 2022 (833), 2023 (865), 2024 (901). EAS: 485 (2013-2014), 568 (2015-2016), 583 (2017), 648 (2018) y 693 (2019); el buscador del ANDA no lista EAS posteriores a 2019. Formatos de los archivos por verificar."
+    },
+    "unidad": "empresa",
+    "variables": [
+      "ventas, personal, remuneraciones, valor agregado y activos del comercio y los servicios (las variables exactas están en el diccionario de cada catálogo)"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Cubre el sector que el motor llama «servicios» (Cournot por región), que la EAM no toca. No hay equivalente antes de 2003. verif-F01: los servicios solo tienen microdatos públicos hasta 2019.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET con rango (206) de EAC_2019.zip (PK); el buscador del ANDA lista EAC 2003-2008, 2009-2012, 2013-2015, 2016, 2017-2018 y 2019-2024, y EAS 2013-2014, 2015-2016, 2017, 2018 y 2019 (sin años posteriores).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Encuesta Anual de Comercio y Encuesta Anual de Servicios, microdatos anonimizados, ANDA."
+  },
+  {
+    "id": "dane-cenu-2024",
+    "nombre": "DANE, Censo Económico Nacional Urbano (CENU) 2024",
+    "tipo": "microdatos",
+    "productor": "DANE",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/917",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/917/download/24820",
+    "acceso": "abierto",
+    "licencia": "Uso estadístico; términos del ANDA",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2023,
+      "hasta": 2023,
+      "huecos": "Período de referencia 2023; publicado el 22-oct-2026. Solo áreas urbanas."
+    },
+    "unidad": "unidad-economica",
+    "variables": [
+      "unidad económica (establecimiento, vivienda con actividad económica visible, entidades) con ubicación, actividad CIIU, personal y tamaño (variables exactas: ver diccionario del catálogo)"
+    ],
+    "modulos": [
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Primer censo económico urbano reciente. Da el número de unidades económicas por municipio y tamaño, y la proporción de unidades en viviendas (informalidad visible). Registros por unidad: agregar antes de publicar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): HEAD 200 application/octet-stream al enlace de descarga y ficha 917 «Censo Económico Nacional Urbano - CENU - 2024» leída.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2026). Censo Económico Nacional Urbano (CENU) 2024, microdatos anonimizados, ANDA."
+  },
+  {
+    "id": "dane-emicron-micro",
+    "nombre": "DANE, Encuesta de Micronegocios (EMICRON 2019-2025) y Encuesta de Microestablecimientos (MICRO 2008-2016)",
+    "tipo": "microdatos",
+    "productor": "DANE",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/681",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/681/download/20422",
+    "acceso": "abierto",
+    "licencia": "Uso estadístico; términos del ANDA",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2025,
+      "huecos": "MICRO: 39 (2008-2011) y 560 (2012-2016). EMICRON: 681 (2019), 712 (2020), 742 (2021), 796 (2022), 832 (2023), 875 (2024), 914 (2025). Brecha 2017-2018. Los nombres cambian de «Microestablecimientos» a «Micronegocios» con cambio de método."
+    },
+    "unidad": "micronegocio",
+    "variables": [
+      "identificación y clasificación económica",
+      "personal ocupado",
+      "registro mercantil y RUT (formalización)",
+      "ingresos, costos y activos del micronegocio (módulos)"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es la fuente de la informalidad de empresas pequeñas (registro, RUT, contabilidad). El cambio de método entre MICRO y EMICRON impide empalmar sin ajustes. Los módulos de EMICRON se descargan por separado (el archivo probado es el módulo de identificación de 2019).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): HEAD 200 application/octet-stream al módulo de identificación de 2019; el buscador del ANDA lista Encuesta de Micronegocios 2019 a 2025 (2022 y 2019-2021 con el título antiguo).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Encuesta de Micronegocios (EMICRON) y Encuesta de Microestablecimientos (MICRO), ANDA."
+  },
+  {
+    "id": "dane-geih-microdatos",
+    "nombre": "DANE, Gran Encuesta Integrada de Hogares (GEIH), microdatos 2008-2026 y empalmes",
+    "tipo": "microdatos",
+    "productor": "DANE",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/782",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/205/download/3198",
+    "acceso": "abierto",
+    "licencia": "Uso estadístico en el proyecto declarado; términos del ANDA",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2026,
+      "huecos": "El buscador del ANDA lista la GEIH desde 2008 (2008, 2009, 2010, ... 2026; 2012-2020 con catálogos de «empalme»). Catálogos confirmados: 2010 (205), empalme 2010 (765), empalme 2019 (759), 2023 (782), 2024 (819), 2025 (853), 2026 (900). Hay catálogos aparte para ciudades intermedias y nuevos departamentos. La página url (782) es la de GEIH 2023."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "ocupación, rama, posición ocupacional y tamaño de la empresa",
+      "afiliación a salud y pensión (para el indicador de informalidad)",
+      "ingresos laborales",
+      "departamento y área"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Cambios de marco en 2018 (proyecciones con el censo 2018) y de método en 2021: usar la serie empalmada. Fuente para estimar nuevas elasticidades de informalidad con las cotizaciones. Variables listadas según la descripción general de la encuesta, no según el diccionario.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET con rango (206) del archivo de enero de GEIH 2010 (PK); el buscador del ANDA lista GEIH 2008 a 2026 (la fecha inicial anterior, 2010, estaba mal: hay 2008 y 2009).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Gran Encuesta Integrada de Hogares (GEIH), microdatos anonimizados, ANDA."
+  },
+  {
+    "id": "dane-ech-2001-2006",
+    "nombre": "DANE, Encuesta Continua de Hogares (ECH), microdatos 2001-2006",
+    "tipo": "microdatos",
+    "productor": "DANE",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/75",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Uso estadístico; términos del ANDA",
+    "formato": "zip",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2006,
+      "huecos": "Catálogos: 2001 trimestres III y IV (185), 2002 (75), 2003 (100), 2004 (219), 2005 (199), 2006 trimestres I y II (116)."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "ocupación, desempleo, ingresos y seguridad social por mes (archivos Enero.zip, etc.)"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Puente entre la ENH (hasta 2000) y la GEIH (desde 2006). El empalme oficial está en el anexo con factores del censo 2018.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): el buscador del ANDA lista ECH 2001 (trimestres III y IV), 2002, 2003, 2004, 2005 y 2006 (trimestres I y II); GET con rango (206) de catalog/75/download/1164 devuelve un ZIP (PK).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Encuesta Continua de Hogares (ECH), microdatos anonimizados, ANDA."
+  },
+  {
+    "id": "dane-indicadores-empleo-1958-2018",
+    "nombre": "DANE, series históricas de competitividad: indicadores de empleo 1958-2018 (Ind_empleo_1958_2018.xls y tres archivos compañeros)",
+    "tipo": "serie",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/mercado-laboral/empleo-y-desempleo",
+    "url_datos": "https://www.dane.gov.co/files/investigaciones/boletines/ech/indicadores-competitividad/Ind_empleo_1958_2018.xls",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xls",
+    "cobertura": {
+      "desde": 1958,
+      "hasta": 2018,
+      "huecos": "Ind_empleo_1958_2018.xls trae dos hojas («1958-2011» y «2002-2018»). Distribución de los ocupados por rama: 1958-1984 solo agricultura e industria (Reyes 1987), 1985-1990 vacío, 1991-2018 las cuatro ramas (ENH 1991-2000, ECH 2001-2006, GEIH 2007 en adelante). Tasa global de participación y tasa de ocupación solo desde 1988; tasa de subempleo subjetivo desde 1996. El archivo NO trae tasa de desempleo. Saltos de método en 2000-2001 y 2006-2007."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "distribución porcentual de ocupados por rama: agricultura, industria, comercio y servicios (agricultura e industria desde 1958; comercio y servicios desde 1991)",
+      "distribución porcentual de subempleados subjetivos por rama (1991-1999 y 2007-2018)",
+      "tasa de subempleo subjetivo (1996-2018)",
+      "tasa global de participación y tasa de ocupación (1988-2018)",
+      "archivo Ind_empleo_grupo_ocupacion_1985_2018.xls: ocupados por posición ocupacional (1985 y 1991-2018)",
+      "archivo Ind_empleo_categoria_ocupacional_1991_2018.xls: ocupados por grupo de ocupación (1991-2018)",
+      "archivo Series_Est_Nal_empleo_1985-2018.xls: ocupados por nivel educativo (1985, 1991-2005 y 2007-2018)"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Participación de la agricultura en los ocupados",
+        "valor": "54,8 (1958); 44,9 (1970); 40,5 (1975); 31,6 (1980); 26,0 (1991); 22,5 (2000); 18,2 (2011); 16,7 (2018)",
+        "unidad": "% de los ocupados",
+        "contexto": "GGDC da 40,3 % en 1970 y 34,8 % en 1980; en este archivo 1980 (31,6) rompe la tendencia (35,9 en 1979 y 34,6 en 1981): discontinuidad en el tramo 1958-1984 (Reyes 1987)",
+        "donde": "Ind_empleo_1958_2018.xls, hojas «1958-2011» y «2002-2018», columna Agricultura"
+      },
+      {
+        "nombre": "Tasa global de participación y tasa de ocupación",
+        "valor": "55,7 y 51,4 (1988); 58,9 y 53,3 (1991); 61,8 y 51,5 (2000); 63,7 y 56,8 (2011); 64,0 y 57,8 (2018)",
+        "unidad": "% de la población en edad de trabajar",
+        "contexto": "Nacional; 1988-2000 ENH, promedio trimestral 2001-2006 ECH, 2007 en adelante GEIH",
+        "donde": "mismas hojas, columnas Tasa global de participación y Tasa de ocupación"
+      }
+    ],
+    "calidad": "media",
+    "notas": "La serie nacional más larga de estructura del empleo por rama (desde 1958), pero con huecos grandes: ni empleo por comercio y servicios antes de 1991, ni tasas antes de 1988, ni nada en 1985-1990. Las notas del archivo atribuyen 1958-1984 a Reyes (1987) y 1991 en adelante al DANE. Los saltos de 2000-2001 y 2006-2007 son de método. Otros tres archivos de la misma carpeta (probados con GET 200): Ind_empleo_grupo_ocupacion_1985_2018.xls (en realidad posición ocupacional), Ind_empleo_categoria_ocupacional_1991_2018.xls (en realidad grupos de ocupación) y Series_Est_Nal_empleo_1985-2018.xls (nivel educativo; 2006 no disponible «por cambios en el instrumento»). Ninguno trae la tasa de desempleo: para eso usar los anexos de la GEIH (2001-2026) y los de la ENH (1991-2000).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de Ind_empleo_1958_2018.xls (89 KB) y de los tres archivos compañeros; leídos celda por celda con Excel (COM): hoja «1958-2011» y hoja «2002-2018»; se contó la cobertura de cada columna por año (rama 1958-2011 con hueco 1985-1990, tasas desde 1988 y 1996) y se confirmó que no hay tasa de desempleo.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Indicadores de empleo 1958-2018, series históricas de competitividad (Ind_empleo_1958_2018.xls)."
+  },
+  {
+    "id": "dane-enh-anexos-1991-2000",
+    "nombre": "DANE, Encuesta Nacional de Hogares (ENH): anexos de mercado laboral 1991-2000",
+    "tipo": "serie",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/mercado-laboral/encuesta-nacional-de-hogares",
+    "url_datos": "https://www.dane.gov.co/files/investigaciones/empleo/enh/diciembre2000/enh_Pob-Nal_Dic00.xls",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xls",
+    "cobertura": {
+      "desde": 1991,
+      "hasta": 2000,
+      "huecos": "Total nacional desde septiembre de 1996; siete áreas metropolitanas desde septiembre de 1991. La página dice que la encuesta existe «desde 1970», pero no ofrece datos anteriores a 1991."
+    },
+    "unidad": "departamento-anual",
+    "variables": [
+      "población en edad de trabajar, ocupados, desocupados, inactivos",
+      "tasas de participación, ocupación y desempleo por departamento, región, ciudad y área metropolitana",
+      "empleo por rama, sexo y zona",
+      "en las siete áreas: edad, posición ocupacional, ingreso mensual, semanas buscando trabajo"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Tablas ya agregadas (no microdatos). Los microdatos de la ENH de 1984-2000 que usan Goldberg y Pavcnik (2003) y Mondragón-Vélez et al. (2010) no están en el ANDA actual (búsqueda por «Encuesta Nacional de Hogares» sin resultados).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de enh_Pob-Nal_Dic00.xls (80 KB, xls binario); nota del archivo: población, ocupados, desocupados, tasas, datos de la ENH de septiembre de 1996 a 2000 (etapas 93 a 109), expandidos con proyecciones del censo de 1993.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Encuesta Nacional de Hogares (ENH), anexos 1991-2000."
+  },
+  {
+    "id": "dane-geih-anexos-mercado-laboral",
+    "nombre": "DANE, anexos mensuales de mercado laboral (GEIH) y serie empalmada 2001-2021",
+    "tipo": "serie",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/mercado-laboral/empleo-y-desempleo",
+    "url_datos": "https://www.dane.gov.co/files/investigaciones/boletines/ech/nuevo-enfoque-conceptual-metodologico-2018/anexo-mercado-laboral-segun-proyecciones-CNPV2018.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2026,
+      "huecos": "La serie con factores del censo 2018 va de 2001 a 2021; el anexo mensual (oct-2026) y el desestacionalizado siguen hasta 2026."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "población total, en edad de trabajar, fuerza de trabajo, ocupados, desocupados, inactivos y subocupados",
+      "tasa global de participación, tasa de ocupación, tasa de desocupación y tasa de subocupación (serie mensual enero 2001 - octubre 2026 en anex-GEIH-oct2026.xlsx)",
+      "serie empalmada con factores del censo 2018, enero 2001-2021 (anexo CNPV2018, 19 hojas)",
+      "ocupados por rama (CIIU 4) y por posición ocupacional; cesantes; jefes de hogar",
+      "total nacional, cabeceras y resto, 13 y 23 ciudades y áreas metropolitanas"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "La nota técnica del empalme 2005-2018 y la presentación «Nueva medición de informalidad laboral» (29-jul-2022) documentan los cortes. Anexo mensual: https://www.dane.gov.co/files/operaciones/GEIH/anex-GEIH-oct2026.xlsx (GET 200). verif-F01: en las hojas de los dos anexos no aparece la palabra «informal»: la informalidad no está aquí y se publica aparte; tampoco se vieron departamentos como unidad.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de anexo-CNPV2018.xlsx (7,6 MB) y anex-GEIH-oct2026.xlsx (3,7 MB); hoja «Total nacional»: serie mensual 2001-2026 con TGP, TO, tasa de desocupación (16,6 % en ene-2001; 8,4 % en oct-2026), subocupación y niveles; sin hoja ni texto de informalidad.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Anexos de empleo y desempleo (GEIH) y nota técnica de empalme de series 2005-2018."
+  },
+  {
+    "id": "dane-relab",
+    "nombre": "DANE, Registro Estadístico de Relaciones Laborales (RELAB, derivado de la PILA), enero de 2019 a septiembre de 2026",
+    "tipo": "serie",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/mercado-laboral",
+    "url_datos": "https://www.dane.gov.co/files/operaciones/RELAB/anex-RELAB-sep2026.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2026,
+      "huecos": "Serie mensual de 93 meses; no hay datos antes de 2019. La operación RELAB no aparece en el índice de mercado laboral del DANE (se llegó por el anexo)."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "relaciones laborales dependientes e independientes",
+      "dependientes por sector económico",
+      "dependientes por tamaño del aportante (hasta 10, 11-50, 51-200, más de 200) y número de aportantes",
+      "sector público-privado por sexo",
+      "sector exportador"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Relaciones laborales dependientes registradas",
+        "valor": "8,80 millones (ene-2019); 10,28 millones (sep-2026)",
+        "unidad": "relaciones laborales mensuales",
+        "contexto": "Empleo formal observado en la PILA, por mes",
+        "donde": "hoja «RL dep - ind», columna Dependientes observado"
+      },
+      {
+        "nombre": "Relaciones laborales dependientes por tamaño del aportante (ene-2019)",
+        "valor": "1,04 millones (hasta 10 trabajadores); 1,46 (11 a 50); 1,60 (51 a 200); 4,71 (más de 200)",
+        "unidad": "relaciones laborales",
+        "contexto": "Calibra la distribución de empleo formal por tamaño de empresa",
+        "donde": "hoja «RL dep & Apo dep Tamaño»"
+      },
+      {
+        "nombre": "Distribución del empleo formal dependiente y tamaño medio por aportante (ene-2019), derivado por el agente",
+        "valor": "participación: 11,9 % / 16,5 % / 18,1 % / 53,5 %; relaciones por aportante: 3,1 / 21,1 / 92,7 / 804 (de menor a mayor tamaño); aportantes: 338.305 / 69.025 / 17.202 / 5.849",
+        "unidad": "% del empleo formal; relaciones por aportante",
+        "contexto": "Cálculo propio dividiendo las dos tablas de la misma hoja; da la distribución de tamaño de las empresas formales para sembrar las empresas del motor",
+        "donde": "hoja «RL dep & Apo dep Tamaño», fila de enero de 2019"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es lo más cercano a un registro de empleo formal con apertura sectorial y por tamaño. No trae municipio en las hojas leídas. Mide formalidad contributiva, no el empleo total; combinar con la GEIH para la informalidad.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de anex-RELAB-sep2026.xlsx (216 KB; 9 hojas; encabezado «Octubre de 2026»); 93 meses (ene-2019 a sep-2026); dependientes 8.801.553 (ene-2019) y 10.276.310 (sep-2026); tamaños 1.044.148 / 1.456.649 / 1.595.274 / 4.705.482 y aportantes 338.305 / 69.025 / 17.202 / 5.849 en ene-2019; participaciones 11,9 / 16,5 / 18,1 / 53,5 % y relaciones por aportante 3,1 / 21,1 / 92,7 / 804 recalculadas.",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2026). Registro Estadístico de Relaciones Laborales (RELAB), anexo de octubre de 2026."
+  },
+  {
+    "id": "dane-censos-1973-1985-microdatos",
+    "nombre": "DANE, Censos Nacionales de Población y Vivienda 1973 y 1985: microdatos en el ANDA",
+    "tipo": "microdatos",
+    "productor": "DANE, Dirección de Censos y Demografía",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/117",
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "otro",
+    "cobertura": {
+      "desde": 1973,
+      "hasta": 1985,
+      "huecos": "Fichas 117 (1973) y 115 (1985). La pestaña «Obtener microdatos» dice «Data Access Not Available»."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "ocupación, rama y posición ocupacional por persona (según la ficha del censo; no verificado en el diccionario)"
+    ],
+    "modulos": [
+      "economia",
+      "territorio",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Los metadatos están pero los datos no se pueden bajar desde el ANDA. Alternativa: las muestras de IPUMS Internacional (entrada siguiente). El Censo General 2005 (catálogo 421) sí tiene archivos CG2005_BASICO.zip y CG2005_AMPLIADO.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F01 (5-dic-2026): fichas 117 (1973) y 115 (1985) del ANDA existen; el buscador del ANDA también lista «Censo General 2005» (421) y el CNPV 2018 (643); el acceso a microdatos de 1973 y 1985 no se pudo bajar («Data Access Not Available»).",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE. Censo Nacional de Población y Vivienda 1973 y Censo Nacional 1985, ficha del ANDA."
+  },
+  {
+    "id": "ipums-international-colombia",
+    "nombre": "IPUMS Internacional: censos de Colombia 1964, 1973, 1985, 1993 y 2005 (muestras armonizadas)",
+    "tipo": "microdatos",
+    "productor": "Minnesota Population Center (IPUMS Internacional)",
+    "url": "https://international.ipums.org/international/",
+    "url_datos": "https://international.ipums.org/international-action/sample_details/country/co",
+    "acceso": "registro_gratuito",
+    "licencia": "Términos de uso de IPUMS (registro y cita)",
+    "formato": "dta",
+    "cobertura": {
+      "desde": 1964,
+      "hasta": 2005,
+      "huecos": "Muestras de 2 % en 1964 y 10 % en 1973, 1985, 1993 y 2005; el censo 2018 no figura en la página. La geografía más fina son los municipios de más de 20.000 habitantes en 1993, agrupados por IPUMS."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "variables armonizadas de ocupación, rama y empleo (presencia en cada censo por verificar en el selector de variables)"
+    ],
+    "modulos": [
+      "economia",
+      "territorio",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es la única forma pública de obtener empleo por rama y ocupación por municipio grande en 1973 y 1985. Tamaños de muestra: 1.988.831 personas (1973), 2.643.125 (1985), 3.213.657 (1993) y 4.117.607 (2005). verif-F01: tamaños y fracciones confirmados contra la página de detalle (1964: 349.652 personas, 2 %; 1973: 1.988.831; 1985: 2.643.125; 1993: 3.213.657; 2005: 4.117.607, todas al 10 %); día del censo del 15-jul-1964, 24-oct-1973, 15-oct-1985 y 24-oct-1993; geografía mínima: municipios de más de 20.000 habitantes en 1993, agrupados por IPUMS.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F01 (5-dic-2026): página de detalle leída con curl (GET 200, 32 KB): cinco muestras 1964-2005 con fracciones y tamaños; las variables no se verificaron y la descarga exige registro gratuito.",
+      "fecha": "2026-12"
+    },
+    "cita": "Minnesota Population Center. Integrated Public Use Microdata Series, International: Colombia censuses 1964-2005. Minneapolis: IPUMS."
+  },
+  {
+    "id": "supersociedades-niif-datos-abiertos",
+    "nombre": "Supersociedades, estados financieros NIIF de las sociedades vigiladas (datos abiertos, 2015-2025)",
+    "tipo": "panel",
+    "productor": "Superintendencia de Sociedades",
+    "url": "https://www.datos.gov.co/Econom%C3%ADa-y-Finanzas/Estados-Financieros-NIIF-Estado-de-Resultado-Integ/prwj-nzxa",
+    "url_datos": "https://www.datos.gov.co/resource/prwj-nzxa.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "api",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2025,
+      "huecos": "Cortes entre 2015-03-31 y 2025-12-31. Los períodos traen rótulos heterogéneos («2014-S2», «2014-dic-31 / 2015-oct-31»). Antes de 2015 los estados financieros no están en datos abiertos."
+    },
+    "unidad": "empresa",
+    "variables": [
+      "nit",
+      "fecha_corte",
+      "concepto",
+      "periodo",
+      "valor (miles de pesos)",
+      "punto_entrada (NIIF plenas, pymes, separados)",
+      "numero_radicado"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tamaño de los conjuntos",
+        "valor": "8,09 millones de filas en el estado de resultados; 19,64 millones en la situación financiera; unos 44.500 NIT distintos en resultados",
+        "unidad": "filas / empresas",
+        "contexto": "Base para márgenes, apalancamiento y distribución de tamaño de empresas grandes y medianas",
+        "donde": "API Socrata, conteo del 5-dic-2026"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Formato largo (concepto-valor) por NIT. Cubre solo sociedades supervisadas, con sesgo a empresas grandes; no hay empleo ni establecimientos. Conjuntos hermanos en datos.gov.co: pfdp-zks5 (situación financiera), ctcp-462n (flujo de efectivo), y3gh-x5g7 (otro resultado integral) y 6hqw-m3dm (carátula). Agregar por sector antes de publicar. verif-F01: la descripción del conjunto dice «Formularios diligenciados en miles de pesos»; las columnas reales de la API son codigo_instancia, nit, numero_radicado, id_punto_entrada, punto_entrada, id_taxonomia, taxonomia, fecha_corte, concepto, periodo y valor. Licencia CC BY-SA 4.0 leída en los metadatos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): API Socrata: 8.091.357 filas, 44.497 NIT distintos, fecha_corte de 2015-03-31 a 2025-12-31; metadatos de las columnas y licencia leídos.",
+      "fecha": "2026-12"
+    },
+    "cita": "Superintendencia de Sociedades. Estados Financieros NIIF - Estado de Resultado Integral, datos abiertos de Colombia, conjunto prwj-nzxa."
+  },
+  {
+    "id": "supersociedades-siis-portal",
+    "nombre": "Supersociedades, portal SIIS (información empresarial)",
+    "tipo": "portal",
+    "productor": "Superintendencia de Sociedades",
+    "url": "https://siis.ia.supersociedades.gov.co/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "otro",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Contenido no verificado."
+    },
+    "unidad": "empresa",
+    "variables": [],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "El portal responde pero WebFetch solo devolvió el texto «SIIS» (aplicación de página única). Pendiente de abrirlo con navegador para ver si trae la serie «Las 1000 empresas» y el desempeño del sector real antes de 2015.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F01 (5-dic-2026): GET 200 text/html de 2 KB (aplicación de página única con título «SIIS»); sin contenido legible sin navegador.",
+      "fecha": "2026-12"
+    },
+    "cita": "Superintendencia de Sociedades. Portal SIIS, https://siis.ia.supersociedades.gov.co/."
+  },
+  {
+    "id": "confecamaras-rues-registro-mercantil",
+    "nombre": "Confecámaras / RUES: registro mercantil de personas naturales, jurídicas y ESAL (datos abiertos)",
+    "tipo": "panel",
+    "productor": "Confecámaras (Registro Único Empresarial y Social)",
+    "url": "https://www.datos.gov.co/Comercio-Industria-y-Turismo/Personas-Naturales-Personas-Jur%C3%ADdicas-y-Entidades-/c82u-588k",
+    "url_datos": "https://www.datos.gov.co/resource/c82u-588k.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "api",
+    "cobertura": {
+      "desde": 1972,
+      "hasta": 2026,
+      "huecos": "9,47 millones de filas. Las fechas de matrícula son cadenas AAAAMMDD con marcadores 00000000 y 99999999 (cerca de 49.000 filas con año no válido). Matrículas por década: 1960s 7.710; 1970s 166.490 (35.668 solo en 1972); 1980s 475.710; 1990s 1.165.853; 2000s 2.145.617; 2010s 3.033.874; 2020s 2.419.305; hay unas pocas desde 1900. Actualizado el 6-nov-2026. Las matrículas canceladas aparecen, pero un registro viejo puede haber sido depurado: la cobertura de los años 70 y 80 es de sobrevivientes y de cancelados que el registro conserva; no usarla sin comprobar."
+    },
+    "unidad": "empresa",
+    "variables": [
+      "fecha_matricula",
+      "fecha_renovacion",
+      "ultimo_ano_renovado",
+      "fecha_cancelacion",
+      "estado_matricula",
+      "ciiu4 y ciiu3",
+      "tipo_sociedad",
+      "organizacion_juridica",
+      "camara_comercio",
+      "codigo_categoria_matricula"
+    ],
+    "modulos": [
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Permite calcular nacimiento y supervivencia por cohorte y por cámara de comercio (municipio de matrícula). Trae razón social y nombres de personas naturales: usar solo agregados. Una matrícula sin renovar no equivale a cierre (subestima la salida). No hay empleo ni tamaño.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): API Socrata: 9.466.228 filas; 35 columnas (incluye ciiu3, ciiu4, fecha_matricula, fecha_cancelacion, estado_matricula, camara_comercio); conteo de matrículas por año consultado con $group; licencia CC BY-SA 4.0 en los metadatos. Fila de ejemplo: persona natural matriculada en 1974 y cancelada en 2011.",
+      "fecha": "2026-12"
+    },
+    "cita": "Confecámaras. Personas Naturales, Personas Jurídicas y Entidades Sin Ánimo de Lucro, RUES, datos abiertos de Colombia, conjunto c82u-588k."
+  },
+  {
+    "id": "confecamaras-movilidad-empresarial",
+    "nombre": "Confecámaras, Observatorio de Movilidad Empresarial (estudios de enero de 2024, sep-2024 y oct-2025)",
+    "tipo": "estudio",
+    "productor": "Confecámaras",
+    "url": "https://confecamaras.org.co/observatorio-movilidad-empresarial/",
+    "url_datos": "https://confecamaras.org.co/wp-content/uploads/2024/09/movilidad-empresarial-sep-3-1.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2013,
+      "hasta": 2024,
+      "huecos": "Cohortes de empresas creadas en 2013-2017 seguidas hasta 2022 (estudio de enero de 2024) y la cohorte de 2019 seguida hasta 2024 (estudio de octubre de 2025); sin archivo de datos, solo PDF y dos tableros Power BI."
+    },
+    "unidad": "empresa",
+    "variables": [
+      "supervivencia a cinco años por cohorte, tamaño, naturaleza jurídica, sector y región",
+      "renovación consecutiva del registro mercantil",
+      "movilidad entre tamaños (micro, pequeña, mediana, grande) medida por activos (RUES) y empleo (PILA)",
+      "capital inicial, experiencia del empresario, prácticas de gestión (estudio de 2025)"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Supervivencia a cinco años de las cohortes 2013-2017",
+        "valor": "2017: 294.880 creadas, 98.692 vivas a los 5 años (33 %) y 70.116 con renovación continua (24 %); 2016: 264.150, 88.498 (34 %), 66.534 (25 %); 2015: 274.126, 75.881 (28 %), 60.582 (22 %); 2014: 292.124, 99.446 (34 %), 62.202 (21 %); 2013: 266.693, 96.513 (36 %), 59.388 (22 %)",
+        "unidad": "empresas y % de la cohorte",
+        "contexto": "Supervivencia 28-36 % a cinco años. La página del observatorio muestra «200.000 nuevas, 50.000 supervivientes (25 %) y movilidad 0 %»: son cifras de un contador de la página, no del estudio; no usarlas",
+        "donde": "estudio-de-movilidad.pdf (enero de 2024), Tabla 1, p. 23 del PDF"
+      },
+      {
+        "nombre": "Supervivencia a cinco años de la cohorte de 2019",
+        "valor": "306.607 creadas en 2019; 98.383 activas en 2024 (32 %); micro 32 %, medianas y grandes más de 70 %; sociedades 47 % y personas naturales 27 % a cinco años; al primer año 80 % y 60 %; tasa de movilidad 6,8 %",
+        "unidad": "% de la cohorte",
+        "contexto": "Unión Europea cerca de 45 %. Región Caribe 25 %, Eje Cafetero 36 %; servicios 30 %, agricultura 36 %, construcción 35 %",
+        "donde": "movilidad-empresarial-pdf-completo-23-1.pdf (octubre de 2025), pp. 20-21 impresas y Figura 2"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Tres PDF: estudio de enero de 2024 (estudio-de-movilidad.pdf, cohortes 2013-2017), lecciones de empresas productivas (sep-2024, sobre empresas del programa Fábricas de Productividad y Sostenibilidad; no trae supervivencia de cohortes) y factores determinantes y estilos de gestión (oct-2025, cohorte de 2019). El RUES mide supervivencia por renovación del registro: una matrícula sin renovar no equivale siempre a cierre.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): descargados y leídos con pdftotext los tres PDF (2,1 MB, 5,8 MB y 4,0 MB); Tabla 1 de enero de 2024 y pp. 20-21 de octubre de 2025 leídas; las cifras del texto de la página (200.000 / 50.000 / 0 %) no coinciden con los estudios.",
+      "fecha": "2026-12"
+    },
+    "cita": "Confecámaras (2024-2025). Movilidad empresarial: estudios del observatorio, https://confecamaras.org.co/observatorio-movilidad-empresarial/."
+  },
+  {
+    "id": "minsalud-pila-agregado-2020-2021",
+    "nombre": "Ministerio de Salud, Planilla Integrada de Liquidación de Aportes (PILA), agregado 2020-2021",
+    "tipo": "serie",
+    "productor": "Ministerio de Salud y Protección Social",
+    "url": "https://www.datos.gov.co/Salud-y-Protecci%C3%B3n-Social/Planilla-Integrada-de-Liquidaci%C3%B3n-de-Aportes-PILA/sbbt-3tx6",
+    "url_datos": "https://www.datos.gov.co/resource/sbbt-3tx6.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "api",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2021,
+      "huecos": "Solo períodos de cotización de 2020 y 2021; no trae municipio; 1,28 millones de filas agregadas."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "fecha",
+      "tipoaportedesc",
+      "tipocotizantepiladesc",
+      "actividadeconomicadesc",
+      "rangoibcdesc",
+      "numerocotizantes",
+      "numerocotizaciones"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La PILA por municipio que pedía la pista no está en datos abiertos: este conjunto agrega por actividad económica y rango de ingreso base de cotización. Para series largas usar el RELAB (2019 en adelante) y, para municipio, solicitar al Ministerio o al DANE.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): API Socrata: 1.276.947 filas; columnas fecha, tipoaportedesc, tipocotizantepiladesc, actividadeconomicadesc, rangoibcdesc, numerocotizantes, numerocotizaciones; fechas de 2020-01-01 a 2021-12-01; licencia CC BY-SA 4.0.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Salud y Protección Social. Planilla Integrada de Liquidación de Aportes - PILA, datos abiertos de Colombia, conjunto sbbt-3tx6."
+  },
+  {
+    "id": "wdi-colombia-api",
+    "nombre": "Banco Mundial, Indicadores del Desarrollo Mundial (API) para Colombia",
+    "tipo": "api",
+    "productor": "Banco Mundial",
+    "url": "https://databank.worldbank.org/source/world-development-indicators",
+    "url_datos": "https://api.worldbank.org/v2/country/COL/indicator/NV.AGR.TOTL.ZS?format=json&per_page=100",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "json",
+    "cobertura": {
+      "desde": 1960,
+      "hasta": 2025,
+      "huecos": "Los indicadores de estructura productiva empiezan en 1965; empleo por sector modelado por la OIT empieza en 1991."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "NV.AGR.TOTL.ZS",
+      "NV.IND.MANF.ZS",
+      "NV.IND.TOTL.ZS",
+      "SL.AGR.EMPL.ZS",
+      "SL.IND.EMPL.ZS",
+      "SL.EMP.VULN.ZS",
+      "NY.GDP.PCAP.KD",
+      "SP.URB.TOTL.IN.ZS"
+    ],
+    "modulos": [
+      "economia",
+      "opinion",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Agricultura, valor agregado",
+        "valor": "27,3 (1965); 25,1 (1970); 23,9 (1975); 17,1 (1990); 17,5 (1991); 8,3 (2000); 6,3 (2010); 8,8 (2023)",
+        "unidad": "% del PIB",
+        "contexto": "El salto de 1991 a 2000 refleja el empalme de bases del DANE, no solo cambio real; comparar con la serie retropolada (12,7 % en 1990)",
+        "donde": "NV.AGR.TOTL.ZS"
+      },
+      {
+        "nombre": "Población urbana",
+        "valor": "53,0 (1965); 58,2 (1970); 62,1 (1975); 69,5 (1990); 70,0 (1991); 74,3 (2000); 76,7 (2010); 78,3 (2023)",
+        "unidad": "% de la población total",
+        "contexto": "Tendencia de urbanización",
+        "donde": "SP.URB.TOTL.IN.ZS"
+      },
+      {
+        "nombre": "Empleo en agricultura (estimación modelada de la OIT)",
+        "valor": "19,9 (1991); 19,9 (2000); 17,5 (2010); 14,4 (2023)",
+        "unidad": "% del empleo total",
+        "contexto": "Contraste con el 30,3 % de 1990 del GGDC: son definiciones y fuentes distintas",
+        "donde": "SL.AGR.EMPL.ZS"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Cómodo para entradas del modelo, pero las series de estructura productiva mezclan bases del DANE; para calibrar usar la retropolación. El empleo agrícola de la OIT (modelado) es mucho menor que el del GGDC: no comparable. La licencia CC BY 4.0 es la que declara el Banco Mundial en sus términos de datos abiertos; no se verificó en la API. verif-F01: sí existe el valor de 1990 para la agricultura (17,1 %); la ficha anterior solo citaba 1991. La API devolvió «lastupdated 2026-11-11».",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 de ocho indicadores en JSON (NV.AGR.TOTL.ZS, NV.IND.MANF.ZS, NV.IND.TOTL.ZS, SL.AGR.EMPL.ZS, SL.IND.EMPL.ZS, SL.EMP.VULN.ZS, NY.GDP.PCAP.KD, SP.URB.TOTL.IN.ZS); años de inicio 1965 (estructura), 1960 (PIB per cápita y urbanización) y 1991 (empleo modelado); valores de 1965, 1970, 1975, 1991, 2000, 2010 y 2023 recalculados y coinciden.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Mundial. World Development Indicators, API v2, consultada el 5-dic-2026."
+  },
+  {
+    "id": "ilostat-colombia-api",
+    "nombre": "OIT, ILOSTAT (API): salario mínimo, empleo por rama (1975-2025) y empleo informal por rama (2007-2025) de Colombia",
+    "tipo": "api",
+    "productor": "Organización Internacional del Trabajo",
+    "url": "https://ilostat.ilo.org/",
+    "url_datos": "https://rplumber.ilo.org/data/indicator/?id=EAR_INEE_NOC_NB_A&ref_area=COL&type=both&format=.csv",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 1975,
+      "hasta": 2025,
+      "huecos": "Salario mínimo de Colombia solo desde 1995 (30 observaciones, hasta 2024). Empleo por actividad 1975-2025, pero NO es una serie continua: 1975-2000 cubre solo «ciudades principales o áreas metropolitanas» (tercer trimestre, sin fuerzas armadas, 12 años o más; 2,1 millones de ocupados en 1975 y 5,9 en 2000) y 2001-2025 es total nacional (16,1 millones en 2001); faltan 1981-1984 y 2004. Empleo informal por actividad 2007-2025 sin 2020. El sitio web ilostat.ilo.org devuelve 403 a curl; la API rplumber sí responde."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "EAR_INEE_NOC_NB_A (salario mínimo mensual, moneda local; 1995-2024)",
+      "EMP_TEMP_SEX_ECO_NB_A (empleo por sexo y actividad económica, miles de personas; 1975-2000 solo ciudades principales, 2001-2025 total nacional)",
+      "EMP_NIFL_SEX_ECO_NB_A (empleo informal por sexo y actividad económica, miles; 2007-2025 sin 2020)"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Salario mínimo mensual legal",
+        "valor": "118.934 (1995); 172.005 (1997); 260.100 (2000); 515.000 (2010); 1.000.000 (2022); 1.160.000 (2023); 1.300.000 (2024)",
+        "unidad": "pesos corrientes por mes",
+        "contexto": "Serie de la palanca minWage; falta antes de 1995",
+        "donde": "EAR_INEE_NOC_NB_A, ref_area=COL"
+      },
+      {
+        "nombre": "Corte de cobertura del empleo por actividad (total de ocupados, ambos sexos)",
+        "valor": "2.147 (1975); 3.202 (1980); 4.325 (1990); 5.910 (2000, ciudades principales); 16.114 (2001, total nacional); 18.575 (2010); 22.788 (2023)",
+        "unidad": "miles de personas",
+        "contexto": "El salto de 2000 a 2001 no es empleo nuevo, es el paso de cobertura urbana a nacional; agricultura aparece con 34,9 mil en 1975 y 3.442,8 mil en 2010. Para estructura sectorial de largo plazo usar GGDC, ETD o los indicadores del DANE, no esta serie antes de 2001",
+        "donde": "EMP_TEMP_SEX_ECO_NB_A, ref_area=COL, sex=SEX_T, classif1=ECO_AGGREGATE_TOTAL y ECO_AGGREGATE_AGR; columna note_source de cada observación"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La OIT identifica la fuente del salario mínimo como registros administrativos del Ministerio del Trabajo. El identificador de indicador antiguo (EAR_4MMN_...) ya no existe: usar la tabla de contenido en https://rplumber.ilo.org/metadata/toc/indicator?lang=en&format=.csv. La licencia CC BY 4.0 es la declarada por la OIT para ILOSTAT, no se verificó en la API. verif-F01: ADVERTENCIA: la serie de empleo por actividad cambia de fuente y de cobertura entre 2000 y 2001 (ver cobertura); los años 1975-2000 salen de encuestas de hogares de ciudades principales. En el salario mínimo, 1995 vale exactamente 118.933,5 pesos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): GET 200 (CSV) de los tres indicadores: salario mínimo 30 observaciones 1995-2024 (valores 1995, 1997, 2000, 2010, 2022, 2023 y 2024 recalculados); empleo por actividad 3.183 filas, 1975-2025 con huecos 1981-1984 y 2004; empleo informal 1.842 filas, 2007-2025 sin 2020; las notas de fuente de cada observación muestran el corte de cobertura de 2001.",
+      "fecha": "2026-12"
+    },
+    "cita": "OIT. ILOSTAT: indicadores EAR_INEE_NOC_NB_A, EMP_TEMP_SEX_ECO_NB_A y EMP_NIFL_SEX_ECO_NB_A, Colombia, consultados el 5-dic-2026."
+  },
+  {
+    "id": "banrep-mercado-laboral-series-historicas",
+    "nombre": "Banco de la República, series históricas de mercado laboral",
+    "tipo": "serie",
+    "productor": "Banco de la República",
+    "url": "https://www.banrep.gov.co/es/estadisticas-economicas/series-estadisticas-historicas-colombia",
+    "url_datos": "https://uba.banrep.gov.co/htmlcommons/SeriesHistoricas/mercado-laboral.html",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "api",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura no verificada; las notas metodológicas devolvieron el captcha."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "empleo, desempleo, salarios (por verificar en el visor)"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Visor SAS dentro de la página de series históricas del Banco. Se enlazó porque el índice de la página lo lista como «3. Mercado laboral».",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F01 (5-dic-2026): el visor uba.banrep.gov.co/htmlcommons/SeriesHistoricas/mercado-laboral.html responde 200 con un cascarón (informe SAS); las páginas de banrep.gov.co devuelven el captcha Radware; no se comprobó ninguna serie.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco de la República. Series estadísticas históricas de Colombia: mercado laboral."
+  },
+  {
+    "id": "salario-minimo-1950-1994",
+    "nombre": "Salario mínimo legal mensual en Colombia, 1950-1994",
+    "tipo": "serie",
+    "productor": "Ministerio del Trabajo / Banco de la República",
+    "url": "https://www.banrep.gov.co/es/estadisticas-economicas/series-estadisticas-historicas-colombia",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "otro",
+    "cobertura": {
+      "desde": null,
+      "hasta": 1994,
+      "huecos": "Serie anterior a 1995 no localizada en una fuente accesible; ILOSTAT empieza en 1995."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "salario mínimo nominal anual"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La serie larga del salario mínimo existe en publicaciones del Banco de la República y del Ministerio del Trabajo, pero el sitio del Banco bloquea a curl y WebFetch en las páginas HTML y la del Ministerio no trae histórico. Se deja como hueco. Alternativas: el Gráfico 1 de Arango y Pachón (2004, Borrador 280) muestra el salario mínimo real 1984-2001 (solo gráfico); para 1995 en adelante, ILOSTAT; para antes, los decretos anuales.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F01 (5-dic-2026): sigue sin localizarse la serie en una fuente accesible: banrep.gov.co responde con captcha Radware y el visor es un informe SAS; ILOSTAT empieza en 1995 (30 observaciones 1995-2024, comprobado). No se usa como columna vertebral.",
+      "fecha": "2026-12"
+    },
+    "cita": "Sin cita verificada."
+  },
+  {
+    "id": "mision-empleo-2021",
+    "nombre": "Misión de Empleo (DNP, 2020-2021): informe final y documentos",
+    "tipo": "documento",
+    "productor": "Departamento Nacional de Planeación",
+    "url": "https://www.misionempleo.gov.co/Paginas/index.aspx",
+    "url_datos": "https://www.misionempleo.gov.co/documentos/Paginas/informe-final.aspx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2021,
+      "huecos": null
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "diagnóstico y recomendaciones de la reforma laboral y de la informalidad"
+    ],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La página de misiones del DNP (https://www.dnp.gov.co/LaEntidad_/misiones) lista estas dos direcciones, pero el dominio misionempleo.gov.co ya no resuelve (curl 000; WebFetch ENOTFOUND). Pedir copia al DNP.",
+    "verificado": {
+      "estado": "no_encontrado",
+      "como": "verif-F01 (5-dic-2026): el dominio misionempleo.gov.co (con y sin www) no resuelve (curl 000; nslookup contra 1.1.1.1 sin respuesta); misionempleo.dnp.gov.co tampoco resuelve y una página del DNP adivinada devuelve 404; no se pudo buscar otra ubicación porque se agotó la cuota de búsquedas web.",
+      "fecha": "2026-12"
+    },
+    "cita": "Departamento Nacional de Planeación (2021). Misión de Empleo: informe final."
+  },
+  {
+    "id": "conference-board-ted",
+    "nombre": "The Conference Board, Total Economy Database (PTF y productividad laboral por país)",
+    "tipo": "serie",
+    "productor": "The Conference Board",
+    "url": "https://www.conference-board.org/topics/total-economy-database",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2026,
+      "huecos": "Edición de octubre de 2026; la cobertura de Colombia y su año inicial no se verificaron."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "PIB, empleo, horas, productividad laboral, contabilidad del crecimiento y PTF (según el producto; no verificado para Colombia)"
+    ],
+    "modulos": [
+      "economia"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La página dice que los datos se bajan desde Data Central con una cuenta gratuita de The Conference Board. La contabilidad del crecimiento se puede validar con PWT 11.0, que ya está verificado.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F01 (5-dic-2026): GET 200 de la página (294 KB; HEAD da 000): edición de octubre de 2026, «131 countries», datos con cuenta gratuita en Data Central; no se abrieron los datos de Colombia.",
+      "fecha": "2026-12"
+    },
+    "cita": "The Conference Board. Total Economy Database."
+  },
+  {
+    "id": "cepalstat-colombia",
+    "nombre": "CEPALSTAT: cuentas nacionales de Colombia (series por actividad)",
+    "tipo": "portal",
+    "productor": "CEPAL",
+    "url": "https://statistics.cepal.org/portal/cepalstat/index.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "otro",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Cobertura de Colombia no verificada."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "PIB por clase de actividad (por verificar)"
+    ],
+    "modulos": [
+      "economia",
+      "externo"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Segunda copia de las cuentas nacionales para contraste. No se exploró el contenido.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F01 (5-dic-2026): GET 200 de la portada (1,5 KB, cascarón de aplicación JavaScript); sin consulta de series.",
+      "fecha": "2026-12"
+    },
+    "cita": "CEPAL. CEPALSTAT, base de datos y publicaciones estadísticas."
+  },
+  {
+    "id": "cardenas-2001-crecimiento-colombia",
+    "nombre": "Cárdenas, «Economic Growth in Colombia: A Reversal of \"Fortune\"?» (descomposición de las fuentes del crecimiento 1955-2000)",
+    "tipo": "estudio",
+    "productor": "Mauricio Cárdenas (Fedesarrollo; Center for International Development, Harvard)",
+    "url": "https://ideas.repec.org/p/cid/wpfacu/83.html",
+    "url_datos": "https://www.hks.harvard.edu/sites/default/files/centers/cid/files/publications/faculty-working-papers/2001-cid-wp-083.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1955,
+      "hasta": 2000,
+      "huecos": "El documento de trabajo termina en 2000; la versión publicada de 2007 cambia el texto del resumen (menciona crecimiento desde 1979)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "crecimiento del producto por persona",
+      "razón capital-producto",
+      "capital humano por persona",
+      "productividad (residuo)"
+    ],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Crecimiento del producto por persona (por trabajador según el texto)",
+        "valor": "1,55 (1955-1979); 0,66 (1980-2000)",
+        "unidad": "% anual",
+        "contexto": "Desaceleración que el motor debería reproducir",
+        "donde": "Tabla 3 (p. 25 del PDF) y texto p. 12 del PDF"
+      },
+      {
+        "nombre": "Contribución de la razón capital-producto, del capital humano y de la productividad",
+        "valor": "1955-1979: -0,21 / +0,74 / +1,01; 1980-2000: +0,64 / +0,96 / -0,95",
+        "unidad": "puntos porcentuales de crecimiento anual (retornos a la educación de Núñez y Sánchez 2000)",
+        "contexto": "Toda la desaceleración se atribuye a la productividad; con retornos de Psacharopoulos (1994): productividad +0,64 y -1,03",
+        "donde": "Tabla 3, paneles A y B"
+      },
+      {
+        "nombre": "Contribución de la productividad por década",
+        "valor": "+0,91 (1960s); +1,22 (1970s); -0,84 (1980s); -0,71 (1990s)",
+        "unidad": "puntos porcentuales anuales",
+        "contexto": "Con retornos de Núñez y Sánchez (2000)",
+        "donde": "Tabla 3"
+      },
+      {
+        "nombre": "Participación del capital en el producto (alfa)",
+        "valor": "0,3",
+        "unidad": "fracción",
+        "contexto": "Supuesto de la descomposición; el stock sale de un inventario perpetuo con inversión desde 1925",
+        "donde": "texto p. 11"
+      },
+      {
+        "nombre": "Tasa de depreciación media ponderada del capital",
+        "valor": "4,92",
+        "unidad": "% anual",
+        "contexto": "8 % maquinaria y muebles, 20 % transporte, 2 % vivienda y construcción",
+        "donde": "nota 9 al pie, p. 11"
+      },
+      {
+        "nombre": "Retornos a la educación (Núñez y Sánchez 2000)",
+        "valor": "13,4 (primeros 4 años); 10,1 (siguientes 4); 6,8 (más de 8 años)",
+        "unidad": "% por año de escolaridad",
+        "contexto": "Para armar el capital humano",
+        "donde": "nota 8 al pie y Tabla 2"
+      }
+    ],
+    "calidad": "media",
+    "notas": "La explicación del colapso de la productividad por el crimen es la tesis del autor, no un resultado mecánico de la descomposición; el motor la puede tomar como hipótesis (ver módulo ilegal). El residuo es sensible a alfa y a los retornos escolares. PWT 11.0 da un perfil parecido pero más suave (PTF +0,70 / -0,78). [Integración de brechas, 5-dic-2026] Brecha 03: la versión publicada de 2007 (abierta con navegador) no contiene la regresión ln PTF = 5,13 − 0,04 ln homicidios − 0,75 Gini (R² ajustado 0,39; t = −3,81), que solo está en el documento de trabajo de 2001 (p. 14) y que el autor llama «indicación parcial». La de 2007 usa un VAR(12) en diferencias con pruebas de Granger (homicidios → productividad, p = 0,0011) y regresiones entre países (ln homicidios −0,003, t = −2,29, N = 123). Las series son I(1) y el texto rechaza la cointegración: la regresión en niveles puede ser espuria. Rol en el banco: previo descriptivo (cota), no ancla.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): PDF descargado (271 KB, 41 páginas) y leído con pdftotext: Tabla 3 (p. 25 del PDF; paneles A y B) coincide en todas las cifras (1,55; 0,66; -0,21; 0,74; 1,01; 0,64; 0,96; -0,95; décadas +0,91, +1,22, -0,84, -0,71; con Psacharopoulos +0,64 y -1,03); alfa 0,3 (p. 11), nota 8 con 13,4 / 10,1 / 6,8 % y nota 9 con 4,92 % (p. 11); el texto de 1,55 y 0,66 está en la p. 12, no en la 11. | Brecha 03 (5-dic-2026): Ensayos sobre Política Económica 25(53) leído completo con navegador (Tablas 4-6 y apéndices 1 y 2).",
+      "fecha": "2026-12"
+    },
+    "cita": "Cárdenas, M. (2001). «Economic Growth in Colombia: A Reversal of \"Fortune\"?». CID Working Paper n.º 83, Harvard University. Versión publicada: Ensayos sobre Política Económica 25(53): 220-259 (2007), doi:10.32468/espe.5305."
+  },
+  {
+    "id": "kugler-kugler-2009-payroll-taxes",
+    "nombre": "Kugler y Kugler, «Labor Market Effects of Payroll Taxes in Developing Countries: Evidence from Colombia»",
+    "tipo": "estudio",
+    "productor": "Adriana Kugler y Maurice Kugler (NBER)",
+    "url": "https://www.nber.org/papers/w13855",
+    "url_datos": "https://www.nber.org/system/files/working_papers/w13855/w13855.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1983,
+      "hasta": 1996,
+      "huecos": "Pares de años: 1983-84 y 1989-90 (expansión) y 1984-85 y 1988-89 (recesión) en los años 80; 1993-94 y 1995-96 en los 90. Solo manufactura."
+    },
+    "unidad": "establecimiento",
+    "variables": [
+      "salario real",
+      "empleo",
+      "tasa de aportes de nómina por planta",
+      "producción vs. no producción"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de la tasa de aportes de nómina sobre el salario, años 90",
+        "valor": "-0,142 (sin tendencias); -0,187 (tendencias por sector); -0,235 (tendencias por planta)",
+        "unidad": "elasticidad (la nota lo lee así: +10 % de aportes baja el salario 1,4 a 2,3 %)",
+        "contexto": "Traslado parcial al salario: el piso del salario mínimo y la rigidez impiden trasladar todo",
+        "donde": "Tabla 3, columna 1, y texto p. 18-19"
+      },
+      {
+        "nombre": "Efecto de la tasa de aportes de nómina sobre el empleo formal, años 90",
+        "valor": "-0,273; -0,305; -0,384",
+        "unidad": "elasticidad (+10 % de aportes baja el empleo 2,7 a 3,8 %)",
+        "contexto": "Reforma de seguridad social de 1993: los aportes de pensiones y salud subieron entre 10,5 y 11,5 puntos en 1994-1996",
+        "donde": "Tabla 3, columna 2"
+      },
+      {
+        "nombre": "Efecto sobre el salario y el empleo, años 80 (expansión)",
+        "valor": "salario -0,169 / -0,175 / -0,227; empleo -0,193 / -0,209 / -0,503",
+        "unidad": "elasticidad (sin tendencias / por sector / por planta)",
+        "contexto": "Con controles por planta el efecto sobre el empleo es mucho mayor",
+        "donde": "Tabla 3, columnas 3 y 4"
+      },
+      {
+        "nombre": "Efecto sobre el salario y el empleo, años 80 (recesión)",
+        "valor": "salario -0,172 / -0,175 / -0,137; empleo -0,164 / -0,209 / -0,498",
+        "unidad": "elasticidad",
+        "contexto": "Menor traslado al salario en recesión",
+        "donde": "Tabla 3, columnas 5 y 6"
+      },
+      {
+        "nombre": "Aportes de nómina como proporción del salario",
+        "valor": "35,48-43,78 % (1980); 38,48-46,83 % (1985); 44,48-52,83 % (1994); 51,48-60,83 % (1996)",
+        "unidad": "% del salario",
+        "contexto": "Incluye pensiones, salud, riesgos, parafiscales, vacaciones, primas y cesantías; el rango depende del riesgo laboral",
+        "donde": "Tabla 1"
+      },
+      {
+        "nombre": "Elasticidad del empleo respecto al salario mínimo, citada de Maloney y Núñez (2004)",
+        "valor": "0,15",
+        "unidad": "elasticidad",
+        "contexto": "Panel de hogares desde 1997; Bell (1997): +10 % del mínimo en 1981-87 bajó el empleo no calificado entre 2 y 12 %. Valor tomado del texto de Kugler y Kugler, sin leer el original",
+        "donde": "texto, sección 3 (antecedentes institucionales)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es el parámetro más directo para la palanca payrollTax del motor. Cuasi-experimento con cambios legales por riesgo de la planta; datos de la EAM interna del DANE (no públicos). Los resúmenes citan «entre 4 y 5 %»: ese rango corresponde al caso con tendencias por planta de los 80; en los 90 el efecto va de 2,7 a 3,8 %.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): PDF NBER descargado (229 KB, 33 páginas) y leído con pdftotext: Tabla 1 (p. 27 del PDF) y Tabla 3 (p. 29 del PDF) coinciden en todas las cifras citadas (columnas 1 a 6, filas sin tendencias, por sector y por planta); el texto de 10,5 a 11,5 puntos de aportes de pensiones y salud en 1994-1996 está en la p. 10 del PDF y los resultados de los 90 en las pp. 18-19 impresas; la frase de Bell y de Maloney y Núñez, en la p. 12; DOI 10.1086/592839 resuelto en Crossref (ECDC 57(2): 335-358).",
+      "fecha": "2026-12"
+    },
+    "cita": "Kugler, A. y Kugler, M. (2009). «Labor Market Effects of Payroll Taxes in Developing Countries: Evidence from Colombia». Economic Development and Cultural Change 57(2): 335-358, doi:10.1086/592839. NBER Working Paper 13855 (2008)."
+  },
+  {
+    "id": "eslava-et-al-2004-reallocation",
+    "nombre": "Eslava, Haltiwanger, Kugler y Kugler, «The effects of structural reforms on productivity and profitability enhancing reallocation: evidence from Colombia»",
+    "tipo": "estudio",
+    "productor": "Marcela Eslava, John Haltiwanger, Adriana Kugler y Maurice Kugler (Uniandes, Maryland, Houston, Harvard)",
+    "url": "https://www.nber.org/papers/w10367",
+    "url_datos": "https://www.nber.org/system/files/working_papers/w10367/w10367.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1982,
+      "hasta": 1998,
+      "huecos": "Reformas de 1990-91 como corte antes/después. Solo manufactura con más de 10 empleados."
+    },
+    "unidad": "establecimiento",
+    "variables": [
+      "PTF de planta (con precios y cantidades de producto)",
+      "choques de demanda",
+      "precios",
+      "cuota de mercado"
+    ],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Peso de la reasignación (correlación cuota de mercado-PTF) en la productividad agregada",
+        "valor": "91,4 % antes de las reformas; 94,5 % después (el promedio de PTF de las plantas explica 8,6 % y 5,5 %)",
+        "unidad": "% de la PTF agregada, descomposición de sección cruzada",
+        "contexto": "Casi toda la productividad agregada depende de que las plantas productivas tengan mayor cuota",
+        "donde": "Tabla 8, columnas 1-3, y texto sección 6 (p. 21)"
+      },
+      {
+        "nombre": "Peso de la correlación cuota-demanda en la demanda agregada",
+        "valor": "94,1 % antes; 86,2 % después (promedio 5,9 % y 13,8 %)",
+        "unidad": "% del choque de demanda agregado",
+        "contexto": "Tras las reformas la asignación depende menos de la demanda y más de la eficiencia",
+        "donde": "Tabla 8, columnas 4-6"
+      },
+      {
+        "nombre": "Persistencia a 5 años (AR(1))",
+        "valor": "67 % de las plantas conserva su productividad inicial; 93 % su choque de demanda; 96 % su precio",
+        "unidad": "% de plantas",
+        "contexto": "Mucho más persistente que en EE. UU.: calibrar la rigidez de la productividad de las empresas del motor",
+        "donde": "sección 5.2, Tabla 7"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La EAM interna usada trae precios y cantidades por producto; la pública no. La descomposición es de sección cruzada dentro de sectores a 3 dígitos, sin separar entrada y salida (el artículo lo reconoce).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): PDF NBER descargado (3,3 MB, 49 páginas) y leído con pdftotext: Tabla 8 (pdf p. 49; 8,56 / 91,44 y 5,50 / 94,50 en TFP; 5,88 / 94,12 y 13,78 / 86,22 en demanda) y texto de la sección 6 (pdf p. 22) coinciden; persistencia de la Tabla 7 (coeficiente 0,9221 al cuadrado 5 veces da 0,67; 0,9853 da 0,93; 0,9925 da 0,96) y texto de la sección 5.2 (pdf p. 18) coinciden; DOI resuelto en Crossref.",
+      "fecha": "2026-12"
+    },
+    "cita": "Eslava, M., Haltiwanger, J., Kugler, A. y Kugler, M. (2004). «The effects of structural reforms on productivity and profitability enhancing reallocation: evidence from Colombia». Journal of Development Economics 75(2): 333-371, doi:10.1016/j.jdeveco.2004.06.002. NBER Working Paper 10367."
+  },
+  {
+    "id": "eslava-et-al-2013-market-selection",
+    "nombre": "Eslava, Haltiwanger, Kugler y Kugler, «Trade and market selection: evidence from manufacturing plants in Colombia» (documento NBER 14935: «Trade Reforms and Market Selection»)",
+    "tipo": "estudio",
+    "productor": "Eslava, Haltiwanger, Kugler y Kugler",
+    "url": "https://www.nber.org/papers/w14935",
+    "url_datos": "https://www.nber.org/system/files/working_papers/w14935/w14935.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1982,
+      "hasta": 1998,
+      "huecos": "Aranceles por industria de 4 dígitos con datos del DNP."
+    },
+    "unidad": "establecimiento",
+    "variables": [
+      "probabilidad de salida",
+      "PTF",
+      "choque de demanda",
+      "mark-up",
+      "costo de insumos",
+      "arancel por industria"
+    ],
+    "modulos": [
+      "economia",
+      "externo",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tasa media anual de salida de plantas",
+        "valor": "9",
+        "unidad": "% de plantas por año",
+        "contexto": "Más baja que en EE. UU. según los autores; calibra la salida de empresas del motor",
+        "donde": "Tabla 1 (p. 41 del PDF; salida 0,09 y entrada 0,07) y texto de la p. 14 del PDF («Table 1 reports entry and exit rates of 7% and 9%»)"
+      },
+      {
+        "nombre": "Ganancia de PTF promedio por mejor selección tras la rebaja arancelaria",
+        "valor": "+3,3 puntos logarítmicos (0,0326; t = 3,27) en 1992-1998 para todas las plantas; sin efecto significativo en 1986-1991 (0,0019); 1986-1998: +1,5 (0,0154)",
+        "unidad": "puntos log de PTF",
+        "contexto": "Simulación dinámica con aranceles reales frente a los de 1984. Ojo: la Tabla 7 da +4,6 puntos (0,0462) para los incumbentes de 1985 en 1992-1998, MAYOR que el 3,3 de todas las plantas, mientras el texto dice que es menor; usar la cifra de la tabla con cautela y no la frase",
+        "donde": "Tabla 7 (p. 47 del PDF) y texto de las pp. 5 y 31 del PDF"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Muestra que más competencia internacional aumenta el peso de la productividad (y de los otros fundamentos) en la salida de plantas. La versión publicada (Review of Economic Dynamics 16(1): 135-158, 2013) no se leyó; la cita de la revista se verificó en Crossref.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): PDF NBER descargado (294 KB, 50 páginas) y leído con pdftotext: Tabla 1 (entrada 0,07 y salida 0,09; N = 85.203) y Tabla 7 (0,0019 / 0,0326 / 0,0154 para todas las plantas; 0,0013 / 0,0462 / 0,0176 para los incumbentes de 1985) verificadas; el texto dice «más pequeñas» para los incumbentes, pero la tabla muestra cifras mayores; DOI resuelto en Crossref.",
+      "fecha": "2026-12"
+    },
+    "cita": "Eslava, M., Haltiwanger, J., Kugler, A. y Kugler, M. (2013). «Trade and market selection: Evidence from manufacturing plants in Colombia». Review of Economic Dynamics 16(1): 135-158, doi:10.1016/j.red.2012.10.009. Versión previa: NBER Working Paper 14935 (2009)."
+  },
+  {
+    "id": "eslava-et-al-2010-factor-adjustments",
+    "nombre": "Eslava, Haltiwanger, Kugler y Kugler, «Factor adjustments after deregulation: panel evidence from Colombian plants»",
+    "tipo": "estudio",
+    "productor": "Eslava, Haltiwanger, Kugler y Kugler",
+    "url": "https://www.nber.org/papers/w11656",
+    "url_datos": "https://www.nber.org/system/files/working_papers/w11656/w11656.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1982,
+      "hasta": 1998,
+      "huecos": "Desregulación de los mercados de factores de 1991."
+    },
+    "unidad": "establecimiento",
+    "variables": [
+      "empleo",
+      "capital",
+      "brecha entre factor deseado y real",
+      "funciones de ajuste no lineales"
+    ],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Pérdida de eficiencia asignativa por fricciones en el ajuste de factores",
+        "valor": "20 a 25 puntos logarítmicos de productividad agregada",
+        "unidad": "puntos log",
+        "contexto": "El término cruzado real queda entre 20 y 25 puntos log por debajo del contrafactual sin fricciones; el efecto de la desregulación de 1991 por esta vía fue pequeño",
+        "donde": "sección 6, Figura 5 (texto p. 17 impresa, p. 18 del PDF)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Insumo para modelar costos de ajuste del capital y del empleo en las empresas del motor (entrada, salida, mudanza). Los hazards de destrucción de empleo y de formación de capital aumentaron después de 1991. La versión publicada (Review of Economics and Statistics 92(2): 378-391, 2010) se verificó en Crossref pero no se leyó.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): PDF NBER descargado (704 KB, 44 páginas) y leído con pdftotext: la frase «the actual cross-term is between 20 and 25 log points lower than it would be in the absence of barriers» está en la p. 17 impresa (18 del PDF), junto a la Figura 5; la nota 27 compara con Hopenhayn y Rogerson (2 %); DOI resuelto en Crossref.",
+      "fecha": "2026-12"
+    },
+    "cita": "Eslava, M., Haltiwanger, J., Kugler, A. y Kugler, M. (2010). «Factor Adjustments after Deregulation: Panel Evidence from Colombian Plants». Review of Economics and Statistics 92(2): 378-391, doi:10.1162/rest.2010.11470. NBER Working Paper 11656 (2005)."
+  },
+  {
+    "id": "goldberg-pavcnik-2003-informal-trade",
+    "nombre": "Goldberg y Pavcnik, «The Response of the Informal Sector to Trade Liberalization» (Colombia y Brasil)",
+    "tipo": "estudio",
+    "productor": "Pinelopi Goldberg y Nina Pavcnik (NBER)",
+    "url": "https://www.nber.org/papers/w9443",
+    "url_datos": "https://www.nber.org/system/files/working_papers/w9443/w9443.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1986,
+      "hasta": 1998,
+      "huecos": "Olas de junio de la Encuesta Nacional de Hogares en años pares 1986-1998 (siete olas), áreas urbanas, 33 industrias CIIU de 2 dígitos; los aranceles (DNP) cubren 21 industrias y empiezan en 1984."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "probabilidad de empleo informal (el empleador no paga seguridad social)",
+      "arancel por industria",
+      "importaciones y exportaciones por industria"
+    ],
+    "modulos": [
+      "economia",
+      "externo",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de una rebaja arancelaria sobre la probabilidad de empleo informal",
+        "valor": "Tabla 6a, col. 1 (todos los años): -0,092 puntos de probabilidad por punto de arancel, que el texto lee como 0,1 puntos (0,001); la estimación no es robusta en primeras diferencias (Tabla 6a, cols. 4-6, sin significancia). Tabla 7, antes de la reforma laboral de 1990: -0,053 (col. 1, no significativo) a -0,290 (col. 5, significativo al 10 %); después de la reforma el efecto no se distingue de cero o es pequeño y positivo",
+        "unidad": "puntos porcentuales de probabilidad por punto porcentual de arancel",
+        "contexto": "Una caída de 40 puntos de arancel equivale a +4 puntos de probabilidad de informalidad. La reforma laboral de 1990 bajó los costos de despido (entre 60 y 80 % según Eslava et al. 2004, que cita a Kugler 1999; Goldberg y Pavcnik solo dicen «significativamente»). Efecto pequeño y frágil; para Brasil no hay relación",
+        "donde": "Tabla 6a (p. 46 del PDF; cols. 1 y 4-6), Tabla 7 (p. 50 del PDF) y texto de las pp. 28-30 impresas"
+      },
+      {
+        "nombre": "Arancel medio de Colombia",
+        "valor": "27 % (1984) a 10 % (1998); manufactura de 50 % a 13 %",
+        "unidad": "% ad valorem",
+        "contexto": "Trayectoria de la palanca tariff",
+        "donde": "Tabla 1b y texto de la sección 3"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Elasticidad pequeña. Para Brasil no halla relación. La informalidad se mide por el pago del empleador a seguridad social; el DANE la define de otro modo. Publicado en Journal of Development Economics 72(2): 463-496 (2003), doi:10.1016/s0304-3878(03)00116-0 (verificado en Crossref).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): PDF NBER descargado (386 KB, 50 páginas) y leído con pdftotext: Tabla 6a (pdf p. 46; -0,092 en la col. 1; las cols. 4-6 sin significancia), Tabla 7 (pdf p. 50) y Tabla 1b (pdf p. 36; arancel medio de 27 % en 1984 a 10 % en 1998; manufactura de 50 % a 13 %) coinciden con el texto; se corrigió la atribución del efecto «antes de la reforma» (es la Tabla 7, no la 6a) y la del 60-80 % de los costos de despido (es de Eslava et al.); DOI resuelto en Crossref.",
+      "fecha": "2026-12"
+    },
+    "cita": "Goldberg, P. K. y Pavcnik, N. (2003). «The response of the informal sector to trade liberalization». Journal of Development Economics 72(2): 463-496, doi:10.1016/s0304-3878(03)00116-0. NBER Working Paper 9443."
+  },
+  {
+    "id": "mondragon-velez-et-al-2010-informality",
+    "nombre": "Mondragón-Vélez, Peña y Wills, «Labor Market Rigidities and Informality in Colombia»",
+    "tipo": "estudio",
+    "productor": "Camilo Mondragón-Vélez (IFC), Ximena Peña y Daniel Wills (Uniandes)",
+    "url": "https://economia.lse.ac.uk/articles/10.1353/eco.2010.0009",
+    "url_datos": "https://economia.lse.ac.uk/articles/152/files/63fee8d84aa98.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1984,
+      "hasta": 2006,
+      "huecos": "14 períodos de encuesta de hogares (ENH, ECH y GEIH) en 22 años; 459.105 observaciones."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "probabilidad de ser informal (tamaño de firma y ocupación; contribución a salud; contribución a pensión)",
+      "costos no salariales",
+      "salario mínimo sobre mediana",
+      "ingreso per cápita del hogar"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tasa de informalidad (definición del DANE: tamaño de firma y ocupación)",
+        "valor": "alrededor de 52 % (1984-1996); 56 % desde 2001",
+        "unidad": "% de ocupados",
+        "contexto": "Aumento durante los 90; punto de partida histórico de la informalidad del motor",
+        "donde": "Figura 1 y texto p. 69-70"
+      },
+      {
+        "nombre": "Efecto de los costos no salariales sobre la probabilidad de ser informal",
+        "valor": "+10 puntos porcentuales de costos no salariales -> +5 a +8 puntos porcentuales de probabilidad",
+        "unidad": "puntos porcentuales",
+        "contexto": "Según la definición de informalidad; Kugler y Kugler dan un efecto de 4-5 % sobre el empleo formal. Tabla 1: costos no salariales 0,843 (tamaño y ocupación) y 0,448 (salud); mínimo/mediana 0,117 y -0,007 (no significativo)",
+        "donde": "Tabla 1 y texto pp. 83-84"
+      },
+      {
+        "nombre": "Efecto del salario mínimo (relativo a la mediana) sobre la informalidad",
+        "valor": "+20 puntos porcentuales de mínimo/mediana (1996-2001) -> +2 puntos porcentuales de informalidad (definición del DANE)",
+        "unidad": "puntos porcentuales",
+        "contexto": "Con la definición por salud el coeficiente no es significativo",
+        "donde": "texto pp. 83-84"
+      },
+      {
+        "nombre": "Coeficientes de la regresión con interacción por escolaridad",
+        "valor": "salario mínimo/mediana 0,257 (tamaño y ocupación) y 0,175 (salud); costos no salariales 0,796 y 0,178; interacciones con educación alta: -0,268 y -0,352 (mínimo), +0,065 y +0,587 (costos)",
+        "unidad": "coeficiente de probabilidad lineal; unidades de los regresores por confirmar",
+        "contexto": "El efecto de los costos no salariales cae para trabajadores de alta escolaridad según la definición",
+        "donde": "Tabla 2"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Variación de identificación: entre ciudades y años (el mínimo y los costos no salariales cambian por año y ciudad). El efecto del salario mínimo es sensible a la definición. Primera fuente para el parámetro de informalidad frente a costos laborales (chooseInformality).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): PDF de la revista Economía descargado (539 KB, 31 páginas) y leído con pdftotext: Tabla 1 (p. 83 de la revista) y Tabla 2 (p. 84) coinciden con la ficha (0,257 / 0,175; -0,268 / -0,352; 0,796 / 0,178; 0,065 / 0,587; 459.105 observaciones); «5 a 8 puntos» (p. 83), «2 puntos» (p. 84) y la informalidad de 52 % en 1984-1996 y 56 % desde 2001 (p. 69) están en el texto; DOI resuelto en Crossref.",
+      "fecha": "2026-12"
+    },
+    "cita": "Mondragón-Vélez, C., Peña, X. y Wills, D. (2010). «Labor Market Rigidities and Informality in Colombia». Economía (LACEA) 11(1): 65-95, doi:10.1353/eco.2010.0009."
+  },
+  {
+    "id": "kugler-verhoogen-2012-prices-quality",
+    "nombre": "Kugler y Verhoogen, «Prices, Plant Size, and Product Quality»",
+    "tipo": "estudio",
+    "productor": "Maurice Kugler y Eric Verhoogen",
+    "url": "https://www.nber.org/papers/w14418",
+    "url_datos": "https://www.nber.org/system/files/working_papers/w14418/w14418.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1982,
+      "hasta": 1998,
+      "huecos": null
+    },
+    "unidad": "establecimiento",
+    "variables": [
+      "valores unitarios de productos e insumos por planta",
+      "tamaño de planta",
+      "estatus exportador"
+    ],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Precios de producto e insumos suben con el tamaño de la planta dentro de industria, más en industrias con más espacio de diferenciación de calidad. Resumen leído en la página; los coeficientes no se extrajeron. verif-F01: se descargó el documento de trabajo NBER 14418 («The Quality-Complementarity Hypothesis: Theory and Evidence from Colombia», octubre de 2008, 502 KB) y su resumen confirma los tres hechos; los coeficientes siguen sin extraerse.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): PDF NBER descargado (502 KB) y resumen leído con pdftotext: precios de producto e insumos suben con el tamaño de la planta dentro de industria, más en industrias con más espacio de diferenciación de calidad; DOI 10.1093/restud/rdr021 resuelto en Crossref (RES 79(1): 307-339).",
+      "fecha": "2026-12"
+    },
+    "cita": "Kugler, M. y Verhoogen, E. (2012). «Prices, Plant Size, and Product Quality». Review of Economic Studies 79(1): 307-339, doi:10.1093/restud/rdr021. NBER Working Paper 14418 («The Quality-Complementarity Hypothesis»)."
+  },
+  {
+    "id": "arango-pachon-2004-salario-minimo",
+    "nombre": "Arango y Pachón, «Minimum Wages in Colombia: Holding the Middle with a Bite on the Poor» (Borrador de Economía 280)",
+    "tipo": "estudio",
+    "productor": "Carlos A. Arango y Angélica Pachón (Banco de la República)",
+    "url": "https://www.banrep.gov.co/sites/default/files/publicaciones/archivos/borra280.pdf",
+    "url_datos": "https://www.banrep.gov.co/sites/default/files/publicaciones/archivos/borra280.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1984,
+      "hasta": 2001,
+      "huecos": "Encuesta Nacional de Hogares trimestral, siete grandes ciudades (unos 20.000 hogares por trimestre); el salario mínimo es nacional, por lo que la identificación sale de la fracción de trabajadores entre el mínimo nuevo y el anterior (FBM) y de la razón mínimo/mediana (RMM)."
+    },
+    "unidad": "hogar",
+    "variables": [
+      "probabilidad de empleo y horas trabajadas de jefes y no jefes de hogar",
+      "razón salario mínimo a ingreso mediano (RMM)",
+      "fracción de trabajadores entre dos mínimos (FBM)",
+      "desigualdad del ingreso familiar"
+    ],
+    "modulos": [
+      "economia",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto total de la razón mínimo/mediana (RMM) sobre la probabilidad de empleo de los jefes de hogar",
+        "valor": "-0,617 y -2,083 (dos especificaciones; ambos con valor p 0,00)",
+        "unidad": "coeficiente de la RMM (suma de rezagos 0 a 3)",
+        "contexto": "Las dos especificaciones difieren en las interacciones; la correspondencia exacta de columnas con los grupos no se verificó",
+        "donde": "Tabla 3, fila «RMM total efect», columnas de probabilidad de empleo"
+      },
+      {
+        "nombre": "Efecto total de la RMM sobre las horas trabajadas de los jefes de hogar",
+        "valor": "-0,058 (valor p 0,05) y -0,279 (valor p 0,00)",
+        "unidad": "coeficiente de la RMM",
+        "contexto": "Efecto más fuerte en mujeres, jóvenes y menos educados según el resumen",
+        "donde": "Tabla 3, columnas de horas trabajadas"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Concluye que el salario mínimo es regresivo: mejora los ingresos de las familias de la parte media y alta y reduce los de las de abajo, por pérdida de empleo y horas. El PDF se descarga con GET; HEAD recibe el muro del sitio. Para el motor sirve para el signo y el orden de magnitud de la palanca minWage sobre el empleo formal; la lectura de los coeficientes exige repasar los datos y las especificaciones.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F01 (5-dic-2026): PDF descargado con GET (508 KB, HEAD recibe el muro) y leído con pdftotext: Tabla 3 (p. 34 del PDF) trae «RMM total efecto» -0,617 / -2,083 (probabilidad de empleo) y -0,058 (p 0,05) / -0,279 (horas); muestra ENH trimestral 1984-2001 confirmada en el texto.",
+      "fecha": "2026-12"
+    },
+    "cita": "Arango, C. A. y Pachón, A. (2004). «Minimum Wages in Colombia: Holding the Middle with a Bite on the Poor». Borradores de Economía n.º 280, Banco de la República."
+  },
+  {
+    "id": "maloney-nunez-bell-salario-minimo",
+    "nombre": "Evidencia sobre el salario mínimo y el empleo en Colombia: Bell (1997) y Maloney y Núñez (2004), citados por Kugler y Kugler (2009)",
+    "tipo": "estudio",
+    "productor": "Varios autores (Banco Mundial, NBER y universidades)",
+    "url": "https://www.nber.org/papers/w13855",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1981,
+      "hasta": 2001,
+      "huecos": null
+    },
+    "unidad": "individuo",
+    "variables": [
+      "empleo por nivel de salario respecto al mínimo"
+    ],
+    "modulos": [
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Elasticidad del empleo respecto al salario mínimo (Maloney y Núñez 2004)",
+        "valor": "0,15",
+        "unidad": "elasticidad",
+        "contexto": "Panel rotativo de hogares desde 1997; hay efecto sobre trabajadores con salarios por encima del mínimo (efecto numerario)",
+        "donde": "citado en Kugler y Kugler (2009), sección 3"
+      },
+      {
+        "nombre": "Efecto de +10 % del salario mínimo sobre el empleo no calificado (Bell 1997)",
+        "valor": "-2 % a -12 %",
+        "unidad": "% de empleo, 1981-1987",
+        "contexto": "El máximo coincide con la elasticidad de Maloney y Núñez",
+        "donde": "citado en Kugler y Kugler (2009), sección 3"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Los originales no se localizaron: los valores se leyeron en Kugler y Kugler (2009), que los resume; verificarlos antes de usarlos. Referencias tal como las da ese documento: Bell (1997); Maloney y Núñez (2004), capítulo en Heckman y Pagés (eds.), Law and Employment, NBER y University of Chicago Press. verif-F01: la frase de Kugler y Kugler se confirmó en su PDF (p. 12 del PDF: «Bell (1997) finds that the 10% rise in the statutory minimum wage during 1981-87 decreased unskilled employment by between 2% and 12%»; «Maloney and Núñez (2004) find an average elasticity ... of 0.15 ... equivalent to Bell's upper bound»). Los originales siguen sin abrirse.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F01 (5-dic-2026): solo se confirmó la cita de segunda mano en el PDF de Kugler y Kugler (NBER 13855); los originales de Bell (1997) y de Maloney y Núñez (2004) no se abrieron, de modo que el valor 0,15 sigue sin verificar en su fuente.",
+      "fecha": "2026-12"
+    },
+    "cita": "Bell, L. (1997) y Maloney, W. y Núñez, J. (2004): referencias tomadas de Kugler y Kugler (2009), sin verificar los originales."
+  }
+]

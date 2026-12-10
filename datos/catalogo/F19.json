@@ -1,0 +1,2979 @@
+[
+  {
+    "id": "f19-cinep-bdls-luchas-sociales",
+    "nombre": "Base de Datos de Luchas Sociales en Colombia, 1975-2019 (tableros por quinquenio)",
+    "tipo": "eventos",
+    "productor": "CINEP / Programa por la Paz",
+    "url": "https://cinep.org.co/base-de-datos-de-luchas-sociales/",
+    "url_datos": "https://cinep.org.co/luchas/iniciobase.html",
+    "acceso": "abierto",
+    "licencia": "Sin licencia explícita en la página; el libro de síntesis es CC BY-NC-ND 4.0",
+    "formato": "html (tableros con arreglos de cifras embebidos); microdatos evento a evento: no se encontró descarga",
+    "cobertura": {
+      "desde": 1975,
+      "hasta": 2019,
+      "huecos": "Solo hay tableros agregados por quinquenio (1975-1980, 1981-1985, ..., 2016-2019, en https://cinep.org.co/luchas/<periodo>/index.html). El tablero 1991-1995 no trae la distribución por ámbito. Sin datos 2020-2026. Los microdatos se piden a sig@cinep.org.co."
+    },
+    "unidad": "evento (base interna); nacional-quinquenal por departamento, ámbito, convocante, participante, motivo, adversario y modalidad (tableros)",
+    "variables": [
+      "fecha y lugar (departamento, municipio, ámbito)",
+      "convocantes",
+      "participantes (asalariados, campesinos, estudiantes, étnicos, mujeres, LGBTI, víctimas, pobladores urbanos, etc.)",
+      "motivos (tierra/vivienda, ambientales, servicios públicos, pliegos laborales, derechos, políticas, incumplimiento de pactos...)",
+      "adversarios (ejecutivo nacional, departamental, municipal, entes privados, grupos armados...)",
+      "modalidad (paro, bloqueo, movilización, invasión, toma, huelga de hambre...)"
+    ],
+    "modulos": [
+      "sociedad",
+      "opinion",
+      "politica",
+      "estado",
+      "territorio",
+      "tierra",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "luchas sociales por quinquenio (suma de la distribución por ámbito)",
+        "valor": "1975-80: 3.015 (503/año); 1981-85: 2.382 (476/año); 1986-90: 2.418 (484/año); 1991-95: 1.808 (362/año, suma por participante); 1996-2000: 2.480 (496/año); 2001-05: 2.696 (539/año); 2006-10: 3.839 (768/año); 2011-15: 4.687 (937/año); 2016-19: 2.775 (694/año)",
+        "unidad": "luchas por periodo",
+        "contexto": "ciclo de protesta: piso en 1991-95, pico en 2011-15 (2013: 1.027, el máximo anual desde 1975 según CINEP 2014)",
+        "donde": "tableros https://cinep.org.co/luchas/<periodo>/index.html; sumas calculadas por el autor de esta nota"
+      },
+      {
+        "nombre": "participación de los motivos ambientales",
+        "valor": "1,2 % (1975-80); 1,3 % (1986-90); 2,1 % (2001-05); 3,7 % (2006-10); 7,1 % (2011-15); 6,9 % (2016-19)",
+        "unidad": "% de las luchas del periodo",
+        "contexto": "deriva de los motivos hacia lo ambiental: de 36 a 334 luchas por quinquenio",
+        "donde": "tableros, gráfico de motivos (polarArea)"
+      },
+      {
+        "nombre": "participación de los pliegos laborales",
+        "valor": "11,5 % (1975-80); 7,7 % (1986-90); 5,0 % (1996-2000); 2,2 % (2001-05); 2,3 % (2011-15); 2,5 % (2016-19)",
+        "unidad": "% de las luchas del periodo",
+        "contexto": "pérdida de peso de la lucha laboral clásica frente a derechos y ambiente",
+        "donde": "tableros, gráfico de motivos"
+      },
+      {
+        "nombre": "participación del motivo derechos",
+        "valor": "6,7 % (1975-80); 18,7 % (1986-90); 23,7 % (1996-2000); 30,5 % (2001-05); 22,7 % (2006-10); 13,8 % (2011-15); 14,1 % (2016-19)",
+        "unidad": "% de las luchas del periodo",
+        "contexto": "marco de derechos humanos y de ciudadanía desde 1986-90 (Constitución de 1991, violencia política)",
+        "donde": "tableros, gráfico de motivos"
+      },
+      {
+        "nombre": "luchas convocadas por colectivos LGBTI",
+        "valor": "0 (hasta 1990); 3 (1996-2000); 6 (2001-05); 11 (2006-10); 20 (2011-15); 15 (2016-19)",
+        "unidad": "luchas por periodo",
+        "contexto": "aparición de un movimiento nuevo; conteo pequeño y con muchos casos «sin información» como convocante",
+        "donde": "tableros, gráfico de convocantes"
+      },
+      {
+        "nombre": "adversario de las luchas 2011-2015",
+        "valor": "ejecutivo municipal 1.279; entes privados 1.035; ejecutivo nacional 783; grupos armados irregulares 236",
+        "unidad": "luchas (un evento puede tener más de un adversario)",
+        "contexto": "el blanco de la protesta es sobre todo el gobierno local y el sector privado",
+        "donde": "tablero 2011-2015, gráfico de adversarios"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Fuente: prensa escrita, radio, TV, internet, redes y comunicados (archivo de prensa del CINEP, 10 fuentes nacionales y regionales). Subregistro de protestas que no llegan a la prensa; el propio CINEP dice que «posiblemente hayan sido más» (informe 2013). La suma de los tableros 1975-2015 es 23.325, frente a 22.988 que cita la reseña del libro (diferencia de 1,4 %, versiones distintas de la base). El quinquenio 1991-95 se sumó por la distribución de participantes. En 2011-2015 el 44 % de los convocantes figura «Sin información» (2.075 de 4.687), así que los conteos por convocante (por ejemplo LGBTI) son pisos. La serie anual 1948-2016 que trae el paquete de Díaz Pabón (entrada diaz-pabon-protesta-conflicto-replicacion) sirve para estimar persistencia año a año.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl a la página, a 9 tableros por periodo y extracción de los arreglos de cifras embebidos (script en scratchpad/choques/scripts-F19/cinep_motivos.py) | sondeo final con curl: url -> 200 text/html; charset=UTF-8; url_datos -> 200 text/html | verif-F19 (5-dic-2026): los 9 tableros se volvieron a bajar y sumar: ámbitos, convocantes, participantes, motivos, adversarios y modalidades dan el mismo total por periodo (3.015; 2.382; 2.418; 1.808; 2.480; 2.696; 3.839; 4.687; 2.775); la suma 1975-2015 es 23.325; los porcentajes de motivos, paro y movilización de la nota se recalcularon y coinciden; adversarios 2011-2015 (1.279; 1.035; 783; 236) y convocantes LGBTI (0; 3; 6; 11; 20; 15) confirmados. 3.015/6 años = 502,5 (la nota redondea a 503). La página principal lista los 9 periodos y remite a sig@cinep.org.co para microdatos",
+      "fecha": "2026-12"
+    },
+    "cita": "CINEP/Programa por la Paz. Base de Datos de Luchas Sociales en Colombia 1975-2019. Bogotá. https://cinep.org.co/base-de-datos-de-luchas-sociales/"
+  },
+  {
+    "id": "cinep-copa-se-rebosa-2019",
+    "nombre": "Cuando la copa se rebosa. Luchas sociales en Colombia, 1975-2015 (muestra con índice)",
+    "tipo": "documento",
+    "productor": "CINEP / Programa por la Paz (Archila, García, Parra, Restrepo, Sánchez y otros)",
+    "url": "https://www.cinep.org.co/publi-files/PDFS/20190406_Cuando_la_copa_se_rebosa-muestra.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "CC BY-NC-ND 4.0",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1975,
+      "hasta": 2015,
+      "huecos": "La muestra trae solo portada, índice, introducción y agradecimientos; el libro completo (312 páginas) no se descargó."
+    },
+    "unidad": "nacional-anual (gráficas del libro); evento en la base",
+    "variables": [
+      "luchas por año",
+      "actores",
+      "motivos",
+      "adversarios",
+      "modalidades",
+      "represión 1975-2015",
+      "visiones de desarrollo"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "estado",
+      "tierra"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "total de luchas sociales 1975-2015",
+        "valor": 22988,
+        "unidad": "luchas",
+        "contexto": "promedio de 561 al año, una o dos por día; cifra de la reseña de Sánchez Ángel (2020, Anuario Colombiano de Historia Social y de la Cultura 47(2), doi:10.15446/achsc.v47n2.86181), no de la muestra del libro",
+        "donde": "reseña citada (texto en redalyc.org/articulo.oa?id=127164235022); el índice del libro ubica la Gráfica 1 en la p. 64"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "El índice anuncia gráficas de actores (p. 72), motivos (p. 75), adversarios (p. 79), modalidades (p. 81), participación departamental (p. 83), represión 1975-2015 (cap. 2) y sindicalización por sectores (cap. 5). La tesis del cap. 1: a mayor democracia, más posibilidades de protesta (Tilly, Tarrow).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: PDF de 852 KB descargado; texto extraído con pdftotext (índice, licencia y agradecimientos legibles) | sondeo final con curl: url -> 200 application/pdf | verif-F19 (5-dic-2026): PDF de muestra re-descargado (851.834 bytes): portada, índice (Gráficas 1-5 en pp. 64-81, represión pp. 109-111, 312 páginas), licencia CC BY-NC-ND 4.0 y agradecimientos confirmados. La cifra 22.988 y el promedio 561 solo están en la reseña; la cita «p. 64» de la reseña corresponde a una frase de Archila, no a la cifra",
+      "fecha": "2026-12"
+    },
+    "cita": "Archila Neira, M., García Velandia, M. C., Parra, L. G. et al. (2019). Cuando la copa se rebosa: luchas sociales en Colombia, 1975-2015. Bogotá: CINEP/Programa por la Paz."
+  },
+  {
+    "id": "cinep-informe-luchas-2013",
+    "nombre": "Informe especial CINEP: Luchas sociales en Colombia 2013",
+    "tipo": "documento",
+    "productor": "CINEP / Programa por la Paz",
+    "url": "https://mronline.org/wp-content/uploads/2019/12/informe-especial-cinep-protestas-2013_opt-1.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1975,
+      "hasta": 2013,
+      "huecos": "Copia alojada por un tercero (MR Online); no se halló la copia original en el sitio del CINEP."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "luchas 2013 por modalidad",
+      "actores",
+      "motivos",
+      "paro agrario",
+      "paro cafetero",
+      "paro minero",
+      "represión del Esmad"
+    ],
+    "modulos": [
+      "sociedad",
+      "economia",
+      "tierra",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "protestas registradas en 2013",
+        "valor": 1027,
+        "unidad": "luchas",
+        "contexto": "el mayor número anual desde 1975 en la base",
+        "donde": "resumen ejecutivo, p. 3"
+      },
+      {
+        "nombre": "modalidades 2013",
+        "valor": "marchas y plantones 57,8 %; bloqueos 19,7 %; paros 10,8 %; invasiones 5,1 %; tomas 3,2 %; disturbios 1,6 %; huelgas de hambre 1,5 %; resistencia civil 0,4 %",
+        "unidad": "% de las luchas",
+        "contexto": "repertorio de la protesta",
+        "donde": "gráfica 2"
+      },
+      {
+        "nombre": "costo económico de los paros de 2013 (estimación de Anif citada por CINEP)",
+        "valor": "COP 1,8 billones, 0,4 % del PIB",
+        "unidad": "pesos de 2013",
+        "contexto": "el CINEP aclara que desconoce la metodología de Anif",
+        "donde": "p. 6, nota 3"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Describe el paro cafetero (febrero), el paro agrario nacional (desde el 19 de agosto), el paro minero (17 de julio al 3 de septiembre, unos 80 municipios), el paro camionero (16 días) y el bloqueo del Catatumbo (12 de junio al 2 de agosto, con 10 heridos y 4 muertos en los desbloqueos). El paro agrario terminó con conversaciones regionales para un Pacto Agrario Nacional; en Nariño, Cauca y Córdoba siguió hasta el 10 de octubre.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: PDF de 1,5 MB descargado y leído con pdftotext | sondeo final con curl: url -> 200 application/pdf | verif-F19 (5-dic-2026): PDF re-descargado (1,5 MB) y leído con pdftotext: 1.027 protestas (resumen ejecutivo), modalidades 57,8; 19,7; 10,8; 5,1; 3,2; 1,6; 1,5; 0,4 % (gráfica 2), Anif: «$1.8 billones (0.4% del PIB anual)» con nota 3 (Sergio Clavijo, anif.co, 21-ene-2014), Catatumbo 52 días del 12-jun al 2-ago con 4 muertos y 10 heridos en los desbloqueos, paro agrario desde el 19-ago hasta el 10-oct en Nariño, Cauca y Córdoba",
+      "fecha": "2026-12"
+    },
+    "cita": "CINEP/Programa por la Paz (abril de 2014). Informe especial. Luchas sociales en Colombia 2013. Bogotá."
+  },
+  {
+    "id": "cinep-sig-datapaz-sivel",
+    "nombre": "Sistema de Información General del CINEP: Datapaz (acciones colectivas por la paz desde 1979), SIVEL (violencia política desde 2000) y archivo de prensa",
+    "tipo": "portal",
+    "productor": "CINEP / Programa por la Paz",
+    "url": "https://cinep.org.co/bases-de-datos-sistema-de-informacion-general-sig/",
+    "url_datos": null,
+    "acceso": "solicitud",
+    "licencia": null,
+    "formato": "web; consultas por correo a sig@cinep.org.co",
+    "cobertura": {
+      "desde": 1979,
+      "hasta": 2025,
+      "huecos": "No se halló enlace de descarga; el archivo de prensa se pide por correo a sig@cinep.org.co y Datapaz es «base bajo suscripción»; no se abrieron."
+    },
+    "unidad": "evento",
+    "variables": [
+      "archivo digital de prensa: 10 fuentes nacionales y regionales desde 1979",
+      "Datapaz: acciones colectivas por la paz y contra la violencia desde 1979 (base bajo suscripción)",
+      "Banco de Datos de DDHH y Violencia Política: SIVEL desde 2000",
+      "Base de Datos de Luchas Sociales desde 1975"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "alianzas",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La página dice que el archivo digital de prensa sistematiza 10 fuentes desde 1979 y que se accede pidiéndolo por correo. Datapaz mide el lado civil del conflicto (marchas por la paz, mandatos y resistencias) y figura como «base bajo suscripción». La nota original citaba «más de 700 mil registros»: esa cifra no aparece en la página y se retiró.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "curl: página con la descripción de las cuatro bases; sin descarga | sondeo final con curl: url -> 200 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): página re-leída: Archivo Digital de Prensa (10 fuentes desde 1979, acceso por correo), Base de Datos de Actores y Dinámicas del Conflicto, Luchas Sociales (desde 1975), Banco de Datos DDHH con SIVEL (desde 2000) y Datapaz (desde 1979, «base bajo suscripción»); la cifra «700 mil» no está",
+      "fecha": "2026-12"
+    },
+    "cita": "CINEP/Programa por la Paz. Sistema de Información General | Bases de Datos. https://cinep.org.co/bases-de-datos-sistema-de-informacion-general-sig/"
+  },
+  {
+    "id": "archila-2016-paro-civico-1977",
+    "nombre": "El paro cívico nacional del 14 de septiembre de 1977: un ejercicio de memoria colectiva",
+    "tipo": "estudio",
+    "productor": "Mauricio Archila Neira, Revista de Economía Institucional 18(35)",
+    "url": "https://revistas.uexternado.edu.co/index.php/ecoins/article/view/4729",
+    "url_datos": "https://revistas.uexternado.edu.co/index.php/ecoins/article/download/4729/5488/20869",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1977,
+      "hasta": 1977,
+      "huecos": "Texto de 6 páginas (pp. 313-318) leído. Las cifras de muertos difieren: 19 según Archila (2016) y 10 según El Tiempo (toque de queda en Bogotá, https://www.eltiempo.com/politica/toque-de-queda-en-bogota-mas-reciente-fue-en-1977-436454); una columna de Coljuristas habla de 33, pero su enlace dio error 500 y no se pudo verificar."
+    },
+    "unidad": "evento",
+    "variables": [
+      "convocatoria de las centrales sindicales (CSTC y CGT, con adhesión de las demás)",
+      "cronología del paro",
+      "muertos y detenidos",
+      "luchas del CINEP 1975-septiembre 1977"
+    ],
+    "modulos": [
+      "sociedad",
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "estructura",
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "muertos y detenidos del paro cívico del 14-sep-1977",
+        "valor": "19 muertos y casi 3.500 detenidos (la gran mayoría en Bogotá)",
+        "unidad": "personas",
+        "contexto": "balance del autor; El Tiempo cita 10 muertos",
+        "donde": "Archila 2016, p. 317"
+      },
+      {
+        "nombre": "luchas sociales de la Base del CINEP en 1975, 1976 y enero-septiembre de 1977",
+        "valor": "797 (1975, año pico de esa serie); 540 (1976); 359 (hasta septiembre de 1977)",
+        "unidad": "luchas",
+        "contexto": "carestía del costo de vida y estado de sitio como motivos; la serie anual del paquete Díaz Pabón da 800, 551 y 493 (año completo 1977)",
+        "donde": "Archila 2016, p. 315"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Evento ancla de 1970-1990, la década con menos datos: primer gran paro cívico nacional, convocado por la CSTC (comunista) y la CGT (demócrata cristiana) a la que se sumaron las otras centrales, federaciones y organizaciones del campo y la ciudad, en una coyuntura de carestía y estado de sitio; la UTC y la CTC, tradicionales, estaban distanciadas de López Michelsen. Fue más cívico que laboral y el transporte paralizado fue clave. No tumbó al gobierno de López Michelsen pero lo debilitó (según una columna citada).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Crossref confirma título, autor, año y revista (10.18601/01245996.v18n35.18); doi.org responde 403 a curl | sondeo final con curl: sonda https://api.crossref.org/works/10.18601/01245996.v18n35.18 -> 200 application/json; url -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): PDF bajado de revistas.uexternado.edu.co (2,4 MB) y leído: «19 muertos, casi 3.500 detenidos» (p. 317) y 797 luchas en 1975, 540 en 1976 y 359 hasta septiembre de 1977 (p. 315). doi.org responde 403 a curl; la URL principal pasa a la página de la revista (200). Corrige la nota original, que citaba 10 muertos como única cifra",
+      "fecha": "2026-12"
+    },
+    "cita": "Archila Neira, M. (2016). El paro cívico nacional del 14 de septiembre de 1977. Un ejercicio de memoria colectiva. Revista de Economía Institucional, 18(35). doi:10.18601/01245996.v18n35.18"
+  },
+  {
+    "id": "lasillavacia-tomas-de-tierra-zamosc-1971",
+    "nombre": "La Silla Vacía (Red Rural): «El fantasma de las invasiones de tierras», con los datos de Zamosc sobre la ANUC en 1971",
+    "tipo": "documento",
+    "productor": "La Silla Vacía, Red Rural",
+    "url": "https://www.lasillavacia.com/red-de-expertos/red-rural/el-fantasma-de-las-invasiones-de-tierras-implicaciones-para-la-reforma-agraria/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1971,
+      "hasta": 1975,
+      "huecos": "Fuente secundaria; el dato original es de Zamosc (no se leyó). La figura del artículo cubre las tomas de tierras de 1975 a 2020 según la Base de Luchas Sociales del CINEP."
+    },
+    "unidad": "evento",
+    "variables": [
+      "tomas de tierras 1971",
+      "ANUC",
+      "reforma agraria de facto"
+    ],
+    "modulos": [
+      "tierra",
+      "sociedad",
+      "politica"
+    ],
+    "usos": [
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "episodios de toma de tierras registrados en 1971",
+        "valor": 645,
+        "unidad": "episodios",
+        "contexto": "ANUC: «una reforma agraria de facto» ante el retroceso del gobierno en las políticas de tierras de los años sesenta",
+        "donde": "texto del artículo, párrafo sobre el inicio de la década del setenta"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Sirve como ancla del choque campesino de 1971, anterior a la base del CINEP (1975). El mismo artículo trae la respuesta: el Pacto de Chicoral de enero de 1972, cristalizado en las leyes 4 y 5 de 1973, que reorientó la política de tierras hacia la concentración.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: página descargada; el párrafo con «645 episodios» leído | sondeo final con curl: url -> 200 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): página re-leída: «alrededor de 645 episodios de tomas de tierras registrados en 1971» según los datos de Zamosc; Pacto de Chicoral (enero de 1972) y leyes 4 y 5 de 1973 en el mismo texto",
+      "fecha": "2026-12"
+    },
+    "cita": "La Silla Vacía, Red Rural. El fantasma de las invasiones de tierras: implicaciones para la reforma agraria. https://www.lasillavacia.com/red-de-expertos/red-rural/el-fantasma-de-las-invasiones-de-tierras-implicaciones-para-la-reforma-agraria/"
+  },
+  {
+    "id": "registraduria-historico-consultas-populares",
+    "nombre": "Registraduría: histórico de consultas populares (municipales), 1995-2018 en la versión de agosto de 2023",
+    "tipo": "serie",
+    "productor": "Registraduría Nacional del Estado Civil",
+    "url": "https://www.registraduria.gov.co/IMG/pdf/20230815_historico-consultas.pdf",
+    "url_datos": "http://web.archive.org/web/20240710232421if_/https://www.registraduria.gov.co/IMG/pdf/20230815_historico-consultas.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf (tabla de 8 páginas)",
+    "cobertura": {
+      "desde": 1995,
+      "hasta": 2018,
+      "huecos": "La copia archivada termina en 2018; la versión 2025 (20250728_historico-consultas.pdf) no se pudo bajar. El sitio oficial responde 403 a clientes automáticos. Las columnas Sí/No salen corridas en algunas filas (Piedras)."
+    },
+    "unidad": "municipio-evento",
+    "variables": [
+      "fecha",
+      "pregunta",
+      "departamento y municipio",
+      "estado (pasó o no el umbral)",
+      "opción ganadora",
+      "potencial electoral",
+      "umbral",
+      "votación",
+      "abstención",
+      "votos por el Sí",
+      "votos por el No",
+      "blancos",
+      "nulos"
+    ],
+    "modulos": [
+      "politica",
+      "sociedad",
+      "estado",
+      "ilegal",
+      "tierra"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Cajamarca (Tolima), 26-mar-2017, minería",
+        "valor": "potencial 16.312; votación 6.296; Sí 76; No 6.165; umbral 5.438",
+        "unidad": "votos",
+        "contexto": "el No fue 97,9 % de la votación; participación de 38,6 %",
+        "donde": "página 2 del PDF"
+      },
+      {
+        "nombre": "Cumaral (Meta), 4-jun-2017, hidrocarburos",
+        "valor": "potencial 15.782; umbral 5.261; votación 7.714; Sí 194; No 7.475",
+        "unidad": "votos",
+        "contexto": "pasó el umbral",
+        "donde": "página 2"
+      },
+      {
+        "nombre": "Cabrera (Cundinamarca), 26-feb-2017, minería e hidroeléctricas",
+        "valor": "potencial 3.461; votación 1.506; Sí 23; No 1.465; umbral 1.154",
+        "unidad": "votos",
+        "contexto": "pasó el umbral",
+        "donde": "página 2"
+      },
+      {
+        "nombre": "Tauramena (Casanare), 15-dic-2013, hidrocarburos",
+        "valor": "potencial 13.372; votación 4.612; Sí 151; No 4.428; umbral 4.458",
+        "unidad": "votos",
+        "contexto": "pasó el umbral por 154 votos",
+        "donde": "página 3"
+      },
+      {
+        "nombre": "Piedras (Tolima), 28-jul-2013, minería con cianuro",
+        "valor": "potencial 5.105; umbral 1.702; votación 3.007; la tabla pone 2.971 en «por el Sí» y 24 en «por el No», nulos 2 y no marcados 10, y marca «ganó el Sí»",
+        "unidad": "votos",
+        "contexto": "la prensa y los promotores reportan 2.971 votos por el NO (98,8 %) contra la minería con cianuro: las etiquetas Sí/No de la tabla de la Registraduría no coinciden con la prensa",
+        "donde": "página 3"
+      },
+      {
+        "nombre": "Pijao (Quindío), 9-jul-2017, y Arbeláez (Cundinamarca), 9-jul-2017",
+        "valor": "Pijao: potencial 6.073; umbral 2.025; votación 2.673; Sí 26; No 2.613. Arbeláez: potencial 8.872; umbral 2.958; votación 4.376; Sí 38; No 4.312",
+        "unidad": "votos",
+        "contexto": "ganó el No en ambos; participación de 44,0 % y 49,3 %",
+        "donde": "página 1 del PDF"
+      },
+      {
+        "nombre": "Jesús María (Santander), 17-sep-2017, y Sucre (Santander), 1-oct-2017",
+        "valor": "Jesús María: potencial 3.259; umbral 1.087; votación 1.728; Sí 22; No 1.677. Sucre: potencial 5.853; umbral 1.951; votación 3.071; Sí 33; No 3.016",
+        "unidad": "votos",
+        "contexto": "ganó el No en ambos; participación de 53,0 % y 52,5 %",
+        "donde": "página 1 del PDF"
+      },
+      {
+        "nombre": "Fusagasugá (Cundinamarca), 21-oct-2018, hidrocarburos, fracking y minería",
+        "valor": "potencial 104.538; umbral 34.846; votación 39.501; Sí 202; No 39.175; nulos 65; no marcados 59",
+        "unidad": "votos",
+        "contexto": "participación de 37,8 %; se votó 10 días después de la sentencia SU-095 del 11-oct-2018",
+        "donde": "página 1 del PDF"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La tabla registra 10 consultas mineras o petroleras en 2013-2018: Piedras y Tauramena (2013), Cabrera, Cajamarca, Cumaral, Pijao, Arbeláez, Jesús María y Sucre (2017) y Fusagasugá (21-oct-2018); en las 10 ganó el rechazo. Después de la sentencia SU-095 de 2018 las consultas dejaron de ser un mecanismo para frenar proyectos del subsuelo. En las filas de 2013 el PDF extraído muestra las fechas desalineadas: Tauramena fue el 15-dic-2013 y Piedras el 28-jul-2013 (modo de lectura sin formato).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: el sitio oficial devuelve una página de verificación (HTTP 403 a clientes automáticos); la copia archivada en Wayback (captura 20240710) se descargó con HTTP 200, 259.242 bytes, y se leyó con pdftotext; un segundo sondeo posterior recibió 429 (límite de peticiones de Wayback) | verif-F19 (5-dic-2026): PDF de Wayback (259.242 bytes, 8 páginas) leído en modo de texto sin formato, que alinea fechas y filas: las 10 consultas de 2013-2018 con potencial, umbral, votación, abstención, sí, no, nulos y no marcados; en todas las filas la suma sí+no+nulos+no marcados es igual a la votación. El sitio oficial responde 403 a curl y la versión 2025 (20250728_historico-consultas.pdf) tampoco se pudo bajar",
+      "fecha": "2026-12"
+    },
+    "cita": "Registraduría Nacional del Estado Civil. Histórico de consultas populares (versión del 15-ago-2023). https://www.registraduria.gov.co/IMG/pdf/20230815_historico-consultas.pdf"
+  },
+  {
+    "id": "datos-gov-co-senado-2018-mesas",
+    "nombre": "Resultados electorales 2018, Senado de la República (por mesa)",
+    "tipo": "panel",
+    "productor": "Registraduría Nacional del Estado Civil, publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/75f2-fe2s",
+    "url_datos": "https://www.datos.gov.co/resource/75f2-fe2s.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json (API Socrata), csv",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2018,
+      "huecos": "Solo el Senado de 2018; las filas sin partido (votos en blanco 1.172.398, nulos 1.128.082 y no marcados 850.151) suman 3.150.631."
+    },
+    "unidad": "mesa (departamento, municipio, zona, puesto, mesa)",
+    "variables": [
+      "circunscripción",
+      "departamento",
+      "municipio",
+      "zona",
+      "puesto",
+      "mesa",
+      "partido",
+      "candidato",
+      "votos"
+    ],
+    "modulos": [
+      "politica",
+      "religion",
+      "opinion",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "votos al Senado 2018 por partido (suma del archivo)",
+        "valor": "Centro Democrático 2.471.204; Cambio Radical 2.048.317; Conservador 1.895.670; Liberal 1.867.066; La U 1.747.390; Alianza Verde 1.299.579; Polo 708.318; Lista de la Decencia (ASI, UP, MAIS) 512.572; MIRA 491.499; Colombia Justa Libres 452.149; Opción Ciudadana 340.214; FARC 54.700",
+        "unidad": "votos",
+        "contexto": "partidos nuevos y de identidad (verde, izquierda, evangélicos, FARC); el total del archivo es 17,4 millones",
+        "donde": "agregación por partido calculada por el autor con $group en la API"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "5.191.659 filas. Las sumas del archivo no coinciden exactamente con el escrutinio oficial (por ejemplo el Centro Democrático aparece con 2,47 millones; no se contrastó con la Registraduría). Dos circunscripciones: NACIONAL (5.035.938 filas) e INDIGENAS (155.721). Sirve para votos municipales de partidos nuevos en 2018; para otros años hay que ir a la base de resultados históricos de la Registraduría o a la del CEDE.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl a la API Socrata: conteo de filas y agregación por partido ejecutados | sondeo final con curl: url -> 200 text/html; charset=utf-8; url_datos -> 200 application/json;charset=utf-8 | verif-F19 (5-dic-2026): API Socrata: 5.191.659 filas; campos ncircunscripcion, ndepto, nmpio, zz, pp, npuesto, mesa, partido, candidato, votos; suma total 17.403.218; los 12 totales por partido del parámetro coinciden al voto; metadatos: CC BY-SA 4.0, creado el 26-oct-2020, actualizado el 15-mar-2021",
+      "fecha": "2026-12"
+    },
+    "cita": "Registraduría Nacional del Estado Civil (2018). Resultados electorales 2018 Senado de la República. datos.gov.co, id 75f2-fe2s."
+  },
+  {
+    "id": "datos-gov-co-camara-2018-mesas",
+    "nombre": "Resultados electorales 2018, Cámara de Representantes (por mesa)",
+    "tipo": "panel",
+    "productor": "Registraduría Nacional del Estado Civil, publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/vkjr-c6fe",
+    "url_datos": "https://www.datos.gov.co/resource/vkjr-c6fe.json",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "json (API Socrata), csv",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2018,
+      "huecos": "Solo 2018."
+    },
+    "unidad": "mesa",
+    "variables": [
+      "circunscripción",
+      "departamento",
+      "municipio",
+      "zona",
+      "puesto",
+      "mesa",
+      "partido",
+      "candidato",
+      "votos"
+    ],
+    "modulos": [
+      "politica",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "4.135.369 filas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl a la API Socrata: conteo de filas y dos filas de muestra | sondeo final con curl: url -> 200 text/html; charset=utf-8; url_datos -> 200 application/json;charset=utf-8 | verif-F19 (5-dic-2026): conteo de filas re-verificado: 4.135.369; la API responde JSON",
+      "fecha": "2026-12"
+    },
+    "cita": "Registraduría Nacional del Estado Civil (2018). Resultados electorales 2018 Cámara de Representantes. datos.gov.co, id vkjr-c6fe."
+  },
+  {
+    "id": "hdx-plebiscito-2016-municipal",
+    "nombre": "Resultados del plebiscito por la paz del 2 de octubre de 2016, por municipio",
+    "tipo": "serie",
+    "productor": "Registraduría Nacional del Estado Civil, vía OCHA/HDX",
+    "url": "https://data.humdata.org/dataset/resultados-plebiscito-por-la-paz-en-colombia",
+    "url_datos": "https://data.humdata.org/dataset/a4bddf8b-6c45-4592-97d4-a2af975bf88f/resource/6337548b-87b3-4e93-b1f5-81483aeb3a9b/download/resultados_plebiscito.xls",
+    "acceso": "abierto",
+    "licencia": "CC BY-IGO",
+    "formato": "xls",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2016,
+      "huecos": "Solo porcentajes por municipio (no hay votos Sí/No ni potencial electoral); sin votos del exterior; Belén de Bajirá (Chocó) viene sin datos."
+    },
+    "unidad": "municipio (1.123 filas)",
+    "variables": [
+      "Departamento",
+      "Nombre_Municipio",
+      "Codigo_Municipio",
+      "Porcentaje Si",
+      "Porcentaje No",
+      "Votación (% de participación)",
+      "Abstención (%)"
+    ],
+    "modulos": [
+      "politica",
+      "religion",
+      "opinion",
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Archivo xls de 175.104 bytes, hoja «Andrea» (creado el 4-oct-2016 por «crisis group», guardado por OCHA el 6-oct-2016): 1.123 filas con 33 departamentos más Bogotá, 7 columnas, todos los valores en porcentaje. Con el XLS se puede cruzar el voto por el No con el conflicto, la afiliación religiosa y el huracán Matthew. Ejemplo: Cajamarca, 30,86 % Sí, 69,13 % No, participación de 37,34 %; Bucaramanga 44,88 % Sí.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl a la API de HDX y descarga del xls (175.104 bytes); encabezados Departamento, Municipio, Codigo y nombres de municipios leídos | sondeo final con curl: url -> 202 text/html; charset=UTF-8; url_datos -> 200 application/vnd.ms-excel | verif-F19 (5-dic-2026): xls leído con un lector BIFF propio (scripts-verif-F19/xls_min.py): las variables son porcentajes, no votos como decía la nota original; licencia CC BY-IGO y fuente Registraduría confirmadas en la API de HDX (un solo recurso, 175.104 bytes)",
+      "fecha": "2026-12"
+    },
+    "cita": "Registraduría Nacional del Estado Civil / OCHA (2016). Resultados Plebiscito por la Paz en Colombia. Humanitarian Data Exchange."
+  },
+  {
+    "id": "cede-resultados-electorales-colombia-1958-2023",
+    "nombre": "Resultados electorales de Colombia, 1958-2023 (128 bases: alcaldes, concejos, asambleas, gobernadores, Cámara, Senado y presidente)",
+    "tipo": "replicacion",
+    "productor": "Torres, Barinas-Forero, Forero-Mesa, Sánchez y Tibavisco, CEDE (Universidad de los Andes)",
+    "url": "https://ideas.repec.org/p/col/000089/022385.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "documento de trabajo (pdf); datos: sin enlace hallado",
+    "cobertura": {
+      "desde": 1958,
+      "hasta": 2023,
+      "huecos": "No se encontró descarga abierta. El portal datoscede.uniandes.edu.co (responde 200) lista 47 bases (27 públicas, 20 restringidas) y NO incluye el repositorio «Resultados electorales de Colombia»; lo más cercano es «Partidos Políticos en Colombia» (1958-2022, nacional), público en la lista, pero los externos deben pedirlo por correo. Hay que pedir los resultados electorales al CEDE (https://datoscede.uniandes.edu.co)."
+    },
+    "unidad": "municipio (según la descripción del repositorio; no verificado)",
+    "variables": [
+      "votos por candidato, partido o movimiento",
+      "una base nueva de partidos, movimientos, coaliciones y grupos significativos de ciudadanos"
+    ],
+    "modulos": [
+      "politica",
+      "religion",
+      "alianzas",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es la fuente más completa para votos de partidos nuevos (Verde, Polo, MIRA, Colombia Humana, Pacto Histórico...) por municipio desde 1958, incluida la década de 1970. Documentos CEDE 2026-16, versión 1.1.1 del 18-feb-2026. Antecedente: Pachón y Sánchez (CEDE, 1958-2011).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "curl: la ficha de IDEAS/RePEc responde 200 y describe el repositorio; datos no localizados | sondeo final con curl: url -> 200 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): ficha de IDEAS re-leída: 128 bases de datos con elecciones de alcaldes, concejales, diputados, gobernadores, representantes, senadores y presidentes de 1958 a 2023, versión 1.1.1 del 18-feb-2026, autores Torres (MIT), Barinas-Forero (UCSD), Forero-Mesa, Sánchez y Tibavisco (Andes); el catálogo del CEDE no lista ese repositorio",
+      "fecha": "2026-12"
+    },
+    "cita": "Torres, S., Barinas-Forero, A., Forero-Mesa, W., Sánchez, J. E. y Tibavisco, M. (2026). Resultados electorales de Colombia. Documentos CEDE 2026-16. Universidad de los Andes."
+  },
+  {
+    "id": "pdba-georgetown-colombia-1970-1990",
+    "nombre": "Political Database of the Americas: elecciones colombianas por corporaciones públicas 1970-1990 y legislativas 1970-1998",
+    "tipo": "serie",
+    "productor": "Georgetown University, Political Database of the Americas",
+    "url": "https://pdba.georgetown.edu/Elecdata/Col/muni70_90.html",
+    "url_datos": "https://pdba.georgetown.edu/Elecdata/Col/legis70_98.html",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html (tablas)",
+    "cobertura": {
+      "desde": 1970,
+      "hasta": 1998,
+      "huecos": "Tablas nacionales por partido (liberales, conservadores, izquierda, otros, coalición); no hay detalle municipal."
+    },
+    "unidad": "nacional-bienal",
+    "variables": [
+      "votos y % por partido en corporaciones públicas",
+      "curules en el Congreso 1970-1998"
+    ],
+    "modulos": [
+      "politica",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "votos liberales y conservadores en 1970 (corporaciones públicas)",
+        "valor": "liberales 2.034.542 (51,2 %); conservadores 1.932.162 (48,6 %)",
+        "unidad": "votos",
+        "contexto": "bipartidismo del Frente Nacional al comienzo de la serie",
+        "donde": "primera fila de la tabla"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Sirve para la columna de 1970-1990, la más débil: mide el peso de la «izquierda» y de «otros» como indicador de nuevos movimientos políticos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: tabla de 1970 leída en la página | sondeo final con curl: url -> 200 text/html; url_datos -> 200 text/html | verif-F19 (5-dic-2026): tabla de la página leída: 1970 liberales 2.034.542 (51,2 %) y conservadores 1.932.162 (48,6 %); 1972 izquierda 43.083 (1,4 %); 1974 izquierda 155.855 (3,0 %); la página legis70_98 también responde 200",
+      "fecha": "2026-12"
+    },
+    "cita": "Political Database of the Americas. Colombia: Elecciones Nacionales por las Corporaciones Públicas 1970-1990. Georgetown University."
+  },
+  {
+    "id": "lijphart-camara-colombia-1974-1990",
+    "nombre": "Lijphart Elections Archive: Cámara de Representantes de Colombia, 1974-1990 (por distrito)",
+    "tipo": "serie",
+    "productor": "Arend Lijphart y Gary Cox; Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/CPV705",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/664170",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (Harvard Dataverse)",
+    "formato": "csv",
+    "cobertura": {
+      "desde": 1974,
+      "hasta": 1990,
+      "huecos": "Distrito (departamento), no municipio; los códigos de lista están en el libro de códigos del mismo registro."
+    },
+    "unidad": "departamento-cuatrienal",
+    "variables": [
+      "BVOTES",
+      "LIST",
+      "DIST",
+      "MDIST",
+      "NULL",
+      "LSEATS",
+      "LPARTY",
+      "TVOTE",
+      "LVOTE",
+      "YEAR"
+    ],
+    "modulos": [
+      "politica",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "1.584 filas de datos (1.585 líneas con el encabezado), 26 distritos. Cubre las elecciones de 1974, 1978, 1982, 1986 y 1990 a la Cámara por listas y partidos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl a la API de Harvard Dataverse: metadatos y descarga del CSV de 60 KB | sondeo final con curl: sonda https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/CPV705 -> 200 application/json;charset=UTF-8; url_datos -> 200 text/plain; charset=US-ASCII; url -> 202 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): CSV re-descargado por la API (60.798 bytes): cinco elecciones, filas por año 1974: 253; 1978: 308; 1982: 338; 1986: 334; 1990: 351; TVOTE sumado por distrito 5,10 M (1974), 4,18 M (1978), 5,58 M (1982), 6,91 M (1986), 7,63 M (1990); el registro de Dataverse se titula «Lijphart Country Catalog: Columbia» y trae libro de códigos y matriz en HTML",
+      "fecha": "2026-12"
+    },
+    "cita": "Lijphart, A. y Cox, G. Lijphart Elections Archive: Colombia. Harvard Dataverse. doi:10.7910/DVN/CPV705"
+  },
+  {
+    "id": "consulta-anticorrupcion-2018-resultados",
+    "nombre": "Consulta popular anticorrupción del 26 de agosto de 2018: resultados nacionales (fuente secundaria)",
+    "tipo": "documento",
+    "productor": "Wikipedia (resume el escrutinio del Consejo Nacional Electoral y la Registraduría)",
+    "url": "https://en.wikipedia.org/wiki/2018_Colombian_anti-corruption_referendum",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "CC BY-SA",
+    "formato": "html",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2018,
+      "huecos": "Resultados por municipio: no se encontró conjunto de datos abierto; la Registraduría y el CNE los publican en sus sitios, que bloquean a clientes automáticos."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "votos por pregunta",
+      "participación",
+      "umbral"
+    ],
+    "modulos": [
+      "politica",
+      "opinion",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "votos emitidos en la consulta anticorrupción",
+        "valor": 11674951,
+        "unidad": "votos",
+        "contexto": "32,06 % de 36.421.026 electores; el umbral era un tercio (unos 12,1 millones), faltaron unos 470.000",
+        "donde": "tabla de resultados"
+      },
+      {
+        "nombre": "apoyo por pregunta (7 preguntas)",
+        "valor": "99,03 % a 99,61 %",
+        "unidad": "% de los votos válidos por el Sí",
+        "contexto": "consenso casi unánime entre quienes votaron, con participación bajo el umbral",
+        "donde": "tabla de resultados"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Cifras de una fuente secundaria; verificar con el escrutinio oficial.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "WebFetch de la página y lectura de la tabla de resultados | sondeo final con curl: url -> 200 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): tabla re-leída en Wikipedia: 11.674.951 votos, 32,06 %, 36.421.026 electores, apoyo de 99,03 % a 99,61 %; un tercio de los electores son 12.140.342 votos, así que faltaron 465.391 (cálculo del verificador; la página dice «470.000»)",
+      "fecha": "2026-12"
+    },
+    "cita": "Wikipedia (2026). 2018 Colombian anti-corruption referendum. https://en.wikipedia.org/wiki/2018_Colombian_anti-corruption_referendum"
+  },
+  {
+    "id": "plebiscito-2016-resultados-nacionales",
+    "nombre": "Plebiscito por la paz del 2 de octubre de 2016: resultados nacionales y encuestas previas (fuente secundaria)",
+    "tipo": "documento",
+    "productor": "Wikipedia (resume el escrutinio de la Registraduría)",
+    "url": "https://en.wikipedia.org/wiki/2016_Colombian_peace_agreement_referendum",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "CC BY-SA",
+    "formato": "html",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2016,
+      "huecos": "Cifras por departamento: solo mapa."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "votos Sí y No",
+      "participación",
+      "encuestas previas"
+    ],
+    "modulos": [
+      "politica",
+      "religion",
+      "opinion",
+      "medios"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "resultado del plebiscito",
+        "valor": "No 6.438.552 (50,22 %); Sí 6.382.901 (49,78 %)",
+        "unidad": "votos válidos",
+        "contexto": "escrutinio (CNE): diferencia de 55.651 votos; participación de 37,43 % de 34.899.945 electores; votos válidos 12.821.453 y total 13.062.917. El preconteo de la Registraduría dio No 6.431.376 (50,21 % de la votación válida) según CNN y Expansión",
+        "donde": "tabla de resultados"
+      },
+      {
+        "nombre": "error de las encuestas previas",
+        "valor": "8 encuestas con el Sí adelante entre 54 % y 72 %",
+        "unidad": "% Sí",
+        "contexto": "el resultado fue 49,78 % por el Sí: las ocho encuestas quedaron entre 4 y 22 puntos por encima (algunas incluyen indecisos); es el choque de ideas que las encuestas no vieron",
+        "donde": "tabla de encuestas"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Verificar con la Registraduría. La página menciona un estudio de 2026 que estima que el huracán Matthew redujo la participación en la costa norte entre 11 % y 13 %.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "WebFetch de la página y lectura de la tabla de resultados | sondeo final con curl: url -> 200 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): tabla re-leída: escrutinio Sí 6.382.901 (49,78 %), No 6.438.552 (50,22 %); 8 encuestas del 31-ago al 26-sep-2016 con el Sí entre 54 % (Cifras y Conceptos, 15-20 sep) y 72 % (Ipsos Napoleón Franco, 1-5 sep); un estudio de 2026 en el Journal of Peace Research halló que Matthew redujo la participación 11-13 % sin cambiar el resultado. Segunda fuente de la participación: CNN en Español, 37,43 %",
+      "fecha": "2026-12"
+    },
+    "cita": "Wikipedia (2026). 2016 Colombian peace agreement referendum. https://en.wikipedia.org/wiki/2016_Colombian_peace_agreement_referendum"
+  },
+  {
+    "id": "f19-mass-mobilization-clark-regan",
+    "nombre": "Mass Mobilization Protest Data (Clark y Regan), 1990-2020",
+    "tipo": "eventos",
+    "productor": "David Clark (Binghamton) y Patrick Regan (Notre Dame)",
+    "url": "https://massmobilization.github.io/",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/4291456",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (Harvard Dataverse)",
+    "formato": "tab (csv)",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2020,
+      "huecos": "Cobertura de Colombia muy pobre: solo 141 eventos en 31 años."
+    },
+    "unidad": "evento",
+    "variables": [
+      "país",
+      "fecha",
+      "violencia del manifestante",
+      "participantes",
+      "identidad",
+      "demandas (hasta 4)",
+      "respuesta del Estado (hasta 7)"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "estado"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "eventos de Colombia en la base",
+        "valor": 141,
+        "unidad": "eventos 1990-2020",
+        "contexto": "frente a unas 18.800 luchas del CINEP en el mismo periodo (1991-2019 suman 18.285 más unas 480 de 1990): la base basada en prensa internacional ve menos del 1 %",
+        "donde": "mmALL_073120_csv.tab, país == Colombia; conteo del autor"
+      },
+      {
+        "nombre": "demandas de los eventos de Colombia",
+        "valor": "«comportamiento político, proceso» 122 de 141; salarios 21; precios e impuestos 4; brutalidad policial 3; tierra 3",
+        "unidad": "menciones",
+        "contexto": "muestra sesgada hacia protestas políticas grandes",
+        "donde": "conteo del autor"
+      }
+    ],
+    "calidad": "baja",
+    "notas": "Versión 5 de Dataverse (10-oct-2022), archivo del 31-jul-2020. Útil como control de la comparación internacional; para Colombia usar el CINEP. Un evento exige 50 o más personas y una demanda al gobierno.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: archivo tab de 15,6 MB descargado y filtrado por Colombia (script mm_colombia.py) | sondeo final con curl: sonda https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/HTTWYL -> 200 application/json;charset=UTF-8; url_datos -> 200 text/tab-separated-values; url -> 404 text/html; charset=iso-8859-1 (algún enlace no respondió 200: revisar) | verif-F19 (5-dic-2026): la URL anterior (binghamton.edu/massmobilization) daba 404; el sitio vigente es massmobilization.github.io (200). Archivo tab de 15.625.472 bytes bajado por la API: 17.145 eventos de 166 países, 1990-2020; 141 de Colombia (1990-2020; 12 en 1997, 11 en 2007, 8 en 2008); demandas 122/21/4/3/3 confirmadas. Las URL de S3 de Dataverse responden 403 a HEAD (enlace firmado) pero la descarga por /api/access/datafile/ funciona",
+      "fecha": "2026-12"
+    },
+    "cita": "Clark, D. y Regan, P. (2016). Mass Mobilization Protest Data. Harvard Dataverse, V5. doi:10.7910/DVN/HTTWYL"
+  },
+  {
+    "id": "navco-campanas-chenoweth",
+    "nombre": "NAVCO (Nonviolent and Violent Campaigns and Outcomes): lista de campañas de la versión 1.3 (622 campañas, 1900-2019)",
+    "tipo": "eventos",
+    "productor": "Erica Chenoweth et al., Harvard Kennedy School",
+    "url": "https://dataverse.harvard.edu/dataverse/navco",
+    "url_datos": "https://dataverse.harvard.edu/api/access/datafile/3769104",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (Harvard Dataverse)",
+    "formato": "tab",
+    "cobertura": {
+      "desde": 1899,
+      "hasta": 2019,
+      "huecos": "La lista de la versión 1.3 (622 campañas) no trae tamaño de participación pico; solo 3 campañas de Colombia, ninguna no violenta posterior a 1958. Las versiones 2.0 y 3.0 no se descargaron."
+    },
+    "unidad": "campaña",
+    "variables": [
+      "campaña",
+      "país",
+      "año de inicio y fin",
+      "blanco",
+      "éxito, éxito limitado, fracaso",
+      "violenta o no violenta",
+      "cambio de régimen"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "regla del 3,5 % de participación activa",
+        "valor": 3.5,
+        "unidad": "% de la población",
+        "contexto": "según Chenoweth, casi ninguna campaña con ese nivel de participación activa en un evento pico fracasó entre 1900 y 2006; ella misma dice que es una tendencia, no una ley. Contraejemplos: Bahréin 2011-2014 (más de 6 % en el pico, reconocido por Chenoweth en 2024) y Brunéi (citado por Seifman; Chenoweth responde que eran pequeñas monarquías con aliados externos)",
+        "donde": "Chenoweth y Stephan (2011) y los textos de la autora"
+      },
+      {
+        "nombre": "tasa de éxito de campañas no violentas frente a violentas",
+        "valor": "53 % frente a 26 %",
+        "unidad": "% de campañas",
+        "contexto": "resultado comparativo sobre 323 campañas violentas y no violentas; «éxito» = lograr los objetivos en el año posterior al pico de participación; mejor sostenido que el umbral",
+        "donde": "Chenoweth y Stephan (2011), citado en la divulgación de la autora"
+      }
+    ],
+    "calidad": "media",
+    "notas": "La lista de campañas NAVCO 1.3 trae para Colombia: La Violencia 1948-1958 (fracaso, violenta), anti-Rojas 1957 (éxito, no violenta) y FARC, ELN y M-19 1964-2016 (fracaso, violenta). El umbral de 3,5 % es de calibración internacional, no colombiana. Colombia tampoco tuvo un ciclo no violento de ese tamaño: el 21 de noviembre de 2019 las autoridades contaron unas 207.000 personas, 0,4 % de la población.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "API de Harvard Dataverse: lista de campañas NAVCO 1.3 descargada (73 KB) y filtrada por Colombia | sondeo final con curl: sonda https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/ON9XND -> 200 application/json;charset=UTF-8; url_datos -> 200 text/tab-separated-values; url -> 202 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): lista descargada por la API (73.204 bytes, 622 filas, campañas 1899-2019): Colombia tiene 3 (La Violencia 1948-1958 fracaso violenta; anti-Rojas 1957 éxito no violenta; FARC, ELN y M-19 1964-2016 fracaso violenta). El archivo no trae la participación pico: el 3,5 % y el 53 % frente a 26 % salen de Chenoweth y Stephan y de la página de Wikipedia «3.5% rule» (53 % y 26 % confirmados ahí; 3,5 %, Bahréin y Brunéi también)",
+      "fecha": "2026-12"
+    },
+    "cita": "Chenoweth, E. y Stephan, M. (2011). Why Civil Resistance Works. Columbia University Press. Datos: NAVCO 1.3, Harvard Dataverse, doi:10.7910/DVN/ON9XND"
+  },
+  {
+    "id": "acled-colombia-2018",
+    "nombre": "ACLED: protestas, disturbios y violencia política, Colombia desde enero de 2018",
+    "tipo": "eventos",
+    "productor": "Armed Conflict Location & Event Data Project",
+    "url": "https://acleddata.com/",
+    "url_datos": "https://acleddata.com/data-export-tool/",
+    "acceso": "registro_gratuito",
+    "licencia": "Términos de uso de ACLED (revisar para uso comercial)",
+    "formato": "csv, api",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2026,
+      "huecos": "Colombia entra en enero de 2018; no hay 1970-2017. La API exige cuenta gratuita."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "fecha",
+      "tipo de evento (protestas, disturbios, batallas, violencia contra civiles)",
+      "actores",
+      "ubicación",
+      "muertes"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio",
+      "ilegal",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es la única base abierta evento a evento que cubre 2019 y 2021 con ubicación; el CINEP termina en 2019 en la web. No se descargó muestra.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "WebFetch de la página de cobertura: «Colombia | South America | 1/2018-Present»; la API pide cuenta gratuita | sondeo final con curl: sonda https://acleddata.com/knowledge-base/country-time-period-coverage/ -> 200 text/html; charset=utf-8; url_datos -> 200 text/html; charset=utf-8; url -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): la página de cobertura dice «Colombia | South America | 1/2018-Present»; el acceso a datos pide cuenta (enlace «Log in»); sin muestra descargada",
+      "fecha": "2026-12"
+    },
+    "cita": "Raleigh, C., Linke, A., Hegre, H. y Karlsen, J. (2010). Introducing ACLED. Journal of Peace Research 47(5). Datos: https://acleddata.com/"
+  },
+  {
+    "id": "gdelt-eventos-1979",
+    "nombre": "GDELT: base global de eventos políticos (códigos CAMEO de protesta) desde 1979",
+    "tipo": "api",
+    "productor": "The GDELT Project",
+    "url": "https://www.gdeltproject.org/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Uso libre con cita",
+    "formato": "csv, BigQuery, api",
+    "cobertura": {
+      "desde": 1979,
+      "hasta": 2026,
+      "huecos": "Codificación automática de prensa en inglés; mucho ruido y duplicados; no se descargó muestra."
+    },
+    "unidad": "evento",
+    "variables": [
+      "fecha",
+      "actores",
+      "código CAMEO (14x protesta)",
+      "tono",
+      "ubicación"
+    ],
+    "modulos": [
+      "medios",
+      "sociedad",
+      "politica",
+      "externo"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "baja",
+    "notas": "Sirve como proxy de atención mediática a protestas, no como conteo de protestas.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "curl: página principal responde 200; no se probó descarga | sondeo final con curl: url -> 200 text/html | verif-F19 (5-dic-2026): la página dice «historical archives stretch back to January 1, 1979», actualización cada 15 minutos, descarga libre y BigQuery; sin muestra descargada",
+      "fecha": "2026-12"
+    },
+    "cita": "Leetaru, K. y Schrodt, P. (2013). GDELT: Global Data on Events, Location and Tone, 1979-2012. ISA Annual Convention."
+  },
+  {
+    "id": "vdem-sociedad-civil-v15",
+    "nombre": "V-Dem v15: indicadores de sociedad civil (entrada y salida de OSC, represión, consulta, participación, movimientos antisistema, organizaciones religiosas)",
+    "tipo": "indice",
+    "productor": "V-Dem Institute, Universidad de Gotemburgo",
+    "url": "https://www.v-dem.net/data/the-v-dem-dataset/",
+    "url_datos": "https://www.v-dem.net/documents/55/codebook.pdf",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0",
+    "formato": "csv, rds, dta",
+    "cobertura": {
+      "desde": 1900,
+      "hasta": 2024,
+      "huecos": "Juicio de expertos en escala ordinal, no conteos; no se descargó el conjunto de datos."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "v2cseeorgs",
+      "v2csreprss",
+      "v2cscnsult",
+      "v2csstruc",
+      "v2csprtcpt",
+      "v2csgender",
+      "v2csantimv",
+      "v2csrlgrep",
+      "v2xcs_ccsi (índice central de sociedad civil)"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "religion",
+      "estado"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Única serie anual 1970-2024 comparable de qué tan libre y consultada es la sociedad civil; sirve para el parámetro de oportunidad política del ciclo de protesta.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: libro de códigos v15 (marzo de 2025) descargado (3,5 MB) y las variables de sociedad civil localizadas en el índice (sección 3.11) | sondeo final con curl: url -> 200 text/html; charset=utf-8; url_datos -> 200 application/pdf | verif-F19 (5-dic-2026): libro de códigos v15 (marzo de 2025) re-descargado (3,5 MB): las 9 variables existen (3.11.1.1 v2cseeorgs CSO entry and exit; v2csreprss; v2cscnsult; v2csstruc; v2csprtcpt; v2csgender; 3.11.1.7 v2csantimv CSO anti-system movements; 3.11.1.9 v2csrlgrep Religious organization repression; 5.11.1 v2xcs_ccsi Core civil society index); codificación contemporánea 1900-2024 e histórica 1789-1920",
+      "fecha": "2026-12"
+    },
+    "cita": "Coppedge, M. et al. (2025). V-Dem Codebook v15. Varieties of Democracy Project."
+  },
+  {
+    "id": "diaz-pabon-protesta-conflicto-replicacion",
+    "nombre": "Datos de replicación: protesta, campañas de protesta y conflicto armado en Colombia y Sudáfrica (incluye la serie anual de protestas del CINEP, Colombia 1948-2016)",
+    "tipo": "replicacion",
+    "productor": "Fabio Díaz Pabón, Harvard Dataverse",
+    "url": "https://doi.org/10.7910/DVN/ZCSH4I",
+    "url_datos": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/ZCSH4I",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (Harvard Dataverse)",
+    "formato": "tab, xlsx",
+    "cobertura": {
+      "desde": 1948,
+      "hasta": 2016,
+      "huecos": "No trae datos municipales: DATACOL es una serie nacional-anual de 69 años y 49 columnas; APPENDEDDATA une Colombia y Sudáfrica (130 filas, 64 columnas). La serie de protestas es del CINEP pero no coincide exactamente con los tableros (1991-95: 1.813 frente a 1.808; 2011-15: 4.580 frente a 4.687; 1975-80: 2.979 frente a 3.015)."
+    },
+    "unidad": "nacional-anual (Colombia 1948-2016)",
+    "variables": [
+      "socialprotests (protestas de más de 10 personas, Base de Luchas Sociales del CINEP, 1948-2016)",
+      "protestsforpeace (acciones colectivas por la paz del CINEP, 1979-2016)",
+      "tradeunionleadersassasinated (1984-2016)",
+      "deadcombatants (CINEP); battledeaths y deathstotalprio (UCDP/PRIO)",
+      "protestcampaigns (NAVCO); antisystemmovt (V-Dem)",
+      "homicides, gini, palma, theil, humandevelopmentindex, gdpgrowth, inflation, polity, statefragility, fiscalcapacity, controloverterritory, voterturnout y otras (World Bank, V-Dem, UNDP)"
+    ],
+    "modulos": [
+      "sociedad",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "serie anual de luchas sociales de Colombia (CINEP)",
+        "valor": "1970: 177; 1971: 539; 1975: 800; 1980: 364; 1991: 432; 1995: 304; 1999: 675; 2007: 1.016; 2013: 1.032; 2016: 1.019",
+        "unidad": "protestas por año",
+        "contexto": "es la serie anual que faltaba para estimar persistencia: la suma por quinquenio reproduce los tableros del CINEP con diferencias de 0 a 6 % (1991-95: 1.813 frente a 1.808)",
+        "donde": "DATACOL.tab, columna socialprotests (69 filas)"
+      },
+      {
+        "nombre": "persistencia anual de la protesta, AR(1) sobre log de luchas, 1976-2016 (cálculo del verificador)",
+        "valor": "ρ ≈ 0,86 (error estándar 0,09); 0,88 para 1991-2016; 0,37 para 1976-1990",
+        "unidad": "coeficiente adimensional",
+        "contexto": "indicativo: mezcla persistencia con tendencia (la serie crece), por lo que sobrestima ρ; sin tendencia ni controles",
+        "donde": "verif-F19, DATACOL.tab; script en scratchpad"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Paquete publicado el 2-abr-2022 con 8 archivos (APPENDEDDATA.tab, DATA AND VARIABLES.xlsx, DATACOL.tab, DATAH1 a DATAH4.tab, DATARSA.tab); la descripción habla de un do-file que no está en la lista. DATA AND VARIABLES.xlsx documenta la fuente de cada variable (hoja VARIABLES COLOMBIA). Sin documento metodológico propio: la serie de protestas se debe contrastar con los tableros del CINEP antes de usarla como verdad.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "API de Harvard Dataverse: metadatos y lista de archivos leídos | sondeo final con curl: sonda https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/ZCSH4I -> 200 application/json;charset=UTF-8; url -> 202 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): DATACOL.tab (17.894 bytes) y APPENDEDDATA.tab (36.486 bytes) descargados por la API y DATA AND VARIABLES.xlsx (625 KB) leído: Colombia 1948-2016, 69 filas, columnas year, socialprotests, protestsforpeace, etc.; las fuentes de cada variable están en el xlsx. Registro CC0 1.0 y 8 archivos confirmados en la API",
+      "fecha": "2026-12"
+    },
+    "cita": "Díaz Pabón, F. Replication data, and data sources. Harvard Dataverse. doi:10.7910/DVN/ZCSH4I"
+  },
+  {
+    "id": "moreno-leon-2021-protesta-contra-armados",
+    "nombre": "Migrate, Cooperate, or Resist: The Civilians' Dilemma in the Colombian Civil War, 1988-2010",
+    "tipo": "estudio",
+    "productor": "Carlos Enrique Moreno León, Latin American Research Review 56(2)",
+    "url": "https://doi.org/10.25222/larr.640",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1988,
+      "hasta": 2010,
+      "huecos": "Paquete de replicación no hallado; el material suplementario trae las cifras."
+    },
+    "unidad": "municipio-año",
+    "variables": [
+      "protestas contra actores armados (CINEP)",
+      "migración",
+      "cooperación",
+      "ayuda extranjera canalizada por ONG"
+    ],
+    "modulos": [
+      "territorio",
+      "sociedad",
+      "ilegal"
+    ],
+    "usos": [
+      "parametro",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "protestas contra actores armados",
+        "valor": "4.106 protestas, en 714 de 1.120 municipios; 19,9 % de todas las manifestaciones de 1988-2010",
+        "unidad": "protestas",
+        "contexto": "los civiles protestan contra armados bajo tres condiciones, entre ellas la autonomía y la ayuda extranjera canalizada por ONG",
+        "donde": "material suplementario (S0023879100006774sup001)"
+      },
+      {
+        "nombre": "condiciones de la protesta civil contra armados",
+        "valor": "tres: comunidades autónomas (la migración les cuesta), ayuda extranjera canalizada por ONG, y violencia alta hasta cierto umbral",
+        "unidad": "condiciones",
+        "contexto": "resultado cualitativo-cuantitativo del artículo; los efectos estimados están en el texto completo (no leído)",
+        "donde": "resumen del artículo (Crossref)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Complementa Moreno León (2017, «Chronicle of a Survival Foretold», Latin American Politics and Society 59(4), 3-25, doi:10.1111/laps.12031): en 1988-2005 los combatientes reducen sus ataques contra la población que protesta contra el enemigo, porque la leen como señal costosa de lealtad.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Crossref confirma el artículo (10.25222/larr.640); cifras leídas en el resultado de búsqueda del material suplementario | sondeo final con curl: sonda https://api.crossref.org/works/10.25222/larr.640 -> 200 application/json; url -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): resumen de Crossref leído (tres condiciones); apéndice (static.cambridge.org, S0023879100006774sup001.pdf, 1,4 MB) descargado y leído: «19.9% of the total number of demonstrations» (CINEP), «4,106 protests against armed actors», «714 of Colombia`s 1,120 municipalities». LARR 56(2), 318-333, Crossref: 15-jun-2021; Moreno León (2017) es LAPS 59(4), no 59(1)",
+      "fecha": "2026-12"
+    },
+    "cita": "Moreno León, C. E. (2021). Migrate, Cooperate, or Resist: The Civilians' Dilemma in the Colombian Civil War, 1988-2010. Latin American Research Review 56(2), 318-333. doi:10.25222/larr.640"
+  },
+  {
+    "id": "dietz-2018-consultas-mineras",
+    "nombre": "Consultas populares mineras en Colombia: condiciones de su realización y significados políticos. El caso de La Colosa",
+    "tipo": "estudio",
+    "productor": "Kristina Dietz, Colombia Internacional 93",
+    "url": "https://doi.org/10.7440/colombiaint93.2018.04",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2013,
+      "hasta": 2018,
+      "huecos": "Texto completo no leído; solo el resumen y las cifras de la nota de prensa."
+    },
+    "unidad": "municipio-evento",
+    "variables": [
+      "consultas populares mineras",
+      "condiciones de realización",
+      "efectos políticos"
+    ],
+    "modulos": [
+      "politica",
+      "estado",
+      "sociedad",
+      "economia"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "El resumen (Crossref) confirma un estudio de caso de las consultas por La Colosa en Cajamarca (Tolima) desde la estructura de oportunidades políticas. La nota original decía «siete consultas mineras, cinco de ellas en 2017» (de prensa): coincide con un corte a mediados de 2017 de la tabla de la Registraduría (Piedras y Tauramena en 2013 más Cabrera, Cajamarca, Cumaral, Pijao y Arbeláez en 2017); hasta octubre de 2018 la Registraduría suma 10 (inferencia del verificador, el artículo no se leyó).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "doi.org responde 200; Crossref confirma autoría y revista | sondeo final con curl: url -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): resumen leído en Crossref: caso de La Colosa en Cajamarca; texto completo no leído",
+      "fecha": "2026-12"
+    },
+    "cita": "Dietz, K. (2018). Consultas populares mineras en Colombia: condiciones de su realización y significados políticos. El caso de La Colosa. Colombia Internacional 93, 93-117. doi:10.7440/colombiaint93.2018.04"
+  },
+  {
+    "id": "corte-su095-2018-consultas-subsuelo",
+    "nombre": "Sentencia SU-095 de 2018: las consultas populares no pueden prohibir minería e hidrocarburos",
+    "tipo": "documento",
+    "productor": "Corte Constitucional de Colombia",
+    "url": "https://www.corteconstitucional.gov.co/relatoria/2018/SU095-18.htm",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2018,
+      "huecos": null
+    },
+    "unidad": "evento",
+    "variables": [
+      "competencia nacional sobre el subsuelo",
+      "coordinación y concurrencia con las autoridades territoriales",
+      "exhortación al Congreso"
+    ],
+    "modulos": [
+      "estado",
+      "politica",
+      "sociedad",
+      "economia"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Cambio de precedente: cierra la vía de las consultas municipales como veto minero (reiterada en C-053 de 2019). La Corte exhorta al Congreso a definir uno o más mecanismos de participación. Es la respuesta institucional al ciclo de 2013-2017.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: página de la relatoría responde 200 (1,6 MB); resumen leído en la búsqueda | sondeo final con curl: url -> 200 text/html | verif-F19 (5-dic-2026): texto de la sentencia descargado (1,6 MB): «Bogotá, once (11) de octubre de dos mil dieciocho (2018)»; resuelve la tutela de la consulta de Cumaral; el ordinal cuarto exhorta al Congreso a definir «uno o varios mecanismos de participación ciudadana» y de coordinación Nación-territorio",
+      "fecha": "2026-12"
+    },
+    "cita": "Corte Constitucional de Colombia. Sentencia SU-095 de 2018. https://www.corteconstitucional.gov.co/relatoria/2018/SU095-18.htm"
+  },
+  {
+    "id": "corte-c055-2022-causa-justa",
+    "nombre": "Sentencia C-055 de 2022 (21-feb-2022): despenalización del aborto hasta la semana 24 (movimiento Causa Justa)",
+    "tipo": "documento",
+    "productor": "Corte Constitucional de Colombia",
+    "url": "https://www.corteconstitucional.gov.co/relatoria/2022/C-055-22.htm",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2022,
+      "hasta": 2022,
+      "huecos": "La votación de 5 a 4 se infiere del bloque de firmas de la sentencia (4 salvamentos de voto: Pardo, Ibáñez, Meneses y Ortiz, de 9 firmantes con un conjuez); la prensa la reporta igual. La contramovilización posterior (nulidad negada, C-097 de 2024) no se reverificó."
+    },
+    "unidad": "evento",
+    "variables": [
+      "aborto punible solo después de la semana 24",
+      "demanda de Causa Justa (más de 200 organizaciones)"
+    ],
+    "modulos": [
+      "politica",
+      "religion",
+      "opinion",
+      "sociedad",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Victoria de un movimiento feminista por la vía judicial. Contramovilización: el Gobierno pidió la nulidad (negada) y una nueva demanda fue decidida «estarse a lo resuelto» en C-055 (C-097 de 2024).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: página de la relatoría responde 200 (4,8 MB) | sondeo final con curl: url -> 200 text/html | verif-F19 (5-dic-2026): texto descargado (4,8 MB): fecha «veintiuno (21) de febrero de dos mil veintidós (2022)», exequibilidad condicionada de la conducta de abortar antes de la semana 24, exhorto al Gobierno y al Congreso; firmas con salvamento de voto de Pardo, Ibáñez, Meneses y Ortiz y aclaraciones de Fajardo, Ossa (conjuez), Reyes y Rojas",
+      "fecha": "2026-12"
+    },
+    "cita": "Corte Constitucional de Colombia. Sentencia C-055 de 2022. https://www.corteconstitucional.gov.co/relatoria/2022/C-055-22.htm"
+  },
+  {
+    "id": "corte-su214-2016-matrimonio-igualitario",
+    "nombre": "Sentencia SU-214 de 2016 (28-abr-2016): matrimonio entre personas del mismo sexo; antecedente C-577 de 2011",
+    "tipo": "documento",
+    "productor": "Corte Constitucional de Colombia",
+    "url": "https://www.corteconstitucional.gov.co/relatoria/2016/SU214-16.htm",
+    "url_datos": "https://www.corteconstitucional.gov.co/relatoria/2011/C-577-11.htm",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2016,
+      "huecos": "La fecha del 28 de abril se confirmó en el texto de la sentencia; no se leyó el fallo completo."
+    },
+    "unidad": "evento",
+    "variables": [
+      "unión y matrimonio entre personas del mismo sexo",
+      "exhortación al Congreso en C-577/2011"
+    ],
+    "modulos": [
+      "politica",
+      "religion",
+      "opinion",
+      "sociedad",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Cambio de la norma legal por la vía judicial, cuatro meses antes de la reacción contra las cartillas escolares (agosto de 2016) y cinco antes del plebiscito.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: las dos páginas de la relatoría responden 200 | sondeo final con curl: url -> 200 text/html; url_datos -> 200 text/html | verif-F19 (5-dic-2026): texto descargado (2,6 MB): «Bogotá D.C., veintiocho (28) de abril dos mil dieciséis (2016)»; reitera que el déficit de protección nace de la omisión legislativa tras la exhortación de la C-577 de 2011",
+      "fecha": "2026-12"
+    },
+    "cita": "Corte Constitucional de Colombia. Sentencias SU-214 de 2016 y C-577 de 2011."
+  },
+  {
+    "id": "corte-t361-2017-santurban",
+    "nombre": "Sentencia T-361 de 2017 (30-may-2017): páramo de Santurbán, participación y delimitación",
+    "tipo": "documento",
+    "productor": "Corte Constitucional de Colombia",
+    "url": "https://www.corteconstitucional.gov.co/relatoria/2017/t-361-17.htm",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2022,
+      "huecos": "Se buscó en el texto: no menciona la cifra de la marcha; el contexto de 2011 sale de otras fuentes. La fecha de la Resolución 1015 (31-may-2011) viene de una queja ante el CAO, no del texto leído."
+    },
+    "unidad": "evento",
+    "variables": [
+      "delimitación del páramo",
+      "participación ciudadana",
+      "Resolución 1195 de 2018 para cumplirla"
+    ],
+    "modulos": [
+      "estado",
+      "sociedad",
+      "economia",
+      "politica"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "marcha de Bucaramanga contra el proyecto Angostura (25-feb-2011)",
+        "valor": "más de 40.000 según Rebelión (15-mar-2012); la cifra «más de 30.000» de Semana no se halló",
+        "unidad": "personas",
+        "contexto": "la nota original ponía «marzo de 2011» y «más de 30.000»; Vanguardia habla solo de miles; no hay conteo independiente",
+        "donde": "rebelion.org, «Los Santanderes convocan movilización en defensa del agua» (15-mar-2012)"
+      },
+      {
+        "nombre": "respuesta administrativa al proyecto Angostura (Greystar)",
+        "valor": "Resolución 1015 de 2011 del Ministerio de Ambiente: no aceptó el desistimiento de Greystar y negó la licencia ambiental global",
+        "unidad": "acto administrativo",
+        "contexto": "fue unos 3 meses después de la marcha (31-may-2011 según la queja ante el CAO), no «días después»; la propia sentencia T-361 lista la resolución entre sus pruebas",
+        "donde": "texto de la T-361/2017 (pruebas allegadas)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Caso de movimiento ambiental urbano que frena un proyecto minero sin consulta popular formal. La T-361 de 2017 (30-may-2017) ordena garantizar participación en la delimitación del páramo de Santurbán.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: página de la relatoría responde 200 | sondeo final con curl: url -> 200 text/html | verif-F19 (5-dic-2026): texto descargado (1,8 MB): fecha 30-may-2017; cita la Resolución 1015 de 2011 (no aceptó el desistimiento de Greystar y negó la licencia); no trae la cifra de 30.000",
+      "fecha": "2026-12"
+    },
+    "cita": "Corte Constitucional de Colombia. Sentencia T-361 de 2017. https://www.corteconstitucional.gov.co/relatoria/2017/t-361-17.htm"
+  },
+  {
+    "id": "f19-lapop-americasbarometer",
+    "nombre": "Barómetro de las Américas (LAPOP), Colombia 2004-2023",
+    "tipo": "encuesta",
+    "productor": "LAPOP Lab, Universidad de Vanderbilt",
+    "url": "https://www.vanderbilt.edu/lapop/raw-data.php",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Datos públicos, gratuitos y sin restricciones, según la página",
+    "formato": "dta, sav, csv",
+    "cobertura": {
+      "desde": 2004,
+      "hasta": 2023,
+      "huecos": "Colombia no está en todas las rondas con las mismas preguntas; no se descargó la base."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "aprobación de la protesta y participación en protestas",
+      "ideología",
+      "confianza en instituciones y en la gente",
+      "aprobación de la homosexualidad, la eutanasia, el divorcio",
+      "religión"
+    ],
+    "modulos": [
+      "opinion",
+      "sociedad",
+      "religion",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Fuente principal para el cambio de valores 2004-2023 con submuestras por edad y región. En 2018 el informe colombiano construye un índice de progresismo (homosexualidad, eutanasia, divorcio, sexo antes del matrimonio) de 0 a 100.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: página de datos responde 200 y dice «free, unrestricted»; informes de Colombia 2018 y 2023 descargados y leídos | sondeo final con curl: url -> 200 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): el índice de progresismo de 2018 (homosexualidad, eutanasia, divorcio, sexo antes del matrimonio) no se reverificó; el informe 2023 sí",
+      "fecha": "2026-12"
+    },
+    "cita": "LAPOP Lab (2004-2023). AmericasBarometer, Colombia. Vanderbilt University. https://www.vanderbilt.edu/lapop/"
+  },
+  {
+    "id": "lapop-colombia-2023-pulso-democracia",
+    "nombre": "Pulso de la democracia: Barómetro de las Américas Colombia 2023 (capítulo sobre juventud y protesta)",
+    "tipo": "documento",
+    "productor": "LAPOP Lab, Universidad de Vanderbilt",
+    "url": "https://www.vanderbilt.edu/lapop/colombia/ABCOL2023-Pulso-de-la-democracia-final-20240403.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2023,
+      "hasta": 2023,
+      "huecos": "Solo el corte de 2023 en las páginas leídas."
+    },
+    "unidad": "nacional (submuestras por edad)",
+    "variables": [
+      "aprobación de participar en protestas",
+      "aprobación de protestas de grupos feministas y de derechos de las mujeres"
+    ],
+    "modulos": [
+      "opinion",
+      "sociedad",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "aprobación de participar en manifestaciones legales (pregunta sobre el derecho a participar en protestas)",
+        "valor": "jóvenes (hasta 29 años): 53 % aprueba y 18 % desaprueba; mayores de 29: 44 % aprueba y 33 % desaprueba",
+        "unidad": "% de la muestra",
+        "contexto": "brecha generacional en la tolerancia de la protesta",
+        "donde": "capítulo 1, gráfico 1.6"
+      },
+      {
+        "nombre": "aprobación de que grupos feministas participen en protestas",
+        "valor": "jóvenes: 55 %; mayores de 29: 42 %",
+        "unidad": "% de la muestra",
+        "contexto": "el apoyo depende de quién protesta",
+        "donde": "capítulo 1, gráfico 1.8"
+      },
+      {
+        "nombre": "aprobación de que grupos que defienden los derechos de las mujeres participen en protestas",
+        "valor": "jóvenes: 71 %; mayores de 29: 61 %",
+        "unidad": "% de la muestra",
+        "contexto": "apoyo mayor y generalizado, con brecha de 10 puntos",
+        "donde": "capítulo 1, gráfico 1.7"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Sirve de ancla del efecto de cohorte en la difusión de ideas: 13 puntos de diferencia entre jóvenes y mayores.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: PDF de 11 MB descargado y texto extraído con pdftotext | sondeo final con curl: url -> 200 application/pdf | verif-F19 (5-dic-2026): PDF re-descargado (11 MB): 53 % aprueba y 18 % desaprueba entre jóvenes, 44 % y 33 % entre mayores de 29 (gráfico 1.6, «participar en manifestaciones legales»); feministas 55 % frente a 42 % (gráfico 1.8); mujeres 71 % frente a 61 % (gráfico 1.7); jóvenes = 18-29 años",
+      "fecha": "2026-12"
+    },
+    "cita": "LAPOP Lab (2024). Pulso de la democracia, Barómetro de las Américas Colombia 2023. Vanderbilt University."
+  },
+  {
+    "id": "wvs-colombia-olas-1998-2012",
+    "nombre": "Encuesta Mundial de Valores (WVS), Colombia: olas 3 (1998), 5 (2005), 6 (2012) y 7 (2018)",
+    "tipo": "encuesta",
+    "productor": "World Values Survey Association; ficha en el catálogo IHSN",
+    "url": "https://www.worldvaluessurvey.org/wvs.jsp",
+    "url_datos": "https://catalog.ihsn.org/catalog/8965/variable/F2/V690?name=V202",
+    "acceso": "registro_gratuito",
+    "licencia": "Términos del WVS (cita obligatoria)",
+    "formato": "sav, dta, csv",
+    "cobertura": {
+      "desde": 1998,
+      "hasta": 2018,
+      "huecos": "No se bajó la ola 7 (2018, 1.520 casos); las frecuencias del IHSN son de la muestra sin ponderar."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "justificación de la homosexualidad (1 nunca - 10 siempre)",
+      "justificación del aborto",
+      "religiosidad",
+      "confianza",
+      "ideología"
+    ],
+    "modulos": [
+      "opinion",
+      "religion",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "«nunca se justifica» la homosexualidad",
+        "valor": "62,6 % (1998); 45,6 % (2005); 45,5 % (2012)",
+        "unidad": "% de la muestra sin ponderar",
+        "contexto": "caída de 17 puntos entre 1998 y 2005 y luego estancamiento hasta 2012: no es una curva suave de Bass",
+        "donde": "catálogo IHSN: ola 3 variable V197; ola 5 V202; ola 6 V203"
+      },
+      {
+        "nombre": "«nunca se justifica» el aborto",
+        "valor": "72,3 % (1998); 73,8 % (2012)",
+        "unidad": "% de la muestra sin ponderar",
+        "contexto": "sin cambio en 14 años, antes de la sentencia C-055 de 2022",
+        "donde": "catálogo IHSN: ola 3 variable V199; ola 6 V204"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Frecuencias leídas en el catálogo IHSN, que advierte que no son estadísticos poblacionales. El DNP publicó una lectura ponderada («Encuesta Mundial de Valores 1997-2012: una mirada evolutiva», no leída).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: cuatro fichas de variables del IHSN (olas 3, 5 y 6) leídas; la página del WVS responde 200 | sondeo final con curl: url -> 200 text/html;charset=utf-8; url_datos -> 200 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): ola 5 (2005) re-verificada en el IHSN: V202 «nunca justificable» 1.370 casos = 45,6 % de 3.002 válidos (23 «no sabe»), con la advertencia de que no son estadísticos poblacionales; las olas 3 (1998) y 6 (2012) no se reverificaron",
+      "fecha": "2026-12"
+    },
+    "cita": "Inglehart, R. et al. (eds.). World Values Survey, Colombia 1998, 2005, 2012, 2018. JD Systems Institute y WVSA. https://www.worldvaluessurvey.org/"
+  },
+  {
+    "id": "latinobarometro-colombia",
+    "nombre": "Latinobarómetro: serie 1995-2023 (confianza, democracia, valores); Colombia desde 1996",
+    "tipo": "encuesta",
+    "productor": "Corporación Latinobarómetro",
+    "url": "https://www.latinobarometro.org/lat.jsp",
+    "url_datos": null,
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "sav, dta; análisis en línea",
+    "cobertura": {
+      "desde": 1995,
+      "hasta": 2026,
+      "huecos": "No se verificó el requisito de registro ni las preguntas de cada ola; no se descargó nada. La página destaca el informe 2026 (2-oct-2026) y un informe sobre religión 2025/2026 (9-nov-2026: el catolicismo cae de 80 % a 55 % desde 1995 en la región, crecen las iglesias evangélicas y los sin religión)."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "confianza interpersonal e institucional",
+      "apoyo a la democracia",
+      "religión",
+      "valores"
+    ],
+    "modulos": [
+      "opinion",
+      "religion",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La página ofrece «Datos agregados por oleada», «Serie temporal» y «Plataforma de análisis online». Complementa a LAPOP con una serie más larga y regional.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "curl: la página principal responde 200 y lista los tres tipos de acceso | sondeo final con curl: url -> 200 text/html;charset=UTF-8 | verif-F19 (5-dic-2026): página re-leída: menú «Datos agregados por oleada», «Serie temporal», «Plataforma de análisis online»; noticias del informe 2026 («31 años de datos 1995-2026») y del informe de religión",
+      "fecha": "2026-12"
+    },
+    "cita": "Corporación Latinobarómetro. Latinobarómetro 1995-2023. https://www.latinobarometro.org/"
+  },
+  {
+    "id": "f19-dane-ecp-cultura-politica",
+    "nombre": "Encuesta de Cultura Política (ECP) del DANE, 2008-2023",
+    "tipo": "microdatos",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/gobierno/cultura-politica",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/822",
+    "acceso": "abierto",
+    "licencia": "Términos de datos abiertos del DANE",
+    "formato": "csv, dta, sav",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2023,
+      "huecos": "La ECP 2023 se aplicó de octubre a diciembre de 2023 (confirmado en el boletín) y no incluyó la muestra de los municipios PDET. El piloto de 2007 en 14 municipios no se pudo confirmar en el boletín. No se verificó el microdato de 2008 y 2019."
+    },
+    "unidad": "individuo (18 años y más)",
+    "variables": [
+      "participación en marchas, manifestaciones o protestas",
+      "confianza en instituciones",
+      "red de confianza y apoyo",
+      "percepción de la democracia"
+    ],
+    "modulos": [
+      "opinion",
+      "sociedad",
+      "politica",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "confianza «mucha» en las Fuerzas Militares",
+        "valor": "37,1 % (2019); 26,8 % (2021); 24,9 % (2023)",
+        "unidad": "% de personas de 18 años y más",
+        "contexto": "caída de 10 puntos en la institución más confiable tras el estallido; ninguna institución recuperó el nivel de 2019",
+        "donde": "boletín técnico ECP 2023, tabla 14"
+      },
+      {
+        "nombre": "personas con red cercana de confianza y apoyo",
+        "valor": "51,8 % (2021); 56,0 % (2023)",
+        "unidad": "%",
+        "contexto": "capital social",
+        "donde": "boletín técnico ECP 2023, tabla 1"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La tabla 14 del boletín 2023 mezcla filas en el texto extraído; solo se citan las Fuerzas Militares, que están alineadas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: boletín técnico 2023 descargado (460 KB) y leído; catálogos de microdatos 730 (2021) y 822 (2023) responden 200 | sondeo final con curl: url -> 200 text/html; charset=utf-8; url_datos -> 200 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): boletín re-descargado (460.120 bytes, dane.gov.co/files/operaciones/ECP/bol-ECP-2023.pdf): Fuerzas Militares 26,8 % (2021) y 24,9 % (2023), variación de -1,9 puntos; red cercana de confianza 51,8 % y 56,0 %; el 37,1 % de 2019 aparece en la cabecera mezclada de la tabla 14 junto al 26,8 % de 2021 y se asigna a las Fuerzas Militares por ser el valor más alto de la columna de 2019 (37,1; 30,7; 29,2; 27,9; 23,7); no se confirmó con la tabla limpia; fichas 730 (ECP 2021) y 822 (ECP 2023) del catálogo de microdatos responden 200",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (9-abr-2024). Boletín técnico Encuesta de Cultura Política (ECP) 2023. Bogotá."
+  },
+  {
+    "id": "worldbank-wdi-internet-celulares-colombia",
+    "nombre": "Banco Mundial WDI: usuarios de internet (IT.NET.USER.ZS) y suscripciones de celular por 100 personas (IT.CEL.SETS.P2), Colombia",
+    "tipo": "api",
+    "productor": "Banco Mundial / UIT",
+    "url": "https://api.worldbank.org/v2/indicator/IT.NET.USER.ZS?format=json",
+    "url_datos": "https://api.worldbank.org/v2/country/COL/indicator/IT.NET.USER.ZS?format=json&per_page=100",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "json, csv",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2024,
+      "huecos": "Cambios de método de la UIT; los celulares por 100 superan 100 por líneas múltiples."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "% de la población que usa internet",
+      "suscripciones celulares por 100 habitantes"
+    ],
+    "modulos": [
+      "medios",
+      "opinion",
+      "sociedad",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "usuarios de internet",
+        "valor": "0,2 % (1995); 2,2 % (2000); 11,0 % (2005); 36,5 % (2010); 51,7 % (2013); 65,0 % (2019); 73,0 % (2021); 77,3 % (2023); 79,3 % (2024)",
+        "unidad": "% de la población",
+        "contexto": "entrada del choque tecnológico; a este conteo se ajustó un modelo de Bass",
+        "donde": "API, indicador IT.NET.USER.ZS"
+      },
+      {
+        "nombre": "ajuste de Bass a los usuarios de internet 1994-2024 (cálculo propio)",
+        "valor": "p = 0,004; q = 0,24; m = 78 %",
+        "unidad": "por año; % de la población",
+        "contexto": "RMSE de 2,1 puntos; pico de adopción hacia 2011; p muy bajo indica oferta limitada, q menor que el 0,38 genérico; indicativo, sin intervalos. Ojo: el dato observado de 2024 (79,3 %) ya supera el techo m = 78 %, así que m está subestimado",
+        "donde": "script bass_fit.py (búsqueda en rejilla)"
+      },
+      {
+        "nombre": "suscripciones de celular",
+        "valor": "0,8 (1995); 5,8 (2000); 51,9 (2005); 99,3 (2010); 122,1 (2015); 133,7 (2020); 167,0 (2023)",
+        "unidad": "por 100 habitantes",
+        "contexto": "el celular se saturó hacia 2010, antes que internet",
+        "donde": "API, indicador IT.CEL.SETS.P2"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "El ajuste de Bass es una estimación de esta nota y debe rehacerse con series locales de MinTIC o CRC.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl a la API: dos series descargadas y ajustadas | sondeo final con curl: url -> 200 application/json;charset=utf-8; url_datos -> 200 application/json;charset=utf-8 | verif-F19 (5-dic-2026): API re-consultada (actualizada el 2026-11-11): internet 0,2 (1995); 2,2 (2000); 11,0 (2005); 36,5 (2010); 51,7 (2013); 65,0 (2019); 73,0 (2021); 77,3 (2023); 79,3 (2024) y celulares 0,8; 5,8; 51,9; 99,3; 122,1; 133,7; 167,0 coinciden. El ajuste de Bass se rehízo con una rejilla más ancha (p 0,001-0,079; q 0,01-1,49; m 50-149,5): mismo resultado, RMSE 2,11, p 0,004, q 0,24, m 78",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Mundial (2025). World Development Indicators, IT.NET.USER.ZS e IT.CEL.SETS.P2, Colombia."
+  },
+  {
+    "id": "datareportal-digital-2024-colombia",
+    "nombre": "DataReportal: Digital 2024, Colombia",
+    "tipo": "documento",
+    "productor": "DataReportal (Kepios, GSMA Intelligence)",
+    "url": "https://datareportal.com/reports/digital-2024-colombia",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "CC BY-NC 4.0 (informes)",
+    "formato": "html",
+    "cobertura": {
+      "desde": 2024,
+      "hasta": 2024,
+      "huecos": "Corte de enero de 2024; las series anteriores cambian de método."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "usuarios de internet",
+      "identidades en redes sociales",
+      "conexiones móviles"
+    ],
+    "modulos": [
+      "medios",
+      "opinion"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "penetración digital en Colombia (enero de 2024)",
+        "valor": "internet 39,51 millones (75,7 %); identidades en redes sociales 36,70 millones (70,3 %); conexiones móviles 77,02 millones (147,5 %)",
+        "unidad": "usuarios y % de la población",
+        "contexto": "las identidades no son personas únicas",
+        "donde": "tabla de resumen"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Fuente de mercado; usar con cautela como serie.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "WebFetch de la página y lectura de la tabla de resumen | sondeo final con curl: url -> 200 text/html;charset=utf-8 | verif-F19 (5-dic-2026): cifras re-leídas: población 52,21 M, internet 39,51 M (75,7 %), identidades en redes 36,70 M (70,3 %), conexiones móviles 77,02 M (147,5 %); difiere del 77,3 % del Banco Mundial para 2023 por método y fecha",
+      "fecha": "2026-12"
+    },
+    "cita": "Kepios (2024). Digital 2024: Colombia. DataReportal. https://datareportal.com/reports/digital-2024-colombia"
+  },
+  {
+    "id": "google-trends",
+    "nombre": "Google Trends (interfaz web y API en alfa)",
+    "tipo": "portal",
+    "productor": "Google",
+    "url": "https://trends.google.com/trends/",
+    "url_datos": "https://developers.google.com/search/apis/trends",
+    "acceso": "solicitud",
+    "licencia": "Términos de Google",
+    "formato": "csv desde la web; API en alfa",
+    "cobertura": {
+      "desde": 2004,
+      "hasta": 2026,
+      "huecos": "La API de Google Trends está en alfa, solo por solicitud y con ventana móvil de 5 años; la cobertura web desde 2004 no se confirmó en esta sesión."
+    },
+    "unidad": "nacional o subnacional-semanal (índice relativo 0-100)",
+    "variables": [
+      "interés de búsqueda por término"
+    ],
+    "modulos": [
+      "opinion",
+      "medios",
+      "sociedad"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Sirve para medir el interés por términos como «aborto», «paro nacional» o «Santurbán» en un día dado; el índice es relativo y no sirve para comparar niveles entre consultas.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "WebFetch de la página de la API: alfa, solo por solicitud, ventana de 5 años; la página de Trends responde 200 | sondeo final con curl: url -> 200 text/html; charset=utf-8; url_datos -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): la página de la API dice: alfa, solicitud para probadores, ventana móvil de 5 años; sin términos de uso formales",
+      "fecha": "2026-12"
+    },
+    "cita": "Google. Google Trends API (alpha). https://developers.google.com/search/apis/trends"
+  },
+  {
+    "id": "said-hung-2023-twitter-paro-2021",
+    "nombre": "Polarización sentimental en Twitter durante el Paro Nacional de 2021 en Colombia",
+    "tipo": "estudio",
+    "productor": "Said-Hung, Arce-García y Mottareale-Calvanese, Cuadernos.info 55",
+    "url": "https://doi.org/10.7764/cdi.55.50483",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2021,
+      "hasta": 2022,
+      "huecos": "No se indica disponibilidad de los datos; el corpus va del 01-may-2021 al 07-mar-2022 (el resumen lo escribe 05/01/2021 a 07/03/2022)."
+    },
+    "unidad": "mensaje",
+    "variables": [
+      "tuits con #paronacionalcolombia, #nosestanmatandocolombia, #SOSColombia, #Colombiaalertaroja, #ColombiaSOSDDHH",
+      "sentimiento por país de origen"
+    ],
+    "modulos": [
+      "medios",
+      "opinion",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "tuits del corpus del paro de 2021",
+        "valor": 1215646,
+        "unidad": "mensajes en español",
+        "contexto": "hashtags #paronacionalcolombia, #nosestanmatandocolombia, #SOSColombia, #Colombiaalertaroja y #ColombiaSOSDDHH; coordinación aparente entre usuarios de distintos países; el tono varía por país de origen",
+        "donde": "resumen del artículo (Crossref)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Sirve para la capa mediática del choque de 2021; no es una serie de actividad con fecha por día.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma título, autores, Cuadernos.info nº 55, páginas 281-309 y publicación en línea el 31-may-2023 (no 2022), y trae el resumen con los 1.215.646 mensajes | verif-F19 (5-dic-2026): doi.org redirige (302) a https://127.0.0.1/index.php/cdi/article/view/50483 (el editor registró mal la URL) y la página de la revista (cuadernosinfo.uc.cl) responde 403, así que no se pudo abrir el texto",
+      "fecha": "2026-12"
+    },
+    "cita": "Said-Hung, E., Arce-García, S. y Mottareale-Calvanese, D. (2023). Polarización sentimental en Twitter durante el Paro Nacional de 2021 en Colombia. Cuadernos.info 55, 281-309. doi:10.7764/cdi.55.50483"
+  },
+  {
+    "id": "beltran-creely-2018-pentecostales-plebiscito",
+    "nombre": "Pentecostals, Gender Ideology and the Peace Plebiscite: Colombia 2016",
+    "tipo": "estudio",
+    "productor": "William Mauricio Beltrán y Sian Creely, Religions 9(12)",
+    "url": "https://doi.org/10.3390/rel9120418",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0 (MDPI)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2016,
+      "huecos": "Estudio cualitativo (entrevistas, observación y fuentes escritas); no mide el efecto electoral."
+    },
+    "unidad": "evento",
+    "variables": [
+      "marco de «ideología de género»",
+      "convergencia entre la derecha política y electores evangélicos"
+    ],
+    "modulos": [
+      "religion",
+      "politica",
+      "opinion",
+      "alianzas",
+      "medios"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Mecanismo: «género» pasa a ser un rótulo que agrupa las insatisfacciones sociales; el éxito del No se explica por la convergencia de sectores, sobre todo la derecha y los cristianos evangélicos. Hay versión en español en la Revista Colombiana de Sociología.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma título, autores y revista; resumen leído | sondeo final con curl: sonda https://api.crossref.org/works/10.3390/rel9120418 -> 200 application/json; url -> 403 text/html (algún enlace no respondió 200: revisar) | el editor responde 403 a curl: solo se confirmaron los metadatos por Crossref y el resumen | verif-F19 (5-dic-2026): resumen de Crossref leído: estudio cualitativo (entrevistas, observación de campo, fuentes académicas y de prensa e internet) sobre el papel de los pentecostales en el No y «género» como rótulo de males sociales",
+      "fecha": "2026-12"
+    },
+    "cita": "Beltrán, W. M. y Creely, S. (2018). Pentecostals, Gender Ideology and the Peace Plebiscite: Colombia 2016. Religions 9(12), 418. doi:10.3390/rel9120418"
+  },
+  {
+    "id": "matanock-garcia-sanchez-2017-plebiscito",
+    "nombre": "The Colombian Paradox: Peace Processes, Elite Divisions & Popular Plebiscites",
+    "tipo": "estudio",
+    "productor": "Aila Matanock y Miguel García-Sánchez, Daedalus 146(4)",
+    "url": "https://doi.org/10.1162/daed_a_00466",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2016,
+      "huecos": "No se leyó el texto completo."
+    },
+    "unidad": "evento",
+    "variables": [
+      "divisiones de las élites",
+      "plebiscito de 2016"
+    ],
+    "modulos": [
+      "politica",
+      "alianzas",
+      "opinion"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Tesis: los plebiscitos amplifican las divisiones de las élites y por eso no sirven para reforzar un proceso de paz.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma título y autores; resumen leído | sondeo final con curl: sonda https://api.crossref.org/works/10.1162/daed_a_00466 -> 200 application/json; url -> 403 text/html; charset=UTF-8 (algún enlace no respondió 200: revisar) | el editor responde 403 a curl: solo se confirmaron los metadatos por Crossref y el resumen | verif-F19 (5-dic-2026): resumen de Crossref leído: la evidencia del plebiscito de 2016 sugiere que los referendos amplifican las divisiones de las élites y no sirven para reforzar un proceso de paz",
+      "fecha": "2026-12"
+    },
+    "cita": "Matanock, A. y García-Sánchez, M. (2017). The Colombian Paradox: Peace Processes, Elite Divisions & Popular Plebiscites. Daedalus 146(4), 152-166. doi:10.1162/daed_a_00466"
+  },
+  {
+    "id": "infobae-balance-mindefensa-paro-2021",
+    "nombre": "Balance del Gobierno tras 33 días de paro nacional (31-may-2021): eventos por tipo, muertos y heridos",
+    "tipo": "documento",
+    "productor": "Infobae Colombia, con cifras del Ministerio de Defensa",
+    "url": "https://www.infobae.com/america/colombia/2021/05/31/conozca-el-balance-del-gobierno-nacional-luego-de-33-dias-de-paro-nacional/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2021,
+      "hasta": 2021,
+      "huecos": "Fuente de prensa con cifras oficiales parciales; no es el informe del Ministerio."
+    },
+    "unidad": "nacional",
+    "variables": [
+      "concentraciones",
+      "marchas",
+      "bloqueos",
+      "movilizaciones",
+      "asambleas",
+      "municipios",
+      "muertos",
+      "heridos"
+    ],
+    "modulos": [
+      "sociedad",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "eventos del paro del 28-abr al 31-may-2021",
+        "valor": "concentraciones 5.575; marchas 2.180; bloqueos 2.924; movilizaciones 598; asambleas 22 (suma 11.299, calculada por el verificador: el artículo no da total) en 809 municipios",
+        "unidad": "eventos",
+        "contexto": "fuente: Ministerio de Defensa hasta el 31-may-2021; 17 muertos según Fiscalía y Defensoría, más 13 en investigación; 1.106 civiles y 1.192 policías heridos. Wikipedia (2021 Colombian protests) recoge 26 muertos de cifra del Gobierno y 75 de estimaciones de ONG",
+        "donde": "cuerpo del artículo"
+      }
+    ],
+    "calidad": "media",
+    "notas": "El número de muertos varía según la fuente y la fecha de corte: 17 (más 13 en investigación) según Fiscalía y Defensoría al 31 de mayo; 26 y 75 en la ficha de Wikipedia (Gobierno y ONG). La cifra de 47 de la nota original no se pudo verificar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "WebFetch de la página y lectura de las cifras | sondeo final con curl: url -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): cifras re-leídas en la página: eventos por tipo, 809 municipios, 17 fallecidos (Fiscalía y Defensoría) y 13 más en investigación, 1.106 civiles y 1.192 policías heridos; «a 24-may» de la nota original no está en la página",
+      "fecha": "2026-12"
+    },
+    "cita": "Infobae (31-may-2021). Conozca el balance del Gobierno Nacional luego de 33 días de paro nacional."
+  },
+  {
+    "id": "lafm-fedesarrollo-costo-paro-2021",
+    "nombre": "Fedesarrollo: costo del paro nacional de mayo de 2021, entre 4,8 y 6,1 billones de pesos",
+    "tipo": "documento",
+    "productor": "La FM, con estimación de Fedesarrollo",
+    "url": "https://www.lafm.com.co/economia/paro-nacional-en-mayo-le-costo-al-pais-4-8-a-6-1-billones-fedesarrollo-249061",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2021,
+      "hasta": 2021,
+      "huecos": "Nota de prensa sin fecha visible; el informe de Fedesarrollo no se leyó."
+    },
+    "unidad": "nacional-mensual",
+    "variables": [
+      "costo económico del paro y de los bloqueos"
+    ],
+    "modulos": [
+      "economia",
+      "fiscal"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "costo económico del paro de mayo de 2021",
+        "valor": "COP 4,8 a 6,1 billones",
+        "unidad": "pesos de 2021",
+        "contexto": "estimación de Fedesarrollo para mayo: comparó con el costo del paro camionero de 2016, con una caída de 19 % de la oferta de alimentos en mercados mayoristas y de casi 10 % de la demanda de energía no regulada; cerca de 80 % del costo en comercio (30 %), industria (25 %) y agro (25 %). La nota no da el porcentaje del PIB: 0,5-0,6 % es cálculo propio sobre un PIB de unos COP 1.000 billones. Otras estimaciones suben a más de 10 billones; Hacienda habló de COP 484.000 millones por día",
+        "donde": "titular y cuerpo de la nota"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Estimaciones muy dispares según metodología; el rango de Fedesarrollo es el más citado.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "página abierta con WebFetch (verif-F19, 5-dic-2026): rango «entre 4,8 y 6,1 billones» para mayo de 2021, metodología resumida (comparación con el paro camionero de 2016, caída de 19 % de la oferta de alimentos y de casi 10 % de la demanda de energía no regulada, 80 % del costo en tres sectores); la URL del catálogo redirige a la actual con id 249061 (200)",
+      "fecha": "2026-12"
+    },
+    "cita": "La FM (2021). Paro nacional en mayo le costó al país entre $4,8 y $6,1 billones: Fedesarrollo."
+  },
+  {
+    "id": "cnn-retiro-reforma-tributaria-2021",
+    "nombre": "Duque ordena retirar el proyecto de reforma tributaria (2-may-2021)",
+    "tipo": "documento",
+    "productor": "CNN en Español",
+    "url": "https://cnnespanol.cnn.com/2021/05/02/presidente-ivan-duque-ordena-retirar-proyecto-de-reforma-tributaria",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2021,
+      "hasta": 2021,
+      "huecos": "Fuente de prensa."
+    },
+    "unidad": "evento",
+    "variables": [
+      "retiro del proyecto",
+      "renuncia del ministro de Hacienda el 3 de mayo"
+    ],
+    "modulos": [
+      "fiscal",
+      "politica",
+      "sociedad"
+    ],
+    "usos": [
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "latencia entre el inicio de la movilización y el retiro de la reforma",
+        "valor": 4,
+        "unidad": "días",
+        "contexto": "el paro empezó el 28 de abril de 2021 y el 2 de mayo el Gobierno retiró el proyecto; el ministro renunció al día siguiente",
+        "donde": "cronología de las notas de CNN y El Heraldo"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Caso de veto de la calle sobre la política fiscal. Otro caso: el proyecto de reforma de la Ley 30 se retiró el 9 de noviembre de 2011 tras semanas de movilización estudiantil.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: página responde 200; fechas contrastadas con El Heraldo e Infobae en la búsqueda | sondeo final con curl: url -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): la página responde 200 a curl y 451 (restricción legal) a WebFetch; fechas contrastadas con Wikipedia: paro desde el 28-abr-2021, retiro anunciado el 2-may-2021 por Duque y renuncia de Carrasquilla el 3-may-2021",
+      "fecha": "2026-12"
+    },
+    "cita": "CNN en Español (2-may-2021). Presidente Iván Duque ordena retirar proyecto de reforma tributaria."
+  },
+  {
+    "id": "larepublica-21n-2019-cifras",
+    "nombre": "21 de noviembre de 2019: asistencia a las marchas según las autoridades (hasta 208.000 personas)",
+    "tipo": "documento",
+    "productor": "La República",
+    "url": "https://www.larepublica.co/economia/ninguna-de-las-marchas-supero-208-000-manifestantes-segun-las-autoridades-2938978",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2019,
+      "huecos": "Cifra oficial discutida por los organizadores (Fecode habló de 1,5 millones solo en Bogotá, sin verificar)."
+    },
+    "unidad": "evento",
+    "variables": [
+      "asistentes por marcha"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "asistencia máxima del 21 de noviembre de 2019",
+        "valor": "207.000 el 21-nov-2019 según las autoridades (Policía); 208.000 es el techo del titular para las marchas hasta el 28-nov",
+        "unidad": "personas",
+        "contexto": "unos 0,4 % de la población; muy por debajo del 3,5 % de la regla de Chenoweth; hubo 125 marchas ese día; el presidente de Fecode dijo que solo en Bogotá hubo 1,5 millones (sin verificar)",
+        "donde": "titular y cuerpo de la nota"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Los 4 muertos y 914 detenciones de la nota original no aparecen en esta página (vienen de prensa no ubicada) y no se reverificaron. La ficha de Wikipedia da 3 muertos el primer día y estimaciones de 200.000 a más de un millón.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "página abierta con WebFetch (verif-F19, 5-dic-2026): «se congregaron 207.000 personas según las autoridades» el 21-nov-2019, 125 marchas, Fecode: 1,5 millones en la Plaza de Bolívar; el 208.000 del titular es un techo para las marchas siguientes",
+      "fecha": "2026-12"
+    },
+    "cita": "La República (2019). Ninguna de las marchas superó 208.000 manifestantes según las autoridades."
+  },
+  {
+    "id": "granovetter-1978-umbrales",
+    "nombre": "Threshold Models of Collective Behavior",
+    "tipo": "estudio",
+    "productor": "Mark Granovetter, American Journal of Sociology 83(6)",
+    "url": "https://doi.org/10.1086/226707",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1978,
+      "hasta": 1978,
+      "huecos": "Texto completo no leído salvo lo indicado."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "umbral individual θ",
+      "tamaño de la cascada"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "parametros",
+      "opinion"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "distribución de umbrales",
+        "valor": "con umbrales uniformes de 0 a 99 en 100 personas hay cascada total; si un solo umbral pasa de 1 a 2 la cascada se corta en un participante",
+        "unidad": "personas",
+        "contexto": "la dinámica depende de la distribución completa y no del promedio",
+        "donde": "ejemplo de las pp. 1422-1424 (de memoria del artículo; no verificado en esta sesión)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Base de la regla de decisión i participa si la fracción de participantes previos ≥ θ_i. Es el artificio central para movilización y para votos que se contagian. Hay que estimar la distribución de θ con datos propios (ver González-Bailón 2011).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma título, autor, año, revista, volumen y páginas; doi.org responde 403 a curl | sondeo final con curl: sonda https://api.crossref.org/works/10.1086/226707 -> 200 application/json; url -> 403 text/html; charset=UTF-8 (algún enlace no respondió 200: revisar) | el editor responde 403 a curl: solo se confirmaron los metadatos por Crossref y el resumen | verif-F19 (5-dic-2026): el ejemplo de umbrales 0-99 y del cambio de 1 a 2 se conoce por literatura secundaria; no se pudo contrastar con el texto (la página de Wikipedia «Threshold model» no lo describe)",
+      "fecha": "2026-12"
+    },
+    "cita": "Granovetter, M. (1978). Threshold Models of Collective Behavior. American Journal of Sociology 83(6), 1420-1443. doi:10.1086/226707"
+  },
+  {
+    "id": "centola-macy-2007-contagio-complejo",
+    "nombre": "Complex Contagions and the Weakness of Long Ties",
+    "tipo": "estudio",
+    "productor": "Damon Centola y Michael Macy, American Journal of Sociology 113(3)",
+    "url": "https://doi.org/10.1086/521848",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2007,
+      "hasta": 2007,
+      "huecos": "Texto completo no leído salvo lo indicado."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "umbral entero k",
+      "ancho de los puentes"
+    ],
+    "modulos": [
+      "sociedad",
+      "opinion",
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "El contagio complejo (se necesita más de un contacto para adoptar) no cruza lazos largos y débiles: necesita lazos anchos y agrupados. Contradice la idea de Granovetter (1973) para conductas costosas como protestar. Parámetro a estimar: número mínimo de contactos activos k (umbral entero).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma título, autores, año, revista y páginas; el resumen no está en Crossref | sondeo final con curl: sonda https://api.crossref.org/works/10.1086/521848 -> 200 application/json; url -> 403 text/html; charset=UTF-8 (algún enlace no respondió 200: revisar) | el editor responde 403 a curl: solo se confirmaron los metadatos por Crossref y el resumen | verif-F19 (5-dic-2026): Crossref re-consultado: AJS 113(3), 702-734, 2007 (confirmado)",
+      "fecha": "2026-12"
+    },
+    "cita": "Centola, D. y Macy, M. (2007). Complex Contagions and the Weakness of Long Ties. American Journal of Sociology 113(3), 702-734. doi:10.1086/521848"
+  },
+  {
+    "id": "centola-2010-experimento-redes",
+    "nombre": "The Spread of Behavior in an Online Social Network Experiment",
+    "tipo": "estudio",
+    "productor": "Damon Centola, Science 329(5996)",
+    "url": "https://doi.org/10.1126/science.1185231",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2010,
+      "huecos": "Texto completo no leído salvo lo indicado."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "adopción acumulada",
+      "estructura de red",
+      "contactos que ya adoptaron"
+    ],
+    "modulos": [
+      "sociedad",
+      "opinion",
+      "religion",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "adopción en redes agrupadas frente a redes de lazos largos",
+        "valor": "54 % frente a 38 %",
+        "unidad": "% de participantes que se inscribe",
+        "contexto": "seis ensayos de unas semanas con registro a un foro de salud; la adopción fue además cuatro veces más rápida en las redes agrupadas",
+        "donde": "nota del MIT del 3-sep-2010 (https://news.mit.edu/2010/social-networks-health-0903); cifra no leída en el artículo"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Prueba experimental del refuerzo social: la conducta se difunde más lejos y más rápido en redes agrupadas. Sirve para fijar cuánto más se contagia una idea en comunidades cerradas (iglesias, barrios, universidades) que entre desconocidos.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma metadatos; la nota del MIT responde 200 y trae las cifras 54 % y 38 % | sondeo final con curl: sonda https://api.crossref.org/works/10.1126/science.1185231 -> 200 application/json; url -> 403 text/html; charset=UTF-8 (algún enlace no respondió 200: revisar) | el editor responde 403 a curl: solo se confirmaron los metadatos por Crossref y el resumen | verif-F19 (5-dic-2026): nota del MIT (3-sep-2010) re-leída: 1.528 personas, seis ensayos de unas semanas, «54 percent» en redes agrupadas frente a «38 percent» en redes de lazos largos, adopción cuatro veces más rápida",
+      "fecha": "2026-12"
+    },
+    "cita": "Centola, D. (2010). The Spread of Behavior in an Online Social Network Experiment. Science 329(5996), 1194-1197. doi:10.1126/science.1185231"
+  },
+  {
+    "id": "centola-2018-punto-de-quiebre",
+    "nombre": "Experimental evidence for tipping points in social convention",
+    "tipo": "estudio",
+    "productor": "Damon Centola, Joshua Becker, Devon Brackbill y Andrea Baronchelli, Science 360(6393)",
+    "url": "https://doi.org/10.1126/science.aas8827",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2018,
+      "huecos": "Experimento de laboratorio con extraños y un incentivo de coordinación; extrapolar a normas locales colombianas es una hipótesis."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "tamaño de la minoría comprometida",
+      "convención del grupo"
+    ],
+    "modulos": [
+      "opinion",
+      "sociedad",
+      "religion",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "masa crítica de una minoría comprometida",
+        "valor": 25,
+        "unidad": "% del grupo",
+        "contexto": "cuando los confederados eran cerca del 25 % del grupo la mayoría cambió de convención; experimento de laboratorio con un juego de nombres",
+        "donde": "resumen del artículo (Science, p. 1116)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Ancla empírica del «punto de quiebre» de normas y opiniones; sirve de umbral para que una minoría organizada (movimiento o iglesia) cambie la norma local.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma metadatos y trae el resumen con el 25 % | sondeo final con curl: sonda https://api.crossref.org/works/10.1126/science.aas8827 -> 200 application/json; url -> 403 text/html; charset=UTF-8 (algún enlace no respondió 200: revisar) | el editor responde 403 a curl: solo se confirmaron los metadatos por Crossref y el resumen | verif-F19 (5-dic-2026): resumen de Crossref re-leído: grupos que habían acordado un nombre para una persona en una foto; cuando los confederados eran cerca de 25 % del grupo la mayoría cambió a la opinión de la minoría",
+      "fecha": "2026-12"
+    },
+    "cita": "Centola, D., Becker, J., Brackbill, D. y Baronchelli, A. (2018). Experimental evidence for tipping points in social convention. Science 360(6393), 1116-1119. doi:10.1126/science.aas8827"
+  },
+  {
+    "id": "watts-2002-cascadas-globales",
+    "nombre": "A simple model of global cascades on random networks",
+    "tipo": "estudio",
+    "productor": "Duncan Watts, PNAS 99(9)",
+    "url": "https://doi.org/10.1073/pnas.082090499",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2002,
+      "hasta": 2002,
+      "huecos": "Texto completo no leído salvo lo indicado."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "umbral φ",
+      "grado medio z",
+      "tamaño de la cascada"
+    ],
+    "modulos": [
+      "sociedad",
+      "opinion",
+      "politica",
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Muestra dos regímenes en los que una red dispersa de agentes con regla de umbral admite cascadas globales raras: uno limitado por la conectividad (tamaños con ley de potencia) y otro por la estabilidad local de los nodos (tamaños bimodales). Los nodos más conectados detonan cascadas solo en el primer régimen. Parámetros a calibrar: umbral típico y grado medio de la red.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma metadatos y el resumen | sondeo final con curl: sonda https://api.crossref.org/works/10.1073/pnas.082090499 -> 200 application/json; url -> 403 text/html; charset=UTF-8 (algún enlace no respondió 200: revisar) | el editor responde 403 a curl: solo se confirmaron los metadatos por Crossref y el resumen | verif-F19 (5-dic-2026): Crossref re-consultado: PNAS 99(9), 5766-5771, 2002 (confirmado)",
+      "fecha": "2026-12"
+    },
+    "cita": "Watts, D. J. (2002). A simple model of global cascades on random networks. PNAS 99(9), 5766-5771. doi:10.1073/pnas.082090499"
+  },
+  {
+    "id": "gonzalez-bailon-2011-reclutamiento-15m",
+    "nombre": "The Dynamics of Protest Recruitment through an Online Network",
+    "tipo": "estudio",
+    "productor": "González-Bailón, Borge-Holthoefer, Rivero y Moreno, Scientific Reports 1:197",
+    "url": "https://doi.org/10.1038/srep00197",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2011,
+      "hasta": 2011,
+      "huecos": "Datos de España en 2011, no de Colombia."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "umbral individual",
+      "centralidad k-core",
+      "tamaño de la cascada"
+    ],
+    "modulos": [
+      "sociedad",
+      "medios",
+      "opinion",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "distribución de umbrales de reclutamiento (fracción de vecinos activos al unirse)",
+        "valor": "aproximadamente uniforme entre 0 y 1, con picos locales en 0 y en 0,5",
+        "unidad": "fracción de vecinos",
+        "contexto": "87.569 usuarios y 581.750 mensajes de protesta entre el 25-abr y el 25-may-2011 (movimiento 15M de España); 98 % de los usuarios publicó al menos un mensaje",
+        "donde": "texto del artículo (PMC3240992)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Única estimación empírica de umbrales de protesta con datos de redes que se halló: confirma el contagio complejo y que muy pocos mensajes generan cascadas globales (una llegó a unos 35.000 nodos). Parámetro directo para el mecanismo de umbral de la movilización.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "doi.org responde 200; el artículo en PMC se leyó y se extrajeron las cifras | sondeo final con curl: sonda https://api.crossref.org/works/10.1038/srep00197 -> 200 application/json; url -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): artículo re-leído en nature.com: 87.569 usuarios, 581.750 mensajes, 25-abr a 25-may-2011, 98,03 % de usuarios activados, umbrales «roughly uniform» con máximos locales en 0 y 0,5, cascada de unos 35.000 nodos",
+      "fecha": "2026-12"
+    },
+    "cita": "González-Bailón, S., Borge-Holthoefer, J., Rivero, A. y Moreno, Y. (2011). The Dynamics of Protest Recruitment through an Online Network. Scientific Reports 1, 197. doi:10.1038/srep00197"
+  },
+  {
+    "id": "enikolopov-2020-vk-protesta",
+    "nombre": "Social Media and Protest Participation: Evidence From Russia",
+    "tipo": "estudio",
+    "productor": "Enikolopov, Makarin y Petrova, Econometrica 88(4)",
+    "url": "https://doi.org/10.3982/ECTA14281",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2020,
+      "huecos": "Rusia 2011; transferibilidad a Colombia sin probar."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "penetración de red social",
+      "probabilidad de protesta",
+      "manifestantes"
+    ],
+    "modulos": [
+      "medios",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "efecto de la penetración de una red social en la protesta",
+        "valor": "+10 % de penetración de VK: +4,6 % en la probabilidad de una protesta y +19 % en el número de manifestantes",
+        "unidad": "elasticidad",
+        "contexto": "ciudades rusas, ola de protestas de 2011; la red reduce costos de coordinación más que difundir información crítica; efecto con umbral",
+        "donde": "resumen del artículo"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Parámetro para el canal tecnológico: la red social multiplica la movilización y su efecto depende de la fragmentación entre plataformas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Crossref confirma metadatos y trae el resumen con las cifras | sondeo final con curl: sonda https://api.crossref.org/works/10.3982/ECTA14281 -> 200 application/json; url -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): resumen de Crossref re-leído: 10 % más de penetración de VK sube 4,6 % la probabilidad de protesta y 19 % el número de manifestantes; reduce costos de coordinación; el efecto tiene umbral y cae con la fragmentación entre VK y Facebook",
+      "fecha": "2026-12"
+    },
+    "cita": "Enikolopov, R., Makarin, A. y Petrova, M. (2020). Social Media and Protest Participation: Evidence From Russia. Econometrica 88(4), 1479-1514. doi:10.3982/ECTA14281"
+  },
+  {
+    "id": "manacorda-tesei-2020-celular-movilizacion",
+    "nombre": "Liberation Technology: Mobile Phones and Political Mobilization in Africa",
+    "tipo": "estudio",
+    "productor": "Marco Manacorda y Andrea Tesei, Econometrica 88(2)",
+    "url": "https://doi.org/10.3982/ECTA14392",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2020,
+      "huecos": "África; el tamaño del efecto no se extrajo."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "cobertura de señal móvil",
+      "protestas",
+      "ciclo económico"
+    ],
+    "modulos": [
+      "medios",
+      "sociedad",
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Cobertura de celular 1998-2012 en África: favorece la movilización masiva solo en recesiones, cuando hay agravios y el costo de participar cae; el celular hace a las personas más sensibles a la economía y a la participación de sus vecinos. Estructura de la regla: protesta = f(agravio × tecnología de coordinación).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Crossref confirma metadatos y trae el resumen | sondeo final con curl: sonda https://api.crossref.org/works/10.3982/ECTA14392 -> 200 application/json; url -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): resumen de Crossref re-leído: África 1998-2012, la cobertura celular moviliza solo en recesiones",
+      "fecha": "2026-12"
+    },
+    "cita": "Manacorda, M. y Tesei, A. (2020). Liberation Technology: Mobile Phones and Political Mobilization in Africa. Econometrica 88(2), 533-567. doi:10.3982/ECTA14392"
+  },
+  {
+    "id": "larson-2019-twitter-protesta",
+    "nombre": "Social Networks and Protest Participation: Evidence from 130 Million Twitter Users",
+    "tipo": "estudio",
+    "productor": "Larson, Nagler, Ronen y Tucker, American Journal of Political Science 63(3)",
+    "url": "https://doi.org/10.1111/ajps.12436",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2019,
+      "huecos": "Francia 2015."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "lazos entre manifestantes",
+      "asistencia real"
+    ],
+    "modulos": [
+      "sociedad",
+      "medios",
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Con la marcha Charlie Hebdo de 2015 en París, los manifestantes están más conectados entre sí por lazos directos, indirectos, triádicos y recíprocos que los no manifestantes: sostiene que la estructura de la red importa para ir a una marcha.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma metadatos y trae el resumen | sondeo final con curl: sonda https://api.crossref.org/works/10.1111/ajps.12436 -> 200 application/json; url -> 403 text/html; charset=UTF-8 (algún enlace no respondió 200: revisar) | el editor responde 403 a curl: solo se confirmaron los metadatos por Crossref y el resumen | verif-F19 (5-dic-2026): Crossref re-consultado: AJPS 63(3), 690-705, 2019 (confirmado)",
+      "fecha": "2026-12"
+    },
+    "cita": "Larson, J. M., Nagler, J., Ronen, J. y Tucker, J. A. (2019). Social Networks and Protest Participation: Evidence from 130 Million Twitter Users. American Journal of Political Science 63(3), 690-705. doi:10.1111/ajps.12436"
+  },
+  {
+    "id": "bass-1969-difusion-productos",
+    "nombre": "A New Product Growth for Model Consumer Durables",
+    "tipo": "estudio",
+    "productor": "Frank Bass, Management Science 15(5)",
+    "url": "https://doi.org/10.1287/mnsc.15.5.215",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1969,
+      "hasta": 1969,
+      "huecos": "Texto completo no leído salvo lo indicado."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "p",
+      "q",
+      "m"
+    ],
+    "modulos": [
+      "opinion",
+      "medios",
+      "sociedad",
+      "parametros"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "forma del modelo",
+        "valor": "dN/dt = (p + q·N/m)(m − N)",
+        "unidad": "adoptantes por periodo",
+        "contexto": "p = innovación o influencia externa; q = imitación o contagio social; m = techo de adoptantes",
+        "donde": "ecuación central del artículo"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Base del artificio de difusión para ideas y tecnologías en el modelo: p lo mueven medios y campañas; q depende de la red; m se desplaza con choques como una sentencia o una campaña.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma metadatos; doi.org responde 403 a curl | sondeo final con curl: sonda https://api.crossref.org/works/10.1287/mnsc.15.5.215 -> 200 application/json; url -> 403 text/html; charset=UTF-8 (algún enlace no respondió 200: revisar) | el editor responde 403 a curl: solo se confirmaron los metadatos por Crossref y el resumen | verif-F19 (5-dic-2026): Crossref re-consultado: Management Science 15(5), 215-227, 1969 (confirmado); la forma dN/dt = (p + q N/m)(m - N) es el modelo estándar, no se leyó el artículo",
+      "fecha": "2026-12"
+    },
+    "cita": "Bass, F. M. (1969). A New Product Growth for Model Consumer Durables. Management Science 15(5), 215-227. doi:10.1287/mnsc.15.5.215"
+  },
+  {
+    "id": "sultan-farley-lehmann-1990-meta-bass",
+    "nombre": "A Meta-Analysis of Applications of Diffusion Models",
+    "tipo": "estudio",
+    "productor": "Fareena Sultan, John Farley y Donald Lehmann, Journal of Marketing Research 27(1)",
+    "url": "https://doi.org/10.2307/3172552",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 1990,
+      "huecos": "Texto completo no leído salvo lo indicado."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "p",
+      "q",
+      "m"
+    ],
+    "modulos": [
+      "opinion",
+      "medios",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "coeficientes de Bass promedio de 213 aplicaciones",
+        "valor": "p = 0,03; q = 0,38",
+        "unidad": "por año",
+        "contexto": "promedio general de productos y países; el valor viene de fuentes secundarias (la página de Wikipedia sobre el modelo de Bass atribuye p = 0,03 y q = 0,38 a Mahajan, Muller y Bass, 1995; otro texto secundario los atribuye a Sultan et al.); no se leyó el artículo",
+        "donde": "fuente secundaria; no verificado en el artículo de 1990 (213 aplicaciones de 15 artículos, confirmado en la ficha del meta-análisis)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Referencia genérica para p y q cuando no hay serie local; para Colombia el ajuste a internet da p = 0,004 y q = 0,24 (ver el registro del Banco Mundial).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Crossref confirma metadatos; el valor p = 0,03 y q = 0,38 viene de una fuente secundaria | sondeo final con curl: sonda https://api.crossref.org/works/10.2307/3172552 -> 200 application/json; url -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): la ficha confirma 213 aplicaciones de 15 artículos; la atribución exacta de 0,03 y 0,38 a Sultan et al. (frente a Mahajan, Muller y Bass 1995) NO se pudo confirmar",
+      "fecha": "2026-12"
+    },
+    "cita": "Sultan, F., Farley, J. U. y Lehmann, D. R. (1990). A Meta-Analysis of Applications of Diffusion Models. Journal of Marketing Research 27(1), 70-77. doi:10.2307/3172552"
+  },
+  {
+    "id": "deffuant-2000-confianza-acotada",
+    "nombre": "Mixing beliefs among interacting agents",
+    "tipo": "estudio",
+    "productor": "Deffuant, Neau, Amblard y Weisbuch, Advances in Complex Systems 3",
+    "url": "https://doi.org/10.1142/S0219525900000078",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2000,
+      "huecos": "Texto completo no leído salvo lo indicado."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "d",
+      "μ",
+      "opinión x"
+    ],
+    "modulos": [
+      "opinion",
+      "politica",
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "regla de actualización de la opinión con confianza acotada",
+        "valor": "si |x_i − x_j| < d, entonces x_i ← x_i + μ(x_j − x_i)",
+        "unidad": "opinión en [0,1]",
+        "contexto": "d es el umbral de confianza y μ la velocidad de convergencia; con d pequeño aparecen varios grupos de opinión",
+        "donde": "definición del modelo (de memoria; no verificado en esta sesión)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Artificio de opinión: solo se influyen quienes están lo bastante cerca. Los valores de d y μ para Colombia no están estimados: pendiente.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma metadatos; doi.org responde 403 a curl | sondeo final con curl: sonda https://api.crossref.org/works/10.1142/S0219525900000078 -> 200 application/json; url -> 403 text/html; charset=UTF-8 (algún enlace no respondió 200: revisar) | el editor responde 403 a curl: solo se confirmaron los metadatos por Crossref y el resumen | verif-F19 (5-dic-2026): Crossref re-consultado: Advances in Complex Systems 3(1-4), 87-98, 2000 (confirmado); la regla de actualización no se contrastó con el texto",
+      "fecha": "2026-12"
+    },
+    "cita": "Deffuant, G., Neau, D., Amblard, F. y Weisbuch, G. (2000). Mixing beliefs among interacting agents. Advances in Complex Systems 3, 87-98. doi:10.1142/S0219525900000078"
+  },
+  {
+    "id": "hegselmann-krause-2002-confianza-acotada",
+    "nombre": "Opinion Dynamics and Bounded Confidence: Models, Analysis and Simulation",
+    "tipo": "estudio",
+    "productor": "Rainer Hegselmann y Ulrich Krause, Journal of Artificial Societies and Social Simulation 5(3)",
+    "url": "https://www.jasss.org/5/3/2.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2002,
+      "hasta": 2002,
+      "huecos": "Texto completo no leído salvo lo indicado."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "ε",
+      "opinión x"
+    ],
+    "modulos": [
+      "opinion",
+      "politica",
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Versión sincrónica: cada agente promedia las opiniones de quienes están a menos de ε. Complementa a Deffuant; permite fragmentación y polarización según ε.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "curl: la página de JASSS responde 200 | sondeo final con curl: url -> 200 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): página de JASSS responde 200",
+      "fecha": "2026-12"
+    },
+    "cita": "Hegselmann, R. y Krause, U. (2002). Opinion Dynamics and Bounded Confidence: Models, Analysis and Simulation. JASSS 5(3). https://www.jasss.org/5/3/2.html"
+  },
+  {
+    "id": "chacoma-zanette-2015-opinion-experimentos",
+    "nombre": "Opinion Formation by Social Influence: From Experiments to Modeling",
+    "tipo": "estudio",
+    "productor": "Chacoma y Zanette, PLOS ONE 10(10)",
+    "url": "https://doi.org/10.1371/journal.pone.0140406",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2015,
+      "huecos": "Parámetros no extraídos."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "fuerza de influencia"
+    ],
+    "modulos": [
+      "opinion",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Ajusta un modelo de influencia social a experimentos con personas. Los valores estimados no se extrajeron: pendiente de leer el artículo para fijar la fuerza de influencia con datos empíricos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Crossref confirma metadatos; sin resumen en Crossref | sondeo final con curl: sonda https://api.crossref.org/works/10.1371/journal.pone.0140406 -> 200 application/json; url -> 200 text/html;charset=UTF-8 | verif-F19 (5-dic-2026): Crossref re-consultado: PLOS ONE 10(10), e0140406, 2015 (confirmado); sin parámetros extraídos",
+      "fecha": "2026-12"
+    },
+    "cita": "Chacoma, A. y Zanette, D. H. (2015). Opinion Formation by Social Influence: From Experiments to Modeling. PLOS ONE 10(10), e0140406. doi:10.1371/journal.pone.0140406"
+  },
+  {
+    "id": "flache-2017-modelos-influencia-social",
+    "nombre": "Models of Social Influence: Towards the Next Frontiers",
+    "tipo": "estudio",
+    "productor": "Flache, Mäs, Feliciani y Chattoe-Brown, JASSS 20(4)",
+    "url": "https://doi.org/10.18564/jasss.3521",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2017,
+      "hasta": 2017,
+      "huecos": "Texto completo no leído salvo lo indicado."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "modelos de influencia"
+    ],
+    "modulos": [
+      "opinion",
+      "politica",
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Revisión de modelos de influencia social y de qué les falta (validación empírica, redes, sesgos). Guía para elegir entre confianza acotada, influencia asimétrica y repulsión.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Crossref confirma metadatos | sondeo final con curl: sonda https://api.crossref.org/works/10.18564/jasss.3521 -> 200 application/json; url -> 200 text/html; charset=UTF-8 | verif-F19 (5-dic-2026): Crossref lista 7 autores (la cita original solo traía 4)",
+      "fecha": "2026-12"
+    },
+    "cita": "Flache, A., Mäs, M., Feliciani, T., Chattoe-Brown, E., Deffuant, G., Huet, S. y Lorenz, J. (2017). Models of Social Influence: Towards the Next Frontiers. JASSS 20(4). doi:10.18564/jasss.3521"
+  },
+  {
+    "id": "meyer-minkoff-2004-oportunidad-politica",
+    "nombre": "Conceptualizing Political Opportunity",
+    "tipo": "estudio",
+    "productor": "David Meyer y Debra Minkoff, Social Forces 82(4)",
+    "url": "https://doi.org/10.1353/sof.2004.0082",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2004,
+      "hasta": 2004,
+      "huecos": "Texto completo no leído salvo lo indicado."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "oportunidad política"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Revisa qué cuenta como oportunidad política (acceso, divisiones de las élites, aliados) y su efecto sobre la protesta; el tema sigue siendo la construcción de variables medibles. Sirve para definir el índice de oportunidad con V-Dem y la fragmentación del Congreso.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma metadatos | sondeo final con curl: sonda https://api.crossref.org/works/10.1353/sof.2004.0082 -> 200 application/json; url -> 403 text/html; charset=UTF-8 (algún enlace no respondió 200: revisar) | el editor responde 403 a curl: solo se confirmaron los metadatos por Crossref y el resumen | verif-F19 (5-dic-2026): Crossref re-consultado: Social Forces 82(4), 1457-1492, 2004 (confirmado)",
+      "fecha": "2026-12"
+    },
+    "cita": "Meyer, D. S. y Minkoff, D. C. (2004). Conceptualizing Political Opportunity. Social Forces 82(4), 1457-1492. doi:10.1353/sof.2004.0082"
+  },
+  {
+    "id": "amenta-2010-consecuencias-politicas",
+    "nombre": "The Political Consequences of Social Movements",
+    "tipo": "estudio",
+    "productor": "Amenta, Caren, Chiarello y Su, Annual Review of Sociology 36",
+    "url": "https://doi.org/10.1146/annurev-soc-070308-120029",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2010,
+      "huecos": "Texto completo no leído salvo lo indicado."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "efecto del movimiento en la política"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "estructura",
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Revisión de la evidencia de cuánto cambian los movimientos las políticas; ordena los efectos según actor, estrategia y contexto político. Para fijar la probabilidad de que una movilización cambie una ley.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Crossref confirma metadatos | sondeo final con curl: sonda https://api.crossref.org/works/10.1146/annurev-soc-070308-120029 -> 200 application/json; url -> 403 text/html; charset=UTF-8 (algún enlace no respondió 200: revisar) | el editor responde 403 a curl: solo se confirmaron los metadatos por Crossref y el resumen | verif-F19 (5-dic-2026): Crossref re-consultado: Annual Review of Sociology 36, 287-307, 2010 (confirmado)",
+      "fecha": "2026-12"
+    },
+    "cita": "Amenta, E., Caren, N., Chiarello, E. y Su, Y. (2010). The Political Consequences of Social Movements. Annual Review of Sociology 36, 287-307. doi:10.1146/annurev-soc-070308-120029"
+  },
+  {
+    "id": "chenoweth-belgioioso-2019-impulso",
+    "nombre": "The physics of dissent and the effects of movement momentum",
+    "tipo": "estudio",
+    "productor": "Chenoweth y Belgioioso, Nature Human Behaviour 3",
+    "url": "https://doi.org/10.1038/s41562-019-0665-8",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2019,
+      "huecos": "Panel de países africanos 1990-2014; parámetros numéricos no extraídos (se leyó el resumen, no el texto)."
+    },
+    "unidad": "modelo o experimento",
+    "variables": [
+      "impulso",
+      "participación"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Resumen leído: el impulso (momentum) de un movimiento es p = m·v, participación (masa) por número de eventos de protesta en una semana (velocidad); se prueba contra panel de salida irregular del líder en África 1990-2014. Hallazgo: los movimientos compensan un apoyo modesto concentrando sus acciones en el tiempo, y más impulso se asocia con mayor probabilidad de salida irregular del líder. No se extrajeron coeficientes.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Crossref confirma metadatos; sin resumen en Crossref | sondeo final con curl: sonda https://api.crossref.org/works/10.1038/s41562-019-0665-8 -> 200 application/json; url -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): resumen leído en nature.com (200 con curl) y metadatos de Crossref: Nature Human Behaviour 3(10), 1088-1095",
+      "fecha": "2026-12"
+    },
+    "cita": "Chenoweth, E. y Belgioioso, M. (2019). The physics of dissent and the effects of movement momentum. Nature Human Behaviour 3, 1088-1095. doi:10.1038/s41562-019-0665-8"
+  },
+  {
+    "id": "tarrow-poder-en-movimiento",
+    "nombre": "Power in Movement: Social Movements and Contentious Politics (ciclos de protesta y estructura de oportunidades políticas)",
+    "tipo": "documento",
+    "productor": "Sidney Tarrow, Cambridge University Press",
+    "url": "https://www.cambridge.org/core/books/abs/power-in-movement/cycles-of-contention/4822FECC7E62E9D1D067235F6F03B027",
+    "url_datos": null,
+    "acceso": "pago",
+    "licencia": null,
+    "formato": "html (resumen del capítulo)",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Capítulo no leído."
+    },
+    "unidad": "teoría",
+    "variables": [
+      "ciclo de protesta",
+      "acceso",
+      "alineamientos cambiantes",
+      "élites divididas",
+      "aliados influyentes",
+      "represión y facilitación"
+    ],
+    "modulos": [
+      "sociedad",
+      "politica",
+      "estado",
+      "parametros"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Un ciclo de protesta es una fase de conflicto intensificado que termina en reforma, represión o, a veces, revolución. Los cinco elementos de la oportunidad política son acceso, alineamientos, élites divididas, aliados y represión/facilitación (según un resumen hallado; verificar en el libro).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "URL tomada de una búsqueda; no se abrió la página | sondeo final con curl: url -> 200 text/html; charset=utf-8 | verif-F19 (5-dic-2026): URL responde 200; los cinco elementos de la oportunidad política no se contrastaron con el libro",
+      "fecha": "2026-12"
+    },
+    "cita": "Tarrow, S. (2011). Power in Movement: Social Movements and Contentious Politics (3.ª ed.). Cambridge University Press."
+  }
+]

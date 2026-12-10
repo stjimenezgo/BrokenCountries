@@ -1,0 +1,2917 @@
+[
+  {
+    "id": "h6-mappingmilitants-farc-perfil",
+    "nombre": "Mapping Militants Project (Rice): perfil de FARC-EP, con tamaño por año y relaciones con otros grupos",
+    "tipo": "documento",
+    "productor": "Mapping Militants Project, Universidad Rice (antes CISAC, Stanford)",
+    "url": "https://mappingmilitants.org/profiles/revolutionary-armed-forces-of-colombia-peoples-army",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html (perfil); el PDF exige iniciar sesión",
+    "cobertura": {
+      "desde": 1964,
+      "hasta": 2019,
+      "huecos": "La página no declara licencia. Los valores de tamaño son estimaciones de prensa y de informes, con fuente y sin metodología; no son una serie. Hay años con 2 y 3 estimaciones que se contradicen y décadas sin ninguna."
+    },
+    "unidad": "organizacion-año (estimación puntual con fuente)",
+    "variables": [
+      "tamaño estimado por año, con la fuente citada",
+      "relaciones fechadas con otros grupos (alianzas, pactos, rivalidades)",
+      "líderes",
+      "ámbito territorial"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tamaño FARC-EP, 1964",
+        "valor": 50,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «~50» (año o periodo: 1964). Fuente que cita el perfil: InSight Crime. Tipo de valor: aproximado.",
+        "donde": "perfil, sección «Size Estimates», nota [79]",
+        "cota": "aproximado"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 1964",
+        "valor": 48,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «48» (año o periodo: 1964). Fuente que cita el perfil: Democracy in Colombia. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [80]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 1970",
+        "valor": 1000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «1,000» (año o periodo: 1970). Fuente que cita el perfil: Democracy in Colombia. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [81]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 1971",
+        "valor": 780,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «780» (año o periodo: 1971). Fuente que cita el perfil: Guns, Drugs, and Development in Colombia. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [82]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 1978",
+        "valor": 2000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,000» (año o periodo: 1978). Fuente que cita el perfil: Guns, Drugs, and Development in Colombia. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [83]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 1982",
+        "valor": 6000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «6,000» (año o periodo: 1982). Fuente que cita el perfil: Wilson Centre. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [84]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 1983",
+        "valor": 3000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «3,000+» (año o periodo: 1983). Fuente que cita el perfil: Democracy in Colombia. Tipo de valor: minimo.",
+        "donde": "perfil, sección «Size Estimates», nota [85]",
+        "cota": "minimo"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 1986",
+        "valor": 4000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «4,000+» (año o periodo: 1986). Fuente que cita el perfil: Democracy in Colombia. Tipo de valor: minimo.",
+        "donde": "perfil, sección «Size Estimates», nota [86]",
+        "cota": "minimo"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 2001",
+        "valor": 16000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «16,000» (año o periodo: 2001). Fuente que cita el perfil: Council on Foreign Relations. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [87]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 2003",
+        "valor": 17000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «17,000» (año o periodo: 2003). Fuente que cita el perfil: The Telegraph. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [88]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 2007",
+        "valor": 18000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «18,000» (año o periodo: 2007). Fuente que cita el perfil: Colombia Journal. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [89]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 2013",
+        "valor": 7000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «7,000+» (año o periodo: 2013). Fuente que cita el perfil: Council on Foreign Relations. Tipo de valor: minimo.",
+        "donde": "perfil, sección «Size Estimates», nota [90]",
+        "cota": "minimo"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 2014",
+        "valor": 7000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «7,000+» (año o periodo: 2014). Fuente que cita el perfil: InSight Crime. Tipo de valor: minimo.",
+        "donde": "perfil, sección «Size Estimates», nota [91]",
+        "cota": "minimo"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 2018",
+        "valor": 11000,
+        "unidad": "desmovilizados o eventos, no tamaño",
+        "contexto": "Texto original: «11,000+ demobilized» (año o periodo: 2018). Fuente que cita el perfil: Congressional Research Service. Tipo de valor: minimo.",
+        "donde": "perfil, sección «Size Estimates», nota [92]",
+        "cota": "minimo"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, 2018",
+        "valor": 1400,
+        "unidad": "disidentes armados",
+        "contexto": "Texto original: «1,400+ dissidents» (año o periodo: 2018). Fuente que cita el perfil: Human Rights Watch. Tipo de valor: minimo.",
+        "donde": "perfil, sección «Size Estimates», nota [93]",
+        "cota": "minimo"
+      },
+      {
+        "nombre": "Tamaño FARC-EP, May, 2019",
+        "valor": 2296,
+        "unidad": "disidentes armados",
+        "contexto": "Texto original: «2296 dissidents, 239 of whom are Venezuelan» (año o periodo: May, 2019). Fuente que cita el perfil: Reuters. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [94]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Relación FARC–ELN: cofundación de la Unión Patriótica (con el PCC)",
+        "valor": 1985,
+        "unidad": "año de inicio",
+        "contexto": "Miembros del ELN se unieron a la UP; el perfil añade intercambio de secuestrados y de combatientes, sin fechas (nota [173] para el intercambio)",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [173]"
+      },
+      {
+        "nombre": "Relación FARC–ELN: Coordinadora Guerrillera Simón Bolívar (CGSB), con M-19 y EPL",
+        "valor": 1987,
+        "unidad": "año de inicio",
+        "contexto": "Se disolvió en 1992 según este perfil (el perfil del ELN dice 1994); iniciativa del ELN",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [176], [177]"
+      },
+      {
+        "nombre": "Relación FARC–ELN: pacto de no agresión",
+        "valor": 2010,
+        "unidad": "año de inicio",
+        "contexto": "La frase del pacto no trae nota propia; el perfil del ELN fecha la cooperación con las FARC de 2008 a 2016",
+        "donde": "perfil, sección «Relationships With Other Groups», notas sin nota propia"
+      },
+      {
+        "nombre": "Relación FARC–AUC: rivalidad armada",
+        "valor": 1990,
+        "unidad": "año de inicio aproximado",
+        "contexto": "Las AUC atacaban a las FARC y a sus simpatizantes en los noventa; competencia por la coca en los 2000 (la UCDP fecha la díada de 1997 a 2005)",
+        "donde": "perfil, sección «Relationships With Other Groups», notas sin nota propia"
+      },
+      {
+        "nombre": "Relación FARC–AUC: socios en el negocio de la droga",
+        "valor": 2005,
+        "unidad": "año de inicio aproximado",
+        "contexto": "«A mediados de los 2000», según el perfil de las AUC (nota [52], Wilson Center); las AUC se desmovilizaron en 2006",
+        "donde": "perfil, sección «Relationships With Other Groups», notas sin nota propia en el perfil de las FARC"
+      },
+      {
+        "nombre": "Relación disidencias FARC–ELN: coordinación en la frontera",
+        "valor": 2018,
+        "unidad": "año de la fuente",
+        "contexto": "Coordinación de tráfico de droga y contrabando; la fuente es La Silla Vacía del 3-dic-2018; el perfil lo presenta como situación de julio de 2019",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [185]"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Tamaño: 16 estimaciones de prensa y estudios con año, entre ~50 (1964) y 18.000 (2007); la de 2018 («11.000+ desmovilizados», CRS) es un conteo de desmovilizados, no de tamaño, y se separa. Después de 2016 solo hay disidentes (1.400+ en 2018; 2.296 en mayo de 2019, de ellos 239 venezolanos). Las cifras de 1982 (6.000) y 1983 (3.000+) se contradicen. Las de 2012-2014 (7.000+) son de «miembros» según el CFR; la población en reincorporación registrada por la ARN es de 14.405 (conjunto jenm-aku6): el registro del Acuerdo duplica la estimación de prensa (probablemente porque acredita también a milicianos; no se verificó aquí). Relaciones fechadas: ELN (cofundadores de la UP en 1985; CGSB 1987-1992; cooperación 2008-2016; pacto de no agresión de 2010), AUC (rivales en los noventa; socios en el negocio de la droga a mediados de los 2000, según el perfil de las AUC, que cita un informe del Wilson Center), disidencias (coordinación con el ELN en la frontera con Venezuela desde 2018-2019, según La Silla Vacía). El catálogo F12A ya registraba el portal (`mapping-militants-stanford`) en «solo página»; esta entrada extrae las cifras y las relaciones del perfil. Las relaciones son narrativa de segunda mano (InSight Crime, La Silla Vacía, Crisis Group, Wilson Center), sin fallo ni informe oficial: sirven para explorar y como estructura, no para validar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200 text/html; HTML descargado y leído; sección «Size Estimates» analizada con un script (cada fila con año, valor, fuente y nota); relaciones leídas del texto. Perfil con «Last modified 1 de julio de 2019», nodo 508.",
+      "fecha": "2026-12"
+    },
+    "cita": "Crenshaw, M. y Robinson, K. (2025). Mapping Militants Project. Universidad Rice. https://doi.org/10.25613/G0K4-WF70. Perfil «FARC-EP», última modificación 1 de julio de 2019. https://mappingmilitants.org/node/508/"
+  },
+  {
+    "id": "h6-mappingmilitants-eln-perfil",
+    "nombre": "Mapping Militants Project (Rice): perfil de ELN, con tamaño por año y relaciones con otros grupos",
+    "tipo": "documento",
+    "productor": "Mapping Militants Project, Universidad Rice (antes CISAC, Stanford)",
+    "url": "https://mappingmilitants.org/profiles/national-liberation-army-colombia",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html (perfil); el PDF exige iniciar sesión",
+    "cobertura": {
+      "desde": 1972,
+      "hasta": 2025,
+      "huecos": "La página no declara licencia. Los valores de tamaño son estimaciones de prensa y de informes, con fuente y sin metodología; no son una serie. Hay años con 2 y 3 estimaciones que se contradicen y décadas sin ninguna."
+    },
+    "unidad": "organizacion-año (estimación puntual con fuente)",
+    "variables": [
+      "tamaño estimado por año, con la fuente citada",
+      "relaciones fechadas con otros grupos (alianzas, pactos, rivalidades)",
+      "líderes",
+      "ámbito territorial"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tamaño ELN, 1972",
+        "valor": 200,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «200» (año o periodo: 1972). Fuente que cita el perfil: Colombia Reports. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [106]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 1973",
+        "valor": 65,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «65» (año o periodo: 1973). Fuente que cita el perfil: Colombia Reports. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [107]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 1990s",
+        "valor": 8000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «8,000» (año o periodo: 1990s). Fuente que cita el perfil: Christian Science Monitor. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [108]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 1998",
+        "valor": 4000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «4,000» (año o periodo: 1998). Fuente que cita el perfil: El País. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [109]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 1998",
+        "valor": 5000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «5,000» (año o periodo: 1998). Fuente que cita el perfil: Inside Colombia: Drugs, Democracy and War. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [110]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2001",
+        "valor": 3500,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «3,500» (año o periodo: 2001). Fuente que cita el perfil: Inside Colombia: Drugs, Democracy and War. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [111]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2006",
+        "valor": 2000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,000» (año o periodo: 2006). Fuente que cita el perfil: Christian Science Monitor. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [112]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2008",
+        "valor": 2600,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,200-3,000» (año o periodo: 2008). Fuente que cita el perfil: The Washington Post. Tipo de valor: rango. Rango 2200-3000; el valor es el punto medio.",
+        "donde": "perfil, sección «Size Estimates», nota [113]",
+        "cota": "rango",
+        "valor_min": 2200,
+        "valor_max": 3000
+      },
+      {
+        "nombre": "Tamaño ELN, 2009",
+        "valor": 1500,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «1,500» (año o periodo: 2009). Fuente que cita el perfil: BBC. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [114]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2010",
+        "valor": 5000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «5,000» (año o periodo: 2010). Fuente que cita el perfil: Colombia Reports. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [115]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2012",
+        "valor": 1500,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «<1,500» (año o periodo: 2012). Fuente que cita el perfil: Colombia Reports. Tipo de valor: maximo.",
+        "donde": "perfil, sección «Size Estimates», nota [116]",
+        "cota": "maximo"
+      },
+      {
+        "nombre": "Tamaño ELN, 2013",
+        "valor": 2190,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «1,380-3,000» (año o periodo: 2013). Fuente que cita el perfil: Tracking Terrorism. Tipo de valor: rango. Rango 1380-3000; el valor es el punto medio.",
+        "donde": "perfil, sección «Size Estimates», nota [117]",
+        "cota": "rango",
+        "valor_min": 1380,
+        "valor_max": 3000
+      },
+      {
+        "nombre": "Tamaño ELN, 2013",
+        "valor": 3000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «3,000» (año o periodo: 2013). Fuente que cita el perfil: The Wall Street Journal. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [118]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2014",
+        "valor": 2500,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,500» (año o periodo: 2014). Fuente que cita el perfil: Pares. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [119]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2015",
+        "valor": 2000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,000» (año o periodo: 2015). Fuente que cita el perfil: Voice of America News. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [120]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2015",
+        "valor": 2000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,000» (año o periodo: 2015). Fuente que cita el perfil: BBC. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [121]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2015",
+        "valor": 2000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,000» (año o periodo: 2015). Fuente que cita el perfil: Reuters. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [122]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2015",
+        "valor": 2000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «<2,000» (año o periodo: 2015). Fuente que cita el perfil: InSight Crime. Tipo de valor: maximo.",
+        "donde": "perfil, sección «Size Estimates», nota [123]",
+        "cota": "maximo"
+      },
+      {
+        "nombre": "Tamaño ELN, 2017",
+        "valor": 2000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,000» (año o periodo: 2017). Fuente que cita el perfil: Reuters. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [124]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2018",
+        "valor": 3000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «3,000» (año o periodo: 2018). Fuente que cita el perfil: Colombia Reports. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [125]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2019",
+        "valor": 2402,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,402» (año o periodo: 2019). Fuente que cita el perfil: Reuters. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [126]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2020",
+        "valor": 2450,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,450» (año o periodo: 2020). Fuente que cita el perfil: Reuters. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [127]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2020",
+        "valor": 5400,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «5,400» (año o periodo: 2020). Fuente que cita el perfil: Journal of Americas. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [128]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2021",
+        "valor": 5000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «5,000» (año o periodo: 2021). Fuente que cita el perfil: U.S. Department of State. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [129]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño ELN, 2022",
+        "valor": 5800,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «>5,800» (año o periodo: 2022). Fuente que cita el perfil: Barron’s. Tipo de valor: minimo.",
+        "donde": "perfil, sección «Size Estimates», nota [130]",
+        "cota": "minimo"
+      },
+      {
+        "nombre": "Tamaño ELN, 2023",
+        "valor": 5000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «<5,000» (año o periodo: 2023). Fuente que cita el perfil: CIA. Tipo de valor: maximo.",
+        "donde": "perfil, sección «Size Estimates», nota [131]",
+        "cota": "maximo"
+      },
+      {
+        "nombre": "Tamaño ELN, 2024",
+        "valor": 5500,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «5,000-6,000» (año o periodo: 2024). Fuente que cita el perfil: CIA. Tipo de valor: rango. Rango 5000-6000; el valor es el punto medio.",
+        "donde": "perfil, sección «Size Estimates», nota [132]",
+        "cota": "rango",
+        "valor_min": 5000,
+        "valor_max": 6000
+      },
+      {
+        "nombre": "Tamaño ELN, 2025",
+        "valor": 6200,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «6,200» (año o periodo: 2025). Fuente que cita el perfil: Reuters. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [133]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Relación ELN–FARC: cooperación tras la carta del ELN a las FARC",
+        "valor": 2008,
+        "unidad": "año de inicio",
+        "contexto": "Hasta la desmovilización de las FARC en 2016",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [327]"
+      },
+      {
+        "nombre": "Relación ELN–Segunda Marquetalia: alianza improvisada en la frontera",
+        "valor": 2019,
+        "unidad": "año de inicio",
+        "contexto": "Terminó en agosto de 2025 con el asesinato del segundo de la Segunda Marquetalia; choques desde 2022",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [338]-[340]"
+      },
+      {
+        "nombre": "Relación ELN–33.º frente (disidencia de Calarcá): ruptura del pacto de no agresión en Catatumbo",
+        "valor": 2025,
+        "unidad": "año de ruptura",
+        "contexto": "El pacto colapsó en enero de 2025 (sin fecha de inicio en el perfil); ofensiva del ELN; en 2026 el ELN es la fuerza dominante en Norte de Santander y Cesar",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [344], [345]"
+      },
+      {
+        "nombre": "Relación ELN–Estado Mayor Central: rivalidad",
+        "valor": 2022,
+        "unidad": "año de inicio",
+        "contexto": "Choques que expulsaron al EMC de Apure (Venezuela) en 2022; el décimo frente se alinea con el EMC",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [341]-[343]"
+      },
+      {
+        "nombre": "Relación ELN–Clan del Golfo: pacto de no agresión en Simití",
+        "valor": 2016,
+        "unidad": "año de inicio",
+        "contexto": "Se rompió en 2018; desde entonces rival principal; choques en Chocó, Antioquia y Bolívar",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [352], [353]"
+      },
+      {
+        "nombre": "Relación ELN–Rastrojos: colaboración",
+        "valor": 2016,
+        "unidad": "año de inicio",
+        "contexto": "Colaboración desde 2016-2017; desde 2019 rivales menores",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [349], [350]"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Tamaño: 28 estimaciones de 1972 a 2025; después de 2019 los valores van de 2.402 (Reuters 2019) a 6.200 (Reuters 2025), y en 2020 coexisten 2.450 (Reuters) y 5.400 (Journal of the Americas): la dispersión entre fuentes del mismo año llega a un factor 2,2. Los valores de 1972 (200) y 1973 (65) provienen de una sola fuente de prensa y contrastan con los 3.250 que el NSA asigna a 1966-1973. Es el perfil con más relaciones fechadas del conjunto: CGSB 1987-1994 (el perfil de las FARC dice que se disolvió en 1992), cooperación con las FARC 2008-2016, alianza con la Segunda Marquetalia 2019 a agosto de 2025, pacto de no agresión con el 33.º frente roto en enero de 2025, rivalidad con el Estado Mayor Central (choques desde 2022), con el Clan del Golfo (pacto de 2016 en Simití; rival principal desde 2018) y con los Rastrojos (cooperación 2016-2017, rivalidad desde 2019-2020). Última modificación del perfil: 5 de junio de 2026. El catálogo F12A ya registraba el portal (`mapping-militants-stanford`) en «solo página»; esta entrada extrae las cifras y las relaciones del perfil. Las relaciones son narrativa de segunda mano (InSight Crime, La Silla Vacía, Crisis Group, Wilson Center), sin fallo ni informe oficial: sirven para explorar y como estructura, no para validar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200 text/html; HTML descargado y leído; sección «Size Estimates» analizada con un script (cada fila con año, valor, fuente y nota); relaciones leídas del texto. Perfil con «Last modified 5 de junio de 2026», nodo 465.",
+      "fecha": "2026-12"
+    },
+    "cita": "Crenshaw, M. y Robinson, K. (2025). Mapping Militants Project. Universidad Rice. https://doi.org/10.25613/G0K4-WF70. Perfil «ELN», última modificación 5 de junio de 2026. https://mappingmilitants.org/node/465/"
+  },
+  {
+    "id": "h6-mappingmilitants-auc-perfil",
+    "nombre": "Mapping Militants Project (Rice): perfil de AUC, con tamaño por año y relaciones con otros grupos",
+    "tipo": "documento",
+    "productor": "Mapping Militants Project, Universidad Rice (antes CISAC, Stanford)",
+    "url": "https://mappingmilitants.org/profiles/united-self-defense-forces-of-colombia",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html (perfil); el PDF exige iniciar sesión",
+    "cobertura": {
+      "desde": 2000,
+      "hasta": 2009,
+      "huecos": "La página no declara licencia. Los valores de tamaño son estimaciones de prensa y de informes, con fuente y sin metodología; no son una serie. Hay años con 2 y 3 estimaciones que se contradicen y décadas sin ninguna."
+    },
+    "unidad": "organizacion-año (estimación puntual con fuente)",
+    "variables": [
+      "tamaño estimado por año, con la fuente citada",
+      "relaciones fechadas con otros grupos (alianzas, pactos, rivalidades)",
+      "líderes",
+      "ámbito territorial"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tamaño AUC, 2000",
+        "valor": 30000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «30,000+» (año o periodo: 2000). Fuente que cita el perfil: Center for Justice and Accountability. Tipo de valor: minimo.",
+        "donde": "perfil, sección «Size Estimates», nota [23]",
+        "cota": "minimo"
+      },
+      {
+        "nombre": "Tamaño AUC, 2006",
+        "valor": 10000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «10,000» (año o periodo: 2006). Fuente que cita el perfil: Global Security. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [24]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño AUC, 2008",
+        "valor": null,
+        "unidad": "desmovilizados o eventos, no tamaño",
+        "contexto": "Texto original: «unknown number of active members, 30,000+ demobilized members» (año o periodo: 2008). Fuente que cita el perfil: InSight Crime. Tipo de valor: cualitativo.",
+        "donde": "perfil, sección «Size Estimates», nota [25]",
+        "cota": "cualitativo"
+      },
+      {
+        "nombre": "Tamaño AUC, 2008",
+        "valor": 20,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «20+» (año o periodo: 2008). Fuente que cita el perfil: Global Terrorism Database. Tipo de valor: minimo.",
+        "donde": "perfil, sección «Size Estimates», nota [26]",
+        "cota": "minimo"
+      },
+      {
+        "nombre": "Tamaño AUC, 2009",
+        "valor": 0,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «0» (año o periodo: 2009). Fuente que cita el perfil: Colombian Government. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [27]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Relación AUC–FARC: rivalidad armada",
+        "valor": 1997,
+        "unidad": "año de inicio",
+        "contexto": "Hasta la desmovilización de 2006; la UCDP codifica la díada de 1997 a 2005",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [51]"
+      },
+      {
+        "nombre": "Relación AUC–ELN: ataques a simpatizantes y a zonas del ELN",
+        "valor": 1997,
+        "unidad": "año de inicio según la UCDP",
+        "contexto": "El perfil no fecha el inicio; la UCDP codifica la díada de 1997 a 2004. A finales de los noventa las FARC tomaron territorio del ELN (nota [54])",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [53], [54]"
+      }
+    ],
+    "calidad": "baja",
+    "notas": "Solo 5 filas de tamaño y mal alineadas: 30.000+ (2000, Center for Justice and Accountability), 10.000 (2006, Global Security), «20+» (2008, Global Terrorism Database; casi seguro un conteo de eventos o muertes, no de miembros) y 0 (2009, Gobierno). El conteo administrativo de desmovilizados es mejor ancla que estas cifras: la ARN registra 33.354 exintegrantes de las AUC (conjunto 39pj-dba6) y el Ministerio de Justicia, 37.877 sumando los bloques (conjunto wavk-2hmm). Perfil de 2015, sin actualizar. Relaciones: rivales de las FARC y el ELN (la UCDP codifica la díada AUC contra FARC de 1997 a 2005; 2.825 muertes en sus eventos GED, que llegan a 2006); mediados de los 2000, socios con las FARC en la droga (según el perfil); sucesores: BACRIM, que dieron origen al Clan del Golfo. El catálogo F12A ya registraba el portal (`mapping-militants-stanford`) en «solo página»; esta entrada extrae las cifras y las relaciones del perfil. Las relaciones son narrativa de segunda mano (InSight Crime, La Silla Vacía, Crisis Group, Wilson Center), sin fallo ni informe oficial: sirven para explorar y como estructura, no para validar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200 text/html; HTML descargado y leído; sección «Size Estimates» analizada con un script (cada fila con año, valor, fuente y nota); relaciones leídas del texto. Perfil con «Last modified 1 de agosto de 2015», nodo 560.",
+      "fecha": "2026-12"
+    },
+    "cita": "Crenshaw, M. y Robinson, K. (2025). Mapping Militants Project. Universidad Rice. https://doi.org/10.25613/G0K4-WF70. Perfil «AUC», última modificación 1 de agosto de 2015. https://mappingmilitants.org/node/560/"
+  },
+  {
+    "id": "h6-mappingmilitants-clan-perfil",
+    "nombre": "Mapping Militants Project (Rice): perfil de Ejército Gaitanista (Clan del Golfo), con tamaño por año y relaciones con otros grupos",
+    "tipo": "documento",
+    "productor": "Mapping Militants Project, Universidad Rice (antes CISAC, Stanford)",
+    "url": "https://mappingmilitants.org/profiles/the-gaitanista-army-gulf-clan",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html (perfil); el PDF exige iniciar sesión",
+    "cobertura": {
+      "desde": 2009,
+      "hasta": 2024,
+      "huecos": "La página no declara licencia. Los valores de tamaño son estimaciones de prensa y de informes, con fuente y sin metodología; no son una serie. Hay años con 2 y 3 estimaciones que se contradicen y décadas sin ninguna."
+    },
+    "unidad": "organizacion-año (estimación puntual con fuente)",
+    "variables": [
+      "tamaño estimado por año, con la fuente citada",
+      "relaciones fechadas con otros grupos (alianzas, pactos, rivalidades)",
+      "líderes",
+      "ámbito territorial"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tamaño Ejército Gaitanista (Clan del Golfo), 2009",
+        "valor": 350,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «350» (año o periodo: 2009). Fuente que cita el perfil: Journal Article/Colombian National Police. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [71]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño Ejército Gaitanista (Clan del Golfo), 2013",
+        "valor": 2370,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,370» (año o periodo: 2013). Fuente que cita el perfil: Human Rights Watch. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [72]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño Ejército Gaitanista (Clan del Golfo), 2014",
+        "valor": 2650,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,650» (año o periodo: 2014). Fuente que cita el perfil: UN Human Rights. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [73]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño Ejército Gaitanista (Clan del Golfo), 2018",
+        "valor": 3803,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «3,803» (año o periodo: 2018). Fuente que cita el perfil: ABColombia. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [74]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño Ejército Gaitanista (Clan del Golfo), 2021",
+        "valor": 2480,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «1,700 - 3,260» (año o periodo: 2021). Fuente que cita el perfil: Indepaz. Tipo de valor: rango. Rango 1700-3260; el valor es el punto medio.",
+        "donde": "perfil, sección «Size Estimates», nota [75]",
+        "cota": "rango",
+        "valor_min": 1700,
+        "valor_max": 3260
+      },
+      {
+        "nombre": "Tamaño Ejército Gaitanista (Clan del Golfo), 2022",
+        "valor": 3260,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «3,260» (año o periodo: 2022). Fuente que cita el perfil: DIJIN Colombia. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [76]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño Ejército Gaitanista (Clan del Golfo), 2023",
+        "valor": 6015,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «6,015» (año o periodo: 2023). Fuente que cita el perfil: ABColombia. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [77]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño Ejército Gaitanista (Clan del Golfo), 2024",
+        "valor": 9000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «9,000» (año o periodo: 2024). Fuente que cita el perfil: Insight Crime. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [78]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Relación Clan del Golfo–Rastrojos: alianza",
+        "valor": 2021,
+        "unidad": "año de inicio",
+        "contexto": "Los Rastrojos habrían sido absorbidos como franquicia",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [210]-[212]"
+      },
+      {
+        "nombre": "Relación Clan del Golfo–Caparros: conflicto",
+        "valor": 2017,
+        "unidad": "año de inicio",
+        "contexto": "Los Caparros se separaron por la disposición de negociar con el gobierno; el Estado los declaró desmantelados en 2021",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [213]-[217]"
+      },
+      {
+        "nombre": "Relación Clan del Golfo–Estado Mayor Central: alianza supuesta contra el ELN (sin fecha)",
+        "valor": null,
+        "unidad": "sin fecha",
+        "contexto": "Especulada por el perfil, que a la vez cita choques en 2024 en Bolívar, Córdoba, Antioquia y Buenaventura; la UCDP codifica a EGC contra ELN y EMC en 2023: las fuentes se contradicen",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [208], [209]"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Tamaño: 8 filas de 2009 (350) a 2024 (9.000, InSight Crime). El aumento de 2022 (3.260, DIJIN) a 2023 (6.015, ABColombia) y 2024 (9.000) puede ser cambio de definición (miembros armados frente a red de apoyo) y no solo crecimiento; el perfil no lo aclara. Relaciones fechadas: rival del ELN desde 2018 (UCDP: EGC contra ELN, 2017-2025), alianza supuesta con el Estado Mayor Central contra el ELN, alianza con los Rastrojos en 2021 (absorbidos como franquicia), conflicto con los Caparros desde 2017, choques con Tren de Aragua y con las Autodefensas Conquistadoras de la Sierra Nevada (UCDP, 2012-2025). Última modificación del perfil: 5 de junio de 2026. El catálogo F12A ya registraba el portal (`mapping-militants-stanford`) en «solo página»; esta entrada extrae las cifras y las relaciones del perfil. Las relaciones son narrativa de segunda mano (InSight Crime, La Silla Vacía, Crisis Group, Wilson Center), sin fallo ni informe oficial: sirven para explorar y como estructura, no para validar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200 text/html; HTML descargado y leído; sección «Size Estimates» analizada con un script (cada fila con año, valor, fuente y nota); relaciones leídas del texto. Perfil con «Last modified 5 de junio de 2026», nodo 3049.",
+      "fecha": "2026-12"
+    },
+    "cita": "Crenshaw, M. y Robinson, K. (2025). Mapping Militants Project. Universidad Rice. https://doi.org/10.25613/G0K4-WF70. Perfil «Ejército Gaitanista (Clan del Golfo)», última modificación 5 de junio de 2026. https://mappingmilitants.org/node/3049/"
+  },
+  {
+    "id": "h6-mappingmilitants-m19-perfil",
+    "nombre": "Mapping Militants Project (Rice): perfil de M-19, con tamaño por año y relaciones con otros grupos",
+    "tipo": "documento",
+    "productor": "Mapping Militants Project, Universidad Rice (antes CISAC, Stanford)",
+    "url": "https://mappingmilitants.org/profiles/april-19-movement",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html (perfil); el PDF exige iniciar sesión",
+    "cobertura": {
+      "desde": 1985,
+      "hasta": 1987,
+      "huecos": "La página no declara licencia. Los valores de tamaño son estimaciones de prensa y de informes, con fuente y sin metodología; no son una serie. Hay años con 2 y 3 estimaciones que se contradicen y décadas sin ninguna."
+    },
+    "unidad": "organizacion-año (estimación puntual con fuente)",
+    "variables": [
+      "tamaño estimado por año, con la fuente citada",
+      "relaciones fechadas con otros grupos (alianzas, pactos, rivalidades)",
+      "líderes",
+      "ámbito territorial"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tamaño M-19, 1985",
+        "valor": 1750,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «1,500-2,000» (año o periodo: 1985). Fuente que cita el perfil: On War. Tipo de valor: rango. Rango 1500-2000; el valor es el punto medio.",
+        "donde": "perfil, sección «Size Estimates», nota [24]",
+        "cota": "rango",
+        "valor_min": 1500,
+        "valor_max": 2000
+      },
+      {
+        "nombre": "Tamaño M-19, 1987",
+        "valor": 1500,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «1,500» (año o periodo: 1987). Fuente que cita el perfil: International Institute for Strategic Studies. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [25]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño M-19, 1987",
+        "valor": 500,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «500» (año o periodo: 1987). Fuente que cita el perfil: Barco Vargas Administration. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [26]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Relación M-19 en la CGSB con FARC, ELN, EPL, Quintín Lame y PRT",
+        "valor": 1987,
+        "unidad": "año de creación de la CGSB",
+        "contexto": "El perfil no fecha el ingreso; el año sale de los perfiles de FARC, ELN y EPL. El M-19 se desmovilizó hacia 1990 (en 1990 se fusionó con otros movimientos en la AD M-19)",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [54]"
+      }
+    ],
+    "calidad": "baja",
+    "notas": "Solo 3 filas: 1.500-2.000 (1985, «On War»), 1.500 (1987, IISS) y 500 (1987, administración Barco); el NSA da 800 (rango 100-1.500) para 1978-1988 y el Ministerio de Justicia cuenta 393 desmovilizados (1990). Miembro de la CGSB. Perfil de 2015. El catálogo F12A ya registraba el portal (`mapping-militants-stanford`) en «solo página»; esta entrada extrae las cifras y las relaciones del perfil. Las relaciones son narrativa de segunda mano (InSight Crime, La Silla Vacía, Crisis Group, Wilson Center), sin fallo ni informe oficial: sirven para explorar y como estructura, no para validar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200 text/html; HTML descargado y leído; sección «Size Estimates» analizada con un script (cada fila con año, valor, fuente y nota); relaciones leídas del texto. Perfil con «Last modified 1 de agosto de 2015», nodo 330.",
+      "fecha": "2026-12"
+    },
+    "cita": "Crenshaw, M. y Robinson, K. (2025). Mapping Militants Project. Universidad Rice. https://doi.org/10.25613/G0K4-WF70. Perfil «M-19», última modificación 1 de agosto de 2015. https://mappingmilitants.org/node/330/"
+  },
+  {
+    "id": "h6-mappingmilitants-epl-perfil",
+    "nombre": "Mapping Militants Project (Rice): perfil de EPL, con tamaño por año y relaciones con otros grupos",
+    "tipo": "documento",
+    "productor": "Mapping Militants Project, Universidad Rice (antes CISAC, Stanford)",
+    "url": "https://mappingmilitants.org/profiles/popular-liberation-army",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html (perfil); el PDF exige iniciar sesión",
+    "cobertura": {
+      "desde": 1975,
+      "hasta": 2013,
+      "huecos": "La página no declara licencia. Los valores de tamaño son estimaciones de prensa y de informes, con fuente y sin metodología; no son una serie. Hay años con 2 y 3 estimaciones que se contradicen y décadas sin ninguna."
+    },
+    "unidad": "organizacion-año (estimación puntual con fuente)",
+    "variables": [
+      "tamaño estimado por año, con la fuente citada",
+      "relaciones fechadas con otros grupos (alianzas, pactos, rivalidades)",
+      "líderes",
+      "ámbito territorial"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tamaño EPL, 1975",
+        "valor": 3000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «3000» (año o periodo: 1975). Fuente que cita el perfil: Jane's Intelligence Review. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [19]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño EPL, 1985",
+        "valor": 450,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «450» (año o periodo: 1985). Fuente que cita el perfil: sin fuente. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [20]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño EPL, 1990",
+        "valor": 2000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2000» (año o periodo: 1990). Fuente que cita el perfil: El País. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [21]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño EPL, 1991",
+        "valor": 700,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «700» (año o periodo: 1991). Fuente que cita el perfil: Jane's Intelligence Review. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [22]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño EPL, 1999",
+        "valor": null,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «A few hundred» (año o periodo: 1999). Fuente que cita el perfil: LA Times. Tipo de valor: cualitativo.",
+        "donde": "perfil, sección «Size Estimates», nota [23]",
+        "cota": "cualitativo"
+      },
+      {
+        "nombre": "Tamaño EPL, Early 2000s",
+        "valor": 1000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «<1,000» (año o periodo: Early 2000s). Fuente que cita el perfil: World Terrorism. Tipo de valor: maximo.",
+        "donde": "perfil, sección «Size Estimates», nota [24]",
+        "cota": "maximo"
+      },
+      {
+        "nombre": "Tamaño EPL, 2003",
+        "valor": 500,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «500» (año o periodo: 2003). Fuente que cita el perfil: UNHCR. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [25]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño EPL, 2001",
+        "valor": 500,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «500» (año o periodo: 2001). Fuente que cita el perfil: sin fuente. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [26]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño EPL, 2011",
+        "valor": 200,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «200» (año o periodo: 2011). Fuente que cita el perfil: Jane's Intelligence Review. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [27]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño EPL, 2013",
+        "valor": 85,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «70-100» (año o periodo: 2013). Fuente que cita el perfil: Commander Megateo. Tipo de valor: rango. Rango 70-100; el valor es el punto medio.",
+        "donde": "perfil, sección «Size Estimates», nota [28]",
+        "cota": "rango",
+        "valor_min": 70,
+        "valor_max": 100
+      },
+      {
+        "nombre": "Relación EPL en la CGSB",
+        "valor": 1987,
+        "unidad": "año de inicio",
+        "contexto": "Salió en 1991 al desmovilizarse",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [47], [48]"
+      }
+    ],
+    "calidad": "baja",
+    "notas": "Diez filas de 1975 a 2013, con un valor de 1975 (3.000, Jane's) que el propio NSA no respalda (1.150 para 1984-1990) y un 1990 (2.000, El País) que se acerca al conteo de desmovilizados del Ministerio de Justicia (2.694). Miembro de la CGSB desde 1987 hasta su desmovilización de 1991. Remanente (Los Pelusos) con 70-100 en 2013 y choques con el ELN en Catatumbo en 2018 (UCDP). Perfil de 2015. El catálogo F12A ya registraba el portal (`mapping-militants-stanford`) en «solo página»; esta entrada extrae las cifras y las relaciones del perfil. Las relaciones son narrativa de segunda mano (InSight Crime, La Silla Vacía, Crisis Group, Wilson Center), sin fallo ni informe oficial: sirven para explorar y como estructura, no para validar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200 text/html; HTML descargado y leído; sección «Size Estimates» analizada con un script (cada fila con año, valor, fuente y nota); relaciones leídas del texto. Perfil con «Last modified 29 de agosto de 2015», nodo 486.",
+      "fecha": "2026-12"
+    },
+    "cita": "Crenshaw, M. y Robinson, K. (2025). Mapping Militants Project. Universidad Rice. https://doi.org/10.25613/G0K4-WF70. Perfil «EPL», última modificación 29 de agosto de 2015. https://mappingmilitants.org/node/486/"
+  },
+  {
+    "id": "h6-mappingmilitants-rastrojos-perfil",
+    "nombre": "Mapping Militants Project (Rice): perfil de Los Rastrojos, con tamaño por año y relaciones con otros grupos",
+    "tipo": "documento",
+    "productor": "Mapping Militants Project, Universidad Rice (antes CISAC, Stanford)",
+    "url": "https://mappingmilitants.org/profiles/los-rastrojos",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html (perfil); el PDF exige iniciar sesión",
+    "cobertura": {
+      "desde": 2009,
+      "hasta": 2018,
+      "huecos": "La página no declara licencia. Los valores de tamaño son estimaciones de prensa y de informes, con fuente y sin metodología; no son una serie. Hay años con 2 y 3 estimaciones que se contradicen y décadas sin ninguna."
+    },
+    "unidad": "organizacion-año (estimación puntual con fuente)",
+    "variables": [
+      "tamaño estimado por año, con la fuente citada",
+      "relaciones fechadas con otros grupos (alianzas, pactos, rivalidades)",
+      "líderes",
+      "ámbito territorial"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tamaño Los Rastrojos, 2009",
+        "valor": 1500,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «1,500+ members» (año o periodo: 2009). Fuente que cita el perfil: El Espectador. Tipo de valor: minimo.",
+        "donde": "perfil, sección «Size Estimates», nota [49]",
+        "cota": "minimo"
+      },
+      {
+        "nombre": "Tamaño Los Rastrojos, 2012",
+        "valor": 2000,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «2,000 members» (año o periodo: 2012). Fuente que cita el perfil: InSight Crime. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [50]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño Los Rastrojos, 2017",
+        "valor": 310,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «310 members» (año o periodo: 2017). Fuente que cita el perfil: InSight Crime. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [51]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Tamaño Los Rastrojos, 2018",
+        "valor": 120,
+        "unidad": "combatientes o miembros (estimación citada)",
+        "contexto": "Texto original: «120 members» (año o periodo: 2018). Fuente que cita el perfil: InSight Crime. Tipo de valor: exacto.",
+        "donde": "perfil, sección «Size Estimates», nota [52]",
+        "cota": "exacto"
+      },
+      {
+        "nombre": "Relación Rastrojos–ELN: cooperación en Cauca y Nariño (sin fecha)",
+        "valor": null,
+        "unidad": "sin fecha",
+        "contexto": "Durante la expansión del grupo; hacia 2020 choques violentos por las rutas de la frontera",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [110], [113]"
+      },
+      {
+        "nombre": "Relación Rastrojos–Tren de Aragua: alianza",
+        "valor": 2017,
+        "unidad": "año de inicio",
+        "contexto": "Según el perfil, desde 2017",
+        "donde": "perfil, sección «Relationships With Other Groups», notas [114]"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Cuatro filas: 1.500+ (2009), 2.000 (2012), 310 (2017) y 120 (2018), todas de InSight Crime o El Espectador. Relaciones: cooperación con el ELN en Cauca y Nariño y pagos a las FARC por corredores durante su expansión; rivalidad violenta con el ELN en la frontera hacia 2020; alianza con Tren de Aragua (2017); alianza con el Clan del Golfo en 2021, sin éxito, hasta su posible absorción. Última modificación del perfil: 5 de junio de 2026. El catálogo F12A ya registraba el portal (`mapping-militants-stanford`) en «solo página»; esta entrada extrae las cifras y las relaciones del perfil. Las relaciones son narrativa de segunda mano (InSight Crime, La Silla Vacía, Crisis Group, Wilson Center), sin fallo ni informe oficial: sirven para explorar y como estructura, no para validar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200 text/html; HTML descargado y leído; sección «Size Estimates» analizada con un script (cada fila con año, valor, fuente y nota); relaciones leídas del texto. Perfil con «Last modified 5 de junio de 2026», nodo 3048.",
+      "fecha": "2026-12"
+    },
+    "cita": "Crenshaw, M. y Robinson, K. (2025). Mapping Militants Project. Universidad Rice. https://doi.org/10.25613/G0K4-WF70. Perfil «Los Rastrojos», última modificación 5 de junio de 2026. https://mappingmilitants.org/node/3048/"
+  },
+  {
+    "id": "h6-nsa-v3-4-cunningham-gleditsch-salehyan",
+    "nombre": "Non-State Actor Data v3.4 (Cunningham, Gleditsch y Salehyan): capacidades militares de los rebeldes en guerras civiles, Colombia",
+    "tipo": "panel",
+    "productor": "D. E. Cunningham (Universidad de Maryland), K. S. Gleditsch (Universidad de Essex), I. Salehyan (Universidad del Norte de Texas)",
+    "url": "http://ksgleditsch.com/eacd.html",
+    "url_datos": "http://ksgleditsch.com/data/nsa_v3.4_21November2013.asc",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "asc (texto separado por tabuladores, 43 columnas, 578 filas en el mundo)",
+    "cobertura": {
+      "desde": 1946,
+      "hasta": 2011,
+      "huecos": "Siete filas para Colombia (episodios de conflicto, no años). El libro de códigos del sitio es la versión 3.3 (24-ene-2012) y dice cubrir 1946-2010, pero los datos v3.4 (21-nov-2013) llegan a 2011 en las FARC. Son rangos por episodio, no series anuales. Congelado en 2013."
+    },
+    "unidad": "episodio rebelde (grupo y periodo)",
+    "variables": [
+      "rebestimate, rebestlow, rebesthigh (tamaño de la fuerza rebelde)",
+      "rebstrength (fuerza relativa al gobierno)",
+      "centcontrol, strengthcent (mando central)",
+      "mobcap, armsproc, fightcap (capacidades)",
+      "terrcont, terrname, effterrcont (control territorial)",
+      "rebel.support, rsupname (apoyo externo)"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Tamaño de las fuerzas rebeldes: FARC, 1964-1977",
+        "valor": 500,
+        "unidad": "combatientes (rebestimate)",
+        "contexto": "Rango bajo-alto 500-500 (rebestlow, rebesthigh); fuerza relativa al gobierno (rebstrength): «much weaker»; mando central: sí; controla territorio: sí",
+        "donde": "NSA.3.4-745, columnas rebestimate, rebestlow, rebesthigh, rebstrength",
+        "valor_min": 500,
+        "valor_max": 500
+      },
+      {
+        "nombre": "Tamaño de las fuerzas rebeldes: FARC, 1978-2011",
+        "valor": 12500,
+        "unidad": "combatientes (rebestimate)",
+        "contexto": "Rango bajo-alto 5000-20000 (rebestlow, rebesthigh); fuerza relativa al gobierno (rebstrength): «weaker»; mando central: sí; controla territorio: sí",
+        "donde": "NSA.3.4-748, columnas rebestimate, rebestlow, rebesthigh, rebstrength",
+        "valor_min": 5000,
+        "valor_max": 20000
+      },
+      {
+        "nombre": "Tamaño de las fuerzas rebeldes: ELN, 1966-1973",
+        "valor": 3250,
+        "unidad": "combatientes (rebestimate)",
+        "contexto": "Rango bajo-alto 1500-5000 (rebestlow, rebesthigh); fuerza relativa al gobierno (rebstrength): «much weaker»; mando central: sí; controla territorio: sí",
+        "donde": "NSA.3.4-751, columnas rebestimate, rebestlow, rebesthigh, rebstrength",
+        "valor_min": 1500,
+        "valor_max": 5000
+      },
+      {
+        "nombre": "Tamaño de las fuerzas rebeldes: ELN, 1984-2010",
+        "valor": 3250,
+        "unidad": "combatientes (rebestimate)",
+        "contexto": "Rango bajo-alto 1500-5000 (rebestlow, rebesthigh); fuerza relativa al gobierno (rebstrength): «much weaker»; mando central: sí; controla territorio: sí",
+        "donde": "NSA.3.4-754, columnas rebestimate, rebestlow, rebesthigh, rebstrength",
+        "valor_min": 1500,
+        "valor_max": 5000
+      },
+      {
+        "nombre": "Tamaño de las fuerzas rebeldes: EPL, 1984-1990",
+        "valor": 1150,
+        "unidad": "combatientes (rebestimate)",
+        "contexto": "Rango bajo-alto 800-1500 (rebestlow, rebesthigh); fuerza relativa al gobierno (rebstrength): «much weaker»; mando central: sí; controla territorio: sí",
+        "donde": "NSA.3.4-757, columnas rebestimate, rebestlow, rebesthigh, rebstrength",
+        "valor_min": 800,
+        "valor_max": 1500
+      },
+      {
+        "nombre": "Tamaño de las fuerzas rebeldes: M-19, 1978-1988",
+        "valor": 800,
+        "unidad": "combatientes (rebestimate)",
+        "contexto": "Rango bajo-alto 100-1500 (rebestlow, rebesthigh); fuerza relativa al gobierno (rebstrength): «much weaker»; mando central: sí; controla territorio: sí",
+        "donde": "NSA.3.4-763, columnas rebestimate, rebestlow, rebesthigh, rebstrength",
+        "valor_min": 100,
+        "valor_max": 1500
+      },
+      {
+        "nombre": "Tamaño de las fuerzas rebeldes: EPL, 2004",
+        "valor": null,
+        "unidad": "combatientes (rebestimate)",
+        "contexto": "Sin estimación (NA); fuerza relativa «much weaker»; controla territorio: sí (sur de Colombia)",
+        "donde": "NSA.3.4-760"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Sirve de previo, no de serie. Dos precauciones medidas: (1) al ELN le asigna el mismo 3.250 (1.500-5.000) en 1966-1973 y en 1984-2010, aunque las estimaciones de prensa citadas por Mapping Militants para 1972-1973 son 200 y 65; (2) las FARC 1978-2011 tienen un solo rango (5.000-20.000) para 34 años en los que otras fuentes ven 2.000 (1978), 16.000-18.000 (2001-2007) y 7.000 (2013), de modo que el punto medio 12.500 no representa ningún año. Lo que sí aporta: codificación homogénea de la fuerza relativa al Estado (FARC «weaker» frente a ELN, EPL y M-19 «much weaker»), mando central, control territorial y apoyo externo (Cuba para las FARC y el M-19). Citar la versión (3.4) y el libro de códigos (3.3).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200 para la página, el .asc (el content-type sale como application/pgp-signature, pero el contenido es una tabla de texto) y el libro de códigos PDF. El .asc se descargó (156.045 bytes) y se leyó con Python: 578 filas, 7 de Colombia; el libro de códigos se convirtió a texto y se leyeron las definiciones de rebestimate, rebstrength, terrcont y rebel.support.",
+      "fecha": "2026-12"
+    },
+    "cita": "Cunningham, D. E., Gleditsch, K. S. y Salehyan, I. (2013). «Non-State Actors in Civil Wars: A New Dataset». Conflict Management and Peace Science 30(5): 516-531 (volumen y páginas citados de memoria, no verificados en esta sesión). Datos v3.4 del 21-nov-2013 y libro de códigos v3.3 en http://ksgleditsch.com/eacd.html"
+  },
+  {
+    "id": "h6-wdi-ms-mil-totl-p1-personal-fuerzas-armadas",
+    "nombre": "WDI MS.MIL.TOTL.P1: personal de las fuerzas armadas, total (Colombia)",
+    "tipo": "api",
+    "productor": "Banco Mundial (WDI), con datos de The Military Balance, IISS",
+    "url": "https://api.worldbank.org/v2/indicator/MS.MIL.TOTL.P1?format=json",
+    "url_datos": "https://api.worldbank.org/v2/country/COL/indicator/MS.MIL.TOTL.P1?format=json&per_page=100",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0 (la que el catálogo F01 registra para WDI)",
+    "formato": "api",
+    "cobertura": {
+      "desde": 1985,
+      "hasta": 2020,
+      "huecos": "33 valores de 66 años: faltan 1986-1988 y todo antes de 1985 y después de 2020. Valores repetidos de un año a otro (por ejemplo, 233.300 en 1996-1998; 481.000 en 2017-2019), señal de datos arrastrados. Actualizado en el API el 11-nov-2026."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "MS.MIL.TOTL.P1 (personas)",
+      "MS.MIL.TOTL.TF.ZS (porcentaje de la fuerza laboral, 1990-2020)"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Personal de las fuerzas armadas de Colombia, 1985",
+        "valor": 66200,
+        "unidad": "personas",
+        "contexto": "IISS The Military Balance vía WDI; incluye fuerzas paramilitares si su entrenamiento, organización, equipo y control indican que pueden apoyar o reemplazar a las regulares",
+        "donde": "MS.MIL.TOTL.P1, país COL"
+      },
+      {
+        "nombre": "Personal de las fuerzas armadas de Colombia, 1990",
+        "valor": 110000,
+        "unidad": "personas",
+        "contexto": "IISS The Military Balance vía WDI; incluye fuerzas paramilitares si su entrenamiento, organización, equipo y control indican que pueden apoyar o reemplazar a las regulares",
+        "donde": "MS.MIL.TOTL.P1, país COL"
+      },
+      {
+        "nombre": "Personal de las fuerzas armadas de Colombia, 1994",
+        "valor": 146000,
+        "unidad": "personas",
+        "contexto": "IISS The Military Balance vía WDI; incluye fuerzas paramilitares si su entrenamiento, organización, equipo y control indican que pueden apoyar o reemplazar a las regulares",
+        "donde": "MS.MIL.TOTL.P1, país COL"
+      },
+      {
+        "nombre": "Personal de las fuerzas armadas de Colombia, 1995",
+        "valor": 233400,
+        "unidad": "personas",
+        "contexto": "IISS The Military Balance vía WDI; incluye fuerzas paramilitares si su entrenamiento, organización, equipo y control indican que pueden apoyar o reemplazar a las regulares",
+        "donde": "MS.MIL.TOTL.P1, país COL"
+      },
+      {
+        "nombre": "Personal de las fuerzas armadas de Colombia, 2000",
+        "valor": 247000,
+        "unidad": "personas",
+        "contexto": "IISS The Military Balance vía WDI; incluye fuerzas paramilitares si su entrenamiento, organización, equipo y control indican que pueden apoyar o reemplazar a las regulares",
+        "donde": "MS.MIL.TOTL.P1, país COL"
+      },
+      {
+        "nombre": "Personal de las fuerzas armadas de Colombia, 2005",
+        "valor": 336000,
+        "unidad": "personas",
+        "contexto": "IISS The Military Balance vía WDI; incluye fuerzas paramilitares si su entrenamiento, organización, equipo y control indican que pueden apoyar o reemplazar a las regulares",
+        "donde": "MS.MIL.TOTL.P1, país COL"
+      },
+      {
+        "nombre": "Personal de las fuerzas armadas de Colombia, 2010",
+        "valor": 441828,
+        "unidad": "personas",
+        "contexto": "IISS The Military Balance vía WDI; incluye fuerzas paramilitares si su entrenamiento, organización, equipo y control indican que pueden apoyar o reemplazar a las regulares",
+        "donde": "MS.MIL.TOTL.P1, país COL"
+      },
+      {
+        "nombre": "Personal de las fuerzas armadas de Colombia, 2015",
+        "valor": 481100,
+        "unidad": "personas",
+        "contexto": "IISS The Military Balance vía WDI; incluye fuerzas paramilitares si su entrenamiento, organización, equipo y control indican que pueden apoyar o reemplazar a las regulares",
+        "donde": "MS.MIL.TOTL.P1, país COL"
+      },
+      {
+        "nombre": "Personal de las fuerzas armadas de Colombia, 2019",
+        "valor": 481000,
+        "unidad": "personas",
+        "contexto": "IISS The Military Balance vía WDI; incluye fuerzas paramilitares si su entrenamiento, organización, equipo y control indican que pueden apoyar o reemplazar a las regulares",
+        "donde": "MS.MIL.TOTL.P1, país COL"
+      },
+      {
+        "nombre": "Personal de las fuerzas armadas de Colombia, 2020",
+        "valor": 428000,
+        "unidad": "personas",
+        "contexto": "IISS The Military Balance vía WDI; incluye fuerzas paramilitares si su entrenamiento, organización, equipo y control indican que pueden apoyar o reemplazar a las regulares",
+        "donde": "MS.MIL.TOTL.P1, país COL"
+      },
+      {
+        "nombre": "Salto de 1994 a 1995 en la serie WDI",
+        "valor": 87400,
+        "unidad": "personas",
+        "contexto": "146.000 en 1994 y 233.400 en 1995 (+60 %), mientras la serie COW NMC v7 queda en 146.000. Desde 1985 hasta 1994 las dos series son idénticas (salvo 200 personas en 1985). Hipótesis, no verificada: desde 1995 la fuente suma la Policía Nacional.",
+        "donde": "cálculo propio, MS.MIL.TOTL.P1 contra NMC v7 (milper)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Del 66.200 de 1985 al 481.100 de 2015-2016 (máximo 481.200 en 2018), con una caída a 428.000 en 2020. Mide fuerzas armadas más paramilitares con rol militar; el salto de 1994 a 1995 sugiere que desde entonces suma fuerzas policiales (hipótesis no verificada). No mezclar con la serie COW NMC en una misma regresión sin ajustar el cambio de definición: NMC solo cuenta fuerzas militares. Para la fuerza relativa del Estado frente a los armados conviene correr las dos y reportar la banda. El gasto militar (MS.MIL.XPND.GD.ZS, 1960-2025, proviene de SIPRI) ya está en el catálogo F18.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200 application/json; serie descargada (13.884 bytes) y leída: 66 filas, 33 con valor, 1985-2020. Metadatos del indicador leídos (fuente: The Military Balance, IISS). La página data.worldbank.org del indicador da 403 a curl; se usa el API.",
+      "fecha": "2026-12"
+    },
+    "cita": "Banco Mundial, World Development Indicators, MS.MIL.TOTL.P1, a partir de IISS, The Military Balance. https://api.worldbank.org/v2/indicator/MS.MIL.TOTL.P1"
+  },
+  {
+    "id": "h6-cow-nmc-v7-personal-militar-colombia",
+    "nombre": "Correlates of War, National Material Capabilities v7.0: personal militar (milper) y gasto militar de Colombia, 1831-2022",
+    "tipo": "serie",
+    "productor": "Correlates of War Project (anfitriones: A. Enterline y M. Greig, UNT; desde la v8, J. Chin, Carnegie Mellon)",
+    "url": "https://correlatesofwar.org/data-sets/national-material-capabilities/",
+    "url_datos": "https://correlatesofwar.org/wp-content/uploads/NMCv7.zip",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "zip con csv, dta y txt (NMC-70-abridged); documentación PDF",
+    "cobertura": {
+      "desde": 1831,
+      "hasta": 2022,
+      "huecos": "192 años para Colombia. La documentación dice que la serie de personal cubre 1816-2012 en su texto, pero el archivo trae hasta 2022 (campo version = 2025). Desde 2017 el valor se repite (293 mil) y 2021-2022 baja a 256 mil sin que lo explique la documentación."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "milper (personal militar, miles)",
+      "milex (gasto militar, miles de dólares corrientes)",
+      "cinc (índice compuesto de capacidades)"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Personal militar de Colombia (milper), 1970",
+        "valor": 45000,
+        "unidad": "personas",
+        "contexto": "Fuerzas bajo mando del gobierno nacional, activas, de tierra, mar y aire, al 1.º de enero; excluye insurgentes y, en general, policías",
+        "donde": "NMC-70-abridged.csv, stateabb = COL, columna milper (en miles)"
+      },
+      {
+        "nombre": "Personal militar de Colombia (milper), 1975",
+        "valor": 50000,
+        "unidad": "personas",
+        "contexto": "Fuerzas bajo mando del gobierno nacional, activas, de tierra, mar y aire, al 1.º de enero; excluye insurgentes y, en general, policías",
+        "donde": "NMC-70-abridged.csv, stateabb = COL, columna milper (en miles)"
+      },
+      {
+        "nombre": "Personal militar de Colombia (milper), 1980",
+        "valor": 60000,
+        "unidad": "personas",
+        "contexto": "Fuerzas bajo mando del gobierno nacional, activas, de tierra, mar y aire, al 1.º de enero; excluye insurgentes y, en general, policías",
+        "donde": "NMC-70-abridged.csv, stateabb = COL, columna milper (en miles)"
+      },
+      {
+        "nombre": "Personal militar de Colombia (milper), 1985",
+        "valor": 66000,
+        "unidad": "personas",
+        "contexto": "Fuerzas bajo mando del gobierno nacional, activas, de tierra, mar y aire, al 1.º de enero; excluye insurgentes y, en general, policías",
+        "donde": "NMC-70-abridged.csv, stateabb = COL, columna milper (en miles)"
+      },
+      {
+        "nombre": "Personal militar de Colombia (milper), 1990",
+        "valor": 110000,
+        "unidad": "personas",
+        "contexto": "Fuerzas bajo mando del gobierno nacional, activas, de tierra, mar y aire, al 1.º de enero; excluye insurgentes y, en general, policías",
+        "donde": "NMC-70-abridged.csv, stateabb = COL, columna milper (en miles)"
+      },
+      {
+        "nombre": "Personal militar de Colombia (milper), 1995",
+        "valor": 146000,
+        "unidad": "personas",
+        "contexto": "Fuerzas bajo mando del gobierno nacional, activas, de tierra, mar y aire, al 1.º de enero; excluye insurgentes y, en general, policías",
+        "donde": "NMC-70-abridged.csv, stateabb = COL, columna milper (en miles)"
+      },
+      {
+        "nombre": "Personal militar de Colombia (milper), 2000",
+        "valor": 152000,
+        "unidad": "personas",
+        "contexto": "Fuerzas bajo mando del gobierno nacional, activas, de tierra, mar y aire, al 1.º de enero; excluye insurgentes y, en general, policías",
+        "donde": "NMC-70-abridged.csv, stateabb = COL, columna milper (en miles)"
+      },
+      {
+        "nombre": "Personal militar de Colombia (milper), 2005",
+        "valor": 207000,
+        "unidad": "personas",
+        "contexto": "Fuerzas bajo mando del gobierno nacional, activas, de tierra, mar y aire, al 1.º de enero; excluye insurgentes y, en general, policías",
+        "donde": "NMC-70-abridged.csv, stateabb = COL, columna milper (en miles)"
+      },
+      {
+        "nombre": "Personal militar de Colombia (milper), 2010",
+        "valor": 285000,
+        "unidad": "personas",
+        "contexto": "Fuerzas bajo mando del gobierno nacional, activas, de tierra, mar y aire, al 1.º de enero; excluye insurgentes y, en general, policías",
+        "donde": "NMC-70-abridged.csv, stateabb = COL, columna milper (en miles)"
+      },
+      {
+        "nombre": "Personal militar de Colombia (milper), 2015",
+        "valor": 297000,
+        "unidad": "personas",
+        "contexto": "Fuerzas bajo mando del gobierno nacional, activas, de tierra, mar y aire, al 1.º de enero; excluye insurgentes y, en general, policías",
+        "donde": "NMC-70-abridged.csv, stateabb = COL, columna milper (en miles)"
+      },
+      {
+        "nombre": "Personal militar de Colombia (milper), 2020",
+        "valor": 293000,
+        "unidad": "personas",
+        "contexto": "Fuerzas bajo mando del gobierno nacional, activas, de tierra, mar y aire, al 1.º de enero; excluye insurgentes y, en general, policías",
+        "donde": "NMC-70-abridged.csv, stateabb = COL, columna milper (en miles)"
+      },
+      {
+        "nombre": "Posible error en milper de 1960",
+        "valor": 18000,
+        "unidad": "personas",
+        "contexto": "El valor de 1960 (18 mil) está lejos de los de 1961-1969 (50-55 mil)",
+        "donde": "NMC-70-abridged.csv, año 1960"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la única serie de pie de fuerza de acceso abierto que llega a 1970-1984 (45 mil en 1970; 66 mil en 1985; 110 mil en 1990). Fuentes: ACDA/WMEAT para 1961-1999 e IISS desde 2002, con criterios de exclusión de la policía y de milicias. Coincide con WDI/IISS hasta 1994 y se separa desde 1995 (en 2010, 285 mil frente a 441.828). Por su regla de excluir policías y fuerzas de seguridad interna, lo más probable es que no incluya a la Policía Nacional (hipótesis apoyada en que su serie se separa de la de IISS en 1995); la serie de la Policía no se encontró (ver la nota H6). No hay otra fuente abierta de pie de fuerza por año: antes de usarla en M4 se contrasta con las cifras del Ministerio de Defensa, que aquí no se pudieron verificar.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200 application/zip (4,7 MB); descargado; el zip trae documentación v7 (PDF, 20-feb-2026), versión abreviada (csv, dta, txt) y suplementaria. Se extrajeron las filas de Colombia (192) a un csv; se leyó la definición de milper en el PDF.",
+      "fecha": "2026-12"
+    },
+    "cita": "Correlates of War Project. National Material Capabilities (NMC) Data, versión 7.0 (documentación del 20-feb-2026; periodo 1816-2022). https://correlatesofwar.org/data-sets/national-material-capabilities/ . Base teórica: Singer, Bremer y Stuckey (1972) y Singer (1987), citados en la documentación."
+  },
+  {
+    "id": "h6-sipri-milex-1949-2025",
+    "nombre": "SIPRI Military Expenditure Database 1949-2025 (Colombia): gasto militar en moneda local, dólares constantes, porcentaje del PIB y del gasto público",
+    "tipo": "serie",
+    "productor": "Stockholm International Peace Research Institute (SIPRI)",
+    "url": "https://www.sipri.org/databases/milex",
+    "url_datos": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
+    "acceso": "abierto",
+    "licencia": "Uso no comercial abierto; el uso comercial exige autorización de SIPRI (página del portal)",
+    "formato": "xlsx (10 hojas)",
+    "cobertura": {
+      "desde": 1958,
+      "hasta": 2025,
+      "huecos": "Colombia tiene 68 valores en moneda local y porcentaje del PIB (1958-2025), 38 en porcentaje del gasto público y gasto per cápita (1988-2025). La nota de SIPRI dice que las cifras de 2002-2007 incluyen asignaciones especiales del impuesto de guerra del decreto de agosto de 2002."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "gasto militar en moneda local",
+      "dólares constantes de 2024",
+      "dólares corrientes",
+      "porcentaje del PIB",
+      "per cápita",
+      "porcentaje del gasto público"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Gasto militar de Colombia, porcentaje del PIB, 1970",
+        "valor": 2.26,
+        "unidad": "porcentaje del PIB",
+        "contexto": "Hoja «Share of GDP»",
+        "donde": "SIPRI-Milex-data-1949-2025_v1.2.xlsx, hoja Share of GDP, fila Colombia"
+      },
+      {
+        "nombre": "Gasto militar de Colombia, porcentaje del PIB, 1990",
+        "valor": 1.86,
+        "unidad": "porcentaje del PIB",
+        "contexto": "Hoja «Share of GDP»",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Gasto militar de Colombia, porcentaje del PIB, 2002",
+        "valor": 3.42,
+        "unidad": "porcentaje del PIB",
+        "contexto": "Hoja «Share of GDP»; incluye asignaciones del impuesto de guerra",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Gasto militar de Colombia, porcentaje del PIB, 2010",
+        "valor": 3.64,
+        "unidad": "porcentaje del PIB",
+        "contexto": "Hoja «Share of GDP»; máximo del periodo mostrado",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Gasto militar de Colombia, porcentaje del PIB, 2025",
+        "valor": 3.2,
+        "unidad": "porcentaje del PIB",
+        "contexto": "Hoja «Share of GDP»",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Gasto militar de Colombia, millones de dólares constantes de 2024, 1970",
+        "valor": 900,
+        "unidad": "millones de USD de 2024",
+        "contexto": "Hoja «Constant (2024) US$»",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Gasto militar de Colombia, millones de dólares constantes de 2024, 2002",
+        "valor": 6042,
+        "unidad": "millones de USD de 2024",
+        "contexto": "Hoja «Constant (2024) US$»",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Gasto militar de Colombia, millones de dólares constantes de 2024, 2025",
+        "valor": 13744,
+        "unidad": "millones de USD de 2024",
+        "contexto": "Hoja «Constant (2024) US$»",
+        "donde": "ídem"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la fuente del gasto militar de WDI (MS.MIL.XPND.GD.ZS, ya en el catálogo F18, que trae 1960-2025); la entrada agrega la serie en moneda local y en dólares constantes, que sirve para el costo del armado del Estado. El archivo no trae personal: dividir el gasto por los efectivos de NMC o de WDI mezcla definiciones distintas (SIPRI no precisa si incluye la Policía Nacional) y no se hizo aquí.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200 para la página y para el xlsx; el xlsx (922.552 bytes) se descargó y se leyó con un lector propio de xlsx (sin instalar nada): hojas, fila de Colombia, años con dato y la nota al pie de Colombia.",
+      "fecha": "2026-12"
+    },
+    "cita": "SIPRI Military Expenditure Database 1949-2025 (versión v1.2, 2026). https://www.sipri.org/databases/milex"
+  },
+  {
+    "id": "h6-arn-desmovilizados-por-grupo-y-anio",
+    "nombre": "ARN: estadísticas de las personas desmovilizadas que han ingresado al proceso de reintegración (por ex grupo, año de desmovilización, tipo y municipio de residencia)",
+    "tipo": "microdatos",
+    "productor": "Agencia para la Reincorporación y la Normalización (ARN)",
+    "url": "https://www.datos.gov.co/d/39pj-dba6",
+    "url_datos": "https://www.datos.gov.co/resource/39pj-dba6.csv",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "csv (API SoQL)",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2026,
+      "huecos": "Cubre a quienes la ARN registró (56.874 personas en el conteo por grupo y año), no a todos los desmovilizados: el Ministerio de Justicia cuenta 31.877 desmovilizados colectivamente por el decreto 3360 de 2003 (conjunto s44d-v5fw) y aquí las AUC suman 30.680 colectivos y 2.674 individuales. El municipio es el de residencia actual, no el de operación. Corte 31-oct-2026, actualizado el 30-nov-2026. Las desmovilizaciones de 1990-1994 (M-19, EPL, otros) no están."
+    },
+    "unidad": "individuo (microdato anonimizado, 56.874 filas agregables)",
+    "variables": [
+      "ex_grupo",
+      "a_o_desmovilizaci_n",
+      "tipo_de_desmovilizaci_n (individual o colectiva)",
+      "departamento y municipio de residencia",
+      "edad, sexo, situación en el proceso"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Desmovilizados de AUC en 2003 (ARN)",
+        "valor": 1287,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de AUC en 2004 (ARN)",
+        "valor": 3211,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de AUC en 2005 (ARN)",
+        "valor": 10847,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de AUC en 2006 (ARN)",
+        "valor": 17663,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de FARC en 2003 (ARN)",
+        "valor": 839,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de FARC en 2004 (ARN)",
+        "valor": 902,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de FARC en 2005 (ARN)",
+        "valor": 896,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de FARC en 2006 (ARN)",
+        "valor": 1564,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de FARC en 2007 (ARN)",
+        "valor": 2164,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de FARC en 2008 (ARN)",
+        "valor": 2377,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de FARC en 2009 (ARN)",
+        "valor": 2052,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de FARC en 2010 (ARN)",
+        "valor": 1615,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de FARC en 2011 (ARN)",
+        "valor": 1033,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de FARC en 2012 (ARN)",
+        "valor": 773,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de ELN en 2003 (ARN)",
+        "valor": 281,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de ELN en 2004 (ARN)",
+        "valor": 224,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de ELN en 2005 (ARN)",
+        "valor": 251,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de ELN en 2006 (ARN)",
+        "valor": 316,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de ELN en 2007 (ARN)",
+        "valor": 360,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de ELN en 2008 (ARN)",
+        "valor": 299,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de ELN en 2009 (ARN)",
+        "valor": 468,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de ELN en 2010 (ARN)",
+        "valor": 290,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de ELN en 2011 (ARN)",
+        "valor": 158,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de ELN en 2012 (ARN)",
+        "valor": 101,
+        "unidad": "personas",
+        "contexto": "Personas del ex_grupo que entraron al sistema de la ARN según el año de desmovilización (individual y colectiva sumadas)",
+        "donde": "39pj-dba6, conteo por ex_grupo y a_o_desmovilizaci_n"
+      },
+      {
+        "nombre": "Desmovilizados de FARC en 2016 (ARN)",
+        "valor": 410,
+        "unidad": "personas",
+        "contexto": "Solo la rama de desmovilización individual y colectiva de la ley anterior; el Acuerdo de 2016 se cuenta en otro conjunto (jenm-aku6)",
+        "donde": "39pj-dba6"
+      },
+      {
+        "nombre": "Total de AUC en el conjunto",
+        "valor": 33354,
+        "unidad": "personas",
+        "contexto": "Colectiva 30.680; individual 2.674",
+        "donde": "39pj-dba6"
+      },
+      {
+        "nombre": "Total de FARC en el conjunto",
+        "valor": 17818,
+        "unidad": "personas",
+        "contexto": "Individual 17.639; colectiva 179",
+        "donde": "39pj-dba6"
+      },
+      {
+        "nombre": "Total de ELN en el conjunto",
+        "valor": 4796,
+        "unidad": "personas",
+        "contexto": "Todos individuales",
+        "donde": "39pj-dba6"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Da lo que le faltaba al hueco: el flujo anual de salida de los armados por grupo, con el pico de las AUC (1.287, 3.211, 10.847 y 17.663 en 2003-2006: 33.008 en cuatro años, el «vacío» que usa M4) y la erosión de las FARC (de 839 en 2003 a 2.377 en 2008, entre 5 % y 13 % del tamaño estimado en esos años). Flujo no es stock: una salida de 2.377 en 2008 frente a un tamaño de 18.000 (Colombia Journal 2007) da una tasa de 13 %, pero ese denominador es de otra fuente y de otro año. Los microdatos son anonimizados; en la capa pública solo van agregados, nunca filas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: API de metadatos y SoQL; se agregó por ex_grupo, año y tipo (160 combinaciones; muestra en arn_39pj_agregado.csv); curl 200 para la página y para el csv.",
+      "fecha": "2026-12"
+    },
+    "cita": "Agencia para la Reincorporación y la Normalización (ARN). «Estadísticas de las personas desmovilizadas que han ingresado al proceso de reintegración». datos.gov.co, 39pj-dba6, corte 31-oct-2026."
+  },
+  {
+    "id": "h6-arn-historico-personas-desmovilizadas",
+    "nombre": "ARN: histórico de personas desmovilizadas (por año de desmovilización y departamento de residencia)",
+    "tipo": "serie",
+    "productor": "Agencia para la Reincorporación y la Normalización (ARN)",
+    "url": "https://www.datos.gov.co/d/uea5-is6n",
+    "url_datos": "https://www.datos.gov.co/resource/uea5-is6n.csv",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "csv (API SoQL)",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2026,
+      "huecos": "Sin grupo armado. Corte 31-oct-2026. El total (63.279) no coincide con el de 39pj-dba6 (56.874): son dos cortes del sistema de la ARN con depuraciones distintas."
+    },
+    "unidad": "departamento-anual",
+    "variables": [
+      "anhodesmovilizacion",
+      "departamento de residencia",
+      "numerodesmovilizados"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Desmovilizados registrados con año de desmovilización 2003",
+        "valor": 3511,
+        "unidad": "personas",
+        "contexto": "Suma de todos los departamentos",
+        "donde": "uea5-is6n, numerodesmovilizados"
+      },
+      {
+        "nombre": "Desmovilizados registrados con año de desmovilización 2004",
+        "valor": 5576,
+        "unidad": "personas",
+        "contexto": "Suma de todos los departamentos",
+        "donde": "uea5-is6n, numerodesmovilizados"
+      },
+      {
+        "nombre": "Desmovilizados registrados con año de desmovilización 2005",
+        "valor": 13236,
+        "unidad": "personas",
+        "contexto": "Suma de todos los departamentos",
+        "donde": "uea5-is6n, numerodesmovilizados"
+      },
+      {
+        "nombre": "Desmovilizados registrados con año de desmovilización 2006",
+        "valor": 21005,
+        "unidad": "personas",
+        "contexto": "Suma de todos los departamentos",
+        "donde": "uea5-is6n, numerodesmovilizados"
+      },
+      {
+        "nombre": "Desmovilizados registrados con año de desmovilización 2007",
+        "valor": 2950,
+        "unidad": "personas",
+        "contexto": "Suma de todos los departamentos",
+        "donde": "uea5-is6n, numerodesmovilizados"
+      },
+      {
+        "nombre": "Desmovilizados registrados con año de desmovilización 2008",
+        "valor": 3008,
+        "unidad": "personas",
+        "contexto": "Suma de todos los departamentos",
+        "donde": "uea5-is6n, numerodesmovilizados"
+      },
+      {
+        "nombre": "Desmovilizados registrados con año de desmovilización 2010",
+        "valor": 2229,
+        "unidad": "personas",
+        "contexto": "Suma de todos los departamentos",
+        "donde": "uea5-is6n, numerodesmovilizados"
+      },
+      {
+        "nombre": "Desmovilizados registrados con año de desmovilización 2016",
+        "valor": 730,
+        "unidad": "personas",
+        "contexto": "Suma de todos los departamentos",
+        "donde": "uea5-is6n, numerodesmovilizados"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Útil como control cruzado de los totales por año: 2005 y 2006 son los picos (13.236 y 21.005). Sirve para el reparto departamental de la salida de armados; el departamento es de residencia, no de operación.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: API de metadatos y csv (734 filas) descargado y sumado por año.",
+      "fecha": "2026-12"
+    },
+    "cita": "ARN. «Histórico de personas desmovilizadas». datos.gov.co, uea5-is6n, corte 31-oct-2026."
+  },
+  {
+    "id": "h6-minjusticia-desmovilizaciones-por-grupo-armado",
+    "nombre": "Ministerio de Justicia: desmovilizaciones por grupo armado y departamento (acumulado, 1990-2015 aprox.)",
+    "tipo": "serie",
+    "productor": "Ministerio de Justicia y del Derecho",
+    "url": "https://www.datos.gov.co/d/wavk-2hmm",
+    "url_datos": "https://www.datos.gov.co/resource/wavk-2hmm.csv",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "csv (API SoQL)",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2015,
+      "huecos": "Acumulado sin año: solo distingue el grupo y el departamento donde ocurrió la desmovilización. Los años se aproximan con el régimen legal (conjunto s44d-v5fw; el más reciente que lista es el decreto 1069 de 2015). No se verificó si las 18.294 de las FARC incluyen las del Acuerdo de 2016. Actualizado el 2-jul-2025. Total 65.464 personas."
+    },
+    "unidad": "departamento-grupo (acumulado)",
+    "variables": [
+      "nombre_grupo_armado",
+      "departamento",
+      "total"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Desmovilizados de las FARC (acumulado)",
+        "valor": 18294,
+        "unidad": "personas",
+        "contexto": "Fuerzas Armadas Revolucionarias de Colombia",
+        "donde": "wavk-2hmm, suma por nombre_grupo_armado"
+      },
+      {
+        "nombre": "Desmovilizados del ELN (acumulado)",
+        "valor": 4196,
+        "unidad": "personas",
+        "contexto": "Ejército de Liberación Nacional",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Desmovilizados del EPL (acumulado)",
+        "valor": 2694,
+        "unidad": "personas",
+        "contexto": "Ejército Popular de Liberación (1991)",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Desmovilizados del M-19 (acumulado)",
+        "valor": 393,
+        "unidad": "personas",
+        "contexto": "Movimiento 19 de Abril (1990)",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Desmovilizados de la CRS (acumulado)",
+        "valor": 893,
+        "unidad": "personas",
+        "contexto": "Corriente de Renovación Socialista",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Desmovilizados del Bloque Central Bolívar (acumulado)",
+        "valor": 8686,
+        "unidad": "personas",
+        "contexto": "Bloque de las AUC",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Desmovilizados de las Autodefensas Campesinas de Córdoba y Urabá (acumulado)",
+        "valor": 26026,
+        "unidad": "personas",
+        "contexto": "Nombre tal como aparece en el conjunto (bloque o grupo de las AUC)",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Desmovilizados de las Autodefensas Campesinas del Magdalena Medio (acumulado)",
+        "valor": 2302,
+        "unidad": "personas",
+        "contexto": "Bloque de las AUC",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "Total acumulado",
+        "valor": 65464,
+        "unidad": "personas",
+        "contexto": "Colectivas 37.434, individuales 28.014 (conjunto gkbc-gw7x)",
+        "donde": "wavk-2hmm"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Anclas administrativas del tamaño al desmovilizarse: M-19 393 (el NSA da 800, el perfil de Mapping Militants 500-1.500 en 1987), EPL 2.694 (NSA 1.150; Mapping Militants 2.000 en 1990), AUC unas 37.900 sumando bloques (la cifra de Mapping Militants de 10.000 para 2006 queda muy por debajo). Un desmovilizado no es necesariamente un combatiente: incluye apoyo y, en las AUC, se ha debatido el conteo; esto no se verificó aquí. El conjunto hermano gkbc-gw7x separa colectivas (37.434) e individuales (28.014).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: API de metadatos y csv completo (272 filas) descargado y sumado por grupo; curl 200 en la página.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Justicia y del Derecho. «Desmovilizaciones por grupo armado». datos.gov.co, wavk-2hmm, actualizado 2-jul-2025."
+  },
+  {
+    "id": "h6-minjusticia-desmovilizaciones-por-regimen-legal",
+    "nombre": "Ministerio de Justicia: desmovilizaciones por régimen legal (decretos y leyes de 1990 a 2015) y departamento",
+    "tipo": "serie",
+    "productor": "Ministerio de Justicia y del Derecho",
+    "url": "https://www.datos.gov.co/d/s44d-v5fw",
+    "url_datos": "https://www.datos.gov.co/resource/s44d-v5fw.csv",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "csv (API SoQL)",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2015,
+      "huecos": "Sin año: el régimen legal fecha aproximadamente cada ola (decreto 206 de 1990, decreto 213 y 1943 de 1991, ley 104 de 1993, decreto 1385 de 1994, ley 418 de 1997, decreto 128 y 3360 de 2003, decreto 3391 de 2006, decreto 1059 de 2008). Actualizado el 16-sep-2025."
+    },
+    "unidad": "departamento-régimen (acumulado)",
+    "variables": [
+      "normatividad",
+      "departamento",
+      "total"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Desmovilizados colectivamente (decreto 3360 de 2003)",
+        "valor": 31877,
+        "unidad": "personas",
+        "contexto": "Régimen de la desmovilización de las AUC",
+        "donde": "s44d-v5fw"
+      },
+      {
+        "nombre": "Desmovilizados individualmente (decreto 128 de 2003)",
+        "valor": 23022,
+        "unidad": "personas",
+        "contexto": "Régimen de las desmovilizaciones individuales desde 2003",
+        "donde": "s44d-v5fw"
+      },
+      {
+        "nombre": "Desmovilizados colectivamente privados de libertad (decreto 3391 de 2006)",
+        "valor": 3559,
+        "unidad": "personas",
+        "contexto": "",
+        "donde": "s44d-v5fw"
+      },
+      {
+        "nombre": "Desmovilizados individualmente (decreto 213 de 1991)",
+        "valor": 2219,
+        "unidad": "personas",
+        "contexto": "Ola de 1990-1991",
+        "donde": "s44d-v5fw"
+      },
+      {
+        "nombre": "Desmovilizados individualmente (decreto 1385 de 1994)",
+        "valor": 1205,
+        "unidad": "personas",
+        "contexto": "",
+        "donde": "s44d-v5fw"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Su valor es fechar las olas de desmovilización de 1990-1998, para las que no hay otro conteo abierto. Los 31.877 del decreto 3360 de 2003 son cercanos a los 30.680 colectivos de las AUC en el conjunto de la ARN (39pj-dba6).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: API de metadatos y csv (186 filas) descargado y sumado por régimen.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Justicia y del Derecho. «Desmovilizaciones por régimen legal». datos.gov.co, s44d-v5fw, actualizado 16-sep-2025."
+  },
+  {
+    "id": "h6-mindefensa-desmovilizacion-individual-eln",
+    "nombre": "MinDefensa: desmovilización individual (el conjunto solo trae el ELN), por municipio y fecha, 2002-2026",
+    "tipo": "eventos",
+    "productor": "Ministerio de Defensa Nacional",
+    "url": "https://www.datos.gov.co/d/3pur-d5ez",
+    "url_datos": "https://www.datos.gov.co/resource/3pur-d5ez.csv",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "csv (API SoQL)",
+    "cobertura": {
+      "desde": 2002,
+      "hasta": 2026,
+      "huecos": "El nombre sugiere todos los grupos, pero el campo grupo solo vale «ELN» en las 5.284 filas (5.313 personas); no hay FARC ni AUC. El municipio es el de presentación, no el de operación. Corte hasta el 24-sep-2026."
+    },
+    "unidad": "evento-municipio-fecha",
+    "variables": [
+      "fecha",
+      "departamento y municipio (códigos DANE)",
+      "grupo",
+      "cantidad"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Desmovilizaciones individuales del ELN en 2002",
+        "valor": 109,
+        "unidad": "personas",
+        "contexto": "Suma de cantidad por año de la fecha",
+        "donde": "3pur-d5ez"
+      },
+      {
+        "nombre": "Desmovilizaciones individuales del ELN en 2003",
+        "valor": 426,
+        "unidad": "personas",
+        "contexto": "Suma de cantidad por año de la fecha",
+        "donde": "3pur-d5ez"
+      },
+      {
+        "nombre": "Desmovilizaciones individuales del ELN en 2005",
+        "valor": 252,
+        "unidad": "personas",
+        "contexto": "Suma de cantidad por año de la fecha",
+        "donde": "3pur-d5ez"
+      },
+      {
+        "nombre": "Desmovilizaciones individuales del ELN en 2009",
+        "valor": 434,
+        "unidad": "personas",
+        "contexto": "Suma de cantidad por año de la fecha",
+        "donde": "3pur-d5ez"
+      },
+      {
+        "nombre": "Desmovilizaciones individuales del ELN en 2010",
+        "valor": 303,
+        "unidad": "personas",
+        "contexto": "Suma de cantidad por año de la fecha",
+        "donde": "3pur-d5ez"
+      },
+      {
+        "nombre": "Desmovilizaciones individuales del ELN en 2016",
+        "valor": 246,
+        "unidad": "personas",
+        "contexto": "Suma de cantidad por año de la fecha",
+        "donde": "3pur-d5ez"
+      },
+      {
+        "nombre": "Desmovilizaciones individuales del ELN en 2018",
+        "valor": 340,
+        "unidad": "personas",
+        "contexto": "Suma de cantidad por año de la fecha",
+        "donde": "3pur-d5ez"
+      },
+      {
+        "nombre": "Desmovilizaciones individuales del ELN en 2022",
+        "valor": 100,
+        "unidad": "personas",
+        "contexto": "Suma de cantidad por año de la fecha",
+        "donde": "3pur-d5ez"
+      },
+      {
+        "nombre": "Desmovilizaciones individuales del ELN en 2025",
+        "valor": 77,
+        "unidad": "personas",
+        "contexto": "Suma de cantidad por año de la fecha",
+        "donde": "3pur-d5ez"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es una serie municipal anual del flujo de salida del ELN (426 en 2003, 434 en 2009, 340 en 2018, 57 en 2023), útil como reporte de presencia del ELN por municipio con las reservas del lugar de presentación. Comparable con la serie de ELN de la ARN (4.796 en total, 281 en 2003, 468 en 2009): la ARN cuenta solo a quienes ingresaron al proceso, MinDefensa cuenta las presentaciones.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: API de metadatos; la consulta group by grupo devuelve un solo valor (ELN, 5.284); csv completo descargado y sumado por año.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional. «Desmovilización individual». datos.gov.co, 3pur-d5ez, corte 17-nov-2026."
+  },
+  {
+    "id": "h6-mindefensa-sometimiento-individual-gao",
+    "nombre": "MinDefensa: sometimiento individual a la justicia de integrantes de grupos armados organizados (Clan del Golfo, GAOR, Caparros, Pelusos), 2020-2026",
+    "tipo": "eventos",
+    "productor": "Ministerio de Defensa Nacional",
+    "url": "https://www.datos.gov.co/d/xg7g-dzk4",
+    "url_datos": "https://www.datos.gov.co/resource/xg7g-dzk4.csv",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "csv (API SoQL)",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2026,
+      "huecos": "Empieza el 11-nov-2020. Una fila por persona, con municipio de presentación. «GAOR» agrupa a los grupos armados organizados residuales (disidencias)."
+    },
+    "unidad": "evento-municipio-fecha",
+    "variables": [
+      "fecha",
+      "departamento y municipio",
+      "grupo"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Sometimientos del Clan del Golfo en 2024",
+        "valor": 190,
+        "unidad": "personas",
+        "contexto": "",
+        "donde": "xg7g-dzk4, group by año y grupo"
+      },
+      {
+        "nombre": "Sometimientos de GAOR (residuales) en 2024",
+        "valor": 424,
+        "unidad": "personas",
+        "contexto": "",
+        "donde": "xg7g-dzk4"
+      },
+      {
+        "nombre": "Sometimientos del Clan del Golfo en 2021",
+        "valor": 117,
+        "unidad": "personas",
+        "contexto": "",
+        "donde": "xg7g-dzk4"
+      },
+      {
+        "nombre": "Sometimientos de GAOR (residuales) en 2021",
+        "valor": 237,
+        "unidad": "personas",
+        "contexto": "",
+        "donde": "xg7g-dzk4"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Complementa la serie de ELN: da la salida individual de los sucesores y disidentes desde 2020. Fuera de la ventana de calibración 1993-2012; entra como validación.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: API de metadatos y conteo agrupado por año y grupo (siete años); curl 200.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional. «Sometimiento individual a la justicia». datos.gov.co, xg7g-dzk4, corte 17-nov-2026."
+  },
+  {
+    "id": "h6-arn-poblacion-en-reincorporacion-farc",
+    "nombre": "ARN: población en el proceso de reincorporación del Acuerdo Final de 2016 (exintegrantes de las FARC-EP)",
+    "tipo": "microdatos",
+    "productor": "Agencia para la Reincorporación y la Normalización (ARN)",
+    "url": "https://www.datos.gov.co/d/jenm-aku6",
+    "url_datos": "https://www.datos.gov.co/resource/jenm-aku6.csv",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "csv (API SoQL)",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2026,
+      "huecos": "Una fila por persona acreditada, con estado en el sistema, municipio de residencia y casos de riesgo; sin la fecha de ingreso. Corte 31-oct-2026."
+    },
+    "unidad": "individuo (microdato anonimizado, 14.405 filas)",
+    "variables": [
+      "estado_sirr",
+      "sexo",
+      "grupoetario",
+      "departamento y municipio de residencia",
+      "antiguo ETCR",
+      "ha_presentado_casos_de_riesgo",
+      "tipo y fecha del último caso de riesgo"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Personas en reincorporación (FARC-EP, Acuerdo de 2016)",
+        "valor": 14405,
+        "unidad": "personas",
+        "contexto": "Conteo de filas del conjunto; incluye a combatientes y a milicianos acreditados",
+        "donde": "jenm-aku6, count(*)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La brecha entre las 14.405 personas acreditadas y los «unos 7.000» de las estimaciones de 2012-2016 (CFR, citando al gobierno) es un factor de dos; probablemente el registro del Acuerdo acredita también a milicianos y la estimación de prensa cuenta combatientes (no verificado aquí). Debe pasar al diseño como banda de medida, no como un error de una de las dos. Solo agregados en la capa pública.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: API de metadatos, conteo SoQL (14.405) y 6 filas de muestra.",
+      "fecha": "2026-12"
+    },
+    "cita": "ARN. «Estadísticas de la población en el proceso de reincorporación». datos.gov.co, jenm-aku6, corte 31-oct-2026."
+  },
+  {
+    "id": "h6-mindefensa-afectacion-fuerza-publica",
+    "nombre": "MinDefensa: afectación de miembros de la Fuerza Pública (asesinados y heridos en acto de servicio), por municipio y fecha, 2010-2026",
+    "tipo": "eventos",
+    "productor": "Ministerio de Defensa Nacional",
+    "url": "https://www.datos.gov.co/d/8rpn-wpty",
+    "url_datos": "https://www.datos.gov.co/resource/8rpn-wpty.csv",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "csv (API SoQL)",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2026,
+      "huecos": "Empieza en 2010, fuera de la ventana de calibración 1993-2012 salvo sus últimos tres años. Corte 31-oct-2026."
+    },
+    "unidad": "evento-municipio-fecha",
+    "variables": [
+      "fecha_hecho",
+      "departamento y municipio",
+      "accion (ASESINADO o HERIDO)",
+      "cantidad"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Miembros de la Fuerza Pública asesinados en 2010",
+        "valor": 489,
+        "unidad": "personas",
+        "contexto": "Ejército, Armada, Fuerza Aérea y Policía, en cumplimiento del deber",
+        "donde": "8rpn-wpty, suma de cantidad con accion = ASESINADO"
+      },
+      {
+        "nombre": "Miembros de la Fuerza Pública asesinados en 2011",
+        "valor": 517,
+        "unidad": "personas",
+        "contexto": "Ejército, Armada, Fuerza Aérea y Policía, en cumplimiento del deber",
+        "donde": "8rpn-wpty, suma de cantidad con accion = ASESINADO"
+      },
+      {
+        "nombre": "Miembros de la Fuerza Pública asesinados en 2013",
+        "valor": 361,
+        "unidad": "personas",
+        "contexto": "Ejército, Armada, Fuerza Aérea y Policía, en cumplimiento del deber",
+        "donde": "8rpn-wpty, suma de cantidad con accion = ASESINADO"
+      },
+      {
+        "nombre": "Miembros de la Fuerza Pública asesinados en 2016",
+        "valor": 115,
+        "unidad": "personas",
+        "contexto": "Ejército, Armada, Fuerza Aérea y Policía, en cumplimiento del deber",
+        "donde": "8rpn-wpty, suma de cantidad con accion = ASESINADO"
+      },
+      {
+        "nombre": "Miembros de la Fuerza Pública asesinados en 2020",
+        "valor": 94,
+        "unidad": "personas",
+        "contexto": "Ejército, Armada, Fuerza Aérea y Policía, en cumplimiento del deber",
+        "donde": "8rpn-wpty, suma de cantidad con accion = ASESINADO"
+      },
+      {
+        "nombre": "Miembros de la Fuerza Pública asesinados en 2021",
+        "valor": 148,
+        "unidad": "personas",
+        "contexto": "Ejército, Armada, Fuerza Aérea y Policía, en cumplimiento del deber",
+        "donde": "8rpn-wpty, suma de cantidad con accion = ASESINADO"
+      },
+      {
+        "nombre": "Miembros de la Fuerza Pública asesinados en 2025",
+        "valor": 174,
+        "unidad": "personas",
+        "contexto": "Ejército, Armada, Fuerza Aérea y Policía, en cumplimiento del deber",
+        "donde": "8rpn-wpty, suma de cantidad con accion = ASESINADO"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es el costo humano del Estado en la contienda, por municipio y año: 489 asesinados en 2010, 115 en 2016 (año del cese), 174 en 2025. Entra en M4 como costo de desplegar la fuerza pública y como validación independiente del CNMH desde 2010. Heridos: 2.029 en 2010; 2.599 en 2013; 686 en 2026 (corte).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: API de metadatos y consulta agrupada por año y acción (17 años); curl 200.",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio de Defensa Nacional. «Afectación de miembros de la Fuerza Pública». datos.gov.co, 8rpn-wpty, corte 17-nov-2026."
+  },
+  {
+    "id": "h6-ucdp-nonstate-conflict-261",
+    "nombre": "UCDP Non-State Conflict Dataset v26.1: conflictos armados entre grupos no estatales, Colombia, 1989-2025",
+    "tipo": "panel",
+    "productor": "Uppsala Conflict Data Program (UCDP), Universidad de Uppsala",
+    "url": "https://ucdp.uu.se/downloads/",
+    "url_datos": "https://ucdp.uu.se/downloads/nsos/ucdp-nonstate-261-csv.zip",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "csv (zip de 75 KB), con codebook PDF",
+    "cobertura": {
+      "desde": 1989,
+      "hasta": 2025,
+      "huecos": "Solo incluye díadas con al menos 25 muertes en combate en un año; las rivalidades de baja intensidad y las alianzas no aparecen. Para Colombia hay 38 filas díada-año. Los carteles de Cali y Medellín de 1990 y los PEPES de 1993 aparecen como grupos no estatales."
+    },
+    "unidad": "díada-año",
+    "variables": [
+      "conflict_id",
+      "dyad_id",
+      "side_a_name, side_b_name",
+      "year",
+      "best, low y high fatality estimate",
+      "start_date, ep_end_date",
+      "location"
+    ],
+    "modulos": [
+      "alianzas",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "ACC contra FARC, 2000",
+        "valor": 28,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 28-28; conflicto 15318, díada 16761; inicio del episodio 2000-04-24",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra ELN, 1998",
+        "valor": 53,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 53-53; conflicto 4728, díada 5338; inicio del episodio 1997-05-30",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra ELN, 2000",
+        "valor": 38,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 38-146; conflicto 4728, díada 5338; inicio del episodio 1997-05-30",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra ELN, 2001",
+        "valor": 63,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 55-73; conflicto 4728, díada 5338; inicio del episodio 1997-05-30",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra ELN, FARC, 2000",
+        "valor": 28,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 28-28; conflicto 13079, díada 13869; inicio del episodio 1999-03-22",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra ELN, FARC, 2001",
+        "valor": 66,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 66-66; conflicto 13079, díada 13869; inicio del episodio 1999-03-22",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra ELN, FARC, 2002",
+        "valor": 89,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 89-138; conflicto 13079, díada 13869; inicio del episodio 1999-03-22",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra FARC, 1997",
+        "valor": 46,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 46-72; conflicto 4586, díada 5196; inicio del episodio 1997-05-12",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra FARC, 1998",
+        "valor": 136,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 136-342; conflicto 4586, díada 5196; inicio del episodio 1997-05-12",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra FARC, 1999",
+        "valor": 173,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 173-254; conflicto 4586, díada 5196; inicio del episodio 1997-05-12",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra FARC, 2000",
+        "valor": 367,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 363-446; conflicto 4586, díada 5196; inicio del episodio 1997-05-12",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra FARC, 2001",
+        "valor": 597,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 597-670; conflicto 4586, díada 5196; inicio del episodio 1997-05-12",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra FARC, 2002",
+        "valor": 816,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 697-998; conflicto 4586, díada 5196; inicio del episodio 1997-05-12",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra FARC, 2003",
+        "valor": 205,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 197-219; conflicto 4586, díada 5196; inicio del episodio 1997-05-12",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra FARC, 2004",
+        "valor": 271,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 271-282; conflicto 4586, díada 5196; inicio del episodio 1997-05-12",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "AUC contra FARC, 2005",
+        "valor": 211,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 211-229; conflicto 4586, díada 5196; inicio del episodio 1997-05-12",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "Bloque Central Bolívar contra ELN, FARC, 2003",
+        "valor": 40,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 40-40; conflicto 13824, díada 14933; inicio del episodio 2002-12-26",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "Cali Cartel contra Medellín Cartel, 1990",
+        "valor": 41,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 41-46; conflicto 4729, díada 5339; inicio del episodio 1990-05-03",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "EGC contra Autodefensas Conquistadoras de la Sierra Nevada, 2012",
+        "valor": 151,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 151-151; conflicto 16044, díada 17674; inicio del episodio 2012-12-31",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "EGC contra Autodefensas Conquistadoras de la Sierra Nevada, 2024",
+        "valor": 37,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 17-61; conflicto 16044, díada 17674; inicio del episodio 2012-12-31",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "EGC contra Autodefensas Conquistadoras de la Sierra Nevada, 2025",
+        "valor": 29,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 28-33; conflicto 16044, díada 17674; inicio del episodio 2012-12-31",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "EGC contra ELN, 2022",
+        "valor": 34,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 34-35; conflicto 14485, díada 15750; inicio del episodio 2017-03-13",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "EGC contra ELN, 2023",
+        "valor": 25,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 24-45; conflicto 14485, díada 15750; inicio del episodio 2017-03-13",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "EGC contra ELN, 2024",
+        "valor": 31,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 19-43; conflicto 14485, díada 15750; inicio del episodio 2017-03-13",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "EGC contra ELN, 2025",
+        "valor": 35,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 31-70; conflicto 14485, díada 15750; inicio del episodio 2017-03-13",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "EGC contra ELN, EMBF, 2024",
+        "valor": 26,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 22-37; conflicto 16471, díada 18301; inicio del episodio 2024-05-15",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "EGC contra ELN, FARC-EMC, 2023",
+        "valor": 26,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 22-26; conflicto 16068, díada 17708; inicio del episodio 2023-03-20",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "EGC contra La Terraza, 2025",
+        "valor": 70,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 52-76; conflicto 16660, díada 18547; inicio del episodio 2024-03-07",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "ELN contra EMBF, 2025",
+        "valor": 57,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 51-119; conflicto 16350, díada 18127; inicio del episodio 2025-01-18",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "ELN contra EPL–Los Pelusos, 2018",
+        "valor": 27,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 23-27; conflicto 15003, díada 16369; inicio del episodio 2018-03-14",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "FARC-EMC contra ELN, 2022",
+        "valor": 50,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 49-55; conflicto 15700, díada 17253; inicio del episodio 2019-03-29",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "FARC-EMC contra ELN, 2023",
+        "valor": 51,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 51-51; conflicto 15700, díada 17253; inicio del episodio 2019-03-29",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "FARC-EMC contra ELN, 2025",
+        "valor": 53,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 53-55; conflicto 15700, díada 17253; inicio del episodio 2019-03-29",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "FARC-EMC contra EMBF, 2025",
+        "valor": 31,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 31-32; conflicto 16339, díada 18114; inicio del episodio 2024-08-22",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "Los Costenos contra Los Pepes, 2023",
+        "valor": 27,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 26-39; conflicto 16082, díada 17722; inicio del episodio 2023-02-16",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "Los Costenos contra Los Pepes, 2024",
+        "valor": 113,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 108-150; conflicto 16082, díada 17722; inicio del episodio 2023-02-16",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "Los Costenos contra Los Pepes, 2025",
+        "valor": 55,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 43-75; conflicto 16082, díada 17722; inicio del episodio 2023-02-16",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      },
+      {
+        "nombre": "Medellín Cartel contra PEPES, 1993",
+        "valor": 45,
+        "unidad": "muertes en combate entre los dos grupos (mejor estimación)",
+        "contexto": "Rango 45-45; conflicto 4730, díada 5340; inicio del episodio 1993-02-05",
+        "donde": "NonState_v26_1.csv, location = Colombia"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es el par armado–armado fechado y medido que el catálogo no tenía: AUC contra FARC 1997-2005 (2.822 muertes sumando las estimaciones anuales; 46 en 1997, 816 en 2002), AUC contra ELN 1998-2001, AUC contra ELN y FARC 2000-2002, Clan del Golfo (EGC) contra ELN desde 2017, Estado Mayor Central contra ELN 2019-2025, y los conflictos urbanos de Atlántico (Los Costeños contra Los Pepes, 2023-2025). Mide rivalidad (utilidad negativa del par en M8), no cooperación. Para la ventana 1993-2012 solo trae las díadas de las AUC y de los carteles; la rivalidad de los Rastrojos y los Urabeños de 2009-2012 no alcanza el umbral o no está codificada. Se cita siempre con la versión.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200 para el zip, el PDF y la página de descargas; el zip se descargó, se leyó NonState_v26_1.csv (1.821 filas en el mundo) y se filtraron 38 de Colombia; la definición de conflicto no estatal (≥ 25 muertes por año entre dos grupos organizados, ninguno gobierno) se leyó en el codebook.",
+      "fecha": "2026-12"
+    },
+    "cita": "Sundberg, R., Eck, K. y Kreutz, J. (2012). «Introducing the UCDP Non-State Conflict Dataset». Journal of Peace Research 49(2): 351-362. Davies, S., Pettersson, T. y Öberg, M. (2026). «Organized violence 1989-2025, and violent political protests». Journal of Peace Research 63(4). Pettersson, T. (2026). UCDP Non-State Conflict Codebook v26.1."
+  },
+  {
+    "id": "h6-ucdp-ged-26-1-tipo-2-colombia",
+    "nombre": "UCDP GED 26.1, corte tipo 2 (violencia entre grupos no estatales), Colombia: eventos por díada, año y departamento",
+    "tipo": "eventos",
+    "productor": "Uppsala Conflict Data Program (UCDP), Universidad de Uppsala",
+    "url": "https://ucdp.uu.se/downloads/",
+    "url_datos": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "csv (zip de 39 MB)",
+    "cobertura": {
+      "desde": 1990,
+      "hasta": 2025,
+      "huecos": "783 eventos en 17 díadas; es un corte de la entrada `ucdp-ged-26-1` (F04), que ya los contaba (783) pero no los desglosaba por par. Solo registra los choques con muertes; no hay pactos ni acuerdos."
+    },
+    "unidad": "evento-georreferenciado",
+    "variables": [
+      "dyad_name",
+      "adm_1, adm_2",
+      "year, date_start",
+      "best, low, high",
+      "latitude, longitude"
+    ],
+    "modulos": [
+      "alianzas",
+      "territorio"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "AUC - FARC: eventos",
+        "valor": 260,
+        "unidad": "eventos",
+        "contexto": "2825 muertes (mejor estimación); años 1997-2006; departamentos principales: Antioquia (72); Bolívar (22); Valle del Cauca (19)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "Los Costenos - Los Pepes: eventos",
+        "valor": 132,
+        "unidad": "eventos",
+        "contexto": "195 muertes (mejor estimación); años 2023-2025; departamentos principales: Atlántico (132)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "FARC-EMC - ELN: eventos",
+        "valor": 83,
+        "unidad": "eventos",
+        "contexto": "191 muertes (mejor estimación); años 2019-2025; departamentos principales: Cauca (33); Norte de Santander (22); Arauca (20)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "EGC - ELN: eventos",
+        "valor": 71,
+        "unidad": "eventos",
+        "contexto": "137 muertes (mejor estimación); años 2017-2025; departamentos principales: Chocó (20); Bolívar (17); Antioquia (15)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "EGC - Autodefensas Conquistadoras de la Sierra Nevada: eventos",
+        "valor": 56,
+        "unidad": "eventos",
+        "contexto": "231 muertes (mejor estimación); años 2012-2025; departamentos principales: La Guajira (34); Magdalena (13); Cesar (6)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "AUC - ELN: eventos",
+        "valor": 46,
+        "unidad": "eventos",
+        "contexto": "237 muertes (mejor estimación); años 1997-2004; departamentos principales: Antioquia (11); Bolívar (10); Santander (8)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "EGC - ELN, FARC-EMC: eventos",
+        "valor": 35,
+        "unidad": "eventos",
+        "contexto": "41 muertes (mejor estimación); años 2023-2025; departamentos principales: Antioquia (22); Bolívar (13)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "ELN - EMBF: eventos",
+        "valor": 25,
+        "unidad": "eventos",
+        "contexto": "57 muertes (mejor estimación); años 2025-2025; departamentos principales: Norte de Santander (25)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "AUC - ELN, FARC: eventos",
+        "valor": 22,
+        "unidad": "eventos",
+        "contexto": "255 muertes (mejor estimación); años 1999-2005; departamentos principales: Bolívar (7); Antioquia (4); Norte de Santander (4)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "EGC - La Terraza: eventos",
+        "valor": 16,
+        "unidad": "eventos",
+        "contexto": "73 muertes (mejor estimación); años 2024-2025; departamentos principales: Antioquia (16)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "ELN - EPL–Los Pelusos: eventos",
+        "valor": 13,
+        "unidad": "eventos",
+        "contexto": "30 muertes (mejor estimación); años 2018-2024; departamentos principales: Norte de Santander (13)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "EGC - ELN, EMBF: eventos",
+        "valor": 7,
+        "unidad": "eventos",
+        "contexto": "26 muertes (mejor estimación); años 2024-2024; departamentos principales: Antioquia (7)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "Cali Cartel - Medellín Cartel: eventos",
+        "valor": 5,
+        "unidad": "eventos",
+        "contexto": "41 muertes (mejor estimación); años 1990-1990; departamentos principales: Valle del Cauca (3); Bogotá (1); Antioquia (1)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "Medellín Cartel - PEPES: eventos",
+        "valor": 4,
+        "unidad": "eventos",
+        "contexto": "45 muertes (mejor estimación); años 1993-1993; departamentos principales: Antioquia (4)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "FARC-EMC - EMBF: eventos",
+        "valor": 4,
+        "unidad": "eventos",
+        "contexto": "35 muertes (mejor estimación); años 2024-2025; departamentos principales: Guaviare (3); Caquetá (1)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "ACC - FARC: eventos",
+        "valor": 2,
+        "unidad": "eventos",
+        "contexto": "29 muertes (mejor estimación); años 2000-2003; departamentos principales: Casanare (1); Cundinamarca (1)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      },
+      {
+        "nombre": "Bloque Central Bolívar - ELN, FARC: eventos",
+        "valor": 2,
+        "unidad": "eventos",
+        "contexto": "62 muertes (mejor estimación); años 2002-2003; departamentos principales: Bolívar (2)",
+        "donde": "GEDEvent_v26_1.csv, country = Colombia, type_of_violence = 2, agrupado por dyad_name"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La díada más grande es AUC contra FARC (260 eventos, 2.825 muertes, 1997-2006, con Antioquia, Bolívar y Valle del Cauca al frente); le siguen Los Costeños contra Los Pepes (Atlántico, 2023-2025), FARC-EMC contra ELN (Cauca, Norte de Santander, Arauca, 2019-2025) y EGC contra ELN (Chocó, Bolívar, Antioquia, 2017-2025). Los municipios están en adm_2 y permiten ubicar dónde se disputa el control entre dos armados.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: zip descargado (39.122.522 bytes) y leído; filtro country = Colombia y type_of_violence = 2 devuelve 783 eventos, agregados por díada (archivo ged261_colombia_tipo2_diadas.csv).",
+      "fecha": "2026-12"
+    },
+    "cita": "Sundberg, R. y Melander, E. (2013). «Introducing the UCDP Georeferenced Event Dataset». Journal of Peace Research 50(4): 523-532 (citado de memoria, no verificado). UCDP GED v26.1. https://ucdp.uu.se/downloads/"
+  },
+  {
+    "id": "h6-cfr-colombias-civil-conflict",
+    "nombre": "Council on Foreign Relations: «Colombia's Civil Conflict» (backgrounder), con las estimaciones de miembros de FARC y ELN",
+    "tipo": "documento",
+    "productor": "Council on Foreign Relations",
+    "url": "https://www.cfr.org/backgrounder/colombias-civil-conflict",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1997,
+      "hasta": 2016,
+      "huecos": "Publicado el 22-nov-2005, última modificación el 11-ene-2017. Sin cifra para las AUC ni para sucesores."
+    },
+    "unidad": "organización-año (estimación puntual)",
+    "variables": [
+      "miembros de las FARC (2001, 2012, 2016)",
+      "miembros del ELN (finales de los noventa, 2016)"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Miembros de las FARC, 2001",
+        "valor": 16000,
+        "unidad": "miembros",
+        "contexto": "Según estimaciones del gobierno colombiano",
+        "donde": "texto del backgrounder"
+      },
+      {
+        "nombre": "Miembros de las FARC, 2012",
+        "valor": 7000,
+        "unidad": "miembros",
+        "contexto": "Estimaciones del gobierno (enlace a El Tiempo)",
+        "donde": "texto del backgrounder"
+      },
+      {
+        "nombre": "Miembros de las FARC al concentrarse en 2016",
+        "valor": 7000,
+        "unidad": "rebeldes",
+        "contexto": "Cifra repetida de la prensa (enlace a The New York Times, 25-ago-2016)",
+        "donde": "texto del backgrounder"
+      },
+      {
+        "nombre": "Miembros del ELN, 2016",
+        "valor": 2000,
+        "unidad": "miembros",
+        "contexto": "Enlace a Al Jazeera, marzo de 2016",
+        "donde": "texto del backgrounder"
+      },
+      {
+        "nombre": "Miembros del ELN, finales de los noventa",
+        "valor": 5000,
+        "unidad": "miembros",
+        "contexto": "Máximo; enlace a un informe del CRS",
+        "donde": "texto del backgrounder"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la fuente de las cifras de las FARC de 2001 y 2013 que Mapping Militants reproduce; sirve para ver que son una sola fuente repetida, no estimaciones independientes. Las 7.000 de 2016 contrastan con las 14.405 personas que la ARN tiene en reincorporación.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "hueco-6: curl 200; WebFetch con extracción de las frases con cifras y las fechas de publicación del JSON-LD.",
+      "fecha": "2026-12"
+    },
+    "cita": "Council on Foreign Relations. «Colombia's Civil Conflict». Publicado el 22-nov-2005; modificado el 11-ene-2017. https://www.cfr.org/backgrounder/colombias-civil-conflict"
+  },
+  {
+    "id": "h6-wmeat-departamento-de-estado",
+    "nombre": "World Military Expenditures and Arms Transfers (WMEAT), Departamento de Estado de EE. UU. (antes ACDA): fuerzas armadas por país y año",
+    "tipo": "serie",
+    "productor": "Departamento de Estado de EE. UU., Oficina de Verificación y Cumplimiento (sucesor de la ACDA)",
+    "url": "https://www.state.gov/world-military-expenditures-and-arms-transfers/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf y xlsx (por confirmar)",
+    "cobertura": {
+      "desde": 1970,
+      "hasta": 2019,
+      "huecos": "Cobertura por confirmar: la fuente original del personal militar de 1961-1999 que COW NMC usa, según su documentación (que dice que las cifras de 1961-1999 vienen de la ACDA)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "fuerzas armadas (miles)",
+      "gasto militar",
+      "transferencias de armas"
+    ],
+    "modulos": [
+      "territorio"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "No se pudo abrir: la URL responde 403 a curl y a WebFetch (bloqueo del sitio, no ausencia). No se buscó el archivo original por otros medios (el presupuesto de búsquedas del flujo estaba agotado y no se usó un archivo web de terceros). Si se abre, serviría para contrastar la serie de 1970-1984 de COW NMC, que solo se apoya en esta fuente.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "hueco-6: curl y WebFetch devolvieron 403 Forbidden; no se leyó contenido.",
+      "fecha": "2026-12"
+    },
+    "cita": "U.S. Department of State, Bureau of Arms Control, Verification and Compliance. World Military Expenditures and Arms Transfers (WMEAT). https://www.state.gov/world-military-expenditures-and-arms-transfers/"
+  },
+  {
+    "id": "h6-baad-start-umd",
+    "nombre": "Big, Allied, and Dangerous (BAAD): organizaciones terroristas e insurgentes, con tamaño, alianzas y recursos (START, Universidad de Maryland)",
+    "tipo": "panel",
+    "productor": "START, Universidad de Maryland",
+    "url": "https://www.start.umd.edu/baad/database",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "por confirmar",
+    "cobertura": {
+      "desde": 1998,
+      "hasta": 2012,
+      "huecos": "Cobertura y presencia de grupos colombianos por confirmar; la fecha de 1998-2012 viene de la memoria del descriptor de la base y no se verificó. Si se confirma, caería dentro de la ventana de calibración 1993-2012."
+    },
+    "unidad": "organización",
+    "variables": [
+      "tamaño de la organización",
+      "alianzas con otras organizaciones",
+      "ideología",
+      "recursos"
+    ],
+    "modulos": [
+      "territorio",
+      "alianzas"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Pendiente: ni curl (código 000, falla de conexión TLS) ni WebFetch («certificate rejected») pudieron abrir el sitio. No se afirma que la base exista con esos campos hasta abrirla. Si existe con alianzas entre organizaciones y tamaño, sería la única fuente de par armado–armado con cobertura dentro de 1993-2012.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "hueco-6: curl devolvió 000 y WebFetch dio «certificate rejected»; no se leyó contenido.",
+      "fecha": "2026-12"
+    },
+    "cita": "START (National Consortium for the Study of Terrorism and Responses to Terrorism), Universidad de Maryland. Big, Allied, and Dangerous (BAAD). Por confirmar."
+  }
+]

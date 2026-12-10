@@ -1,0 +1,1788 @@
+[
+  {
+    "id": "latinobarometro-microdatos",
+    "nombre": "Latinobarómetro: microdatos por oleada (Colombia 1996-2024)",
+    "tipo": "encuesta",
+    "productor": "Corporación Latinobarómetro (Santiago de Chile)",
+    "url": "https://www.latinobarometro.org/",
+    "url_datos": "https://www.latinobarometro.org/agregados",
+    "acceso": "abierto",
+    "licencia": "Uso no comercial (investigación, docencia, publicaciones); prohíben redistribuir los datos en otros sitios (política de uso de la página «Datos agregados por oleada»)",
+    "formato": "sav|dta|sas|rds|rdata|csv",
+    "cobertura": {
+      "desde": 1996,
+      "hasta": 2024,
+      "huecos": "Colombia entra en la oleada de 1996 (1995 no la incluye). No hay oleada en 1999, 2012, 2014, 2019 ni 2021-2022. La oleada 2025-2026 existe como informe (Colombia incluida) pero su microdato no se probó. Para Colombia en 2023 el archivo trae n=1.200 (verificado). El diccionario integrado confirma las 24 oleadas 1995-2024: 1995-1998, 2000-2011, 2013, 2015-2018, 2020, 2023 y 2024."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "confianza interpersonal (2023: P9STGBS, «se puede confiar en la mayoría»)",
+      "justificación de evadir impuestos, escala 1-10 (2023: P22ST)",
+      "autoubicación izquierda-derecha 0-10 (2023: P16ST)",
+      "religión (2023: S1) y práctica religiosa (S1A)",
+      "uso de redes sociales (2023: S14M_A a S14M_J) e internet en el hogar (S20_J)",
+      "confianza en instituciones, apoyo a la democracia, igualdad ante la ley, cumplimiento de la ley (ver diccionario integrado)"
+    ],
+    "modulos": [
+      "opinion",
+      "politica",
+      "religion",
+      "medios"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "confianza interpersonal, Colombia 2023",
+        "valor": 14.75,
+        "unidad": "% de adultos que dicen «se puede confiar en la mayoría» (sin ponderar, sobre 1.200)",
+        "contexto": "177 de 1.200; 14,99 % sobre válidos; 16,66 % ponderado con la variable wt",
+        "donde": "Latinobarometro_2023_Esp_Stata_v1_0.dta, P9STGBS, idenpa=170 (calculado aquí)"
+      },
+      {
+        "nombre": "evadir impuestos «nada justificable» (valor 1), Colombia 2023",
+        "valor": 36.8,
+        "unidad": "% de adultos (ponderado, sobre válidos)",
+        "contexto": "Media de la escala 3,81 con n válido 1.163; 424 de 1.200 sin ponderar marcan 1",
+        "donde": "mismo archivo, P22ST (calculado aquí)"
+      },
+      {
+        "nombre": "católicos, Colombia 2023",
+        "valor": 63.4,
+        "unidad": "% de adultos (sin ponderar)",
+        "contexto": "761 de 1.200; evangélicos sin especificar 16,8 % (201); sin religión 13,9 % (167)",
+        "donde": "mismo archivo, S1 (calculado aquí)"
+      },
+      {
+        "nombre": "apoyo a la democracia, Colombia",
+        "valor": 58,
+        "unidad": "% de adultos",
+        "contexto": "Subió 10 puntos desde 48 % en 2024; informe 2026, fase de campo 7-may a 17-jun de 2026",
+        "donde": "informe-latinobarometro-2026.pdf, cuadro 1 de la sección 1.1 «El impacto de las alternancias en el apoyo a la democracia» (p. 13 impresa; no está en la sección 1.4)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Misma pregunta de confianza da 14,8 % aquí (2023) frente a 4,5 % en la Encuesta Mundial de Valores 2018 (vía OWID): no empalmar las dos series, calibrar con una sola. Las preguntas cambian entre oleadas; usar el diccionario integrado (entrada latinobarometro-diccionario-serie-tiempo) para saber qué oleadas traen cada ítem. Los nombres de variable de 2023 se leyeron del archivo; en otras oleadas son distintos. Error de ±3 % por país.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Descargado el zip Stata 2023 (4,7 MB, HTTP 200) y leído el .dta (19.205 casos, 274 variables); Colombia idenpa=170 n=1.200. Recalculado: P9STGBS 177/1.200=14,75 % (14,99 % sobre 1.181 válidos; 16,66 % ponderado con wt sobre el total), P22ST «nada justificable» 36,8 % ponderado, media 3,81, 1.163 válidos; S1 761 católicos, 201 evangélicos sin especificar, 167 ninguna. Etiquetas de variable leídas del archivo.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Corporación Latinobarómetro (1995-2024). Estudio Latinobarómetro, oleadas 1995-2024, versión agregada. Madrid: JD Systems Institute. https://www.latinobarometro.org/agregados"
+  },
+  {
+    "id": "latinobarometro-diccionario-serie-tiempo",
+    "nombre": "Latinobarómetro: diccionario integrado de series de tiempo 1995-2024",
+    "tipo": "documento",
+    "productor": "Corporación Latinobarómetro",
+    "url": "https://www.latinobarometro.org/serie-temporal",
+    "url_datos": "https://www.latinobarometro.org/documents/latinobarometro-serie-de-tiempo-1995-2024.xlsx",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1995,
+      "hasta": 2024,
+      "huecos": "No todas las oleadas replican cada pregunta; es un diccionario, no una serie de valores."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "temas A-X: democracia, instituciones, economía, medios e internet, corrupción y fraude social, confianza, seguridad, religión, impuestos",
+      "«Escala justificación: Evadir impuestos»; «Se las arregló para pagar menos impuesto del que debía»; «¿Confía en que impuestos serán recaudados imparcialmente?»",
+      "«Obedecer las leyes»; «¿Los ciudadanos nacionales cumplen la ley?»; «Hay igualdad ante la ley o no hay»",
+      "«Confianza en las personas»; «Práctica religiosa»; «Uso de internet»; «Actividades que realiza en Internet»"
+    ],
+    "modulos": [
+      "opinion",
+      "religion",
+      "medios"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Sirve para elegir qué ítems de moral tributaria, cumplimiento y confianza forman una serie larga antes de bajar los microdatos de cada oleada. Verificado: la hoja trae las columnas LAT1995 a LAT2024 (24 oleadas). El ítem «Escala justificación: Evadir impuestos» (G_001_081) tiene código en 11 oleadas: 1998 (np66b), 2003 (p66stb), 2005 (p80st), 2008 (p70st), 2009 (p61st), 2010 (P57ST.A), 2011 (P71ST.A), 2013 (P58ST), 2015 (P56ST), 2016 (P24ST) y 2023 (P22ST); no está en 1996-1997, 2000-2002, 2004, 2006-2007, 2017-2018, 2020 ni 2024. Que el ítem esté en una oleada no confirma que Colombia lo haya respondido en ella.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Descargado (227.480 bytes, HTTP 200); abierto el xlsx como zip y leída la hoja única «Serie de Tiempo 1995-2024»: 9.757 cadenas, encabezados LAT1995-LAT2024; ubicada la fila G_001_081 con sus códigos por oleada.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Corporación Latinobarómetro. Diccionario integrado de series de tiempo 1995-2024. https://www.latinobarometro.org/serie-temporal"
+  },
+  {
+    "id": "latinobarometro-informe-2026",
+    "nombre": "Latinobarómetro: Informe 2026, ¿la crisis de la democracia liberal?",
+    "tipo": "documento",
+    "productor": "Corporación Latinobarómetro",
+    "url": "https://www.latinobarometro.org/noticias/informe-latinobarometro-2026",
+    "url_datos": "https://www.latinobarometro.org/documents/informe-latinobarometro-2026.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1995,
+      "hasta": 2026,
+      "huecos": "El informe resume 1995-2026; los microdatos de 2025-2026 no se probaron."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "apoyo a la democracia por país",
+      "confianza interpersonal regional",
+      "percepción de influencia de EE.UU. y China"
+    ],
+    "modulos": [
+      "opinion",
+      "politica",
+      "externo"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "confianza interpersonal, América Latina",
+        "valor": 15,
+        "unidad": "% de adultos",
+        "contexto": "«15 % de confianza interpersonal» para la región; el informe no da el valor de Colombia en el texto leído",
+        "donde": "informe 2026, sección 1.5 «Las confianzas»"
+      },
+      {
+        "nombre": "apoyo a la democracia, Colombia 2025-2026",
+        "valor": 58,
+        "unidad": "% de adultos",
+        "contexto": "frente a 48 % en 2024 (+10 puntos); 19.207 entrevistas en 17 países, 7-may a 17-jun de 2026",
+        "donde": "informe 2026, cuadro 1 «Países que aumentan el apoyo a la democracia después de la alternancia» en la sección 1.1 (p. 13 impresa)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es una lectura del productor, con interpretación propia (por ejemplo atribuye el salto al cambio de gobierno); usar la cifra, no la explicación.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "PDF descargado (3.056.004 bytes, HTTP 200 application/pdf) y leído con pdftotext: ficha técnica (19.207 entrevistas, 17 países, 7-may a 17-jun de 2026, 1.200 por país en Sudamérica y México), cuadro con Colombia 58 / 48 / +10 y la frase «15% de confianza interpersonal» en 1.5.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Corporación Latinobarómetro (2026). Informe 2026: ¿La crisis de la democracia liberal? Santiago de Chile."
+  },
+  {
+    "id": "lapop-americasbarometer-colombia",
+    "nombre": "Barómetro de las Américas (LAPOP), Colombia 2004-2023, por año",
+    "tipo": "encuesta",
+    "productor": "LAPOP Lab, Center for Global Democracy, Vanderbilt University (con el Observatorio de la Democracia, Universidad de los Andes)",
+    "url": "https://www.vanderbilt.edu/cgd/americasbarometer/",
+    "url_datos": "https://lapop.app.vanderbilt.edu/datasets/",
+    "acceso": "abierto",
+    "licencia": "Acuerdo de uso LAPOP: solo investigación, sin uso comercial; no distribuir los conjuntos completos; cada conjunto lleva DOI (p. ej. 10.15695/lapop/TPGX4955 para Colombia 2004). Los archivos anuales se bajan sin iniciar sesión; el inicio de sesión del portal sirve para las series «Premium».",
+    "formato": "dta|sav",
+    "cobertura": {
+      "desde": 2004,
+      "hasta": 2023,
+      "huecos": "Rondas principales 2004, 2006, 2008, 2010, 2012, 2014, 2016, 2018, 2021 y 2023 (informe técnico). El portal de conjuntos (lapop.app.vanderbilt.edu/datasets) lista Colombia 2004 a 2014 año por año, 2016, 2018 y 2021; la ruta col_2023 de ese portal devuelve error 500, pero el archivo de 2023 se baja de http://datasets.americasbarometer.org/database/files/COL_2023_LAPOP_AmericasBarometer_v1.0_w.dta (1,17 MB, 1.503 casos, 207 variables). La muestra 2021 trae 2.993 casos."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "núcleo del Barómetro (códigos verificados en los archivos): it1 confianza interpersonal en 4 niveles (rotulada «Confianza interpersonal» en 2021 y «Confianza en la comunidad» en 2023), b12 militares, b18 policía, m1 aprobación del trabajo del ejecutivo, b32 gobierno local, b37 medios, b47a elecciones",
+      "solo 2023: b13 confianza en la legislatura, b21 partidos políticos, q5b importancia de la religión",
+      "2021: el archivo de Colombia no trae b13 (Congreso), b21 (partidos) ni b10a (sistema de justicia); 2023 tampoco trae b10a. En 2021: coll1 izquierda-derecha, exc2 y exc6 soborno, pn4 satisfacción con la democracia, prot3 protesta",
+      "victimización por soborno (exc2, exc6), tolerancia política y apoyo a la democracia: ítems del núcleo; no se revisaron todos los códigos por ronda"
+    ],
+    "modulos": [
+      "opinion",
+      "politica",
+      "estado",
+      "religion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "tamaño de la muestra Colombia 2023",
+        "valor": 1503,
+        "unidad": "entrevistas",
+        "contexto": "cara a cara, 16-may a 12-jul de 2023, autoponderada, margen ±2,45 %",
+        "donde": "ABCOL2023 Technical Report v5.0, p. 1 y tabla de la muestra (https://www.vanderbilt.edu/cgd/wp-content/uploads/sites/157/lapop/colombia/ABCOL2023-Technical-Report-v5.0-FINAL-eng-240215.pdf); confirmado además en el archivo: 1.503 filas"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Muestra probabilística de adultos en edad de votar. Descarga gratuita directa de cada archivo anual (probada sin sesión en 2021 y 2023); los archivos combinados son de suscripción. Es la única serie bienal de confianza institucional y victimización por corrupción con microdatos desde 2004.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Probadas las rutas del portal (col_2004, col_2018, col_2021, col_ts = 200; col_2023 = 500). Descargados sin sesión col_2021 (v1.2, 1,7 MB) y COL_2023 v1.0 (1,17 MB) y leídos con un lector propio de Stata 118: 2.993 y 1.503 casos; listados los códigos de variable reales. Informe técnico 2023 descargado: 1.503 entrevistas, 16-may a 12-jul de 2023, autoponderada, margen ±2,45 %.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "LAPOP Lab (2004-2023). AmericasBarometer, Colombia. Center for Global Democracy, Vanderbilt University, Nashville, TN. https://lapop.app.vanderbilt.edu/datasets/"
+  },
+  {
+    "id": "lapop-colombia-serie-2004-2018",
+    "nombre": "Barómetro de las Américas, Colombia 2004-2018, serie combinada",
+    "tipo": "microdatos",
+    "productor": "LAPOP Lab, Vanderbilt University",
+    "url": "https://lapop.app.vanderbilt.edu/datasets/download/col_ts",
+    "url_datos": "https://doi.org/10.15695/lapop/DYVK4906",
+    "acceso": "pago",
+    "licencia": "Derechos reservados de Vanderbilt; la página lo marca «Premium» (suscripción anual)",
+    "formato": "dta",
+    "cobertura": {
+      "desde": 2004,
+      "hasta": 2018,
+      "huecos": "No incluye 2021 ni 2023; hay que unir esos años desde los archivos anuales."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "los mismos conceptos del Barómetro, armonizados entre rondas"
+    ],
+    "modulos": [
+      "opinion",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Alternativa gratuita: bajar los archivos anuales y armonizar a mano. La página dice «versión v1-0», publicación 2018.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "HTTP 200 a /datasets/download/col_ts y al DOI 10.15695/lapop/DYVK4906 (redirige a esa página); texto leído: título «AmericasBarometer - Colombia 2004-2018», v1-0, publicación 2018, Stata «Premium». No se descargó.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "LAPOP Lab (2018). AmericasBarometer - Colombia 2004-2018, v1-0. https://doi.org/10.15695/lapop/DYVK4906"
+  },
+  {
+    "id": "observatorio-democracia-uniandes",
+    "nombre": "Observatorio de la Democracia (Uniandes): bases, cuestionarios y banco de preguntas 2004-2020",
+    "tipo": "portal",
+    "productor": "Observatorio de la Democracia, Universidad de los Andes",
+    "url": "https://obsdemocracia.org/",
+    "url_datos": "https://obsdemocracia.org/encuestas/",
+    "acceso": "abierto",
+    "licencia": "Hay que aceptar las condiciones de uso (protección de los sujetos, no entregar los datos a terceros); los enlaces de descarga de la página son directos, sin cuenta (probados)",
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2004,
+      "hasta": 2023,
+      "huecos": "La página /encuestas/ (leída por la API de WordPress) lista bases, informes, fichas y cuestionarios de las muestras nacionales de Colombia 2004 a 2018 más: muestra especial de afrocolombianos 2011; muestra especial de zonas de conflicto armado 2013 (actitudes ante el proceso de paz y el posconflicto); muestra especial 2015 de zonas de Consolidación Territorial y poblaciones vulnerables; «Colombia Rural Posconflicto» 2017; estudios de 2019 y 2020 (mujeres, paz, democracia), con csv y Stata. Para 2021 y 2023 enlaza al archivo Stata de LAPOP. El banco de preguntas llega a 2020."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "los del Barómetro de las Américas",
+      "actitudes sobre el proceso de paz y el posconflicto (2013)",
+      "opinión en zonas de consolidación (2015)"
+    ],
+    "modulos": [
+      "opinion",
+      "territorio",
+      "politica",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "confianza interpersonal «muy confiable» (it1=1), muestra especial 2013 de zonas de conflicto",
+        "valor": 29.6,
+        "unidad": "% de la muestra, sin ponderar, sobre 1.505 casos (2,5 % sin respuesta)",
+        "contexto": "frente a 23,8 % en la muestra nacional 2013 (1.511 casos, 2,0 % sin respuesta; código 1 de it1); «algo confiable» 39,3 % en ambas; 63 municipios en la muestra especial",
+        "donde": "2013_especial_csv.csv y 2013_csv.csv de obsdemocracia.org/wp-content/uploads/2021/06/ (calculado aquí, sin factores de ponderación)"
+      },
+      {
+        "nombre": "confianza «nada» (valor 1 de 7) en los partidos (b21), muestra especial 2013 frente a nacional 2013",
+        "valor": 27.6,
+        "unidad": "% de la muestra, sin ponderar",
+        "contexto": "34,1 % en la muestra nacional 2013; en confianza en la legislatura (b13) «nada» 13,1 % frente a 17,3 %. El contraste sugiere más confianza institucional en zonas de conflicto, sin controlar por composición",
+        "donde": "mismos archivos (calculado aquí)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La muestra de 2013 en zonas de conflicto armado permite medir cuánto cambian confianza y apoyo según el control territorial: es el único puente directo entre los módulos opinion y territorio en microdatos abiertos. Verificado: la muestra especial de 2013 existe y se descarga sin registro (5,5 MB, 1.505 casos, 396 columnas); trae it1, l1, b10a, b13, b18, b21, m1 y victimización. Las cifras de contraste son sin ponderar y solo ilustran la dirección; el archivo nacional 2013 viene separado por «|» y sin etiquetas (códigos 1 a 7).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "HTTP 200 a /encuestas/, /explorador-de-datos/ y /banco-de-preguntas/. Leída la página /encuestas/ vía API de WordPress y extraídos sus enlaces: csv y .dta directos para 2004-2020 y .dta de LAPOP para 2021 y 2023. Descargados la muestra especial 2013 (1.505 casos) y la nacional 2013 (1.511) y calculadas dos comparaciones. Probado también COL_2023 (HTTP 206, 1.171.761 bytes).",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Observatorio de la Democracia, Universidad de los Andes. Datos y encuestas 2004-2018. https://obsdemocracia.org/encuestas/"
+  },
+  {
+    "id": "observatorio-democracia-acuerdo-paz-2026",
+    "nombre": "Observatorio de la Democracia: estudio nacional sobre el Acuerdo de Paz de 2016 y la Paz Total (2025)",
+    "tipo": "estudio",
+    "productor": "Observatorio de la Democracia, Universidad de los Andes, con la Folke Bernadotte Academy",
+    "url": "https://obsdemocracia.org/2026/06/10/resultados-del-estudio-nacional-sobre-el-acuerdo-de-paz-de-2016-y-la-paz-total/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2025,
+      "hasta": 2025,
+      "huecos": "Un solo corte. La entrada del 2-oct-2026 sobre los diez años del plebiscito (apoyo al acuerdo en 36,5 %, según el índice del sitio) devuelve «error crítico» de WordPress y no se pudo leer."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "opinión sobre negociaciones con actores armados",
+      "reincorporación de excombatientes",
+      "confianza en la JEP",
+      "apoyo al Acuerdo de 2016"
+    ],
+    "modulos": [
+      "opinion",
+      "territorio",
+      "politica"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Valores concretos por extraer del informe; la página solo anuncia un «desgaste sostenido».",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "HTTP 200; leído el cuerpo de la entrada por la API de WordPress (estudio 2025 con la Folke Bernadotte Academy; «desgaste sostenido» en el apoyo a salidas negociadas; confianza en la JEP; el informe va incrustado con EmbedPress, sin enlace directo). La entrada de octubre no se pudo reabrir.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Observatorio de la Democracia (2026). Resultados del estudio nacional sobre el Acuerdo de Paz de 2016 y la Paz Total. Universidad de los Andes."
+  },
+  {
+    "id": "wvs-evs-trend-1981-2022",
+    "nombre": "Encuesta Mundial de Valores / Estudio Europeo de Valores: archivo de tendencia 1981-2022 (v4.1)",
+    "tipo": "encuesta",
+    "productor": "World Values Survey Association (con EVS, GESIS)",
+    "url": "https://www.worldvaluessurvey.org/WVSEVStrend.jsp",
+    "url_datos": "https://www.worldvaluessurvey.org/WVSEVStrend.jsp",
+    "acceso": "abierto",
+    "licencia": "Gratis y sin registro según la página; remite a un PDF de condiciones de uso del IVS (no revisado)",
+    "formato": "sav|dta|rds|rdata|sas",
+    "cobertura": {
+      "desde": 1981,
+      "hasta": 2022,
+      "huecos": "Colombia aparece en cuatro oleadas (OWID las rotula 1998, 2010, 2014 y 2022; años reales de campo por verificar en el archivo de países participantes). Nada antes de 1998."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "confianza en la mayoría de las personas",
+      "justificación de evadir impuestos (ítem estándar de la WVS; código no verificado)",
+      "importancia de la religión y asistencia",
+      "valores tradicionales frente a seculares"
+    ],
+    "modulos": [
+      "opinion",
+      "religion",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "El archivo de tendencia tiene 442.473 casos, 732 variables, 108 países y 306 encuestas. Para Colombia da pocos puntos y valores que saltan (confianza 14,3 % a 4,1 % entre dos oleadas) y difieren mucho del Latinobarómetro: tratarla como validación cruzada, no como serie base.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "HTTP 200; leída la ficha: «EVS/WVS 1981-2022 trend file (v4.1; Jun 30, 2024)», WVS Trend File 1981-2022 (4.1.0), 464/160/306 encuestas; oleadas 1 a 7 listadas. El enlace de descarga no aparece en el HTML estático. No se descargó.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Haerpfer, C. et al. (2022). World Values Survey Trend File (1981-2022) Cross-National Data-Set, Version 4.1.0. doi:10.14281/18241.27. https://www.worldvaluessurvey.org/WVSEVStrend.jsp"
+  },
+  {
+    "id": "owid-ivs-confianza-colombia",
+    "nombre": "Our World in Data: «la mayoría de las personas es confiable», Integrated Values Surveys",
+    "tipo": "serie",
+    "productor": "Our World in Data, con datos de Integrated Values Surveys (2024)",
+    "url": "https://ourworldindata.org/grapher/self-reported-trust-attitudes",
+    "url_datos": "https://ourworldindata.org/grapher/self-reported-trust-attitudes.csv",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "csv",
+    "cobertura": {
+      "desde": 1998,
+      "hasta": 2022,
+      "huecos": "Para Colombia hay 4 puntos; el año es el último de cada oleada, no el del campo (la «oleada 2022» reúne encuestas de 2017 a 2022)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "% que responde «se puede confiar en la mayoría de las personas»"
+    ],
+    "modulos": [
+      "opinion"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "confianza interpersonal, Colombia, oleada rotulada 1998",
+        "valor": 10.72,
+        "unidad": "%",
+        "contexto": "WVS/EVS; ponderado por país",
+        "donde": "CSV, fila COL 1998"
+      },
+      {
+        "nombre": "confianza interpersonal, Colombia, oleada rotulada 2010",
+        "valor": 14.31,
+        "unidad": "%",
+        "contexto": "oleada 5 (2005-2009)",
+        "donde": "CSV, fila COL 2010"
+      },
+      {
+        "nombre": "confianza interpersonal, Colombia, oleada rotulada 2014",
+        "valor": 4.1,
+        "unidad": "%",
+        "contexto": "oleada 6 (2010-2014)",
+        "donde": "CSV, fila COL 2014"
+      },
+      {
+        "nombre": "confianza interpersonal, Colombia, oleada rotulada 2022",
+        "valor": 4.54,
+        "unidad": "%",
+        "contexto": "oleada 7 (2017-2022)",
+        "donde": "CSV, fila COL 2022"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Versión ya procesada del archivo de tendencia: cómoda para comparar, pero no sustituye al microdato. Metadatos descargados en el mismo sitio (.metadata.json).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "CSV descargado (11.283 bytes) con ?csvType=full: Colombia 1998 10,72199; 2010 14,31405; 2014 4,100529; 2022 4,539474. La página del gráfico responde 404 a HEAD pero 200 a GET.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Integrated Values Surveys (2024), con procesamiento de Our World in Data. «Trust in others». https://ourworldindata.org/grapher/self-reported-trust-attitudes"
+  },
+  {
+    "id": "dane-ecp-microdatos",
+    "nombre": "DANE: Encuesta de Cultura Política (ECP), microdatos 2021 y 2023",
+    "tipo": "microdatos",
+    "productor": "DANE, Dirección de Metodología y Producción Estadística (DIMPE)",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cultura/cultura-politica",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/822",
+    "acceso": "abierto",
+    "licencia": "Microdatos anonimizados de uso público, gratuitos; citar «Fuente: DANE»; prohibido reproducirlos en medios que den acceso a múltiples usuarios sin autorización escrita del DANE",
+    "formato": "csv|dta|sav",
+    "cobertura": {
+      "desde": 2021,
+      "hasta": 2023,
+      "huecos": "Microdatos públicos del catálogo: ECP 2023 (catálogo 822) y ECP 2021 (catálogo 730); las demás rondas solo tienen anexos de cuadros. Excluye los Territorios Nacionales (≈1,25 % de la población) y San Andrés. Desde 2019 incluye centros poblados y rural disperso."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "confianza en grupos de personas (escala 1-5; «confía mucho» = 4-5): en el módulo de capital social P2025S1 a P2025S7 (falta S3); por coincidencia de porcentajes sin ponderar con la tabla 13 del boletín: S1 familia 94,6 %, S2 colegas 32,5 %, S4 otra nacionalidad 5,4 %, S5 vecinos 21,2 %, S6 amistades 40,2 %, S7 desconocidos 5,4 % (mapeo deducido; el diccionario solo rotula el enunciado del grupo)",
+      "confianza en instituciones y actores (Fuerzas Militares, Registraduría, Defensoría, Policía, Fiscalía, Congreso, partidos, concejos), escala 1-5",
+      "red cercana de confianza y apoyo",
+      "percepción de corrupción, participación, elecciones y partidos, democracia",
+      "identificación religiosa (en el diccionario 2023)",
+      "percepción del acuerdo de paz (módulo 2021)"
+    ],
+    "modulos": [
+      "opinion",
+      "politica",
+      "sociedad",
+      "estado",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "confía mucho en personas desconocidas",
+        "valor": 5.6,
+        "unidad": "% de adultos (4-5 en escala 1-5)",
+        "contexto": "2019: 7,3; 2021: 6,2; 2023: 5,6",
+        "donde": "Boletín técnico ECP 2023, tabla 13"
+      },
+      {
+        "nombre": "confía mucho en vecinos",
+        "valor": 19.7,
+        "unidad": "% de adultos",
+        "contexto": "2019: 22,2; 2021: 23,2; 2023: 19,7",
+        "donde": "Boletín técnico ECP 2023, tabla 13"
+      },
+      {
+        "nombre": "confía mucho en las Fuerzas Militares",
+        "valor": 24.9,
+        "unidad": "% de adultos",
+        "contexto": "2021: 26,8; la institución con más confianza",
+        "donde": "Boletín técnico ECP 2023, tabla 14 y texto"
+      },
+      {
+        "nombre": "confía mucho en la Registraduría",
+        "valor": 23.4,
+        "unidad": "% de adultos",
+        "contexto": "+5,1 puntos frente a 2021",
+        "donde": "Boletín técnico ECP 2023, tabla 14 y texto"
+      },
+      {
+        "nombre": "confía mucho en partidos o movimientos políticos",
+        "valor": 6.6,
+        "unidad": "% de adultos",
+        "contexto": "−1,9 puntos frente a 2021; la más baja",
+        "donde": "Boletín técnico ECP 2023, tabla 14 y texto"
+      },
+      {
+        "nombre": "tiene red cercana de confianza y apoyo",
+        "valor": 56.0,
+        "unidad": "% de adultos",
+        "contexto": "2021: 51,8",
+        "donde": "Boletín técnico ECP 2023, tabla 1"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Muestra probabilística multietápica con municipios de 7.000 habitantes o más como unidades primarias (vale para regiones, no para municipio a municipio). Factores de expansión calibrados con el Censo 2018. Las tablas 13 y 14 del boletín tienen las columnas desordenadas al extraer el texto; las cifras de esta ficha son las que el texto del boletín menciona de forma explícita. Los .zip traen csv, dta y sav (módulo de capital social: 4,25 MB). Verificado: el catálogo 822 ofrece siete archivos (viviendas, características generales 1 y 2, capital social, democracia, elecciones y partidos, participación); el módulo de capital social tiene 46.392 personas y 53 columnas, sin factor de expansión: FEX_P está en la «Tabla de viviendas» (F15 del diccionario). Cuidado: P2023S1 a S6 miden importancia de grupos (no confianza). La identificación religiosa está en «Características generales» (F16).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Descargado sin sesión el zip «Componente capital social» (download/23357, 4.460.948 bytes: csv, dta, sav); leído el csv (46.392 filas). Boletín técnico 2023 descargado (bol-ECP-2023.pdf, 460 KB) y comparadas todas las cifras del catálogo con el texto y las tablas 1, 13 y 14; diccionario F21 leído.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "DANE (2024). Encuesta de Cultura Política (ECP) 2023. Catálogo Central de Datos, DANE-DIMPE-ECP-2023. https://microdatos.dane.gov.co/index.php/catalog/822"
+  },
+  {
+    "id": "dane-ecp-anexos-2007-2023",
+    "nombre": "DANE: Encuesta de Cultura Política, boletines y anexos de cuadros 2007-2023",
+    "tipo": "serie",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cultura/cultura-politica/informacion-historica-encuesta-de-cultura-politica",
+    "url_datos": "https://www.dane.gov.co/files/investigaciones/ecpolitica/anexos_2011.xls",
+    "acceso": "abierto",
+    "licencia": "Cita obligada: «Fuente: DANE»",
+    "formato": "xls|xlsx|pdf",
+    "cobertura": {
+      "desde": 2007,
+      "hasta": 2023,
+      "huecos": "Rondas 2007, 2008, 2011, 2013, 2015, 2017, 2019, 2021 y 2023. 2007 fue un ejercicio exploratorio en 14 municipios y 2008 una prueba piloto en 68; la cobertura rural llega en 2019. Los cuadros cambian de preguntas entre rondas."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "cuadros de participación, elecciones y partidos, democracia, servicio al ciudadano, percepción de corrupción, capital social, percepción del acuerdo de paz (2021)"
+    ],
+    "modulos": [
+      "opinion",
+      "politica",
+      "sociedad"
+    ],
+    "usos": [
+      "validacion",
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Es la única serie oficial de cultura política; para antes de 2021 solo hay cuadros, no microdatos. Los enlaces por año salen de la página de información histórica (probados: anexos_2011.xls, informe_ECP_07.pdf, bol-ECP-2023.pdf, anex-ECP-CapitalSocial-2023.xls).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "HTTP 200 a anexos_2011.xls (application/vnd.ms-excel); boletín 2023 descargado y leído; la página histórica enlaza comunicados 2007 y 2008 y boletines, presentaciones y anexos de 2011, 2013, 2015, 2017, 2019, 2021 y 2023 (nueve rondas).",
+      "fecha": "2026-12-05"
+    },
+    "cita": "DANE. Encuesta de Cultura Política, información histórica 2007-2023. https://www.dane.gov.co/index.php/estadisticas-por-tema/cultura/cultura-politica/informacion-historica-encuesta-de-cultura-politica"
+  },
+  {
+    "id": "barcas-microdatos-contrial",
+    "nombre": "BARCAS: Barómetro de Capital Social de Colombia, bases 1997, 2005, 2011 y 2017",
+    "tipo": "microdatos",
+    "productor": "Corporación para el Control Social (CONTRIAL), John Sudarsky",
+    "url": "https://contrial.co/",
+    "url_datos": "https://contrial.co/bases-de-datos-capital-social-colombia/",
+    "acceso": "abierto",
+    "licencia": "La página ofrece los paquetes (Download Manager) con enlace de descarga directo, sin formulario ni cuenta (probado); el artículo de 2022 declara que el acceso exige solicitud y aceptar un protocolo: citar a CONTRIAL y al artículo",
+    "formato": "xlsx",
+    "cobertura": {
+      "desde": 1997,
+      "hasta": 2017,
+      "huecos": "Cuatro cortes en la base comparable: 1997 (3.029 casos), 2005 (3.025), 2011 (3.028) y 2017 (3.188), diseño de muestra de la WVS. Desde 2005 hay muestras de unas 1.000 personas en grandes ciudades; 2017 trae Barranquilla, Bogotá, Bucaramanga, Cali, Cartagena, Cundinamarca y Medellín (archivos por ciudad). Sin dato desde 2018."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "11 dimensiones: solidaridad y mutualidad, relaciones horizontales, participación cívica, articulación vertical, confianza institucional, control social, participación política, medios, información y transparencia, republicanismo cívico (los 10 nombres de la tabla 3; la 11.ª, redes sociales, se incorporó en la versión de 2017)",
+      "4 factores: tejido social, capital cívico, confianza institucional y control indirecto del Estado, fe en fuentes de información no validadas",
+      "confianza interpersonal y percepción de corrupción comparables con la WVS"
+    ],
+    "modulos": [
+      "opinion",
+      "sociedad",
+      "politica",
+      "estado",
+      "medios"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "promedio de la dimensión confianza institucional",
+        "valor": "119,6 (1997); 113,9 (2005); 101,9 (2011); 71,6 (2017)",
+        "unidad": "índice de la dimensión",
+        "contexto": "cambio −5 % (1997-2005), −10 % (2005-2011), −30 % (2011-2017) y −40 % entre 1997 y 2017",
+        "donde": "Sudarsky, García y Sudarsky (2022), tabla 3, p. 1362"
+      },
+      {
+        "nombre": "promedio de la dimensión participación cívica",
+        "valor": "28,43 (1997); 21,94 (2005); 14,56 (2011); 17,61 (2017)",
+        "unidad": "índice de la dimensión",
+        "contexto": "cambio −23 % (1997-2005), −34 % (2005-2011), +21 % (2011-2017) y −38 % entre 1997 y 2017",
+        "donde": "ídem, tabla 3"
+      },
+      {
+        "nombre": "crecimiento anual compuesto municipal por cuadrante de capital social, 25 años",
+        "valor": "5,2 % con 8,46 años de escolaridad promedio (cuadrante «individualismo positivo y comunidad positiva»); 2,9 % y 6 años (familismo amoral); 3,9 % y 6,55 años (alto logro); 3,6 % y 6 años (comunal)",
+        "unidad": "% anual y años",
+        "contexto": "base municipal de crecimiento de Sánchez y Núñez (1999), 25 años",
+        "donde": "ídem, nota 3, p. 1353"
+      },
+      {
+        "nombre": "tamaño de los cortes en la base comparable 1997-2017",
+        "valor": "3.029 (1997); 3.025 (2005); 3.028 (2011); 3.188 (2017)",
+        "unidad": "personas",
+        "contexto": "12.270 filas y 226 columnas; columnas de región, año de medición, zona, departamento, municipio (Mnp, 105 códigos distintos), área, estrato, sexo, edad y los ítems",
+        "donde": "Base Barcas Codificada Comparable 97-17.xlsx (10.698.400 bytes), hoja BaseBarcasComparable 97-17 (calculado aquí)"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Única medición colombiana con cuatro cortes comparables y diseño publicado; es de un solo grupo investigador, con los factores recalculados con la ecuación de 2017 (los autores advierten una volatilidad «sorprendente»). Las cifras de la tabla 3 se leyeron de un texto con columnas mezcladas; las dos filas citadas se comprobaron con las variaciones porcentuales de la misma tabla. Verificado: la base comparable se bajó completa; trae código de municipio (Mnp), lo que permite cruzar con territorio. Los demás paquetes (base cruda por año, cuestionarios, bases por ciudad) están listados en la página; solo se bajó la comparable.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "HTTP 200 a la página; extraídos los paquetes del Download Manager (crudos 2017, variables-dimensiones-factores, comparable 97-17, formularios, bases por ciudad) y descargada sin sesión la comparable (10.698.400 bytes, xlsx): conteo por año de medición y columnas leídos del XML de la hoja.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "CONTRIAL. Bases de datos Barcas 2017, 2011, 2005 y 1997, Medición del capital social de Colombia. https://contrial.co/bases-de-datos-capital-social-colombia/"
+  },
+  {
+    "id": "barcas-metodologia-sudarsky-2022",
+    "nombre": "Sudarsky, García y Sudarsky (2022): contribuciones metodológicas del BARCAS",
+    "tipo": "estudio",
+    "productor": "Social Indicators Research 164:1349-1377 (acceso abierto, CC BY 4.0)",
+    "url": "https://doi.org/10.1007/s11205-022-02999-2",
+    "url_datos": "https://link.springer.com/content/pdf/10.1007/s11205-022-02999-2.pdf",
+    "acceso": "abierto",
+    "licencia": "CC BY 4.0",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1997,
+      "hasta": 2017,
+      "huecos": "Describe las cuatro mediciones; no publica los microdatos."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "dimensiones (10 nombradas en la tabla 3; la 11.ª, redes sociales, entra en la versión de 2017) y 4 factores (SOCIALF, CIVICK, INTRICATE, FUSI)",
+      "tabla 3 de promedios por dimensión",
+      "tabla 4 de efectos de las dimensiones sobre el tejido social"
+    ],
+    "modulos": [
+      "opinion",
+      "parametros",
+      "sociedad"
+    ],
+    "usos": [
+      "estructura",
+      "parametro",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "promedio de la dimensión confianza institucional 1997-2017",
+        "valor": "119,6 a 71,6",
+        "unidad": "índice",
+        "contexto": "−40 % en veinte años (−5, −10 y −30 % entre cortes consecutivos)",
+        "donde": "tabla 3, p. 1362"
+      },
+      {
+        "nombre": "crecimiento anual compuesto municipal por cuadrante, 25 años",
+        "valor": "5,2 % (cuadrante de mayor capital social) frente a 2,9 % (familismo amoral)",
+        "unidad": "% anual",
+        "contexto": "con 8,46 y 6 años de escolaridad",
+        "donde": "nota 3, p. 1353"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Dice cómo está construido cada factor y qué ítems entran; es la guía para armonizar los cuatro cortes. Verificado: nota 3 de la p. 1353 (5,2 % y 8,46 años frente a 2,9 % y 6 años; alto logro 3,9 % y 6,55; comunal 3,6 % y 6) y tabla 3 de la p. 1362 (confianza institucional 119,6; 113,9; 101,90; 71,60; participación cívica 28,43; 21,94; 14,56; 17,61). El cuadrante de 5,2 % es el 4 («sociedad civil moderna», individualismo positivo y comunidad positiva).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "PDF descargado (1.005.048 bytes, application/pdf; 29 páginas, pp. 1349-1377) y leído con pdftotext: nota 3 (p. 1353), figura 2, tabla 3 (p. 1362) y tabla 4 comprobadas con el texto; los cuatro factores y la muestra de 3.000 adultos confirmados.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Sudarsky, J., García, D. y Sudarsky, J. (2022). The Methodological Contributions of the Barometer of Social Capital (BARCAS) to the Measurement of Social Capital. Social Indicators Research, 164, 1349-1377. https://doi.org/10.1007/s11205-022-02999-2"
+  },
+  {
+    "id": "vdem-v16-polarizacion",
+    "nombre": "V-Dem v16: polarización política (v2cacamps) y polarización de la sociedad (v2smpolsoc)",
+    "tipo": "indice",
+    "productor": "V-Dem Institute, Universidad de Gotemburgo",
+    "url": "https://v-dem.net/data/the-v-dem-dataset/",
+    "url_datos": "https://v-dem.net/data/the-v-dem-dataset/country-year-v-dem-fullothers-v16/",
+    "acceso": "abierto",
+    "licencia": "CC BY-SA 4.0 según la página",
+    "formato": "csv|dta|sav|r",
+    "cobertura": {
+      "desde": 1900,
+      "hasta": 2025,
+      "huecos": "v2cacamps cubre toda la serie; v2smpolsoc y v2smpolhate vienen de la encuesta del Digital Society Project y son más cortas (inicio no verificado). Los valores de Colombia en 2024 y 2025 son idénticos (1,892), posible arrastre. En la serie de OWID, Colombia pasa de 0,678 (2023) a 1,892 (2024): un salto de 1,2 puntos en un año, sospechoso de recodificación o de nuevos codificadores."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "v2cacamps: «¿la sociedad está polarizada en campos políticos antagónicos?»",
+      "v2smpolsoc: polarización de la sociedad en temas políticos",
+      "v2smpolhate: discurso de odio de partidos",
+      "versiones *_codelow, *_codehigh, *_sd, *_ord"
+    ],
+    "modulos": [
+      "opinion",
+      "politica",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "polarización política (v2cacamps), Colombia",
+        "valor": "0,456 (1970); −0,069 (1982); 0,064 (1990); 0,496 (1998); 1,008 (2010); 1,013 (2018); 1,892 (2024)",
+        "unidad": "puntaje del modelo de medición (escala de unos −3,8 a 3,9)",
+        "contexto": "según el codebook v16, de 0,17 a 1,34 equivale a «sí, en un grado apreciable» (más hostil que amistoso) y de 1,34 a 3,94 a «sí, en gran medida»",
+        "donde": "serie de OWID «political polarization score» (CSV), filas COL"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Son juicios de expertos agregados con un modelo, con incertidumbre (usar las bandas). Es la única fuente que cubre 1970-1995 para esta dimensión. El codebook v16 define los ítems en las secciones 3.15.1.1 y 7.5.10. La serie de Colombia de arriba salió de OWID, que la rotula con los puntos del modelo, no del archivo de V-Dem. Verificado: el codebook v16 define v2cacamps en la sección 3.15.1.1 con el rango de -3,81 a 3,94 y los cortes 0,17 y 1,34. El archivo de datos se descarga tras un formulario con correo (no probado); la licencia CC BY-SA 4.0 consta en las preguntas frecuentes de v-dem.net.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "Codebook v16 descargado (3.617.986 bytes) y leída la sección 3.15.1.1 (pregunta, aclaración y cortes -3,81/-2,13/-0,83/0,17/1,34/3,94); serie de Colombia bajada de OWID (political-polarization-score.csv) y comparados los siete valores del catálogo; licencia leída en v-dem.net. El archivo país-año no se descargó (formulario).",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Coppedge, M. et al. (2026). V-Dem Country-Year Dataset v16. Varieties of Democracy Project. https://doi.org/10.23696/vdemds26"
+  },
+  {
+    "id": "executive-approval-project",
+    "nombre": "Executive Approval Project (aprobación del ejecutivo)",
+    "tipo": "portal",
+    "productor": "Carlin, Hartlyn, Hellwig, Love, Martínez-Gallardo, Singer (líderes de país y colaboradores)",
+    "url": "https://executiveapproval.org/",
+    "url_datos": "https://executiveapproval.org/download/",
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "El sitio se genera con JavaScript y no se pudo listar archivos ni confirmar que traiga Colombia ni desde cuándo."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "aprobación presidencial recopilada de encuestadoras (descripción del sitio: apoyo público a ejecutivos políticos)"
+    ],
+    "modulos": [
+      "politica",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Candidato a dar la serie de aprobación que necesita la fórmula del motor (0,45 + 0,33·tanh(x)). Sin verificar.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "HTTP 200 a la portada y a /download/ (11 caracteres de texto: «EAP»); contenido por JavaScript; no se pudo listar datos ni confirmar Colombia.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Executive Approval Project. https://executiveapproval.org/"
+  },
+  {
+    "id": "invamer-poll",
+    "nombre": "Invamer Poll: encuesta de opinión pública (aprobación presidencial y temas del país)",
+    "tipo": "portal",
+    "productor": "Invamer",
+    "url": "https://www.invamer.com.co/es/",
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "La portada solo lista el producto «Invamer Poll»; no se encontró serie histórica descargable. Los informes por ola y su acceso abierto no se verificaron."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "aprobación presidencial",
+      "opinión sobre instituciones y temas de coyuntura (no verificado)"
+    ],
+    "modulos": [
+      "politica",
+      "opinion"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Probable fuente de la serie larga de aprobación presidencial, pero solo en informes de prensa; hay que pedir la serie o rastrear los informes por ola.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "HTTP 200 a la portada; es el sitio comercial de una encuestadora (menú con «Invamer Poll»), sin informes ni series descargables.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Invamer. Invamer Poll. https://www.invamer.com.co/es/"
+  },
+  {
+    "id": "ipums-international-colombia",
+    "nombre": "IPUMS Internacional: censos de Colombia 1964, 1973, 1985, 1993 y 2005 (muestras armonizadas)",
+    "tipo": "microdatos",
+    "productor": "Minnesota Population Center, Universidad de Minnesota, con el DANE",
+    "url": "https://international.ipums.org/international/",
+    "url_datos": "https://international.ipums.org/international-action/sample_details/country/co",
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente (extracción a medida)",
+    "cobertura": {
+      "desde": 1964,
+      "hasta": 2005,
+      "huecos": "No trae el censo de 2018 (ver dane-cnpv-2018-microdatos). La geografía más fina son municipios de 20.000 o más habitantes en 1993, agrupados por IPUMS; el resto va en bloques."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "URBAN",
+      "EDATTAIN",
+      "YRSCHOOL",
+      "LIT",
+      "EMPSTAT",
+      "CLASSWK",
+      "OCCISCO",
+      "INDGEN (la página de cada variable lista a Colombia; los años por variable no se revisaron)",
+      "RELIGION no tiene muestras de Colombia"
+    ],
+    "modulos": [
+      "opinion",
+      "economia",
+      "sociedad",
+      "territorio"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "tamaño de las muestras de persona",
+        "valor": "349.652 (1964, 2 %); 1.988.831 (1973, 10 %); 2.643.125 (1985, 10 %); 3.213.657 (1993, 10 %); 4.117.607 (2005, 10 %)",
+        "unidad": "registros de persona",
+        "contexto": "muestra sistemática; fecha de censo 15-jul-1964, 24-oct-1973, 15-oct-1985, 24-oct-1993",
+        "donde": "página de características de las muestras de Colombia"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es lo mejor que hay para 1964-1993 a escala sub-nacional (escolaridad, urbanización, empleo por clase y rama). Subconteo estimado de 1,8 % en 1964. El censo de 1964 usó estudiantes de bachillerato como encuestadores. Verificado en la ficha: el censo de 1964 no identifica viviendas ni hogares (solo personas); 1973 identifica hogares pero no viviendas; 1985, 1993 y 2005 identifican ambos. La muestra de 1993 excluye Guainía y Vaupés (sin casos en viviendas particulares).",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "HTTP 200 a la ficha de muestras; leídas las cinco muestras: 349.652 (1964, 2 %, 15-jul-1964), 1.988.831 (1973, 10 %, 24-oct-1973), 2.643.125 (1985, 10 %, 15-oct-1985), 3.213.657 (1993, 10 %, 24-oct-1993; sin Guainía y Vaupés) y 4.117.607 (2005, 10 %); geografía mínima «municipios de 20.000 o más habitantes en 1993». La extracción exige cuenta; no se probó.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Minnesota Population Center. Integrated Public Use Microdata Series, International: Version 7. Colombia 1964-2005. https://international.ipums.org/international/"
+  },
+  {
+    "id": "dane-cnpv-2018-microdatos",
+    "nombre": "DANE: Censo Nacional de Población y Vivienda 2018, microdatos anonimizados por departamento",
+    "tipo": "microdatos",
+    "productor": "DANE, Dirección de Censos y Demografía",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/censo-nacional-de-poblacion-y-vivenda-2018",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/643/get-microdata",
+    "acceso": "abierto",
+    "licencia": "Microdatos anonimizados de uso público; citar «Fuente: DANE» (condiciones del catálogo, no revisadas en detalle)",
+    "formato": "zip por departamento (csv/otros; contenido no abierto)",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2018,
+      "huecos": "Un solo corte; empalme con los censos de 1985, 1993 y 2005 por variable y no verificado."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "personas, hogares y viviendas con códigos del Marco Geoestadístico (nombres de variable no revisados)"
+    ],
+    "modulos": [
+      "opinion",
+      "economia",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Cierra la serie de IPUMS en 2018. Un archivo por departamento, fechados 10-ago-2019; el catálogo dice 728.495 descargas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "HTTP 200 al catálogo 643 y a /get-microdata (lista de archivos por departamento, fechados 10-08-2019). Descarga parcial por rango del archivo download/12143: HTTP 206, «05_Antioquia.zip», 361.500.950 bytes (no se bajó entero: pasa de 50 MB).",
+      "fecha": "2026-12-05"
+    },
+    "cita": "DANE (2019). Censo Nacional de Población y Vivienda 2018. DANE-DCD-CNPV-2018. https://microdatos.dane.gov.co/index.php/catalog/643"
+  },
+  {
+    "id": "barro-lee-escolaridad",
+    "nombre": "Barro-Lee: logro educativo de la población 1950-2015 (versión 3)",
+    "tipo": "panel",
+    "productor": "Robert Barro y Jong-Wha Lee",
+    "url": "https://barrolee.github.io/BarroLeeDataSet/",
+    "url_datos": "https://barrolee.github.io/BarroLeeDataSet/BLData/BL_v3_MF2564.csv",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "csv|dta|xls",
+    "cobertura": {
+      "desde": 1950,
+      "hasta": 2015,
+      "huecos": "Quinquenal. Salto de 7,31 a 8,96 años de escolaridad entre 2005 y 2010 (frente a unos 0,5 años por quinquenio antes): posible cambio de fuente, contrastar con el censo."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "yr_sch",
+      "yr_sch_pri",
+      "yr_sch_sec",
+      "yr_sch_ter",
+      "lu (sin escolaridad)",
+      "lp",
+      "ls",
+      "lh y sus versiones «completa»"
+    ],
+    "modulos": [
+      "opinion",
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "años promedio de escolaridad, población de 25 a 64, Colombia",
+        "valor": "3,43 (1970); 4,37 (1980); 5,69 (1990); 6,81 (2000); 8,96 (2010); 8,97 (2015)",
+        "unidad": "años",
+        "contexto": "ambos sexos",
+        "donde": "BL_v3_MF2564.csv, columna yr_sch, filas «Colombia»"
+      },
+      {
+        "nombre": "población de 25 a 64 sin escolaridad, Colombia",
+        "valor": "27,75 % (1970); 14,04 % (1990); 5,53 % (2015)",
+        "unidad": "%",
+        "contexto": "columna lu",
+        "donde": "BL_v3_MF2564.csv"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Valores interpolados entre censos; sirve para la trayectoria de capital humano de largo plazo, no para el año fino.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "CSV descargado (274.248 bytes, text/csv); 14 filas de Colombia 1950-2015 (quinquenal). Verificados yr_sch 3,433 (1970), 4,371 (1980), 5,688 (1990), 6,806 (2000), 7,308 (2005), 8,955 (2010), 8,970 (2015) y lu 27,75 / 14,04 / 5,53 %.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Barro, R. y Lee, J.-W. (2013). A New Data Set of Educational Attainment in the World, 1950-2010. Journal of Development Economics, 104, 184-198. https://barrolee.github.io/BarroLeeDataSet/"
+  },
+  {
+    "id": "wdi-colombia-tendencias",
+    "nombre": "Banco Mundial (WDI): urbanización, internet, celulares, fecundidad y esperanza de vida de Colombia",
+    "tipo": "api",
+    "productor": "Banco Mundial (con datos de ONU, UIT)",
+    "url": "https://api.worldbank.org/v2/country/COL?format=json",
+    "url_datos": "https://api.worldbank.org/v2/country/COL/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=100",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "json|csv",
+    "cobertura": {
+      "desde": 1960,
+      "hasta": 2025,
+      "huecos": "Urbanización 1960-2025; internet 1990-2024 (el 0 de 1990 es un valor inicial); celulares y fecundidad 1960-2024. Matrícula secundaria y terciaria vienen solo desde 2000 en este indicador."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "SP.URB.TOTL.IN.ZS",
+      "IT.NET.USER.ZS",
+      "IT.CEL.SETS.P2",
+      "SP.DYN.TFRT.IN",
+      "SP.DYN.LE00.IN",
+      "SE.SEC.ENRR",
+      "SE.TER.ENRR"
+    ],
+    "modulos": [
+      "opinion",
+      "economia",
+      "medios"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "población urbana de Colombia",
+        "valor": "48,1 % (1960); 58,2 % (1970); 67,1 % (1985); 70,9 % (1993); 76,0 % (2005); 77,3 % (2018); 78,8 % (2025)",
+        "unidad": "% de la población total",
+        "contexto": "estimación ONU/Banco Mundial",
+        "donde": "SP.URB.TOTL.IN.ZS"
+      },
+      {
+        "nombre": "usuarios de internet",
+        "valor": "0,2 % (1995); 2,2 % (2000); 11,0 % (2005); 36,5 % (2010); 55,9 % (2015); 65,0 % (2019); 79,3 % (2024)",
+        "unidad": "% de la población",
+        "contexto": "UIT",
+        "donde": "IT.NET.USER.ZS"
+      },
+      {
+        "nombre": "suscripciones de celular",
+        "valor": "5,8 (2000); 51,9 (2005); 99,3 (2010); 174,1 (2024)",
+        "unidad": "por 100 personas",
+        "contexto": "UIT",
+        "donde": "IT.CEL.SETS.P2"
+      },
+      {
+        "nombre": "tasa global de fecundidad",
+        "valor": "5,3 (1970); 3,2 (1985); 2,6 (2000); 1,6 (2024)",
+        "unidad": "hijos por mujer",
+        "contexto": "ONU",
+        "donde": "SP.DYN.TFRT.IN"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Agregado de segunda mano: para citar de fuente primaria ver un-wpp-2024 y la UIT. La página de país del Banco Mundial rechaza clientes automáticos (403), la API no.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "API del Banco Mundial (HTTP 200, application/json; última actualización 2026-11-11): descargados siete indicadores. Verificados urbanización 58,17 (1970), 67,08 (1985), 70,87 (1993), 76,00 (2005), 77,28 (2018), 78,78 (2025); internet 0,19 (1995), 2,21, 11,01, 36,50, 55,90 (2015), 65,01, 79,35 (2024); celulares 5,77, 51,86, 99,33, 174,09; fecundidad 5,28, 3,23, 2,57, 1,63; matrícula secundaria y terciaria desde 2000 hasta 2022.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Banco Mundial. World Development Indicators, Colombia. https://api.worldbank.org/v2/country/COL/indicator/SP.URB.TOTL.IN.ZS"
+  },
+  {
+    "id": "un-wpp-2024",
+    "nombre": "ONU: Perspectivas de la Población Mundial 2024, indicadores demográficos",
+    "tipo": "serie",
+    "productor": "División de Población, UN DESA",
+    "url": "https://population.un.org/wpp/",
+    "url_datos": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "csv.gz",
+    "cobertura": {
+      "desde": 1950,
+      "hasta": 2100,
+      "huecos": "Hasta 2023 son estimaciones; después, variante media de proyección. El CSV trae una fila 2101 vacía (los datos llegan a 2100)."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "TFR",
+      "LEx",
+      "CBR",
+      "IMR",
+      "MedianAgePop",
+      "TPopulation1July",
+      "PopGrowthRate"
+    ],
+    "modulos": [
+      "opinion",
+      "economia"
+    ],
+    "usos": [
+      "entrada",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "tasa global de fecundidad, Colombia",
+        "valor": "5,28 (1970); 3,22 (1985); 2,57 (2000); 1,63 (2024); 1,58 (2050, proyección)",
+        "unidad": "hijos por mujer",
+        "contexto": "variante media",
+        "donde": "columna TFR, filas ISO3_code=COL"
+      },
+      {
+        "nombre": "esperanza de vida al nacer, Colombia",
+        "valor": "61,5 (1970); 65,4 (1985); 70,9 (2000); 77,9 (2024)",
+        "unidad": "años",
+        "contexto": "ambos sexos",
+        "donde": "columna LEx"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "El CSV pesa 16,5 MB (comprimido); se filtró Colombia (152 filas). También publica el archivo de urbanización (WUP) en otra página; la ruta directa que se probó dio 404.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "CSV.gz descargado (16.557.272 bytes, application/x-gzip); filtradas 152 filas de Colombia (1950-2101). Verificados TFR 5,2756 (1970), 3,2247 (1985), 2,5737 (2000), 1,6339 (2024), 1,5777 (2050) y LEx 61,46 (1970), 65,36 (1985), 70,91 (2000), 77,91 (2024).",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Naciones Unidas, DESA, División de Población (2024). World Population Prospects 2024. https://population.un.org/wpp/"
+  },
+  {
+    "id": "dane-estadisticas-vitales",
+    "nombre": "DANE: Estadísticas Vitales (nacimientos y defunciones), series históricas y microdatos",
+    "tipo": "serie",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/nacimientos-y-defunciones",
+    "url_datos": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/nacimientos-y-defunciones/estadisticas-vitales-nacimientos-y-defunciones-historicos",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "xls|xlsx (microdatos en el catálogo DEM-Microdatos)",
+    "cobertura": {
+      "desde": 1979,
+      "hasta": 2025,
+      "huecos": "Defunciones por 56 grupos de causa 1979-1997 (xls); nacimientos desde 1998; defunciones por causa externa desde 1990; fetales desde 1992. La cifra más reciente (2025) se actualizó el 24-sep-2026 y es preliminar."
+    },
+    "unidad": "departamento-anual",
+    "variables": [
+      "nacimientos",
+      "defunciones no fetales y fetales",
+      "primeras causas de defunción por departamento",
+      "causas externas"
+    ],
+    "modulos": [
+      "opinion",
+      "territorio",
+      "sociedad"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Cubre la transición demográfica y, con las causas externas desde 1990, sirve de control de violencia. Cobertura del registro incompleta en las décadas anteriores (no cuantificada aquí).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "HTTP 200 a la página principal y a la de series históricas; leída la tabla de años: nacimientos desde 1998, defunciones no fetales 1979-1997 y 1998-2007, etc. Archivos no descargados.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "DANE. Estadísticas Vitales, nacimientos y defunciones. https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/nacimientos-y-defunciones"
+  },
+  {
+    "id": "elca-uniandes",
+    "nombre": "Encuesta Longitudinal Colombiana de la Universidad de los Andes (ELCA)",
+    "tipo": "panel",
+    "productor": "CEDE, Facultad de Economía, Universidad de los Andes",
+    "url": "https://datoscede.uniandes.edu.co/elca/",
+    "url_datos": "https://datoscede.uniandes.edu.co/catalogo-de-datos/",
+    "acceso": "solicitud",
+    "licencia": "Datos públicos por el sitio del Centro de Datos o por correo; los módulos de tierra, producción agrícola y georreferencia son restringidos",
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2019,
+      "huecos": "Rondas 2010, 2013, 2016 y 2019. En 2019 se quitaron preguntas de capital social y el formulario de líderes comunitarios, y de las zonas rurales se retiró el módulo de tiempo dedicado al cuidado y a lo colectivo."
+    },
+    "unidad": "hogar",
+    "variables": [
+      "confianza en vecinos y en el barrio",
+      "ayudas enviadas y recibidas",
+      "participación en organizaciones sociales",
+      "actitudes de prosocialidad y redistribución",
+      "exposición del hogar a choques de violencia"
+    ],
+    "modulos": [
+      "opinion",
+      "sociedad",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "hogares con ayudas enviadas o recibidas, urbano",
+        "valor": "23,65 % (2013) a 10,7 % (2019)",
+        "unidad": "% de hogares",
+        "contexto": "panel balanceado de 6.412 hogares (3.200 urbanos y 3.212 rurales) en las cuatro rondas; porcentaje de hogares que envió o recibió ayudas",
+        "donde": "Colombia en movimiento 2019, cap. 7, resumen de hallazgos"
+      },
+      {
+        "nombre": "hogares con ayudas enviadas o recibidas, rural",
+        "valor": "19,8 % (2013) a 2,24 % (2019)",
+        "unidad": "% de hogares",
+        "contexto": "ídem",
+        "donde": "ídem"
+      },
+      {
+        "nombre": "choques de violencia frente a asociatividad",
+        "valor": "correlación negativa (sin coeficiente en el resumen)",
+        "unidad": "signo",
+        "contexto": "los choques de violencia de los últimos tres años se asocian de forma negativa con los indicadores de asociatividad del hogar (resumen, p. 169); en el análisis 2016-2019 los choques de violencia no tienen correlación fuerte con entrar a participar, pero sí reducen la probabilidad de entrar a ser líder (correlación, no causalidad)",
+        "donde": "ídem"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Panel de hogares con unos 10.000 hogares urbanos y rurales (no cubre grandes ciudades por igual). Es el único panel con el que se puede ver cómo la violencia reduce la participación y la confianza en el mismo hogar.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "HTTP 200 a la portada y al catálogo de datos (la portada dice «aproximadamente 10,000 hogares», tres años entre rondas); contenido del panel leído en el capítulo 7 (3.200 + 3.212 = 6.412 hogares en el panel balanceado). Descarga no probada.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "CEDE, Universidad de los Andes. Encuesta Longitudinal Colombiana (ELCA). https://datoscede.uniandes.edu.co/elca/"
+  },
+  {
+    "id": "cede-colombia-en-movimiento-cap7-2019",
+    "nombre": "Sarmiento, Mojica y Cárdenas: «Una mirada a las dinámicas de la sociedad civil en Colombia 2010-2019» (ELCA)",
+    "tipo": "estudio",
+    "productor": "CEDE, Universidad de los Andes (libro Una década de Colombia en movimiento, 2019)",
+    "url": "https://datoscede.uniandes.edu.co/wp-content/uploads/Una-decada-colombia-en-movimiento-2019-C7.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2019,
+      "huecos": "El capítulo equivalente de 2013 está en https://datoscede.uniandes.edu.co/wp-content/uploads/Colombia-en-movimiento-2013-C7.pdf (2010-2013)."
+    },
+    "unidad": "hogar",
+    "variables": [
+      "confianza en vecinos",
+      "participación",
+      "prosocialidad",
+      "ayudas entre hogares"
+    ],
+    "modulos": [
+      "opinion",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "hogares con ayudas enviadas o recibidas, urbano",
+        "valor": "23,65 % a 10,7 %",
+        "unidad": "% de hogares",
+        "contexto": "2013 a 2019",
+        "donde": "resumen del capítulo, p. 169"
+      },
+      {
+        "nombre": "hogares con ayudas enviadas o recibidas, rural",
+        "valor": "19,8 % a 2,24 %",
+        "unidad": "% de hogares",
+        "contexto": "2013 a 2019",
+        "donde": "resumen del capítulo, p. 169"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La gráfica 7.1 del capítulo reproduce la serie de confianza interpersonal de Latinobarómetro 2013-2020 para ocho países (valores de Colombia entre 13 y 21 %, sin asignar años con certeza en el texto extraído). Cita a Knack y Keefer (1997) y Zak y Knack (2001) como respaldo de la relación entre confianza y crecimiento.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "PDF descargado (1.704.200 bytes, application/pdf) y leído con pdftotext: resumen de hallazgos en la p. 169 con 23,65 → 10,7 % (urbano) y 19,8 → 2,24 % (rural); panel de 3.200 + 3.212 hogares; texto sobre choques de violencia. El PDF de 2013 del capítulo responde 200. El DOI dx.doi.org/10.51573/... da 404.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Sarmiento, P. J., Mojica, K. S. y Cárdenas, J. C. (2019). Una mirada a las dinámicas de la sociedad civil en Colombia 2010-2019. En Una década de Colombia en movimiento, cap. 7. Universidad de los Andes. DOI impreso en el capítulo: 10.51573/Andes.9789587986792.9789587986808.7 (el identificador existe en doi.org, pero hoy resuelve a una página 404). Texto: https://datoscede.uniandes.edu.co/wp-content/uploads/Una-decada-colombia-en-movimiento-2019-C7.pdf"
+  },
+  {
+    "id": "encuesta-bienal-culturas-bogota",
+    "nombre": "Bogotá: Encuesta Bienal de Culturas (antes Encuesta de Cultura Ciudadana), 2001-2021",
+    "tipo": "encuesta",
+    "productor": "Secretaría de Cultura, Recreación y Deporte de Bogotá (antes Instituto Distrital de Cultura y Turismo)",
+    "url": "https://culturarecreacionydeporte.gov.co/sites/default/files/2022-11/gco-mn-02_metodologico_de_encuestas_de_temas_de_cultura_ciudadana_y_sectoriales_vf.pdf",
+    "url_datos": null,
+    "acceso": "solicitud",
+    "licencia": "Acceso gratuito y sin límite de tiempo previa solicitud formal, a un espacio virtual con microdatos, formulario y diccionario (documento metodológico)",
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2001,
+      "hasta": 2021,
+      "huecos": "Bienal desde 2001; el documento (nov-2022) cuenta diez aplicaciones, trae fichas técnicas 2001-2019 y menciona la versión 2021. Solo Bogotá. Población de 18 años o más en 2001 y 2003 y de 13 años o más desde 2005; zona rural solo desde 2021. El diseño muestral cambió en 2009 y se mantuvo hasta 2019. El formulario cambia con cada administración."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "cultura ciudadana: respeto al otro, relaciones con el Estado, relaciones de confianza, convivencia, ambiente",
+      "confianza interpersonal y en lo público (capítulo de construcción de la confianza)"
+    ],
+    "modulos": [
+      "opinion",
+      "sociedad"
+    ],
+    "usos": [
+      "validacion",
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La de 2001 fue la línea base de la política de cultura ciudadana de Mockus (segunda administración): es la única medición antes y después de una campaña de normas sociales. Cambios de formulario entre administraciones limitan la comparación. Corpovisionarios aplicó su propia encuesta en Bogotá en 2008 y 2016, y la CCB financió la de 2018; no se encontraron sus microdatos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "PDF descargado (1.280.891 bytes, application/pdf; 77 páginas) y leído: encuesta desde 2001 «diez aplicaciones», la de 2001 inspirada en Mockus como línea base, acceso a microdatos por solicitud formal, gratuito y sin límite de tiempo. Microdatos no solicitados.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Secretaría Distrital de Cultura, Recreación y Deporte (2022). Metodológico de encuestas de temas de cultura ciudadana y sectoriales (GCO-MN-02). Bogotá."
+  },
+  {
+    "id": "corpovisionarios-encuesta-cultura-ciudadana",
+    "nombre": "Corpovisionarios: Encuesta de Cultura Ciudadana (Bogotá 2008, 2016; otras ciudades; CCB 2018)",
+    "tipo": "encuesta",
+    "productor": "Corporación Visionarios por Colombia (Corpovisionarios)",
+    "url": "https://culturarecreacionydeporte.gov.co/sites/default/files/2022-11/gco-mn-02_metodologico_de_encuestas_de_temas_de_cultura_ciudadana_y_sectoriales_vf.pdf",
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2008,
+      "hasta": 2018,
+      "huecos": "El sitio de la entidad (corpovisionarios.org) redirige hoy a un dominio ajeno (un sitio de apuestas) y no debe visitarse; la existencia de la encuesta consta solo en el documento de la Secretaría de Cultura (aplicada en Bogotá en 2008 y 2016, y en otras ciudades de Colombia y América Latina, hasta 2018)."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "cultura ciudadana: acuerdo con normas, cumplimiento, sanción social, confianza (no verificado ítem por ítem)"
+    ],
+    "modulos": [
+      "opinion",
+      "sociedad"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Mide justamente lo que el módulo necesita (acuerdo con la norma frente a conducta real, «vivos»), pero no hay microdatos localizados. Pedir a la CCB o a la propia entidad por canales verificados.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "corpovisionarios.org y www.corpovisionarios.org responden 301 a mega168link.com (reproducido el 5-dic-2026; no abrir). El PDF de la SCRD (77 páginas) menciona tres veces a Corpovisionarios: encuesta aplicada en dos ocasiones y formulario usado hasta 2018.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Corpovisionarios. Encuesta de Cultura Ciudadana. Citada en SCRD (2022), Metodológico de encuestas de temas de cultura ciudadana (GCO-MN-02)."
+  },
+  {
+    "id": "dane-ecsc",
+    "nombre": "DANE: Encuesta de Convivencia y Seguridad Ciudadana (ECSC)",
+    "tipo": "encuesta",
+    "productor": "DANE",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/seguridad-y-defensa/encuesta-de-convivencia-y-seguridad-ciudadana-ecsc",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/SEGDEF-Microdatos",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2024,
+      "huecos": "El primer año no se verificó. La última publicación es la ECSC 2024 (victimización de 2023, percepción de 2024; módulo de necesidades jurídicas 2022-2023). Nacional, cabecera y resto, y 13 ciudades."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "victimización por hurto, extorsión, incidentes digitales y riñas, en personas de 15 años o más",
+      "percepción de seguridad",
+      "comportamientos de convivencia",
+      "necesidades jurídicas y rutas de resolución (18 años o más)"
+    ],
+    "modulos": [
+      "opinion",
+      "territorio",
+      "estado"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "No se confirmó que traiga confianza en la policía ni denuncia. Útil para el vínculo percepción-victimización y para la ruta de resolución de conflictos (justicia formal frente a otras vías).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "HTTP 200 a la página de la encuesta y al catálogo de microdatos SEGDEF-Microdatos; sin descarga.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "DANE. Encuesta de Convivencia y Seguridad Ciudadana (ECSC) 2024. https://www.dane.gov.co/index.php/estadisticas-por-tema/seguridad-y-defensa/encuesta-de-convivencia-y-seguridad-ciudadana-ecsc"
+  },
+  {
+    "id": "pew-religion-latin-america-2014",
+    "nombre": "Pew Research Center: Religión en América Latina (2014), con recuerdo de la religión de la infancia",
+    "tipo": "encuesta",
+    "productor": "Pew Research Center",
+    "url": "https://www.pewresearch.org/religion/2014/11/13/religion-in-latin-america/",
+    "url_datos": "https://www.pewresearch.org/religion/dataset/religion-in-latin-america/",
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2013,
+      "hasta": 2014,
+      "huecos": "Campo de oct-2013 a feb-2014, cara a cara. El tamaño de muestra de Colombia no está en la página. Sirve solo como corte con memoria retrospectiva."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "religión actual y religión en la infancia (cambio de religión)",
+      "práctica y creencias"
+    ],
+    "modulos": [
+      "religion",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Referencia cruzada para el módulo de religión; da una base retrospectiva de la secularización y del paso de católicos a protestantes. Cifras por país por extraer del reporte. Verificado en el reporte: para Colombia, casi tres cuartas partes de los protestantes actuales fueron criados católicos y 84 % dicen haber sido bautizados católicos; 21 % de los católicos dicen haber presenciado un exorcismo. La descarga del conjunto exige crear una cuenta gratuita de Pew.",
+    "verificado": {
+      "estado": "requiere_registro",
+      "como": "HTTP 200 al reporte (texto leído, menciones de Colombia) y a la página del conjunto, que dice «This content requires a Pew Research Center account». Sin descarga.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Pew Research Center (2014). Religion in Latin America: Widespread Change in a Historically Catholic Region. https://www.pewresearch.org/religion/2014/11/13/religion-in-latin-america/"
+  },
+  {
+    "id": "reuters-digital-news-report-colombia",
+    "nombre": "Reuters Institute: Digital News Report, perfil de Colombia",
+    "tipo": "encuesta",
+    "productor": "Instituto Reuters, Universidad de Oxford",
+    "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/colombia",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf|html",
+    "cobertura": {
+      "desde": null,
+      "hasta": 2025,
+      "huecos": "No se verificó desde qué año está Colombia ni si existe la edición 2026. El tamaño de muestra no está en la página."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "confianza en las noticias",
+      "plataformas para noticias",
+      "compartir noticias"
+    ],
+    "modulos": [
+      "medios",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "confianza en las noticias, Colombia 2025",
+        "valor": 32,
+        "unidad": "% de la muestra",
+        "contexto": "−2 puntos frente a 2024; el nivel más bajo desde que Colombia entró a la encuesta",
+        "donde": "perfil de Colombia 2025"
+      },
+      {
+        "nombre": "plataformas usadas para noticias, Colombia 2025",
+        "valor": "Facebook 47 %; WhatsApp 35 %; YouTube 34 %; Instagram 28 %; TikTok 27 %",
+        "unidad": "% de la muestra",
+        "contexto": "TikTok subió 5 puntos",
+        "donde": "perfil de Colombia 2025"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Encuesta en línea: representa mejor a los usuarios de internet (hoy casi 80 % del país, pero no en 2000-2015) que a la población total; verificar la metodología antes de usarla como serie larga.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "HTTP 200; página leída por curl y WebFetch: confianza en noticias 32 % (−2), la más baja desde que Colombia entró; Facebook 47 %, WhatsApp 35 %, YouTube 34 %, Instagram 28 %, TikTok 27 % (+5); pago por noticias 14 %; puesto 35 de 48 en confianza.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Reuters Institute (2025). Digital News Report 2025: Colombia. https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/colombia"
+  },
+  {
+    "id": "oecd-trust-survey-2024-colombia",
+    "nombre": "OCDE: Encuesta sobre los motores de la confianza en las instituciones públicas, 2024, nota de Colombia",
+    "tipo": "encuesta",
+    "productor": "OCDE",
+    "url": "https://www.oecd.org/es/publications/encuesta-de-la-ocde-sobre-los-motores-de-la-confianza-2024_85bdcdc0-es/colombia_e356c624-es.html",
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Existe (aparece en un buscador); la OCDE responde 403 a los clientes automáticos, así que ni el año de campo ni las cifras se leyeron."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "confianza en el gobierno nacional, parlamento, justicia, policía y otras instituciones (no verificado)"
+    ],
+    "modulos": [
+      "opinion",
+      "estado",
+      "politica"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Candidata a ancla comparable con otros países de la OCDE sobre confianza institucional y sus motores. Leerla en el navegador.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "HEAD y GET con curl: HTTP 403 (reproducido el 5-dic-2026). No se pudo leer.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "OCDE (2024). Encuesta de la OCDE sobre los motores de la confianza en las instituciones públicas 2024: Colombia."
+  },
+  {
+    "id": "wjp-rule-of-law-index-colombia",
+    "nombre": "World Justice Project: Índice de Estado de Derecho, Colombia",
+    "tipo": "indice",
+    "productor": "World Justice Project",
+    "url": "https://worldjusticeproject.org/rule-of-law-index/country/Colombia",
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "La página carga con JavaScript; ni años, ni puntajes, ni formato de descarga se verificaron."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "factores de estado de derecho: límites al poder, ausencia de corrupción, cumplimiento regulatorio, justicia civil y penal (nombres de la metodología, no verificados aquí)"
+    ],
+    "modulos": [
+      "estado",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Mezcla encuesta de hogares y de expertos; relevante para la variable justicia y para cumplimiento de contratos. Verificar licencia antes de redistribuir.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "HTTP 200 a la página de país; contenido de datos cargado por JavaScript (23 caracteres de texto).",
+      "fecha": "2026-12-05"
+    },
+    "cita": "World Justice Project. Rule of Law Index, Colombia. https://worldjusticeproject.org/rule-of-law-index/country/Colombia"
+  },
+  {
+    "id": "transparency-global-corruption-barometer",
+    "nombre": "Transparencia Internacional: Barómetro Global de la Corrupción (América Latina y el Caribe 2017-2019)",
+    "tipo": "encuesta",
+    "productor": "Transparency International",
+    "url": "https://www.transparency.org/en/gcb",
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": "Pie del sitio: CC BY-ND 4.0 salvo indicación; la licencia de los datos no se revisó",
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": 2017,
+      "hasta": 2019,
+      "huecos": "La página lista la edición de América Latina y el Caribe como 2017-2019; no se confirmó que incluya a Colombia ni se encontró un enlace a los microdatos."
+    },
+    "unidad": "individuo",
+    "variables": [
+      "percepción de corrupción",
+      "pago de sobornos en servicios públicos (no verificado)"
+    ],
+    "modulos": [
+      "opinion",
+      "estado"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Complementa la percepción de corrupción de LAPOP y de la ECP.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "curl responde 403 (HEAD y GET) el 5-dic-2026; WebFetch carga la página y lista las ediciones: Latin America and The Caribbean (2017-2019), Global Corruption Barometer (2003-2017), etc.; Colombia no aparece nombrada en ninguna edición.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Transparency International. Global Corruption Barometer. https://www.transparency.org/en/gcb"
+  },
+  {
+    "id": "mintic-colombia-tic",
+    "nombre": "MinTIC: Colombia TIC, cifras del sector (internet fijo y móvil)",
+    "tipo": "portal",
+    "productor": "Ministerio de Tecnologías de la Información y las Comunicaciones",
+    "url": "https://colombiatic.mintic.gov.co/",
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "La portada carga con JavaScript; los tableros y datasets (probablemente en datos.gov.co) no se identificaron. Los enlaces del DANE a microdatos de TIC en hogares 2007-2011 (formularios.dane.gov.co/Anda_4_1) devuelven 404."
+    },
+    "unidad": "departamento-anual",
+    "variables": [
+      "accesos a internet fijo y móvil, penetración (no verificado)"
+    ],
+    "modulos": [
+      "opinion",
+      "medios",
+      "economia"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Para la serie de internet hay que apoyarse en el Banco Mundial/UIT (ver wdi-colombia-tendencias) mientras no se ubique el dataset de MinTIC.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "HTTP 200; WebFetch solo devuelve el título «Colombia TIC»; contenido no legible por servidor.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "MinTIC. Colombia TIC. https://colombiatic.mintic.gov.co/"
+  },
+  {
+    "id": "itu-datahub",
+    "nombre": "UIT: DataHub (usuarios de internet y suscripciones por país)",
+    "tipo": "portal",
+    "productor": "Unión Internacional de Telecomunicaciones",
+    "url": "https://datahub.itu.int/",
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pendiente",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "El sitio responde 403 a curl y a WebFetch."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "personas que usan internet",
+      "suscripciones de banda ancha y móvil (no verificado)"
+    ],
+    "modulos": [
+      "opinion",
+      "medios"
+    ],
+    "usos": [
+      "entrada"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Fuente primaria de los indicadores de internet y celulares que el Banco Mundial republica.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "curl con el agente por defecto: 403; con agente de navegador: 202 (reto antibots); WebFetch: 403.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Unión Internacional de Telecomunicaciones. ITU DataHub. https://datahub.itu.int/"
+  },
+  {
+    "id": "garcia-villegas-normas-de-papel",
+    "nombre": "García Villegas (2009): Normas de papel, la cultura del incumplimiento de reglas",
+    "tipo": "documento",
+    "productor": "Dejusticia (con Siglo del Hombre Editores)",
+    "url": "https://www.dejusticia.org/en/publication/paper-norms/",
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "libro impreso",
+    "cobertura": {
+      "desde": 2006,
+      "hasta": 2009,
+      "huecos": "Seis casos empíricos de incumplimiento (según Dejusticia); la página dice que no hay copia electrónica y no se pudo confirmar si trae datos de encuesta."
+    },
+    "unidad": "otro",
+    "variables": [
+      "incumplimiento de reglas en casos: tránsito, vendedores informales y otros"
+    ],
+    "modulos": [
+      "opinion",
+      "sociedad",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Marco conceptual del módulo de cumplimiento (tipologías de incumplimiento y cultura del «desacato»); no es una fuente de series. La URL del dominio principal de Dejusticia respondió 200 el 5-dic-2026 y trae el mismo texto que la copia de desarrollo (develop.dejusticia.org).",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "HTTP 200 en www.dejusticia.org y en develop.dejusticia.org; leído: «Six empirical cases were carried out in that project. The electronic copy of this book is not available.»",
+      "fecha": "2026-12-05"
+    },
+    "cita": "García Villegas, M. (2009). Normas de papel: la cultura del incumplimiento de reglas. Bogotá: Dejusticia / Siglo del Hombre Editores."
+  },
+  {
+    "id": "algan-cahuc-2010-confianza-heredada",
+    "nombre": "Algan y Cahuc (2010): Inherited Trust and Growth",
+    "tipo": "estudio",
+    "productor": "American Economic Review 100(5), 2060-2092",
+    "url": "https://www.aeaweb.org/articles?id=10.1257/aer.100.5.2060",
+    "url_datos": "https://doi.org/10.3886/E112381V1",
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "pdf|paquete de replicación",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "Panel por país a lo largo del siglo XX según el resumen; los años exactos no se verificaron."
+    },
+    "unidad": "nacional-anual",
+    "variables": [
+      "confianza heredada de descendientes de inmigrantes en EE.UU.",
+      "crecimiento por país"
+    ],
+    "modulos": [
+      "parametros",
+      "opinion",
+      "economia"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Estima un efecto causal «considerable» de la confianza heredada sobre el crecimiento mundial en el siglo XX; el resumen no da la magnitud, y el texto no se abrió: extraer el coeficiente de la tabla principal. Paquete de replicación en openICPSR (proyecto 112381); la página responde 403 a clientes automáticos.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "Página del artículo en aeaweb.org 200. Crossref confirma título, AER 100(5), pp. 2060-2092, diciembre de 2010, autores Algan y Cahuc y el resumen («impacto causal considerable de la confianza heredada sobre el crecimiento mundial durante el siglo XX»). DataCite confirma el paquete 10.3886/E112381V1 «Replication data for: Inherited Trust and Growth» (ICPSR, 2010); openICPSR responde 403 a curl y a WebFetch; doi.org del artículo, 403.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Algan, Y. y Cahuc, P. (2010). Inherited Trust and Growth. American Economic Review, 100(5), 2060-2092. https://doi.org/10.1257/aer.100.5.2060"
+  },
+  {
+    "id": "knack-keefer-1997-zak-knack-2001-confianza-crecimiento",
+    "nombre": "Knack y Keefer (1997) y Zak y Knack (2001): confianza y crecimiento entre países",
+    "tipo": "estudio",
+    "productor": "Quarterly Journal of Economics 112(4), 1251-1288; Economic Journal 111(470), 295-321",
+    "url": "https://doi.org/10.1162/003355300555475",
+    "url_datos": null,
+    "acceso": "pendiente",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": null,
+      "hasta": null,
+      "huecos": "DOI confirmados en Crossref (5-dic-2026): Knack y Keefer 10.1162/003355300555475 (QJE 112(4), 1251-1288, nov-1997); Zak y Knack 10.1111/1468-0297.00609 (EJ 111(470), 295-321, mar-2001). No se ubicó una copia abierta del texto."
+    },
+    "unidad": "otro",
+    "variables": [
+      "confianza interpersonal (WVS) y crecimiento del ingreso por país"
+    ],
+    "modulos": [
+      "parametros",
+      "opinion",
+      "economia"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Son la base citada para el parámetro confianza a crecimiento; el valor no se extrajo (se agotó el cupo de búsquedas web del flujo). Pendiente: coeficiente de la regresión de crecimiento sobre confianza y su tabla.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "Consulta a la API de Crossref: ambos artículos existen con los datos del catálogo (título, revista, volumen, número, páginas, año). Texto no leído; coeficiente no extraído.",
+      "fecha": "2026-12-05"
+    },
+    "cita": "Knack, S. y Keefer, P. (1997). Does Social Capital Have an Economic Payoff? A Cross-Country Investigation. Quarterly Journal of Economics, 112(4), 1251-1288. Zak, P. J. y Knack, S. (2001). Trust and Growth. Economic Journal, 111(470), 295-321. DOI: 10.1162/003355300555475 y 10.1111/1468-0297.00609."
+  }
+]

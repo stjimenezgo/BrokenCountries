@@ -1,0 +1,4032 @@
+[
+ {
+  "id": "noaa-oni-enso",
+  "nombre": "Índice Oceánico de El Niño (ONI), trimestres móviles 1950-2026",
+  "tipo": "serie",
+  "productor": "NOAA Climate Prediction Center (CPC)",
+  "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php",
+  "url_datos": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+  "acceso": "abierto",
+  "licencia": "Obra del gobierno de EE.UU.; el archivo no trae licencia explícita",
+  "formato": "txt",
+  "cobertura": {
+   "desde": 1950,
+   "hasta": 2026,
+   "huecos": "Serie global (región Niño 3.4), no colombiana; el archivo bajado el 5-dic-2026 llega hasta SON 2026."
+  },
+  "unidad": "global-trimestre-móvil",
+  "variables": [
+   "SEAS",
+   "YR",
+   "TOTAL (°C)",
+   "ANOM (°C)"
+  ],
+  "modulos": [
+   "externo",
+   "economia",
+   "ilegal",
+   "territorio",
+   "tierra",
+   "estado",
+   "fiscal"
+  ],
+  "usos": [
+   "entrada",
+   "validacion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Umbral de El Niño / La Niña",
+    "valor": 0.5,
+    "unidad": "°C de anomalía ONI",
+    "contexto": "Umbral del CPC; episodio = 5 o más trimestres móviles consecutivos fuera de ±0,5",
+    "donde": "oni.ascii.txt, columna ANOM"
+   },
+   {
+    "nombre": "P(La Niña→La Niña)",
+    "valor": 0.689,
+    "unidad": "prob. por trimestre",
+    "contexto": "Cadena de Markov de 3 estados con trimestres no solapados (DJF, MAM, JJA, SON), 1970-2026, n=228. Cálculo propio",
+    "donde": "oni.ascii.txt"
+   },
+   {
+    "nombre": "P(La Niña→Neutral)",
+    "valor": 0.311,
+    "unidad": "prob. por trimestre",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt"
+   },
+   {
+    "nombre": "P(Neutral→La Niña)",
+    "valor": 0.164,
+    "unidad": "prob. por trimestre",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt"
+   },
+   {
+    "nombre": "P(Neutral→Neutral)",
+    "valor": 0.664,
+    "unidad": "prob. por trimestre",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt"
+   },
+   {
+    "nombre": "P(Neutral→El Niño)",
+    "valor": 0.173,
+    "unidad": "prob. por trimestre",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt"
+   },
+   {
+    "nombre": "P(El Niño→Neutral)",
+    "valor": 0.304,
+    "unidad": "prob. por trimestre",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt"
+   },
+   {
+    "nombre": "P(El Niño→El Niño)",
+    "valor": 0.679,
+    "unidad": "prob. por trimestre",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt"
+   },
+   {
+    "nombre": "P(El Niño→La Niña)",
+    "valor": 0.018,
+    "unidad": "prob. por trimestre",
+    "contexto": "Ídem. El paso directo de El Niño a La Niña en un trimestre es casi nulo; pasa por neutral",
+    "donde": "oni.ascii.txt"
+   },
+   {
+    "nombre": "Cadena anual: P(La Niña→La Niña)",
+    "valor": 0.476,
+    "unidad": "prob. por año",
+    "contexto": "Estado del año = signo del ONI de OND (±0,5), 1970-2025, n=56 años (22 La Niña, 15 neutral, 19 El Niño; las transiciones usan 55 pares: la fila de La Niña tiene 21 porque 2025 es el último año). Cálculo propio; pocos años neutrales: incertidumbre grande",
+    "donde": "oni.ascii.txt, OND"
+   },
+   {
+    "nombre": "Cadena anual: P(La Niña→Neutral)",
+    "valor": 0.238,
+    "unidad": "prob. por año",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt, OND"
+   },
+   {
+    "nombre": "Cadena anual: P(La Niña→El Niño)",
+    "valor": 0.286,
+    "unidad": "prob. por año",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt, OND"
+   },
+   {
+    "nombre": "Cadena anual: P(Neutral→La Niña)",
+    "valor": 0.133,
+    "unidad": "prob. por año",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt, OND"
+   },
+   {
+    "nombre": "Cadena anual: P(Neutral→Neutral)",
+    "valor": 0.267,
+    "unidad": "prob. por año",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt, OND"
+   },
+   {
+    "nombre": "Cadena anual: P(Neutral→El Niño)",
+    "valor": 0.6,
+    "unidad": "prob. por año",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt, OND"
+   },
+   {
+    "nombre": "Cadena anual: P(El Niño→La Niña)",
+    "valor": 0.474,
+    "unidad": "prob. por año",
+    "contexto": "Ídem: tras un año de El Niño, casi la mitad de las veces viene un año de La Niña",
+    "donde": "oni.ascii.txt, OND"
+   },
+   {
+    "nombre": "Cadena anual: P(El Niño→Neutral)",
+    "valor": 0.316,
+    "unidad": "prob. por año",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt, OND"
+   },
+   {
+    "nombre": "Cadena anual: P(El Niño→El Niño)",
+    "valor": 0.211,
+    "unidad": "prob. por año",
+    "contexto": "Ídem",
+    "donde": "oni.ascii.txt, OND"
+   },
+   {
+    "nombre": "Pico medio de El Niño (episodios completos 1970-2024)",
+    "valor": 1.42,
+    "unidad": "°C",
+    "contexto": "n=16, desviación 0,61; 7 de 16 con pico ≥1,5. El episodio de 2026 sigue abierto con +2,73 en SON 2026",
+    "donde": "oni.ascii.txt"
+   },
+   {
+    "nombre": "Pico medio de La Niña (1970-2024)",
+    "valor": -1.24,
+    "unidad": "°C",
+    "contexto": "n=17, desviación 0,41; 6 de 17 con pico ≤-1,5",
+    "donde": "oni.ascii.txt"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Índice global: Colombia lo siente por canales distintos según región (Andes y Caribe responden más a La Niña). El ONI se revisa con la climatología móvil de 30 años; los valores históricos pueden cambiar levemente. Las probabilidades de la cadena son cálculo propio y no incluyen tendencia de cambio climático.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: HTTP 200 text/plain; archivo de 923 líneas descargado y procesado con python -I (episodios y cadena de Markov); verif-F20 (5-dic-2026): archivo bajado de nuevo (923 líneas, 1950-2026) y recalculado con python -I: los 17 episodios de El Niño y los 17 de La Niña de 1970-2026 (inicio, fin, pico), las dos cadenas de Markov (anual y trimestral) y los picos medios (1,42/0,61 y −1,24/0,41; 7 de 16 y 6 de 17 con pico ≥1,5) coinciden con la nota; única diferencia: son 22 años de La Niña y no 21. ONI +2,73 en SON 2026 es el máximo de todo el archivo y supera el umbral de «El Niño extremo» (+2,25 °C) que usa CEPAL 2026",
+   "fecha": "2026-12"
+  },
+  "cita": "NOAA CPC (2026). Oceanic Niño Index (ONI), ERSSTv5. Consultado el 5-dic-2026."
+ },
+ {
+  "id": "ideam-inundaciones-nina",
+  "nombre": "Áreas afectadas por inundación en La Niña (1988, 2000, 2011, 2012), mapas del IDEAM",
+  "tipo": "eventos",
+  "productor": "IDEAM (Instituto de Hidrología, Meteorología y Estudios Ambientales)",
+  "url": "https://www.datos.gov.co/d/6eu7-pzc5",
+  "url_datos": "https://www.datos.gov.co/resource/6eu7-pzc5.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0",
+  "formato": "shp (descarga) / json (API Socrata)",
+  "cobertura": {
+   "desde": 1988,
+   "hasta": 2012,
+   "huecos": "Cuatro episodios publicados por separado (1988: khg6-9h39; 2000: 5p6w-58v3; 2011: 6eu7-pzc5; 2012: nufr-59j5); no hay 2010 ni 2021-2022 en estas fichas."
+  },
+  "unidad": "polígonos-por-episodio",
+  "variables": [
+   "EMERGENCIA",
+   "AREA_HA",
+   "the_geom"
+  ],
+  "modulos": [
+   "territorio",
+   "tierra",
+   "economia",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "parametros": [
+   {
+    "nombre": "Polígonos de inundación, La Niña 2011",
+    "valor": 12799,
+    "unidad": "polígonos",
+    "contexto": "Filas del conjunto 6eu7-pzc5",
+    "donde": "API Socrata count(*)"
+   },
+   {
+    "nombre": "Polígonos de inundación, La Niña 1988",
+    "valor": 18728,
+    "unidad": "polígonos",
+    "contexto": "Filas del conjunto khg6-9h39",
+    "donde": "API Socrata count(*)"
+   },
+   {
+    "nombre": "Polígonos de inundación, La Niña 2000",
+    "valor": 18999,
+    "unidad": "polígonos",
+    "contexto": "Filas del conjunto 5p6w-58v3 (agregado por verif-F20)",
+    "donde": "API Socrata count(*)"
+   },
+   {
+    "nombre": "Polígonos de inundación, La Niña 2012",
+    "valor": 13543,
+    "unidad": "polígonos",
+    "contexto": "Filas del conjunto nufr-59j5 (agregado por verif-F20)",
+    "donde": "API Socrata count(*)"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Sirve para decidir qué municipios se inundan en un episodio de La Niña y cruzarlos con tierra rural y población. Falta cruzarlo con DIVIPOLA; los polígonos no traen municipio.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata: metadatos y conteos leídos (12.799 y 18.728 filas); geometría no descargada; verif-F20 (5-dic-2026): conteos 12.799 y 18.728 confirmados con count(*); los otros dos episodios tienen 18.999 y 13.543 filas; metadatos: licencia CC BY-SA 4.0, columnas the_geom, emergencia, area_ha, shape_length, shape_area, ruleid",
+   "fecha": "2026-12"
+  },
+  "cita": "IDEAM (2026). Áreas afectadas por inundación, fenómeno de La Niña. Portal de Datos Abiertos de Colombia, conjuntos 6eu7-pzc5 y khg6-9h39."
+ },
+ {
+  "id": "desinventar-colombia",
+  "nombre": "DesInventar Sendai, base nacional de Colombia (fichas de desastres desde 1914)",
+  "tipo": "eventos",
+  "productor": "UNDRR / La Red de Estudios Sociales en Prevención de Desastres (OSSO como operador en Colombia)",
+  "url": "https://www.desinventar.net",
+  "url_datos": "https://www.desinventar.net/DesInventar/download_base.jsp?countrycode=col",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "xml / csv (según el servidor)",
+  "cobertura": {
+   "desde": 1914,
+   "hasta": 2018,
+   "huecos": "El Banco Mundial reporta 53.603 fichas del 15-nov-1914 al 23-feb-2018. Antes de 1970 la cobertura es muy escasa; las fichas crecen cinco veces entre 1990-1999 y 2010-2018 por mejor reporte, no solo por más eventos."
+  },
+  "unidad": "evento-municipio",
+  "variables": [
+   "fecha",
+   "municipio",
+   "evento",
+   "muertos",
+   "heridos",
+   "desaparecidos",
+   "viviendas destruidas",
+   "viviendas averiadas",
+   "afectados",
+   "hectáreas de cultivo",
+   "pérdidas USD"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "economia",
+   "tierra",
+   "fiscal"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "parametros": [
+   {
+    "nombre": "Fichas (eventos) 1914-2018",
+    "valor": 53603,
+    "unidad": "fichas",
+    "contexto": "Corte 23-feb-2018",
+    "donde": "Banco Mundial 2022, figura 1"
+   },
+   {
+    "nombre": "Participación de inundaciones",
+    "valor": 31.4,
+    "unidad": "% de fichas",
+    "contexto": "1914-2018",
+    "donde": "Banco Mundial 2022, p. 2"
+   },
+   {
+    "nombre": "Participación de deslizamientos",
+    "valor": 19.5,
+    "unidad": "% de fichas",
+    "contexto": "1914-2018",
+    "donde": "Banco Mundial 2022, p. 2"
+   }
+  ],
+  "calidad": "media",
+  "notas": "El 5-dic-2026 la página de descarga de Colombia devolvió «System Error» (el servidor no encuentra las tablas). La base sirve de columna vertebral para el nivel municipal histórico, pero hay que pedirla a la UNGRD/OSSO o a UNDRR o usar los resúmenes de HDX. «Afectados» es poco confiable entre épocas (ver hdx-desinventar-colombia).",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl y WebFetch: portal HTTP 200; enlace de descarga de Colombia carga una página «System Error» de DesInventar Sendai Server 10.1; datos no descargados; verif-F20 (5-dic-2026): el enlace oficial de Colombia que publica download.html (download_base.jsp?countrycode=col) responde HTTP 404 «The page you are requesting could not be found»; main.jsp?countrycode=col también 404 y profiletab.jsp 500; la página de descarga sin país carga (200). No se pudo bajar ningún dato de Colombia (el 5-dic-2026 el aviso era «System Error»)",
+   "fecha": "2026-12"
+  },
+  "cita": "UNDRR (2026). DesInventar Sendai. https://www.desinventar.net. Cifras de la base citadas en Banco Mundial (2022), Notas sectoriales de política: Gestión del riesgo de desastres y resiliencia."
+ },
+ {
+  "id": "hdx-desinventar-colombia",
+  "nombre": "Resúmenes anuales de DesInventar Colombia en HDX (temporal, amenaza, estadística)",
+  "tipo": "serie",
+  "productor": "OCHA HDX a partir de DesInventar (UNDRR)",
+  "url": "https://data.humdata.org/dataset/colombia-disaster-inventory",
+  "url_datos": "https://data.humdata.org/dataset/702f3a52-ad26-4c78-bd5e-4c5956bab6ed/resource/c95ee245-dad8-415c-87ef-ec18d951409b/download/di_stat1019_temporal.xlsx",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution International (CC BY)",
+  "formato": "xlsx",
+  "cobertura": {
+   "desde": 1914,
+   "hasta": 2018,
+   "huecos": "El conjunto HDX trae tres archivos de resumen (DI_Stat1017_HXL, DI_Stat1019_Temporal y DI_Stat1020_Hazard); el Temporal tiene una sola hoja («DI Statistics») y no trae municipio. Los «afectados» y las «pérdidas USD» son 0 o vacíos en casi todos los años fuera de 1980-1999: no sirven como serie."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "Year",
+   "DataCards",
+   "Deaths",
+   "Injured",
+   "Missing",
+   "Houses Destroyed",
+   "Houses Damaged",
+   "Directly affected",
+   "Indirectly Affected",
+   "Losses $USD",
+   "Damages in crops Ha."
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "tierra"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Fichas 1970-1979",
+    "valor": 5651,
+    "unidad": "fichas",
+    "contexto": "Suma de DataCards por década",
+    "donde": "DI_Stat1019_Temporal.xlsx, hoja DI Statistics"
+   },
+   {
+    "nombre": "Fichas 1980-1989",
+    "valor": 5115,
+    "unidad": "fichas",
+    "contexto": "Ídem",
+    "donde": "DI_Stat1019_Temporal.xlsx, hoja DI Statistics"
+   },
+   {
+    "nombre": "Fichas 1990-1999",
+    "valor": 6456,
+    "unidad": "fichas",
+    "contexto": "Ídem",
+    "donde": "DI_Stat1019_Temporal.xlsx, hoja DI Statistics"
+   },
+   {
+    "nombre": "Fichas 2000-2009",
+    "valor": 9224,
+    "unidad": "fichas",
+    "contexto": "Ídem",
+    "donde": "DI_Stat1019_Temporal.xlsx, hoja DI Statistics"
+   },
+   {
+    "nombre": "Fichas 2010-2018",
+    "valor": 25102,
+    "unidad": "fichas",
+    "contexto": "Ídem; salto por mejor reporte",
+    "donde": "DI_Stat1019_Temporal.xlsx, hoja DI Statistics"
+   },
+   {
+    "nombre": "Muertos 1970-1979",
+    "valor": 4118,
+    "unidad": "personas",
+    "contexto": "Suma de Deaths",
+    "donde": "DI_Stat1019_Temporal.xlsx, hoja DI Statistics"
+   },
+   {
+    "nombre": "Muertos 1980-1989",
+    "valor": 28119,
+    "unidad": "personas",
+    "contexto": "Incluye Armero (nov-1985, 23.500-28.000 según ERN 2004)",
+    "donde": "DI_Stat1019_Temporal.xlsx, hoja DI Statistics"
+   },
+   {
+    "nombre": "Muertos 1990-1999",
+    "valor": 3978,
+    "unidad": "personas",
+    "contexto": "Incluye Tierradentro 1994 y el Eje Cafetero 1999 (los registros parecen subcontar)",
+    "donde": "DI_Stat1019_Temporal.xlsx, hoja DI Statistics"
+   },
+   {
+    "nombre": "Muertos 2000-2009",
+    "valor": 2208,
+    "unidad": "personas",
+    "contexto": "Ídem",
+    "donde": "DI_Stat1019_Temporal.xlsx, hoja DI Statistics"
+   },
+   {
+    "nombre": "Muertos 2010-2018",
+    "valor": 2857,
+    "unidad": "personas",
+    "contexto": "Ídem",
+    "donde": "DI_Stat1019_Temporal.xlsx, hoja DI Statistics"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Cálculo propio: sumas por década de la hoja Temporal bajada el 5-dic-2026. Úsese solo para el orden de magnitud de eventos y muertos por década. Verif-F20: la fila TOTAL del archivo da 53.605 fichas (el Banco Mundial cita 53.603 al 23-feb-2018); 1914-1969 aportan 2.057 fichas.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: xlsx de 16 KB descargado; leído con lector propio (zipfile): años 1914-2018 y fila TOTAL; verif-F20 (5-dic-2026): las sumas por década de fichas y muertos (5.651/5.115/6.456/9.224/25.102 y 4.118/28.119/3.978/2.208/2.857) coinciden exactamente; licencia CC BY y fecha del conjunto (2014-2018, modificado 25-mar-2021) leídas en la API de HDX; 103 años en la tabla (1914-2018)",
+   "fecha": "2026-12"
+  },
+  "cita": "UNDRR DesInventar vía OCHA HDX (2018). Colombia - Disaster Inventory, DI_Stat1019_Temporal.xlsx."
+ },
+ {
+  "id": "ungrd-emergencias-2019-2022",
+  "nombre": "Emergencias UNGRD 2019-2022 (reporte de eventos con afectación y atención, por municipio)",
+  "tipo": "eventos",
+  "productor": "Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD)",
+  "url": "https://www.datos.gov.co/d/wwkg-r6te",
+  "url_datos": "https://www.datos.gov.co/resource/wwkg-r6te.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0",
+  "formato": "json (API Socrata) / csv",
+  "cobertura": {
+   "desde": 2019,
+   "hasta": 2022,
+   "huecos": "Los conjuntos 4fd8-ptcr (2019: 4.437 filas) y 4t8v-ywmw (2020: 3.811) existen y duplican lo que ya trae wwkg-r6te; el de 2018 (ngh9-6gd7) responde «debe iniciar sesión», así que no es público. Antes de 2019 no hay serie municipal abierta de la UNGRD."
+  },
+  "unidad": "evento-municipio",
+  "variables": [
+   "FECHA",
+   "DEPARTAMENTO",
+   "MUNICIPIO",
+   "EVENTO",
+   "DIVIPOLA",
+   "FALLECIDOS",
+   "HERIDOS",
+   "DESAPARECIDOS",
+   "PERSONAS",
+   "FAMILIAS",
+   "VIVIENDAS DESTRUIDAS",
+   "VIVIENDAS AVERIADAS",
+   "HECTAREAS",
+   "VALOR TOTAL APOYO DEL FNGRD"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "fiscal",
+   "tierra"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "parametros": [
+   {
+    "nombre": "Eventos 2019",
+    "valor": 4436,
+    "unidad": "eventos",
+    "contexto": "874 municipios; 394 fallecidos; 304.535 personas",
+    "donde": "API Socrata, agregado por año"
+   },
+   {
+    "nombre": "Eventos 2020",
+    "valor": 3811,
+    "unidad": "eventos",
+    "contexto": "916 municipios; 384 fallecidos; 629.564 personas (La Niña desde ASO 2020)",
+    "donde": "API Socrata"
+   },
+   {
+    "nombre": "Eventos 2021",
+    "valor": 3945,
+    "unidad": "eventos",
+    "contexto": "926 municipios; 283 fallecidos; 654.656 personas",
+    "donde": "API Socrata"
+   },
+   {
+    "nombre": "Eventos 2022",
+    "valor": 13665,
+    "unidad": "eventos",
+    "contexto": "923 municipios; 1.356 fallecidos; 1.869.126 personas; tercer año de La Niña. Movimientos en masa 4.173, inundaciones 2.799, incendios 2.772",
+    "donde": "API Socrata"
+   },
+   {
+    "nombre": "Filas totales",
+    "valor": 25857,
+    "unidad": "registros",
+    "contexto": "Conjunto wwkg-r6te",
+    "donde": "API Socrata count(*)"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Es registro administrativo de lo que se reporta a la UNGRD: los años recientes tienen más cobertura. Los «fallecidos» son la suma de todos los eventos del reporte. Cálculo propio de los agregados. Verif-F20: «municipios» = pares departamento-municipio distintos con eventos en el año; contar solo el nombre da 818, 851, 853 y 859 por homónimos (la nota original); con el código DIVIPOLA salen 873, 915, 926 y 922 (códigos mal escritos).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata: 25.857 filas, fechas 2019-01-01 a 2022-12-31; agregados anuales calculados con consultas $select/$group; verif-F20 (5-dic-2026): 25.857 filas, fechas 2019-01-01 a 2022-12-31, licencia CC BY-SA 4.0 y actualización del 7-sep-2023 confirmadas; eventos, fallecidos y personas por año coinciden (4.436/394/304.535; 3.811/384/629.564; 3.945/283/654.656; 13.665/1.356/1.869.126); 2022: movimientos en masa + inundaciones + crecientes súbitas = 7.983 de 13.665 (58,4 %); incendios de cobertura vegetal 55,3 % de los eventos de 2019",
+   "fecha": "2026-12"
+  },
+  "cita": "UNGRD (2026). Emergencias UNGRD. Portal de Datos Abiertos de Colombia, wwkg-r6te."
+ },
+ {
+  "id": "ungrd-emergencias-2023-2024",
+  "nombre": "Emergencias UNGRD 2023-2024",
+  "tipo": "eventos",
+  "productor": "Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD)",
+  "url": "https://www.datos.gov.co/d/rgre-6ak4",
+  "url_datos": "https://www.datos.gov.co/resource/rgre-6ak4.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0",
+  "formato": "json (API Socrata) / csv",
+  "cobertura": {
+   "desde": 2023,
+   "hasta": 2024,
+   "huecos": "Cambia el esquema de columnas frente al conjunto 2019-2022 (agrega RUD, coordenadas y fecha de activación)."
+  },
+  "unidad": "evento-municipio",
+  "variables": [
+   "FECHA",
+   "DEPARTAMENTO",
+   "MUNICIPIO",
+   "EVENTO",
+   "COORDENADAS",
+   "RUD- FAMILIAS",
+   "RUD- PERSONAS",
+   "FALLECIDOS",
+   "PERSONAS",
+   "VIVIENDAS DESTRUIDAS",
+   "VALOR TOTAL APOYO"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "fiscal"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "parametros": [
+   {
+    "nombre": "Eventos 2023",
+    "valor": 5475,
+    "unidad": "eventos",
+    "contexto": "935 municipios; 361 fallecidos; incendios forestales 3.012 (El Niño desde MJJ 2023)",
+    "donde": "API Socrata"
+   },
+   {
+    "nombre": "Eventos 2024",
+    "valor": 10561,
+    "unidad": "eventos",
+    "contexto": "1.048 municipios; 370 fallecidos; 2.047.887 personas; incendios forestales 7.368",
+    "donde": "API Socrata"
+   },
+   {
+    "nombre": "Filas totales",
+    "valor": 16036,
+    "unidad": "registros",
+    "contexto": "Conjunto rgre-6ak4",
+    "donde": "API Socrata count(*)"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Muestra la firma de El Niño: en 2023-2024 los incendios pasan a ser el primer tipo de evento (7.368 en 2024), mientras en 2021-2022 lo fueron movimientos en masa e inundaciones (La Niña). Cálculo propio. Verif-F20: municipios = pares departamento-municipio (el nombre solo da 869 y 972).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata: 16.036 filas; agregados anuales calculados; verif-F20 (5-dic-2026): 16.036 filas, 2023-01-01 a 2024-12-31, actualización del 21-jul-2025; eventos, fallecidos y personas coinciden (5.475/361; 10.561/370/2.047.887); incendios forestales 3.012 (55,0 %) en 2023 y 7.368 (69,8 %) en 2024",
+   "fecha": "2026-12"
+  },
+  "cita": "UNGRD (2026). Emergencias UNGRD 2023-2024. Portal de Datos Abiertos de Colombia, rgre-6ak4."
+ },
+ {
+  "id": "ungrd-emergencias-2025",
+  "nombre": "Emergencias UNGRD V2 (reporte 2025 y vigencias futuras)",
+  "tipo": "eventos",
+  "productor": "Unidad Nacional para la Gestión del Riesgo de Desastres (UNGRD)",
+  "url": "https://www.datos.gov.co/d/2343-nuqp",
+  "url_datos": "https://www.datos.gov.co/resource/2343-nuqp.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution 4.0",
+  "formato": "json (API Socrata) / csv",
+  "cobertura": {
+   "desde": 2025,
+   "hasta": 2025,
+   "huecos": "Actualizado el 6-nov-2026, pero las fechas van del 1-ene al 31-dic-2025: NO incluye el terremoto del 10-ago-2026 ni ningún evento de 2026 (verificado)."
+  },
+  "unidad": "evento-municipio",
+  "variables": [
+   "FECHA",
+   "DEPARTAMENTO",
+   "MUNICIPIO",
+   "EVENTO",
+   "COORDENADAS",
+   "FALLECIDOS",
+   "HERIDOS",
+   "DESAPARECIDOS",
+   "PERSONAS",
+   "FAMILIAS",
+   "VIVIENDAS DESTRUIDAS",
+   "VALOR ASISTENCIA HUMANITARIA"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "fiscal"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "parametros": [
+   {
+    "nombre": "Eventos 2025",
+    "valor": 6506,
+    "unidad": "eventos",
+    "contexto": "955 municipios; 417 fallecidos; 1.000.112 personas; incendios forestales 2.979, movimientos en masa 1.273",
+    "donde": "API Socrata"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Verificado el 5-dic-2026: no hay filas de 2026; el terremoto no está en este conjunto. Las columnas se llaman muertos, desapa y viv_destru (etiquetas FALLECIDOS, DESAPARECIDOS, VIVIENDAS DESTRUIDAS). Municipios = pares departamento-municipio (el nombre solo da 879).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata: 6.506 filas leídas; agregados anuales calculados; verif-F20 (5-dic-2026): 6.506 filas, 2025-01-01 a 2025-12-31; eventos, fallecidos y personas coinciden (6.506/417/1.000.112); incendios forestales 2.979 y movimientos en masa 1.273 confirmados; licencia CC BY 4.0",
+   "fecha": "2026-12"
+  },
+  "cita": "UNGRD (2026). Emergencias UNGRD V2. Portal de Datos Abiertos de Colombia, 2343-nuqp."
+ },
+ {
+  "id": "emdat-public",
+  "nombre": "EM-DAT, base internacional de desastres (CRED, UCLouvain)",
+  "tipo": "eventos",
+  "productor": "CRED, Universidad Católica de Lovaina",
+  "url": "https://www.emdat.be",
+  "url_datos": "https://public.emdat.be/",
+  "acceso": "registro_gratuito",
+  "licencia": "Términos de uso de EM-DAT (uso no comercial con cita; revisar condiciones)",
+  "formato": "xlsx / csv tras registro",
+  "cobertura": {
+   "desde": 1900,
+   "hasta": 2026,
+   "huecos": "Solo desastres que superan umbrales (10 muertos, 100 afectados, declaratoria o llamado de ayuda); no ve los eventos pequeños."
+  },
+  "unidad": "evento-país",
+  "variables": [
+   "país",
+   "fecha",
+   "tipo",
+   "muertos",
+   "afectados",
+   "daños USD",
+   "ayuda internacional"
+  ],
+  "modulos": [
+   "territorio",
+   "economia",
+   "externo"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Sirve para validar fuera de muestra la lista de grandes eventos y comparar con otros países. No se descargaron datos: pide cuenta.",
+  "verificado": {
+   "estado": "requiere_registro",
+   "como": "curl: HTTP 200 en emdat.be y public.emdat.be; la descarga de datos exige registro; no se bajó muestra; verif-F20 (5-dic-2026): portales con HTTP 200; la descarga exige registro; sin cambios",
+   "fecha": "2026-12"
+  },
+  "cita": "CRED / UCLouvain (2026). EM-DAT: The International Disaster Database. https://www.emdat.be."
+ },
+ {
+  "id": "ern-colombia-2004-desastres",
+  "nombre": "Estudio sobre desastres ocurridos en Colombia: estimación de pérdidas y cuantificación de costos (ERN-Colombia)",
+  "tipo": "estudio",
+  "productor": "ERN-Colombia (Cardona, Wilches-Chaux, García, Mansilla, Ramírez, Marulanda) para Banco Mundial, APC y DNP",
+  "url": "https://www.desenredando.org/public/varios/2007/varios_omar/ERNDesastres_Colombia_LaRed.pdf",
+  "url_datos": "https://www.desenredando.org/public/varios/2007/varios_omar/ERNDesastres_Colombia_LaRed.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1970,
+   "hasta": 2004,
+   "huecos": "Cuantifica cinco desastres extremos (1983-1999) y los eventos menores de DesInventar 1971-2000; no cubre 2000-2026."
+  },
+  "unidad": "evento / nacional-década",
+  "variables": [
+   "muertos",
+   "daños USD",
+   "% del PIB",
+   "inversión en reconstrucción",
+   "costos administrativos"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "fiscal",
+   "economia",
+   "tierra"
+  ],
+  "usos": [
+   "calibracion",
+   "parametro",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Daño del terremoto de Popayán (31-mar-1983)",
+    "valor": 377.8,
+    "unidad": "USD millones de 1983",
+    "contexto": "0,977 % del PIB de 1983; 287 muertos y 7.248 heridos; inversión en reconstrucción 177,7 (47 %)",
+    "donde": "Tablas 1.4 y 1.67"
+   },
+   {
+    "nombre": "Daño de Armero / Nevado del Ruiz (13-nov-1985)",
+    "valor": 246.0,
+    "unidad": "USD millones de 1985",
+    "contexto": "0,704 % del PIB; muertos 23.500-28.000; reconstrucción 360,0 (146 % del daño: se gastó más de lo perdido)",
+    "donde": "Tablas 1.15, 1.21 y 1.67"
+   },
+   {
+    "nombre": "Daño de los sismos del Atrato Medio (oct-1992)",
+    "valor": 45.2,
+    "unidad": "USD millones de 1992",
+    "contexto": "26 muertos; inversión 14,7 (32,5 %)",
+    "donde": "Tabla 1.67 y Anexo 1.1"
+   },
+   {
+    "nombre": "Daño de Tierradentro / avalancha del Páez (6-jun-1994)",
+    "valor": 150.1,
+    "unidad": "USD millones de 1994",
+    "contexto": "0,184 % del PIB; unos 1.100 muertos y desaparecidos; inversión 129,6 (86 %, cálculo propio)",
+    "donde": "Tablas 1.34 y 1.67"
+   },
+   {
+    "nombre": "Daño del terremoto del Eje Cafetero (25-ene-1999)",
+    "valor": 1590.8,
+    "unidad": "USD millones de 1999",
+    "contexto": "1.185 muertos; inversión 856,7 (53,9 %)",
+    "donde": "Tabla 1.67"
+   },
+   {
+    "nombre": "Maremoto de Tumaco y El Charco (12-dic-1979)",
+    "valor": 452,
+    "unidad": "muertos",
+    "contexto": "1.011 heridos, 95 desaparecidos, 3.081 casas destruidas; el ERN anota que no generó la reacción ni la movilización que sí generó Popayán 1983",
+    "donde": "cap. 1.1, nota 3 (Popayán); Anexo 1.2, terremoto de Tumaco"
+   },
+   {
+    "nombre": "Sismo del Viejo Caldas (23-nov-1979)",
+    "valor": 27.9,
+    "unidad": "USD millones de pérdidas",
+    "contexto": "27 muertos, 262 heridos, 485 viviendas destruidas; Manizales fue el municipio más afectado; el Decreto 2901 del 26-nov-1979 creó el Comité Nacional de Emergencia, sin programa formal de reconstrucción",
+    "donde": "Anexo 1.2, terremoto de Manizales/Pereira, §§ 3-4"
+   },
+   {
+    "nombre": "Pérdidas de eventos menores 1971-1980",
+    "valor": 0.6,
+    "unidad": "% del PIB (último año del período)",
+    "contexto": "Cultivos y viviendas, DesInventar; USD 167,8 millones",
+    "donde": "Tabla 2.12"
+   },
+   {
+    "nombre": "Pérdidas de eventos menores 1981-1990",
+    "valor": 1.47,
+    "unidad": "% del PIB",
+    "contexto": "USD 592,1 millones",
+    "donde": "Tabla 2.12"
+   },
+   {
+    "nombre": "Pérdidas de eventos menores 1991-2000",
+    "valor": 1.52,
+    "unidad": "% del PIB",
+    "contexto": "USD 1.466,7 millones; en 1971-2000 el acumulado fue USD 2.226,7 millones (2,3 % del PIB)",
+    "donde": "Tabla 2.12"
+   },
+   {
+    "nombre": "Muertos por eventos menores 1971-2000",
+    "valor": 9954,
+    "unidad": "personas",
+    "contexto": "14,8 millones de afectados; 89.337 viviendas destruidas; 185.364 averiadas",
+    "donde": "Tabla 2.5"
+   },
+   {
+    "nombre": "Daño de los sismos del Atrato Medio como % del PIB de 1992",
+    "valor": 0.092,
+    "unidad": "% del PIB",
+    "contexto": "Tabla 1.32: daños USD 45,3 M; emergencia y rehabilitación 0,003 %; reconstrucción 0,030 %; total 0,125 % (agregado por verif-F20)",
+    "donde": "Tabla 1.32"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Los porcentajes de PIB y las inversiones están en moneda del año del desastre. Las cifras de muertos de Armero oscilan entre 23.500 y 28.000. Los eventos pequeños acumulan en una década un impacto similar al de un desastre grande: no basta modelar los extremos. Verif-F20: la Tabla 1.67 imprime «13,6 %» como inversión/daño de Tierradentro, pero 129,6/150,1 = 86 % (13,6 % es la brecha): errata del original. El texto da 485 y 484 viviendas destruidas por el sismo de 1979 en dos lugares. Segundas fuentes (Wikipedia, no oficiales) discrepan en muertos: Popayán 267, Atrato Medio 10 (con daños sobre USD 100 M), maremoto de Tumaco 300-600; Armero 22.540-23.000 o más: tomar rangos.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF de 224 páginas descargado; pdftotext; tablas citadas leídas (el diseño de Tabla 1.67 salió desordenado: relaciones daño/inversión recalculadas); verif-F20 (5-dic-2026): releídas en el texto: Tablas 1.4, 1.15, 1.32, 1.50, 1.67, 2.5 y 2.12; daños (377,8/246,0/45,3/150,2/1.590,8 M USD), % del PIB (0,977/0,704/0,092/0,184/1,875 de 1999), inversiones (177,7/360,0/14,7/129,6/856,7), muertos (287/23.500-28.000/26/≈1.100/1.185), Tumaco (452, 1.011, 95, 3.081), Viejo Caldas (27, 262, 485, USD 27,9 M, Decreto 2901), eventos menores (167,8/592,1/1.466,7/2.226,7 M USD; 0,6/1,47/1,52/2,3 %) y 9.954 muertos: todas coinciden",
+   "fecha": "2026-12"
+  },
+  "cita": "Cardona, O.D., Wilches-Chaux, G., García, X., Mansilla, E., Ramírez, F. y Marulanda, M.C. (2004). Estudio sobre desastres ocurridos en Colombia: estimación de pérdidas y cuantificación de costos. ERN-Colombia, Banco Mundial, APC y DNP. Bogotá."
+ },
+ {
+  "id": "cepal-1999-eje-cafetero",
+  "nombre": "El terremoto de enero de 1999 en Colombia: impacto socioeconómico del desastre en la zona del Eje Cafetero",
+  "tipo": "estudio",
+  "productor": "CEPAL (con apoyo del gobierno de Colombia)",
+  "url": "https://repositorio.cepal.org/bitstream/handle/11362/25388/S9900662_es.pdf?sequence=1&isAllowed=y",
+  "url_datos": "https://repositorio.cepal.org/bitstream/handle/11362/25388/S9900662_es.pdf?sequence=1&isAllowed=y",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1998,
+   "hasta": 1999,
+   "huecos": "El repositorio de la CEPAL bloquea HEAD y a veces devuelve 403 a descargas automáticas; la descarga por GET funcionó el 5-dic-2026."
+  },
+  "unidad": "evento",
+  "variables": [
+   "muertos",
+   "heridos",
+   "viviendas",
+   "daños directos e indirectos USD",
+   "% del PIB",
+   "efecto fiscal"
+  ],
+  "modulos": [
+   "economia",
+   "fiscal",
+   "estado",
+   "territorio",
+   "tierra"
+  ],
+  "usos": [
+   "calibracion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Daños totales (directos e indirectos)",
+    "valor": 1857.4,
+    "unidad": "USD millones",
+    "contexto": "2,2 % del PIB de 1998; directos 1.668,1; indirectos 189,2; Cuadro 29. El CONPES 3131 y ERN 2004 usan 1.589-1.591",
+    "donde": "Cuadro 29"
+   },
+   {
+    "nombre": "Muertos",
+    "valor": 1185,
+    "unidad": "personas",
+    "contexto": "1.110 en Quindío, 929 en Armenia; 8.523 heridos; 731 desaparecidos",
+    "donde": "p. 10"
+   },
+   {
+    "nombre": "Viviendas destruidas",
+    "valor": 17551,
+    "unidad": "viviendas",
+    "contexto": "18.421 con daño grave y 43.474 con daño parcial",
+    "donde": "valoración de daños, cap. de vivienda"
+   },
+   {
+    "nombre": "Pérdida de producción en 1999",
+    "valor": 0.19,
+    "unidad": "% del PIB nacional",
+    "contexto": "COP 283.855 millones; la reconstrucción compensa el efecto en el PIB nacional",
+    "donde": "p. 76"
+   },
+   {
+    "nombre": "Daños directos",
+    "valor": 1.41,
+    "unidad": "% del PIB",
+    "contexto": "COP 2.100.005 millones",
+    "donde": "p. 76"
+   },
+   {
+    "nombre": "Recursos aprobados para la reconstrucción",
+    "valor": 0.6,
+    "unidad": "% del PIB",
+    "contexto": "COP 892.000 millones; efecto neto sobre el déficit 0,4 % del PIB (déficit 1998: 3,9 %)",
+    "donde": "p. 77"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Las tres fuentes dan daños entre USD 1.589 y 1.857 millones por cortes distintos; el modelo debe usar un rango.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl GET: PDF de 1,2 MB descargado; pdftotext -enc UTF-8; cifras leídas en las líneas citadas; verif-F20 (5-dic-2026): cifras releídas en el texto con pdftotext: 1.185/1.110/929 muertos, 8.523 heridos, 731 desaparecidos; 17.551, 18.421 y 43.474 viviendas; Cuadro 29 (1.857.365 miles de USD; directos 1.668.128; indirectos 189.237); 0,19 % y 1,41 % del PIB; 892.000 millones = 0,6 % del PIB con efecto de 0,4 %; déficit de 1998 de 3,9 %; Decreto 197 del 30-ene-1999. La «reasignación de un tercio» de la nota es derivada (0,6→0,4), el texto solo dice que hubo reasignación. Segunda fuente: Wikipedia (inglés) da 1.900 muertos y Mw 6,2: atípico frente a las tres fuentes colombianas (1.185)",
+   "fecha": "2026-12"
+  },
+  "cita": "CEPAL (1999). El terremoto de enero de 1999 en Colombia: impacto socioeconómico del desastre en la zona del Eje Cafetero. Santiago/México."
+ },
+ {
+  "id": "conpes-3131-forec",
+  "nombre": "CONPES 3131: Plan de finalización de la reconstrucción del Eje Cafetero y cierre del FOREC",
+  "tipo": "documento",
+  "productor": "DNP, Ministerio de Hacienda y FOREC",
+  "url": "https://colaboracion.dnp.gov.co/CDT/Conpes/Econ%C3%B3micos/3131.pdf",
+  "url_datos": "https://colaboracion.dnp.gov.co/CDT/Conpes/Econ%C3%B3micos/3131.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1999,
+   "hasta": 2001,
+   "huecos": "Cierre del FOREC; no evalúa resultados a largo plazo."
+  },
+  "unidad": "evento / entidad",
+  "variables": [
+   "daños USD",
+   "presupuesto FOREC",
+   "fuentes de financiación",
+   "gerencias zonales"
+  ],
+  "modulos": [
+   "estado",
+   "alianzas",
+   "fiscal",
+   "sociedad"
+  ],
+  "usos": [
+   "estructura",
+   "calibracion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Daños del terremoto",
+    "valor": 1589,
+    "unidad": "USD millones",
+    "contexto": "2,2 % del PIB de 1998; 68 % en vivienda",
+    "donde": "§ I"
+   },
+   {
+    "nombre": "Presupuesto total de la reconstrucción",
+    "valor": 1597,
+    "unidad": "COP miles de millones",
+    "contexto": "61 % presupuesto ordinario, 38,2 % créditos (BID, BIRF, KfW), 1,0 % donaciones oficiales",
+    "donde": "Cuadro 2"
+   },
+   {
+    "nombre": "Gerencias zonales a cargo de ONG",
+    "valor": 31,
+    "unidad": "gerencias",
+    "contexto": "Convocadas por la Confederación Nacional de ONG; el Anexo 2 del mismo documento numera 44 filas zona/municipio; las cifras 28, 32 y 43 de otras fuentes no se verificaron",
+    "donde": "§ B y Anexo 2"
+   },
+   {
+    "nombre": "Duración de la reconstrucción",
+    "valor": 2.5,
+    "unidad": "años",
+    "contexto": "«Tiempo récord» según el documento",
+    "donde": "§ B"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Modelo documentado de alianza Estado-ONG-comunidad, con sus fallas (gerencias sin experiencia en contratación; retrasos en proyectos transversales).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF de 6 páginas descargado; pdftotext; cifras leídas; verif-F20 (5-dic-2026): texto releído: 1.589 millones (2,2 % del PIB de 1998; 68 % vivienda), $1.597 mil millones (61 %, 38,2 %, 1,0 %), 31 gerencias zonales por convocatoria de la Confederación Nacional de ONG, «tiempo récord de dos años y medio», dificultades de contratación y retrasos en proyectos transversales; Decreto 197 de 1999 crea el FOREC",
+   "fecha": "2026-12"
+  },
+  "cita": "DNP (2001). Documento CONPES 3131: Plan de finalización de la reconstrucción del Eje Cafetero y cierre del FOREC. Bogotá, 3-sep-2001."
+ },
+ {
+  "id": "cepal-bid-2012-ola-invernal",
+  "nombre": "Valoración de daños y pérdidas: ola invernal en Colombia 2010-2011",
+  "tipo": "estudio",
+  "productor": "CEPAL y BID (misión por solicitud del gobierno de Colombia)",
+  "url": "https://www.cepal.org/sites/default/files/news/files/ola_invernal_colombia_2010-2011_0.pdf",
+  "url_datos": "https://www.cepal.org/sites/default/files/news/files/ola_invernal_colombia_2010-2011_0.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2011,
+   "huecos": "El enlace del repositorio (repositorio.cepal.org) bloquea las descargas automáticas; la copia de cepal.org sí se descargó. Fecha del informe: enero de 2012 (el catálogo de la CEPAL registra 2013)."
+  },
+  "unidad": "evento / departamento",
+  "variables": [
+   "población damnificada (RUD)",
+   "daños por sector",
+   "pérdidas",
+   "impacto macro",
+   "fuentes fiscales"
+  ],
+  "modulos": [
+   "economia",
+   "fiscal",
+   "estado",
+   "territorio",
+   "tierra",
+   "sociedad"
+  ],
+  "usos": [
+   "calibracion",
+   "parametro",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Daños totales",
+    "valor": 11.2,
+    "unidad": "billones de COP (USD 6.052 millones a 1.856 COP/USD)",
+    "contexto": "61 % (6,9 billones) afecta el acervo productivo; equivale a 5,7 % de la formación bruta de capital fijo de 2010 (9,6 % con capital residencial)",
+    "donde": "Cuadro II.1 y cap. IV"
+   },
+   {
+    "nombre": "Distribución de daños: hábitat",
+    "valor": 44,
+    "unidad": "% de los daños",
+    "contexto": "Infraestructura 38 %, servicios sociales y administración pública 11 %, sectores productivos 7 %; dentro de hábitat, vivienda es 38 % de los daños totales (24 % con pérdida total)",
+    "donde": "Cap. III"
+   },
+   {
+    "nombre": "Población registrada en el RUD",
+    "valor": 3219239,
+    "unidad": "personas",
+    "contexto": "7,0 % de la población: 2.350.207 damnificados (73 %) y 869.032 afectados; 874.464 hogares",
+    "donde": "Cap. II"
+   },
+   {
+    "nombre": "Efecto en el crecimiento del PIB de 2010",
+    "valor": -0.12,
+    "unidad": "puntos porcentuales",
+    "contexto": "4,31 % observado frente a 4,43 % sin el desastre; agricultura y minería las más golpeadas",
+    "donde": "Cap. IV, Gráfico IV.2"
+   },
+   {
+    "nombre": "Efecto sobre el PIB potencial",
+    "valor": -0.4,
+    "unidad": "puntos porcentuales",
+    "contexto": "Destruye 0,56 % del acervo de capital productivo; la reconstrucción lo revierte (modelo EGC del DNP)",
+    "donde": "Cap. IV"
+   },
+   {
+    "nombre": "Efecto en la inflación anual",
+    "valor": 0.1,
+    "unidad": "puntos porcentuales",
+    "contexto": "Alimentos perecederos subieron 11 % en 2010; hortalizas 15,3 %",
+    "donde": "Cap. IV"
+   },
+   {
+    "nombre": "Adición al presupuesto 2011",
+    "valor": 5.7,
+    "unidad": "billones de COP",
+    "contexto": "Decreto 145 de 2011: Fondo de Calamidades 3,5; Fondo de Adaptación (Decreto 4819 de 2010) 1,5; otros 0,7. Financiado con sobretasa de 25 % al impuesto al patrimonio (Decreto 4825 de 2010), venta de acciones de Ecopetrol, GMF, regalías y deuda de corto plazo 1,7",
+    "donde": "Cuadro IV.1"
+   },
+   {
+    "nombre": "Fuentes de atención de la emergencia y adaptación 2011-2014",
+    "valor": 14.4,
+    "unidad": "billones de COP",
+    "contexto": "Total del cuadro IV.1",
+    "donde": "Cuadro IV.1"
+   },
+   {
+    "nombre": "Costo del Registro Único de Damnificados",
+    "valor": 23275,
+    "unidad": "millones de COP",
+    "contexto": "Decreto 4830 de 2010; «no es estadística oficial»",
+    "donde": "Nota 11, cap. II"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Referencia principal para el choque de La Niña como shock de capital, fiscal y de registro de víctimas. El crecimiento de 2011 (5,9 % según el DANE, citado en la nota 119) superó a la CEPAL (5,5 %): el efecto macro fue pequeño frente a la reconstrucción.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl GET: PDF de 6,4 MB descargado; pdftotext; cifras leídas en el texto (daños: cap. III; macro: cap. IV); verif-F20 (5-dic-2026): cifras releídas en el texto: 11,2 billones = USD 6.052 M a 1.856 COP/USD, 6,9 billones (61 %) de acervo productivo, 5,7 % (9,6 %) de la FBKF, RUD 3.219.239 (73 % damnificados, 27 % afectados, 7,0 % de la población, 874.464 hogares), −0,12 pp (4,43→4,31 %), −0,4 pp de PIB potencial y 0,56 % del acervo, +0,1 pp de inflación (perecederos 11 %, hortalizas 15,3 %), adición de 5,7 billones (Decreto 145; 3,5/1,5/0,7), sobretasa de 25 % (Decreto 4825), Ecopetrol (Decreto 4820), deuda de 1,7 billones, total 14,4 billones, costo del RUD 23.275 millones: todas coinciden",
+   "fecha": "2026-12"
+  },
+  "cita": "CEPAL y BID (2012). Valoración de daños y pérdidas. Ola invernal en Colombia 2010-2011 (LC/BOG/L.23). Bogotá: Misión CEPAL-BID."
+ },
+ {
+  "id": "bm-2022-nota-riesgo-desastres",
+  "nombre": "Hacia una Colombia resiliente: la gestión del riesgo de desastres y la adaptación al cambio climático",
+  "tipo": "documento",
+  "productor": "Banco Mundial",
+  "url": "https://documents1.worldbank.org/curated/en/099050108112211375/pdf/P1778690050e7b0100b0700186b41dbd1dd.pdf",
+  "url_datos": "https://documents1.worldbank.org/curated/en/099050108112211375/text/P177869-050e7b1c-3fcc-4a10-b070-186b41dbd1dd.txt",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf / txt",
+  "cobertura": {
+   "desde": 1914,
+   "hasta": 2022,
+   "huecos": "Nota de política de unas 12 páginas con resúmenes; no trae series."
+  },
+  "unidad": "nacional",
+  "variables": [
+   "frecuencia de eventos",
+   "pérdidas por desastre",
+   "pérdida anual promedio",
+   "exposición"
+  ],
+  "modulos": [
+   "estado",
+   "fiscal",
+   "territorio",
+   "economia"
+  ],
+  "usos": [
+   "calibracion",
+   "estructura",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Pérdida anual promedio: aumento por cambio climático",
+    "valor": 8,
+    "unidad": "% (rango 8-39 %)",
+    "contexto": "Estimación del Gobierno de Colombia (2021), citada",
+    "donde": "p. 2"
+   },
+   {
+    "nombre": "Población expuesta a dos o más amenazas",
+    "valor": 84,
+    "unidad": "% de la población (86 % de los bienes)",
+    "contexto": "Mayor parte de eventos y muertes en la región andina",
+    "donde": "Figura 2"
+   },
+   {
+    "nombre": "La Niña 2010-2011",
+    "valor": 11.2,
+    "unidad": "billones de COP en daños y pérdidas",
+    "contexto": "Fuente: CEPAL 2012",
+    "donde": "Figura 7"
+   },
+   {
+    "nombre": "El Niño 2014-2016",
+    "valor": 3.1,
+    "unidad": "billones de COP en daños y pérdidas",
+    "contexto": "1,6 billones invertidos en recuperación; CONPES 4058 de 2021",
+    "donde": "Figura 7"
+   },
+   {
+    "nombre": "Salgar 2015",
+    "valor": 0.5,
+    "unidad": "billones de COP",
+    "contexto": "Daños y pérdidas, PND 2018-2022",
+    "donde": "Figura 7"
+   },
+   {
+    "nombre": "Mocoa 2017",
+    "valor": 1.2,
+    "unidad": "billones de COP invertidos a 2022",
+    "contexto": "CONPES 3904 de 2017",
+    "donde": "Figura 7"
+   },
+   {
+    "nombre": "Archipiélago de San Andrés (huracán Iota, 2020-2021)",
+    "valor": 1.3,
+    "unidad": "billones de COP invertidos en recuperación",
+    "contexto": "PAE de la UNGRD, 2021",
+    "donde": "Figura 7"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Resumen útil de grandes eventos 2010-2021; las cifras vienen de documentos oficiales distintos (CEPAL, CONPES, UNGRD). La fecha de publicación no figura en el extracto; el texto cita cifras a mayo de 2022. Verif-F20: la Figura 7 rotula «Salgar, Atlántico», pero la avalancha de 2015 fue en Salgar (Antioquia): error de la fuente, no copiarlo. La URL de texto del catálogo redirige de /text/ a /txt/.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: texto de 57 KB descargado y leído; figuras 1, 2, 7 y 8 y bibliografía revisadas; verif-F20 (5-dic-2026): cifras releídas: 53.603 fichas (15-nov-1914 a 23-feb-2018), inundaciones 31,4 % y deslizamientos 19,5 %, PAP +8 a +39 % por cambio climático, 84 % de la población y 86 % de los bienes expuestos, Figura 7 (11,2; 3,1/1,6; 0,5; 1,2; 1,3 billones)",
+   "fecha": "2026-12"
+  },
+  "cita": "Banco Mundial (2022). Colombia: Notas sectoriales de política. Gestión del riesgo de desastres y resiliencia. Washington, D.C."
+ },
+ {
+  "id": "usgs-comcat-colombia",
+  "nombre": "Catálogo sísmico USGS ComCat, región de Colombia (M≥6, 1970-2026)",
+  "tipo": "eventos",
+  "productor": "U.S. Geological Survey (USGS)",
+  "url": "https://earthquake.usgs.gov/earthquakes/search/",
+  "url_datos": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&minmagnitude=6&starttime=1970-01-01&minlatitude=-4.5&maxlatitude=13.5&minlongitude=-82.5&maxlongitude=-66.5",
+  "acceso": "abierto",
+  "licencia": "Dominio público (USGS)",
+  "formato": "csv / geojson / api",
+  "cobertura": {
+   "desde": 1900,
+   "hasta": 2026,
+   "huecos": "La caja geográfica incluye partes de Panamá, Ecuador, Venezuela y Perú; se filtró por «Colombia» en el campo place (ese filtro deja fuera sismos marinos con etiqueta de otro país: el maremoto de Tumaco de 1979, Ms 7,7 en ComCat, figura como «56 km NW of Valdez, Ecuador»; la literatura le da Mw ≈ 8,1-8,2). Magnitud no predice muertes: Popayán 1983 (M 5,5) mató 287 y el sismo de Murindó 1992 (M 7,2) mató 26."
+  },
+  "unidad": "evento-georreferenciado",
+  "variables": [
+   "time",
+   "latitude",
+   "longitude",
+   "depth",
+   "mag",
+   "place"
+  ],
+  "modulos": [
+   "territorio",
+   "externo",
+   "estado"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Sismos M≥6,0 con «Colombia» en el lugar, 1970-2026",
+    "valor": 45,
+    "unidad": "eventos",
+    "contexto": "0,79 por año",
+    "donde": "csv bajado el 5-dic-2026"
+   },
+   {
+    "nombre": "Sismos M≥6,5",
+    "valor": 18,
+    "unidad": "eventos",
+    "contexto": "0,32 por año",
+    "donde": "ídem"
+   },
+   {
+    "nombre": "Sismos M≥7,0",
+    "valor": 5,
+    "unidad": "eventos",
+    "contexto": "0,09 por año; 2026-08-10 M 7,4, profundidad 116 km, San José del Palmar",
+    "donde": "ídem"
+   },
+   {
+    "nombre": "Terremoto del Eje Cafetero, 25-ene-1999",
+    "valor": 6.1,
+    "unidad": "magnitud",
+    "contexto": "1.185 muertos (CEPAL 1999)",
+    "donde": "ComCat usp00091q3"
+   },
+   {
+    "nombre": "Terremoto de Popayán, 31-mar-1983",
+    "valor": 5.5,
+    "unidad": "magnitud mb",
+    "contexto": "287 muertos (ERN 2004; Wikipedia: 267, Mw 5,6)",
+    "donde": "ComCat usp0001u34"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Para el modelo: el daño depende de profundidad, distancia a población y calidad de construcción, no solo de magnitud. Cálculo propio de tasas sobre 56,9 años.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: CSV de 142 filas descargado el 5-dic-2026 y procesado con python -I; consultas puntuales a 1983 y 1999 con respuesta correcta; verif-F20 (5-dic-2026): consulta repetida con endtime=2026-12-05: 142 filas; 45, 18 y 5 sismos con «Colombia» en el lugar para M≥6, 6,5 y 7; Popayán (usp0001u34: mb 5,5, 22 km) y 2026-08-10 (us6000tjl2: Mww 7,4, 116,13 km, San José del Palmar) confirmados; la primera consulta sin endtime tuvo un corte de conexión y se repitió. Tasas: λ(≥250 muertos) 7/56,9 = 0,123 (IC 95 % exacto 0,049-0,253) y 3/56,9 = 0,053 (0,011-0,154), reproducidas",
+   "fecha": "2026-12"
+  },
+  "cita": "USGS (2026). Earthquake Catalog, ANSS ComCat, servicio FDSN. https://earthquake.usgs.gov/fdsnws/event/1/."
+ },
+ {
+  "id": "sgc-catalogo-sismico",
+  "nombre": "Servicio Geológico Colombiano: sismos y catálogo sísmico",
+  "tipo": "portal",
+  "productor": "Servicio Geológico Colombiano (SGC)",
+  "url": "https://www.sgc.gov.co/sismos",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html / csv (según módulo)",
+  "cobertura": {
+   "desde": 1993,
+   "hasta": 2026,
+   "huecos": "No se probó la descarga masiva del catálogo; la cobertura desde 1993 (Red Sismológica Nacional) no se verificó en el portal."
+  },
+  "unidad": "evento-georreferenciado",
+  "variables": [
+   "fecha",
+   "magnitud",
+   "profundidad",
+   "localización"
+  ],
+  "modulos": [
+   "territorio",
+   "estado"
+  ],
+  "usos": [
+   "entrada",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Fuente oficial del evento del 10-ago-2026 (la OPS cita el panel de sismos del SGC).",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "GET con navegador UA: HTTP 200 en la página de sismos; sin descarga de catálogo; verif-F20 (5-dic-2026): con User-Agent de navegador la página responde 200, pero es una aplicación React sin contenido en el HTML (no sirve para leer el catálogo con curl); con User-Agent simple da 403",
+   "fecha": "2026-12"
+  },
+  "cita": "SGC (2026). Sismos. https://www.sgc.gov.co/sismos."
+ },
+ {
+  "id": "paho-sitrep1-terremoto-2026",
+  "nombre": "OPS/OMS, Sismo en Colombia: reporte de situación 1 (10-ago-2026)",
+  "tipo": "documento",
+  "productor": "Organización Panamericana de la Salud (OPS/OMS)",
+  "url": "https://www.paho.org/es",
+  "url_datos": "https://www.paho.org/sites/default/files/2026/08/sitrep1-terremoto-colombia-agosto-20260.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2026,
+   "hasta": 2026,
+   "huecos": "Datos preliminares con corte 10-ago-2026 13:30; las cifras posteriores son de la UNGRD."
+  },
+  "unidad": "evento",
+  "variables": [
+   "fallecidos",
+   "heridos",
+   "establecimientos de salud afectados",
+   "réplicas",
+   "aeropuertos cerrados"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "sociedad"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Sismo del 10-ago-2026",
+    "valor": 7.4,
+    "unidad": "magnitud (SGC)",
+    "contexto": "7:34 a. m., profundidad 103 km según SGC, epicentro en San Juan/San José del Palmar (Chocó); sentido en 16 departamentos",
+    "donde": "Resumen general"
+   },
+   {
+    "nombre": "Fallecidos al corte inicial",
+    "valor": 111,
+    "unidad": "personas",
+    "contexto": "Cifra preliminar; heridos 87; 24 establecimientos de salud afectados",
+    "donde": "Portada"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "La cifra final es mucho mayor (ver terremoto-2026-balance-prensa). Sirve para fechar y describir el evento.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF de 6 páginas descargado; pdftotext; cifras leídas; verif-F20 (5-dic-2026): PDF releído: 111 fallecidos y 87 heridos preliminares, 24 establecimientos de salud, 10 réplicas (máx. 4,8), 7 aeropuertos cerrados, 7:34 a. m., M 7,4 y 103 km según el SGC (USGS: Mww 7,4 y 116,13 km); el texto escribe «San Juan del Palmar» (USGS y Vanguardia: San José del Palmar)",
+   "fecha": "2026-12"
+  },
+  "cita": "OPS/OMS (2026). Sismo en Colombia. Reporte de situación SITREP 1, corte 10 de agosto de 2026, 13:30."
+ },
+ {
+  "id": "terremoto-2026-balance-prensa",
+  "nombre": "Balance del terremoto del 10-ago-2026 y costo de reconstrucción (prensa, con cifras UNGRD y Minvivienda)",
+  "tipo": "documento",
+  "productor": "Vanguardia (citando a la UNGRD y al Ministerio de Vivienda)",
+  "url": "https://www.vanguardia.com/colombia/2026/10/10/terremoto-en-colombia-estas-son-las-cifras-de-muertos-heridos-y-viviendas-afectadas-tras-dos-meses/",
+  "url_datos": "https://www.vanguardia.com/colombia/2026/10/24/reconstruccion-tras-el-terremoto-costara-54-billones-gobierno-aumenta-en-80-la-estimacion-inicial/",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2026,
+   "hasta": 2026,
+   "huecos": "Prensa, no informe oficial; hay que reemplazarla por el boletín de la UNGRD y el decreto de emergencia (no encontrados con número)."
+  },
+  "unidad": "evento",
+  "variables": [
+   "fallecidos",
+   "heridos",
+   "desaparecidos",
+   "viviendas destruidas y averiadas",
+   "RUD",
+   "costo de reconstrucción"
+  ],
+  "modulos": [
+   "estado",
+   "fiscal",
+   "territorio",
+   "politica",
+   "sociedad"
+  ],
+  "usos": [
+   "validacion",
+   "calibracion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Fallecidos (UNGRD, corte 9-oct-2026)",
+    "valor": 335,
+    "unidad": "personas",
+    "contexto": "4.516 heridos y 103 desaparecidos; cerca de 500 municipios en 16 departamentos",
+    "donde": "Vanguardia, 10-oct-2026"
+   },
+   {
+    "nombre": "Viviendas destruidas",
+    "valor": 36478,
+    "unidad": "viviendas",
+    "contexto": "Averiadas 206.931; total 243.409",
+    "donde": "Vanguardia, 10-oct-2026"
+   },
+   {
+    "nombre": "Registro Único de Damnificados",
+    "valor": 486917,
+    "unidad": "personas",
+    "contexto": "303.934 familias",
+    "donde": "Vanguardia, 10-oct-2026"
+   },
+   {
+    "nombre": "Costo estimado de reconstrucción",
+    "valor": 54,
+    "unidad": "billones de COP",
+    "contexto": "El ministro de Vivienda, Jaime Beltrán, subió la estimación de 30 a 54 billones (+24, +80 %); cerca de 19 (19,7 en un tuit) billones son de vivienda; balance oficial: 498 municipios en 16 departamentos, 203.000 viviendas averiadas, 51.778 destruidas, 2.341 edificaciones afectadas y 743 colapsadas (conteo distinto al de la UNGRD del 9-oct). Cálculo propio: ≈3,4 % de los 1.600 billones del PIB base del modelo. NO hallado en la nota: el desglose «24,5 en edificaciones y 5,5 en infraestructura»",
+    "donde": "Vanguardia, 24-oct-2026"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Dato clave para validar fuera de muestra y para calibrar la respuesta fiscal. Verif-F20: la «emergencia económica» no aparece en ninguna de las dos notas (la del 24-oct solo cita un decreto de la DIAN que reduce 85 % las sanciones tributarias): no verificada. La estimación de BTG Pactual (20 billones) y el desglose 24,5/5,5 tampoco están en las notas citadas y se retiraron o marcaron. Las cifras de viviendas cambian entre el corte del 9-oct (UNGRD: 36.478 destruidas y 206.931 averiadas) y el balance del 24-oct (Minvivienda: 51.778 y 203.000).",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "WebFetch y GET: las dos páginas cargan y se leyeron las cifras; no hay boletín oficial descargado; verif-F20 (5-dic-2026): texto completo de ambas notas leído con curl: confirmados 335 fallecidos, 4.516 heridos, 103 desaparecidos, 36.478 destruidas, 206.931 averiadas, total 243.409, RUD 303.934 familias y 486.917 personas, 500 municipios en 16 departamentos (corte UNGRD 9-oct-2026, 6:30) y los 54 billones; sin boletín oficial descargado",
+   "fecha": "2026-12"
+  },
+  "cita": "Vanguardia (10 y 24-oct-2026). Cifras de la UNGRD con corte 9-oct-2026 y balance del Ministerio de Vivienda."
+ },
+ {
+  "id": "cepal-2026-informe-especial-3-nino",
+  "nombre": "Los efectos del fenómeno El Niño en América Latina y el Caribe y recomendaciones para enfrentarlo (Informe Especial CEPAL N.º 3)",
+  "tipo": "estudio",
+  "productor": "CEPAL",
+  "url": "https://repositorio.cepal.org/server/api/core/bitstreams/405b4e6b-33cb-4c0c-8a1d-2e0aec01dc21/content",
+  "url_datos": "https://repositorio.cepal.org/server/api/core/bitstreams/405b4e6b-33cb-4c0c-8a1d-2e0aec01dc21/content",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": null,
+   "hasta": 2026,
+   "huecos": "Revisión de literatura (Cuadro 2): reúne estimaciones de otros autores; no estima nada propio para Colombia. Noviembre de 2026."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "efecto en PIB (pp)",
+   "efecto en inflación (pp)",
+   "efecto en alimentos",
+   "sectores afectados"
+  ],
+  "modulos": [
+   "economia",
+   "fiscal",
+   "externo",
+   "estado"
+  ],
+  "usos": [
+   "parametro",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Efecto de El Niño en el crecimiento del PIB, Colombia (Martin 2016)",
+    "valor": -0.76,
+    "unidad": "puntos porcentuales",
+    "contexto": "Estimación histórica, BID",
+    "donde": "Cuadro 2"
+   },
+   {
+    "nombre": "Efecto en el PIB con El Niño moderado (Andrian et al. 2024)",
+    "valor": -0.5,
+    "unidad": "puntos porcentuales",
+    "contexto": "Proyección para 2024; BID",
+    "donde": "Cuadro 2"
+   },
+   {
+    "nombre": "Efecto en el PIB con El Niño fuerte (Andrian et al. 2024)",
+    "valor": -0.6,
+    "unidad": "puntos porcentuales",
+    "contexto": "Ídem",
+    "donde": "Cuadro 2"
+   },
+   {
+    "nombre": "Efecto en el PIB con El Niño extremo (Andrian et al. 2024)",
+    "valor": -0.9,
+    "unidad": "puntos porcentuales",
+    "contexto": "Evento extremo = aumento de 2,25 °C en el índice Niño 3.4",
+    "donde": "Cuadro 2 y nota 2"
+   },
+   {
+    "nombre": "Efecto en la inflación, Colombia (Martin 2016)",
+    "valor": 1.2,
+    "unidad": "puntos porcentuales",
+    "contexto": "Aproximado",
+    "donde": "Cuadro 2"
+   },
+   {
+    "nombre": "Efecto en la inflación con El Niño moderado / fuerte / extremo (Andrian et al. 2024)",
+    "valor": 1.7,
+    "unidad": "puntos porcentuales (2,3 y 3,3 para fuerte y extremo)",
+    "contexto": "Proyección para 2024",
+    "donde": "Cuadro 2"
+   },
+   {
+    "nombre": "Respuesta acumulada de la inflación de alimentos (Abril-Salcedo et al. 2020)",
+    "valor": 7.3,
+    "unidad": "puntos porcentuales entre los meses 5 y 9",
+    "contexto": "Relación no lineal con la anomalía del Niño",
+    "donde": "Cuadro 2"
+   },
+   {
+    "nombre": "Pérdida del PIB por El Niño 2015 (Melo León et al. 2020)",
+    "valor": 0.59,
+    "unidad": "% del PIB",
+    "contexto": "Reducción de 0,6 pp del crecimiento en 2015-2016",
+    "donde": "Cuadro 2"
+   },
+   {
+    "nombre": "PIB per cápita acumulado a 1, 3 y 5 años, Colombia (Callahan y Mankin 2023)",
+    "valor": -0.97,
+    "unidad": "puntos porcentuales a 1 año (−2,18 a 3 años; −2,92 a 5)",
+    "contexto": "Panel global; no es específico de Colombia",
+    "donde": "Cuadro 2"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Colombia tiene de las mayores pérdidas de la región, detrás de Ecuador y Perú (texto, p. 6). Los valores de Andrian et al. son proyecciones condicionales, no observaciones.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl GET: PDF de 2,4 MB descargado; pdftotext; Cuadro 2 y bibliografía leídos (el diseño de la tabla salió desordenado; se alinearon valores con el texto); verif-F20 (5-dic-2026): Cuadro 2 releído con y sin -layout: coinciden −0,5/−0,6/−0,9 y +1,7/+2,3/+3,3 pp (Andrian et al.), 0,59 % (Melo León), +7,30 pp entre los meses 5 y 9 (Abril-Salcedo), −0,76 y +1,2 (Martin), −0,97/−2,18/−2,92 (Callahan y Mankin) y la nota 2 (+2,25 °C); las celdas salen mezcladas, así que la atribución fina de cada cifra a su autor depende de la nota",
+   "fecha": "2026-12"
+  },
+  "cita": "CEPAL (2026). Los efectos del fenómeno El Niño en América Latina y el Caribe y recomendaciones para enfrentarlo. Informe Especial de la CEPAL N.º 3, noviembre de 2026. Santiago."
+ },
+ {
+  "id": "andrian-2024-bid-el-nino-andes",
+  "nombre": "Efectos del fenómeno «El Niño» en la Región Andina: una aproximación empírica",
+  "tipo": "estudio",
+  "productor": "Banco Interamericano de Desarrollo (BID)",
+  "url": "https://doi.org/10.18235/0005494",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": null,
+   "hasta": 2024,
+   "huecos": "Citado por CEPAL (2026); no se abrió el documento original (403 a descargas automáticas)."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "PIB",
+   "inflación",
+   "intensidad de El Niño"
+  ],
+  "modulos": [
+   "economia",
+   "fiscal"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Fuente de los efectos por intensidad (moderado, fuerte, extremo) para Colombia. Falta leer el original para ver el modelo (VAR/proyecciones locales) y los intervalos.",
+  "verificado": {
+   "estado": "pendiente",
+   "como": "doi.org responde 403 a descargas automáticas; la referencia completa aparece en la bibliografía de CEPAL (2026); no se leyó el documento; verif-F20 (5-dic-2026): Crossref confirma el título, los ocho autores y la fecha (5-ene-2024); doi.org redirige a publications.iadb.org, que responde 403 a curl. Las cifras de la nota solo se pudieron contrastar en CEPAL 2026 (Cuadro 2); sigue sin leerse el original",
+   "fecha": "2026-12"
+  },
+  "cita": "Andrian, L.G., Álvarez, C.M., Chávez, A., Díaz, E., Larrahondo, C., Serrudo, L.F., Alzamora, M. y Cárdenas, D. (2024). Efectos del fenómeno «El Niño» en la Región Andina: una aproximación empírica. BID. https://doi.org/10.18235/0005494."
+ },
+ {
+  "id": "abril-salcedo-2020-nino-alimentos",
+  "nombre": "Nonlinear relationship between the weather phenomenon El Niño and Colombian food prices",
+  "tipo": "estudio",
+  "productor": "Abril-Salcedo, Melo-Velandia y Parra-Amado (Banco de la República)",
+  "url": "https://doi.org/10.1111/1467-8489.12394",
+  "url_datos": null,
+  "acceso": "pago",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "Revista Australian Journal of Agricultural and Resource Economics 64(4); versión de trabajo posiblemente en el repositorio del Banco de la República (no verificada)."
+  },
+  "unidad": "mensual-nacional",
+  "variables": [
+   "precios de alimentos",
+   "anomalía Niño 3.4"
+  ],
+  "modulos": [
+   "economia",
+   "estado"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Respuesta acumulada de la inflación de alimentos a un El Niño fuerte",
+    "valor": 7.3,
+    "unidad": "puntos porcentuales (≈730 puntos básicos)",
+    "contexto": "Entre 5 y 9 meses después del choque; modelo de transición suave y funciones de impulso-respuesta generalizadas; 8 episodios fuertes (marzo de 1962 a diciembre de 2018)",
+    "donde": "Resumen (Crossref)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Relación no lineal entre la anomalía del Niño y la inflación de alimentos: efectos solo con eventos fuertes. Su cifra (+7,3 pp acumulados entre los meses 5 y 9) está en CEPAL (2026), Cuadro 2.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "DOI confirmado en Crossref (10.1111/1467-8489.12394); el editor devuelve 403 a descargas automáticas; no se leyó el artículo; verif-F20 (5-dic-2026): resumen leído en Crossref: choque fuerte de El Niño con efecto significativo sobre la inflación de alimentos de 5 a 9 meses después, elasticidad acumulada cercana a 730 puntos básicos, ocho episodios fuertes entre marzo de 1962 y diciembre de 2018 sin cambio del tamaño de la respuesta, efecto de La Niña ambiguo; el artículo completo sigue sin leerse (editor 403)",
+   "fecha": "2026-12"
+  },
+  "cita": "Abril-Salcedo, D.S., Melo-Velandia, L.F. y Parra-Amado, D. (2020). Nonlinear relationship between the weather phenomenon El Niño and Colombian food prices. Australian Journal of Agricultural and Resource Economics, 64(4), 1059-1086. https://doi.org/10.1111/1467-8489.12394"
+ },
+ {
+  "id": "anif-nino-2026-prensa",
+  "nombre": "Anif: El Niño 2026 restaría 0,64 puntos al PIB agropecuario y subiría la inflación",
+  "tipo": "documento",
+  "productor": "La República (citando a Anif)",
+  "url": "https://www.larepublica.co/economia/fenomeno-de-el-nino-causaria-caida-de-0-64-pps-en-el-sector-agropecuario-4477968",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2026,
+   "hasta": 2026,
+   "huecos": "Prensa del 9-sep-2026; no se halló el informe de Anif."
+  },
+  "unidad": "nacional",
+  "variables": [
+   "PIB agropecuario",
+   "inflación",
+   "inflación de alimentos"
+  ],
+  "modulos": [
+   "economia",
+   "estado",
+   "fiscal"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Efecto de El Niño en el PIB agropecuario",
+    "valor": -0.64,
+    "unidad": "puntos porcentuales",
+    "contexto": "Basado en episodios previos; efecto adicional de 0,5 pp en energía",
+    "donde": "Nota de La República, 9-sep-2026"
+   },
+   {
+    "nombre": "Inflación de alimentos sobre la general en El Niño fuerte",
+    "valor": 6,
+    "unidad": "puntos porcentuales (rango 6-10; el último episodio fue 10)",
+    "contexto": "Tres episodios fuertes previos",
+    "donde": "Ídem"
+   },
+   {
+    "nombre": "Duración media de episodios fuertes (seis décadas)",
+    "valor": 18,
+    "unidad": "meses",
+    "contexto": "Según Anif",
+    "donde": "Ídem"
+   },
+   {
+    "nombre": "Inflación 2026 prevista por Anif con el efecto de El Niño",
+    "valor": 7.3,
+    "unidad": "% (6,6 % sin él)",
+    "contexto": "No necesariamente al cierre del año",
+    "donde": "Ídem"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Evento en curso: ONI +2,73 en SON 2026. Sirve para validar fuera de muestra el modelo con El Niño de 2026.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "GET con Range: HTTP 206; texto leído con WebFetch; informe original de Anif no localizado; verif-F20 (5-dic-2026): nota completa leída (La República, 9-sep-2026): Anif (José Ignacio López) sube la inflación de cierre de 2026 a 6,6 % y a 7,3 % con El Niño; caída de ≈0,64 pp en el sector agropecuario y 0,5 pp adicionales en energía (extrapolación de episodios previos); en tres episodios fuertes la inflación de alimentos se acelera 6-10 pp sobre la general (el último, 10); los episodios fuertes duran 18 meses en promedio; El Niño toca ≈19 % de la canasta",
+   "fecha": "2026-12"
+  },
+  "cita": "La República (9-sep-2026). Fenómeno de El Niño causaría caída de 0,64 pps en el sector agropecuario. Estimación de Anif."
+ },
+ {
+  "id": "poveda-2001-ehp-malaria-enso",
+  "nombre": "Coupling between annual and ENSO timescales in the malaria-climate association in Colombia",
+  "tipo": "estudio",
+  "productor": "Poveda, Rojas, Quiñones et al.",
+  "url": "https://doi.org/10.1289/ehp.01109489",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "Años de la serie de malaria no verificados; el artículo se enfoca en la relación con el ciclo anual y El Niño; no incluye dengue."
+  },
+  "unidad": "nacional-mensual",
+  "variables": [
+   "casos de malaria",
+   "caudal",
+   "precipitación",
+   "temperatura",
+   "ONI"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "economia"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "En El Niño los brotes de malaria se intensifican sin cambiar su calendario anual; el resumen se tomó de la búsqueda (no de una descarga propia).",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "DOI confirmado en Crossref (10.1289/ehp.01109489); el editor devuelve 403 a descargas automáticas; resumen visto en resultados de búsqueda; verif-F20 (5-dic-2026): resumen completo leído en Crossref: El Niño intensifica el ciclo anual de malaria (P. vivax y P. falciparum) en zonas endémicas por anomalías de temperatura (más), precipitación (menos), punto de rocío (más) y caudales (menos), con registros municipales mensuales; el artículo completo no se leyó (editor 403)",
+   "fecha": "2026-12"
+  },
+  "cita": "Poveda, G., Rojas, W., Quiñones, M.L. et al. (2001). Coupling between annual and ENSO timescales in the malaria-climate association in Colombia. Environmental Health Perspectives, 109(5), 489-493. https://doi.org/10.1289/ehp.01109489"
+ },
+ {
+  "id": "ibanez-2019-wider-choques-clima-conflicto",
+  "nombre": "The effects of wartime institutions on households' ability to cope with shocks: Evidence for Colombia",
+  "tipo": "estudio",
+  "productor": "UNU-WIDER (Ibáñez, Arteaga, Cárdenas, Arjona, Justino)",
+  "url": "https://wider.unu.edu/node/236569",
+  "url_datos": "https://www3.wider.unu.edu/sites/default/files/Publications/Working-paper/PDF/wp-2019-84.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2016,
+   "huecos": "Panel de hogares en cuatro regiones en conflicto con línea de base en 2010 y seguimientos en 2013 y 2016. Los autores aclaran que no reclaman efectos causales de la «rebelocracia»."
+  },
+  "unidad": "hogar",
+  "variables": [
+   "choques climáticos (El Niño/La Niña)",
+   "ingreso",
+   "migración de supervivencia",
+   "intervención de grupos armados"
+  ],
+  "modulos": [
+   "territorio",
+   "ilegal",
+   "sociedad",
+   "estado"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Los hogares donde el grupo armado regula la vida civil («rebelocracia») amortiguan mejor los choques de clima y migran menos. Es evidencia de que el grupo armado compite con el Estado por proveer seguro frente al clima. Los coeficientes están en el PDF y no se extrajeron aquí.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F20 (5-dic-2026): curl con User-Agent de navegador: PDF de 1,1 MB (HTTP 200) y página del WIDER; pdftotext; resumen e introducción leídos (con un User-Agent simple el servidor responde 403). WebFetch: página leída",
+   "fecha": "2026-12"
+  },
+  "cita": "Ibáñez, A.M., Arteaga, J., Cárdenas, J.C., Arjona, A. y Justino, P. (2019). The effects of wartime institutions on households' ability to cope with shocks: Evidence for Colombia. UNU-WIDER Working Paper 2019/84."
+ },
+ {
+  "id": "wright-2017-economic-shocks-rebel-tactics",
+  "nombre": "Economic shocks and rebel tactics (Wright, borrador 2017)",
+  "tipo": "estudio",
+  "productor": "Austin L. Wright (University of Chicago)",
+  "url": "https://conference.nber.org/conf_papers/f99158.pdf",
+  "url_datos": "https://conference.nber.org/conf_papers/f99158.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1988,
+   "hasta": 2005,
+   "huecos": "Borrador de conferencia NBER (datos del conflicto 1988-2005; tácticas 1996-2005); su versión publicada posterior debe verificarse."
+  },
+  "unidad": "municipio-año",
+  "variables": [
+   "violencia rebelde por táctica",
+   "rendimiento de coca (instrumentado con lluvia y temperatura)",
+   "precios de café"
+  ],
+  "modulos": [
+   "ilegal",
+   "territorio",
+   "estado"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Muestra que choques de ingreso local (con lluvia como instrumento) cambian la táctica de los rebeldes: convencional cuando sube su capacidad, irregular cuando sube la fuerza del Estado. Sirve como mecanismo del canal clima→conflicto; no da un coeficiente único.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF descargado; resumen y sección de datos leídos; verif-F20 (5-dic-2026): resumen y sección de datos releídos: conflicto 1988-2005 con más de 21.000 eventos, tácticas 1996-2005, instrumentos de lluvia y temperatura para café y coca",
+   "fecha": "2026-12"
+  },
+  "cita": "Wright, A.L. (2017). Economic shocks and rebel tactics. Borrador del 30-may-2017, NBER Conference Papers f99158."
+ },
+ {
+  "id": "unidir-2025-farc-nino-amazonia",
+  "nombre": "Armed group responses to climate shocks: FARC-EP dissident activities in the Colombian Amazon during an El Niño year",
+  "tipo": "estudio",
+  "productor": "UNIDIR, proyecto MEAC (Vélez, Aguirre, Rivas, O'Neil)",
+  "url": "https://doi.org/10.37559/meac/25/03",
+  "url_datos": "https://unidir.org/wp-content/uploads/2025/04/UNIDIR_Armed_Group_Responses_Climatic_Shocks_Study_FARC-EP_Dissident_Activities_Colombian_Amazon_During_El_Nino_Year.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2018,
+   "hasta": 2024,
+   "huecos": "Estudio cualitativo de caso (Amazonia); no es causal ni representativo del país."
+  },
+  "unidad": "territorio (caso)",
+  "variables": [
+   "deforestación",
+   "negocio de disidencias",
+   "respuesta del Estado",
+   "estrategias comunitarias"
+  ],
+  "modulos": [
+   "ilegal",
+   "territorio",
+   "estado",
+   "tierra"
+  ],
+  "usos": [
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Deforestación en la Amazonia colombiana, 2018",
+    "valor": 138176,
+    "unidad": "hectáreas",
+    "contexto": "Baja a 98.256 en 2019 y sube a 109.302 en 2020",
+    "donde": "p. 5"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Hallazgo central: las disidencias aprovecharon la sequía de 2023-2024 para regular y cobrar la deforestación; el Estado no cambió su enfoque. Canal El Niño→ilegal→tierra.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF descargado; pdftotext; resumen de hallazgos leído; verif-F20 (5-dic-2026): la cita del PDF coincide (Findings Report 43, UNIDIR, 2025); el registro Crossref del DOI trae otro título («El Niño phenomenon, Deforestation and Conflict Dynamics in the Colombian Amazon», mismos autores, 4-mar-2025) y doi.org redirige a la página de UNIDIR; deforestación 138.176 (2018), 98.256 (2019) y 109.302 (2020) confirmada en la introducción",
+   "fecha": "2026-12"
+  },
+  "cita": "Vélez, J., Aguirre, A., Rivas, S. y O'Neil, S. (2025). Armed Group Responses to Climate Shocks: A Study of FARC-EP Dissident Activities in the Colombian Amazon During an El Niño Year. Findings Report 43, UNIDIR, Ginebra. https://doi.org/10.37559/MEAC/25/03"
+ },
+ {
+  "id": "dube-vargas-2013-commodity-conflict",
+  "nombre": "Commodity price shocks and civil conflict: evidence from Colombia",
+  "tipo": "estudio",
+  "productor": "Dube y Vargas",
+  "url": "https://doi.org/10.1093/restud/rdt009",
+  "url_datos": null,
+  "acceso": "pago",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "Años del panel no verificados. Revista Review of Economic Studies 80(4); no se descargó el artículo ni sus datos de replicación."
+  },
+  "unidad": "municipio-año",
+  "variables": [
+   "precio del café",
+   "precio del petróleo",
+   "violencia de guerrillas y paramilitares"
+  ],
+  "modulos": [
+   "territorio",
+   "ilegal",
+   "economia",
+   "externo"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Referencia para pasar de un choque de ingreso (como una helada, una sequía o un precio) a violencia municipal: la caída del café aumentó violencia donde se cultiva y el auge petrolero aumentó la violencia paramilitar donde hay petróleo. Aplica al canal natural vía ingreso agrícola.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "DOI confirmado en Crossref (10.1093/restud/rdt009); el editor devuelve 403 a descargas automáticas; no se leyó el texto; verif-F20 (5-dic-2026): resumen leído en OpenAlex: la caída del café en los años noventa bajó salarios y subió la violencia en municipios cafeteros (efecto costo de oportunidad); el alza del petróleo subió ingresos municipales y violencia en la región petrolera (efecto rapiña); patrón repetido en otros seis sectores; sin coeficientes (artículo completo no leído, editor 403)",
+   "fecha": "2026-12"
+  },
+  "cita": "Dube, O. y Vargas, J.F. (2013). Commodity price shocks and civil conflict: evidence from Colombia. The Review of Economic Studies, 80(4), 1384-1421. https://doi.org/10.1093/restud/rdt009"
+ },
+ {
+  "id": "lopez-uribe-sanchez-2024-inundaciones-tierra",
+  "nombre": "Ideology and Rifles: The agrarian origins of civil conflict in Colombia",
+  "tipo": "estudio",
+  "productor": "López-Uribe y Sánchez Torres",
+  "url": "https://doi.org/10.1016/j.worlddev.2023.106387",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1914,
+   "hasta": 1946,
+   "huecos": "Estudia 1914-1946; el mecanismo (inundaciones que provocan despojo campesino y luego guerrilla) no está validado para 1970-2026."
+  },
+  "unidad": "municipio",
+  "variables": [
+   "inundaciones",
+   "despojo de tierras",
+   "movimientos guerrilleros"
+  ],
+  "modulos": [
+   "tierra",
+   "territorio",
+   "ilegal"
+  ],
+  "usos": [
+   "parametro",
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Resumen leído en resultados de búsqueda y en Crossref, no el texto. Evidencia histórica de que un choque natural puede transferir tierra y alimentar conflicto.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "DOI confirmado en Crossref (10.1016/j.worlddev.2023.106387); doi.org carga la página del editor (HTTP 200); no se leyó el artículo; verif-F20 (5-dic-2026): resumen leído en OpenAlex: municipios con inundaciones entre 1914 y 1946 tuvieron más despojo de tierras que los que no (variable instrumental de pares emparejados, base municipal nueva); el despojo, la ideología y la exposición a la violencia explican el origen de las FARC en 1964-1985; artículo completo no leído (editor 403)",
+   "fecha": "2026-12"
+  },
+  "cita": "López-Uribe, M.P. y Sánchez Torres, R.M. (2024). Ideology and Rifles: The Agrarian Origins of Civil Conflict in Colombia. World Development, enero de 2024. https://doi.org/10.1016/j.worlddev.2023.106387"
+ },
+ {
+  "id": "hrw-2020-covid-grupos-armados",
+  "nombre": "Colombia: brutales medidas de grupos armados contra COVID-19 (Human Rights Watch)",
+  "tipo": "documento",
+  "productor": "Human Rights Watch",
+  "url": "https://www.hrw.org/es/news/2020/07/15/colombia-brutales-medidas-de-grupos-armados-contra-covid-19",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2020,
+   "hasta": 2020,
+   "huecos": "Informe de prensa de una organización de derechos humanos; no es registro judicial. Las atribuciones a grupos concretos son las de HRW."
+  },
+  "unidad": "departamento / grupo",
+  "variables": [
+   "reglas impuestas por grupos armados",
+   "violencia para imponerlas"
+  ],
+  "modulos": [
+   "territorio",
+   "ilegal",
+   "estado",
+   "sociedad",
+   "alianzas"
+  ],
+  "usos": [
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Departamentos donde grupos armados impusieron reglas contra la COVID-19",
+    "valor": 11,
+    "unidad": "de 32 departamentos",
+    "contexto": "ELN, EPL, AGC y grupos surgidos del proceso de 2016",
+    "donde": "HRW, 15-jul-2020 (el catálogo decía 14-jul; la URL con 14 redirige a la de 15)"
+   },
+   {
+    "nombre": "Departamentos con violencia vinculada a esas reglas",
+    "valor": 5,
+    "unidad": "departamentos",
+    "contexto": "Córdoba, Cauca, Guaviare, Nariño y Putumayo",
+    "donde": "HRW, 15-jul-2020 (el catálogo decía 14-jul; la URL con 14 redirige a la de 15)"
+   }
+  ],
+  "calidad": "media",
+  "notas": "La pandemia fue una ocasión para que armados ejercieran poder de policía local. Para el modelo: la emergencia sanitaria es una prueba de quién gobierna el territorio.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F20 (5-dic-2026): WebFetch leyó la página completa: al menos 11 de 32 departamentos (Arauca, Bolívar, Caquetá, Cauca, Chocó, Córdoba, Guaviare, Huila, Nariño, Norte de Santander y Putumayo), violencia en al menos 5 (Córdoba, Cauca, Guaviare, Nariño, Putumayo) y amenazas en al menos 4 más; publicada el 15-jul-2020; la URL del catálogo (14-jul) redirige",
+   "fecha": "2026-12"
+  },
+  "cita": "Human Rights Watch (2020). Colombia: brutales medidas de grupos armados contra COVID-19. 15-jul-2020."
+ },
+ {
+  "id": "unodc-simci-coca-2020-2021",
+  "nombre": "Monitoreo de territorios afectados por cultivos ilícitos 2020 y 2021 (UNODC-SIMCI)",
+  "tipo": "documento",
+  "productor": "UNODC y Gobierno de Colombia (SIMCI)",
+  "url": "https://www.unodc.org/colombia/es/el-cultivo-de-coca-alcanzo-niveles-historicos-en-colombia-con-204-000-hectareas-registradas-en-2021.html",
+  "url_datos": "https://www.unodc.org/documents/crop-monitoring/Colombia/EXECUTIVE_SUMMARY_19102022.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf / html",
+  "cobertura": {
+   "desde": 2001,
+   "hasta": 2021,
+   "huecos": "Cada año se descarga por separado; las cifras 2020 y 2021 se leyeron en el resumen ejecutivo de 2021 y en prensa. La serie anual está en otra nota (ilegal)."
+  },
+  "unidad": "nacional-anual / municipio",
+  "variables": [
+   "hectáreas de coca",
+   "producción potencial de cocaína",
+   "erradicación"
+  ],
+  "modulos": [
+   "ilegal",
+   "territorio",
+   "tierra"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Coca en 2020",
+    "valor": 143000,
+    "unidad": "hectáreas",
+    "contexto": "el «7 % menos que en 2019» no está en los documentos citados (sin verificar); el rendimiento y la producción potencial subieron",
+    "donde": "Resumen ejecutivo 2020"
+   },
+   {
+    "nombre": "Coca en 2021",
+    "valor": 204000,
+    "unidad": "hectáreas",
+    "contexto": "Aumento de 43 %; máximo histórico de la serie según el resumen ejecutivo (+43 %; 1.400 t de clorhidrato potencial)",
+    "donde": "Resumen ejecutivo 2021"
+   },
+   {
+    "nombre": "Erradicación 2020 / 2021",
+    "valor": 130147,
+    "unidad": "hectáreas en 2020 (103.257 en 2021)",
+    "contexto": "Reducción de 21 %: cifra de prensa que no está en el resumen ejecutivo 2021 (sin verificar)",
+    "donde": "Prensa citando datos de la ONU"
+   },
+   {
+    "nombre": "Rendimiento medio de hoja fresca de coca, 2014 → 2020 y 2021",
+    "valor": 6.4,
+    "unidad": "t/ha/año (4,7 en 2014)",
+    "contexto": "Producción potencial de clorhidrato: 5,6 kg/ha (2014) → 7,9 kg/ha (2020 y 2021); hoja fresca 308.500 t (2014), 997.300 t (2020), 1.134.700 t (2021); clorhidrato potencial 368, 1.228 y 1.400 t; más plantas por hectárea, más lotes en edad productiva (2 a 4 años), variedades más productivas y más agroquímicos (innovación técnica de la coca). Agregado por verif-F20",
+    "donde": "Resumen ejecutivo 2021, apartado «Increased efficiency»"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Verif-F20: el resumen ejecutivo 2021 SÍ cita «el deterioro socioeconómico por la pandemia» entre los factores de corto plazo del aumento 2020-2021 (la nota anterior decía lo contrario). Lo de que las restricciones de 2020 golpearon el mercado de derivados y se recuperaron a fin de año, el «−7 % frente a 2019» (154.000 ha) y la erradicación (130.147 y 103.257 ha, −21 %) no están en los dos documentos citados: sin verificar.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: HTTP 200 en el resumen ejecutivo 2021 (PDF) y en la nota de prensa de la UNODC; cifras leídas en la búsqueda; verif-F20 (5-dic-2026): resumen ejecutivo (PDF de 2,3 MB) y nota de prensa leídos: 143.000 ha (2020) → 204.000 ha (2021), +43 %, 1.228 → 1.400 t; rendimientos por región (Central 7.700 kg/ha, Orinoquía 4.100) y causas; el −7 % y la erradicación no están en ellos",
+   "fecha": "2026-12"
+  },
+  "cita": "UNODC y Gobierno de Colombia (2021, 2022). Colombia: Monitoreo de territorios afectados por cultivos ilícitos 2020 y 2021. Bogotá."
+ },
+ {
+  "id": "ins-covid-casos-positivos",
+  "nombre": "Casos positivos de COVID-19 en Colombia (INS, datos abiertos)",
+  "tipo": "microdatos",
+  "productor": "Instituto Nacional de Salud (INS)",
+  "url": "https://www.datos.gov.co/d/gt2j-8ykr",
+  "url_datos": "https://www.datos.gov.co/resource/gt2j-8ykr.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0",
+  "formato": "json (API Socrata) / csv",
+  "cobertura": {
+   "desde": 2020,
+   "hasta": 2024,
+   "huecos": "Una fila por caso notificado; el subregistro es grande en 2020 por poca capacidad de pruebas; los campos de fecha vienen como texto. Última notificación en enero de 2024."
+  },
+  "unidad": "individuo-municipio",
+  "variables": [
+   "fecha de notificación",
+   "inicio de síntomas",
+   "fecha de muerte",
+   "municipio",
+   "edad",
+   "sexo",
+   "estado",
+   "etnia"
+  ],
+  "modulos": [
+   "economia",
+   "estado",
+   "territorio",
+   "sociedad",
+   "opinion"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Casos notificados",
+    "valor": 6390971,
+    "unidad": "casos",
+    "contexto": "Filas del conjunto al 5-dic-2026",
+    "donde": "API Socrata count(*)"
+   },
+   {
+    "nombre": "Fallecidos con fecha de muerte",
+    "valor": 184393,
+    "unidad": "personas",
+    "contexto": "Letalidad sobre notificados 2,89 %",
+    "donde": "API Socrata, cálculo propio"
+   },
+   {
+    "nombre": "Casos notificados en agosto de 2020",
+    "valor": 275237,
+    "unidad": "casos al mes",
+    "contexto": "Primera ola; picos posteriores: ene-2021 412.135; jun-2021 850.538; ene-2022 703.063",
+    "donde": "API Socrata, agregado por mes"
+   },
+   {
+    "nombre": "Crecimiento diario inicial de notificaciones (16-mar a 5-abr-2020)",
+    "valor": 0.0738,
+    "unidad": "por día",
+    "contexto": "Tiempo de duplicación 9,4 días; con tiempo de generación gamma de media 5,2 d y desviación 1,72 d (supuesto) da R efectivo ≈1,46 durante el aislamiento. Cota alta por el aumento de pruebas",
+    "donde": "Cálculo propio sobre notificaciones diarias"
+   },
+   {
+    "nombre": "Crecimiento diario de notificaciones (10-abr a 10-may-2020)",
+    "valor": 0.0549,
+    "unidad": "por día",
+    "contexto": "Duplicación 12,6 días; R efectivo ≈1,32",
+    "donde": "Cálculo propio"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Cálculo propio: agregados mensuales y diarios por consulta $select/$group. No son casos reales (solo los detectados). Verif-F20: el caso 1 tiene fecha de reporte web 2020-03-06 y fecha de notificación 2020-03-02 (inicio de síntomas 27-feb); el campo «estado = Fallecido» suma 143.125, mientras que 184.393 casos traen fecha de muerte (el catálogo usa estos). Los picos salen por fecha de notificación; por fecha de diagnóstico o de reporte cambian 5-15 %. Datos actualizados hasta el 18-ene-2024.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata: 6.390.971 filas; agregados mensuales guardados; fechas y conteos verificados; verif-F20 (5-dic-2026): 6.390.971 filas, 184.393 con fecha de muerte (2,885 %), 275.237/412.135/850.538/703.063 casos notificados en ago-2020, ene-2021, jun-2021 y ene-2022 y crecimientos diarios 0,0738 (16-mar a 5-abr-2020) y 0,0549 (10-abr a 10-may-2020) reproducidos exactamente; R efectivo 1,456 y 1,325 con gamma de media 5,2 y sd 1,72 d (supuesto) reproducidos; con el intervalo serial de Li et al. (7,5 d) el R efectivo saldría más alto",
+   "fecha": "2026-12"
+  },
+  "cita": "INS (2026). Casos positivos de COVID-19 en Colombia. Portal de Datos Abiertos de Colombia, gt2j-8ykr."
+ },
+ {
+  "id": "abbott-2021-rt-colombia",
+  "nombre": "Estimaciones nacionales y subnacionales del número reproductivo de la COVID-19 para Colombia (Abbott et al.)",
+  "tipo": "serie",
+  "productor": "S. Abbott, C. Bennett, J. Hickson, J. Allen, K. Sherratt, S. Funk (LSHTM)",
+  "url": "https://doi.org/10.7910/DVN/GI8EVP",
+  "url_datos": "https://dataverse.harvard.edu/api/access/datafile/4854504?format=original",
+  "acceso": "abierto",
+  "licencia": "CC0 1.0",
+  "formato": "tab (csv)",
+  "cobertura": {
+   "desde": 2021,
+   "hasta": 2021,
+   "huecos": "El archivo rt.tab bajado cubre del 5-mar-2021 al 9-jul-2021 (33 departamentos); no cubre 2020 ni 2022. Las estimaciones dependen del esfuerzo de pruebas."
+  },
+  "unidad": "departamento-día",
+  "variables": [
+   "region",
+   "date",
+   "median",
+   "mean",
+   "sd",
+   "lower_90",
+   "upper_90"
+  ],
+  "modulos": [
+   "estado",
+   "territorio",
+   "sociedad"
+  ],
+  "usos": [
+   "validacion",
+   "calibracion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Rt mediano entre departamentos, marzo de 2021",
+    "valor": 1.1,
+    "unidad": "razón",
+    "contexto": "Mediana de las medianas diarias por departamento",
+    "donde": "Cálculo propio sobre rt.tab"
+   },
+   {
+    "nombre": "Rt mediano, abril de 2021",
+    "valor": 1.11,
+    "unidad": "razón",
+    "contexto": "Tercera ola, en medio del paro nacional",
+    "donde": "Cálculo propio"
+   },
+   {
+    "nombre": "Rt mediano, mayo de 2021",
+    "valor": 1.07,
+    "unidad": "razón",
+    "contexto": "Ídem",
+    "donde": "Cálculo propio"
+   },
+   {
+    "nombre": "Rt mediano, junio de 2021",
+    "valor": 1.02,
+    "unidad": "razón",
+    "contexto": "Ídem",
+    "donde": "Cálculo propio"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Sirve para validar la dinámica de la tercera ola y su relación con las protestas. Verif-F20: no hay serie nacional: son 33 regiones (32 departamentos y Bogotá), del 5-mar al 9-jul-2021, con tipos «estimate», «estimate based on partial data» y «forecast»; la mediana de las medianas diarias por mes da 1,10/1,11/1,07/1,02 (1,01 en junio si se incluyen los pronósticos).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: rt.tab de 788 KB descargado (4.175 filas, 33 regiones, 2021-03-05 a 2021-07-09); promedios mensuales calculados; verif-F20 (5-dic-2026): 4.175 filas, 33 regiones y fechas confirmadas; licencia CC0 1.0 en la API de Dataverse (versión 2.2, 14-feb-2022); medianas mensuales reproducidas",
+   "fecha": "2026-12"
+  },
+  "cita": "Abbott, S., Bennett, C., Hickson, J., Allen, J., Sherratt, K. y Funk, S. (2021). National and Subnational Estimates of the Covid 19 Reproduction Number (R) for Colombia Based on Test Results. Harvard Dataverse. https://doi.org/10.7910/DVN/GI8EVP"
+ },
+ {
+  "id": "oxcgrt-covid-politicas",
+  "nombre": "Oxford COVID-19 Government Response Tracker (OxCGRT): índice de rigor por país",
+  "tipo": "serie",
+  "productor": "Blavatnik School of Government, Universidad de Oxford",
+  "url": "https://github.com/OxCGRT/covid-policy-dataset",
+  "url_datos": "https://raw.githubusercontent.com/OxCGRT/covid-policy-dataset/main/data/OxCGRT_compact_national_v1.csv",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution 4.0 (verificar en el repositorio)",
+  "formato": "csv",
+  "cobertura": {
+   "desde": 2020,
+   "hasta": 2022,
+   "huecos": "Termina el 31-dic-2022; archivo de 44 MB para todos los países."
+  },
+  "unidad": "nacional-día",
+  "variables": [
+   "StringencyIndex_Average",
+   "C1M-C8EV (cierres)",
+   "E1 (apoyo al ingreso)",
+   "E3 (medidas fiscales)",
+   "H2-H8 (salud)"
+  ],
+  "modulos": [
+   "estado",
+   "fiscal",
+   "economia",
+   "sociedad"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Rigor medio, 1-24 mar 2020",
+    "valor": 30.7,
+    "unidad": "índice 0-100",
+    "contexto": "Colombia",
+    "donde": "Cálculo propio sobre el CSV"
+   },
+   {
+    "nombre": "Rigor medio durante el aislamiento obligatorio (25-mar a 31-ago-2020)",
+    "valor": 87.2,
+    "unidad": "índice 0-100",
+    "contexto": "Máximo 90,74 del 27-abr al 5-may-2020; 160 de 160 días con rigor ≥ 80",
+    "donde": "Cálculo propio"
+   },
+   {
+    "nombre": "Rigor medio, sep-dic 2020",
+    "valor": 66.3,
+    "unidad": "índice 0-100",
+    "contexto": "Colombia",
+    "donde": "Cálculo propio"
+   },
+   {
+    "nombre": "Rigor medio, primer semestre de 2021",
+    "valor": 74.0,
+    "unidad": "índice 0-100",
+    "contexto": "Colombia",
+    "donde": "Cálculo propio"
+   },
+   {
+    "nombre": "Rigor medio anual 2020 / 2021 / 2022",
+    "valor": 63.2,
+    "unidad": "índice 0-100 en 2020 (61,0 en 2021 y 27,8 en 2022)",
+    "contexto": "Colombia",
+    "donde": "Cálculo propio"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Entrada de la ecuación de transmisión: β(t)=β0·(1−κ·rigor(t)/100).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: CSV de 43,8 MB descargado; 1.096 días de Colombia (CountryCode COL, 2020-01-01 a 2022-12-31); promedios calculados con python -I; verif-F20 (5-dic-2026): CSV de 43,8 MB bajado de nuevo: 1.096 filas de Colombia (2020-01-01 a 2022-12-31); promedios de StringencyIndex_Average reproducidos (30,7; 87,2; 66,3; 63,2; 74,0; 61,0; 27,8)",
+   "fecha": "2026-12"
+  },
+  "cita": "Hale, T. et al. (2021). A global panel database of pandemic policies (Oxford COVID-19 Government Response Tracker). Nature Human Behaviour. Datos: OxCGRT, consultado el 5-dic-2026."
+ },
+ {
+  "id": "dane-pib-2020",
+  "nombre": "DANE: Producto Interno Bruto, IV trimestre de 2020 (comunicado de prensa)",
+  "tipo": "documento",
+  "productor": "DANE",
+  "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-trimestrales",
+  "url_datos": "https://www.dane.gov.co/files/investigaciones/boletines/pib/cp_PIB_IVtrim20.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2020,
+   "hasta": 2020,
+   "huecos": "Cifra preliminar de febrero de 2021; el DANE la revisó después; hay que reemplazarla por la serie vigente."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "PIB",
+   "valor agregado por rama"
+  ],
+  "modulos": [
+   "economia",
+   "fiscal"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Crecimiento del PIB 2020",
+    "valor": -6.8,
+    "unidad": "% anual",
+    "contexto": "Cifra preliminar (2020pr); el peor resultado desde 1975 según el DANE",
+    "donde": "Comunicado, p. 1 y tabla 1"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Referencia de la caída por la pandemia (aislamiento + choque externo). Verif-F20: el Banco Mundial (WDI, NY.GDP.MKTP.KD.ZG, versión del 11-nov-2026) da −7,19 % para 2020: usar −7,2 % como cifra vigente y −6,8 % solo como dato de febrero de 2021.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF descargado; pdftotext; -6,8 % leído; verif-F20 (5-dic-2026): «−6,8 %» releído en el boletín del IV trimestre de 2020 (cifra «pr»)",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE (2021). Boletín técnico. Producto Interno Bruto IV trimestre 2020 preliminar. Bogotá, 15-feb-2021."
+ },
+ {
+  "id": "dane-geih-dic-2020",
+  "nombre": "DANE: mercado laboral, comunicado de diciembre de 2020 (con el dato anual)",
+  "tipo": "documento",
+  "productor": "DANE",
+  "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/mercado-laboral/empleo-y-desempleo",
+  "url_datos": "https://www.dane.gov.co/files/investigaciones/boletines/ech/ech/CP_empleo_dic_20.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2020,
+   "hasta": 2020,
+   "huecos": "Un solo mes y el acumulado del año; las series históricas están en la web del DANE."
+  },
+  "unidad": "nacional-mensual",
+  "variables": [
+   "tasa de desempleo",
+   "ocupados",
+   "tasa global de participación"
+  ],
+  "modulos": [
+   "economia",
+   "sociedad",
+   "fiscal"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Desempleo, enero-diciembre de 2020",
+    "valor": 15.9,
+    "unidad": "%",
+    "contexto": "Mujeres 20,4 %, hombres 12,7 %; ocupación 49,8 %; participación 59,2 %",
+    "donde": "Comunicado, p. 2"
+   },
+   {
+    "nombre": "Desempleo en mayo de 2020 (pico mensual)",
+    "valor": 21.4,
+    "unidad": "%",
+    "contexto": "Comunicado de mayo de 2020",
+    "donde": "CP_empleo_may_20.pdf, p. 1"
+   },
+   {
+    "nombre": "Desempleo en diciembre de 2020 / 2019",
+    "valor": 13.4,
+    "unidad": "% (9,5 % en diciembre de 2019)",
+    "contexto": "Ocupados 21,4 millones, 1,4 millones menos (−5,9 %)",
+    "donde": "Comunicado, p. 1"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Calibra el choque laboral de la pandemia.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDFs de diciembre y de mayo de 2020 descargados; cifras leídas con pdftotext; verif-F20 (5-dic-2026): releídos los dos PDF: 15,9 % (enero-diciembre), 13,4 % (diciembre), 20,4 % mujeres, 12,7 % hombres, 21,4 millones de ocupados (−1,4 millones, −5,9 %); el comunicado de mayo de 2020 (30-jun-2020) da 21,4 % de desempleo nacional y 24,5 % en 13 ciudades",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE (2021). Gran Encuesta Integrada de Hogares (GEIH). Diciembre de 2020. Comunicado de prensa, 29-ene-2021."
+ },
+ {
+  "id": "dane-pobreza-monetaria-2020",
+  "nombre": "DANE: pobreza monetaria 2020 (comunicado de prensa)",
+  "tipo": "documento",
+  "productor": "DANE",
+  "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/pobreza-y-condiciones-de-vida/pobreza-monetaria",
+  "url_datos": "https://www.dane.gov.co/files/investigaciones/condiciones_vida/pobreza/2020/Comunicado-pobreza-monetaria_2020.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2020,
+   "hasta": 2020,
+   "huecos": "La pobreza 2020 usa un empalme de la GEIH con registros de ayudas y PILA; hay corte metodológico frente a 2019 y 2018."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "pobreza monetaria",
+   "pobreza monetaria extrema"
+  ],
+  "modulos": [
+   "economia",
+   "sociedad",
+   "politica"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Pobreza monetaria 2020",
+    "valor": 42.5,
+    "unidad": "% de la población",
+    "contexto": "35,7 % en 2019 (+6,8 pp)",
+    "donde": "Comunicado, p. 1"
+   },
+   {
+    "nombre": "Pobreza monetaria extrema 2020",
+    "valor": 15.1,
+    "unidad": "% de la población",
+    "contexto": "9,6 % en 2019 (+5,5 pp)",
+    "donde": "Comunicado, p. 1"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Calibra el salto de pobreza por la pandemia (insumo del estallido de 2021).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF de 5 páginas descargado; 42,5 %, 35,7 % y 15,1 % leídos; verif-F20 (5-dic-2026): 42,5 %, 35,7 % (+6,8 pp), 15,1 % y 9,6 % (+5,5 pp) releídos",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE (2021). Pobreza monetaria en Colombia. Año 2020. Comunicado de prensa, 29-abr-2021."
+ },
+ {
+  "id": "ins-sivigila-2022-2024",
+  "nombre": "SIVIGILA, eventos de notificación obligatoria por semana y municipio (2022-2024)",
+  "tipo": "panel",
+  "productor": "Instituto Nacional de Salud (INS)",
+  "url": "https://www.datos.gov.co/d/wns8-p38i",
+  "url_datos": "https://www.datos.gov.co/resource/wns8-p38i.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution 4.0",
+  "formato": "json (API Socrata) / csv",
+  "cobertura": {
+   "desde": 2022,
+   "hasta": 2024,
+   "huecos": "Agregado de conteos por evento, semana y municipio; el conteo difiere del informe de evento del INS (definiciones de caso)."
+  },
+  "unidad": "municipio-semana-evento",
+  "variables": [
+   "COD_EVE",
+   "Nombre_evento",
+   "SEMANA",
+   "ANO",
+   "Municipio_ocurrencia",
+   "conteo"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "economia",
+   "sociedad"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "parametros": [
+   {
+    "nombre": "Dengue 2022",
+    "valor": 65691,
+    "unidad": "casos",
+    "contexto": "Dengue grave 1.340; muertes por dengue 85",
+    "donde": "API Socrata, cálculo propio"
+   },
+   {
+    "nombre": "Dengue 2023",
+    "valor": 126411,
+    "unidad": "casos",
+    "contexto": "Dengue grave 1.721; muertes 118. El informe del INS da 233.629 notificados",
+    "donde": "API Socrata"
+   },
+   {
+    "nombre": "Dengue 2024",
+    "valor": 309627,
+    "unidad": "casos",
+    "contexto": "Dengue grave 3.016; muertes 284; máximo del período tras El Niño 2023-2024",
+    "donde": "API Socrata"
+   },
+   {
+    "nombre": "Filas totales",
+    "valor": 671766,
+    "unidad": "registros",
+    "contexto": "Conjunto wns8-p38i",
+    "donde": "API Socrata count(*)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Cálculo propio de totales anuales. El máximo de 2024 coincide con el rezago de 6-12 meses tras el pico de El Niño de NDJ 2023.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata: 671.766 filas; totales anuales por evento calculados; verif-F20 (5-dic-2026): 671.766 filas, años 2022-2024 y totales de dengue (65.691; 126.411; 309.627), dengue grave y mortalidad reproducidos; licencia CC BY 4.0; actualización del 4-nov-2026",
+   "fecha": "2026-12"
+  },
+  "cita": "INS (2026). SIVIGILA. Portal de Datos Abiertos de Colombia, wns8-p38i."
+ },
+ {
+  "id": "ins-sivigila-2017-2021",
+  "nombre": "SIVIGILA 2017, 2018, 2019 y 2021, conjuntos separados (INS)",
+  "tipo": "panel",
+  "productor": "Instituto Nacional de Salud (INS)",
+  "url": "https://www.datos.gov.co/d/qvnt-2igj",
+  "url_datos": "https://www.datos.gov.co/resource/qvnt-2igj.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0",
+  "formato": "json (API Socrata) / csv",
+  "cobertura": {
+   "desde": 2017,
+   "hasta": 2021,
+   "huecos": "Falta 2020 (el año de la COVID) como conjunto abierto; 2017 es 84d4-vfax, 2018 es xd2n-cu8j, 2019 es qvnt-2igj y 2021 es fhc4-jjti, con nombres de columna distintos."
+  },
+  "unidad": "municipio-semana-evento",
+  "variables": [
+   "cod_eve",
+   "nombre",
+   "ano",
+   "semana",
+   "cod_mun_o",
+   "conteo_casos"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "economia",
+   "sociedad"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "parametros": [
+   {
+    "nombre": "Dengue 2017",
+    "valor": 25048,
+    "unidad": "casos",
+    "contexto": "Zika 2.130; chikungunya 1.000",
+    "donde": "API Socrata, cálculo propio"
+   },
+   {
+    "nombre": "Dengue 2018",
+    "valor": 43652,
+    "unidad": "casos",
+    "contexto": "Zika 822; chikungunya 652",
+    "donde": "API Socrata"
+   },
+   {
+    "nombre": "Dengue 2019",
+    "valor": 123641,
+    "unidad": "casos",
+    "contexto": "Dengue grave 1.348; muertes por dengue 122; zika 381; chikungunya 499; malaria vivax 38.392 y falciparum 39.891",
+    "donde": "API Socrata"
+   },
+   {
+    "nombre": "Dengue 2021",
+    "valor": 49325,
+    "unidad": "casos",
+    "contexto": "Dengue grave 940; muertes 74; zika 69",
+    "donde": "API Socrata (fhc4-jjti)"
+   }
+  ],
+  "calidad": "media",
+  "notas": "El conteo de 2017 (25.048) queda muy por debajo del que se deduce de la incidencia del INS (90,6 por 100.000): revisar definición de caso antes de usarlo como nivel.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata: cuatro conjuntos consultados; totales por evento y año calculados; verif-F20 (5-dic-2026): los cuatro conjuntos (84d4-vfax 193.641 filas; xd2n-cu8j 194.139; qvnt-2igj 205.532; fhc4-jjti 187.598) existen; totales de dengue 2017 (25.048), 2018 (43.652), 2019 (123.641), 2021 (49.325), zika, chikungunya y malaria 2019 reproducidos. qvnt-2igj trae solo 2019",
+   "fecha": "2026-12"
+  },
+  "cita": "INS (2026). SIVIGILA 2017, 2018, 2019 y DA-SIVIGILA 2021. Portal de Datos Abiertos de Colombia, 84d4-vfax, xd2n-cu8j, qvnt-2igj y fhc4-jjti."
+ },
+ {
+  "id": "ins-informe-evento-dengue-2023",
+  "nombre": "INS: Informe de evento dengue 2023 (con incidencias históricas 2010-2023)",
+  "tipo": "documento",
+  "productor": "Instituto Nacional de Salud (INS)",
+  "url": "https://www.ins.gov.co/buscador-eventos/Paginas/Info-Evento.aspx",
+  "url_datos": "https://www.ins.gov.co/buscador-eventos/Informesdeevento/DENGUE%20INFORME%20DE%20EVENTO%202023.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2010,
+   "hasta": 2023,
+   "huecos": "Falta 2014 en el texto; el INS usa dos denominadores (habitantes en riesgo y total nacional), por lo que los valores de 2010, 2013, 2016 y 2019 cambian según la fuente."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "incidencia por 100.000 habitantes",
+   "letalidad",
+   "serotipos"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "sociedad"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Incidencia nacional de dengue 2010",
+    "valor": 664.2,
+    "unidad": "casos por 100.000",
+    "contexto": "Epidemia; el texto da 809,9 con denominador de población en riesgo",
+    "donde": "Informe, § Discusión"
+   },
+   {
+    "nombre": "Incidencia 2011",
+    "valor": 127.9,
+    "unidad": "casos por 100.000",
+    "contexto": "Ídem",
+    "donde": "Informe, § Discusión"
+   },
+   {
+    "nombre": "Incidencia 2012",
+    "valor": 221.7,
+    "unidad": "casos por 100.000",
+    "contexto": "Ídem",
+    "donde": "Informe, § Discusión"
+   },
+   {
+    "nombre": "Incidencia 2013",
+    "valor": 474.5,
+    "unidad": "casos por 100.000",
+    "contexto": "Epidemia (586,7 con población en riesgo)",
+    "donde": "Informe, § Discusión"
+   },
+   {
+    "nombre": "Incidencia 2015",
+    "valor": 343.3,
+    "unidad": "casos por 100.000",
+    "contexto": "Ídem",
+    "donde": "Informe, § Discusión"
+   },
+   {
+    "nombre": "Incidencia 2016",
+    "valor": 356.1,
+    "unidad": "casos por 100.000",
+    "contexto": "Epidemia (313,5 con población en riesgo)",
+    "donde": "Informe, § Discusión"
+   },
+   {
+    "nombre": "Incidencia 2017",
+    "valor": 90.6,
+    "unidad": "casos por 100.000",
+    "contexto": "Ídem",
+    "donde": "Informe, § Discusión"
+   },
+   {
+    "nombre": "Incidencia 2018",
+    "valor": 68.8,
+    "unidad": "casos por 100.000",
+    "contexto": "Ídem",
+    "donde": "Informe, § Discusión"
+   },
+   {
+    "nombre": "Incidencia 2019",
+    "valor": 465.9,
+    "unidad": "casos por 100.000",
+    "contexto": "Epidemia, que dura hasta la semana 12 de 2020 y termina con las medidas de la COVID",
+    "donde": "Informe, § Discusión"
+   },
+   {
+    "nombre": "Incidencia 2020 / 2021 / 2022",
+    "valor": 223.5,
+    "unidad": "casos por 100.000 (143,3 en 2021 y 188,9 en 2022)",
+    "contexto": "Ídem",
+    "donde": "Informe, § Discusión"
+   },
+   {
+    "nombre": "Incidencia 2023",
+    "valor": 387.2,
+    "unidad": "casos por 100.000",
+    "contexto": "233.629 casos notificados",
+    "donde": "Informe, § Resultados"
+   },
+   {
+    "nombre": "Periodo entre epidemias",
+    "valor": 3,
+    "unidad": "años",
+    "contexto": "Brotes cada tres años: 2010, 2013, 2016, 2019 (el informe); 2024 fue el máximo reciente según SIVIGILA",
+    "donde": "Informe, introducción"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Cálculo propio: correlación entre la incidencia anual y el ONI medio de SON-NDJ del año previo = 0,62 (n=13, cuatro especificaciones probadas); con el ONI del mismo año, 0,28. Evidencia exploratoria, no causal.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF de 41 páginas descargado; pdftotext; incidencias leídas en las líneas citadas; verif-F20 (5-dic-2026): las 13 incidencias coinciden con el texto (el texto escribe «220 (223,5)» por 2020); también las alternativas con población en riesgo (809,9; 586,7; 313,5; 465,9); correlación recalculada: 0,62 (promedio SON-NDJ del año previo), 0,63 (NDJ), 0,63 (OND), 0,59 (SON) y 0,28 con el ONI medio del mismo año; n=13; 233.629 casos notificados en 2023 confirmado",
+   "fecha": "2026-12"
+  },
+  "cita": "INS (2024). Informe de evento dengue, Colombia 2023. Bogotá."
+ },
+ {
+  "id": "ins-fiebre-amarilla-2026",
+  "nombre": "INS: Informe de evento fiebre amarilla, periodo epidemiológico VIII de 2026",
+  "tipo": "documento",
+  "productor": "Instituto Nacional de Salud (INS)",
+  "url": "https://www.ins.gov.co/buscador-eventos/Paginas/Info-Evento.aspx",
+  "url_datos": "https://www.ins.gov.co/buscador-eventos/Informesdeevento/FIEBRE%20AMARILLA%20PE%20VIII%202026.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2000,
+   "hasta": 2026,
+   "huecos": "Corte preliminar del 15-ago-2026; el informe no resume la emergencia de 2025."
+  },
+  "unidad": "departamento-año",
+  "variables": [
+   "casos confirmados",
+   "letalidad",
+   "incidencia"
+  ],
+  "modulos": [
+   "territorio",
+   "estado",
+   "sociedad"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Casos confirmados en 2026 hasta el periodo VIII",
+    "valor": 58,
+    "unidad": "casos",
+    "contexto": "Corte 15-ago-2026",
+    "donde": "Informe, portada"
+   },
+   {
+    "nombre": "Tolima: casos confirmados 2024 / 2025 / 2026p",
+    "valor": 13,
+    "unidad": "casos en 2024 (115 en 2025; 55 en 2026p)",
+    "contexto": "Total 183; incidencia 26,33 por 100.000 en 2025",
+    "donde": "Informe, tabla por departamento"
+   },
+   {
+    "nombre": "Casos confirmados en el país 2024 / 2025 / 2026p",
+    "valor": 125,
+    "unidad": "casos en 2025 (23 en 2024; 58 en 2026p; total 206)",
+    "contexto": "Letalidad de 2026p 46,55 % (27 de 58); corte 15-ago-2026. Agregado por verif-F20",
+    "donde": "Informe, tabla por departamento y anexo de indicadores"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Brote de 2025 en Tolima. Verif-F20: el informe da letalidad de 46,55 % en 2026p (27 de 58 casos confirmados); país: 23 casos en 2024, 125 en 2025 y 58 en 2026p (total 206); Tolima 13/115/55. La «emergencia sanitaria declarada el 10-abr-2025» sigue siendo de prensa y no está en el documento (sin verificar).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF descargado; pdftotext; 58 casos y tabla de Tolima leídos; verif-F20 (5-dic-2026): tabla por departamento releída: Colombia 23/125/58 y total 206; Tolima 13/115/55 y total 183; incidencia 2025 en Tolima 26,33; 1.106 casos notificados de los que 58 se confirmaron y 1.048 se descartaron",
+   "fecha": "2026-12"
+  },
+  "cita": "INS (2026). Informe de evento fiebre amarilla, periodo epidemiológico VIII de 2026 (preliminar). Bogotá."
+ },
+ {
+  "id": "li-2020-wuhan-r0",
+  "nombre": "Early transmission dynamics in Wuhan, China, of novel coronavirus-infected pneumonia (Li et al.)",
+  "tipo": "estudio",
+  "productor": "Li, Guan, Wu et al.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/31995857/",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2019,
+   "hasta": 2020,
+   "huecos": "Parámetros de Wuhan al inicio del brote, no de Colombia; estudios posteriores revisaron a la baja el intervalo serial y R0 (no verificado aquí)."
+  },
+  "unidad": "brote",
+  "variables": [
+   "R0",
+   "intervalo serial",
+   "periodo de incubación",
+   "tiempo de duplicación"
+  ],
+  "modulos": [
+   "sociedad",
+   "estado",
+   "economia"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "R0 inicial",
+    "valor": 2.2,
+    "unidad": "razón",
+    "contexto": "Intervalo de confianza 1,4-3,9",
+    "donde": "Resumen, NEJM 2020"
+   },
+   {
+    "nombre": "Intervalo serial medio",
+    "valor": 7.5,
+    "unidad": "días",
+    "contexto": "IC 5,3-19",
+    "donde": "Resumen"
+   },
+   {
+    "nombre": "Periodo medio de incubación",
+    "valor": 5.2,
+    "unidad": "días",
+    "contexto": "Tiempo de duplicación inicial 7,4 días",
+    "donde": "Resumen"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Parámetros prestados para la ecuación SEIR; en Colombia el R efectivo observado con aislamiento fue 1,2-1,5 (notificaciones) y 1,1 en 2021 (Abbott et al.).",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "PubMed (HTTP 203) y resumen leído con búsqueda; artículo completo no descargado; verif-F20 (5-dic-2026): resumen completo leído en Europe PMC: 425 casos; incubación media 5,2 d (IC 95 % 4,1-7,0); duplicación 7,4 d; intervalo serial medio 7,5 d (IC 5,3-19); R0 2,2 (IC 1,4-3,9). Nota: el supuesto de la nota de usar un tiempo de generación de 5,2 d coincide con la incubación de Li, no con su intervalo serial (7,5 d)",
+   "fecha": "2026-12"
+  },
+  "cita": "Li, Q., Guan, X., Wu, P. et al. (2020). Early Transmission Dynamics in Wuhan, China, of Novel Coronavirus-Infected Pneumonia. New England Journal of Medicine, 382, 1199-1207."
+ },
+ {
+  "id": "lauer-2020-incubacion-covid",
+  "nombre": "The incubation period of coronavirus disease 2019 (COVID-19) from publicly reported confirmed cases (Lauer et al.)",
+  "tipo": "estudio",
+  "productor": "Lauer, Grantz, Bi et al. (Johns Hopkins)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7081172",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html / pdf",
+  "cobertura": {
+   "desde": 2020,
+   "hasta": 2020,
+   "huecos": "181 casos fuera de Hubei; no hay datos de Colombia."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "periodo de incubación"
+  ],
+  "modulos": [
+   "sociedad",
+   "estado"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Mediana del periodo de incubación",
+    "valor": 5.1,
+    "unidad": "días",
+    "contexto": "IC 95 % 4,5-5,8; el 97,5 % desarrolla síntomas antes de 11,5 días",
+    "donde": "Resumen, Annals of Internal Medicine 2020"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Parámetro de incubación para el modelo SEIR.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "GET: PMC HTTP 200; cifras del resumen leídas en resultados de búsqueda; texto completo no leído; verif-F20 (5-dic-2026): WebFetch leyó la página de PMC: Annals of Internal Medicine 2020, primer autor Stephen A. Lauer, mediana de incubación 5,1 d (IC 95 % 4,5-5,8)",
+   "fecha": "2026-12"
+  },
+  "cita": "Lauer, S.A., Grantz, K.H., Bi, Q. et al. (2020). The Incubation Period of Coronavirus Disease 2019 (COVID-19) From Publicly Reported Confirmed Cases. Annals of Internal Medicine, 172(9), 577-582."
+ },
+ {
+  "id": "migracion-colombia-informe-venezolanos-2024",
+  "nombre": "Migración Colombia: Informe de migrantes venezolanas(os) en Colombia, julio-agosto de 2024",
+  "tipo": "documento",
+  "productor": "Migración Colombia, Observatorio de Migraciones, Migrantes y Movilidad Humana (OM3)",
+  "url": "https://portal.migracioncolombia.gov.co",
+  "url_datos": "https://portal.migracioncolombia.gov.co/fileadmin/user_upload/Informe-migrantes-venezolanas_os_-en-colombia-julio-agosto-de-2024.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": null,
+   "hasta": 2024,
+   "huecos": "Estimación de presencia que cruza cinco fuentes; hay informes mensuales anteriores; el último encontrado es agosto de 2024. No se halló el informe público de 2026."
+  },
+  "unidad": "departamento-mes",
+  "variables": [
+   "migrantes presentes",
+   "regularizados con PPT",
+   "en proceso",
+   "género",
+   "edad",
+   "municipio"
+  ],
+  "modulos": [
+   "externo",
+   "economia",
+   "territorio",
+   "sociedad",
+   "opinion"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "entrada"
+  ],
+  "parametros": [
+   {
+    "nombre": "Migrantes de Venezuela presentes al 31-jul-2024",
+    "valor": 2808905,
+    "unidad": "personas",
+    "contexto": "2.811.570 al 31-ago-2024; 998 municipios; mujeres 51,8 %",
+    "donde": "Informe, pp. 7-13"
+   },
+   {
+    "nombre": "Con Permiso por Protección Temporal autorizado",
+    "valor": 1932074,
+    "unidad": "personas",
+    "contexto": "346.776 en proceso; total en el ETPV 2.278.850; 14.495 con cédula de extranjería",
+    "donde": "Informe, p. 7"
+   },
+   {
+    "nombre": "Bogotá",
+    "valor": 589164,
+    "unidad": "personas",
+    "contexto": "20,97 % del total; Antioquia 388.240 (13,82 %); Norte de Santander 329.445 (11,73 %); Atlántico 200.744; Valle 197.558; La Guajira 159.384",
+    "donde": "Tabla 1"
+   },
+   {
+    "nombre": "Grupo de edad de 18 a 29 años",
+    "valor": 29.31,
+    "unidad": "% del total",
+    "contexto": "5-17 años 23,78 %; 30-39 años 20,59 %",
+    "donde": "Tabla 3"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Los datos son una estimación, no un censo; el PPT autorizado no garantiza permanencia.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF de 34 páginas descargado; pdftotext; cifras y tabla 1 leídas; verif-F20 (5-dic-2026): releídas: 2.808.905 (31-jul-2024), 2.278.850 en el ETPV, 1.932.074 con PPT, 346.776 en proceso, 998 municipios; Tabla 1 (porcentajes de julio: 20,97/13,82/11,73/7,15) con la tabla desordenada por pdftotext",
+   "fecha": "2026-12"
+  },
+  "cita": "Migración Colombia, OM3 (2024). Informe migrantes venezolanas(os) en Colombia, julio-agosto de 2024. Bogotá, noviembre de 2024."
+ },
+ {
+  "id": "migracion-colombia-etpv-preregistro",
+  "nombre": "Pre-registros del Estatuto Temporal de Protección para Migrantes Venezolanos (ETPV)",
+  "tipo": "panel",
+  "productor": "Migración Colombia",
+  "url": "https://www.datos.gov.co/d/6eyy-q57b",
+  "url_datos": "https://www.datos.gov.co/resource/6eyy-q57b.json",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution | Share Alike 4.0",
+  "formato": "json (API Socrata) / csv",
+  "cobertura": {
+   "desde": 2021,
+   "hasta": 2023,
+   "huecos": "Conjunto agregado por sexo, edad, departamento de residencia, año y mes; sin municipio. Solo cuenta quienes se pre-registraron, no el total presente."
+  },
+  "unidad": "departamento-mes",
+  "variables": [
+   "sexo",
+   "rango_edad",
+   "departamento_residencia",
+   "anio",
+   "mes",
+   "cantidad"
+  ],
+  "modulos": [
+   "externo",
+   "territorio",
+   "estado",
+   "sociedad"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Pre-registros totales",
+    "valor": 2464358,
+    "unidad": "personas",
+    "contexto": "Mayo de 2021 a junio de 2023",
+    "donde": "API Socrata, suma de cantidad"
+   },
+   {
+    "nombre": "Pre-registros en el primer mes (mayo de 2021)",
+    "valor": 731015,
+    "unidad": "personas",
+    "contexto": "29,7 % del total en un mes: adopción empujada por el plazo, no por contagio",
+    "donde": "API Socrata"
+   },
+   {
+    "nombre": "Acumulado al cierre de abril de 2022",
+    "valor": 2151956,
+    "unidad": "personas",
+    "contexto": "87,3 % del total; con mayo de 2022 (204.156) se llega al 95,6 %",
+    "donde": "API Socrata, cálculo propio"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "La política de regularización se difunde por plazo administrativo, no por difusión social: la curva es de «urgencia» (un salto y una cola). No se ajusta con Bass.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API Socrata: 2.464.358 unidades; 26 meses agregados; acumulados calculados; verif-F20 (5-dic-2026): sumas mensuales recalculadas: 26 meses (mayo-2021 a junio-2023), 731.015 en mayo de 2021 (29,7 %), 87,3 % acumulado a abril de 2022 y 95,6 % a mayo (204.156); licencia CC BY-SA 4.0; actualización del 15-sep-2023",
+   "fecha": "2026-12"
+  },
+  "cita": "Migración Colombia (2023). Pre registros Estatuto Temporal de Protección para Migrantes Venezolanos. Portal de Datos Abiertos de Colombia, 6eyy-q57b."
+ },
+ {
+  "id": "dane-cnpv2018-migrantes-retornados-venezuela",
+  "nombre": "DANE: Caracterización de los migrantes y retornados desde Venezuela, CNPV 2018",
+  "tipo": "documento",
+  "productor": "DANE",
+  "url": "https://www.dane.gov.co/files/investigaciones/poblacion/informes-estadisticas-sociodemograficas/2021-10-01-caracterizacion-migrantes-y-retornados-desde-venezuela-CNPV.2018.pdf",
+  "url_datos": "https://www.dane.gov.co/files/investigaciones/poblacion/informes-estadisticas-sociodemograficas/2021-10-01-caracterizacion-migrantes-y-retornados-desde-venezuela-CNPV.2018.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2013,
+   "hasta": 2018,
+   "huecos": "El censo de 2018 se hizo en una fase temprana del éxodo (stock después de 2018 mucho mayor). Subregistro de ingresos irregulares."
+  },
+  "unidad": "departamento",
+  "variables": [
+   "inmigrantes nacidos en Venezuela",
+   "retornados nacidos en Colombia",
+   "edad",
+   "sexo",
+   "hogares"
+  ],
+  "modulos": [
+   "externo",
+   "territorio",
+   "sociedad",
+   "economia"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Inmigrantes nacidos en Venezuela, Bogotá (censo 2018)",
+    "valor": 223712,
+    "unidad": "personas",
+    "contexto": "Atlántico 110.229; Antioquia 105.987; Norte de Santander 97.378",
+    "donde": "§ Distribución departamental"
+   },
+   {
+    "nombre": "Retornados desde Venezuela, Norte de Santander",
+    "valor": 26944,
+    "unidad": "personas",
+    "contexto": "Atlántico 24.183; Bogotá 22.478; Bolívar 16.161",
+    "donde": "Ídem"
+   },
+   {
+    "nombre": "Venezolanos ingresados a Colombia en los siete años previos al censo (Migración Colombia)",
+    "valor": 1742927,
+    "unidad": "personas",
+    "contexto": "Cifra citada por el DANE; puede tener subregistro",
+    "donde": "Introducción"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Para el reparto municipal del éxodo y de los retornados, antes de la era PPT.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF descargado; pdftotext; cifras leídas; verif-F20 (5-dic-2026): PDF de 30 MB leído completo: 1.742.927 (intro), Bogotá 223.712, Atlántico 110.229, Antioquia 105.987, Norte de Santander 97.378 y retornados 26.944/24.183/22.478/16.161",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE (2021). Caracterización de los migrantes y retornados desde Venezuela, Censo Nacional de Población y Vivienda 2018. Bogotá, 1-oct-2021."
+ },
+ {
+  "id": "dane-migraciones-exteriores-2018",
+  "nombre": "DANE-UNFPA: Migraciones exteriores de Colombia (estudio poscensal CNPV 2018)",
+  "tipo": "estudio",
+  "productor": "DANE y UNFPA (J. Recaño Valverde)",
+  "url": "https://www.dane.gov.co/files/censo2018/estudios-poscensales/15-Migraciones-Exteriores-Colombia.pdf",
+  "url_datos": "https://www.dane.gov.co/files/censo2018/estudios-poscensales/15-Migraciones-Exteriores-Colombia.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1990,
+   "hasta": 2019,
+   "huecos": "El PDF pesa 90 MB (no se guardó muestra). Flujos de emigración y retorno del REMI 2000-2019 y stocks de la ONU hasta 2019; la serie anterior a 1990 y el detalle municipal de 1970-1990 no están."
+  },
+  "unidad": "nacional-año / país-destino",
+  "variables": [
+   "flujos de emigración y retorno",
+   "stock de colombianos por país de residencia",
+   "tasas por departamento y municipio"
+  ],
+  "modulos": [
+   "externo",
+   "economia",
+   "territorio",
+   "sociedad"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion",
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Colombianos en el exterior, 1990",
+    "valor": 1009935,
+    "unidad": "personas",
+    "contexto": "Stock ONU (versión 2019), nacidos en Colombia",
+    "donde": "Tabla 3.6"
+   },
+   {
+    "nombre": "Colombianos en el exterior, 2000",
+    "valor": 1436444,
+    "unidad": "personas",
+    "contexto": "Ídem",
+    "donde": "Tabla 3.6"
+   },
+   {
+    "nombre": "Colombianos en el exterior, 2010",
+    "valor": 2526525,
+    "unidad": "personas",
+    "contexto": "Ídem",
+    "donde": "Tabla 3.6"
+   },
+   {
+    "nombre": "Colombianos en el exterior, 2019",
+    "valor": 2869032,
+    "unidad": "personas",
+    "contexto": "El texto estima que superan los 3 millones considerando los flujos del REMI",
+    "donde": "Tabla 3.6"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Para emigración y retorno: tasa de emigración municipal y destino. La tabla salió desordenada en la extracción; se verificó que hombres + mujeres suman cada total.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF descargado; pdftotext; Tabla 3.6 leída (totales verificados sumando hombres y mujeres); verif-F20 (5-dic-2026): PDF bajado de nuevo (90 MB; se borró); la Tabla 3.6 sale desordenada pero hombres + mujeres suman los totales de 1990 a 2019 (1.009.935; 1.217.608; 1.436.444; 1.887.924; 2.526.525; 2.703.591; 2.869.032): coinciden con los cuatro valores del catálogo",
+   "fecha": "2026-12"
+  },
+  "cita": "DANE y UNFPA (2021). Migraciones exteriores de Colombia. Estudios poscensales, Censo Nacional de Población y Vivienda 2018. Bogotá."
+ },
+ {
+  "id": "wdi-migracion-remesas-colombia",
+  "nombre": "Banco Mundial WDI: remesas, migración neta y stock de migrantes de Colombia",
+  "tipo": "api",
+  "productor": "Banco Mundial (WDI, con datos de ONU DESA y balanza de pagos)",
+  "url": "https://databank.worldbank.org/source/world-development-indicators",
+  "url_datos": "https://api.worldbank.org/v2/country/COL/indicator/BX.TRF.PWKR.DT.GD.ZS?format=json&per_page=100",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution 4.0",
+  "formato": "json (API)",
+  "cobertura": {
+   "desde": 1960,
+   "hasta": 2025,
+   "huecos": "Migración neta cada año hasta 2025 (estimación de ONU, modelada, no observación); stock de migrantes solo cada cinco años (1990-2024); remesas 1970-2025."
+  },
+  "unidad": "nacional-anual",
+  "variables": [
+   "BX.TRF.PWKR.DT.GD.ZS (remesas, % PIB)",
+   "BX.TRF.PWKR.CD.DT (remesas, USD)",
+   "SM.POP.NETM (migración neta)",
+   "SM.POP.TOTL (stock de inmigrantes)"
+  ],
+  "modulos": [
+   "externo",
+   "economia",
+   "fiscal",
+   "territorio"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Remesas recibidas, 1970",
+    "valor": 0.36,
+    "unidad": "% del PIB (USD 26 millones)",
+    "contexto": "1990: 1,03 %; 2000: 1,61 %; 2005: 2,30 %; 2010: 1,41 %",
+    "donde": "BX.TRF.PWKR.DT.GD.ZS"
+   },
+   {
+    "nombre": "Remesas recibidas, 2003 (máximo antes de 2020)",
+    "valor": 3.25,
+    "unidad": "% del PIB",
+    "contexto": "USD 3.076 millones; 2020: 2,56 %; 2025: 2,87 % (USD 13.129 millones)",
+    "donde": "BX.TRF.PWKR.DT.GD.ZS"
+   },
+   {
+    "nombre": "Migración neta, 1976 (mínimo)",
+    "valor": -98057,
+    "unidad": "personas por año",
+    "contexto": "Emigración neta; 1991: −48.458; 2012: −56.070; 2015: −41.123",
+    "donde": "SM.POP.NETM"
+   },
+   {
+    "nombre": "Migración neta, 2018 (máximo)",
+    "valor": 495524,
+    "unidad": "personas por año",
+    "contexto": "2016: +104.373; 2017: +431.072; 2019: +396.826; 2020: +227.130; 2023: +154.521",
+    "donde": "SM.POP.NETM"
+   },
+   {
+    "nombre": "Stock de inmigrantes (ONU), 2015",
+    "valor": 145504,
+    "unidad": "personas",
+    "contexto": "2020: 1.932.807; 2024: 3.063.518; en 1990 eran 100.672",
+    "donde": "SM.POP.TOTL"
+   }
+  ],
+  "calidad": "media",
+  "notas": "La migración neta de la ONU es estimada y suaviza; no distingue venezolanos de otros. Útil para la forma del choque (de emigración neta a inmigración neta en 2016). Verif-F20: el mismo API da crecimiento del PIB de 2020 de −7,19 % y población de 52,9 millones en 2024 y 53,4 en 2025.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: respuestas JSON de 7 indicadores descargadas; series 1960-2025 leídas; verif-F20 (5-dic-2026): 6 indicadores bajados de nuevo (actualización del 11-nov-2026): remesas 1970/1990/2000/2003/2005/2010/2020/2025 (0,36/1,03/1,61/3,25/2,30/1,41/2,56/2,87 %), USD 26 M, 3.076 M y 13.129 M; migración neta (−98.057 en 1976 mínimo; +495.524 en 2018 máximo; 2016-2025 +104.373, +431.072, +495.524, +396.826, +227.130, +199.070, +183.180, +154.521, +141.643, +129.139); stock 100.672 (1990), 145.504 (2015), 1.932.807 (2020) y 3.063.518 (2024): todos coinciden",
+   "fecha": "2026-12"
+  },
+  "cita": "Banco Mundial (2026). World Development Indicators, Colombia: BX.TRF.PWKR.DT.GD.ZS, BX.TRF.PWKR.CD.DT, SM.POP.NETM, SM.POP.TOTL."
+ },
+ {
+  "id": "r4v-plataforma-regional",
+  "nombre": "R4V: Plataforma de Coordinación Interagencial para Refugiados y Migrantes de Venezuela",
+  "tipo": "portal",
+  "productor": "ACNUR y OIM (R4V)",
+  "url": "https://www.r4v.info/es/refugiadosymigrantes",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html / pdf",
+  "cobertura": {
+   "desde": 2022,
+   "hasta": 2026,
+   "huecos": "Total regional y reportes por país; la página bloquea curl (403) pero abre con WebFetch; no hay base de datos descargable en la página."
+  },
+  "unidad": "país-mes",
+  "variables": [
+   "refugiados y migrantes de Venezuela por país",
+   "necesidades de financiación",
+   "GIFMM Colombia"
+  ],
+  "modulos": [
+   "externo",
+   "sociedad",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Refugiados y migrantes de Venezuela en América Latina y el Caribe",
+    "valor": 6978009,
+    "unidad": "personas",
+    "contexto": "Actualización de agosto de 2026; cifras de gobiernos",
+    "donde": "r4v.info, portada"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Marco regional: Colombia es el mayor receptor. El dato por país está en las páginas de plataforma (no leídas).",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "WebFetch: página leída (6.978.009; agosto de 2026); curl devuelve 403; verif-F20 (5-dic-2026): WebFetch confirmó otra vez 6.978.009 (agosto de 2026); curl 403",
+   "fecha": "2026-12"
+  },
+  "cita": "R4V (2026). Refugiados y migrantes de Venezuela. https://www.r4v.info."
+ },
+ {
+  "id": "bahar-ibanez-rozo-2021-amnistia-pep",
+  "nombre": "Paquete de replicación: Give me your tired and your poor: impact of a large-scale amnesty program for undocumented refugees",
+  "tipo": "replicacion",
+  "productor": "Bahar, Ibáñez y Rozo (Brookings, BID, Universidad del Rosario)",
+  "url": "https://data.mendeley.com/datasets/kdx7bdwbrs",
+  "url_datos": "https://data.mendeley.com/public-api/datasets/kdx7bdwbrs",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution 4.0",
+  "formato": "dta / do (Stata)",
+  "cobertura": {
+   "desde": 2017,
+   "hasta": 2020,
+   "huecos": "Los dos archivos de datos pesan 1,4 y 1,5 GB (no se descargaron). Las tablas con el censo RAMV no se pueden replicar (propiedad de Migración Colombia). Es un paquete para estimar efectos del PEP sobre migrantes y colombianos."
+  },
+  "unidad": "individuo (GEIH)",
+  "variables": [
+   "s_pep0",
+   "s_pep",
+   "reg_days",
+   "early_ven93",
+   "early_ven05",
+   "wage1",
+   "employed",
+   "informal",
+   "hours_worked"
+  ],
+  "modulos": [
+   "externo",
+   "economia",
+   "estado",
+   "sociedad",
+   "parametros"
+  ],
+  "usos": [
+   "parametro",
+   "calibracion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Tamaño del archivo GEIH_Rep.dta",
+    "valor": 1513948694,
+    "unidad": "bytes",
+    "contexto": "Más GEIH_17-20.dta (1.398.846.614) y RepMaterialsdo.do (42.648)",
+    "donde": "API de Mendeley Data"
+   },
+   {
+    "nombre": "Venezolanos inscritos en el RAMV (abril-junio de 2018)",
+    "valor": 442462,
+    "unidad": "personas",
+    "contexto": "Según Lombardo et al. (2021), que cita a Bahar et al.: 63,8 % de los 441.237 inscritos recibió PEP (≈281.000); las dos primeras rondas de PEP (ene-2017 y feb-2018) regularizaron solo 182.000. Agregado por verif-F20",
+    "donde": "Lombardo et al. 2021, § 7.1 (documento de trabajo CEDLAS 290)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "El instrumento de «enclave» (early_ven93, early_ven05: stock venezolano de los censos de 1993 y 2005 por departamento) es la regla estándar para repartir el éxodo en el territorio. Verif-F20: el do-file solo nombra early_ven93 y early_ven05 en una instrucción summarize (no los define ni los usa); la descripción de «stock venezolano de los censos de 1993 y 2005» y su uso como instrumento de reparto no se pudo confirmar con el paquete, solo con el texto del artículo (no leído). El «PEP de cerca de 500.000» de la nota era una cifra errónea: ver parámetro del RAMV.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "API de Mendeley Data: lista de archivos y tamaños leída; RepMaterialsdo.do (42 KB) descargado y leído; microdatos no descargados por tamaño; verif-F20 (5-dic-2026): API de Mendeley: los tres archivos con sus tamaños (1.513.948.694; 1.398.846.614; 42.648 bytes) y sus hashes confirmados; do-file bajado (42 KB): contiene s_pep0, s_pep, reg_days, early_ven93, early_ven05, wage1, employed, informal, hours_worked; DOI 10.17632/kdx7bdwbrs.1 (V1, 2-mar-2021)",
+   "fecha": "2026-12"
+  },
+  "cita": "Rozo, S., Ibáñez, A.M. y Bahar, D. (2021). Give me your tired and your poor: impact of a large-scale amnesty program for undocumented refugees. Mendeley Data, V1. https://doi.org/10.17632/kdx7bdwbrs.1. Documento de trabajo BID https://doi.org/10.18235/0002893."
+ },
+ {
+  "id": "rozo-vargas-2021-votos-migrantes",
+  "nombre": "Brothers or invaders? How crisis-driven migrants shape voting behavior",
+  "tipo": "estudio",
+  "productor": "Rozo y Vargas (Universidad del Rosario)",
+  "url": "https://doi.org/10.1016/j.jdeveco.2021.102636",
+  "url_datos": null,
+  "acceso": "pago",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 1994,
+   "hasta": 2018,
+   "huecos": "Panel municipal de votaciones 1994-2018; no se halló paquete de replicación público; no se leyeron los coeficientes (el texto completo no se descargó)."
+  },
+  "unidad": "municipio-elección",
+  "variables": [
+   "voto al partido de gobierno",
+   "voto de derecha",
+   "participación",
+   "stock de migrantes venezolanos"
+  ],
+  "modulos": [
+   "politica",
+   "opinion",
+   "externo",
+   "territorio"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Dirección verificada con resúmenes: la migración internacional (instrumentada por asentamientos previos) reduce el apoyo al partido de gobierno, sube el voto de derecha y la participación; el desplazamiento interno no tiene efecto. Magnitud: pendiente.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "DOI confirmado en Crossref y doi.org carga la página del editor (HTTP 200); resumen leído en el repositorio de la Universidad del Rosario; texto completo no leído",
+   "fecha": "2026-12"
+  },
+  "cita": "Rozo, S.V. y Vargas, J.F. (2021). Brothers or invaders? How crisis-driven migrants shape voting behavior. Journal of Development Economics, 150, 102636. https://doi.org/10.1016/j.jdeveco.2021.102636"
+ },
+ {
+  "id": "caruso-2021-venezuela-spillovers",
+  "nombre": "Spillover effects of the Venezuelan crisis: migration impacts in Colombia",
+  "tipo": "estudio",
+  "productor": "Caruso, Gómez Cañón y Mueller",
+  "url": "https://doi.org/10.1093/oep/gpz072",
+  "url_datos": null,
+  "acceso": "pago",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": null,
+   "hasta": 2017,
+   "huecos": "Año de inicio no verificado; el resumen habla del aumento de 2017; no se leyó el texto (EconPapers devolvió 404 y el editor 403)."
+  },
+  "unidad": "departamento-trimestre",
+  "variables": [
+   "salarios informales",
+   "empleo",
+   "pobreza",
+   "participación de inmigrantes venezolanos"
+  ],
+  "modulos": [
+   "economia",
+   "externo",
+   "sociedad"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Efecto de 1 pp más de inmigrantes sobre los salarios informales urbanos",
+    "valor": -10,
+    "unidad": "puntos porcentuales",
+    "contexto": "Del resumen visto en búsqueda; con el aumento de 0,2 pp de 2017, los salarios urbanos habrían caído 2 pp",
+    "donde": "Resumen (no verificado en texto)"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Es el extremo alto del rango de la literatura (comparar −0,4 % de Peñaloza-Pacheco y −1 % del ingreso laboral de Lombardo et al.).",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "DOI confirmado en Crossref (10.1093/oep/gpz072); editor devuelve 403; magnitud tomada del resumen mostrado por un buscador, sin lectura del artículo; verif-F20 (5-dic-2026): resumen leído en Crossref: +1 pp de inmigración venezolana reduce 10 pp los salarios informales urbanos; con el aumento de 0,2 pp de 2017, los salarios urbanos habrían bajado 2 pp en total; artículo completo no leído (editor 403)",
+   "fecha": "2026-12"
+  },
+  "cita": "Caruso, G., Gómez Cañón, C. y Mueller, V. (2021). Spillover effects of the Venezuelan crisis: migration impacts in Colombia. Oxford Economic Papers, 73(2), 771-795. https://doi.org/10.1093/oep/gpz072"
+ },
+ {
+  "id": "penaloza-pacheco-2022-mercado-laboral",
+  "nombre": "Living with the neighbors: the effect of Venezuelan forced migration on the labor market in Colombia",
+  "tipo": "estudio",
+  "productor": "Peñaloza-Pacheco",
+  "url": "https://doi.org/10.1186/s12651-022-00318-3",
+  "url_datos": "https://link.springer.com/content/pdf/10.1186/s12651-022-00318-3.pdf",
+  "acceso": "abierto",
+  "licencia": "Creative Commons Attribution 4.0",
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2013,
+   "hasta": 2019,
+   "huecos": "Diferencias en diferencias por exposición departamental antes y después de 2016; solo habla de salarios y empleo de bajas calificaciones."
+  },
+  "unidad": "departamento-año (GEIH)",
+  "variables": [
+   "salario por hora",
+   "tasa de empleo",
+   "oferta laboral"
+  ],
+  "modulos": [
+   "economia",
+   "externo",
+   "sociedad"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Efecto de +1 pp de oferta laboral por migración sobre el salario por hora",
+    "valor": -0.4,
+    "unidad": "%",
+    "contexto": "Mayor caída en hombres, baja calificación e informales",
+    "donde": "Resumen"
+   },
+   {
+    "nombre": "Efecto sobre el empleo de baja calificación",
+    "valor": -0.1,
+    "unidad": "puntos porcentuales",
+    "contexto": "Equivale a −0,18 % del empleo promedio",
+    "donde": "Resumen"
+   },
+   {
+    "nombre": "Peso de los venezolanos en la población, 2015 → 2019",
+    "valor": 3.6,
+    "unidad": "% en 2019 (0,07 % en 2015)",
+    "contexto": "Estadísticas oficiales citadas",
+    "donde": "§ 1"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Estima que el flujo se intensificó desde mediados de 2016, cuando se reabrieron las fronteras tras casi un año de cierre (agosto de 2015).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF de 32 páginas descargado; pdftotext; resumen y § 1 leídos; verif-F20 (5-dic-2026): resumen e introducción releídos: «1 p.p. de oferta laboral» (fuerza laboral, no población) → −0,4 % del salario por hora y −0,1 pp del empleo de baja calificación (−0,18 % del empleo medio); 0,07 % (2015) a 3,6 % (2019) de la población; PEP de enero de 2017 y febrero de 2018 con «poco más de 180.000» permisos; RAMV con más de 440.000 inscritos; reapertura de la frontera el 13-ago-2016",
+   "fecha": "2026-12"
+  },
+  "cita": "Peñaloza-Pacheco, L. (2022). Living with the neighbors: the effect of Venezuelan forced migration on the labor market in Colombia. Journal for Labour Market Research, 56:14. https://doi.org/10.1186/s12651-022-00318-3"
+ },
+ {
+  "id": "lombardo-2021-cedlas-290-exodo-distribucion",
+  "nombre": "The distributional effect of a massive exodus in Latin America and the role of downgrading and regularization (CEDLAS DT 290)",
+  "tipo": "estudio",
+  "productor": "Lombardo, Martínez-Correa, Peñaloza-Pacheco y Gasparini (CEDLAS-UNLP)",
+  "url": "https://www.cedlas.econo.unlp.edu.ar/wp/wp-content/uploads/doc_cedlas290.pdf",
+  "url_datos": "https://www.cedlas.econo.unlp.edu.ar/wp/wp-content/uploads/doc_cedlas290.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2013,
+   "hasta": 2019,
+   "huecos": "Documento de trabajo (2021); verificar si hay versión publicada."
+  },
+  "unidad": "departamento-año",
+  "variables": [
+   "ingreso laboral",
+   "Gini",
+   "pobreza",
+   "participación de inmigrantes",
+   "PEP"
+  ],
+  "modulos": [
+   "economia",
+   "externo",
+   "sociedad",
+   "politica"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [
+   {
+    "nombre": "Efecto de +1 pp en la participación de inmigrantes sobre el ingreso laboral per cápita",
+    "valor": -1.0,
+    "unidad": "%",
+    "contexto": "Mismo efecto sobre el ingreso total",
+    "donde": "Figura 2, § 4"
+   },
+   {
+    "nombre": "Efecto de +1 pp sobre el Gini",
+    "valor": 0.002,
+    "unidad": "puntos del índice",
+    "contexto": "≈0,4 % del Gini de 2013; aumento medio departamental de 3 pp ⇒ +0,006",
+    "donde": "§ 5"
+   },
+   {
+    "nombre": "Efecto de +1 pp sobre la pobreza monetaria",
+    "valor": 0.5,
+    "unidad": "puntos porcentuales",
+    "contexto": "Pobreza extrema +0,2 pp; más de 200.000 pobres nuevos con +1 pp",
+    "donde": "Tabla 2"
+   },
+   {
+    "nombre": "Inscritos en el RAMV y PEP otorgados",
+    "valor": 442462,
+    "unidad": "personas inscritas en el RAMV (abril-junio de 2018)",
+    "contexto": "63,8 % de los 441.237 inscritos recibió PEP; las dos primeras rondas (ene-2017 y feb-2018) regularizaron 182.000; el PEP-RAMV empezó en agosto de 2018. Agregado por verif-F20",
+    "donde": "§ 7.1"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Separa efectos por cuantiles: la cola baja de salarios sufre más; la regularización (PEP) reduce el «downgrading».",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl: PDF descargado; pdftotext; resumen y resultados leídos; verif-F20 (5-dic-2026): releídos: +1 pp de inmigrantes sobre la población departamental → −1 % del ingreso laboral y total per cápita, Gini +0,002, pobreza +0,5 pp, pobreza extrema +0,2 pp (más de 200.000 y 90.000 personas)",
+   "fecha": "2026-12"
+  },
+  "cita": "Lombardo, C., Martínez-Correa, J., Peñaloza-Pacheco, L. y Gasparini, L. (2021). The distributional effect of a massive exodus in Latin America and the role of downgrading and regularization. Documentos de Trabajo del CEDLAS N.º 290, noviembre de 2021."
+ },
+ {
+  "id": "delgado-prieto-2024-informalidad",
+  "nombre": "Immigration, wages, and employment under informal labor markets",
+  "tipo": "estudio",
+  "productor": "Delgado-Prieto",
+  "url": "https://doi.org/10.1007/s00148-024-01028-5",
+  "url_datos": null,
+  "acceso": "pago",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "Versión previa en OSF (10.31235/osf.io/acr4v); no se leyó el artículo."
+  },
+  "unidad": "departamento-año",
+  "variables": [
+   "salarios informales",
+   "empleo formal",
+   "inmigración venezolana"
+  ],
+  "modulos": [
+   "economia",
+   "externo"
+  ],
+  "usos": [
+   "parametro"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Dirección según un resumen visto: el choque lo absorbe el mercado informal (salarios) y baja el empleo formal. Sin magnitudes verificadas.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "DOI confirmado en Crossref (Journal of Population Economics, 2024); doi.org carga la página del editor; texto no leído; verif-F20 (5-dic-2026): resumen leído en Semantic Scholar: efecto negativo sobre salarios nativos que viene del sector informal, caída del empleo formal (empresas pequeñas y trabajadores con salario mínimo) y modelo de sustitución formal-informal; sin magnitudes en el resumen; artículo completo no leído",
+   "fecha": "2026-12"
+  },
+  "cita": "Delgado-Prieto, L. (2024). Immigration, wages, and employment under informal labor markets. Journal of Population Economics. https://doi.org/10.1007/s00148-024-01028-5"
+ },
+ {
+  "id": "ciesielski-2024-prensa-migracion-venezolana",
+  "nombre": "Shifting perceptions or shifting attention? The local press, Venezuelan migration, and hostile perceptions in Colombia",
+  "tipo": "estudio",
+  "productor": "Ciesielski y Hormaza Jiménez",
+  "url": "https://revistas.ucm.es/index.php/ESMP/article/view/91518",
+  "url_datos": "https://revistas.ucm.es/index.php/ESMP/article/download/91518/4564456568867/4564456705050",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2019,
+   "hasta": 2021,
+   "huecos": "Análisis de contenido de los principales diarios impresos durante las protestas de 2019-2021; resultados direccionales, sin magnitudes."
+  },
+  "unidad": "nacional (prensa)",
+  "variables": [
+   "cobertura de migración",
+   "violencia",
+   "protestas"
+  ],
+  "modulos": [
+   "medios",
+   "opinion",
+   "sociedad",
+   "externo"
+  ],
+  "usos": [
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Hallazgo: la prensa vinculó al inicio la violencia de las protestas con la migración venezolana (el vínculo era erróneo) y, al crecer la violencia policial, cambió el foco. Canal medios→opinión.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "verif-F20 (5-dic-2026): PDF de 403 KB descargado (HTTP 200) y leído con pdftotext: resumen en inglés y español, método de análisis de contenido de prensa, autores Markus Ciesielski y Carolina Hormaza Jiménez, Estudios sobre el Mensaje Periodístico 30(1), 35-47; DOI 10.5209/esmp.91518",
+   "fecha": "2026-12"
+  },
+  "cita": "Ciesielski, M. e Hormaza Jiménez, C. (2024). Shifting perceptions or shifting attention? The local press, Venezuelan migration, and hostile perceptions in Colombia. Estudios sobre el Mensaje Periodístico, 30(1), 35-47. https://doi.org/10.5209/esmp.91518"
+ },
+ {
+  "id": "latinobarometro-colombia",
+  "nombre": "Latinobarómetro: portal de datos y bases de encuestas",
+  "tipo": "encuesta",
+  "productor": "Corporación Latinobarómetro",
+  "url": "https://www.latinobarometro.org/lat.jsp",
+  "url_datos": null,
+  "acceso": "registro_gratuito",
+  "licencia": "Uso académico con cita; ver términos del portal",
+  "formato": "sav / dta / pdf",
+  "cobertura": {
+   "desde": 1995,
+   "hasta": null,
+   "huecos": "No se descargaron bases; muestras nacionales de unos 1.200 casos; faltan años (1999 y otros) en algunos países."
+  },
+  "unidad": "individuo",
+  "variables": [
+   "actitud hacia inmigrantes",
+   "confianza en instituciones",
+   "aprobación presidencial",
+   "religión"
+  ],
+  "modulos": [
+   "opinion",
+   "politica",
+   "religion",
+   "externo",
+   "medios"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Fuente de la actitud hacia inmigrantes: según el MPI, en 2023 cerca de cuatro de cada cinco colombianos dijeron que los migrantes eran dañinos para el país (cifra de segunda mano, sin verificar en la base).",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "GET: HTTP 200 en el portal; descarga de bases no probada; verif-F20 (5-dic-2026): portal con HTTP 200; sin cambios",
+   "fecha": "2026-12"
+  },
+  "cita": "Corporación Latinobarómetro (2024). Informe y bases de datos. https://www.latinobarometro.org."
+ },
+ {
+  "id": "mpi-actitudes-colombianos-venezolanos",
+  "nombre": "Migration Policy Institute: actitudes de los colombianos hacia los venezolanos",
+  "tipo": "documento",
+  "productor": "Migration Policy Institute (MPI)",
+  "url": "https://www.migrationpolicy.org/journal/feature/why-colombians-unease-about-venezuelan-immigration-has-not-led-new-restrictions",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": null,
+   "hasta": null,
+   "huecos": "Análisis de segunda mano de Latinobarómetro y otras encuestas; el texto completo no se pudo leer."
+  },
+  "unidad": "nacional",
+  "variables": [
+   "actitud hacia migrantes",
+   "apoyo a acceso a salud y escuela"
+  ],
+  "modulos": [
+   "opinion",
+   "politica",
+   "externo"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Resumen de búsqueda: casi cuatro de cinco colombianos opinan que los migrantes son dañinos (Latinobarómetro 2023) pero la mayoría apoya su acceso a salud y escuela, y no hubo restricciones nuevas. Pendiente leer el artículo.",
+  "verificado": {
+   "estado": "pendiente",
+   "como": "GET con Range: HTTP 206 tras redirección (la URL /article/colombian-attitudes-venezuelans redirige a esta); WebFetch devolvió 403; cifras tomadas de resultados de búsqueda; verif-F20 (5-dic-2026): sigue sin verificarse: curl y WebFetch devuelven 403; la cifra de «cuatro de cada cinco» no se pudo contrastar",
+   "fecha": "2026-12"
+  },
+  "cita": "Migration Policy Institute (2024). Why Colombians' unease about Venezuelan immigration has not led to new restrictions. Migration Information Source."
+ },
+ {
+  "id": "invamer-2020-aprobacion-pandemia",
+  "nombre": "Invamer: aprobación presidencial durante la pandemia (abril y junio de 2020)",
+  "tipo": "encuesta",
+  "productor": "Invamer (Gallup Colombia), citado por Colombia Reports",
+  "url": "https://colombiareports.com/duques-approval-rating-surges-to-52-opponents-see-support-skyrocket/",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2020,
+   "hasta": 2020,
+   "huecos": "La nota citada no da ficha técnica ni dice «encuesta telefónica de cinco ciudades con margen de 3 a 7 %» (dato de la versión anterior de esta ficha, sin fuente)."
+  },
+  "unidad": "nacional (5 ciudades)",
+  "variables": [
+   "aprobación del presidente",
+   "apoyo a la gestión de la COVID-19"
+  ],
+  "modulos": [
+   "politica",
+   "opinion",
+   "estado"
+  ],
+  "usos": [
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Aprobación del presidente, febrero de 2020",
+    "valor": 23,
+    "unidad": "% de aprobación",
+    "contexto": "Antes de la COVID",
+    "donde": "Colombia Reports; Noticias Caracol"
+   },
+   {
+    "nombre": "Aprobación, abril de 2020",
+    "valor": 52,
+    "unidad": "% de aprobación",
+    "contexto": "Máximo del gobierno hasta entonces; 70 % apoya su gestión de la COVID",
+    "donde": "Ídem"
+   },
+   {
+    "nombre": "Aprobación, junio de 2020",
+    "valor": 41,
+    "unidad": "% de aprobación",
+    "contexto": "NO verificada: la nota citada (Colombia Reports, 30-abr-2020) no trae cifra de junio; el 41 % viene de resultados de búsqueda (Valora Analitik y Caracol) que no se abrieron",
+    "donde": "Valora Analitik / Noticias Caracol"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Muestra un efecto de agrupación breve («rally») de la amenaza sanitaria: +29 puntos en dos meses y retroceso casi total en cinco.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "GET: HTTP 200 en la nota; cifras leídas en resultados de búsqueda de varias fuentes (no en la ficha técnica); verif-F20 (5-dic-2026): nota completa leída (Colombia Reports, 30-abr-2020, Adriaan Alsema): 23 % en febrero (mínimo histórico) → 52 % en abril (récord y primera vez sobre 50 % desde 2018, Invamer/Gallup); 70 % aprueba la respuesta a la crisis y 25 % no; 65 % se dice afectado; 86 % sin ayuda del Gobierno; 83 % admite haber violado las restricciones de movilidad; alcaldesa de Bogotá 89 %. No menciona confianza en el Gobierno ni el 41 % de junio",
+   "fecha": "2026-12"
+  },
+  "cita": "Invamer (2020). Encuesta Invamer Poll, abril y junio de 2020. Citada por Colombia Reports (abril de 2020) y Valora Analitik (junio de 2020)."
+ },
+ {
+  "id": "contraloria-fondo-adaptacion-avance-obras",
+  "nombre": "Informes de la Contraloría sobre el avance de obras del Fondo Adaptación (La Niña 2010-2011)",
+  "tipo": "documento",
+  "productor": "Contraloría General de la República / Fondo Adaptación (vía La República)",
+  "url": "https://www.fondoadaptacion.gov.co/",
+  "url_datos": "https://www.larepublica.co/economia/contraloria-raja-ejecucion-de-obras-del-fondo-de-adaptacion-2257821",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2015,
+   "hasta": 2015,
+   "huecos": "Prensa de mayo de 2015 que reseña un informe de la Contraloría (no localizado). La frase sobre indagaciones en trámite de la Procuraduría y la Contraloría no está en la nota y no se verificó."
+  },
+  "unidad": "proyecto",
+  "variables": [
+   "avance físico",
+   "retrasos",
+   "proyectos inconclusos"
+  ],
+  "modulos": [
+   "estado",
+   "fiscal",
+   "territorio"
+  ],
+  "usos": [
+   "calibracion",
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Canal del Dique: ejecución de lo asignado a 31-mar-2015",
+    "valor": 98000,
+    "unidad": "millones de COP ejecutados de 1 billón asignado (≈9,8 %)",
+    "contexto": "Solo siete contratos de la Fase 0 (mitigación), menos de 1 % de las obras; la obra de mitigación más avanzada llega a 28 %; el proyecto debía terminar en 2017",
+    "donde": "La República, 21-may-2015"
+   },
+   {
+    "nombre": "La Mojana: ejecución de lo asignado",
+    "valor": 61596,
+    "unidad": "millones de COP ejecutados de 600.000 asignados (≈10,3 %)",
+    "contexto": "Contralor Edgardo Maya: mora frente a los compromisos y a los términos contractuales",
+    "donde": "La República, 21-may-2015"
+   },
+   {
+    "nombre": "Programa Nacional de Vivienda: viviendas entregadas 2012 a 1T-2015",
+    "valor": 6787,
+    "unidad": "viviendas de 58.087 por reponer (≈11,7 %)",
+    "contexto": "En el primer trimestre de 2015 se entregaron 306 viviendas urbanas, 3 % de la meta de 11.318 de ese año; cuatro contratos de obra con avance físico y presupuestal en 0",
+    "donde": "La República, 21-may-2015"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Evidencia oficial de la brecha entre plata asignada y obra. Por regla, no se atribuye conducta a personas: solo el estado de los proyectos. Verif-F20: la versión anterior citaba «13,4 % de avance del Canal del Dique en 2016 (10 % prioritarias, 0 % definitivas, «dramático»; prensa del 19-ago-2016)»: NADA de eso está en la nota enlazada (que es del 21-may-2015); ese dato no se halló y se retiró. Se citan solo cifras leídas en la nota.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "GET con Range: HTTP 206; texto de la nota leído; informe original de la Contraloría no localizado; verif-F20 (5-dic-2026): nota completa leída con curl: es del 21-may-2015, con datos a 31-mar-2015; no contiene el 13,4 %, ni «dramático», ni 2016; el informe original de la Contraloría sigue sin localizarse",
+   "fecha": "2026-12"
+  },
+  "cita": "La República (21-may-2015). Contraloría raja ejecución de obras del Fondo de Adaptación. Reseña de un informe de la Contraloría General de la República."
+ },
+ {
+  "id": "ley-1523-2012-gestion-riesgo",
+  "nombre": "Ley 1523 de 2012: Política nacional de gestión del riesgo de desastres y Sistema Nacional (UNGRD)",
+  "tipo": "documento",
+  "productor": "Congreso de la República de Colombia",
+  "url": "https://www.saludcapital.gov.co/DSP/Documents/2021/Ley_1523_2012.pdf",
+  "url_datos": "https://www.saludcapital.gov.co/DSP/Documents/2021/Ley_1523_2012.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2012,
+   "hasta": 2012,
+   "huecos": "Deroga la Ley 46 de 1988 y el Decreto 919 de 1989 (sistema creado después de Armero)."
+  },
+  "unidad": "norma",
+  "variables": [
+   "fondos de gestión del riesgo",
+   "competencias nación-territorio",
+   "planes de gestión del riesgo"
+  ],
+  "modulos": [
+   "estado",
+   "fiscal",
+   "territorio"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "Marco para la ecuación de respuesta: la UNGRD y el Fondo Nacional de Gestión del Riesgo (FNGRD); la Ley 46 de 1988 es la primera institucionalización tras Armero. Verif-F20: la UNGRD no la crea esta ley sino el Decreto-ley 4147 de 2011 (la ley lo cita); la Ley 1523 adopta la política nacional, establece el Sistema Nacional de Gestión del Riesgo y deroga la Ley 46 de 1988 y el Decreto-ley 919 de 1989 (confirmado en el texto, primera edición de abril de 2012).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "GET con Range: HTTP 206 application/pdf (el PDF se alcanza; el texto no se leyó); la derogatoria de la Ley 46 y el Decreto 919 se tomó de fuentes de búsqueda; verif-F20 (5-dic-2026): PDF de 1,4 MB descargado y leído",
+   "fecha": "2026-12"
+  },
+  "cita": "Congreso de Colombia (2012). Ley 1523 de 2012, por la cual se adopta la política nacional de gestión del riesgo de desastres y se establece el Sistema Nacional de Gestión del Riesgo de Desastres. Bogotá."
+ },
+ {
+  "id": "ins-boletin-epidemiologico-semanal",
+  "nombre": "INS: Boletín Epidemiológico Semanal (BES), 2024-2026",
+  "tipo": "serie",
+  "productor": "Instituto Nacional de Salud (INS)",
+  "url": "https://www.ins.gov.co/BibliotecaDigital/2026-boletin-epidemiologico-semana-40.pdf",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf",
+  "cobertura": {
+   "desde": 2024,
+   "hasta": 2026,
+   "huecos": "Solo se alcanzó un boletín (semana 40 de 2026) y se leyó la URL, no el contenido; hay un PDF por semana con el patrón 2025_Boletin_epidemiologico_semana_N.pdf. Para series largas hay que pedir microdatos del SIVIGILA al INS."
+  },
+  "unidad": "nacional-semana",
+  "variables": [
+   "casos por evento de notificación obligatoria",
+   "brotes",
+   "alertas"
+  ],
+  "modulos": [
+   "estado",
+   "territorio",
+   "sociedad"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Es el insumo semanal para validar epidemias en curso (dengue, fiebre amarilla, COVID). Colombia ha tenido más de 56.000 casos de dengue en las 26 primeras semanas de 2026 (prensa; sin verificar en el boletín).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "GET: HTTP 200 application/pdf en el boletín de la semana 40 de 2026; contenido no leído; verif-F20 (5-dic-2026): PDF de 10,7 MB descargado (HTTP 200): Boletín Epidemiológico Semanal, año 21, semana 40 (4 al 10-oct-2026), tema central etnias; solo se leyó la portada y el índice, no se revisó dengue ni fiebre amarilla; la cifra de prensa de 56.000 casos de dengue sigue sin verificar",
+   "fecha": "2026-12"
+  },
+  "cita": "INS (2026). Boletín Epidemiológico Semanal, semana epidemiológica 40 de 2026. Bogotá."
+ },
+ {
+  "id": "cdc-mmwr-2016-zika-colombia",
+  "nombre": "CDC MMWR: Zika en Colombia (epidemia 2015-2016)",
+  "tipo": "documento",
+  "productor": "CDC (Morbidity and Mortality Weekly Report)",
+  "url": "https://www.cdc.gov/mmwr/volumes/65/wr/mm6549e1.htm",
+  "url_datos": null,
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2015,
+   "hasta": 2016,
+   "huecos": "El sitio devuelve 403 a descargas automáticas; cifras tomadas de un resumen de buscador."
+  },
+  "unidad": "nacional",
+  "variables": [
+   "casos sospechosos de Zika",
+   "embarazadas",
+   "microcefalia"
+  ],
+  "modulos": [
+   "estado",
+   "sociedad",
+   "territorio"
+  ],
+  "usos": [
+   "validacion",
+   "calibracion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Casos sospechosos de Zika, agosto de 2015 a noviembre de 2016",
+    "valor": 105000,
+    "unidad": "casos",
+    "contexto": "Unos 20.000 en embarazadas; diagnóstico clínico, sin confirmación de laboratorio (el «pico en la semana epidemiológica 4 de 2016» de la versión anterior no se verificó)",
+    "donde": "MMWR 65(49):1409-1413, 16-dic-2016 (WebFetch)"
+   },
+   {
+    "nombre": "Casos de microcefalia notificados, semanas epidemiológicas 5-45 de 2016",
+    "valor": 476,
+    "unidad": "casos (110 en 2015)",
+    "contexto": "Prevalencia 9,6 por 10.000 nacidos vivos frente a 2,1 en 2015 (razón 4,5). Agregado por verif-F20",
+    "donde": "MMWR 65(49):1409-1413"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Un estudio con boletines del INS da 106.559 casos de Zika, 103.822 de dengue y 19.556 de chikungunya en 2016 (no verificado).",
+  "verificado": {
+   "estado": "accesible",
+   "como": "GET devuelve 403; resumen visto en resultados de búsqueda; el texto no se leyó; verif-F20 (5-dic-2026): WebFetch leyó la página: título «Preliminary Report of Microcephaly Potentially Associated with Zika Virus Infection During Pregnancy: Colombia, January–November 2016», MMWR 65(49):1409-1413, primer autor Esther L. Cuevas; ≈105.000 casos sospechosos del 9-ago-2015 al 12-nov-2016; curl devuelve 403",
+   "fecha": "2026-12"
+  },
+  "cita": "CDC (2016). Zika virus disease in Colombia, 2015-2016. MMWR 65(49). https://www.cdc.gov/mmwr/volumes/65/wr/mm6549e1.htm"
+ }
+]

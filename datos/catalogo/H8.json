@@ -1,0 +1,575 @@
+[
+ {
+  "id": "h8-catholic-hierarchy-colombia-diocesis-lista",
+  "nombre": "Catholic-Hierarchy: lista de las jurisdicciones eclesiásticas vigentes de Colombia (14 arquidiócesis, 52 diócesis, 10 vicariatos, 1 exarcado, 1 ordinariato militar)",
+  "tipo": "portal",
+  "productor": "David M. Cheney (Catholic-Hierarchy.org)",
+  "url": "https://www.catholic-hierarchy.org/country/co.html",
+  "url_datos": "https://www.catholic-hierarchy.org/country/dco2.html",
+  "acceso": "abierto",
+  "licencia": "© David M. Cheney, todos los derechos reservados (aviso de la página «About»); los datos vienen del Annuario Pontificio. Sin licencia de datos abiertos ni descarga masiva; robots.txt permite /diocese/. Citar y no redistribuir la compilación",
+  "formato": "html",
+  "cobertura": {
+   "desde": 2026,
+   "hasta": 2026,
+   "huecos": "Solo las jurisdicciones vigentes el 5-dic-2026; las suprimidas o fusionadas no están en esta lista (su historia sale en la página de la diócesis sucesora). El encargo hablaba de 79 diócesis; la página lista 78 (GCatholic también 78)"
+  },
+  "unidad": "jurisdicción-eclesiástica (listado)",
+  "variables": [
+   "nombre de la jurisdicción",
+   "tipo (arquidiócesis, diócesis, vicariato apostólico, exarcado apostólico, ordinariato militar)",
+   "enlace a la página de la jurisdicción (código dXXXX)"
+  ],
+  "modulos": [
+   "religion",
+   "alianzas"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Jurisdicciones vigentes en Colombia",
+    "valor": 78,
+    "unidad": "jurisdicciones",
+    "contexto": "14 arquidiócesis, 52 diócesis, 10 vicariatos apostólicos, 1 exarcado maronita y 1 ordinariato militar; el recuento coincide con GCatholic (78)",
+    "donde": "página dco2.html (descargada y contada con expresión regular)"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Sirve de llave para bajar las 78 páginas de diócesis (patrón /diocese/d + 4 letras + .html). Engativá, Fontibón y Soacha existen desde 2003; ver h8-catholic-hierarchy-estadisticas-por-diocesis para su efecto en las series.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl -sIL 200 text/html; página descargada (17.650 bytes) y 78 vínculos de diócesis extraídos",
+   "fecha": "2026-12"
+  },
+  "cita": "Cheney, D. M. «Current Dioceses in Colombia». Catholic-Hierarchy. https://www.catholic-hierarchy.org/country/dco2.html. Consultado el 5-dic-2026."
+ },
+ {
+  "id": "h8-catholic-hierarchy-estadisticas-por-diocesis",
+  "nombre": "Catholic-Hierarchy: estadísticas del Annuario Pontificio por diócesis de Colombia (católicos, población, sacerdotes diocesanos y religiosos, diáconos, religiosos, religiosas, parroquias), 1950-2024",
+  "tipo": "panel",
+  "productor": "David M. Cheney (Catholic-Hierarchy.org), a partir del Annuario Pontificio (Libreria Editrice Vaticana)",
+  "url": "https://www.catholic-hierarchy.org/country/dco2.html",
+  "url_datos": "https://www.catholic-hierarchy.org/diocese/dbogo.html",
+  "acceso": "abierto",
+  "licencia": "© David M. Cheney, todos los derechos reservados (aviso de la página «About»); los datos vienen del Annuario Pontificio. Sin licencia de datos abiertos ni descarga masiva; robots.txt permite /diocese/. Citar y no redistribuir la compilación",
+  "formato": "html (tabla «Statistics» en cada página de diócesis; sin descarga estructurada)",
+  "cobertura": {
+   "desde": 1950,
+   "hasta": 2024,
+   "huecos": "Años irregulares: 1950 (25 diócesis), 1966 (38), 1970 (37, que cubren cerca del 61 % de la población), 1976 (55), 1980 (55), 1990 (62), 1999 (66), anual de 2000 a 2004 (75 en 2003-04) y luego salteado (2006 y 2010 a 2024, con 66 diócesis en 2023). Vacíos de 1981 a 1989 y de 1991 a 1998. 65 de las 78 jurisdicciones tienen al menos un dato en 1966-1995; las 13 sin dato son 11 diócesis o vicariatos creados después de 1995, el exarcado maronita y el ordinariato militar"
+  },
+  "unidad": "diócesis-año (irregular; una fila por edición del Annuario con dato)",
+  "variables": [
+   "Year (año de la etiqueta; la fuente es la edición del Annuario del año siguiente)",
+   "Catholics",
+   "Total Population",
+   "Percent Catholic",
+   "Diocesan Priests",
+   "Religious Priests",
+   "Total Priests",
+   "Catholics Per Priest",
+   "Permanent Deacons",
+   "Male Religious",
+   "Female Religious",
+   "Parishes",
+   "Source (ap + año de la edición)"
+  ],
+  "modulos": [
+   "religion",
+   "alianzas",
+   "territorio"
+  ],
+  "usos": [
+   "entrada",
+   "calibracion",
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Bogotá 1990: católicos",
+    "valor": 4556000,
+    "unidad": "personas",
+    "contexto": "Arquidiócesis de Bogotá, edición ap1991; la tabla da además 5.063.000 de población (90,0 %)",
+    "donde": "dbogo.html, fila 1990"
+   },
+   {
+    "nombre": "Bogotá 1990: sacerdotes (diocesanos más religiosos)",
+    "valor": 1160,
+    "unidad": "sacerdotes",
+    "contexto": "349 diocesanos y 811 religiosos",
+    "donde": "dbogo.html, fila 1990"
+   },
+   {
+    "nombre": "Bogotá 1990: parroquias",
+    "valor": 249,
+    "unidad": "parroquias",
+    "contexto": "173 en 1950, 186 en 1980, 302 en 1999",
+    "donde": "dbogo.html, fila 1990"
+   },
+   {
+    "nombre": "Sacerdotes por 10.000 habitantes, panel de 46 diócesis, 1976",
+    "valor": 1.88,
+    "unidad": "sacerdotes por 10.000 habitantes",
+    "contexto": "Panel balanceado de las diócesis con dato completo en 1976, 1980, 1990, 1999 y 2000; población de la propia tabla",
+    "donde": "cálculo del agente sobre las 1.189 filas"
+   },
+   {
+    "nombre": "Sacerdotes por 10.000 habitantes, mismo panel, 1980",
+    "valor": 1.76,
+    "unidad": "sacerdotes por 10.000 habitantes",
+    "contexto": "ídem",
+    "donde": "cálculo del agente"
+   },
+   {
+    "nombre": "Sacerdotes por 10.000 habitantes, mismo panel, 1990",
+    "valor": 1.61,
+    "unidad": "sacerdotes por 10.000 habitantes",
+    "contexto": "ídem",
+    "donde": "cálculo del agente"
+   },
+   {
+    "nombre": "Sacerdotes por 10.000 habitantes, mismo panel, 1999",
+    "valor": 1.74,
+    "unidad": "sacerdotes por 10.000 habitantes",
+    "contexto": "ídem; casi sin cambio en 2000 (1,75)",
+    "donde": "cálculo del agente"
+   },
+   {
+    "nombre": "Parroquias por 10.000 habitantes, mismo panel, 1976",
+    "valor": 0.83,
+    "unidad": "parroquias por 10.000 habitantes",
+    "contexto": "ídem",
+    "donde": "cálculo del agente"
+   },
+   {
+    "nombre": "Parroquias por 10.000 habitantes, mismo panel, 1990",
+    "valor": 0.7,
+    "unidad": "parroquias por 10.000 habitantes",
+    "contexto": "0,75 en 1980; 0,72 en 1999",
+    "donde": "cálculo del agente"
+   },
+   {
+    "nombre": "Católicos por sacerdote, mismo panel, 1990",
+    "valor": 5728,
+    "unidad": "católicos por sacerdote",
+    "contexto": "5.106 en 1976, 5.402 en 1980, 5.110 en 1999",
+    "donde": "cálculo del agente"
+   },
+   {
+    "nombre": "Porcentaje católico (por bautismo) del panel, 1976",
+    "valor": 95.8,
+    "unidad": "% de la población de la tabla",
+    "contexto": "92,2 % en 1990 y 89,0 % en 1999; inflado frente a encuestas (Latinobarómetro 87 % en 1996 y 57 % en 2024, ver rel-latinobarometro-informe-religion-2026 en F10)",
+    "donde": "cálculo del agente"
+   },
+   {
+    "nombre": "Razón entre la diócesis más y menos dotada de sacerdotes por habitante, 1980",
+    "valor": 7.1,
+    "unidad": "veces",
+    "contexto": "Santa Rosa de Osos 3,56 por 10.000 frente a Montería 0,50; también Medellín 3,49, Sonsón-Rionegro 3,43 y Jericó 3,30 arriba, y Magangué 0,51, Tibú 0,62, Santa Marta 0,69 y Valledupar 0,72 abajo",
+    "donde": "cálculo del agente (panel)"
+   },
+   {
+    "nombre": "Persistencia del patrón regional: correlación de sacerdotes por habitante entre 1980 y 1990",
+    "valor": 0.754,
+    "unidad": "coeficiente de correlación",
+    "contexto": "0,844 entre 1990 y 2000; para parroquias por habitante 0,755 y 0,841",
+    "donde": "cálculo del agente (panel)"
+   },
+   {
+    "nombre": "Error de interpolar 1980 con 1976 y 1990 (sacerdotes por habitante), mediana del error absoluto relativo",
+    "valor": 11.3,
+    "unidad": "%",
+    "contexto": "49 diócesis con las tres fechas; para parroquias por habitante 8,2 %; para 1990 con 1980 y 1999 los errores son 15,6 % y 14,4 %",
+    "donde": "prueba de exclusión del agente"
+   },
+   {
+    "nombre": "Reconstrucción del territorio de Bogotá tras la división de 2003: católicos de Bogotá en 2002",
+    "valor": 6544026,
+    "unidad": "personas",
+    "contexto": "Bogotá más Engativá, Fontibón y Soacha en 2003 suman 6.642.186 católicos (+1,5 %), 1.427 sacerdotes frente a 1.424 (+0,2 %) y 344 parroquias frente a 340 (+1,2 %); Bogotá sola cae a 3.546.186",
+    "donde": "dbogo, denga, dfont y dsoac, filas 2002 y 2003"
+   },
+   {
+    "nombre": "Cobertura de la población de la tabla frente a la proyección nacional del DANE, 1976",
+    "valor": 98.0,
+    "unidad": "% de la población nacional",
+    "contexto": "60,7 % en 1970; 100,2 % en 1980; 104,3 % en 1990; 105,1 % en 1999; 107,2 % en 2003. Usar el denominador del DANE, no el de la tabla",
+    "donde": "suma de la columna Total Population frente a pop_nac_1950_2017.xlsx del DANE (F16)"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Calidad alta para sacerdotes y parroquias (0 de 1.189 filas con católicos por sacerdote inconsistente en más de 5 %; en todas las filas diocesanos más religiosos suman el total); baja para el porcentaje católico (por bautismo, estable y alto: Bogotá repite 86,2 % de 2015 a 2023) y para la columna de población (sobrestima 4-7 % desde 1990 y se corrige sola entre ediciones: Engativá pasa de 1,94 millones en 2021 a 2,65 millones en 2023). La etiqueta de año es la de la edición del Annuario menos uno y la fecha real de referencia es anterior: GCatholic fecha en 31-dic-2022 las cifras que Catholic-Hierarchy rotula 2023 (62 de 78 últimas filas coinciden exactamente con GCatholic: 54 a 2022, 6 a 2021 y 2 a 2020). Hay 24 saltos de más de +50 % o menos 33 % entre ediciones a menos de 5 años, la mayoría cambios de límites (Bogotá 2002-2003, Palmira 1966-1970 con la erección de Buga, Tunja 1976-1980) y algunos probablemente errores. La nota de la página lo avisa: «Any changes in boundaries over time are not indicated». Cada fila describe el territorio de la diócesis en esa fecha; no hay mapa. La dotación de sacerdotes por habitante tiene una razón de 7 entre extremos en 1980 y ese patrón regional persiste en el tiempo. En Bogotá la afirmación «anuales desde 2000» solo vale hasta 2004; después hay 2006, 2012, 2015, 2018, 2020, 2022 y 2023.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl de las 78 páginas /diocese/d*.html con pausa de 2,5 s (descargadas y leídas), tabla «Statistics» analizada: 1.189 filas; el ejemplo de Bogotá coincide con el encargo (1990: 4,56 millones de católicos, 1.160 sacerdotes, 249 parroquias)",
+   "fecha": "2026-12"
+  },
+  "cita": "Cheney, D. M. Catholic-Hierarchy, páginas de diócesis y arquidiócesis de Colombia, sección «Statistics» (fuente: Annuario Pontificio, Libreria Editrice Vaticana, ediciones de 1951 a 2024). https://www.catholic-hierarchy.org/country/dco2.html. Consultado el 5-dic-2026."
+ },
+ {
+  "id": "h8-gcatholic-colombia-diocesis-estadisticas",
+  "nombre": "GCatholic: estadísticas por diócesis de Colombia y totales nacionales (corte 2020-2023)",
+  "tipo": "portal",
+  "productor": "GCatholic.org",
+  "url": "https://gcatholic.org/dioceses/country/CO.htm",
+  "url_datos": "https://gcatholic.org/dioceses/diocese/bogo0.htm",
+  "acceso": "abierto",
+  "licencia": "© GCatholic.org (pie de página «© 2026 GCatholic.org»); sin licencia de datos explícita",
+  "formato": "html",
+  "cobertura": {
+   "desde": 2020,
+   "hasta": 2023,
+   "huecos": "Una sola fotografía por diócesis, sin serie: 65 de las 77 páginas dicen 31-dic-2022, 7 dicen 2021, 3 dicen 2020, 1 dice 2019 y 1 dice 2013. La página del país dice 31-dic-2023"
+  },
+  "unidad": "diócesis (una fotografía) y nacional",
+  "variables": [
+   "católicos y total de población",
+   "centros pastorales (parroquias, misiones sin sacerdote residente, otros)",
+   "obispos, sacerdotes (diocesanos y religiosos), diáconos",
+   "religiosos y religiosas, seminaristas, misioneros laicos y catequistas (solo nacional)"
+  ],
+  "modulos": [
+   "religion",
+   "alianzas"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Católicos en Colombia, 31-dic-2023",
+    "valor": 48874000,
+    "unidad": "personas",
+    "contexto": "93,6 % de 52.216.000 (por bautismo; Latinobarómetro 2024 da 57 %)",
+    "donde": "página CO.htm, sección Statistics"
+   },
+   {
+    "nombre": "Parroquias en Colombia, 31-dic-2023",
+    "valor": 4626,
+    "unidad": "parroquias",
+    "contexto": "más 151 estaciones misionales y 1.978 otros centros; la suma de las últimas filas de Catholic-Hierarchy da 4.584",
+    "donde": "página CO.htm"
+   },
+   {
+    "nombre": "Sacerdotes en Colombia, 31-dic-2023",
+    "valor": 9788,
+    "unidad": "sacerdotes",
+    "contexto": "7.520 diocesanos y 2.268 religiosos; 826 diáconos permanentes; 11.142 religiosas y 816 religiosos; 2.654 seminaristas mayores",
+    "donde": "página CO.htm"
+   }
+  ],
+  "calidad": "media",
+  "notas": "No es independiente de Catholic-Hierarchy: de las 78 últimas filas de este, 62 coinciden exactamente con GCatholic en católicos y población y 61 de esas 62 también en parroquias y sacerdotes (misma fuente primaria, el Annuario). Su valor es la fecha de referencia de cada cifra (el año de la etiqueta de Catholic-Hierarchy menos 1 o 2) y el control de totales nacionales. Las cifras del país (2023) y las de las diócesis (2022) no tienen la misma fecha.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200 y descarga de la página del país y de 77 páginas de diócesis; comparación de cifras con Catholic-Hierarchy",
+   "fecha": "2026-12"
+  },
+  "cita": "GCatholic.org. «Catholic Church in Colombia» y páginas de diócesis. https://gcatholic.org/dioceses/country/CO.htm. Consultado el 5-dic-2026."
+ },
+ {
+  "id": "h8-gcatholic-historial-limites-diocesis",
+  "nombre": "GCatholic: historial fechado de erecciones, cambios de límites y de sufragáneas de cada diócesis de Colombia",
+  "tipo": "eventos",
+  "productor": "GCatholic.org",
+  "url": "https://gcatholic.org/dioceses/country/CO.htm",
+  "url_datos": "https://gcatholic.org/dioceses/diocese/bogo0.htm",
+  "acceso": "abierto",
+  "licencia": "© GCatholic.org; sin licencia de datos explícita",
+  "formato": "html (sección «History» de cada página, líneas «AAAA.MM.DD: texto»)",
+  "cobertura": {
+   "desde": 1562,
+   "hasta": 2026,
+   "huecos": "Sin mapa ni lista de municipios; cada línea dice qué diócesis cedió territorio a cuál, no qué municipios. 314 eventos fechados en las 77 páginas, 207 desde 1950, de ellos unos 109 de erección o de cambio de territorio"
+  },
+  "unidad": "evento por diócesis",
+  "variables": [
+   "fecha del acto",
+   "diócesis madre e hija",
+   "tipo (erigida, elevada, cedió territorio, ganó territorio, cambió de nombre, cambió de provincia)"
+  ],
+  "modulos": [
+   "religion",
+   "territorio"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "División de la arquidiócesis de Bogotá",
+    "valor": 2003,
+    "unidad": "año",
+    "contexto": "6-ago-2003: cedió territorio para erigir Engativá, Fontibón y Soacha; antes, Zipaquirá (1-sep-1951), Girardot (29-may-1956) y Facatativá (16-mar-1962)",
+    "donde": "página bogo0.htm, sección History"
+   }
+  ],
+  "calidad": "alta",
+  "notas": "Es la tabla de eventos que permite ordenar el paso de diócesis a municipios año por año (qué diócesis ceden a cuál). Para saber qué municipios pasaron hay que cruzarla con las páginas de Wikipedia o de las propias diócesis (ver h8-wikipedia-es-diocesis-territorio-municipios). Entre fuentes hay discrepancias de fecha (Wikipedia da dos fechas para la erección de Soacha, 29-may y 6-ago-2003). El recuento de 109 eventos territoriales sale de un filtro por palabras y es aproximado.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "curl 200; 77 páginas descargadas y 314 eventos extraídos con expresión regular",
+   "fecha": "2026-12"
+  },
+  "cita": "GCatholic.org. «History» en las páginas de diócesis de Colombia. https://gcatholic.org/dioceses/country/CO.htm. Consultado el 5-dic-2026."
+ },
+ {
+  "id": "h8-annuario-pontificio-lev-y-digital",
+  "nombre": "Annuario Pontificio (fuente primaria de las cifras por diócesis): edición impresa de la Libreria Editrice Vaticana y edición digital",
+  "tipo": "documento",
+  "productor": "Segreteria di Stato; Libreria Editrice Vaticana",
+  "url": "https://www.libreriaeditricevaticana.va/it/87-annuario-pontificio",
+  "url_datos": "https://www.annuariopontificio.catholic/welcome",
+  "acceso": "pago",
+  "licencia": "Obra comercial; derechos de la Santa Sede",
+  "formato": "impreso (edición en línea sin verificar)",
+  "cobertura": {
+   "desde": 1912,
+   "hasta": 2026,
+   "huecos": "La tienda de la editorial ofrece solo las ediciones 2020 (78 €, disponible) y 2021 (78 €, agotada). Las ediciones de 1971 a 1991 que originan la serie de 1970-1995 solo están en bibliotecas; el webmaster de Catholic-Hierarchy dice tener las de 1950-1959 a 2020-2026 (página «Sources»)"
+  },
+  "unidad": "diócesis-año (impreso)",
+  "variables": [
+   "católicos, población, sacerdotes, religiosos, diáconos y parroquias por diócesis (tabla estadística de cada circunscripción)"
+  ],
+  "modulos": [
+   "religion"
+  ],
+  "usos": [
+   "estructura",
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "La edición digital (annuariopontificio.catholic) es una aplicación de JavaScript que curl no puede leer; no se pudo confirmar su modelo de acceso ni si cubre ediciones antiguas. Para validar la serie de Catholic-Hierarchy en 1970-1995 hay que consultar los volúmenes de 1971, 1977, 1981 y 1991 (códigos ap1971, ap1977, ap1981 y ap1991 de su columna «Source») en una biblioteca.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl 200 de la página de la tienda (dos productos listados) y de la aplicación digital (965 bytes: «You need to enable JavaScript»)",
+   "fecha": "2026-12"
+  },
+  "cita": "Segreteria di Stato. Annuario Pontificio. Città del Vaticano: Libreria Editrice Vaticana (anual). https://www.libreriaeditricevaticana.va/it/87-annuario-pontificio"
+ },
+ {
+  "id": "h8-lev-annuarium-statisticum-ecclesiae",
+  "nombre": "Annuarium Statisticum Ecclesiae (anuario estadístico de la Iglesia)",
+  "tipo": "documento",
+  "productor": "Segreteria di Stato; Libreria Editrice Vaticana",
+  "url": "https://www.libreriaeditricevaticana.va/it/88-annuarium-statisticum-ecclesiae",
+  "url_datos": null,
+  "acceso": "pago",
+  "licencia": "Obra comercial; derechos de la Santa Sede",
+  "formato": "impreso",
+  "cobertura": {
+   "desde": 2015,
+   "hasta": 2016,
+   "huecos": "La tienda lista solo los volúmenes 2015 y 2016 (45 € y 48 €), ambos «Non disponibile». Los volúmenes anteriores no se pudieron localizar en línea"
+  },
+  "unidad": "nacional y circunscripción (impreso)",
+  "variables": [
+   "no verificadas: el catálogo de la editorial no describe las tablas"
+  ],
+  "modulos": [
+   "religion"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [],
+  "calidad": "alta",
+  "notas": "El encargo la nombra como fuente primaria. No se encontró ninguna versión en línea ni descargable; el acceso real es una biblioteca o un pedido a la editorial. Pendiente: confirmar si trae tabla por diócesis de Colombia y desde qué año. Catholic-Hierarchy dice copiar del Annuario Pontificio, no de este anuario.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl 200 y lectura de la página de la tienda: 2 productos, ambos no disponibles",
+   "fecha": "2026-12"
+  },
+  "cita": "Segreteria di Stato. Annuarium Statisticum Ecclesiae. Città del Vaticano: Libreria Editrice Vaticana (anual). https://www.libreriaeditricevaticana.va/it/88-annuarium-statisticum-ecclesiae"
+ },
+ {
+  "id": "h8-cec-jurisdicciones-eclesiasticas",
+  "nombre": "Conferencia Episcopal de Colombia: directorio de jurisdicciones (provincias eclesiásticas, arquidiócesis, diócesis, vicariatos, exarcado maronita) y episcopado",
+  "tipo": "portal",
+  "productor": "Conferencia Episcopal de Colombia",
+  "url": "https://www.cec.org.co/jurisdicciones",
+  "url_datos": "https://www.cec.org.co/provincias-eclesiasticas",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "html",
+  "cobertura": {
+   "desde": 2026,
+   "hasta": 2026,
+   "huecos": "Directorio vigente; sin estadísticas, sin lista de parroquias y sin municipios por diócesis en el texto leído (la página pesa 166.724 caracteres y la lectura cubrió 100.000). El menú trae «Documentos históricos» y «Documentos por Departamentos», sin revisar"
+  },
+  "unidad": "jurisdicción-eclesiástica",
+  "variables": [
+   "provincias eclesiásticas",
+   "jurisdicciones por tipo",
+   "obispos"
+  ],
+  "modulos": [
+   "religion",
+   "alianzas"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "media",
+  "notas": "Fuente oficial de la estructura (qué diócesis forman cada provincia); no sirve para recursos ni para límites. Es el sitio donde pedir o buscar el directorio de parroquias.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl -sIL 200 text/html de /jurisdicciones y /provincias-eclesiasticas; WebFetch del menú",
+   "fecha": "2026-12"
+  },
+  "cita": "Conferencia Episcopal de Colombia. «Jurisdicciones». https://www.cec.org.co/jurisdicciones. Consultado el 5-dic-2026."
+ },
+ {
+  "id": "h8-wikipedia-es-diocesis-territorio-municipios",
+  "nombre": "Wikipedia en español: artículos de las diócesis de Colombia (territorio, municipios o localidades y parroquias), vía API de MediaWiki",
+  "tipo": "documento",
+  "productor": "Wikipedia en español (colaborativa)",
+  "url": "https://es.wikipedia.org/wiki/Anexo:Di%C3%B3cesis_latinas_en_Colombia",
+  "url_datos": "https://es.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&titles=Di%C3%B3cesis_de_Girardot",
+  "acceso": "abierto",
+  "licencia": "CC BY-SA 4.0",
+  "formato": "json (wikitexto)",
+  "cobertura": {
+   "desde": 2026,
+   "hasta": 2026,
+   "huecos": "Territorios vigentes, no históricos; sin código DIVIPOLA; el anexo enlaza 77 artículos y se descargaron 70 (los demás no devolvieron revisión); en 58 de los 70 hay 5 o más municipios enlazados y en 50 hay 10 o más, pero son enlaces del texto, no listas de territorio verificadas"
+  },
+  "unidad": "diócesis (texto por artículo)",
+  "variables": [
+   "municipios y localidades del territorio",
+   "parroquias",
+   "fecha de erección y diócesis de origen",
+   "estadísticas del Annuario (copiadas de Catholic-Hierarchy)"
+  ],
+  "modulos": [
+   "religion",
+   "territorio"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [
+   {
+    "nombre": "Municipios que forman la diócesis de Girardot",
+    "valor": 33,
+    "unidad": "municipios",
+    "contexto": "todos de Cundinamarca; erigida el 29-may-1956 con territorio de Bogotá",
+    "donde": "artículo «Diócesis de Girardot»"
+   },
+   {
+    "nombre": "Artículos con 5 o más municipios enlazados",
+    "valor": 58,
+    "unidad": "artículos de 70",
+    "contexto": "50 con 10 o más; hay falsos positivos (departamentos con nombre de municipio, como Bolívar y Boyacá)",
+    "donde": "cálculo del agente sobre el wikitexto"
+   }
+  ],
+  "calidad": "media",
+  "notas": "Es la única fuente abierta hallada para pasar de diócesis a municipios, pero hay que curarla a mano: la diócesis de Soacha mezcla municipios (Soacha, Sibaté) con localidades de Bogotá (Bosa y dos UPZ de Ciudad Bolívar) y la de Engativá toma la localidad de Engativá, parte de Suba y el municipio de Cota. No trae los límites de 1970-1995. Wikidata no sirve para esto: de 1.106 municipios de Colombia ninguno tiene la propiedad «diócesis» (P708) y solo hay 275 elementos con diócesis colombiana.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "API de MediaWiki (200): categoría y enlaces del anexo, wikitexto de 70 artículos descargado y analizado; WebFetch de los artículos de Girardot, Soacha y Engativá",
+   "fecha": "2026-12"
+  },
+  "cita": "Wikipedia, la enciclopedia libre. «Anexo:Diócesis latinas en Colombia» y artículos de cada diócesis. https://es.wikipedia.org/wiki/Anexo:Di%C3%B3cesis_latinas_en_Colombia. Consultado el 5-dic-2026."
+ },
+ {
+  "id": "h8-osm-lugares-de-culto-overpass",
+  "nombre": "OpenStreetMap: lugares de culto cristianos de Colombia por Overpass API (amenity=place_of_worship), católicos y no católicos",
+  "tipo": "api",
+  "productor": "OpenStreetMap contributors (Overpass API)",
+  "url": "https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dplace_of_worship",
+  "url_datos": "https://overpass-api.de/api/interpreter",
+  "acceso": "abierto",
+  "licencia": "ODbL 1.0 (aviso en la respuesta de la API)",
+  "formato": "json",
+  "cobertura": {
+   "desde": 2026,
+   "hasta": 2026,
+   "huecos": "Solo el estado actual (base del 5-dic-2026); sin historia útil para 1970-1995; sin diócesis ni confesión fiable; el servidor público respondió 502 por saturación en el primer intento y no es para uso automatizado intensivo"
+  },
+  "unidad": "evento-georreferenciado (punto o polígono de un templo)",
+  "variables": [
+   "ubicación",
+   "religion",
+   "denomination",
+   "name"
+  ],
+  "modulos": [
+   "religion",
+   "territorio"
+  ],
+  "usos": [
+   "validacion"
+  ],
+  "parametros": [
+   {
+    "nombre": "Lugares de culto cristianos con denominación católica en Colombia",
+    "valor": 2256,
+    "unidad": "objetos (624 nodos, 1.584 vías, 48 relaciones)",
+    "contexto": "frente a 4.626 parroquias del Annuario (GCatholic): el mapa cubre cerca de la mitad y mezcla capillas con parroquias",
+    "donde": "consulta out count del 5-dic-2026"
+   },
+   {
+    "nombre": "Lugares de culto cristianos sin etiqueta «católica» (no católicos o sin denominación)",
+    "valor": 2333,
+    "unidad": "objetos (971 nodos, 1.349 vías, 13 relaciones)",
+    "contexto": "no distingue evangélicas de templos sin etiquetar; no sirve como censo de iglesias no católicas",
+    "donde": "consulta out count del 5-dic-2026"
+   }
+  ],
+  "calidad": "baja",
+  "notas": "Sirve solo para una verificación espacial gruesa de dónde hay parroquias hoy (cruce con límites municipales). No reemplaza al Registro Público de Entidades Religiosas (ver rel-mininterior-registro-entidades-religiosas en F10), único camino para las iglesias no católicas. El conteo de los dos grupos depende de la etiqueta denomination, que varía por mapeador.",
+  "verificado": {
+   "estado": "accesible",
+   "como": "POST a la API con una consulta: la de los no católicos respondió 200 y la de los católicos dio 502 y 200 al reintentar tras 20 s; un GET sin consulta da 406 (normal en esta API)",
+   "fecha": "2026-12"
+  },
+  "cita": "OpenStreetMap contributors. Datos de lugares de culto vía Overpass API. https://overpass-api.de/api/interpreter. Consultado el 5-dic-2026."
+ },
+ {
+  "id": "h8-cedecol-estados-financieros-y-reportes",
+  "nombre": "CEDECOL (Confederación Evangélica de Colombia): estados financieros e informes de gestión 2024-2025",
+  "tipo": "documento",
+  "productor": "Confederación Evangélica de Colombia (CEDECOL)",
+  "url": "https://cedecol.org/portfolio-category/finanzas/",
+  "url_datos": "https://cedecol.org/wp-content/uploads/2025/11/Estado-de-Situacion-Financiera-Cedecol-2024.pdf",
+  "acceso": "abierto",
+  "licencia": null,
+  "formato": "pdf (imagen escaneada)",
+  "cobertura": {
+   "desde": 2024,
+   "hasta": 2025,
+   "huecos": "Solo la confederación, no las iglesias afiliadas; no hay directorio de iglesias ni de pastores en el sitio"
+  },
+  "unidad": "organización (nacional-anual)",
+  "variables": [
+   "estado de situación financiera",
+   "estados financieros 2025",
+   "informe de gestión presidencial 2024 y 2025",
+   "plan estratégico 2024-2029"
+  ],
+  "modulos": [
+   "religion",
+   "alianzas"
+  ],
+  "usos": [
+   "estructura"
+  ],
+  "parametros": [],
+  "calidad": "baja",
+  "notas": "Única cuenta pública hallada de una organización evangélica de segundo nivel. El PDF de 2024 pesa 87.189.418 bytes y no tiene capa de texto (pdftotext devolvió 16 bytes), así que hay que hacerle OCR para extraer cifras; no se conserva la muestra por pasar de 50 MB. Los PDF de 2025 y de los informes no se descargaron. No cubre 1970-1995. Tampoco sirve para medir la presencia territorial de las iglesias evangélicas, que sigue dependiendo del Registro Público de Entidades Religiosas (F10). PROLADES, que llevaba estadísticas históricas del protestantismo, respondió 405 a curl y su dirección redirige (301) a un dominio de terceros; no se siguió ni se cataloga.",
+  "verificado": {
+   "estado": "solo_pagina",
+   "como": "curl 200 application/pdf (87.189.418 bytes) del PDF 2024 y WebFetch de las páginas; texto del PDF sin leer (sin capa de texto)",
+   "fecha": "2026-12"
+  },
+  "cita": "Confederación Evangélica de Colombia. «Estado de Situación Financiera 2024». https://cedecol.org/portfolios/situacion-financiera-2024/. Consultado el 5-dic-2026."
+ }
+]

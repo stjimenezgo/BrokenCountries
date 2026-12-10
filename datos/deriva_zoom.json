@@ -1,0 +1,2682 @@
+{
+  "meta": {
+    "fecha": "2026-12-09",
+    "node": "v24.22.1",
+    "semilla_desde": 1000,
+    "trimestres": 40,
+    "politica": "statu quo ({}): DEFAULT_POLICY sin cambios",
+    "semillas": 1000,
+    "celdas_de_semillas": [
+      200,
+      400,
+      1000
+    ],
+    "corridas": 23200,
+    "ms_por_corrida": 9.414126767241374,
+    "tiempo_total_s": 319.96361799999994,
+    "nota": "ms_por_corrida depende de la máquina; es el tiempo de 40 trimestres sin la calibración. El resto es determinista.",
+    "referencias": {
+      "arquitectura_4_4": 0.36,
+      "m9_5dic_400_semillas": {
+        "phat": 0.403,
+        "ee_pts": 4.8
+      }
+    },
+    "origen_anclas": {
+      "deuda_y_pb": "datos/colombia_historico.json (gnc_deuda_bruta_pib_compuesta y gnc_balance_primario_pib_compuesta; el ancla 2026 usa el último dato, 2025)",
+      "spread_y_tesoro": "docs/motores/M9-zoom-de-steven.md, tabla «Estado» (EMBIG y Tesoro a 5 años de H7); no están en datos/*.json"
+    },
+    "estructura": "calibracion, base, principal, extendida, control_resolucion, validacion_doc_5dic y emulada_primer_trimestre son la medición EMULADA (la del primer informe, sin cambios); real y emulada_frente_a_real son el enganche real (createWorld({ anclas }))",
+    "primer_trimestre": "media y desviación, entre las semillas, del spread (pb) y del balance primario (% del PIB) del primer trimestre simulado: dicen qué tan cerca arranca cada variante del dato",
+    "origen_anclas_reales": {
+      "de_datos": "datos/colombia_historico.json: deuda bruta y balance primario del GNC (2010, 2014 y 2025), intereses del GNC (tasa implícita = intereses / deuda del mismo año, solo 2010 y 2014), desempleo nacional GEIH e inflación dic-dic; datos/politica_gobernabilidad.json: aprobación EAD 3.0 (media anual, a 0,1 puntos; solo 2010 y 2014)",
+      "de_m9": "docs/motores/M9-zoom-de-steven.md, tabla «Estado»: EMBIG, Tesoro a 5 años y nota (no están en datos/*.json); la nota de 2026 es el punto medio de «entre Baa3 y BB−» en la escala del motor",
+      "desempleo_por_region": "el perfil del año base de Steven (REGIONS[].u0, 9 % a 13 %) movido en proporción hasta el desempleo nacional del ancla; no hay serie regional en datos/",
+      "z_anc": "despejado por bisección (22 iteraciones) para que el spread medio del primer trimestre de las semillas 1 a 100 sea el EMBIG del ancla; las semillas de la medición son 1000 en adelante",
+      "en_el_neutro": [
+        "composicion_deuda (35 % del mercado en dólares, 12 % multilateral: no hay serie por año en datos/)",
+        "tasas_del_saldo en 2026 (sin dato)",
+        "aprobacion en 2026 (la serie EAD termina en 2018)",
+        "deficit_suavizado (0,05)",
+        "informalidad_por_region",
+        "seguridad_por_region",
+        "indice_petroleo (1 es el valor del ancla)",
+        "parametros (el juego aparte: los de config.js)"
+      ]
+    }
+  },
+  "calibracion": {
+    "2010": {
+      "nombre": "2010",
+      "anio_dato": 2010,
+      "deuda_pct": 38.6,
+      "pb_pct": -1.13,
+      "spread_pb": 172,
+      "tesoro5": 1.93,
+      "fecha": "31-dic-2010",
+      "targetRevenue": 0.2062034253910472,
+      "pb_logrado_pct": -1.1299456863113602,
+      "iteraciones": 2,
+      "zanc": 1.0261958658593358,
+      "spread_logrado_pb": 172.00000000048024
+    },
+    "2014": {
+      "nombre": "2014",
+      "anio_dato": 2014,
+      "deuda_pct": 40.2,
+      "pb_pct": -0.18,
+      "spread_pb": 196,
+      "tesoro5": 1.64,
+      "fecha": "31-dic-2014",
+      "targetRevenue": 0.21570342539104717,
+      "pb_logrado_pct": -0.17997313705985174,
+      "iteraciones": 2,
+      "zanc": 1.0767688860578346,
+      "spread_logrado_pb": 197.87115723447647
+    },
+    "2026": {
+      "nombre": "2026",
+      "anio_dato": 2025,
+      "deuda_pct": 64.45,
+      "pb_pct": -3.54,
+      "spread_pb": 198,
+      "tesoro5": 4.77,
+      "fecha": "EMBIG 3-sep-2026, Tesoro nov-2026",
+      "targetRevenue": 0.18115371658382343,
+      "pb_logrado_pct": -3.5399999999999974,
+      "iteraciones": 4,
+      "zanc": -0.5424473458188004,
+      "spread_logrado_pb": 198.00000000141156
+    }
+  },
+  "base": {
+    "200": {
+      "N": 200,
+      "k": 79,
+      "phat": 0.395,
+      "wald": {
+        "lo": 0.3272487505650265,
+        "hi": 0.46275124943497353
+      },
+      "wilson": {
+        "lo": 0.3298398699878317,
+        "hi": 0.4641177912550158
+      },
+      "clopper_pearson": {
+        "lo": 0.3267649918050657,
+        "hi": 0.46639642802651593
+      },
+      "compuerta4": {
+        "lim_sup_wald": 0.46275124943497353,
+        "pasa_wald": false,
+        "lim_sup_wilson": 0.4641177912550158,
+        "pasa_wilson": false,
+        "lim_sup_cp": 0.46639642802651593,
+        "pasa_cp": false,
+        "pasaria_con_valor_medido": false
+      },
+      "primer_default": {
+        "p10": 28,
+        "p25": 35,
+        "mediana": 41,
+        "p75": 41,
+        "p90": 41,
+        "min": 19,
+        "max": 41,
+        "media": 37.565,
+        "ee": 0.39415181499814445,
+        "sin_default": 121
+      }
+    },
+    "400": {
+      "N": 400,
+      "k": 161,
+      "phat": 0.4025,
+      "wald": {
+        "lo": 0.35444064112995266,
+        "hi": 0.4505593588700474
+      },
+      "wilson": {
+        "lo": 0.3555882638828042,
+        "hi": 0.4512667010341336
+      },
+      "clopper_pearson": {
+        "lo": 0.3540694390623875,
+        "hi": 0.4523842243704378
+      },
+      "compuerta4": {
+        "lim_sup_wald": 0.4505593588700474,
+        "pasa_wald": false,
+        "lim_sup_wilson": 0.4512667010341336,
+        "pasa_wilson": false,
+        "lim_sup_cp": 0.4523842243704378,
+        "pasa_cp": false,
+        "pasaria_con_valor_medido": false
+      },
+      "primer_default": {
+        "p10": 28,
+        "p25": 35,
+        "mediana": 41,
+        "p75": 41,
+        "p90": 41,
+        "min": 18,
+        "max": 41,
+        "media": 37.2675,
+        "ee": 0.2923457275830962,
+        "sin_default": 239
+      }
+    },
+    "1000": {
+      "N": 1000,
+      "k": 370,
+      "phat": 0.37,
+      "wald": {
+        "lo": 0.3400754789512012,
+        "hi": 0.3999245210487988
+      },
+      "wilson": {
+        "lo": 0.34062614660286095,
+        "hi": 0.4003688470296006
+      },
+      "clopper_pearson": {
+        "lo": 0.33999623003114876,
+        "hi": 0.40077171038222226
+      },
+      "compuerta4": {
+        "lim_sup_wald": 0.3999245210487988,
+        "pasa_wald": false,
+        "lim_sup_wilson": 0.4003688470296006,
+        "pasa_wilson": false,
+        "lim_sup_cp": 0.40077171038222226,
+        "pasa_cp": false,
+        "pasaria_con_valor_medido": false
+      },
+      "primer_default": {
+        "p10": 28,
+        "p25": 36,
+        "mediana": 41,
+        "p75": 41,
+        "p90": 41,
+        "min": 14,
+        "max": 41,
+        "media": 37.621,
+        "ee": 0.18027161966559468,
+        "sin_default": 630
+      }
+    }
+  },
+  "principal": {
+    "2010": {
+      "200": {
+        "N": 200,
+        "k": 61,
+        "phat": 0.305,
+        "wald": {
+          "lo": 0.24119078593181076,
+          "hi": 0.36880921406818923
+        },
+        "wilson": {
+          "lo": 0.24536314352669053,
+          "hi": 0.3719867987814547
+        },
+        "clopper_pearson": {
+          "lo": 0.24201943702359197,
+          "hi": 0.37386780453376856
+        },
+        "compuerta4": {
+          "lim_sup_wald": 0.36880921406818923,
+          "pasa_wald": false,
+          "lim_sup_wilson": 0.3719867987814547,
+          "pasa_wilson": false,
+          "lim_sup_cp": 0.37386780453376856,
+          "pasa_cp": false,
+          "pasaria_con_valor_medido": false
+        },
+        "primer_default": {
+          "p10": 33,
+          "p25": 39,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 22,
+          "max": 41,
+          "media": 39.055,
+          "ee": 0.26714548198072474,
+          "sin_default": 139
+        }
+      },
+      "400": {
+        "N": 400,
+        "k": 139,
+        "phat": 0.3475,
+        "wald": {
+          "lo": 0.30083473481271106,
+          "hi": 0.3941652651872889
+        },
+        "wilson": {
+          "lo": 0.30248524680204364,
+          "hi": 0.3954161085808589
+        },
+        "clopper_pearson": {
+          "lo": 0.3008657444106355,
+          "hi": 0.39641012273540055
+        },
+        "compuerta4": {
+          "lim_sup_wald": 0.3941652651872889,
+          "pasa_wald": false,
+          "lim_sup_wilson": 0.3954161085808589,
+          "pasa_wilson": false,
+          "lim_sup_cp": 0.39641012273540055,
+          "pasa_cp": false,
+          "pasaria_con_valor_medido": false
+        },
+        "primer_default": {
+          "p10": 32,
+          "p25": 39,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 22,
+          "max": 41,
+          "media": 38.8525,
+          "ee": 0.1963370315296501,
+          "sin_default": 261
+        }
+      },
+      "1000": {
+        "N": 1000,
+        "k": 339,
+        "phat": 0.339,
+        "wald": {
+          "lo": 0.3096602337023623,
+          "hi": 0.36833976629763776
+        },
+        "wilson": {
+          "lo": 0.31032607732071144,
+          "hi": 0.3689061840241064
+        },
+        "clopper_pearson": {
+          "lo": 0.30967123767453586,
+          "hi": 0.3692802297150978
+        },
+        "compuerta4": {
+          "lim_sup_wald": 0.36833976629763776,
+          "pasa_wald": false,
+          "lim_sup_wilson": 0.3689061840241064,
+          "pasa_wilson": false,
+          "lim_sup_cp": 0.3692802297150978,
+          "pasa_cp": false,
+          "pasaria_con_valor_medido": false
+        },
+        "primer_default": {
+          "p10": 33,
+          "p25": 38,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 22,
+          "max": 41,
+          "media": 38.969,
+          "ee": 0.1170629862199948,
+          "sin_default": 661
+        }
+      }
+    },
+    "2014": {
+      "200": {
+        "N": 200,
+        "k": 15,
+        "phat": 0.075,
+        "wald": {
+          "lo": 0.038495822156909214,
+          "hi": 0.11150417784309077
+        },
+        "wilson": {
+          "lo": 0.045974507057252416,
+          "hi": 0.12004459797332034
+        },
+        "clopper_pearson": {
+          "lo": 0.04258280373709318,
+          "hi": 0.12068422539966078
+        },
+        "compuerta4": {
+          "lim_sup_wald": 0.11150417784309077,
+          "pasa_wald": true,
+          "lim_sup_wilson": 0.12004459797332034,
+          "pasa_wilson": true,
+          "lim_sup_cp": 0.12068422539966078,
+          "pasa_cp": true,
+          "pasaria_con_valor_medido": true
+        },
+        "primer_default": {
+          "p10": 41,
+          "p25": 41,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 30,
+          "max": 41,
+          "media": 40.585,
+          "ee": 0.12304297161691789,
+          "sin_default": 185
+        }
+      },
+      "400": {
+        "N": 400,
+        "k": 35,
+        "phat": 0.0875,
+        "wald": {
+          "lo": 0.059808496339129574,
+          "hi": 0.11519150366087041
+        },
+        "wilson": {
+          "lo": 0.06358653632567662,
+          "hi": 0.11926139216905993
+        },
+        "clopper_pearson": {
+          "lo": 0.06170354576324978,
+          "hi": 0.11959014333036583
+        },
+        "compuerta4": {
+          "lim_sup_wald": 0.11519150366087041,
+          "pasa_wald": true,
+          "lim_sup_wilson": 0.11926139216905993,
+          "pasa_wilson": true,
+          "lim_sup_cp": 0.11959014333036583,
+          "pasa_cp": true,
+          "pasaria_con_valor_medido": true
+        },
+        "primer_default": {
+          "p10": 41,
+          "p25": 41,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 29,
+          "max": 41,
+          "media": 40.5,
+          "ee": 0.09557896392964647,
+          "sin_default": 365
+        }
+      },
+      "1000": {
+        "N": 1000,
+        "k": 92,
+        "phat": 0.092,
+        "wald": {
+          "lo": 0.07408598599978218,
+          "hi": 0.10991401400021782
+        },
+        "wilson": {
+          "lo": 0.075613625710728,
+          "hi": 0.1115091235357667
+        },
+        "clopper_pearson": {
+          "lo": 0.07480844517784171,
+          "hi": 0.11163577251833406
+        },
+        "compuerta4": {
+          "lim_sup_wald": 0.10991401400021782,
+          "pasa_wald": true,
+          "lim_sup_wilson": 0.1115091235357667,
+          "pasa_wilson": true,
+          "lim_sup_cp": 0.11163577251833406,
+          "pasa_cp": true,
+          "pasaria_con_valor_medido": true
+        },
+        "primer_default": {
+          "p10": 41,
+          "p25": 41,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 28,
+          "max": 41,
+          "media": 40.578,
+          "ee": 0.0507394372307231,
+          "sin_default": 908
+        }
+      }
+    },
+    "2026": {
+      "200": {
+        "N": 200,
+        "k": 200,
+        "phat": 1,
+        "wald": {
+          "lo": 1,
+          "hi": 1
+        },
+        "wilson": {
+          "lo": 0.9811539940816791,
+          "hi": 1
+        },
+        "clopper_pearson": {
+          "lo": 0.9817246596448637,
+          "hi": 1
+        },
+        "compuerta4": {
+          "lim_sup_wald": 1,
+          "pasa_wald": false,
+          "lim_sup_wilson": 1,
+          "pasa_wilson": false,
+          "lim_sup_cp": 1,
+          "pasa_cp": false,
+          "pasaria_con_valor_medido": false
+        },
+        "primer_default": {
+          "p10": 5,
+          "p25": 7,
+          "mediana": 8,
+          "p75": 10,
+          "p90": 11,
+          "min": 3,
+          "max": 16,
+          "media": 8.43,
+          "ee": 0.17558373569669267,
+          "sin_default": 0
+        }
+      },
+      "400": {
+        "N": 400,
+        "k": 400,
+        "phat": 1,
+        "wald": {
+          "lo": 1,
+          "hi": 1
+        },
+        "wilson": {
+          "lo": 0.9904873594003194,
+          "hi": 1
+        },
+        "clopper_pearson": {
+          "lo": 0.9908201954163347,
+          "hi": 1
+        },
+        "compuerta4": {
+          "lim_sup_wald": 1,
+          "pasa_wald": false,
+          "lim_sup_wilson": 1,
+          "pasa_wilson": false,
+          "lim_sup_cp": 1,
+          "pasa_cp": false,
+          "pasaria_con_valor_medido": false
+        },
+        "primer_default": {
+          "p10": 5,
+          "p25": 7,
+          "mediana": 8,
+          "p75": 10,
+          "p90": 11,
+          "min": 2,
+          "max": 20,
+          "media": 8.215,
+          "ee": 0.12825975171414636,
+          "sin_default": 0
+        }
+      },
+      "1000": {
+        "N": 1000,
+        "k": 1000,
+        "phat": 1,
+        "wald": {
+          "lo": 1,
+          "hi": 1
+        },
+        "wilson": {
+          "lo": 0.9961731014136095,
+          "hi": 1
+        },
+        "clopper_pearson": {
+          "lo": 0.9963179161031344,
+          "hi": 1
+        },
+        "compuerta4": {
+          "lim_sup_wald": 1,
+          "pasa_wald": false,
+          "lim_sup_wilson": 1,
+          "pasa_wilson": false,
+          "lim_sup_cp": 1,
+          "pasa_cp": false,
+          "pasaria_con_valor_medido": false
+        },
+        "primer_default": {
+          "p10": 5,
+          "p25": 7,
+          "mediana": 8,
+          "p75": 10,
+          "p90": 11,
+          "min": 2,
+          "max": 22,
+          "media": 8.306,
+          "ee": 0.08440075525424809,
+          "sin_default": 0
+        }
+      }
+    }
+  },
+  "extendida": {
+    "2010": {
+      "200": {
+        "N": 200,
+        "k": 85,
+        "phat": 0.425,
+        "wald": {
+          "lo": 0.35648755587486314,
+          "hi": 0.49351244412513684
+        },
+        "wilson": {
+          "lo": 0.35853495209243025,
+          "hi": 0.4942919487953179
+        },
+        "clopper_pearson": {
+          "lo": 0.35556117725870795,
+          "hi": 0.4966958681651875
+        },
+        "compuerta4": {
+          "lim_sup_wald": 0.49351244412513684,
+          "pasa_wald": false,
+          "lim_sup_wilson": 0.4942919487953179,
+          "pasa_wilson": false,
+          "lim_sup_cp": 0.4966958681651875,
+          "pasa_cp": false,
+          "pasaria_con_valor_medido": false
+        },
+        "primer_default": {
+          "p10": 31,
+          "p25": 36,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 24,
+          "max": 41,
+          "media": 38.05,
+          "ee": 0.312451001183711,
+          "sin_default": 115
+        }
+      },
+      "400": {
+        "N": 400,
+        "k": 180,
+        "phat": 0.45,
+        "wald": {
+          "lo": 0.4012456155817756,
+          "hi": 0.4987543844182244
+        },
+        "wilson": {
+          "lo": 0.40195136207927884,
+          "hi": 0.4989999019806892
+        },
+        "clopper_pearson": {
+          "lo": 0.4005245257191554,
+          "hi": 0.5002206000152838
+        },
+        "compuerta4": {
+          "lim_sup_wald": 0.4987543844182244,
+          "pasa_wald": false,
+          "lim_sup_wilson": 0.4989999019806892,
+          "pasa_wilson": false,
+          "lim_sup_cp": 0.5002206000152838,
+          "pasa_cp": false,
+          "pasaria_con_valor_medido": false
+        },
+        "primer_default": {
+          "p10": 30,
+          "p25": 35,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 19,
+          "max": 41,
+          "media": 37.715,
+          "ee": 0.23714453678784353,
+          "sin_default": 220
+        }
+      },
+      "1000": {
+        "N": 1000,
+        "k": 410,
+        "phat": 0.41,
+        "wald": {
+          "lo": 0.3795158559247598,
+          "hi": 0.44048414407524017
+        },
+        "wilson": {
+          "lo": 0.37991671320713805,
+          "hi": 0.4407721285384123
+        },
+        "clopper_pearson": {
+          "lo": 0.37931978942842925,
+          "hi": 0.44121165417477115
+        },
+        "compuerta4": {
+          "lim_sup_wald": 0.44048414407524017,
+          "pasa_wald": false,
+          "lim_sup_wilson": 0.4407721285384123,
+          "pasa_wilson": false,
+          "lim_sup_cp": 0.44121165417477115,
+          "pasa_cp": false,
+          "pasaria_con_valor_medido": false
+        },
+        "primer_default": {
+          "p10": 30,
+          "p25": 36,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 17,
+          "max": 41,
+          "media": 38.03,
+          "ee": 0.14703986099259153,
+          "sin_default": 590
+        }
+      }
+    },
+    "2014": {
+      "200": {
+        "N": 200,
+        "k": 26,
+        "phat": 0.13,
+        "wald": {
+          "lo": 0.08339072195367107,
+          "hi": 0.17660927804632892
+        },
+        "wilson": {
+          "lo": 0.09028141365225628,
+          "hi": 0.18366463072730121
+        },
+        "clopper_pearson": {
+          "lo": 0.08670835276857722,
+          "hi": 0.1846523305234103
+        },
+        "compuerta4": {
+          "lim_sup_wald": 0.17660927804632892,
+          "pasa_wald": true,
+          "lim_sup_wilson": 0.18366463072730121,
+          "pasa_wilson": true,
+          "lim_sup_cp": 0.1846523305234103,
+          "pasa_cp": true,
+          "pasaria_con_valor_medido": true
+        },
+        "primer_default": {
+          "p10": 36,
+          "p25": 41,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 25,
+          "max": 41,
+          "media": 40.105,
+          "ee": 0.19171239713717086,
+          "sin_default": 174
+        }
+      },
+      "400": {
+        "N": 400,
+        "k": 48,
+        "phat": 0.12,
+        "wald": {
+          "lo": 0.08815376945382702,
+          "hi": 0.15184623054617297
+        },
+        "wilson": {
+          "lo": 0.09171493428788872,
+          "hi": 0.1555146725678686
+        },
+        "clopper_pearson": {
+          "lo": 0.08981820473352228,
+          "hi": 0.1559393632449831
+        },
+        "compuerta4": {
+          "lim_sup_wald": 0.15184623054617297,
+          "pasa_wald": true,
+          "lim_sup_wilson": 0.1555146725678686,
+          "pasa_wilson": true,
+          "lim_sup_cp": 0.1559393632449831,
+          "pasa_cp": true,
+          "pasaria_con_valor_medido": true
+        },
+        "primer_default": {
+          "p10": 38,
+          "p25": 41,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 25,
+          "max": 41,
+          "media": 40.17,
+          "ee": 0.13476146195805694,
+          "sin_default": 352
+        }
+      },
+      "1000": {
+        "N": 1000,
+        "k": 115,
+        "phat": 0.115,
+        "wald": {
+          "lo": 0.09522681512755217,
+          "hi": 0.13477318487244785
+        },
+        "wilson": {
+          "lo": 0.0966831214598715,
+          "hi": 0.13626359045164926
+        },
+        "clopper_pearson": {
+          "lo": 0.09588337997325128,
+          "hi": 0.13641556786285086
+        },
+        "compuerta4": {
+          "lim_sup_wald": 0.13477318487244785,
+          "pasa_wald": true,
+          "lim_sup_wilson": 0.13626359045164926,
+          "pasa_wilson": true,
+          "lim_sup_cp": 0.13641556786285086,
+          "pasa_cp": true,
+          "pasaria_con_valor_medido": true
+        },
+        "primer_default": {
+          "p10": 39,
+          "p25": 41,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 25,
+          "max": 41,
+          "media": 40.356,
+          "ee": 0.07017256008004988,
+          "sin_default": 885
+        }
+      }
+    },
+    "2026": {
+      "200": {
+        "N": 200,
+        "k": 200,
+        "phat": 1,
+        "wald": {
+          "lo": 1,
+          "hi": 1
+        },
+        "wilson": {
+          "lo": 0.9811539940816791,
+          "hi": 1
+        },
+        "clopper_pearson": {
+          "lo": 0.9817246596448637,
+          "hi": 1
+        },
+        "compuerta4": {
+          "lim_sup_wald": 1,
+          "pasa_wald": false,
+          "lim_sup_wilson": 1,
+          "pasa_wilson": false,
+          "lim_sup_cp": 1,
+          "pasa_cp": false,
+          "pasaria_con_valor_medido": false
+        },
+        "primer_default": {
+          "p10": 7,
+          "p25": 8,
+          "mediana": 10,
+          "p75": 12,
+          "p90": 14,
+          "min": 4,
+          "max": 20,
+          "media": 10.2,
+          "ee": 0.2081263628533707,
+          "sin_default": 0
+        }
+      },
+      "400": {
+        "N": 400,
+        "k": 400,
+        "phat": 1,
+        "wald": {
+          "lo": 1,
+          "hi": 1
+        },
+        "wilson": {
+          "lo": 0.9904873594003194,
+          "hi": 1
+        },
+        "clopper_pearson": {
+          "lo": 0.9908201954163347,
+          "hi": 1
+        },
+        "compuerta4": {
+          "lim_sup_wald": 1,
+          "pasa_wald": false,
+          "lim_sup_wilson": 1,
+          "pasa_wilson": false,
+          "lim_sup_cp": 1,
+          "pasa_cp": false,
+          "pasaria_con_valor_medido": false
+        },
+        "primer_default": {
+          "p10": 6,
+          "p25": 8,
+          "mediana": 10,
+          "p75": 12,
+          "p90": 13,
+          "min": 4,
+          "max": 21,
+          "media": 10.0175,
+          "ee": 0.14450844647548072,
+          "sin_default": 0
+        }
+      },
+      "1000": {
+        "N": 1000,
+        "k": 1000,
+        "phat": 1,
+        "wald": {
+          "lo": 1,
+          "hi": 1
+        },
+        "wilson": {
+          "lo": 0.9961731014136095,
+          "hi": 1
+        },
+        "clopper_pearson": {
+          "lo": 0.9963179161031344,
+          "hi": 1
+        },
+        "compuerta4": {
+          "lim_sup_wald": 1,
+          "pasa_wald": false,
+          "lim_sup_wilson": 1,
+          "pasa_wilson": false,
+          "lim_sup_cp": 1,
+          "pasa_cp": false,
+          "pasaria_con_valor_medido": false
+        },
+        "primer_default": {
+          "p10": 7,
+          "p25": 8,
+          "mediana": 10,
+          "p75": 12,
+          "p90": 14,
+          "min": 4,
+          "max": 36,
+          "media": 10.303,
+          "ee": 0.09902017974128303,
+          "sin_default": 0
+        }
+      }
+    }
+  },
+  "control_resolucion": {
+    "semillas": 400,
+    "principal": {
+      "N": 400,
+      "delta": 1.9525,
+      "ee": 0.12344515438181797,
+      "mediana": 2,
+      "a_favor": 299,
+      "en_contra": 35,
+      "iguales": 66
+    },
+    "extendida": {
+      "N": 400,
+      "delta": 2.5475,
+      "ee": 0.13607221794415106,
+      "mediana": 2,
+      "a_favor": 326,
+      "en_contra": 22,
+      "iguales": 52
+    },
+    "calibracion": {
+      "targetRevenue_base": 0.18115371658382343,
+      "targetRevenue_mejor": 0.19168048633230667,
+      "pb_objetivo_pct": -2.54
+    },
+    "referencia_8dic": {
+      "delta": 1.63,
+      "ee": 0.13,
+      "a_favor": 275,
+      "en_contra": 35,
+      "iguales": 90,
+      "nota": "exploración del 8-dic en una copia del motor con enganches; docs/motores/M9-zoom-de-steven.md"
+    }
+  },
+  "validacion_doc_5dic": [
+    {
+      "ancla": "2010",
+      "doc_5dic": 0.315,
+      "semillas": 400,
+      "medido": 0.3475,
+      "diferencia_pts": 3.2499999999999973,
+      "ee_combinado_pts": 3.3261041399811884,
+      "dentro_de_2ee": true
+    },
+    {
+      "ancla": "2014",
+      "doc_5dic": 0.073,
+      "semillas": 400,
+      "medido": 0.0875,
+      "diferencia_pts": 1.45,
+      "ee_combinado_pts": 1.9203824488887622,
+      "dentro_de_2ee": true
+    },
+    {
+      "ancla": "2026",
+      "doc_5dic": 1,
+      "semillas": 400,
+      "medido": 1,
+      "diferencia_pts": 0,
+      "ee_combinado_pts": 0,
+      "dentro_de_2ee": true
+    }
+  ],
+  "real": {
+    "anclas": {
+      "2010": {
+        "nombre": "2010",
+        "anio_dato": 2010,
+        "anio": 2010,
+        "deuda": 0.386,
+        "pb": -0.0113,
+        "spread": 0.0172,
+        "rf": 0.0193,
+        "nota": "BB+",
+        "inflacion": 0.0318,
+        "desempleo": 0.1198,
+        "aprobacion": 0.631,
+        "tasa_implicita": 0.07072538860103626,
+        "campos_createWorld": {
+          "anio": 2010,
+          "deuda_bruta_pib": 0.386,
+          "balance_primario_pib": -0.0113,
+          "spread_previo": 0.0172,
+          "tasa_mundial": 0.0193,
+          "nota": "BB+",
+          "tasas_del_saldo": {
+            "iDom": 0.09843249755425919,
+            "iFx": 0.036500000000000005,
+            "iMulti": 0.026500000000000003
+          },
+          "inflacion": 0.0318,
+          "aprobacion": 0.631,
+          "desempleo_por_region": {
+            "caribe": 0.12806608357628768,
+            "antioquia": 0.10478134110787173,
+            "andina": 0.11060252672497572,
+            "santanderes": 0.10478134110787173,
+            "pacifico": 0.15135082604470362,
+            "llanos": 0.13970845481049562
+          },
+          "z_anc": 0.8408641815185547
+        }
+      },
+      "2014": {
+        "nombre": "2014",
+        "anio_dato": 2014,
+        "anio": 2014,
+        "deuda": 0.402,
+        "pb": -0.0018,
+        "spread": 0.0196,
+        "rf": 0.0164,
+        "nota": "BBB",
+        "inflacion": 0.0366,
+        "desempleo": 0.094,
+        "aprobacion": 0.435,
+        "tasa_implicita": 0.05547263681592039,
+        "campos_createWorld": {
+          "anio": 2014,
+          "deuda_bruta_pib": 0.402,
+          "balance_primario_pib": -0.0018,
+          "spread_previo": 0.0196,
+          "tasa_mundial": 0.0164,
+          "nota": "BBB",
+          "tasas_del_saldo": {
+            "iDom": 0.07214097345440627,
+            "iFx": 0.036000000000000004,
+            "iMulti": 0.026000000000000002
+          },
+          "inflacion": 0.0366,
+          "aprobacion": 0.435,
+          "desempleo_por_region": {
+            "caribe": 0.10048590864917396,
+            "antioquia": 0.08221574344023325,
+            "andina": 0.08678328474246842,
+            "santanderes": 0.08221574344023325,
+            "pacifico": 0.11875607385811468,
+            "llanos": 0.10962099125364433
+          },
+          "z_anc": 0.8584842681884766
+        }
+      },
+      "2026": {
+        "nombre": "2026",
+        "anio_dato": 2025,
+        "anio": 2026,
+        "deuda": 0.6445,
+        "pb": -0.0354,
+        "spread": 0.0198,
+        "rf": 0.0477,
+        "nota": "BB+",
+        "inflacion": 0.051,
+        "desempleo": 0.0889,
+        "aprobacion": null,
+        "tasa_implicita": null,
+        "campos_createWorld": {
+          "anio": 2026,
+          "deuda_bruta_pib": 0.6445,
+          "balance_primario_pib": -0.0354,
+          "spread_previo": 0.0198,
+          "tasa_mundial": 0.0477,
+          "nota": "BB+",
+          "inflacion": 0.051,
+          "desempleo_por_region": {
+            "caribe": 0.0950340136054422,
+            "antioquia": 0.07775510204081634,
+            "andina": 0.08207482993197279,
+            "santanderes": 0.07775510204081634,
+            "pacifico": 0.11231292517006805,
+            "llanos": 0.10367346938775511
+          },
+          "z_anc": -0.35379600524902344
+        }
+      }
+    },
+    "completa": {
+      "2010": {
+        "200": {
+          "N": 200,
+          "k": 118,
+          "phat": 0.59,
+          "wald": {
+            "lo": 0.5218353816118655,
+            "hi": 0.6581646183881344
+          },
+          "wilson": {
+            "lo": 0.5207633107255152,
+            "hi": 0.655844408209187
+          },
+          "clopper_pearson": {
+            "lo": 0.5184215852127816,
+            "hi": 0.6588693543285298
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.6581646183881344,
+            "pasa_wald": false,
+            "lim_sup_wilson": 0.655844408209187,
+            "pasa_wilson": false,
+            "lim_sup_cp": 0.6588693543285298,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 24,
+            "p25": 28,
+            "mediana": 38,
+            "p75": 41,
+            "p90": 41,
+            "min": 14,
+            "max": 41,
+            "media": 34.665,
+            "ee": 0.502220071283496,
+            "sin_default": 82
+          }
+        },
+        "400": {
+          "N": 400,
+          "k": 237,
+          "phat": 0.5925,
+          "wald": {
+            "lo": 0.5443458124873859,
+            "hi": 0.6406541875126142
+          },
+          "wilson": {
+            "lo": 0.5436874000695945,
+            "hi": 0.6395527614194646
+          },
+          "clopper_pearson": {
+            "lo": 0.5425588638770242,
+            "hi": 0.6410621070895428
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.6406541875126142,
+            "pasa_wald": false,
+            "lim_sup_wilson": 0.6395527614194646,
+            "pasa_wilson": false,
+            "lim_sup_cp": 0.6410621070895428,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 23,
+            "p25": 28,
+            "mediana": 37,
+            "p75": 41,
+            "p90": 41,
+            "min": 14,
+            "max": 41,
+            "media": 34.145,
+            "ee": 0.3749485344800959,
+            "sin_default": 163
+          }
+        },
+        "1000": {
+          "N": 1000,
+          "k": 592,
+          "phat": 0.592,
+          "wald": {
+            "lo": 0.5615388001286883,
+            "hi": 0.6224611998713117
+          },
+          "wilson": {
+            "lo": 0.5612430287912437,
+            "hi": 0.6220528218688605
+          },
+          "clopper_pearson": {
+            "lo": 0.5608053224405782,
+            "hi": 0.6226514155554184
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.6224611998713117,
+            "pasa_wald": false,
+            "lim_sup_wilson": 0.6220528218688605,
+            "pasa_wilson": false,
+            "lim_sup_cp": 0.6226514155554184,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 23,
+            "p25": 28,
+            "mediana": 37,
+            "p75": 41,
+            "p90": 41,
+            "min": 13,
+            "max": 41,
+            "media": 34.214,
+            "ee": 0.23499239439910552,
+            "sin_default": 408
+          }
+        }
+      },
+      "2014": {
+        "200": {
+          "N": 200,
+          "k": 36,
+          "phat": 0.18,
+          "wald": {
+            "lo": 0.126754335387752,
+            "hi": 0.233245664612248
+          },
+          "wilson": {
+            "lo": 0.13294550662534108,
+            "hi": 0.2391159371623843
+          },
+          "clopper_pearson": {
+            "lo": 0.12936892834840008,
+            "hi": 0.24038109688400416
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.233245664612248,
+            "pasa_wald": false,
+            "lim_sup_wilson": 0.2391159371623843,
+            "pasa_wilson": false,
+            "lim_sup_cp": 0.24038109688400416,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": true
+          },
+          "primer_default": {
+            "p10": 35,
+            "p25": 41,
+            "mediana": 41,
+            "p75": 41,
+            "p90": 41,
+            "min": 20,
+            "max": 41,
+            "media": 39.645,
+            "ee": 0.24809804148955888,
+            "sin_default": 164
+          }
+        },
+        "400": {
+          "N": 400,
+          "k": 72,
+          "phat": 0.18,
+          "wald": {
+            "lo": 0.14234962948389485,
+            "hi": 0.21765037051610514
+          },
+          "wilson": {
+            "lo": 0.1454497374118191,
+            "hi": 0.22063835257197656
+          },
+          "clopper_pearson": {
+            "lo": 0.14358758351898748,
+            "hi": 0.2212256980959531
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.21765037051610514,
+            "pasa_wald": false,
+            "lim_sup_wilson": 0.22063835257197656,
+            "pasa_wilson": false,
+            "lim_sup_cp": 0.2212256980959531,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": true
+          },
+          "primer_default": {
+            "p10": 36,
+            "p25": 41,
+            "mediana": 41,
+            "p75": 41,
+            "p90": 41,
+            "min": 20,
+            "max": 41,
+            "media": 39.71,
+            "ee": 0.16773517138423352,
+            "sin_default": 328
+          }
+        },
+        "1000": {
+          "N": 1000,
+          "k": 171,
+          "phat": 0.171,
+          "wald": {
+            "lo": 0.14766373263780175,
+            "hi": 0.19433626736219828
+          },
+          "wilson": {
+            "lo": 0.1489334730570256,
+            "hi": 0.1955846262128194
+          },
+          "clopper_pearson": {
+            "lo": 0.14815984818318384,
+            "hi": 0.19579525359760613
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.19433626736219828,
+            "pasa_wald": true,
+            "lim_sup_wilson": 0.1955846262128194,
+            "pasa_wilson": true,
+            "lim_sup_cp": 0.19579525359760613,
+            "pasa_cp": true,
+            "pasaria_con_valor_medido": true
+          },
+          "primer_default": {
+            "p10": 36,
+            "p25": 41,
+            "mediana": 41,
+            "p75": 41,
+            "p90": 41,
+            "min": 20,
+            "max": 41,
+            "media": 39.808,
+            "ee": 0.10154529751518429,
+            "sin_default": 829
+          }
+        }
+      },
+      "2026": {
+        "200": {
+          "N": 200,
+          "k": 200,
+          "phat": 1,
+          "wald": {
+            "lo": 1,
+            "hi": 1
+          },
+          "wilson": {
+            "lo": 0.9811539940816791,
+            "hi": 1
+          },
+          "clopper_pearson": {
+            "lo": 0.9817246596448637,
+            "hi": 1
+          },
+          "compuerta4": {
+            "lim_sup_wald": 1,
+            "pasa_wald": false,
+            "lim_sup_wilson": 1,
+            "pasa_wilson": false,
+            "lim_sup_cp": 1,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 6,
+            "p25": 9,
+            "mediana": 11,
+            "p75": 13,
+            "p90": 15,
+            "min": 4,
+            "max": 38,
+            "media": 11.02,
+            "ee": 0.2715079794675891,
+            "sin_default": 0
+          }
+        },
+        "400": {
+          "N": 400,
+          "k": 400,
+          "phat": 1,
+          "wald": {
+            "lo": 1,
+            "hi": 1
+          },
+          "wilson": {
+            "lo": 0.9904873594003194,
+            "hi": 1
+          },
+          "clopper_pearson": {
+            "lo": 0.9908201954163347,
+            "hi": 1
+          },
+          "compuerta4": {
+            "lim_sup_wald": 1,
+            "pasa_wald": false,
+            "lim_sup_wilson": 1,
+            "pasa_wilson": false,
+            "lim_sup_cp": 1,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 6,
+            "p25": 8,
+            "mediana": 10,
+            "p75": 13,
+            "p90": 15,
+            "min": 4,
+            "max": 38,
+            "media": 10.6875,
+            "ee": 0.18081439097860105,
+            "sin_default": 0
+          }
+        },
+        "1000": {
+          "N": 1000,
+          "k": 1000,
+          "phat": 1,
+          "wald": {
+            "lo": 1,
+            "hi": 1
+          },
+          "wilson": {
+            "lo": 0.9961731014136095,
+            "hi": 1
+          },
+          "clopper_pearson": {
+            "lo": 0.9963179161031344,
+            "hi": 1
+          },
+          "compuerta4": {
+            "lim_sup_wald": 1,
+            "pasa_wald": false,
+            "lim_sup_wilson": 1,
+            "pasa_wilson": false,
+            "lim_sup_cp": 1,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 7,
+            "p25": 8,
+            "mediana": 11,
+            "p75": 13,
+            "p90": 15,
+            "min": 4,
+            "max": 38,
+            "media": 10.938,
+            "ee": 0.1128667129622144,
+            "sin_default": 0
+          }
+        }
+      }
+    },
+    "escalera": {
+      "2010": {
+        "fiscal": {
+          "N": 1000,
+          "k": 295,
+          "phat": 0.295,
+          "wald": {
+            "lo": 0.26673417682076106,
+            "hi": 0.3232658231792389
+          },
+          "wilson": {
+            "lo": 0.26756192226597875,
+            "hi": 0.3240071061544414
+          },
+          "clopper_pearson": {
+            "lo": 0.2668728743119171,
+            "hi": 0.32433961779262044
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.3232658231792389,
+            "pasa_wald": false,
+            "lim_sup_wilson": 0.3240071061544414,
+            "pasa_wilson": false,
+            "lim_sup_cp": 0.32433961779262044,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 34,
+            "p25": 39,
+            "mediana": 41,
+            "p75": 41,
+            "p90": 41,
+            "min": 18,
+            "max": 41,
+            "media": 39.236,
+            "ee": 0.11045589393284742,
+            "sin_default": 705
+          },
+          "z_anc": 0,
+          "spread_del_despeje_pb": null,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 69.09226085939375,
+              "sd": 7.445579151443939
+            },
+            "balance_primario_pct": {
+              "media": -1.0163393657789785,
+              "sd": 0.3956058870902037
+            }
+          },
+          "igual_al_peldano_anterior": false
+        },
+        "spread": {
+          "N": 1000,
+          "k": 453,
+          "phat": 0.453,
+          "wald": {
+            "lo": 0.42214689795822796,
+            "hi": 0.48385310204177207
+          },
+          "wilson": {
+            "lo": 0.4223853293488961,
+            "hi": 0.48397439911822476
+          },
+          "clopper_pearson": {
+            "lo": 0.42182477662915097,
+            "hi": 0.4844526857305499
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.48385310204177207,
+            "pasa_wald": false,
+            "lim_sup_wilson": 0.48397439911822476,
+            "pasa_wilson": false,
+            "lim_sup_cp": 0.4844526857305499,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 29,
+            "p25": 34,
+            "mediana": 41,
+            "p75": 41,
+            "p90": 41,
+            "min": 15,
+            "max": 41,
+            "media": 37.263,
+            "ee": 0.1669601949768458,
+            "sin_default": 547
+          },
+          "z_anc": 0.8585033416748047,
+          "spread_del_despeje_pb": 172.00014933758212,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 170.93321441251092,
+              "sd": 21.08181382236498
+            },
+            "balance_primario_pct": {
+              "media": -1.0162702621230195,
+              "sd": 0.39454210874205303
+            }
+          },
+          "igual_al_peldano_anterior": false
+        },
+        "mercado": {
+          "N": 1000,
+          "k": 548,
+          "phat": 0.548,
+          "wald": {
+            "lo": 0.5171528128737806,
+            "hi": 0.5788471871262195
+          },
+          "wilson": {
+            "lo": 0.5170276548750816,
+            "hi": 0.5786049628606249
+          },
+          "clopper_pearson": {
+            "lo": 0.5165502619409794,
+            "hi": 0.5791663711234536
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.5788471871262195,
+            "pasa_wald": false,
+            "lim_sup_wilson": 0.5786049628606249,
+            "pasa_wilson": false,
+            "lim_sup_cp": 0.5791663711234536,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 26,
+            "p25": 31,
+            "mediana": 39,
+            "p75": 41,
+            "p90": 41,
+            "min": 15,
+            "max": 41,
+            "media": 35.681,
+            "ee": 0.20429629457231022,
+            "sin_default": 452
+          },
+          "z_anc": 0.8418254852294922,
+          "spread_del_despeje_pb": 171.9998788190423,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 170.93248350216885,
+              "sd": 21.081649928551315
+            },
+            "balance_primario_pct": {
+              "media": -1.041650013213162,
+              "sd": 0.3926876908452826
+            }
+          },
+          "igual_al_peldano_anterior": false
+        },
+        "saldo": {
+          "N": 1000,
+          "k": 585,
+          "phat": 0.585,
+          "wald": {
+            "lo": 0.5544607721119214,
+            "hi": 0.6155392278880786
+          },
+          "wilson": {
+            "lo": 0.554192241352641,
+            "hi": 0.6151571858876725
+          },
+          "clopper_pearson": {
+            "lo": 0.553748173868037,
+            "hi": 0.6157499260746764
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.6155392278880786,
+            "pasa_wald": false,
+            "lim_sup_wilson": 0.6151571858876725,
+            "pasa_wilson": false,
+            "lim_sup_cp": 0.6157499260746764,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 25,
+            "p25": 30,
+            "mediana": 37,
+            "p75": 41,
+            "p90": 41,
+            "min": 14,
+            "max": 41,
+            "media": 35.085,
+            "ee": 0.2105851873259869,
+            "sin_default": 415
+          },
+          "z_anc": 0.8408641815185547,
+          "spread_del_despeje_pb": 172.00020395161118,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 170.90474430800887,
+              "sd": 21.083321324578638
+            },
+            "balance_primario_pct": {
+              "media": -1.041650013213162,
+              "sd": 0.3926876908452826
+            }
+          },
+          "igual_al_peldano_anterior": false
+        },
+        "completa": {
+          "N": 1000,
+          "k": 592,
+          "phat": 0.592,
+          "wald": {
+            "lo": 0.5615388001286883,
+            "hi": 0.6224611998713117
+          },
+          "wilson": {
+            "lo": 0.5612430287912437,
+            "hi": 0.6220528218688605
+          },
+          "clopper_pearson": {
+            "lo": 0.5608053224405782,
+            "hi": 0.6226514155554184
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.6224611998713117,
+            "pasa_wald": false,
+            "lim_sup_wilson": 0.6220528218688605,
+            "pasa_wilson": false,
+            "lim_sup_cp": 0.6226514155554184,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 23,
+            "p25": 28,
+            "mediana": 37,
+            "p75": 41,
+            "p90": 41,
+            "min": 13,
+            "max": 41,
+            "media": 34.214,
+            "ee": 0.23499239439910552,
+            "sin_default": 408
+          },
+          "z_anc": 0.8408641815185547,
+          "spread_del_despeje_pb": 172.00020395161118,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 170.90474430800887,
+              "sd": 21.083321324578638
+            },
+            "balance_primario_pct": {
+              "media": -1.041650013213162,
+              "sd": 0.3926876908452826
+            }
+          },
+          "igual_al_peldano_anterior": false
+        }
+      },
+      "2014": {
+        "fiscal": {
+          "N": 1000,
+          "k": 70,
+          "phat": 0.07,
+          "wald": {
+            "lo": 0.05418582408090766,
+            "hi": 0.08581417591909235
+          },
+          "wilson": {
+            "lo": 0.055776130777577704,
+            "hi": 0.08751500200671816
+          },
+          "clopper_pearson": {
+            "lo": 0.054971524919161116,
+            "hi": 0.08761623348929576
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.08581417591909235,
+            "pasa_wald": true,
+            "lim_sup_wilson": 0.08751500200671816,
+            "pasa_wilson": true,
+            "lim_sup_cp": 0.08761623348929576,
+            "pasa_cp": true,
+            "pasaria_con_valor_medido": true
+          },
+          "primer_default": {
+            "p10": 41,
+            "p25": 41,
+            "mediana": 41,
+            "p75": 41,
+            "p90": 41,
+            "min": 27,
+            "max": 41,
+            "media": 40.676,
+            "ee": 0.046660488651548024,
+            "sin_default": 930
+          },
+          "z_anc": 0,
+          "spread_del_despeje_pb": null,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 74.49495302653668,
+              "sd": 8.111902656673566
+            },
+            "balance_primario_pct": {
+              "media": -0.06648920316376045,
+              "sd": 0.39570812435227204
+            }
+          },
+          "igual_al_peldano_anterior": false
+        },
+        "spread": {
+          "N": 1000,
+          "k": 166,
+          "phat": 0.166,
+          "wald": {
+            "lo": 0.14293820322698164,
+            "hi": 0.18906179677301838
+          },
+          "wilson": {
+            "lo": 0.14422509534220693,
+            "hi": 0.19033127291350202
+          },
+          "clopper_pearson": {
+            "lo": 0.14344866158412262,
+            "hi": 0.19053678854189443
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.18906179677301838,
+            "pasa_wald": true,
+            "lim_sup_wilson": 0.19033127291350202,
+            "pasa_wilson": true,
+            "lim_sup_cp": 0.19053678854189443,
+            "pasa_cp": true,
+            "pasaria_con_valor_medido": true
+          },
+          "primer_default": {
+            "p10": 37,
+            "p25": 41,
+            "mediana": 41,
+            "p75": 41,
+            "p90": 41,
+            "min": 20,
+            "max": 41,
+            "media": 40.036,
+            "ee": 0.08669613728546571,
+            "sin_default": 834
+          },
+          "z_anc": 0.8763027191162109,
+          "spread_del_despeje_pb": 195.9996930082707,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 194.25032385656945,
+              "sd": 27.532575991276854
+            },
+            "balance_primario_pct": {
+              "media": -0.06642348237558098,
+              "sd": 0.395034379844083
+            }
+          },
+          "igual_al_peldano_anterior": false
+        },
+        "mercado": {
+          "N": 1000,
+          "k": 243,
+          "phat": 0.243,
+          "wald": {
+            "lo": 0.21641680678323238,
+            "hi": 0.2695831932167676
+          },
+          "wilson": {
+            "lo": 0.21743301163142034,
+            "hi": 0.2705340142419844
+          },
+          "clopper_pearson": {
+            "lo": 0.2167058154799677,
+            "hi": 0.2708163929511981
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.2695831932167676,
+            "pasa_wald": false,
+            "lim_sup_wilson": 0.2705340142419844,
+            "pasa_wilson": false,
+            "lim_sup_cp": 0.2708163929511981,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 33,
+            "p25": 41,
+            "mediana": 41,
+            "p75": 41,
+            "p90": 41,
+            "min": 16,
+            "max": 41,
+            "media": 39.149,
+            "ee": 0.13136230454378897,
+            "sin_default": 757
+          },
+          "z_anc": 0.8572788238525391,
+          "spread_del_despeje_pb": 196.0003362803401,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 194.22922092391337,
+              "sd": 27.549223387039046
+            },
+            "balance_primario_pct": {
+              "media": -0.09563623536028971,
+              "sd": 0.392803222845831
+            }
+          },
+          "igual_al_peldano_anterior": false
+        },
+        "saldo": {
+          "N": 1000,
+          "k": 167,
+          "phat": 0.167,
+          "wald": {
+            "lo": 0.14388271604188763,
+            "hi": 0.1901172839581124
+          },
+          "wilson": {
+            "lo": 0.1451661838787161,
+            "hi": 0.19138253057982002
+          },
+          "clopper_pearson": {
+            "lo": 0.14439030619473225,
+            "hi": 0.19158907017632448
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.1901172839581124,
+            "pasa_wald": true,
+            "lim_sup_wilson": 0.19138253057982002,
+            "pasa_wilson": true,
+            "lim_sup_cp": 0.19158907017632448,
+            "pasa_cp": true,
+            "pasaria_con_valor_medido": true
+          },
+          "primer_default": {
+            "p10": 36,
+            "p25": 41,
+            "mediana": 41,
+            "p75": 41,
+            "p90": 41,
+            "min": 20,
+            "max": 41,
+            "media": 39.854,
+            "ee": 0.1006917217194282,
+            "sin_default": 833
+          },
+          "z_anc": 0.8584842681884766,
+          "spread_del_despeje_pb": 196.00034091352424,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 194.24218432408438,
+              "sd": 27.40597136065465
+            },
+            "balance_primario_pct": {
+              "media": -0.09563623536028971,
+              "sd": 0.392803222845831
+            }
+          },
+          "igual_al_peldano_anterior": false
+        },
+        "completa": {
+          "N": 1000,
+          "k": 171,
+          "phat": 0.171,
+          "wald": {
+            "lo": 0.14766373263780175,
+            "hi": 0.19433626736219828
+          },
+          "wilson": {
+            "lo": 0.1489334730570256,
+            "hi": 0.1955846262128194
+          },
+          "clopper_pearson": {
+            "lo": 0.14815984818318384,
+            "hi": 0.19579525359760613
+          },
+          "compuerta4": {
+            "lim_sup_wald": 0.19433626736219828,
+            "pasa_wald": true,
+            "lim_sup_wilson": 0.1955846262128194,
+            "pasa_wilson": true,
+            "lim_sup_cp": 0.19579525359760613,
+            "pasa_cp": true,
+            "pasaria_con_valor_medido": true
+          },
+          "primer_default": {
+            "p10": 36,
+            "p25": 41,
+            "mediana": 41,
+            "p75": 41,
+            "p90": 41,
+            "min": 20,
+            "max": 41,
+            "media": 39.808,
+            "ee": 0.10154529751518429,
+            "sin_default": 829
+          },
+          "z_anc": 0.8584842681884766,
+          "spread_del_despeje_pb": 196.00034091352424,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 194.24218432408438,
+              "sd": 27.40597136065465
+            },
+            "balance_primario_pct": {
+              "media": -0.09563623536028971,
+              "sd": 0.392803222845831
+            }
+          },
+          "igual_al_peldano_anterior": false
+        }
+      },
+      "2026": {
+        "fiscal": {
+          "N": 1000,
+          "k": 1000,
+          "phat": 1,
+          "wald": {
+            "lo": 1,
+            "hi": 1
+          },
+          "wilson": {
+            "lo": 0.9961731014136095,
+            "hi": 1
+          },
+          "clopper_pearson": {
+            "lo": 0.9963179161031344,
+            "hi": 1
+          },
+          "compuerta4": {
+            "lim_sup_wald": 1,
+            "pasa_wald": false,
+            "lim_sup_wilson": 1,
+            "pasa_wilson": false,
+            "lim_sup_cp": 1,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 5,
+            "p25": 7,
+            "mediana": 8,
+            "p75": 10,
+            "p90": 12,
+            "min": 2,
+            "max": 28,
+            "media": 8.656,
+            "ee": 0.0909171597110797,
+            "sin_default": 0
+          },
+          "z_anc": 0,
+          "spread_del_despeje_pb": null,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 371.08673629289046,
+              "sd": 509.921476663734
+            },
+            "balance_primario_pct": {
+              "media": -3.3983263733648066,
+              "sd": 0.46837889931780985
+            }
+          },
+          "igual_al_peldano_anterior": false
+        },
+        "spread": {
+          "N": 1000,
+          "k": 1000,
+          "phat": 1,
+          "wald": {
+            "lo": 1,
+            "hi": 1
+          },
+          "wilson": {
+            "lo": 0.9961731014136095,
+            "hi": 1
+          },
+          "clopper_pearson": {
+            "lo": 0.9963179161031344,
+            "hi": 1
+          },
+          "compuerta4": {
+            "lim_sup_wald": 1,
+            "pasa_wald": false,
+            "lim_sup_wilson": 1,
+            "pasa_wilson": false,
+            "lim_sup_cp": 1,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 7,
+            "p25": 8,
+            "mediana": 10,
+            "p75": 12,
+            "p90": 15,
+            "min": 4,
+            "max": 34,
+            "media": 10.5,
+            "ee": 0.10894893239435562,
+            "sin_default": 0
+          },
+          "z_anc": -0.3600025177001953,
+          "spread_del_despeje_pb": 198.0003432749436,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 202.12050317691708,
+              "sd": 125.01685874043739
+            },
+            "balance_primario_pct": {
+              "media": -3.4249890449904674,
+              "sd": 0.39649433057798306
+            }
+          },
+          "igual_al_peldano_anterior": false
+        },
+        "mercado": {
+          "N": 1000,
+          "k": 1000,
+          "phat": 1,
+          "wald": {
+            "lo": 1,
+            "hi": 1
+          },
+          "wilson": {
+            "lo": 0.9961731014136095,
+            "hi": 1
+          },
+          "clopper_pearson": {
+            "lo": 0.9963179161031344,
+            "hi": 1
+          },
+          "compuerta4": {
+            "lim_sup_wald": 1,
+            "pasa_wald": false,
+            "lim_sup_wilson": 1,
+            "pasa_wilson": false,
+            "lim_sup_cp": 1,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 7,
+            "p25": 9,
+            "mediana": 11,
+            "p75": 13,
+            "p90": 15,
+            "min": 4,
+            "max": 29,
+            "media": 10.92,
+            "ee": 0.11053423821521485,
+            "sin_default": 0
+          },
+          "z_anc": -0.35379600524902344,
+          "spread_del_despeje_pb": 197.99991926174695,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 202.12055422167057,
+              "sd": 125.01643392248772
+            },
+            "balance_primario_pct": {
+              "media": -3.4160581123538964,
+              "sd": 0.39864365796156015
+            }
+          },
+          "igual_al_peldano_anterior": false
+        },
+        "saldo": {
+          "N": 1000,
+          "k": 1000,
+          "phat": 1,
+          "wald": {
+            "lo": 1,
+            "hi": 1
+          },
+          "wilson": {
+            "lo": 0.9961731014136095,
+            "hi": 1
+          },
+          "clopper_pearson": {
+            "lo": 0.9963179161031344,
+            "hi": 1
+          },
+          "compuerta4": {
+            "lim_sup_wald": 1,
+            "pasa_wald": false,
+            "lim_sup_wilson": 1,
+            "pasa_wilson": false,
+            "lim_sup_cp": 1,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 7,
+            "p25": 9,
+            "mediana": 11,
+            "p75": 13,
+            "p90": 15,
+            "min": 4,
+            "max": 29,
+            "media": 10.92,
+            "ee": 0.11053423821521485,
+            "sin_default": 0
+          },
+          "z_anc": -0.35379600524902344,
+          "spread_del_despeje_pb": 197.99991926174695,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 202.12055422167057,
+              "sd": 125.01643392248772
+            },
+            "balance_primario_pct": {
+              "media": -3.4160581123538964,
+              "sd": 0.39864365796156015
+            }
+          },
+          "igual_al_peldano_anterior": false
+        },
+        "completa": {
+          "N": 1000,
+          "k": 1000,
+          "phat": 1,
+          "wald": {
+            "lo": 1,
+            "hi": 1
+          },
+          "wilson": {
+            "lo": 0.9961731014136095,
+            "hi": 1
+          },
+          "clopper_pearson": {
+            "lo": 0.9963179161031344,
+            "hi": 1
+          },
+          "compuerta4": {
+            "lim_sup_wald": 1,
+            "pasa_wald": false,
+            "lim_sup_wilson": 1,
+            "pasa_wilson": false,
+            "lim_sup_cp": 1,
+            "pasa_cp": false,
+            "pasaria_con_valor_medido": false
+          },
+          "primer_default": {
+            "p10": 7,
+            "p25": 8,
+            "mediana": 11,
+            "p75": 13,
+            "p90": 15,
+            "min": 4,
+            "max": 38,
+            "media": 10.938,
+            "ee": 0.1128667129622144,
+            "sin_default": 0
+          },
+          "z_anc": -0.35379600524902344,
+          "spread_del_despeje_pb": 197.99991926174695,
+          "primer_trimestre": {
+            "spread_pb": {
+              "media": 202.12055422167057,
+              "sd": 125.01643392248772
+            },
+            "balance_primario_pct": {
+              "media": -3.4160581123538964,
+              "sd": 0.39864365796156015
+            }
+          },
+          "igual_al_peldano_anterior": false
+        }
+      }
+    },
+    "control_resolucion": {
+      "semillas": 400,
+      "N": 400,
+      "delta": 2.2875,
+      "ee": 0.14405376807025252,
+      "mediana": 2,
+      "a_favor": 312,
+      "en_contra": 37,
+      "iguales": 51,
+      "balance_primario_objetivo_pct": -2.54,
+      "z_anc": -0.35379600524902344,
+      "referencia_emulada": {
+        "principal": {
+          "N": 400,
+          "delta": 1.9525,
+          "ee": 0.12344515438181797,
+          "mediana": 2,
+          "a_favor": 299,
+          "en_contra": 35,
+          "iguales": 66
+        },
+        "extendida": {
+          "N": 400,
+          "delta": 2.5475,
+          "ee": 0.13607221794415106,
+          "mediana": 2,
+          "a_favor": 326,
+          "en_contra": 22,
+          "iguales": 52
+        }
+      },
+      "referencia_8dic": {
+        "delta": 1.63,
+        "ee": 0.13,
+        "a_favor": 275,
+        "en_contra": 35,
+        "iguales": 90,
+        "nota": "exploración del 8-dic en una copia del motor con enganches; docs/motores/M9-zoom-de-steven.md"
+      }
+    }
+  },
+  "emulada_frente_a_real": {
+    "2010": {
+      "emulada_principal": {
+        "N": 1000,
+        "k": 339,
+        "phat": 0.339,
+        "wald": {
+          "lo": 0.3096602337023623,
+          "hi": 0.36833976629763776
+        },
+        "wilson": {
+          "lo": 0.31032607732071144,
+          "hi": 0.3689061840241064
+        },
+        "clopper_pearson": {
+          "lo": 0.30967123767453586,
+          "hi": 0.3692802297150978
+        },
+        "lim_sup_wald": 0.36833976629763776,
+        "lim_sup_wilson": 0.3689061840241064,
+        "lim_sup_cp": 0.3692802297150978,
+        "pasa_wald": false,
+        "pasa_wilson": false,
+        "pasa_cp": false,
+        "primer_default": {
+          "p10": 33,
+          "p25": 38,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 22,
+          "max": 41,
+          "media": 38.969,
+          "ee": 0.1170629862199948,
+          "sin_default": 661
+        }
+      },
+      "emulada_fiscal_mas_mercado": {
+        "N": 1000,
+        "k": 410,
+        "phat": 0.41,
+        "wald": {
+          "lo": 0.3795158559247598,
+          "hi": 0.44048414407524017
+        },
+        "wilson": {
+          "lo": 0.37991671320713805,
+          "hi": 0.4407721285384123
+        },
+        "clopper_pearson": {
+          "lo": 0.37931978942842925,
+          "hi": 0.44121165417477115
+        },
+        "lim_sup_wald": 0.44048414407524017,
+        "lim_sup_wilson": 0.4407721285384123,
+        "lim_sup_cp": 0.44121165417477115,
+        "pasa_wald": false,
+        "pasa_wilson": false,
+        "pasa_cp": false,
+        "primer_default": {
+          "p10": 30,
+          "p25": 36,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 17,
+          "max": 41,
+          "media": 38.03,
+          "ee": 0.14703986099259153,
+          "sin_default": 590
+        }
+      },
+      "real_completa": {
+        "N": 1000,
+        "k": 592,
+        "phat": 0.592,
+        "wald": {
+          "lo": 0.5615388001286883,
+          "hi": 0.6224611998713117
+        },
+        "wilson": {
+          "lo": 0.5612430287912437,
+          "hi": 0.6220528218688605
+        },
+        "clopper_pearson": {
+          "lo": 0.5608053224405782,
+          "hi": 0.6226514155554184
+        },
+        "lim_sup_wald": 0.6224611998713117,
+        "lim_sup_wilson": 0.6220528218688605,
+        "lim_sup_cp": 0.6226514155554184,
+        "pasa_wald": false,
+        "pasa_wilson": false,
+        "pasa_cp": false,
+        "primer_default": {
+          "p10": 23,
+          "p25": 28,
+          "mediana": 37,
+          "p75": 41,
+          "p90": 41,
+          "min": 13,
+          "max": 41,
+          "media": 34.214,
+          "ee": 0.23499239439910552,
+          "sin_default": 408
+        }
+      }
+    },
+    "2014": {
+      "emulada_principal": {
+        "N": 1000,
+        "k": 92,
+        "phat": 0.092,
+        "wald": {
+          "lo": 0.07408598599978218,
+          "hi": 0.10991401400021782
+        },
+        "wilson": {
+          "lo": 0.075613625710728,
+          "hi": 0.1115091235357667
+        },
+        "clopper_pearson": {
+          "lo": 0.07480844517784171,
+          "hi": 0.11163577251833406
+        },
+        "lim_sup_wald": 0.10991401400021782,
+        "lim_sup_wilson": 0.1115091235357667,
+        "lim_sup_cp": 0.11163577251833406,
+        "pasa_wald": true,
+        "pasa_wilson": true,
+        "pasa_cp": true,
+        "primer_default": {
+          "p10": 41,
+          "p25": 41,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 28,
+          "max": 41,
+          "media": 40.578,
+          "ee": 0.0507394372307231,
+          "sin_default": 908
+        }
+      },
+      "emulada_fiscal_mas_mercado": {
+        "N": 1000,
+        "k": 115,
+        "phat": 0.115,
+        "wald": {
+          "lo": 0.09522681512755217,
+          "hi": 0.13477318487244785
+        },
+        "wilson": {
+          "lo": 0.0966831214598715,
+          "hi": 0.13626359045164926
+        },
+        "clopper_pearson": {
+          "lo": 0.09588337997325128,
+          "hi": 0.13641556786285086
+        },
+        "lim_sup_wald": 0.13477318487244785,
+        "lim_sup_wilson": 0.13626359045164926,
+        "lim_sup_cp": 0.13641556786285086,
+        "pasa_wald": true,
+        "pasa_wilson": true,
+        "pasa_cp": true,
+        "primer_default": {
+          "p10": 39,
+          "p25": 41,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 25,
+          "max": 41,
+          "media": 40.356,
+          "ee": 0.07017256008004988,
+          "sin_default": 885
+        }
+      },
+      "real_completa": {
+        "N": 1000,
+        "k": 171,
+        "phat": 0.171,
+        "wald": {
+          "lo": 0.14766373263780175,
+          "hi": 0.19433626736219828
+        },
+        "wilson": {
+          "lo": 0.1489334730570256,
+          "hi": 0.1955846262128194
+        },
+        "clopper_pearson": {
+          "lo": 0.14815984818318384,
+          "hi": 0.19579525359760613
+        },
+        "lim_sup_wald": 0.19433626736219828,
+        "lim_sup_wilson": 0.1955846262128194,
+        "lim_sup_cp": 0.19579525359760613,
+        "pasa_wald": true,
+        "pasa_wilson": true,
+        "pasa_cp": true,
+        "primer_default": {
+          "p10": 36,
+          "p25": 41,
+          "mediana": 41,
+          "p75": 41,
+          "p90": 41,
+          "min": 20,
+          "max": 41,
+          "media": 39.808,
+          "ee": 0.10154529751518429,
+          "sin_default": 829
+        }
+      }
+    },
+    "2026": {
+      "emulada_principal": {
+        "N": 1000,
+        "k": 1000,
+        "phat": 1,
+        "wald": {
+          "lo": 1,
+          "hi": 1
+        },
+        "wilson": {
+          "lo": 0.9961731014136095,
+          "hi": 1
+        },
+        "clopper_pearson": {
+          "lo": 0.9963179161031344,
+          "hi": 1
+        },
+        "lim_sup_wald": 1,
+        "lim_sup_wilson": 1,
+        "lim_sup_cp": 1,
+        "pasa_wald": false,
+        "pasa_wilson": false,
+        "pasa_cp": false,
+        "primer_default": {
+          "p10": 5,
+          "p25": 7,
+          "mediana": 8,
+          "p75": 10,
+          "p90": 11,
+          "min": 2,
+          "max": 22,
+          "media": 8.306,
+          "ee": 0.08440075525424809,
+          "sin_default": 0
+        }
+      },
+      "emulada_fiscal_mas_mercado": {
+        "N": 1000,
+        "k": 1000,
+        "phat": 1,
+        "wald": {
+          "lo": 1,
+          "hi": 1
+        },
+        "wilson": {
+          "lo": 0.9961731014136095,
+          "hi": 1
+        },
+        "clopper_pearson": {
+          "lo": 0.9963179161031344,
+          "hi": 1
+        },
+        "lim_sup_wald": 1,
+        "lim_sup_wilson": 1,
+        "lim_sup_cp": 1,
+        "pasa_wald": false,
+        "pasa_wilson": false,
+        "pasa_cp": false,
+        "primer_default": {
+          "p10": 7,
+          "p25": 8,
+          "mediana": 10,
+          "p75": 12,
+          "p90": 14,
+          "min": 4,
+          "max": 36,
+          "media": 10.303,
+          "ee": 0.09902017974128303,
+          "sin_default": 0
+        }
+      },
+      "real_completa": {
+        "N": 1000,
+        "k": 1000,
+        "phat": 1,
+        "wald": {
+          "lo": 1,
+          "hi": 1
+        },
+        "wilson": {
+          "lo": 0.9961731014136095,
+          "hi": 1
+        },
+        "clopper_pearson": {
+          "lo": 0.9963179161031344,
+          "hi": 1
+        },
+        "lim_sup_wald": 1,
+        "lim_sup_wilson": 1,
+        "lim_sup_cp": 1,
+        "pasa_wald": false,
+        "pasa_wilson": false,
+        "pasa_cp": false,
+        "primer_default": {
+          "p10": 7,
+          "p25": 8,
+          "mediana": 11,
+          "p75": 13,
+          "p90": 15,
+          "min": 4,
+          "max": 38,
+          "media": 10.938,
+          "ee": 0.1128667129622144,
+          "sin_default": 0
+        }
+      }
+    },
+    "arranque_por_defecto": {
+      "N": 1000,
+      "k": 370,
+      "phat": 0.37,
+      "wald": {
+        "lo": 0.3400754789512012,
+        "hi": 0.3999245210487988
+      },
+      "wilson": {
+        "lo": 0.34062614660286095,
+        "hi": 0.4003688470296006
+      },
+      "clopper_pearson": {
+        "lo": 0.33999623003114876,
+        "hi": 0.40077171038222226
+      },
+      "lim_sup_wald": 0.3999245210487988,
+      "lim_sup_wilson": 0.4003688470296006,
+      "lim_sup_cp": 0.40077171038222226,
+      "pasa_wald": false,
+      "pasa_wilson": false,
+      "pasa_cp": false,
+      "primer_default": {
+        "p10": 28,
+        "p25": 36,
+        "mediana": 41,
+        "p75": 41,
+        "p90": 41,
+        "min": 14,
+        "max": 41,
+        "media": 37.621,
+        "ee": 0.18027161966559468,
+        "sin_default": 630
+      }
+    }
+  },
+  "emulada_primer_trimestre": {
+    "2010": {
+      "principal": {
+        "spread_pb": {
+          "media": 69.12032606200961,
+          "sd": 7.450053649208553
+        },
+        "balance_primario_pct": {
+          "media": -1.1159811083444542,
+          "sd": 0.39559520856547886
+        }
+      },
+      "fiscal_mas_mercado": {
+        "spread_pb": {
+          "media": 166.25884082933058,
+          "sd": 19.783044691042466
+        },
+        "balance_primario_pct": {
+          "media": -0.7731466098030746,
+          "sd": 0.3879283144417666
+        }
+      }
+    },
+    "2014": {
+      "principal": {
+        "spread_pb": {
+          "media": 74.52525114132735,
+          "sd": 8.116935151022862
+        },
+        "balance_primario_pct": {
+          "media": -0.16613094572923875,
+          "sd": 0.3956973617956389
+        }
+      },
+      "fiscal_mas_mercado": {
+        "spread_pb": {
+          "media": 189.1116991142881,
+          "sd": 26.57454406352756
+        },
+        "balance_primario_pct": {
+          "media": 0.19623939682129649,
+          "sd": 0.38776853839338377
+        }
+      }
+    },
+    "2026": {
+      "principal": {
+        "spread_pb": {
+          "media": 375.1155301258112,
+          "sd": 522.6596782697873
+        },
+        "balance_primario_pct": {
+          "media": -3.59008200681132,
+          "sd": 0.47805245556997433
+        }
+      },
+      "fiscal_mas_mercado": {
+        "spread_pb": {
+          "media": 181.59181189179043,
+          "sd": 124.74817190717239
+        },
+        "balance_primario_pct": {
+          "media": -3.700477076090844,
+          "sd": 0.4009970254268065
+        }
+      }
+    },
+    "arranque_por_defecto": {
+      "spread_pb": {
+        "media": 167.1680404988548,
+        "sd": 23.57630473229517
+      },
+      "balance_primario_pct": {
+        "media": 0.7633798862790084,
+        "sd": 0.3957981028343472
+      }
+    }
+  }
+}

@@ -1,0 +1,1853 @@
+[
+  {
+    "id": "rel-latinobarometro-microdatos",
+    "nombre": "Latinobarómetro: microdatos por oleada (religión, práctica religiosa, confianza en la Iglesia), Colombia 1996-2024",
+    "tipo": "encuesta",
+    "productor": "Corporación Latinobarómetro (archivo de datos mantenido por JD Systems Institute)",
+    "url": "https://www.latinobarometro.org/agregados",
+    "url_datos": "https://www.latinobarometro.org/documents/LAT-2023/latinobarometro-2023-stata-v1-0.zip",
+    "acceso": "abierto",
+    "licencia": "Uso no comercial, docencia y publicaciones; prohibida la redistribución de los datos (política de uso en la página de datos agregados)",
+    "formato": "sav|dta|sas|rdata|rds|csv|pdf (libro de códigos)",
+    "cobertura": {
+      "desde": 1996,
+      "hasta": 2024,
+      "huecos": "Colombia no está en la oleada de 1995 (la lista de países de esa oleada no la incluye; entra en 1996). Sin oleada en ningún país en 1999, 2012, 2014, 2019, 2021 y 2022. url_datos es la oleada 2023 como ejemplo; las demás están en https://www.latinobarometro.org/latinobarometro-AAAA"
+    },
+    "unidad": "individuo (muestra nacional de unos 1.200 casos por país; sin representatividad municipal)",
+    "variables": [
+      "S1 religión (pregunta abierta; está en las 24 oleadas del diccionario con un nombre de variable distinto en cada una, p9 en 1995 y S1 en 2023 y 2024; 2023 trae católica, evangélica sin especificar, bautista, pentecostal, adventista, testigos de Jehová, mormón, protestante, creyente sin Iglesia, agnóstico, ateo, ninguna)",
+      "S1A «¿cómo se considera?» práctica religiosa (muy practicante a no practicante; en 23 de las 24 oleadas, falta en 1997)",
+      "P13ST.C confianza en la Iglesia (mucha, algo, poca, ninguna; en las 24 oleadas con nombre cambiante: P13ST.C en 2020 y 2023, P14ST.C en 2024)",
+      "pertenencia a organizaciones religiosas (solo oleada 2007, variable p65nc)",
+      "P41ST.I libertad de profesar cualquier religión (garantías; presente en 2023)",
+      "proporción de personas involucradas en corrupción: líderes religiosos (solo oleadas 2016 y 2018)"
+    ],
+    "modulos": [
+      "religion",
+      "opinion",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "entrada"
+    ],
+    "parametros": [
+      {
+        "nombre": "Católicos, Colombia, oleada 2023 (microdatos, sin ponderar)",
+        "valor": 63.4,
+        "unidad": "% de 1.200 casos",
+        "contexto": "Calculado por verif-F10 con S1 = 1 (Católica) y idenpa = 170; evangélica sin especificar 16,8; ninguna 13,9; agnóstico 0,7; ateo 0,7. Distinto del 57 % de 2024 del informe: son oleadas distintas, con margen de unos 3 puntos.",
+        "donde": "Latinobarometro_2023_Esp_Stata_v1_0.dta, variable S1"
+      },
+      {
+        "nombre": "Confianza en la Iglesia, Colombia, oleada 2023 (P13ST.C, sin ponderar)",
+        "valor": "mucha 34,1; algo 26,8; poca 24,5; ninguna 14,2",
+        "unidad": "% de 1.200 casos",
+        "contexto": "Calculado por verif-F10; mucha o algo = 60,9 %",
+        "donde": "Latinobarometro_2023_Esp_Stata_v1_0.dta, variable P13ST_C"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Los códigos de religión cambian entre oleadas (verificado el libro de códigos 2023). El Diccionario Integrado de Series Temporales (XLSX 1981-2024, descargado y leído) lista Religión, Práctica religiosa, Frecuencia de asistencia, Confianza en la Iglesia y Pertenencia a organizaciones religiosas, pero advierte que no todas las oleadas replican cada pregunta. Cada país se encuesta una vez por oleada; no sirve para series por municipio. La serie nacional ya procesada de católicos está en rel-latinobarometro-informe-religion-2026. Verificación (verif-F10): el archivo .dta de 2023 (formato Stata 115, 19.205 filas, Colombia = 1.200 casos) trae S1, S1A, P13ST_C y P41ST_I como dice el catálogo; «pertenencia a organizaciones religiosas» y «líderes religiosos y corrupción» NO están en 2023, solo en las oleadas 2007 y 2016/2018 según el diccionario. Colombia no aparece en la lista de países de la oleada de 1995 y sí en la de 1996 (páginas de las oleadas). Las 24 oleadas listadas son 1995-1998, 2000-2011, 2013, 2015-2018, 2020, 2023 y 2024.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl -sIL 200 en la página y 200 application/x-zip-compressed en el zip 2023 (4,77 MB); zip descargado, .dta leído con lector propio (19.205 filas; Colombia 1.200; S1, S1A, P13ST_C, P41ST_I); libro de códigos 2023 con S1, S1A y P13ST.C; XLSX de series de tiempo (227 KB) leído para ver en qué oleadas está cada variable; páginas de las oleadas 1995 y 1996 revisadas para Colombia",
+      "fecha": "2026-12"
+    },
+    "cita": "Corporación Latinobarómetro. Estudio Latinobarómetro, oleadas 1995-2024 (conjuntos agregados). Madrid: JD Systems Institute. https://www.latinobarometro.org"
+  },
+  {
+    "id": "rel-latinobarometro-informe-religion-2026",
+    "nombre": "La religión en América Latina. Latinobarómetro 1995-2025/2026 (informe con serie por país)",
+    "tipo": "documento",
+    "productor": "Corporación Latinobarómetro",
+    "url": "https://www.latinobarometro.org/noticias/la-religion-en-america-latina-latinobarometro-1995-20252026",
+    "url_datos": "https://www.latinobarometro.org/documents/religion-en-2025-2026--visita-del-papa-a-america-latina.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1995,
+      "hasta": 2026,
+      "huecos": "Solo las oleadas con pregunta de religión; el PDF no publica la serie anual de Colombia, solo 1995, 2024 y 2025/2026"
+    },
+    "unidad": "nacional-anual (porcentajes por país; muestras de unos 1.200 casos)",
+    "variables": [
+      "religión (católica, evangélica, ninguna/ateo/agnóstico, otras)",
+      "práctica religiosa de los católicos",
+      "confianza en la Iglesia",
+      "ninguna religión"
+    ],
+    "modulos": [
+      "religion",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Católicos, Colombia, primer dato del informe (rotulado 1995)",
+        "valor": 87,
+        "unidad": "% de adultos",
+        "contexto": "El informe rotula 1995 a todos los países, pero Colombia no está en la oleada de 1995; el dato sería de 1996",
+        "donde": "Tabla «Evolución del catolicismo por país 1995-2025/2026»"
+      },
+      {
+        "nombre": "Católicos, Colombia, 2024",
+        "valor": 57,
+        "unidad": "% de adultos",
+        "contexto": "Oleada 2024",
+        "donde": "Tabla «Catolicismo como religión dominante 2024-2025/2026»"
+      },
+      {
+        "nombre": "Católicos, Colombia, 2025/2026",
+        "valor": 60,
+        "unidad": "% de adultos",
+        "contexto": "Oleada 2025/2026; el informe calcula -28 puntos frente a 1995 (diferencia por redondeo)",
+        "donde": "Tablas «Evolución del catolicismo por país» y «Religiones por país»"
+      },
+      {
+        "nombre": "Católicos, América Latina, 1995 y 2026",
+        "valor": "80 a 55",
+        "unidad": "% de adultos",
+        "contexto": "Promedio regional; Panamá cae 43 puntos y México 8",
+        "donde": "Diapositiva «El declive del catolicismo»"
+      },
+      {
+        "nombre": "Ninguna religión, América Latina, 1995 y 2026",
+        "valor": "4 a 16",
+        "unidad": "% de adultos",
+        "contexto": "Se multiplicó por cuatro; incluye ateos, agnósticos y sin religión",
+        "donde": "Diapositiva «Ninguna religión»"
+      },
+      {
+        "nombre": "Confianza en la Iglesia, América Latina",
+        "valor": "72 (1995), 77 (2000, máximo), 63 (2026)",
+        "unidad": "% con mucha o algo de confianza",
+        "contexto": "Pérdida de 14 puntos en 30 años, mucho menor que la caída del catolicismo",
+        "donde": "Diapositiva «Confianza en la Iglesia»"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "El encabezado del PDF dice «Noviembre 2026». La columna «1995» de la tabla por país usa el primer dato de cada país: Colombia entra a Latinobarómetro en 1996 (comprobado en las listas de países de las oleadas 1995 y 1996). La extracción de texto de la fila de Colombia del cuadro de evangélicos es ambigua (no se usó); si se necesita, leer la imagen del PDF o los microdatos. Pregunta abierta de religión: «ninguna religión» agrupa ateos, agnósticos y sin religión. El 60 % de católicos de Colombia coincide con Pew 2024.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl -sIL 200 application/pdf; PDF de 26 páginas descargado y leído con pdftotext: Colombia 87 (1995), 57 (2024), 60 (2025/2026), diferencia -28; América Latina católicos 80 a 55, ninguna religión 4 a 16, confianza en la Iglesia 72 (1995), 77 (2000), 63 (2026)",
+      "fecha": "2026-12"
+    },
+    "cita": "Corporación Latinobarómetro (2026). La religión en América Latina. Latinobarómetro 1995-2025/2026. Santiago de Chile. Documento de noviembre de 2026."
+  },
+  {
+    "id": "rel-lapop-americasbarometer-colombia",
+    "nombre": "Barómetro de las Américas (LAPOP), Colombia: rondas 2004-2023 con religión y religiosidad",
+    "tipo": "encuesta",
+    "productor": "LAPOP / Centro de Democracia Global, Universidad de Vanderbilt; Observatorio de la Democracia (Universidad de los Andes) en Colombia",
+    "url": "https://www.vanderbilt.edu/cgd/data-access/",
+    "url_datos": "https://www.vanderbilt.edu/center-for-global-democracy/data/directory/",
+    "acceso": "abierto",
+    "licencia": "Archivos públicos gratuitos tras aceptar con un clic el acuerdo de uso del sitio (solo investigación, sin uso comercial, prohibida la redistribución); no pidió cuenta. Los archivos fusionados entre países y otros conjuntos son solo para suscriptores.",
+    "formato": "dta y sav (cada ronda trae Stata y SPSS), cuestionario pdf y ficha técnica pdf; paquete R «lapop» en CRAN",
+    "cobertura": {
+      "desde": 2004,
+      "hasta": 2023,
+      "huecos": "Rondas AmericasBarometer de Colombia en el directorio de datos: 2004, 2006, 2008, 2010, 2012, 2014, 2016/17, 2018/19, 2021 y 2023; más estudios especiales de Colombia en 2005, 2007, 2009, 2011 y 2013 (años impares) y uno sobre venezolanos en Colombia en 2024. Descargados y leídos 2004-2018 y los especiales 2005-2013; 2021 y 2023 existen pero no se leyeron (formato Stata más nuevo)."
+    },
+    "unidad": "individuo (muestra nacional de unos 1.500 casos por ronda; 1.663 en 2018)",
+    "variables": [
+      "q3 religión (2004-2009), q3c (2010-2016) y q3cn (2018): categorías que cambian entre rondas",
+      "q5a asistencia a servicios religiosos (2014)",
+      "q5b importancia de la religión (2014 y 2018)",
+      "wt peso del país (presente desde 2012; las muestras de Colombia son autoponderadas: con y sin peso da igual)",
+      "tolerancia política y apoyo al sistema (según el Observatorio de la Democracia; no se buscaron en el archivo)"
+    ],
+    "modulos": [
+      "religion",
+      "opinion",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Católicos, Colombia, serie LAPOP 2004-2018 (microdatos)",
+        "valor": "83,4 (2004); 80,3 (2006); 82,3 (2008); 75,3 (2010); 74,4 (2012); 71,5 (2014); 71,5 (2016); 66,5 (2018)",
+        "unidad": "% de adultos",
+        "contexto": "Calculado por verif-F10 sobre los .dta de Colombia (N = 1.479 a 1.663). Los especiales de años impares dan 81,4 (2005), 81,4 (2007), 79,6 (2009), 72,4 (2011) y 69,3 (2013). Es la serie de afiliación más larga de una sola encuesta con microdatos abiertos.",
+        "donde": "q3 (2004-2009), q3c (2010-2016), q3cn (2018) de cada archivo"
+      },
+      {
+        "nombre": "«Ninguna (cree en un ser superior pero no pertenece a ninguna religión)», Colombia, LAPOP",
+        "valor": "9,2 (2010); 6,3 (2012); 9,6 (2014); 6,3 (2016); 9,9 (2018)",
+        "unidad": "% de adultos",
+        "contexto": "Calculado por verif-F10; en 2004-2008 el código se llama «Ninguna» a secas (4,8; 7,1; 6,6) y «Agnóstico o ateo» va aparte (0,5 a 1,5)",
+        "donde": "q3c y q3cn"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Verificado con los microdatos. Los códigos de religión cambian entre rondas: 2004-2009 usa «cristiana no católica» o «protestante tradicional» y «evangélica y pentecostal» según el año; desde 2010 q3c separa protestante tradicional de evangélica y pentecostal; la ronda 2016 trae las etiquetas en inglés y agrupa «Evangelical and Protestant»; 2018 usa q3cn. Armonizar antes de calibrar. Los nombres de variable de religión están confirmados en los cuestionarios y archivos de 2014 y 2018. El nivel de católicos de LAPOP (71,5 % en 2014) no coincide con Pew 2013-14 (79 %) ni con la Encuesta Mundial de Valores 2012 (61,5 %): cada encuesta redacta distinto la pregunta; calibrar contra una banda. Los datos individuales cruzan religión con actitudes políticas, lo que sirve para calibrar la relación religión-actitud, no la geografía (no hay variable municipal pública).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl 200 en las páginas de acceso y en el directorio de datos (lista por país y año con enlaces ?lp_download=<id>); descarga directa sin cuenta (200 application/octet-stream) de los .dta de Colombia 2004-2018 y 2005-2013 (0,45 a 2 MB cada uno) y del cuestionario 2014; leídos con python -I (lector propio de Stata 113/115): q3, q3c, q3cn, q5a, q5b y wt confirmados",
+      "fecha": "2026-12"
+    },
+    "cita": "LAPOP Lab / Center for Global Democracy, Vanderbilt University. AmericasBarometer, Colombia. https://www.vanderbilt.edu/cgd/data-access/"
+  },
+  {
+    "id": "rel-obsdemocracia-religion-lapop-2016",
+    "nombre": "Características y actitudes de los colombianos según su religión (LAPOP 2016)",
+    "tipo": "estudio",
+    "productor": "Observatorio de la Democracia, Universidad de los Andes (con LAPOP)",
+    "url": "https://www.vanderbilt.edu/lapop/news/090817-obsdemocracia.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2010,
+      "hasta": 2016,
+      "huecos": "Distribución 2010-2016; actitudes solo 2016"
+    },
+    "unidad": "individuo (nacional; cifras por religión)",
+    "variables": [
+      "identidad religiosa",
+      "tolerancia política",
+      "apoyo al sistema político",
+      "índice de actitudes sociales y morales",
+      "rechazo a flexibilizar roles de género"
+    ],
+    "modulos": [
+      "religion",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Colombianos que profesan alguna religión",
+        "valor": 92.6,
+        "unidad": "%",
+        "contexto": "LAPOP 2016",
+        "donde": "Texto, párrafo sobre la Gráfica 1"
+      },
+      {
+        "nombre": "Identificados con denominaciones cristianas",
+        "valor": 83.5,
+        "unidad": "%",
+        "contexto": "LAPOP 2016; creyentes sin religión 6,5 %",
+        "donde": "Texto, párrafo sobre la Gráfica 1"
+      },
+      {
+        "nombre": "Índice de actitudes sociales y morales (más alto = más conservador)",
+        "valor": "evangélicos 78; protestantes 61,2; otras religiones 60,9; católicos 56,2; creyentes sin religión 40,9; ateos 21,4",
+        "unidad": "puntaje 0-100",
+        "contexto": "LAPOP 2016",
+        "donde": "Gráfica 11"
+      },
+      {
+        "nombre": "Apoyo al sistema político",
+        "valor": "evangélicos 61; católicos 52,5; ateos 32,1",
+        "unidad": "%",
+        "contexto": "LAPOP 2016",
+        "donde": "Gráfica 9"
+      },
+      {
+        "nombre": "En desacuerdo con flexibilizar roles de género",
+        "valor": "evangélicos 66; católicos 48; otras religiones 34,8; creyentes sin religión 34,6; ateos 25",
+        "unidad": "%",
+        "contexto": "LAPOP 2016",
+        "donde": "Gráfica 12"
+      },
+      {
+        "nombre": "Alta tolerancia política, católicos",
+        "valor": 34.6,
+        "unidad": "%",
+        "contexto": "Menos de la mitad de los religiosos tiene alta tolerancia; los ateos son los más tolerantes",
+        "donde": "Gráfica 8"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Boletín descriptivo, sin errores estándar en el texto. Afirma que los porcentajes de católicos, protestantes y evangélicos fueron estables entre 2010 y 2016. Los porcentajes regionales del texto de la Gráfica 3 tienen una base poco clara y no se usaron. Verificación (verif-F10): se releyeron todas las cifras del catálogo en el PDF y coinciden. Matiz: «estable entre 2010 y 2016» es aproximado; con los microdatos de LAPOP de Colombia, los católicos bajan de 75,3 % (2010) a 71,5 % (2016), unos 4 puntos. El PDF tiene 14 páginas.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl -sIL 200 application/pdf (redirige a vanderbilt.edu/cgd/wp-content/...); PDF de 14 páginas descargado y leído con pdftotext: 92,6; 83,5; 6,5; índice 78/61,2/60,9/56,2/40,9/21,4; apoyo 61/52,5/32,1; roles 66/48/34,8/34,6/25; tolerancia de católicos 34,6",
+      "fecha": "2026-12"
+    },
+    "cita": "Observatorio de la Democracia (2017). Características y actitudes de los colombianos según su religión. Bogotá: Universidad de los Andes, 8 de septiembre de 2017."
+  },
+  {
+    "id": "rel-wvs-colombia-olas-3-5-6-7",
+    "nombre": "Encuesta Mundial de Valores (WVS), Colombia: olas 3 (1997-1998), 5 (2005), 6 (2012) y 7 (2018)",
+    "tipo": "encuesta",
+    "productor": "World Values Survey Association",
+    "url": "https://www.worldvaluessurvey.org/wvs.jsp",
+    "url_datos": "https://catalog.ihsn.org/catalog/9013",
+    "acceso": "registro_gratuito",
+    "licencia": null,
+    "formato": "sav|dta (catálogo IHSN con diccionario de datos)",
+    "cobertura": {
+      "desde": 1997,
+      "hasta": 2018,
+      "huecos": "Cuatro cortes, uno cada 6 a 8 años. Catálogos IHSN: ola 3 = 9121 y 9122, ola 5 = 8965, ola 6 = 9013, ola 7 = 11562"
+    },
+    "unidad": "individuo (muestra nacional de 1.500 a 3.000 casos)",
+    "variables": [
+      "denominación religiosa (V179 en ola 3, V185 en ola 5, V144 en ola 6, Q289 en ola 7)",
+      "asistencia a servicios",
+      "importancia de Dios",
+      "confianza en las Iglesias"
+    ],
+    "modulos": [
+      "religion",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Denominación, ola 3 (1998), N = 2.996",
+        "valor": "católica 86,3; evangélica 4,1; protestante 0,6; testigos de Jehová 1,0; no miembro 6,8",
+        "unidad": "% de casos sin ponderar",
+        "contexto": "V179",
+        "donde": "catalog.ihsn.org/catalog/9122/variable/F2/V537"
+      },
+      {
+        "nombre": "Denominación, ola 5 (2005), N = 3.025",
+        "valor": "católica 74,1; evangélica 7,5; protestante 2,8; ninguna 13,2",
+        "unidad": "% de casos sin ponderar",
+        "contexto": "V185",
+        "donde": "catalog.ihsn.org/catalog/8965/variable/F2/V673"
+      },
+      {
+        "nombre": "Denominación, ola 6 (2012), N = 1.507",
+        "valor": "católica 61,5; cristiana sin especificar 13,5; evangélica 2,3; ninguna 21,4",
+        "unidad": "% de casos sin ponderar",
+        "contexto": "V144",
+        "donde": "catalog.ihsn.org/catalog/9013/variable/F1/V166"
+      },
+      {
+        "nombre": "Denominación, ola 7 (2018), N = 1.520",
+        "valor": "católica 39,4; otra cristiana 11,0; protestante 3,0; sin denominación 46,5",
+        "unidad": "% de casos sin ponderar",
+        "contexto": "Q289; valor atípico, ver notas",
+        "donde": "catalog.ihsn.org/catalog/11562/variable/F1/V335"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Los porcentajes del catálogo IHSN son conteos de casos del archivo, sin ponderar; el propio catálogo advierte que no son estadísticos de la población. La ola 7 de Colombia da 46,5 % «sin denominación» y 39,4 % católicos, muy lejos de las demás fuentes de 2018-2019 (ENDR 57 % católicos, ECP 56 % según Beltrán y Larotta, Pew 2024 60 %); puede ser un problema de codificación de Q289 o un cambio de la pregunta. No calibrar con la ola 7 sin revisar el cuestionario. La ola 6 coincide con el 61,3 % que cita Beltrán y Larotta (2020) para la EMV. El flujo de registro para descargar los microdatos no se probó. Verificación (verif-F10): se releyeron las cuatro páginas de variable del catálogo IHSN y los porcentajes y casos coinciden (N = 2.996, 3.025, 1.507 y 1.520). Se mantienen las advertencias sobre la ola 7.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F10: curl 200 en wvs.jsp y en el catálogo IHSN; cuatro páginas de variable (9122/V537, 8965/V673, 9013/V166, 11562/V335) leídas con sus conteos; no se descargó ningún microdato (el catálogo pide inicio de sesión)",
+      "fecha": "2026-12"
+    },
+    "cita": "Haerpfer, C. et al. (eds.). World Values Survey. Madrid/Viena: JD Systems Institute y WVSA Secretariat. Olas 3, 5, 6 y 7, archivos de Colombia. https://www.worldvaluessurvey.org"
+  },
+  {
+    "id": "rel-dane-ecp-microdatos",
+    "nombre": "Encuesta de Cultura Política (ECP) del DANE: religión, pertenencia a organizaciones religiosas, voto y confianza",
+    "tipo": "microdatos",
+    "productor": "DANE, Dirección de Metodología y Producción Estadística",
+    "url": "https://microdatos.dane.gov.co/index.php/catalog/644",
+    "url_datos": "https://microdatos.dane.gov.co/index.php/catalog/644/download/21019",
+    "acceso": "abierto",
+    "licencia": "Términos del portal de microdatos del DANE (reserva estadística, Resolución 173 de 2008); la descarga probada no pidió registro",
+    "formato": "csv|dta|sav (cada descarga trae los tres)",
+    "cobertura": {
+      "desde": 2007,
+      "hasta": 2023,
+      "huecos": "Catálogos DANE: ECP 2007 (106), 2008 (104), 2011 (281), 2013 (283), 2015 (406), 2017 (515), 2019 (644), 2021 (730), 2023 (822). La variable de religión P6945 está verificada en 2015, 2017, 2019, 2021 y 2023; en 2011 solo la participación en iglesias o grupos religiosos"
+    },
+    "unidad": "individuo (18 años o más, hogares, todo el territorio nacional; la descarga de 2019 tiene 60.576 filas de personas del hogar)",
+    "variables": [
+      "P6945 religión (1 católico, 2 protestante tradicional o no evangélico, 3 religiones orientales no cristianas, 4 ninguna, 5 evangélica y pentecostal, 6 santos de los últimos días, 7 religiones tradicionales, 8 judío, 9 agnóstico o ateo, 10 testigo de Jehová, 11 no sabe o no informa; universo: personas de 18 años o más)",
+      "P2001S4 pertenece a un grupo u organización religiosa (tabla Participación; 2019, 2021 y 2023)",
+      "P2003S4 asistió a reuniones o tuvo contacto con un grupo religioso en el último año (tabla Participación; 2019, 2021 y 2023)",
+      "tablas de Elecciones y Partidos, Democracia y Capital Social",
+      "FEX_P_CENSO_2018 factor de expansión (2019)"
+    ],
+    "modulos": [
+      "religion",
+      "opinion",
+      "politica",
+      "sociedad"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Religión de las personas de 18 años o más, ECP 2019 (P6945, ponderado con FEX_P_CENSO_2018)",
+        "valor": "católico 78,6; evangélica y pentecostal 6,3; ninguna 5,0; protestante tradicional 4,3; no sabe 3,2; religiones orientales 1,3; agnóstico o ateo 0,6; testigo de Jehová 0,6; santos de los últimos días 0,1",
+        "unidad": "% de adultos",
+        "contexto": "Calculado por verif-F10 sobre la tabla Características generales: 43.156 filas de 18 años o más, todas con P6945. Choca con ENDR 2019 (57 % católicos) y Pew 2024 (60 %): no calibrar contra este nivel sin entender el cuestionario (posible respuesta del informante por todo el hogar).",
+        "donde": "Características generales.csv, columnas P6945, P5785 y FEX_P_CENSO_2018"
+      },
+      {
+        "nombre": "Católicos sobre todas las personas ponderadas (menores incluidos), ECP 2019",
+        "valor": 56.2,
+        "unidad": "% de la población total",
+        "contexto": "Reproduce el 56 % que citan Beltrán y Larotta (2020). El denominador incluye 17.420 menores sin pregunta de religión, así que NO es la proporción de católicos entre los adultos.",
+        "donde": "Características generales.csv, columna P6945 = 1 sobre la suma de FEX_P_CENSO_2018"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es el único microdato público y nacional hallado que cruza religión con voto, partidos, democracia y capital social, y se repite cada dos años. CORREGIDO por verif-F10: el 28,5 % de filas con P6945 vacío son exactamente los 17.420 menores de 18 años (la pregunta es solo para 18 o más; los 43.156 adultos tienen todos respuesta). El 56 % de católicos que citan Beltrán y Larotta (2020) sale de dividir los católicos entre TODAS las personas ponderadas (56,2 %), menores incluidos; entre los adultos es 78,6 %. Esa cifra de adultos es mucho más alta que la de ENDR 2019 (57 %), Pew 2024 (60 %) y LAPOP 2018 (66,5 %); la tabla es de caracterización de los miembros del hogar y puede que la religión la declare un informante por todos: leer el cuestionario antes de calibrar. Código 11 = «No sabe/No informa» (el texto de la pregunta dice 99). La representatividad por región o departamento y el tamaño de la muestra por municipio no se verificaron; el diseño de 2023 estratifica por municipio, lo que podría permitir estimaciones para municipios grandes. Los títulos de los catálogos DANE de las ECP 2007, 2008, 2011, 2013, 2015, 2017, 2019, 2021 y 2023 coinciden con los códigos listados; P6945 está en 2015, 2017, 2019, 2021 y 2023, y P2001S4 y P2003S4 en 2021 y 2023 además de 2019.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl: página 200 y descarga 200 application/octet-stream (3,06 MB, zip con csv, dta y sav); csv leído con python -I: 60.576 filas, P6945 con códigos 1 a 11 y vacío; diccionario de la variable leído (universo: 18 años o más); tabla Participación con P2001S4 y P2003S4; diccionarios de 2015, 2017, 2021 y 2023 con P6945; los nueve catálogos responden 200",
+      "fecha": "2026-12"
+    },
+    "cita": "DANE (2019). Encuesta de Cultura Política - ECP 2019. DANE-DIMPE-ECP-2019. Bogotá: Archivo Nacional de Datos. https://microdatos.dane.gov.co/index.php/catalog/644"
+  },
+  {
+    "id": "rel-pew-religion-latinoamerica-2014",
+    "nombre": "Pew Research Center (2014), Religion in Latin America: Widespread Change in a Historically Catholic Region",
+    "tipo": "encuesta",
+    "productor": "Pew Research Center",
+    "url": "https://www.pewresearch.org/religion/2014/11/13/religion-in-latin-america/",
+    "url_datos": "https://www.pewresearch.org/dataset/religion-in-latin-america/",
+    "acceso": "registro_gratuito",
+    "licencia": "Términos de uso de Pew; el dataset exige una cuenta de Pew",
+    "formato": "pdf (informe, cuestionario) y dataset tras registro (formato no confirmado)",
+    "cobertura": {
+      "desde": 2013,
+      "hasta": 2014,
+      "huecos": "Un solo corte (octubre de 2013 a febrero de 2014) más estimaciones históricas 1910, 1950 y 1970 de la Base de Datos de Religiones del Mundo"
+    },
+    "unidad": "individuo (Colombia: 1.508 casos, ±3,8 puntos) y nacional para las estimaciones históricas",
+    "variables": [
+      "religión actual",
+      "religión en la crianza",
+      "bautizo",
+      "motivos de conversión",
+      "práctica y creencias",
+      "visión del papa Francisco"
+    ],
+    "modulos": [
+      "religion"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Composición religiosa de Colombia, 2013-14",
+        "valor": "católicos 79; protestantes 13; sin afiliación 6; otros 2",
+        "unidad": "% de adultos",
+        "contexto": "Encuesta cara a cara",
+        "donde": "Informe, tabla de afiliación religiosa por país"
+      },
+      {
+        "nombre": "Católicos en la crianza y hoy, Colombia",
+        "valor": "92 a 79",
+        "unidad": "% de adultos",
+        "contexto": "Pérdida neta de 13 puntos",
+        "donde": "Informe, tabla de la crianza frente a hoy"
+      },
+      {
+        "nombre": "Católicos, estimación histórica, Colombia",
+        "valor": "80 (1910), 91 (1950), 95 (1970), 79 (2014)",
+        "unidad": "% de la población",
+        "contexto": "1910-1970 de la Base de Datos de Religiones del Mundo; 2014 de la encuesta",
+        "donde": "Informe, tabla «Catholic Affiliation in Latin America» (p. 28 del PDF)"
+      },
+      {
+        "nombre": "Cambio religioso neto, Colombia",
+        "valor": "católicos -14; protestantes +11; sin afiliación +2",
+        "unidad": "puntos porcentuales",
+        "contexto": "Entradas menos salidas",
+        "donde": "Informe, tabla de entradas y salidas"
+      },
+      {
+        "nombre": "Protestantes colombianos criados católicos",
+        "valor": 74,
+        "unidad": "% de los protestantes",
+        "contexto": "El 84 % dice haber sido bautizado católico",
+        "donde": "Informe, texto del capítulo de conversión"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Las estimaciones 1910-1970 son modeladas (World Religion Database) y chocan con otras series: Latinobarómetro da 87 % católicos en 1995 y el Proyecto de Religión Mundial 95 % ese año. El corte de 2013-14 (79 %) es más alto que el de Beltrán 2010 en 16 localidades urbanas (70,9 %), lo que sugiere que el efecto urbano pesa. Sin variables políticas ni de voto.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl: informe 200 text/html; PDF completo (2,5 MB) descargado y leído con pdftotext: Colombia 79/13/6/2, 92 a 79, 74 % de protestantes criados católicos y 84 % bautizados, entradas y salidas -14/+11/+2, serie 80 (1910), 91 (1950), 95 (1970), 79 (2014) en la p. 28, n = 1.508 (±3,8); la página del dataset responde 200 y pide cuenta de Pew",
+      "fecha": "2026-12"
+    },
+    "cita": "Pew Research Center (2014). Religion in Latin America: Widespread Change in a Historically Catholic Region. Washington, D.C., 13 de noviembre de 2014."
+  },
+  {
+    "id": "rel-pew-religion-latinoamerica-2024",
+    "nombre": "Pew Research Center (2026), Religious Affiliation in Latin America: encuesta de primavera de 2024 con Colombia",
+    "tipo": "encuesta",
+    "productor": "Pew Research Center",
+    "url": "https://www.pewresearch.org/global/2026/01/21/religious-affiliation-in-latin-america/",
+    "url_datos": "https://www.pewresearch.org/dataset/spring-2024-survey-data/",
+    "acceso": "registro_gratuito",
+    "licencia": "Términos de uso de Pew; el acceso a los datos de la encuesta de actitudes globales de primavera de 2024 probablemente exige cuenta (no probado)",
+    "formato": "pdf (informe, cuestionario) y dataset tras registro (formato no confirmado)",
+    "cobertura": {
+      "desde": 2013,
+      "hasta": 2024,
+      "huecos": "Dos cortes comparables para Colombia: 2013-14 y 2024"
+    },
+    "unidad": "individuo (cara a cara, 6 países, 6.234 adultos entre el 22 de enero y el 27 de abril de 2024; Colombia 1.051 casos, ±4,3 puntos; los protestantes de Colombia son 178 casos, ±10,4 puntos)",
+    "variables": [
+      "religión actual y de crianza",
+      "retención y cambio",
+      "edad",
+      "oración",
+      "importancia de la religión",
+      "creencias"
+    ],
+    "modulos": [
+      "religion",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Composición de Colombia, 2013-14 y 2024",
+        "valor": "católicos 79 a 60; protestantes 13 a 15; sin afiliación 6 a 23",
+        "unidad": "% de adultos",
+        "contexto": "Cambio significativo en católicos y sin afiliación",
+        "donde": "Informe, tabla «Religious identity of adults in each country, by year»"
+      },
+      {
+        "nombre": "Criados católicos que ya no lo son, Colombia",
+        "valor": 22,
+        "unidad": "% de todos los adultos",
+        "contexto": "13 pasaron a sin afiliación, 8 a protestantes y 1 a otra religión",
+        "donde": "Informe, texto sobre cambio de religión"
+      },
+      {
+        "nombre": "Matriz de cambio, Colombia",
+        "valor": "católicos 79 -22 +3 = 60; protestantes 11 -5 +10 = 15; sin afiliación 5 -3 +20 = 23",
+        "unidad": "% de adultos (criados, salidas, entradas, hoy)",
+        "contexto": "Base para tasas de transición",
+        "donde": "Informe, tabla de cambio religioso por país"
+      },
+      {
+        "nombre": "Retención, Colombia",
+        "valor": "católicos 63; protestantes 65",
+        "unidad": "% de quienes fueron criados en el grupo y siguen en él",
+        "contexto": "Primavera de 2024",
+        "donde": "Informe, gráfico «Retention rates»"
+      },
+      {
+        "nombre": "Gradiente por edad, Colombia",
+        "valor": "18-34: católicos 50, protestantes 15, sin afiliación 33; 35-49: 58, 16, 25; 50 o más: 72, 16, 10",
+        "unidad": "% de adultos",
+        "contexto": "Base para la sustitución de cohortes",
+        "donde": "Informe, gráfico de afiliación por edad"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Con 178 protestantes en la muestra de Colombia, los márgenes de esa categoría son anchos. La categoría «sin afiliación» de Pew (23 %) es más alta que los 10 % de creyentes sin afiliación más 5 % de ateos y agnósticos de la ENDR 2019, lo que apunta a diferencias de redacción o de fecha; usar bandas y no un valor único. El informe no trae variables de política ni de voto.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl: informe 200; PDF (PR_2026.01.21_religion-in-latin-america_report.pdf) descargado y leído: 79 a 60, 13 a 15, 6 a 23; 22 % criados católicos que ya no lo son (13+8+1); matriz 79-22+3=60, 11-5+10=15, 5-3+20=23; retención 63 y 65; edad 50/15/33, 58/16/25, 72/16/10; n = 6.234; la página del dataset pide cuenta de Pew; el archivo de datos no se descargó",
+      "fecha": "2026-12"
+    },
+    "cita": "Pew Research Center (2026). Religious Affiliation in Latin America / Catholicism Has Declined in Latin America Over the Past Decade. Washington, D.C., 21 de enero de 2026."
+  },
+  {
+    "id": "rel-pew-futuro-religiones-colombia",
+    "nombre": "Pew Research Center, Future of World Religions Data Explorer: proyección de Colombia 2020-2070",
+    "tipo": "indice",
+    "productor": "Pew Research Center",
+    "url": "https://www.pewresearch.org/future-of-world-religions/country/colombia/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": "Términos de Pew; la página ofrece «Download data» (enlace directo no extraído)",
+    "formato": "web; los botones «Download data» arman un csv con datos incrustados en la página (population-projections-religion-in-colombia-percentage.csv y -count.csv)",
+    "cobertura": {
+      "desde": 2020,
+      "hasta": 2070,
+      "huecos": "Cortes por decenio de 2020 a 2070; 2020 se basa en censos y encuestas; el explorador publica otra vista de 2010-2070"
+    },
+    "unidad": "nacional-decenal (cortes 2020, 2030, ... 2070; porcentajes y conteos)",
+    "variables": [
+      "cristianos",
+      "sin afiliación",
+      "otras religiones",
+      "proyección de conteo y de porcentaje"
+    ],
+    "modulos": [
+      "religion",
+      "opinion"
+    ],
+    "usos": [
+      "entrada",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Colombia 2070",
+        "valor": "cristianos 75; sin afiliación 24",
+        "unidad": "% de la población",
+        "contexto": "Proyección Pew; 2020 se basa en censos y encuestas",
+        "donde": "Página del país, resumen de hallazgos"
+      },
+      {
+        "nombre": "Cristianos, Colombia, proyección 2020-2070",
+        "valor": "86,2 (2020); 83,9 (2030); 81,5 (2040); 79,2 (2050); 77,0 (2060); 75,1 (2070)",
+        "unidad": "% de la población",
+        "contexto": "Valores del csv incrustado en la página; redondeo a un decimal",
+        "donde": "Página del país, datos de «Projected percentage within Colombia»"
+      },
+      {
+        "nombre": "Sin afiliación religiosa, Colombia, proyección 2020-2070",
+        "valor": "9,9 (2020); 13,3 (2030); 16,5 (2040); 19,3 (2050); 21,8 (2060); 24,0 (2070)",
+        "unidad": "% de la población",
+        "contexto": "Otras religiones 3,8 (2020) a 0,9 (2070). La base de 2020 (9,9 % sin afiliación) está muy por debajo del 23 % que Pew mide en 2024: la trayectoria subestima el ritmo observado y solo vale como contraste",
+        "donde": "Página del país, datos de «Projected percentage within Colombia»"
+      },
+      {
+        "nombre": "Cristianos y sin afiliación, Colombia, proyección en conteo",
+        "valor": "cristianos 43,67 millones (2020) y 37,60 millones (2070); sin afiliación 5,03 millones (2020) y 12,01 millones (2070)",
+        "unidad": "personas",
+        "contexto": "Redondeo a 10.000; el csv trae un decenio por fila",
+        "donde": "Página del país, datos de «Projected count within Colombia»"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es una proyección con supuestos propios (fecundidad, cambio de religión), útil como trayectoria exógena de contraste y no como dato. El explorador lleva fecha de noviembre de 2026; confrontar con el 23 % de sin afiliación que Pew ya mide en 2024. Verificación (verif-F10): el csv de descarga viene incrustado en la página (se leyó), con 2020-2070 por decenio; la página se publicó el 18-nov-2026 y la cita con doi 10.58094/hffy-jz73 coincide.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl -sIL 200 text/html; texto leído (cristianos 75, sin afiliación 24 en 2070) y csv de porcentaje y de conteo extraídos de los datos incrustados en la página (descarga sin cuenta); no existe enlace directo al archivo",
+      "fecha": "2026-12"
+    },
+    "cita": "Hackett, C., Stonawski, M., Tong, Y. y Kramer, S. (2026). The Future of World Religions Data Explorer. Pew Research Center. doi:10.58094/hffy-jz73"
+  },
+  {
+    "id": "rel-wrp-religion-mundial-colombia",
+    "nombre": "Proyecto Religión Mundial (World Religion Data v1.1), estados 1945-2010: Colombia",
+    "tipo": "panel",
+    "productor": "Correlates of War Project (Zeev Maoz y Errol A. Henderson)",
+    "url": "https://correlatesofwar.org/data-sets/world-religion-data/",
+    "url_datos": "https://correlatesofwar.org/wp-content/uploads/WRP_national.csv",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "csv",
+    "cobertura": {
+      "desde": 1945,
+      "hasta": 2010,
+      "huecos": "Cortes cada cinco años; para Colombia hay una ruptura de fuente entre 1995 y 2000"
+    },
+    "unidad": "nacional-quinquenal (estado COL = 100)",
+    "variables": [
+      "chrstcatpct católicos",
+      "chrstprotpct protestantes",
+      "nonreligpct sin religión",
+      "pop",
+      "otras familias religiosas"
+    ],
+    "modulos": [
+      "religion"
+    ],
+    "usos": [
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Católicos, Colombia",
+        "valor": "97,4 (1970); 95,0 (1980); 94,9 (1990); 95,0 (1995); 81,0 (2000); 82,0 (2005 y 2010)",
+        "unidad": "% de la población",
+        "contexto": "El archivo guarda la proporción de 0 a 1",
+        "donde": "WRP_national.csv, filas con name = COL, columna chrstcatpct"
+      },
+      {
+        "nombre": "Protestantes, Colombia",
+        "valor": "1,0 (1970); 0,9 (1980); 1,1 (1990); 1,2 (1995); 13,5 (2000); 15,0 (2005 y 2010)",
+        "unidad": "% de la población",
+        "contexto": "El salto de 1995 a 2000 es un cambio de fuente, no demografía",
+        "donde": "WRP_national.csv, columna chrstprotpct"
+      }
+    ],
+    "calidad": "baja",
+    "notas": "Para Colombia la serie 1945-1995 es casi plana y de cifras redondas (95 %, 97 %), y entre 1995 y 2000 los protestantes pasan de 1,2 % a 13,5 %: dos fuentes empalmadas. Contradice a PROLADES (4,4 % protestantes en 1995, ver rel-beltran-2013-pluralizacion) y a Latinobarómetro (87 % católicos en 1995). Sirve para ver el orden de magnitud de 1970, no la trayectoria 1970-1995. Para 2000-2010 es coherente con Pew y WVS.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl: página 200 y WRP_national.csv 200 text/csv (871 KB) descargado; leído con python -I: 14 filas COL (state = 100) de 1945 a 2010, católicos 97,4 / 95,0 / 94,9 / 95,0 / 81,0 / 82,0 / 82,0 y protestantes 1,0 / 0,9 / 1,1 / 1,2 / 13,5 / 15,0 / 15,0 en 1970, 1980, 1990, 1995, 2000, 2005 y 2010",
+      "fecha": "2026-12"
+    },
+    "cita": "Maoz, Z. y Henderson, E. A. (2013). The World Religion Dataset, 1945-2010: Logic, Estimates, and Trends. International Interactions 39(3): 265-291. Datos: Correlates of War, World Religion Data v1.1."
+  },
+  {
+    "id": "rel-endr-2019-beltran-larotta",
+    "nombre": "Encuesta Nacional sobre Diversidad Religiosa 2019 (ENDR): Diversidad religiosa, valores y participación política en Colombia",
+    "tipo": "encuesta",
+    "productor": "Universidad Nacional de Colombia (William Mauricio Beltrán y Sonia Larotta), con Act Iglesia Sueca, World Vision y la Comisión Intereclesial de Justicia y Paz",
+    "url": "https://www.svenskakyrkan.se/filer/34555608-8b30-4aec-9d33-2c0511345e65.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf (informe de 272 páginas); microdatos no hallados publicados",
+    "cobertura": {
+      "desde": 2019,
+      "hasta": 2020,
+      "huecos": "Un solo corte, de agosto de 2019 a febrero de 2020"
+    },
+    "unidad": "individuo (11.034 entrevistas cara a cara; representativa de cinco regiones del DANE, Bogotá y San Andrés; error de 3 % con 95 % de confianza en las cinco regiones, 3 % con 94 % en Bogotá y 3,7 % con 90 % en San Andrés)",
+    "variables": [
+      "identidad religiosa",
+      "cambio de religión",
+      "importancia de la religión",
+      "práctica",
+      "creencias",
+      "identidad y militancia política",
+      "voto en el plebiscito de 2016 y en la primera vuelta de 2018",
+      "valores de género y sexualidad"
+    ],
+    "modulos": [
+      "religion",
+      "opinion",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Católicos, Colombia",
+        "valor": 57,
+        "unidad": "% de adultos",
+        "contexto": "2019; unos 13 puntos menos que en 2010",
+        "donde": "Capítulo de conclusiones sobre diversidad religiosa"
+      },
+      {
+        "nombre": "Composición",
+        "valor": "evangélicos y pentecostales cerca de 20; creyentes sin afiliación cerca de 10; agnósticos y ateos cerca de 5; otras religiones por debajo de 1",
+        "unidad": "% de adultos",
+        "contexto": "Gráficas 1 y 2",
+        "donde": "Cap. 1, Gráficas 1 y 2"
+      },
+      {
+        "nombre": "Origen de los votos NO en el plebiscito",
+        "valor": "católicos 61,5; evangélicos y pentecostales 24,6",
+        "unidad": "% de los votos NO declarados",
+        "contexto": "N = 6.657 votantes declarados",
+        "donde": "Gráfica 288"
+      },
+      {
+        "nombre": "Origen de los votos SÍ en el plebiscito",
+        "valor": "católicos 59,9; evangélicos y pentecostales 16,4",
+        "unidad": "% de los votos SÍ declarados",
+        "contexto": "N = 6.657 votantes declarados",
+        "donde": "Gráfica 288"
+      },
+      {
+        "nombre": "Religión muy importante, por voto",
+        "valor": "NO 55,3; SÍ 45,8",
+        "unidad": "% de los votantes declarados",
+        "contexto": "Gráfica 289",
+        "donde": "Cap. V"
+      },
+      {
+        "nombre": "Sesgo de recuerdo del voto",
+        "valor": "NO declarado 18,1 frente a 50,2 oficial",
+        "unidad": "% de los votantes",
+        "contexto": "Solo 18,1 % admitió haber votado NO; el resultado oficial fue 50,2 %",
+        "donde": "Cap. V, introducción a la sección del plebiscito"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Es la mejor foto reciente de la composición religiosa por región. El voto del plebiscito se preguntó tres años después y subestima el NO en más de 30 puntos; el propio informe pide leerlo con cautela (sirve para proporciones dentro de cada voto, no para niveles). Muestra probabilística estratificada por departamento; los microdatos no aparecen publicados (a solicitar a la Universidad Nacional). Contiene los resultados oficiales del plebiscito por departamento (Tabla 3). Verificación (verif-F10): las cifras del catálogo coinciden con el texto del PDF. La cifra «otras religiones por debajo de 1» sale de la Gráfica 2 y no se pudo confirmar en el texto. El informe cita para contraste ECP 2019 = 56 %, DNP 2016 = 61 % y Encuesta Mundial de Valores = 61,3 %; el 56 % de la ECP es sobre toda la población, no sobre adultos (ver rel-dane-ecp-microdatos).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl 200 application/pdf (12 MB); descargado y leído con pdftotext: 11.034 casos, 57 % católicos, Gráfica 288 (61,5 y 24,6; 59,9 y 16,4; N = 6.657), 55,3 y 45,8 por importancia, 18,1 % admitió NO frente a 50,2 % oficial, ficha técnica del Anexo 1 (agosto de 2019 a febrero de 2020)",
+      "fecha": "2026-12"
+    },
+    "cita": "Beltrán, W. M. y Larotta, S. (2020). Diversidad religiosa, valores y participación política en Colombia. Resultados de la Encuesta Nacional sobre Diversidad Religiosa 2019. Bogotá: Act Iglesia Sueca, World Vision, Comisión Intereclesial de Justicia y Paz y Universidad Nacional de Colombia. ISBN 978-958-58062-9-0 (digital)."
+  },
+  {
+    "id": "rel-beltran-2013-pluralizacion",
+    "nombre": "Beltrán (2013), Pluralización religiosa y cambio social en Colombia (síntesis de la tesis que da origen a «Del monopolio católico a la explosión pentecostal»)",
+    "tipo": "estudio",
+    "productor": "William Mauricio Beltrán Cely, Universidad Nacional de Colombia (artículo en Theologica Xaveriana)",
+    "url": "https://bffrepositorio.unal.edu.co/server/api/core/bitstreams/bfa1aaa3-0edc-467d-8b88-4ac2de88b5c8/content",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1918,
+      "hasta": 2010,
+      "huecos": "Cifras históricas dispersas (censo de 1918, Confederación Evangélica de Colombia 1937 y 1960, estimaciones de PROLADES 1951-2000); encuesta telefónica de 2010 solo urbana"
+    },
+    "unidad": "nacional (serie de protestantes de PROLADES); individuo en 16 localidades para la encuesta de 2010",
+    "variables": [
+      "población protestante estimada 1951-2000",
+      "afiliación religiosa 2010",
+      "práctica de los católicos",
+      "motivos del éxodo católico"
+    ],
+    "modulos": [
+      "religion",
+      "opinion"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Protestantes, Colombia (estimación PROLADES)",
+        "valor": "0,3 (1951); 0,9 (1964); 1,3 (1973); 2,8 (1985); 3,2 (1990); 4,4 (1995); 5,3 (2000)",
+        "unidad": "% de la población",
+        "contexto": "Población estimada de 35.000 en 1951 y 2.106.853 en 2000",
+        "donde": "Tabla «Evolución del crecimiento de la población protestante en Colombia durante la segunda mitad del siglo XX, según PROLADES»"
+      },
+      {
+        "nombre": "No católicos en el censo de 1918",
+        "valor": 0.07,
+        "unidad": "% de la población",
+        "contexto": "El censo de 1938 no preguntó filiación religiosa",
+        "donde": "Apartado histórico y nota 8"
+      },
+      {
+        "nombre": "Afiliación en 16 localidades urbanas, 2010",
+        "valor": "católicos 70,9; protestantes 16,7; ateos 2,2; agnósticos 2,5",
+        "unidad": "% de adultos",
+        "contexto": "Encuesta telefónica de 3.853 personas, mayo-agosto de 2010, error de 2,89 %",
+        "donde": "Apartado de resultados y nota 21"
+      },
+      {
+        "nombre": "Católicos «no practicantes», 2010",
+        "valor": 39,
+        "unidad": "% de los católicos",
+        "contexto": "Misma encuesta",
+        "donde": "Apartado de resultados"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Es la serie histórica de protestantes más citada para 1950-2000, pero PROLADES la construye con conteos de iglesias y estimaciones de líderes, no con encuesta. El libro completo (Beltrán, W. M. (2013). Del monopolio católico a la explosión pentecostal: pluralización religiosa, secularización y cambio social en Colombia. Bogotá: Universidad Nacional de Colombia, Centro de Estudios Sociales) no se pudo leer; su acceso abierto no se verificó. Solo este artículo fue verificado.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl 200 application/pdf; descargado y leído con pdftotext: tabla PROLADES 35.000 (1951) a 2.106.853 (2000) con 0,3; 0,9; 1,3; 2,8; 3,2; 4,4; 5,3 %; censo de 1918 0,07 %; encuesta de 2010: 3.853 personas, 70,9 / 16,7 / 2,2 / 2,5, 39 % no practicantes, error de 2,89 %",
+      "fecha": "2026-12"
+    },
+    "cita": "Beltrán Cely, W. M. (2013). Pluralización religiosa y cambio social en Colombia. Theologica Xaveriana 63(175): 57-85."
+  },
+  {
+    "id": "rel-beltran-quiroga-2017-pentecostalismo-electoral",
+    "nombre": "Beltrán y Quiroga (2017), Pentecostalismo y política electoral en Colombia (1991-2014)",
+    "tipo": "estudio",
+    "productor": "Universidad Nacional de Colombia (Grupo de Estudios Sociales de la Religión); revista Colombia Internacional",
+    "url": "https://doi.org/10.7440/colombiaint91.2017.06",
+    "url_datos": "https://revistas.uniandes.edu.co/index.php/colombia-int/article/download/2846/1487",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1991,
+      "hasta": 2014,
+      "huecos": "Narra cada elección; sin tabla municipal"
+    },
+    "unidad": "evento-electoral nacional (listas y movimientos)",
+    "variables": [
+      "votos de partidos y candidatos pentecostales por elección",
+      "estrategias de conversión de capital religioso en votos",
+      "umbrales electorales"
+    ],
+    "modulos": [
+      "religion",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "parametro",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Votos de candidatos pentecostales al Senado, 2010",
+        "valor": "más de 540.000, cerca del 5 % de la votación total",
+        "unidad": "votos y %",
+        "contexto": "El potencial electoral pentecostal sería de alrededor de 15 % del censo electoral: se convirtió cerca de un tercio",
+        "donde": "Apartado 3 (cita a Beltrán 2013, pp. 294-302)"
+      },
+      {
+        "nombre": "Protestantes en 2014",
+        "valor": "13 a 16",
+        "unidad": "% de la población",
+        "contexto": "Beltrán (2013) y Pew (2014)",
+        "donde": "Introducción"
+      },
+      {
+        "nombre": "MIRA, Senado 2014",
+        "valor": "más de 326.000 votos (2,26 %); sin escaño por el umbral de 3 %",
+        "unidad": "votos y %",
+        "contexto": "Cámara 2014: más de 411.000 votos, sobre el umbral",
+        "donde": "Apartado sobre el MIRA"
+      },
+      {
+        "nombre": "Umbral de votación para mantener personería",
+        "valor": "2 % tras la reforma de 2003; 3 % de los votos válidos tras la reforma que cita el artículo",
+        "unidad": "% de votos válidos",
+        "contexto": "Obliga a fusionarse con partidos mayores; el artículo fecha la reforma del 3 % en 2012, dato no contrastado con la norma",
+        "donde": "Apartado de la reforma política"
+      },
+      {
+        "nombre": "Votos pentecostales en Opción Ciudadana, 2014",
+        "valor": 69254,
+        "unidad": "votos",
+        "contexto": "Ninguno de los seis candidatos al Senado y tres a Cámara fue elegido; sirvieron para conservar la personería",
+        "donde": "Apartado 3"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Establece que la correspondencia entre fieles y votos «está lejos de corresponder con exactitud»: la geografía del voto sigue la ubicación de las sedes (Misión Carismática Internacional en Bogotá; Cruzada Estudiantil y Profesional en el Valle del Cauca). Cita el Convenio de Derecho Público Interno número 1 de 1997 (Decreto 354 de 1998) y la Ley 133 de 1994. Revisión por pares. Verificación (verif-F10): se leyeron en el PDF las cifras 540 mil (5 %), potencial de 15 %, 69.254, 326 mil (2,26 %), 411 mil, 2 % y 3 %; el «cerca de un tercio» es aritmética del catálogo (5/15), no una frase del artículo; la fecha de 2012 que el artículo da a la reforma del umbral de 3 % no se contrastó con la norma.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl: DOI 200 hacia revistas.uniandes.edu.co; PDF 200 application/pdf (84 KB de texto extraído) descargado y leído; confirmados 540 mil votos en 2010 (cerca del 5 %) frente a potencial de 15 %, 69.254 de Opción Ciudadana, MIRA 326 mil (2,26 %) y 411 mil, umbral 2 % y 3 %, Decreto 354 de 1998",
+      "fecha": "2026-12"
+    },
+    "cita": "Beltrán, W. M. y Quiroga, J. D. (2017). Pentecostalismo y política electoral en Colombia (1991-2014). Colombia Internacional 91: 187-212. doi:10.7440/colombiaint91.2017.06"
+  },
+  {
+    "id": "rel-beltran-creely-pentecostales-plebiscito",
+    "nombre": "Beltrán y Creely, Pentecostales, ideología de género y plebiscito por la paz. Colombia 2016 (versión original en inglés: Religions 9(12): 418, 2018)",
+    "tipo": "estudio",
+    "productor": "Universidad Nacional de Colombia y Universidad de Cambridge; Revista Colombiana de Sociología",
+    "url": "https://revistas.unal.edu.co/index.php/recs/article/view/100119",
+    "url_datos": "https://revistas.unal.edu.co/index.php/recs/article/download/100119/82564",
+    "acceso": "abierto",
+    "licencia": "Creative Commons (la revista lo indica en la primera página)",
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2016,
+      "huecos": "Cualitativo; sin tabla de votos por religión"
+    },
+    "unidad": "evento-electoral nacional (plebiscito del 2 de octubre de 2016)",
+    "variables": [
+      "discurso pentecostal contra la «ideología de género»",
+      "cartilla del Ministerio de Educación",
+      "movilización de iglesias"
+    ],
+    "modulos": [
+      "religion",
+      "politica",
+      "sociedad"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Resultado oficial del plebiscito",
+        "valor": "NO 6.431.376 (50,21 %); SÍ 6.377.482 (49,78 %); nulos 170.946; no marcados 86.243",
+        "unidad": "votos",
+        "contexto": "Registraduría Nacional, 2016",
+        "donde": "Nota 1 del artículo"
+      },
+      {
+        "nombre": "Votos de Colombia Justa Libres al Senado, 2018 (escrutinio del CNE)",
+        "valor": "463.521 más 67.168 de Claudia Rodríguez de Castellanos en la lista del Centro Democrático, total 540.689",
+        "unidad": "votos",
+        "contexto": "Contraste útil: la base de datos.gov.co da 452.149 para Colombia Justa Libres (ver rel-registraduria-senado-2018-datosgov)",
+        "donde": "Nota 2 del artículo"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Artículo de revisión: no estima el efecto del voto evangélico; documenta el mecanismo (rechazo a la «ideología de género» y a la cartilla de Educación) y la diversidad interna del voto pentecostal. La versión original en inglés (https://www.mdpi.com/2077-1444/9/12/418, DOI 10.3390/rel9120418) devolvió HTTP 403 a curl y a WebFetch; su existencia consta porque la versión en español se declara traducción de ella.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl: página y PDF en español 200 (31 páginas), descargado y leído: nota 1 con NO 6.431.376 (50,21 %), SÍ 6.377.482 (49,78 %), no marcados 86.243 y nulos 170.946; nota 2 con las cifras de Colombia Justa Libres 2018; la versión en inglés de MDPI no se reprobó",
+      "fecha": "2026-12"
+    },
+    "cita": "Beltrán, W. M. y Creely, S. (2022). Pentecostales, ideología de género y plebiscito por la paz. Colombia 2016. Revista Colombiana de Sociología 45(1): 481-511. doi:10.15446/rcs.v45n1.100119 (traducción de Religions 9(12): 418, 2018)."
+  },
+  {
+    "id": "rel-basset-2018-plebiscito-cartografia",
+    "nombre": "Basset (2018), Claves del rechazo del plebiscito para la paz en Colombia (cartografía analítica, incluye prueba del voto cristiano)",
+    "tipo": "estudio",
+    "productor": "Yann Basset, Universidad del Rosario; Estudios Políticos (Universidad de Antioquia)",
+    "url": "https://doi.org/10.17533/udea.espo.n52a12",
+    "url_datos": "https://www.redalyc.org/journal/164/16455223012/16455223012.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2014,
+      "hasta": 2016,
+      "huecos": "Compara segunda vuelta presidencial de 2014, plebiscito de 2016 y Senado de 2014 a nivel municipal; no publica la base"
+    },
+    "unidad": "municipio (cartografía de votación; sin tabla)",
+    "variables": [
+      "voto NO en el plebiscito",
+      "voto Zuluaga 2014",
+      "voto cristiano al Senado 2014 (suma de MIRA y candidatos cristianos, % municipal)"
+    ],
+    "modulos": [
+      "religion",
+      "politica",
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Correlación municipal entre voto cristiano 2014 y voto NO 2016",
+        "valor": "insignificante (sin coeficiente publicado)",
+        "unidad": "correlación",
+        "contexto": "El mapa del voto cristiano «no corresponde en nada al mapa del NO»",
+        "donde": "Sección 4, «La hipótesis del voto cristiano», Mapa 10"
+      },
+      {
+        "nombre": "Votos cristianos al Senado 2014",
+        "valor": "MIRA algo más de 325.000; ocho candidatos cristianos en otras listas con tres electos; suma algo superior a 530.000",
+        "unidad": "votos",
+        "contexto": "No es un factor decisivo del plebiscito según el autor",
+        "donde": "Sección 4 y nota 4"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Prueba clave de validación: el modelo no debe producir una relación municipal fuerte entre la fuerza de los partidos religiosos y el NO. El autor encuentra que la Misión Carismática Internacional apoyó el NO, MIRA el SÍ, y que el NO adicional vino de sectores populares urbanos y periurbanos. Usa datos de la Registraduría (plebiscito y Senado 2014) y no los publica; la réplica requiere bajar esos datos (plebiscito por municipio: F19 hdx-plebiscito-2016-municipal; Senado 2014 por municipio: Registraduría, pendiente). Verificación (verif-F10) y salvedad: el «voto cristiano» del Mapa 10 NO incluye los votos de Orlando Castañeda (Misión Carismática Internacional, la iglesia más grande y favorable al NO) porque la lista del Centro Democrático era cerrada (nota 4), e incluye los de Viviane Morales, cuyo voto fue más allá del cristiano. El texto menciona coincidencias NO-voto cristiano en el Eje Cafetero y en el norte de la sabana de Bogotá y el Valle del Cauca. La correlación «insignificante» no tiene coeficiente publicado, así que la prueba de validación es cualitativa y excluye a la iglesia que más apoyó el NO.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl: PDF de Redalyc 200 y DOI 200 (redirige a revistas.udea.edu.co); PDF de 10 páginas descargado y leído: sección 4 con «no corresponde en nada al mapa del NO», correlación insignificante, MIRA algo más de 325.000, ocho candidatos con tres electos, suma algo superior a 530.000, nota 4 sobre Castañeda",
+      "fecha": "2026-12"
+    },
+    "cita": "Basset, Y. (2018). Claves del rechazo del plebiscito para la paz en Colombia. Estudios Políticos (Universidad de Antioquia) 52: 241-265. doi:10.17533/udea.espo.n52a12"
+  },
+  {
+    "id": "rel-moe-2019-religion-y-politica",
+    "nombre": "MOE (2019), Religión y política: capítulo 4, Impacto de los partidos políticos evangélicos en los comicios colombianos (1991-2018)",
+    "tipo": "documento",
+    "productor": "Misión de Observación Electoral (MOE), con datos de la Registraduría",
+    "url": "https://moe.org.co/wp-content/uploads/2019/04/Libro_ReligionYPolitica_WEB-2.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 1991,
+      "hasta": 2018,
+      "huecos": "Solo hasta las elecciones de 2018; no incluye 2022 ni 2026"
+    },
+    "unidad": "nacional-cuatrienal (curules y votos por partido evangélico y periodo legislativo)",
+    "variables": [
+      "curules",
+      "votos",
+      "partidos y movimientos evangélicos",
+      "alianzas con partidos no confesionales"
+    ],
+    "modulos": [
+      "religion",
+      "politica"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Curules evangélicas y votos",
+        "valor": "1991-94: 3 curules y 114.089 votos; 2018-22: 10 curules y cerca de 1,5 millones de votos",
+        "unidad": "curules y votos",
+        "contexto": "Incluye candidatos de MIRA, Colombia Justa Libres y evangélicos en listas de Cambio Radical, Liberal, de la U y Centro Democrático",
+        "donde": "Capítulo 4, Tabla 2 (pp. 67-70)"
+      },
+      {
+        "nombre": "Población evangélica de Colombia",
+        "valor": 20,
+        "unidad": "%",
+        "contexto": "Cifra de Calderón (2017) que reproduce la Tabla 1 (Colombia 20 %); el texto de la MOE no compara con Pew (el 13 % de protestantes de Colombia es de Pew 2014, no del texto de la MOE)",
+        "donde": "Capítulo 4, Tabla 1 (p. 65) y texto"
+      },
+      {
+        "nombre": "Estrategia posterior a la reforma política de 2003",
+        "valor": "umbral de 2 % y alianza con partidos mayores (Cambio Radical 2006, La U 2010, Centro Democrático 2014 y de nuevo Cambio Radical 2017 en el caso de la Misión Carismática Internacional)",
+        "unidad": "regla",
+        "contexto": "Solo MIRA se mantuvo independiente",
+        "donde": "Capítulo 4, apartado de estrategias"
+      }
+    ],
+    "calidad": "media",
+    "notas": "La Tabla 2 tiene el texto de las celdas desordenado en la extracción; se leyeron los totales del texto y no las filas. Mezcla evangélicos en partidos propios y en listas ajenas. Reúne la evidencia de que los partidos evangélicos son microempresas de un líder carismático con base en una megaiglesia. Verificación (verif-F10): Tabla 2 (pp. 67-70) con 3 curules y 114.089 votos en 1991-1994; el texto dice «10 curules y casi un millón y medio de votos» en el último periodo; estrategia 2 % y alianzas Cambio Radical 2006, La U 2010, Centro Democrático 2014 y Cambio Radical 2017 confirmadas; «microempresas electorales» aparece en el texto (cita de Moreno 2015).",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl: PDF 200 (5,3 MB), descargado y leído con pdftotext (108 páginas); confirmados 3 curules y 114.089 votos, 10 curules y casi un millón y medio, Tabla 1 con Colombia 20 %, estrategia posterior a la reforma de 2003",
+      "fecha": "2026-12"
+    },
+    "cita": "Misión de Observación Electoral (2019). Religión y política. Cómo la religión está relacionada con la política en cada uno de los países de América Latina. Bogotá: MOE. ISBN 978-958-56874-8-6."
+  },
+  {
+    "id": "rel-registraduria-senado-2018-datosgov",
+    "nombre": "Resultados electorales 2018, Senado de la República, por mesa (incluye MIRA y Colombia Justa Libres)",
+    "tipo": "api",
+    "productor": "Registraduría Nacional del Estado Civil, publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/75f2-fe2s",
+    "url_datos": "https://www.datos.gov.co/resource/75f2-fe2s.json",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "csv|json|api (Socrata)",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2018,
+      "huecos": "Solo la elección de 2018 (5.191.659 filas); no está 2014 ni 2022"
+    },
+    "unidad": "mesa de votación (departamento, municipio, zona, puesto, mesa, partido, candidato, votos); agregable a municipio",
+    "variables": [
+      "ncircunscripcion",
+      "ndepto",
+      "nmpio",
+      "zz",
+      "pp",
+      "npuesto",
+      "mesa",
+      "partido",
+      "candidato",
+      "votos"
+    ],
+    "modulos": [
+      "religion",
+      "politica",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Votos nacionales MIRA, Senado 2018",
+        "valor": 491499,
+        "unidad": "votos",
+        "contexto": "Suma de mesas de la base; La Silla Vacía cita 501.489 en el preconteo",
+        "donde": "Consulta SODA agrupada por partido"
+      },
+      {
+        "nombre": "Votos nacionales Colombia Justa Libres, Senado 2018",
+        "valor": 452149,
+        "unidad": "votos",
+        "contexto": "Suma de mesas de la base",
+        "donde": "Consulta SODA agrupada por partido"
+      },
+      {
+        "nombre": "Pares departamento-municipio con votos de MIRA o Colombia Justa Libres",
+        "valor": 1139,
+        "unidad": "municipios (por nombre)",
+        "contexto": "2.210 combinaciones municipio-partido; Bogotá aportó 120.823 (CJL) y 113.976 (MIRA)",
+        "donde": "Consulta SODA agrupada por departamento, municipio y partido"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La base trae solo el nombre del municipio, sin código DIVIPOLA: hay que cruzar por nombre y departamento. No dice si es preconteo o escrutinio y sus totales difieren del preconteo citado por la prensa (MIRA 491.499 frente a 501.489): reconciliar antes de calibrar. El agregado por municipio de MIRA y CJL (208 KB) quedó solo en la carpeta de descargas. La descarga completa en csv pesa varios cientos de MB. Verificación (verif-F10): 5.191.659 filas, MIRA 491.499 y Colombia Justa Libres 452.149 reproducidos con consultas SODA; las 2.210 combinaciones departamento-municipio-partido y los 1.139 pares incluyen 59 «municipios» del seudodepartamento CONSULADOS (17.090 votos), de modo que en el país son unos 1.080 municipios. Contraste: Beltrán y Creely (nota 2) citan 463.521 votos del CNE para Colombia Justa Libres más 67.168 de Claudia Rodríguez de Castellanos en la lista del Centro Democrático (540.689), frente a 452.149 de esta base: la base parece preconteo, no escrutinio. La cifra de 501.489 de MIRA que se atribuye a La Silla Vacía no se pudo confirmar en esta ronda.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl 200 application/json (API SODA) y la página 200; select count(*) = 5.191.659; agregación por partido: MIRA 491.499, Colombia Justa Libres 452.149; por municipio: 2.210 combinaciones y 1.139 pares (Bogotá 120.823 y 113.976); metadatos con licencia CC BY-SA 4.0; la descarga completa no se ejecutó por tamaño",
+      "fecha": "2026-12"
+    },
+    "cita": "Registraduría Nacional del Estado Civil (2018). Resultados electorales 2018, Senado de la República. datos.gov.co, conjunto 75f2-fe2s."
+  },
+  {
+    "id": "rel-registraduria-camara-2018-datosgov",
+    "nombre": "Resultados electorales 2018, Cámara de Representantes, por mesa",
+    "tipo": "api",
+    "productor": "Registraduría Nacional del Estado Civil, publicado en datos.gov.co",
+    "url": "https://www.datos.gov.co/d/vkjr-c6fe",
+    "url_datos": "https://www.datos.gov.co/resource/vkjr-c6fe.json",
+    "acceso": "abierto",
+    "licencia": "Creative Commons Atribución-CompartirIgual 4.0",
+    "formato": "csv|json|api (Socrata)",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2018,
+      "huecos": "Solo 2018 (4.135.369 filas)"
+    },
+    "unidad": "mesa de votación (mismas columnas que el Senado)",
+    "variables": [
+      "ncircunscripcion",
+      "ndepto",
+      "nmpio",
+      "zz",
+      "pp",
+      "npuesto",
+      "mesa",
+      "partido",
+      "candidato",
+      "votos"
+    ],
+    "modulos": [
+      "religion",
+      "politica",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Votos nacionales MIRA, Cámara 2018",
+        "valor": 576998,
+        "unidad": "votos",
+        "contexto": "Suma de mesas",
+        "donde": "Consulta SODA agrupada por partido"
+      },
+      {
+        "nombre": "Votos nacionales Colombia Justa Libres, Cámara 2018",
+        "valor": 191109,
+        "unidad": "votos",
+        "contexto": "Suma de mesas",
+        "donde": "Consulta SODA agrupada por partido"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Sirve junto con el Senado de 2018 para separar el voto de maquinaria de iglesia del voto de opinión. Mismas advertencias: sin DIVIPOLA y sin marca de preconteo o escrutinio.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl 200 application/json (API SODA); count(*) = 4.135.369; agregación por partido: MIRA 576.998 y Colombia Justa Libres 191.109",
+      "fecha": "2026-12"
+    },
+    "cita": "Registraduría Nacional del Estado Civil (2018). Resultados electorales 2018, Cámara de Representantes. datos.gov.co, conjunto vkjr-c6fe."
+  },
+  {
+    "id": "rel-registraduria-historico-plebiscito-2016",
+    "nombre": "Registraduría Nacional: resultados por municipio del plebiscito de 2016 y de elecciones anteriores y posteriores a 2018",
+    "tipo": "portal",
+    "productor": "Registraduría Nacional del Estado Civil",
+    "url": "http://elecciones.registraduria.gov.co/esc_plebi_2016/",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "web y archivos (por confirmar)",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2016,
+      "huecos": "Pendiente: no se pudo abrir el sitio; los años y niveles de detalle de los demás procesos (Senado 1990-2014 y 2022, presidencial) no están confirmados"
+    },
+    "unidad": "municipio (y mesa en algunas elecciones)",
+    "variables": [
+      "votos por opción y municipio en el plebiscito",
+      "votos por candidato, partido y municipio en elecciones de Congreso"
+    ],
+    "modulos": [
+      "religion",
+      "politica",
+      "territorio"
+    ],
+    "usos": [
+      "calibracion",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Plebiscito del 2 de octubre de 2016",
+        "valor": "NO 6.431.376 (50,21 %); SÍ 6.377.482 (49,78 %)",
+        "unidad": "votos",
+        "contexto": "Registraduría, tomado de Beltrán y Creely (2022), nota 1",
+        "donde": "Revista Colombiana de Sociología 45(1), p. 482"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "La URL es la que cita Basset (2018, referencia 17) como fuente del plebiscito. Es el camino para los años 1990-2014 y 2022 de los resultados por municipio de MIRA y Colombia Justa Libres, que datos.gov.co no trae. El sitio www.registraduria.gov.co devolvió 403 a curl y a WebFetch (protección contra automatización) y el subdominio de elecciones no respondió. Habrá que bajar los archivos con navegador. Para el plebiscito por municipio ya hay copias catalogadas por otros agentes: F19 hdx-plebiscito-2016-municipal (el xls de HDX respondió 200 al probarlo aquí) y F07 lara-rodriguez-plebiscito-2016-municipal (Dataverse); y F07 registraduria-historico-resultados cubre el portal histórico. Verificación (verif-F10): el portal existe: la captura de Wayback Machine del 21-abr-2024 muestra «Divulgación Plebiscito 2016» con búsqueda por departamento y municipio de las actas generales de escrutinio (E24, E26), es decir documentos y no una tabla; el sitio en vivo sigue sin responder a curl (código 000) y www.registraduria.gov.co devuelve 403.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F10: curl -sIL devuelve 000 (sin respuesta) en elecciones.registraduria.gov.co y 403 en www.registraduria.gov.co; la captura de Wayback Machine de 21-abr-2024 confirma que el portal existe y trae actas de escrutinio por municipio; sin datos descargados",
+      "fecha": "2026-12"
+    },
+    "cita": "Registraduría Nacional del Estado Civil (2016). Plebiscito 2016. http://elecciones.registraduria.gov.co/esc_plebi_2016/ (según Basset 2018, referencia 17)."
+  },
+  {
+    "id": "rel-flacso-2023-tesis-mira-cjl",
+    "nombre": "Novoa García (2023), Estrategias de la Iglesia Evangélica para la participación política en Colombia (tesis de maestría FLACSO Ecuador, código TFLACSO-2023JJNG), con tablas de los municipios que concentran el voto de 2018 según el índice",
+    "tipo": "estudio",
+    "productor": "FLACSO Ecuador (repositorio institucional); autor Jhony Javier Novoa García",
+    "url": "https://repositorio.flacsoandes.edu.ec/handle/10469/19665",
+    "url_datos": "https://repositorio.flacsoandes.edu.ec/bitstream/10469/19665/2/TFLACSO-2023JJNG.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2018,
+      "huecos": "Solo se vio el índice en un resultado de búsqueda (Tabla 3.3 de Colombia Justa Libres y Tabla 3.4 de MIRA, municipios que concentraron la votación al Senado de 2018); el PDF no se pudo leer"
+    },
+    "unidad": "municipio",
+    "variables": [
+      "municipios con mayor votación al Senado de Colombia Justa Libres y de MIRA en 2018"
+    ],
+    "modulos": [
+      "religion",
+      "politica",
+      "territorio"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Título, autor, fecha (septiembre de 2023) y palabras clave confirmados con los metadatos de la captura de Wayback Machine del 13-may-2025; el repositorio devuelve 403 a curl y el PDF no está archivado, de modo que las Tablas 3.3 (Colombia Justa Libres) y 3.4 (MIRA) y su contenido siguen sin verificar. Se cataloga como pista; si las tablas coinciden con la agregación de datos.gov.co, sirve de control cruzado. Tesis, sin revisión por pares.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F10: curl devuelve 403 en la página y en el PDF; la página archivada en Wayback Machine (13-may-2025) responde 200 y da título, autor, fecha, editorial y palabras clave; el PDF no está archivado (sin lectura de las tablas)",
+      "fecha": "2026-12"
+    },
+    "cita": "Novoa García, J. J. (2023). Estrategias de la Iglesia Evangélica para la participación política en Colombia. Tesis de maestría. Quito: FLACSO Ecuador. https://repositorio.flacsoandes.edu.ec/handle/10469/19665"
+  },
+  {
+    "id": "rel-mininterior-registro-entidades-religiosas",
+    "nombre": "Registro Público de Entidades Religiosas (Dirección de Asuntos Religiosos, Ministerio del Interior)",
+    "tipo": "portal",
+    "productor": "Ministerio del Interior, Dirección de Asuntos Religiosos",
+    "url": "https://www.mininterior.gov.co/direccion-de-asuntos-religiosos/",
+    "url_datos": null,
+    "acceso": "solicitud",
+    "licencia": null,
+    "formato": "certificados en línea; sin conjunto de datos abiertos hallado",
+    "cobertura": {
+      "desde": 2015,
+      "hasta": 2026,
+      "huecos": "El año de inicio del registro (2015, según el Decreto 1066) no se confirmó. No hay conjunto de datos público: consultas al catálogo de datos.gov.co con «entidades religiosas», «iglesias», «cultos» y «libertad religiosa» solo devolvieron inventarios locales (Pereira, Yopal, Facatativá) y ninguna base nacional"
+    },
+    "unidad": "entidad religiosa (con personería jurídica especial o extendida); sin municipio publicado",
+    "variables": [
+      "nombre de la entidad",
+      "tipo de personería",
+      "representante legal",
+      "estado del registro"
+    ],
+    "modulos": [
+      "religion",
+      "estado"
+    ],
+    "usos": [
+      "calibracion",
+      "estructura"
+    ],
+    "parametros": [
+      {
+        "nombre": "Comunidades de fe registradas",
+        "valor": "más de 12.000",
+        "unidad": "entidades",
+        "contexto": "Portada de la Dirección, convocatoria «La fe cuenta», 2026",
+        "donde": "Portada del sitio de la Dirección de Asuntos Religiosos"
+      },
+      {
+        "nombre": "Entidades registradas según su personería",
+        "valor": "7.627 (1.053 con personería especial; 6.573 extendida)",
+        "unidad": "entidades",
+        "contexto": "Informe de gestión de la Dirección, edición de 2019",
+        "donde": "Informe de gestión (ver rel-mininterior-dar-informe-gestion)"
+      }
+    ],
+    "calidad": "media",
+    "notas": "El crecimiento de 7.627 a más de 12.000 indica la dinámica, pero las dos cifras vienen de fuentes distintas (informe y portada) y la suma del informe no cierra (1.053 + 6.573 = 7.626). El registro nace de la Ley 133 de 1994 y se rige por el Decreto 1066 de 2015. La portada anuncia la adhesión de 2026 al Convenio de Derecho Público Interno No. 2 (Decreto 0922 de 2023) y la elección en 2026 del representante de las iglesias ante el Consejo Nacional de Paz. Los datos por municipio o por confesión requieren derecho de petición.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F10: curl -sIL 200 text/html; la portada dice «más de 12.000 comunidades de fe registradas» en la convocatoria «La fe cuenta»; no hay conjunto de datos descargable",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio del Interior, Dirección de Asuntos Religiosos. Registro Público de Entidades Religiosas. https://www.mininterior.gov.co/direccion-de-asuntos-religiosos/ (consultado en diciembre de 2026)."
+  },
+  {
+    "id": "rel-mininterior-dar-informe-gestion",
+    "nombre": "El recorrido de la Política Pública de Libertad Religiosa: Informe de Gestión de la Dirección de Asuntos Religiosos (edición 2019)",
+    "tipo": "documento",
+    "productor": "Ministerio del Interior, Dirección de Asuntos Religiosos",
+    "url": "https://www.mininterior.gov.co/wp-content/uploads/2025/12/informe-de-gestion-de-la-direccion.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2014,
+      "hasta": 2019,
+      "huecos": "Informe institucional de 13 páginas; sin series anuales"
+    },
+    "unidad": "nacional (conteos de entidades, mesas y acciones)",
+    "variables": [
+      "entidades registradas por tipo de personería",
+      "problemáticas que reporta el sector religioso",
+      "políticas públicas territoriales expedidas",
+      "mesas interinstitucionales"
+    ],
+    "modulos": [
+      "religion",
+      "estado"
+    ],
+    "usos": [
+      "estructura",
+      "calibracion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Entidades religiosas registradas",
+        "valor": 7627,
+        "unidad": "entidades",
+        "contexto": "1.053 con personería especial y 6.573 extendida",
+        "donde": "Gráfico «Registro de Entidades Religiosas según su personería jurídica» (numeración del informe: p. 7)"
+      },
+      {
+        "nombre": "Entidades caracterizadas en el primer instrumento",
+        "valor": 703,
+        "unidad": "entidades",
+        "contexto": "Cundinamarca, localidad 13 de Bogotá y otras",
+        "donde": "Numeración del informe: p. 4"
+      },
+      {
+        "nombre": "Líderes interreligiosos que participaron en la asistencia técnica",
+        "valor": 5864,
+        "unidad": "personas",
+        "contexto": "46 acciones de asistencia técnica",
+        "donde": "Numeración del informe: p. 4"
+      },
+      {
+        "nombre": "Mesas departamentales y nacionales de formulación de la política",
+        "valor": "32 y 5",
+        "unidad": "mesas",
+        "contexto": "Inicio de la formulación en 2016",
+        "donde": "Numeración del informe: p. 2"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Documento de balance de una dependencia (habla del sector religioso como «uno de los mayores aliados del Gobierno»); sirve para estructura y conteos, no como evaluación. El texto indica la edición de 2019 aunque el archivo está subido en 2025.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl 200 application/pdf; PDF de 13 páginas descargado y leído: total registradas 7.627 (1.053 especial y 6.573 extendida; la suma da 7.626), 703 entidades caracterizadas, 46 acciones de asistencia técnica con más de 5.864 líderes, 32 mesas departamentales y 5 nacionales",
+      "fecha": "2026-12"
+    },
+    "cita": "Ministerio del Interior, Dirección de Asuntos Religiosos (2019). El recorrido de la Política Pública de Libertad Religiosa. Informe de Gestión. Bogotá."
+  },
+  {
+    "id": "rel-ley-133-1994-libertad-religiosa",
+    "nombre": "Ley Estatutaria 133 de 1994: libertad religiosa y de cultos",
+    "tipo": "documento",
+    "productor": "Congreso de la República",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0133_1994.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1994,
+      "hasta": 1994,
+      "huecos": null
+    },
+    "unidad": "norma",
+    "variables": [
+      "personería jurídica de entidades religiosas",
+      "convenios con el Estado",
+      "igualdad de las confesiones"
+    ],
+    "modulos": [
+      "religion",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Base del registro de entidades y de los convenios de derecho público interno (el primero, de 1997, por el Decreto 354 de 1998 según Beltrán y Quiroga 2017). Solo se comprobó que la página responde; el articulado no se leyó.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl -sIL 200 text/html; página leída: título «Por la cual se desarrolla el Derecho de Libertad Religiosa y de Cultos, reconocido en el artículo 19 de la Constitución Política» (26 de mayo de 1994); el articulado no se revisó",
+      "fecha": "2026-12"
+    },
+    "cita": "Congreso de la República de Colombia (1994). Ley 133 de 1994, por la cual se desarrolla el derecho de libertad religiosa y de cultos."
+  },
+  {
+    "id": "rel-corte-c027-1993-concordato",
+    "nombre": "Sentencia C-027 de 1993 de la Corte Constitucional: revisión del Concordato (Ley 20 de 1974)",
+    "tipo": "documento",
+    "productor": "Corte Constitucional de Colombia",
+    "url": "https://www.corteconstitucional.gov.co/relatoria/1993/C-027-93.htm",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1993,
+      "hasta": 1993,
+      "huecos": null
+    },
+    "unidad": "sentencia",
+    "variables": [
+      "artículos del Concordato declarados exequibles o inexequibles"
+    ],
+    "modulos": [
+      "religion",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "El texto examina la Ley 20 de 1974 como «tratado sui géneris» (verificado en el texto). Define qué privilegios de la Iglesia católica sobrevivieron a la Constitución de 1991. La parte resolutiva no se leyó completa.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl 200 text/html (1,1 MB); texto con «tratado sui géneris» y Ley 20 de 1974 confirmados; la parte resolutiva no se leyó",
+      "fecha": "2026-12"
+    },
+    "cita": "Corte Constitucional (1993). Sentencia C-027 de 1993 (5 de febrero). Bogotá."
+  },
+  {
+    "id": "rel-decreto-437-2018-politica-libertad-religiosa",
+    "nombre": "Decreto 437 de 2018: Política Pública Integral de Libertad Religiosa y de Cultos (capítulo 4, título 2, parte 4, libro 2 del Decreto 1066 de 2015)",
+    "tipo": "documento",
+    "productor": "Presidencia de la República y Ministerio del Interior",
+    "url": "https://www.mininterior.gov.co/wp-content/uploads/2025/12/decreto_437_del_06_marzo_de_2018.pdf",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2018,
+      "huecos": null
+    },
+    "unidad": "norma",
+    "variables": [
+      "líneas de acción de la política pública",
+      "instancias de participación del sector religioso"
+    ],
+    "modulos": [
+      "religion",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Muestra al Estado como regulador y socio de las iglesias (instancias, convenios, caracterización). Se leyó el encabezado y los considerandos.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl 200 application/pdf; PDF de 19 páginas descargado: encabezado «Por el cual se adiciona el Capítulo 4 al Título 2 de la Parte 4 del Libro 2 del Decreto 1066 de 2015 ... Política Pública Integral de Libertad Religiosa y de Cultos»",
+      "fecha": "2026-12"
+    },
+    "cita": "Presidencia de la República (2018). Decreto 437 del 6 de marzo de 2018. Bogotá."
+  },
+  {
+    "id": "rel-constitucion-1991-art-19-libertad-cultos",
+    "nombre": "Constitución Política de 1991, artículo 19 (libertad de cultos; igualdad de confesiones e iglesias)",
+    "tipo": "documento",
+    "productor": "Asamblea Nacional Constituyente; texto en el sitio de la Secretaría del Senado",
+    "url": "http://www.secretariasenado.gov.co/senado/basedoc/constitucion_politica_1991.html",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1991,
+      "hasta": 1991,
+      "huecos": null
+    },
+    "unidad": "norma",
+    "variables": [
+      "libertad de cultos",
+      "no confesionalidad del Estado"
+    ],
+    "modulos": [
+      "religion",
+      "estado"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "El texto del artículo 19 se leyó en la página: «Se garantiza la libertad de cultos... Todas las confesiones religiosas e iglesias son igualmente libres ante la ley.» MOE (2019) y Beltrán y Quiroga (2017) lo toman como el punto de ruptura del monopolio católico.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl 200 text/html; el texto del artículo 19 («Se garantiza la libertad de cultos... Todas las confesiones religiosas e iglesias son igualmente libres ante la ley») localizado en la página",
+      "fecha": "2026-12"
+    },
+    "cita": "Constitución Política de Colombia (1991), artículo 19."
+  },
+  {
+    "id": "rel-drclas-campos-2003-comision-conciliacion",
+    "nombre": "Campos (2003), The National Conciliation Commission: A Hope for Peace (ReVista, Harvard)",
+    "tipo": "documento",
+    "productor": "Alvaro Campos, exsecretario ejecutivo de la Comisión de Conciliación Nacional; ReVista, Harvard David Rockefeller Center",
+    "url": "https://revista.drclas.harvard.edu/the-national-conciliation-commission",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "html",
+    "cobertura": {
+      "desde": 1995,
+      "hasta": 2003,
+      "huecos": "Testimonio de parte, hasta 2003"
+    },
+    "unidad": "evento (creación, verificación de acuerdos, mesas)",
+    "variables": [
+      "creación de la Comisión de Conciliación Nacional",
+      "verificación del acuerdo gobierno-ELN de octubre de 1997",
+      "participación de monseñor Giraldo en la mesa 1998-2002"
+    ],
+    "modulos": [
+      "religion",
+      "alianzas",
+      "territorio"
+    ],
+    "usos": [
+      "estructura",
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Creación de la Comisión de Conciliación Nacional",
+        "valor": "4 de agosto de 1995, por el presidente de la Conferencia Episcopal",
+        "unidad": "fecha",
+        "contexto": "Quince miembros de distintos sectores",
+        "donde": "Texto del artículo, párrafo sobre la creación de la Comisión"
+      },
+      {
+        "nombre": "Primer acuerdo gobierno-ELN verificado",
+        "valor": "25 de octubre de 1997 (liberación de tres observadores de la OEA)",
+        "unidad": "fecha",
+        "contexto": "Verificación en Granada y Cocorná, Antioquia",
+        "donde": "Texto del artículo, apertura"
+      }
+    ],
+    "calidad": "media",
+    "notas": "Testimonio de un participante; los hechos de fecha y de composición son verificables con otros documentos. Con Basset y MOE muestra a la Iglesia como mediadora aceptada por ambos lados. No sustituye un análisis cuantitativo de los procesos de paz.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl 200 text/html; texto leído: comisión creada el 4-ago-1995 por el presidente de la Conferencia Episcopal, quince miembros, primer acuerdo gobierno-ELN el 25-oct-1997 con tres observadores de la OEA, verificación en Granada y Cocorná, monseñor Giraldo en la mesa 1998-2002",
+      "fecha": "2026-12"
+    },
+    "cita": "Campos, A. (2003). The National Conciliation Commission: A Hope for Peace. ReVista: Harvard Review of Latin America, 9 de mayo de 2003."
+  },
+  {
+    "id": "rel-cec-huellas-de-paz-y-reconciliacion",
+    "nombre": "Huellas de paz y reconciliación (Conferencia Episcopal de Colombia y Secretariado Nacional de Pastoral Social, investigación de 2016-2017)",
+    "tipo": "documento",
+    "productor": "Conferencia Episcopal de Colombia; Secretariado Nacional de Pastoral Social",
+    "url": "https://www.eltiempo.com/politica/proceso-de-paz/libro-de-la-iglesia-sobre-su-participacion-en-los-temas-de-paz-621015",
+    "url_datos": null,
+    "acceso": "no_disponible",
+    "licencia": null,
+    "formato": "libro (no se halló el enlace de descarga)",
+    "cobertura": {
+      "desde": 1853,
+      "hasta": 2016,
+      "huecos": "Cobertura del libro según la prensa; el texto del libro no se leyó"
+    },
+    "unidad": "evento (iniciativas de paz de la Iglesia católica)",
+    "variables": [
+      "iniciativas de paz y reconciliación de la Iglesia católica",
+      "acompañamiento de procesos de paz"
+    ],
+    "modulos": [
+      "religion",
+      "alianzas"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "La URL es la nota de El Tiempo que describe el libro (la página la fecha el 26 de septiembre de 2021); no hay enlace al libro. Pendiente localizarlo en el sitio de la Conferencia Episcopal (episcopado.org responde 200, pero no se buscó dentro). Es fuente de parte: la Iglesia cuenta su propia historia.",
+    "verificado": {
+      "estado": "solo_pagina",
+      "como": "verif-F10: curl 200 text/html; la nota de El Tiempo (26-sep-2021) describe el libro de la Conferencia Episcopal y el Secretariado Nacional de Pastoral Social con la cobertura 1853-2016; no hay enlace al libro",
+      "fecha": "2026-12"
+    },
+    "cita": "Conferencia Episcopal de Colombia y Secretariado Nacional de Pastoral Social. Huellas de paz y reconciliación. Reseñado en El Tiempo, 26 de septiembre de 2021."
+  },
+  {
+    "id": "rel-costa-marcantonio-rocha-pentecostales-recesion",
+    "nombre": "Costa, Marcantonio y Rocha (2022), Stop Suffering! Economic Downturns and Pentecostal Upsurge (Brasil), con paquete de replicación",
+    "tipo": "replicacion",
+    "productor": "Universidad de Delaware, FGV EPGE y FGV EAESP; Journal of the European Economic Association",
+    "url": "https://doi.org/10.7910/DVN/ER6GXQ",
+    "url_datos": "https://osf.io/download/5dfa618aa95d73000a395988/",
+    "acceso": "abierto",
+    "licencia": "CC0 1.0 (Dataverse)",
+    "formato": "dta|do|zip (censos brasileños 1980-2010, TSE, Cesop); el preprint en pdf",
+    "cobertura": {
+      "desde": 1980,
+      "hasta": 2018,
+      "huecos": "Brasil, no Colombia; el paquete pesa varios GB (censos de 1 GB cada uno). url_datos es el preprint en pdf de OSF"
+    },
+    "unidad": "microrregión (Brasil), con microdatos del censo y resultados electorales",
+    "variables": [
+      "afiliación pentecostal por microrregión",
+      "aranceles regionales 1990-1995",
+      "votos a candidatos pentecostales"
+    ],
+    "modulos": [
+      "religion",
+      "economia",
+      "parametros"
+    ],
+    "usos": [
+      "parametro"
+    ],
+    "parametros": [
+      {
+        "nombre": "Efecto de 1 desviación estándar menos de aranceles (0,038) en pentecostales per cápita",
+        "valor": "+6,1 puntos logarítmicos entre 1991 y 2000 (coeficiente 1,603)",
+        "unidad": "log puntos",
+        "contexto": "Equivale al 21 % de una desviación estándar del crecimiento pentecostal local; Brasil",
+        "donde": "Documento de OSF fechado 19-may-2022, Tabla 1, columna 4"
+      },
+      {
+        "nombre": "Efecto en el voto a candidatos pentecostales, elección de 2014",
+        "valor": "+2",
+        "unidad": "puntos porcentuales de voto por desviación estándar",
+        "contexto": "Mismo choque arancelario; Brasil",
+        "donde": "Documento de OSF fechado 19-may-2022, introducción"
+      }
+    ],
+    "calidad": "alta",
+    "notas": "Mecanismo causal creíble (choque económico regional, más pentecostalismo y más voto pentecostal), pero estimado para Brasil en los años noventa; su transferencia a Colombia es una hipótesis. CORREGIDO por verif-F10: el archivo de OSF (url_datos) no es el preprint «v1 de 2019» sino el documento fechado 19-may-2022 (creado en OSF en dic-2019, modificado el 19-may-2022); los valores 1,603, 0,038, 6,1, 21 % y +2 puntos coinciden con ese documento y pueden diferir de la versión publicada en JEEA. En el mismo documento el efecto 1991-2010 es 4,6 log-puntos (Tabla 1, Panel B, columna 4: 1,207). El paquete de replicación (Dataverse, CC0, 13 archivos) incluye workfiles.zip de 11 MB. No se halló un análogo identificado para Colombia.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: API de Dataverse 200 (CC0 1.0, 13 archivos, trae __MASTER.do y workfiles.zip de 11 MB); la página del DOI responde 202 (reto anti-bot) a curl; documento de OSF descargado (5,0 MB, fecha 19-may-2022) y leído con pdftotext: Tabla 1, columna 4, Panel A, coeficiente 1,603 con una desviación estándar de 0,038 = 6,1 log-puntos (21 % de una desviación estándar); +2 puntos de voto pentecostal en 2014 en la introducción",
+      "fecha": "2026-12"
+    },
+    "cita": "Costa, F., Marcantonio, A. y Rocha, R. (2022). Stop suffering! Economic downturns and pentecostal upsurge. Journal of the European Economic Association. Replication data: Harvard Dataverse, doi:10.7910/DVN/ER6GXQ. Preprint: doi:10.31235/osf.io/9g5fv."
+  },
+  {
+    "id": "rel-plata-plata-2022-iglesias-representaciones-paz",
+    "nombre": "Plata Rodríguez y Plata Quezada (2022), Las iglesias cristianas y sus representaciones de paz en Colombia",
+    "tipo": "estudio",
+    "productor": "Universidad Industrial de Santander y Universidad de Antioquia; Estudios Políticos",
+    "url": "https://doi.org/10.17533/udea.espo.n65a08",
+    "url_datos": "https://www.redalyc.org/journal/164/16475146008/16475146008.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2016,
+      "hasta": 2016,
+      "huecos": "Año del plebiscito; muestra de perfiles de Facebook de líderes religiosos"
+    },
+    "unidad": "perfil de líder religioso (etnografía digital)",
+    "variables": [
+      "representaciones de paz de líderes católicos y evangélicos",
+      "narrativas sobre ideología de género y campaña del NO"
+    ],
+    "modulos": [
+      "religion",
+      "medios",
+      "politica"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "media",
+    "notas": "Cualitativo. Sirve para definir tipos de actor (iglesias dualistas, instrumentalizadas, de compromiso social) y no para cifras. Deriva de un proyecto sobre la diócesis de Barrancabermeja con el Centro Nacional de Memoria Histórica.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl: PDF de Redalyc 200 (10 páginas), descargado; título, autores, número 65 (2022), pp. 210-239, DOI y método de etnografía digital en perfiles de Facebook confirmados en el resumen; proyecto de la UIS Barrancabermeja con el Centro Nacional de Memoria Histórica",
+      "fecha": "2026-12"
+    },
+    "cita": "Plata Rodríguez, D. y Plata Quezada, W. E. (2022). Las iglesias cristianas y sus representaciones de paz en Colombia. Del dualismo y la instrumentalización política al compromiso social. Estudios Políticos 65: 210-239. doi:10.17533/udea.espo.n65a08"
+  },
+  {
+    "id": "rel-gomez-giraldo-2021-universitarios-plebiscito",
+    "nombre": "Gómez Giraldo et al. (2021), Voto de los jóvenes universitarios bogotanos en el plebiscito de 2016 (encuesta de 1.053 estudiantes)",
+    "tipo": "encuesta",
+    "productor": "Universidad de La Sabana y coautores; Signo y Pensamiento (Pontificia Universidad Javeriana)",
+    "url": "https://doi.org/10.11144/Javeriana.syp40-78.vjub",
+    "url_datos": "https://www.redalyc.org/journal/860/86074750004/86074750004.pdf",
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf",
+    "cobertura": {
+      "desde": 2018,
+      "hasta": 2018,
+      "huecos": "Encuesta de abril de 2018 sobre el voto de 2016; solo estudiantes de 28 universidades de Bogotá"
+    },
+    "unidad": "individuo (muestra de 1.053 estudiantes, 95 % de confianza y 3 % de error)",
+    "variables": [
+      "creencia en un dios",
+      "pertenencia y filiación religiosa",
+      "voto en el plebiscito",
+      "victimización"
+    ],
+    "modulos": [
+      "religion",
+      "opinion",
+      "politica"
+    ],
+    "usos": [
+      "validacion"
+    ],
+    "parametros": [
+      {
+        "nombre": "Voto SÍ de los votantes universitarios",
+        "valor": "total 71; creyentes 68,7; no creyentes 81,1; católicos 64,8; cristianos no católicos 50,8; creyentes sin religión 79,7",
+        "unidad": "% de los que votaron",
+        "contexto": "Gradiente de religiosidad dentro de un grupo joven y urbano",
+        "donde": "Sección de conclusiones, párrafo sobre el voto por creencia"
+      }
+    ],
+    "calidad": "baja",
+    "notas": "No es representativa del país (estudiantes de Bogotá) y el texto no menciona ponderación; sirve solo para la dirección del gradiente religiosidad a voto individual. El voto se recordó dos años después.",
+    "verificado": {
+      "estado": "accesible",
+      "como": "verif-F10: curl: PDF de Redalyc 200 (10 páginas), descargado y leído: 1.053 encuestas, 28 universidades de Bogotá, 2-13 de abril de 2018, 95 % de confianza y 3 % de error; voto SÍ 71 total, 68,7 creyentes, 81,1 no creyentes, 64,8 católicos, 50,8 cristianos no católicos, 79,7 creyentes sin religión; el DOI devuelve 403 sin cabecera de navegador y 200 con ella",
+      "fecha": "2026-12"
+    },
+    "cita": "Gómez Giraldo, J. C., Cárdenas Ruiz, J. D., Gaitán Torres, M. F., Gamboa Martínez, J. M. y Solano Alarcón, Y. (2021). Voto de los jóvenes universitarios bogotanos. Signo y Pensamiento 40(78): 1-21. doi:10.11144/Javeriana.syp40-78.vjub"
+  },
+  {
+    "id": "rel-cev-informe-final-iglesias",
+    "nombre": "Comisión de la Verdad, Informe Final «Hay futuro si hay verdad» (para localizar pasajes sobre iglesias y religión en el conflicto)",
+    "tipo": "documento",
+    "productor": "Comisión para el Esclarecimiento de la Verdad, la Convivencia y la No Repetición",
+    "url": "https://www.comisiondelaverdad.co/hay-futuro-si-hay-verdad",
+    "url_datos": null,
+    "acceso": "abierto",
+    "licencia": null,
+    "formato": "pdf por volumen",
+    "cobertura": {
+      "desde": 1958,
+      "hasta": 2016,
+      "huecos": "El informe no tiene un volumen sobre iglesias; los pasajes sobre religión deben buscarse dentro de «Hallazgos y recomendaciones», «No matarás», «Colombia adentro» y «Resistir no es aguantar»"
+    },
+    "unidad": "documento",
+    "variables": [
+      "relatos del conflicto",
+      "papel de actores religiosos como víctimas, mediadores o aliados"
+    ],
+    "modulos": [
+      "religion",
+      "alianzas",
+      "territorio"
+    ],
+    "usos": [
+      "estructura"
+    ],
+    "parametros": [],
+    "calidad": "alta",
+    "notas": "Pendiente: la página lista 14 elementos y ninguno trata de iglesias; no se abrió ningún volumen. Es una pista, no una fuente verificada para este módulo. El periodo de cobertura (1958-2016) es el del mandato de la Comisión, tomado de memoria y no verificado en la página.",
+    "verificado": {
+      "estado": "pendiente",
+      "como": "verif-F10: curl 200 text/html; la página lista los volúmenes (Hallazgos y recomendaciones, No matarás, Colombia adentro, etc.) y ninguno trata de iglesias; no se abrió ningún volumen",
+      "fecha": "2026-12"
+    },
+    "cita": "Comisión de la Verdad (2022). Hay futuro si hay verdad. Informe final. Bogotá."
+  }
+]
