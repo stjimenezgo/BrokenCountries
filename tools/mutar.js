@@ -55,6 +55,8 @@ const M = [
   ['motores/m0/procedencia.js', "const comun = a === b ? ['(el mismo cruce)']", "const comun = a === b ? []", 'el mismo cruce ya no cuenta'],
   ['motores/m0/procedencia.js', 'return a < d && c < b;', 'return a <= d && c <= b;', 'periodos que solo se tocan en el borde'],
   ['motores/m0/procedencia.js', 'if (alias.has(id)) return', 'if (false) return', 'ids_unidos no resuelve'],
+  ['motores/m0/procedencia.js', "for (const d of (campo ?? '').match(RE_DOI) ?? []) sumar", "for (const d of []) sumar", 'M0.11 no mira el DOI'],
+  ['motores/m0/procedencia.js', 'if (titulo.length >= 4) sumar', 'if (false) sumar', 'M0.11 no mira año y título'],
   ['motores/m0/procedencia.js', 'if (clases.length <= 1) {', 'if (clases.length <= 2) {', 'dos roles pasan'],
   ['motores/m0/procedencia.js', 'if (a.canal !== b.canal || a.clase === b.clase) continue;', 'if (a.clase === b.clase) continue;', 'canales distintos se mezclan'],
   ['motores/m0/procedencia.js', 'if (e.id && marcadas.has(e.id) && clasesDe(e).length)', 'if (false)', 'las fuentes marcadas como no encontradas pasan'],

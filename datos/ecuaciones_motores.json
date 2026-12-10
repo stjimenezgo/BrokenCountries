@@ -19708,7 +19708,7 @@
     },
     {
      "patron": "Patrón 23 (reservado)",
-     "serie": "Mejía, Prem y Vargas (2023) (`prem-vargas-mejia-2023-anuncio-coca`)",
+     "serie": "Mejía, Prem y Vargas (2023) (`f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica`)",
      "periodo": "2014-2018",
      "criterio": "Signo y orden de magnitud: tras el anuncio de 2014, +0,30 ha de coca por 1.000 ha por desviación de aptitud (109 % de la media previa), más donde había armados"
     },
@@ -50041,7 +50041,7 @@
    ],
    "paso_del_dueno": 8,
    "estado": "nuevo",
-   "nota": "8-dic (D8). Contable (σ = 0): entra al ajuste de flujos de la identidad de la deuda (M2.20, que lo suma aparte de los otros ajustes desde la revisión de M2 del 9-dic) y a la identidad M10.14. FOGAFIN (2009), cuadros 17 y 18, fija ϱ^rec y es también patrón reservado 33: doble rol pendiente en M11."
+   "nota": "8-dic (D8). Contable (σ = 0): entra al ajuste de flujos de la identidad de la deuda (M2.20, que lo suma aparte de los otros ajustes desde la revisión de M2 del 9-dic) y a la identidad M10.14. FOGAFIN (2009), cuadros 17 y 18, fija ϱ^rec con la razón recuperado/desembolsado, y su costo bruto es el patrón reservado 33: partido por variable (procedencia.json, P18)."
   },
   {
    "id": "m11.crisis_bancaria",
@@ -54569,7 +54569,7 @@
    "periodo": "1997-1999"
   },
   {
-   "estudio": "FOGAFIN (2009), cuadros 17 y 18 (`fogafin-2009-crisis-financiera-noventa`); doble rol con el ancla de ϱ^rec, pendiente en M11",
+   "estudio": "FOGAFIN (2009), cuadros 17 y 18 (`fogafin-2009-crisis-financiera-noventa`); partido por variable con el ancla de ϱ^rec: la razón recuperado/desembolsado es el ancla y el costo bruto es el patrón (procedencia.json, P18)",
    "nombre": "Costo fiscal de 1998-2008 (bruto 15,4 % del PIB de 1999, recuperado 11,3 % y neto 4,1 %, con su reparto)",
    "tipo": "patrón",
    "rol": "patrón reservado",
@@ -56073,7 +56073,7 @@
   },
   {
    "estudio": "f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica",
-   "nombre": "The Rise and Persistence of Illegal Crops: coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
+   "nombre": "The Rise and Persistence of Illegal Crops (REStat 2023): artículo y paquete de réplica con coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
    "tipo": "replicacion",
    "rol": "validación (patrón reservado o prueba fuera de muestra)",
    "motor": "M6",
@@ -57647,9 +57647,9 @@
    "periodo": "2011-2017"
   },
   {
-   "estudio": "prem-vargas-mejia-2023-anuncio-coca",
-   "nombre": "Mejía, Prem y Vargas (2023): auge y persistencia de la coca tras un anuncio ingenuo de política en la mesa de La Habana",
-   "tipo": "estudio",
+   "estudio": "f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica",
+   "nombre": "The Rise and Persistence of Illegal Crops (REStat 2023): artículo y paquete de réplica con coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
+   "tipo": "replicacion",
    "rol": "validación (patrón reservado o prueba fuera de muestra)",
    "motor": "M4",
    "donde": "validacion: Patrón 23 (reservado)",
@@ -58521,26 +58521,26 @@
   {
    "estudio": "Acemoglu, Robinson y Santos (2013)",
    "roles": "En los motores, solo patrón de calibración 25 (M8; M4 usa los votos coaccionables como exposición). El catálogo le da cuatro usos y FUENTES-MOTOR le da roles de parámetro y validación en M0, M4 y M8.",
-   "resolucion": "Solo patrón de calibración 25. Hay que corregir el catálogo, FUENTES-MOTOR y el diagrama.",
-   "estado": "pendiente en el registro"
+   "resolucion": "Solo patrón de calibración 25. El 10-dic se corrigieron el catálogo (sus usos quedan en «calibración») y FUENTES-MOTOR; falta el diagrama.",
+   "estado": "corregido en el registro; pendiente en el diagrama"
   },
   {
    "estudio": "Olken (2007), `olken-2007-monitoring-corruption`",
    "roles": "Patrón reservado de E2 en M3; el catálogo y FUENTES-MOTOR lo llaman ancla de M6, que no lo usa.",
-   "resolucion": "Solo patrón reservado (M3). Hay que corregir el catálogo y FUENTES-MOTOR.",
-   "estado": "pendiente en el registro"
+   "resolucion": "Solo patrón reservado (M3). El catálogo (usos: «validación») y FUENTES-MOTOR, corregidos el 10-dic.",
+   "estado": "corregido"
   },
   {
    "estudio": "Estudios de la rebaja de 2012 (Kugler, Kugler y Herrera-Prada 2017; Fernández y Villar 2017; Bernal y otros 2017; Morales y Medina 2016)",
    "roles": "Patrón reservado 11 en M6, M9 y M10; el catálogo les da usos de parámetro, calibración y validación.",
-   "resolucion": "Solo «reservado 11» en procedencia.json.",
-   "estado": "pendiente en el registro"
+   "resolucion": "Solo «reservado 11» en procedencia.json. El catálogo (usos: «validación») y FUENTES-MOTOR, corregidos el 10-dic.",
+   "estado": "corregido"
   },
   {
    "estudio": "Mejía, Prem y Vargas (2023), patrón reservado 23",
    "roles": "El mismo rol con dos ids: el artículo en M4 (`prem-vargas-mejia-2023-anuncio-coca`) y el paquete de réplica en M6 (`f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica`).",
-   "resolucion": "Unir los ids en el catálogo (M0 halló otros dos estudios con dos ids, entre ellos Caruso y otros).",
-   "estado": "pendiente en el registro"
+   "resolucion": "Unidos en el catálogo el 10-dic (M0.11, paquete y artículo): queda `f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica` con el artículo en `ids_unidos`, y las citas de M4 y M6 usan ese id, así que procedencia.json lo registra como un solo estudio reservado. El mismo día se unieron los otros dos estudios con dos ids: Caruso y otros (2021) y Van den Bulte y Stremersch (2004).",
+   "estado": "corregido"
   },
   {
    "estudio": "Ch, Shapiro, Steele y Vargas (2018) y los estudios de los patrones 11, 18 y 24",
@@ -58552,7 +58552,7 @@
    "estudio": "FOGAFIN y Universidad Externado (2009), `fogafin-2009-crisis-financiera-noventa`",
    "roles": "Ancla de ϱ^rec (73,7 % recuperado de lo desembolsado) y ϱ^max (cota inferior de 0,5 por los seis bancos con más de 50 % de depósitos perdidos, nota 231) y, a la vez, patrón reservado 33 (costo fiscal bruto 15,4 %, recuperado 11,3 % y neto 4,1 % del PIB de 1999, cuadros 17 y 18) en M11.",
    "resolucion": "Resuelto en la revisión del 9-dic por partición por variable: la razón recuperado/desembolsado (cuadros 17 y 18) es el ancla de ϱ^rec; el nivel bruto comprometido (15,4 % del PIB de 1999) es el patrón reservado 33. El neto (4,1 %) sale de la validación, porque es el bruto por (1 − ϱ^rec). Cifras verificadas en el original.",
-   "estado": "pendiente en M11"
+   "estado": "corregido"
   }
  ],
  "particiones_por_periodo_o_variable": [
@@ -58947,7 +58947,7 @@
    "n": 33,
    "patron": "Costo fiscal de 1998-2008 (bruto 15,4 % del PIB de 1999, recuperado 11,3 % y neto 4,1 %, con su reparto)",
    "uso": "R",
-   "fuente": "FOGAFIN (2009), cuadros 17 y 18 (`fogafin-2009-crisis-financiera-noventa`); doble rol con el ancla de ϱ^rec, pendiente en M11",
+   "fuente": "FOGAFIN (2009), cuadros 17 y 18 (`fogafin-2009-crisis-financiera-noventa`); partido por variable con el ancla de ϱ^rec: la razón recuperado/desembolsado es el ancla y el costo bruto es el patrón (procedencia.json, P18)",
    "motores": [
     "M11"
    ],

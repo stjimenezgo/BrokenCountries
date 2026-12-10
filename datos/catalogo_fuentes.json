@@ -8193,10 +8193,7 @@
       "parametros"
     ],
     "usos": [
-      "calibracion",
-      "validacion",
-      "parametro",
-      "estructura"
+      "calibracion"
     ],
     "parametros": [
       {
@@ -8348,7 +8345,7 @@
       }
     ],
     "calidad": "alta",
-    "notas": "120 archivos en el zip (24,9 MB): paneles electorales de Senado y Cámara, presidenciales 1998-2006, presence.dta (1.131 municipios), presence_timev.dta, allguer_allauc.dta (ataques por municipio-año), dispar.dta y dispguer.dta (desplazados por actor), controls.dta. Datos de ataques tomados de CEDE, que a su vez recoge el Observatorio de DDHH de la Vicepresidencia y el DNP (prensa e informes de la Policía). Elecciones de la Registraduría. Los resultados de las tablas se leyeron del PDF; las celdas de la tabla 3 salen desordenadas en el texto extraído, por eso solo se citan las que repite el texto principal. | [F07 · acemoglu-robinson-santos-2013-monopolio-violencia] Son asociaciones estimadas por los autores con diseños de diferencias; no establecen responsabilidad de ninguna persona. Es el parámetro más citado para la transición de «violencia» a «control del voto». La última cifra viene de la versión de trabajo del NBER: puede diferir de la del JEEA (2013, vol. 11, pp. 5-44). No se encontró paquete de replicación: los datos de conflicto son del CEDE (solicitud) y los de elecciones, de la Registraduría. | [F12A · acemoglu-robinson-santos-2013-monopoly-of-violence] Estudio académico revisado por pares. La evidencia de roll-call (artículos 70 y 71 de la ley de Justicia y Paz) es el apoyo cuantitativo del «quid pro quo» Ejecutivo-paramilitares; no es prueba judicial. Para diseño del módulo: el voto es un canal de pago de las alianzas. Verificador: Tabla 3, columna (1), reproducida con los datos de réplica: 10,04, 12,54, 42,22 y 38,66 (EE agrupados 2,953, 4,113, 5,937 y 5,472; N = 5.379), idéntica a la publicada. Las votaciones nominales (Tablas 5 y 7) están en rollcall_senate.dta y rollcall_congress.dta. | [F13 · f13-ars-2013-monopolio-violencia-votos] Parámetro directo del acople 'armados -> votos -> gobernabilidad'. La interpretación es del paper (influencia paramilitar sobre elecciones); CORREGIDO por verif-F13: el estatus judicial de los senadores del paquete (marcas investigado, preso, absuelto y condenado; 100 senadores) viene, según el artículo, de Indepaz y de prensa a 21-may-2009, no de fallos; antes de citar casos individuales en `alianzas` hay que cruzarlo con fallos de la Corte Suprema o informes de la Fiscalía y dar el estado del proceso. El catálogo no copia nombres ni acusa a personas. El paquete incluye votación nominal para estimar el 'quid pro quo'. | [F12B · acemoglu-robinson-santos-2013-monopolio-violencia] El DOI resuelve a academic.oup.com/jeea, que devuelve 403 a bots. Crossref confirma: Acemoglu, D., Robinson, J. A. y Santos, R. J. (2013), «The Monopoly of Violence: Evidence from Colombia», Journal of the European Economic Association 11(suplemento 1): 5-44. El texto no se leyó. Paquete de replicación de este artículo: no localizado en Harvard Dataverse. Existen paquetes de los mismos autores sobre Colombia para otros artículos (openICPSR 10.3886/E111542, falsos positivos; 10.3886/E112972, capacidad estatal), que no se leyeron.",
+    "notas": "120 archivos en el zip (24,9 MB): paneles electorales de Senado y Cámara, presidenciales 1998-2006, presence.dta (1.131 municipios), presence_timev.dta, allguer_allauc.dta (ataques por municipio-año), dispar.dta y dispguer.dta (desplazados por actor), controls.dta. Datos de ataques tomados de CEDE, que a su vez recoge el Observatorio de DDHH de la Vicepresidencia y el DNP (prensa e informes de la Policía). Elecciones de la Registraduría. Los resultados de las tablas se leyeron del PDF; las celdas de la tabla 3 salen desordenadas en el texto extraído, por eso solo se citan las que repite el texto principal. | [F07 · acemoglu-robinson-santos-2013-monopolio-violencia] Son asociaciones estimadas por los autores con diseños de diferencias; no establecen responsabilidad de ninguna persona. Es el parámetro más citado para la transición de «violencia» a «control del voto». La última cifra viene de la versión de trabajo del NBER: puede diferir de la del JEEA (2013, vol. 11, pp. 5-44). No se encontró paquete de replicación: los datos de conflicto son del CEDE (solicitud) y los de elecciones, de la Registraduría. | [F12A · acemoglu-robinson-santos-2013-monopoly-of-violence] Estudio académico revisado por pares. La evidencia de roll-call (artículos 70 y 71 de la ley de Justicia y Paz) es el apoyo cuantitativo del «quid pro quo» Ejecutivo-paramilitares; no es prueba judicial. Para diseño del módulo: el voto es un canal de pago de las alianzas. Verificador: Tabla 3, columna (1), reproducida con los datos de réplica: 10,04, 12,54, 42,22 y 38,66 (EE agrupados 2,953, 4,113, 5,937 y 5,472; N = 5.379), idéntica a la publicada. Las votaciones nominales (Tablas 5 y 7) están en rollcall_senate.dta y rollcall_congress.dta. | [F13 · f13-ars-2013-monopolio-violencia-votos] Parámetro directo del acople 'armados -> votos -> gobernabilidad'. La interpretación es del paper (influencia paramilitar sobre elecciones); CORREGIDO por verif-F13: el estatus judicial de los senadores del paquete (marcas investigado, preso, absuelto y condenado; 100 senadores) viene, según el artículo, de Indepaz y de prensa a 21-may-2009, no de fallos; antes de citar casos individuales en `alianzas` hay que cruzarlo con fallos de la Corte Suprema o informes de la Fiscalía y dar el estado del proceso. El catálogo no copia nombres ni acusa a personas. El paquete incluye votación nominal para estimar el 'quid pro quo'. | [F12B · acemoglu-robinson-santos-2013-monopolio-violencia] El DOI resuelve a academic.oup.com/jeea, que devuelve 403 a bots. Crossref confirma: Acemoglu, D., Robinson, J. A. y Santos, R. J. (2013), «The Monopoly of Violence: Evidence from Colombia», Journal of the European Economic Association 11(suplemento 1): 5-44. El texto no se leyó. Paquete de replicación de este artículo: no localizado en Harvard Dataverse. Existen paquetes de los mismos autores sobre Colombia para otros artículos (openICPSR 10.3886/E111542, falsos positivos; 10.3886/E112972, capacidad estatal), que no se leyeron. | Rol único (regla 6, corregido en el catálogo el 10-dic-2026): patrón de calibración 25 en M8 (`datos/procedencia.json`); M4 usa los votos coaccionables como exposición, no como parámetro. Los usos de validación, parámetro y estructura que traían las fichas de origen se quitaron.",
     "verificado": {
       "estado": "accesible",
       "como": "verif-F04 (5-dic-2026): descargado el zip (24,9 MB; 120 archivos y 3 carpetas) y el PDF del artículo (JEEA 11(1), con la tabla 3 en la p. 28 y el texto en la p. 30); leídos presence.dta (1.131 municipios, 35 columnas), controls.dta, presence_timev.dta (1998, 2002, 2006), allguer_allauc.dta (1997-2005, 9.684 filas), dispar.dta y dispguer.dta (1997-2007). Confirmados con el texto los valores citados de la tabla 3 (16,59 / 1,815; 16,18 / 1,856; 11,73 / 1,798; 7,99 / 1,604; 42,22 / 5,944; 38,66 / 5,478) y el 25 % de terceros antes de 2001 (24,761 en la tabla 2). El artículo confirma que los ataques vienen de CEDE, que recoge al Observatorio de la Vicepresidencia y al DNP. Corregido: desplazados hasta 2007 | Fichas unidas: F07 · acemoglu-robinson-santos-2013-monopolio-violencia: accesible; F12A · acemoglu-robinson-santos-2013-monopoly-of-violence: accesible; F13 · f13-ars-2013-monopolio-violencia-votos: accesible; F12B · acemoglu-robinson-santos-2013-monopolio-violencia: solo_pagina",
@@ -30072,7 +30069,6 @@
       "fiscal"
     ],
     "usos": [
-      "parametro",
       "validacion"
     ],
     "parametros": [
@@ -30099,7 +30095,7 @@
       }
     ],
     "calidad": "media",
-    "notas": "Evaluación de diferencias en diferencias de la reforma de 2012; resultados mayores en firmas pequeñas y en salarios cercanos al mínimo. La magnitud sobre el empleo agregado es menor que en el análisis de plantas. Útil para validar la respuesta de la informalidad a cuñas fiscales.",
+    "notas": "Evaluación de diferencias en diferencias de la reforma de 2012; resultados mayores en firmas pequeñas y en salarios cercanos al mínimo. La magnitud sobre el empleo agregado es menor que en el análisis de plantas. Útil para validar la respuesta de la informalidad a cuñas fiscales. | Rol único (regla 6, corregido en el catálogo el 10-dic-2026): patrón reservado 11 en M6, M9 y M10 (`datos/procedencia.json`); no fija parámetros ni calibra.",
     "verificado": {
       "estado": "accesible",
       "como": "verif-F13 (5-dic-2026): curl: url = 200 text/html; url_datos = 200 application/pdf (825 KB, NBER WP 23308). PDF leído: 8,5 pp (contrato escrito), 12,4 pp (32 %), 11,1 pp (pensión), 13,4 pp (salud), 3,5 pp (15,2 %) y la baja de 13,5 % en aportes; todo coincide.",
@@ -30137,7 +30133,6 @@
       "fiscal"
     ],
     "usos": [
-      "parametro",
       "validacion"
     ],
     "parametros": [
@@ -30164,7 +30159,7 @@
       }
     ],
     "calidad": "alta",
-    "notas": "El diseño aprovecha sectores exentos como control. Es el estudio más prudente sobre empleo: la reforma bajó aportes pero subió el impuesto a la renta; el efecto neto depende de la sensibilidad de las empresas grandes, que los autores no pueden probar.",
+    "notas": "El diseño aprovecha sectores exentos como control. Es el estudio más prudente sobre empleo: la reforma bajó aportes pero subió el impuesto a la renta; el efecto neto depende de la sensibilidad de las empresas grandes, que los autores no pueden probar. | Rol único (regla 6, corregido en el catálogo el 10-dic-2026): patrón reservado 11 en M6, M9 y M10 (`datos/procedencia.json`); no fija parámetros ni calibra.",
     "verificado": {
       "estado": "accesible",
       "como": "verif-F13 (5-dic-2026): curl: LSE url = 200 text/html; PDF = 200 application/pdf (277 KB). PDF leído: +4,3 % en empleo y +2,7 % en salarios, solo micro y pequeñas, unos 145.000 empleos entre ene. y may. 2015, elasticidad «cerca de una cuarta parte» de Kugler y Kugler y no significativa en manufactura. DOI hallado en Crossref (10.31389/eco.51, Economía 18(1):41-74) y agregado a la cita.",
@@ -30201,8 +30196,6 @@
       "fiscal"
     ],
     "usos": [
-      "parametro",
-      "calibracion",
       "validacion"
     ],
     "parametros": [
@@ -30236,7 +30229,7 @@
       }
     ],
     "calidad": "alta",
-    "notas": "Calibra la palanca payrollTax contra la tasa de informalidad: según los autores la reforma explica cerca de la mitad de la baja de informalidad del periodo, no solo el crecimiento. Los efectos son mayores en hombres asalariados y de baja educación.",
+    "notas": "Calibra la palanca payrollTax contra la tasa de informalidad: según los autores la reforma explica cerca de la mitad de la baja de informalidad del periodo, no solo el crecimiento. Los efectos son mayores en hombres asalariados y de baja educación. | Rol único (regla 6, corregido en el catálogo el 10-dic-2026): patrón reservado 11 en M6, M9 y M10 (`datos/procedencia.json`); no fija parámetros ni calibra, así que la frase «calibra la palanca payrollTax» de la ficha de F13 ya no aplica.",
     "verificado": {
       "estado": "accesible",
       "como": "verif-F13 (5-dic-2026): curl: LSE url = 200 text/html; PDF = 200 application/pdf (216 KB). PDF leído: -4,8 pp en los afectados, -2,1 pp en el total (43 % tratados), aportes de 29,5 % a 16,0 %, Antón +3,4 % a +3,7 %, estudios del BID +3,1 % a +3,4 % y Banco Mundial 2,2: todo coincide. DOI Crossref OK (Economía 18(1):125-155).",
@@ -30273,7 +30266,6 @@
       "fiscal"
     ],
     "usos": [
-      "parametro",
       "validacion"
     ],
     "parametros": [
@@ -30293,7 +30285,7 @@
       }
     ],
     "calidad": "media",
-    "notas": "Efecto en empleo más alto que el de Bernal y otros (2017). Mismo evento y datos de nómina, pero método instrumental; el rango entre estudios sirve como incertidumbre estructural del parámetro.",
+    "notas": "Efecto en empleo más alto que el de Bernal y otros (2017). Mismo evento y datos de nómina, pero método instrumental; el rango entre estudios sirve como incertidumbre estructural del parámetro. | Rol único (regla 6, corregido en el catálogo el 10-dic-2026): patrón reservado 11 en M6, M9 y M10 (`datos/procedencia.json`); no fija parámetros ni calibra.",
     "verificado": {
       "estado": "solo_pagina",
       "como": "verif-F13 (5-dic-2026): curl: url econpapers HEAD 404 pero GET con redirección = 206 text/html; resumen leído con WebFetch: 213.000 empleos de corto plazo (variables instrumentales) y 600 mil de largo plazo. url_datos (DOI 10.32468/be.971) responde 200 text/html pero es la página de captcha Radware de BanRep, no el PDF. Corregida la nota del 600.000 (inglés «más de», español «casi»).",
@@ -30982,48 +30974,6 @@
     ]
   },
   {
-    "id": "f13-van-den-bulte-stremersch-2004-q-p",
-    "nombre": "Social Contagion and Income Heterogeneity in New Product Diffusion: A Meta-Analytic Test",
-    "tipo": "estudio",
-    "productor": "Christophe Van den Bulte y Stefan Stremersch; Marketing Science 23(4):530-544",
-    "url": "https://doi.org/10.1287/mksc.1040.0054",
-    "url_datos": null,
-    "acceso": "pago",
-    "licencia": null,
-    "formato": "pdf",
-    "cobertura": {
-      "desde": null,
-      "hasta": null,
-      "huecos": "Metaanálisis del cociente q/p; valores no extraídos."
-    },
-    "unidad": "estudio (metaanálisis)",
-    "variables": [
-      "cociente q/p",
-      "Gini del país",
-      "dimensiones culturales de Hofstede"
-    ],
-    "modulos": [
-      "parametros",
-      "externo",
-      "opinion"
-    ],
-    "usos": [
-      "parametro"
-    ],
-    "parametros": [],
-    "calidad": "alta",
-    "notas": "El cociente q/p sube con la desigualdad del ingreso, lo que apoya la interpretación de umbrales heterogéneos: útil para decidir si la difusión de celular o internet en Colombia debe depender del Gini.",
-    "verificado": {
-      "estado": "solo_pagina",
-      "como": "verif-F13 (5-dic-2026): curl: doi.org -> pubsonline.informs.org = 403 text/html (bloquea a curl); título, autores y revista confirmados en Crossref (Marketing Science 23(4):530-544, 2004); texto no leído.",
-      "fecha": "2026-12"
-    },
-    "cita": "Van den Bulte, C. y Stremersch, S. (2004). Social Contagion and Income Heterogeneity in New Product Diffusion: A Meta-Analytic Test. Marketing Science, 23(4), 530-544. https://doi.org/10.1287/mksc.1040.0054",
-    "catalogos": [
-      "F13"
-    ]
-  },
-  {
     "id": "f13-centola-macy-2007-contagio-complejo",
     "nombre": "Complex Contagions and the Weakness of Long Ties",
     "tipo": "estudio",
@@ -31525,7 +31475,7 @@
   },
   {
     "id": "f14-prem-vargas-mejia-2023-cultivos-ilicitos-y-anuncio-de-politica",
-    "nombre": "The Rise and Persistence of Illegal Crops: coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
+    "nombre": "The Rise and Persistence of Illegal Crops (REStat 2023): artículo y paquete de réplica con coca por municipio 2008-2018, erradicación, PNIS y precios de la coca",
     "tipo": "replicacion",
     "productor": "Mounu Prem, Juan F. Vargas y Daniel Mejía; Harvard Dataverse; Review of Economics and Statistics 105(2):344-358",
     "url": "https://doi.org/10.7910/DVN/RUTN7X",
@@ -31534,9 +31484,9 @@
     "licencia": "CC0 1.0",
     "formato": "tab (Stata original); los datos de grilla están fuera del paquete",
     "cobertura": {
-      "desde": 2008,
+      "desde": 2000,
       "hasta": 2018,
-      "huecos": "MainData.tab cubre 2011-2018 (1.092 municipios, 8.736 filas); MainData_Long.tab cubre 2008-2018 con 10 variables (12.012 filas). Los datos de grilla de coca usados en dos regresiones y dos figuras no están en el paquete (se piden aparte, según el README). Los precios de la coca faltan en 2017."
+      "huecos": "MainData.tab cubre 2011-2018 (1.092 municipios, 8.736 filas); MainData_Long.tab cubre 2008-2018 con 10 variables (12.012 filas). Los datos de grilla de coca usados en dos regresiones y dos figuras no están en el paquete (se piden aparte, según el README). Los precios de la coca faltan en 2017. La trayectoria nacional de 2000 a 2017 viene del texto del artículo (figura 1 y sección 2); los coeficientes del cuadro principal no se transcribieron."
     },
     "unidad": "municipio-anual",
     "variables": [
@@ -31547,32 +31497,61 @@
       "FARC1, battalion_announcement, LabsDestuction, gold_11, dist_min, airportsR80, lndis_sea, lndis_ven",
       "suitability, ShaptaPalma, ShaptaCacao",
       "Data_PricesCoca: precio de hoja, pasta e hidrocloruro 2005-2018",
-      "Data_CountryCoca: coca de Colombia, Perú y Bolivia"
+      "Data_CountryCoca: coca de Colombia, Perú y Bolivia",
+      "hectáreas de coca",
+      "idoneidad ecológica para coca",
+      "probabilidad de PNIS",
+      "presencia de grupos armados"
     ],
     "modulos": [
       "ilegal",
       "territorio",
       "estado",
       "externo",
-      "parametros"
+      "parametros",
+      "tierra",
+      "alianzas"
     ],
     "usos": [
-      "calibracion",
-      "validacion",
-      "entrada",
-      "parametro"
+      "validacion"
     ],
-    "parametros": [],
+    "parametros": [
+      {
+        "nombre": "Trayectoria del cultivo de coca",
+        "valor": "163.000 (2000); 80.000 (2004); 100.000 (2007); 48.000 (2012 y 2013); récord histórico en 2017",
+        "unidad": "hectáreas",
+        "contexto": "Cuatro fases: caída con Plan Colombia, estabilidad, segunda caída y auge desde 2014",
+        "donde": "figura 1 y texto de la sección 2"
+      },
+      {
+        "nombre": "Municipios elegibles para el programa de sustitución (PNIS) en 2017",
+        "valor": 77,
+        "unidad": "municipios",
+        "contexto": "56 lo habían recibido a mediados de 2019",
+        "donde": "nota al pie 17"
+      },
+      {
+        "nombre": "Fecha del anuncio que desató el auge",
+        "valor": "16-may-2014",
+        "unidad": "fecha",
+        "contexto": "Comunicado conjunto n.º 36 de La Habana; PA-X lo fecha el 2014-05-16 («Solución al Problema de las Drogas Ilícitas»)",
+        "donde": "resumen"
+      }
+    ],
     "calidad": "alta",
-    "notas": "CC0. Por el título y las variables (announcement, PNIS, pr_PNIS), estudia un anuncio de política que promete beneficios a quien tiene coca y cómo eso atrae siembras que persisten. Es la mejor fuente de paquete abierto para la oferta de coca municipal reciente, y trae los precios de la coca como entrada. El cuerpo del efecto (magnitud del salto en siembras) debe tomarse de la tabla principal del artículo; no la verifiqué.",
+    "notas": "CC0. Por el título y las variables (announcement, PNIS, pr_PNIS), estudia un anuncio de política que promete beneficios a quien tiene coca y cómo eso atrae siembras que persisten. Es la mejor fuente de paquete abierto para la oferta de coca municipal reciente, y trae los precios de la coca como entrada. El cuerpo del efecto (magnitud del salto en siembras) debe tomarse de la tabla principal del artículo; no la verifiqué. | [F18 · prem-vargas-mejia-2023-anuncio-coca] El anuncio vino de una mesa con terceros garantes (Cuba y Noruega): el choque es una política de paz con incentivos mal fijados. El efecto fue mayor donde había grupos armados que se beneficiaban de la coca. Reverificado (verif-F18): en el texto, coca de 163.000 ha (2000) a 80.000 (2004), −51 %; 100.000 en 2007; 48.000 en 2012 y 2013; récord de 171.000 en 2017; 77 municipios elegibles al PNIS en 2017 y 56 con programa en el primer semestre de 2019. La ficha de RePEc de REStat 105(2) responde 200. | Unidos el 10-dic-2026 (M0.11, paquete y artículo): el artículo era `prem-vargas-mejia-2023-anuncio-coca` en F18 (versión de trabajo: https://cmepr.gmu.edu/wp-content/uploads/2020/01/Vargas_Rise_Persistance_Illegal_Crops.pdf). Rol único (regla 6): patrón reservado 23, en M4 y en M6; no fija parámetros ni calibra, así que sus usos quedan en «validación».",
     "verificado": {
       "estado": "accesible",
-      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (MainData.tab, 4,067,226 bytes, id 4442006); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. Descargados MainData.tab (8.736 filas × 77 columnas = 1.092 municipios × 8 años, 2011-2018), MainData_Long.tab (12.012 filas × 10 columnas, 2008-2018, 1.092 municipios), Data_PricesCoca.tab (2005-2018 sin 2017; hoja, pasta e hidrocloruro) y README.rtf.",
+      "como": "verif-F14 (5-dic-2026): API de Harvard Dataverse (HTTP 200): título, autores, licencia y archivo de url_datos coinciden con la ficha (MainData.tab, 4,067,226 bytes, id 4442006); un GET de rango de 1 byte a url_datos responde 206. La página HTML de Dataverse devuelve 202 vacío a curl, por eso se usó la API. Descargados MainData.tab (8.736 filas × 77 columnas = 1.092 municipios × 8 años, 2011-2018), MainData_Long.tab (12.012 filas × 10 columnas, 2008-2018, 1.092 municipios), Data_PricesCoca.tab (2005-2018 sin 2017; hoja, pasta e hidrocloruro) y README.rtf. | [F18 · prem-vargas-mejia-2023-anuncio-coca] PDF descargado con WebFetch y texto extraído con un lector propio",
       "fecha": "2026-12"
     },
     "cita": "Prem, M., Vargas, J. F. y Mejía, D. (2023). The Rise and Persistence of Illegal Crops: Evidence from a Naive Policy Announcement. Review of Economics and Statistics, 105(2), 344-358. Datos: Harvard Dataverse, doi:10.7910/DVN/RUTN7X.",
     "catalogos": [
-      "F14"
+      "F14",
+      "F18"
+    ],
+    "ids_unidos": [
+      "prem-vargas-mejia-2023-anuncio-coca"
     ]
   },
   {
@@ -40443,7 +40422,8 @@
     "modulos": [
       "parametros",
       "opinion",
-      "sociedad"
+      "sociedad",
+      "externo"
     ],
     "usos": [
       "parametro"
@@ -40465,15 +40445,19 @@
       }
     ],
     "calidad": "alta",
-    "notas": "Valores del documento de trabajo de 2003: la versión publicada puede diferir. Contagio y heterogeneidad no se separan del todo. Los valores de Hofstede para Colombia no se verificaron. Verificación (verif-F17): coeficientes de la Tabla 2, modelo 3 confirmados (LNGINI 12,593, t 3,90; IDV -0,109; PDI 0,100; MAS 0,277). Cuidado al extrapolar: las variables están centradas en la media, LNGINI va de -1,16 a -0,49 (Gini de 0,31 a 0,61) con media -1,02 (Gini de 0,36) y una desviación de 0,13; el Gini de Colombia, cerca de 0,5, está en el rango pero a 2-3 desviaciones de la media, lo que multiplica q/p por más de 100 en la fórmula. Con estándares en competencia el efecto simple del Gini es negativo (-2,7 a -3,5). Usarlo como dirección, no como punto.",
+    "notas": "Valores del documento de trabajo de 2003: la versión publicada puede diferir. Contagio y heterogeneidad no se separan del todo. Los valores de Hofstede para Colombia no se verificaron. Verificación (verif-F17): coeficientes de la Tabla 2, modelo 3 confirmados (LNGINI 12,593, t 3,90; IDV -0,109; PDI 0,100; MAS 0,277). Cuidado al extrapolar: las variables están centradas en la media, LNGINI va de -1,16 a -0,49 (Gini de 0,31 a 0,61) con media -1,02 (Gini de 0,36) y una desviación de 0,13; el Gini de Colombia, cerca de 0,5, está en el rango pero a 2-3 desviaciones de la media, lo que multiplica q/p por más de 100 en la fórmula. Con estándares en competencia el efecto simple del Gini es negativo (-2,7 a -3,5). Usarlo como dirección, no como punto. | [F13 · f13-van-den-bulte-stremersch-2004-q-p] El cociente q/p sube con la desigualdad del ingreso, lo que apoya la interpretación de umbrales heterogéneos: útil para decidir si la difusión de celular o internet en Colombia debe depender del Gini. | Unidos el 10-dic-2026 (M0.11, mismo DOI): la ficha de F13 era la versión publicada, sin valores extraídos.",
     "verificado": {
       "estado": "accesible",
-      "como": "PDF descargado y leído con pdftotext; verif-F17: PDF releído: Tabla 2, modelo 3, y rango del Gini de la muestra",
+      "como": "PDF descargado y leído con pdftotext; verif-F17: PDF releído: Tabla 2, modelo 3, y rango del Gini de la muestra | [F13 · f13-van-den-bulte-stremersch-2004-q-p] verif-F13 (5-dic-2026): curl: doi.org -> pubsonline.informs.org = 403 text/html (bloquea a curl); título, autores y revista confirmados en Crossref (Marketing Science 23(4):530-544, 2004); texto no leído.",
       "fecha": "2026-12"
     },
-    "cita": "Van den Bulte, C. y Stremersch, S. (2004). Social Contagion and Income Heterogeneity in New Product Diffusion: A Meta-Analytic Test. Marketing Science 23(4): 530-544.",
+    "cita": "Van den Bulte, C. y Stremersch, S. (2004). Social Contagion and Income Heterogeneity in New Product Diffusion: A Meta-Analytic Test. Marketing Science 23(4): 530-544. https://doi.org/10.1287/mksc.1040.0054",
     "catalogos": [
+      "F13",
       "F17"
+    ],
+    "ids_unidos": [
+      "f13-van-den-bulte-stremersch-2004-q-p"
     ]
   },
   {
@@ -41551,74 +41535,6 @@
     ]
   },
   {
-    "id": "prem-vargas-mejia-2023-anuncio-coca",
-    "nombre": "Mejía, Prem y Vargas (2023): auge y persistencia de la coca tras un anuncio ingenuo de política en la mesa de La Habana",
-    "tipo": "estudio",
-    "productor": "Review of Economics and Statistics 105(2); documento de trabajo",
-    "url": "https://cmepr.gmu.edu/wp-content/uploads/2020/01/Vargas_Rise_Persistance_Illegal_Crops.pdf",
-    "url_datos": null,
-    "acceso": "abierto",
-    "licencia": null,
-    "formato": "pdf",
-    "cobertura": {
-      "desde": 2000,
-      "hasta": 2018,
-      "huecos": "No se transcribieron los coeficientes del cuadro principal."
-    },
-    "unidad": "municipio-anual",
-    "variables": [
-      "hectáreas de coca",
-      "idoneidad ecológica para coca",
-      "probabilidad de PNIS",
-      "presencia de grupos armados"
-    ],
-    "modulos": [
-      "parametros",
-      "ilegal",
-      "tierra",
-      "territorio",
-      "alianzas"
-    ],
-    "usos": [
-      "parametro",
-      "validacion"
-    ],
-    "parametros": [
-      {
-        "nombre": "Trayectoria del cultivo de coca",
-        "valor": "163.000 (2000); 80.000 (2004); 100.000 (2007); 48.000 (2012 y 2013); récord histórico en 2017",
-        "unidad": "hectáreas",
-        "contexto": "Cuatro fases: caída con Plan Colombia, estabilidad, segunda caída y auge desde 2014",
-        "donde": "figura 1 y texto de la sección 2"
-      },
-      {
-        "nombre": "Municipios elegibles para el programa de sustitución (PNIS) en 2017",
-        "valor": 77,
-        "unidad": "municipios",
-        "contexto": "56 lo habían recibido a mediados de 2019",
-        "donde": "nota al pie 17"
-      },
-      {
-        "nombre": "Fecha del anuncio que desató el auge",
-        "valor": "16-may-2014",
-        "unidad": "fecha",
-        "contexto": "Comunicado conjunto n.º 36 de La Habana; PA-X lo fecha el 2014-05-16 («Solución al Problema de las Drogas Ilícitas»)",
-        "donde": "resumen"
-      }
-    ],
-    "calidad": "alta",
-    "notas": "El anuncio vino de una mesa con terceros garantes (Cuba y Noruega): el choque es una política de paz con incentivos mal fijados. El efecto fue mayor donde había grupos armados que se beneficiaban de la coca. Reverificado (verif-F18): en el texto, coca de 163.000 ha (2000) a 80.000 (2004), −51 %; 100.000 en 2007; 48.000 en 2012 y 2013; récord de 171.000 en 2017; 77 municipios elegibles al PNIS en 2017 y 56 con programa en el primer semestre de 2019. La ficha de RePEc de REStat 105(2) responde 200.",
-    "verificado": {
-      "estado": "accesible",
-      "como": "PDF descargado con WebFetch y texto extraído con un lector propio",
-      "fecha": "2026-12"
-    },
-    "cita": "Mejía, D., Prem, M. y Vargas, J. F. (2023). The Rise and Persistence of Illegal Crops: Evidence from a Naive Policy Announcement. Review of Economics and Statistics 105(2): 344-358.",
-    "catalogos": [
-      "F18"
-    ]
-  },
-  {
     "id": "unodc-simci-coca-colombia",
     "nombre": "UNODC y Gobierno de Colombia (SIMCI): monitoreo de cultivos de coca y producción potencial de cocaína",
     "tipo": "serie",
@@ -42351,64 +42267,6 @@
       "fecha": "2026-12"
     },
     "cita": "Consejo de Seguridad de la ONU. Resolución 2798 (2025), adoptada el 31-oct-2025; comunicado de prensa SC/16209.",
-    "catalogos": [
-      "F18"
-    ]
-  },
-  {
-    "id": "caruso-et-al-2021-migracion-salarios",
-    "nombre": "Caruso, Gómez Cañón y Mueller (2021): efectos de contagio de la crisis venezolana, migración y mercado laboral en Colombia",
-    "tipo": "estudio",
-    "productor": "Oxford Economic Papers 73(2)",
-    "url": "https://ideas.repec.org/a/oup/oxecpp/v73y2021i2p771-795..html",
-    "url_datos": null,
-    "acceso": "abierto",
-    "licencia": null,
-    "formato": "pdf",
-    "cobertura": {
-      "desde": 2012,
-      "hasta": 2018,
-      "huecos": "El texto completo es de suscripción; el resumen de RePEc confirma el efecto de −10 puntos y el aumento de 0,2 puntos en la participación de migrantes en 2017, pero no los años de la muestra (2012-2018 no confirmados)."
-    },
-    "unidad": "áreas urbanas (unidad exacta no leída; datos administrativos de alta frecuencia)",
-    "variables": [
-      "participación de inmigrantes",
-      "salario informal",
-      "empleo"
-    ],
-    "modulos": [
-      "parametros",
-      "economia",
-      "sociedad",
-      "externo"
-    ],
-    "usos": [
-      "parametro"
-    ],
-    "parametros": [
-      {
-        "nombre": "Efecto de 1 punto porcentual más de inmigración venezolana sobre el salario informal urbano",
-        "valor": -10,
-        "unidad": "puntos porcentuales",
-        "contexto": "Según el resumen; el salario urbano total cae 2 puntos cuando la participación sube 0,2 puntos en 2017",
-        "donde": "resumen"
-      },
-      {
-        "nombre": "Efecto sobre el salario por hora en otra estimación (Peñaloza-Pacheco)",
-        "valor": -0.4,
-        "unidad": "%",
-        "contexto": "Leonardo Peñaloza-Pacheco (2022, Journal for Labour Market Research): 1 punto porcentual más de oferta laboral por migración baja 0,4 % el salario por hora de los colombianos (resumen); mayor caída en hombres, poco calificados e informales",
-        "donde": "extracto de búsqueda"
-      }
-    ],
-    "calidad": "media",
-    "notas": "Los efectos laborales son contradictorios entre estudios: Delgado-Prieto halla que el choque lo absorbe el sector informal y baja el empleo formal. Para el motor de economía conviene usar el rango, no un punto.",
-    "verificado": {
-      "estado": "solo_pagina",
-      "como": "curl GET 200 a la ficha de IDEAS; resumen leído (−10 puntos por 1 punto; −2 puntos con 0,2 puntos en 2017); −0,4 % de Peñaloza-Pacheco leído en el resumen de la versión publicada; reverificado el 5-dic-2026",
-      "fecha": "2026-12"
-    },
-    "cita": "Caruso, G., Gómez Cañón, C. y Mueller, V. (2021). Spillover effects of the Venezuelan crisis: migration impacts in Colombia. Oxford Economic Papers 73(2): 771-795.",
     "catalogos": [
       "F18"
     ]
@@ -48637,9 +48495,9 @@
     "cobertura": {
       "desde": null,
       "hasta": 2017,
-      "huecos": "Año de inicio no verificado; el resumen habla del aumento de 2017; no se leyó el texto (EconPapers devolvió 404 y el editor 403)."
+      "huecos": "Año de inicio no verificado; el resumen habla del aumento de 2017; no se leyó el texto (EconPapers devolvió 404 y el editor 403). F18 la daba como 2012-2018, sin confirmar en el texto."
     },
-    "unidad": "departamento-trimestre",
+    "unidad": "sin confirmar (F20: departamento-trimestre; F18: áreas urbanas con datos administrativos de alta frecuencia)",
     "variables": [
       "salarios informales",
       "empleo",
@@ -48649,7 +48507,8 @@
     "modulos": [
       "economia",
       "externo",
-      "sociedad"
+      "sociedad",
+      "parametros"
     ],
     "usos": [
       "parametro"
@@ -48664,15 +48523,19 @@
       }
     ],
     "calidad": "media",
-    "notas": "Es el extremo alto del rango de la literatura (comparar −0,4 % de Peñaloza-Pacheco y −1 % del ingreso laboral de Lombardo et al.).",
+    "notas": "Es el extremo alto del rango de la literatura (comparar −0,4 % de Peñaloza-Pacheco y −1 % del ingreso laboral de Lombardo et al.). | [F18 · caruso-et-al-2021-migracion-salarios] Los efectos laborales son contradictorios entre estudios: Delgado-Prieto halla que el choque lo absorbe el sector informal y baja el empleo formal. Para el motor de economía conviene usar el rango, no un punto. | Unidos el 10-dic-2026 (M0.11, mismos autores, año y título). El −10 de las dos fichas es el mismo valor del resumen; el −0,4 % de Peñaloza-Pacheco que traía la ficha de F18 es de otro estudio y está en su propia ficha (`penaloza-pacheco-2022-mercado-laboral`).",
     "verificado": {
       "estado": "solo_pagina",
-      "como": "DOI confirmado en Crossref (10.1093/oep/gpz072); editor devuelve 403; magnitud tomada del resumen mostrado por un buscador, sin lectura del artículo; verif-F20 (5-dic-2026): resumen leído en Crossref: +1 pp de inmigración venezolana reduce 10 pp los salarios informales urbanos; con el aumento de 0,2 pp de 2017, los salarios urbanos habrían bajado 2 pp en total; artículo completo no leído (editor 403)",
+      "como": "DOI confirmado en Crossref (10.1093/oep/gpz072); editor devuelve 403; magnitud tomada del resumen mostrado por un buscador, sin lectura del artículo; verif-F20 (5-dic-2026): resumen leído en Crossref: +1 pp de inmigración venezolana reduce 10 pp los salarios informales urbanos; con el aumento de 0,2 pp de 2017, los salarios urbanos habrían bajado 2 pp en total; artículo completo no leído (editor 403) | [F18 · caruso-et-al-2021-migracion-salarios] curl GET 200 a la ficha de IDEAS; resumen leído (−10 puntos por 1 punto; −2 puntos con 0,2 puntos en 2017); −0,4 % de Peñaloza-Pacheco leído en el resumen de la versión publicada; reverificado el 5-dic-2026",
       "fecha": "2026-12"
     },
     "cita": "Caruso, G., Gómez Cañón, C. y Mueller, V. (2021). Spillover effects of the Venezuelan crisis: migration impacts in Colombia. Oxford Economic Papers, 73(2), 771-795. https://doi.org/10.1093/oep/gpz072",
     "catalogos": [
+      "F18",
       "F20"
+    ],
+    "ids_unidos": [
+      "caruso-et-al-2021-migracion-salarios"
     ]
   },
   {
@@ -51753,19 +51616,19 @@
       "estado"
     ],
     "usos": [
-      "parametro"
+      "validacion"
     ],
     "parametros": [
       {
         "nombre": "Efecto de subir la probabilidad de auditoría de 4 % a 100 % sobre el gasto no explicado",
         "valor": -8,
         "unidad": "puntos porcentuales del gasto",
-        "contexto": "Aldeas de Indonesia; el efecto cubre el monto total de los caminos. Es el ancla de la elasticidad de la fuga frente a la detección: la fuga no desaparece aunque se audite todo.",
+        "contexto": "Aldeas de Indonesia; el efecto cubre el monto total de los caminos. Mide la elasticidad de la fuga frente a la detección: la fuga no desaparece aunque se audite todo. Es patrón reservado de M3, no ancla (regla 6).",
         "donde": "NBER w11753, resumen (leído por WebFetch)"
       }
     ],
     "calidad": "alta",
-    "notas": "El resumen se leyó en la página del NBER; el cuerpo no. Validez externa a Colombia incierta.",
+    "notas": "El resumen se leyó en la página del NBER; el cuerpo no. Validez externa a Colombia incierta. | Rol único (regla 6, corregido en el catálogo el 10-dic-2026): patrón reservado de E2 en M3 (`datos/procedencia.json`). No es ancla del costo de exposición de M6, que no lo usa.",
     "verificado": {
       "estado": "solo_pagina",
       "como": "curl 200 a la página del NBER; Crossref confirma el DOI 10.1086/517935 (JPE 115(2), 200-249, 2007); WebFetch leyó el resumen y el efecto de 8 puntos.",

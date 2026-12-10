@@ -135,7 +135,7 @@ const particiones = [
   P('P18', ['fogafin-2009-crisis-financiera-noventa'], ecu.dobles_roles.find((d) => d.estudio.startsWith('FOGAFIN')).resolucion, [
     parte('M11', 'ancla', 'razon-recuperado-sobre-desembolsado'),
     parte('M11', 'reservado', 'costo-fiscal-bruto-patron-33'),
-  ], { nota: 'Revisión del 9-dic: partición por variable. La tabla de dobles_roles todavía lo da «pendiente en M11» hasta que M11 lo diga.' }),
+  ], { nota: 'Revisión del 9-dic: partición por variable, la misma que escribe M11 en el patrón 33; la tabla de dobles_roles la da por corregida desde el 10-dic.' }),
   // Lombardo y otros (2021): patrón reservado de M2 (pobreza, Gini e ingreso por punto de inmigrantes, GEIH 2013-2019) y un dato
   // descriptivo que M6 toma del mismo informe (0,638 de los inscritos en el RAMV con PEP en 2018). Son variables distintas.
   P('P19', ['lombardo-2021-cedlas-290-exodo-distribucion'], ecu.dobles_roles.find((d) => d.estudio.startsWith('Lombardo')).resolucion, [
