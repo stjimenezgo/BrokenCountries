@@ -974,7 +974,7 @@
    "central": null,
    "alto": null,
    "unidad": "personas desplazadas por habitante y año",
-   "fuente": "Se calibra con el RUV de 1994-2012 con un solo corte (31-oct-2026): año del pico (2002) ±2, su concentración en las zonas de expansión contrainsurgente y el nivel del pico, 810.350 en la tabla nacional e29y-pi4y (que no está en el catálogo; la suma municipal de `ruv-desplazamiento-municipal-datos-gov-co` da 816.111 con el corte de 30-sep-2026), con tolerancia de ±10 %, mayor que la revisión entre cortes (765.738 en el corte de oct-2018: +5,8 %). El criterio de nivel se agrega al patrón 20 en `patrones.json`. Sin neutro: en el modo neutro M4 entrega la historia observada con sus cuñas",
+   "fuente": "Se calibra con el RUV de 1994-2012 con un solo corte (31-oct-2026): año del pico (2002) ±2, su concentración en las zonas de expansión contrainsurgente y el nivel del pico, 810.350 en la tabla nacional e29y-pi4y (`uariv-ruv-desplazamiento-cifra-nacional-e29y-pi4y`, en el catálogo desde el 9-dic; la suma municipal de `ruv-desplazamiento-municipal-datos-gov-co` da 816.111 con el corte de 30-sep-2026), con tolerancia de ±10 %, mayor que la revisión entre cortes (765.738 en el corte de oct-2018: +5,8 %). El criterio de nivel se agrega al patrón 20 en `patrones.json`. Sin neutro: en el modo neutro M4 entrega la historia observada con sus cuñas",
    "peldano": 4,
    "rol": "libre · patrón de calibración 20"
   },
@@ -1767,7 +1767,7 @@
    "central": 0,
    "alto": 0.89,
    "unidad": "logit por cobertura completa de la cabecera",
-   "fuente": "Medido en Colombia el 8-dic (pregunta 14) con el panel municipal de 2015-2020: la llegada del 4G a la cabecera no cambia la violencia de forma distinguible de cero (ATT^hom_cob: +5,1 %, de −6,5 a +18,1; ATT^CNMH_cob: −4,4 %, de −12,5 a +4,4). El intervalo en logit sale de pasar el de la estimación (homicidios y CNMH, la unión de los dos) con la inversión numérica de β_N (4,7 logit por unidad de log hacia abajo y 5,3 hacia arriba): aproximación de escritorio, que se rehace con los parámetros estimados de la cadena. Pierskalla y Hollenbach (2013) hallan más violencia en África (`pierskalla-hollenbach-2013`, sin magnitud extraída); Shapiro y Weidmann (2015, citado de memoria: no está en el catálogo) menos en Irak: aquí no se confirma ninguno de los dos. Identificación débil (selección del despliegue, registro, ventana de 6 años): se publica el intervalo, no un signo. Validación sellada con 2021-2024",
+   "fuente": "Medido en Colombia el 8-dic (pregunta 14) con el panel municipal de 2015-2020: la llegada del 4G a la cabecera no cambia la violencia de forma distinguible de cero (ATT^hom_cob: +5,1 %, de −6,5 a +18,1; ATT^CNMH_cob: −4,4 %, de −12,5 a +4,4). El intervalo en logit sale de pasar el de la estimación (homicidios y CNMH, la unión de los dos) con la inversión numérica de β_N (4,7 logit por unidad de log hacia abajo y 5,3 hacia arriba): aproximación de escritorio, que se rehace con los parámetros estimados de la cadena. Pierskalla y Hollenbach (2013) hallan más violencia en África (`pierskalla-hollenbach-2013`, sin magnitud extraída); Shapiro y Weidmann (2015, `shapiro-weidmann-2015-cellphones-iraq`, sin leer: su ficha del catálogo está pendiente) menos en Irak: aquí no se confirma ninguno de los dos. Identificación débil (selección del despliegue, registro, ventana de 6 años): se publica el intervalo, no un signo. Validación sellada con 2021-2024",
    "peldano": 2,
    "rol": "estimado (intervalo del panel 2015-2020); validación sellada 2021-2024"
   },

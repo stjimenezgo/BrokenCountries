@@ -683,7 +683,7 @@
      "central": null,
      "alto": 1.0,
      "unidad": "puntos por punto",
-     "fuente": "Sin evidencia: cota de traspaso completo (Uribe y Yue 2006 dan solo una cuota de varianza, ≈ 20 %, vía T07; no está en el catálogo)",
+     "fuente": "Sin evidencia: cota de traspaso completo (Uribe y Yue 2006 dan solo una cuota de varianza, ≈ 20 %, vía T07; en el catálogo como `h7-uribe-yue-2006-country-spreads`)",
      "sin_evidencia": true
     },
     {

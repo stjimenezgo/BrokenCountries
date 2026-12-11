@@ -14959,7 +14959,7 @@
        "central": 900,
        "alto": null,
        "unidad": "USD de 1999 por persona",
-       "fuente": "Previsión del CONPES 3057 citada en la T-025 de 2004 (corte-t025-2004-estado-cosas-inconstitucional, id nuevo, no está en el catálogo): US$ 360 millones para 400.000 desplazados previstos (cálculo de M3). Es lo planeado, no lo gastado; el gasto efectivo no se buscó",
+       "fuente": "Previsión del CONPES 3057 citada en la T-025 de 2004 (corte-t025-2004-estado-cosas-inconstitucional, en el catálogo desde el 9-dic): US$ 360 millones para 400.000 desplazados previstos (cálculo de M3). Es lo planeado, no lo gastado; el gasto efectivo no se buscó",
        "peldano": 1,
        "rol": "entrada (contable)"
       },
@@ -14970,7 +14970,7 @@
        "central": null,
        "alto": 1504112,
        "unidad": "personas",
-       "fuente": "Corte Constitucional, T-025 de 2004 (id corte-t025-2004-estado-cosas-inconstitucional, nuevo, no está en el catálogo); UARIV e29y-pi4y (cálculo de hueco-choque-2)",
+       "fuente": "Corte Constitucional, T-025 de 2004 (id corte-t025-2004-estado-cosas-inconstitucional, en el catálogo desde el 9-dic); UARIV e29y-pi4y (cálculo de hueco-choque-2)",
        "peldano": 1,
        "rol": "entrada (fija el techo de k_prev)"
       },
@@ -15959,7 +15959,7 @@
      "central": 900,
      "alto": null,
      "unidad": "USD de 1999 por persona",
-     "fuente": "Previsión del CONPES 3057 citada en la T-025 de 2004 (corte-t025-2004-estado-cosas-inconstitucional, id nuevo, no está en el catálogo): US$ 360 millones para 400.000 desplazados previstos (cálculo de M3). Es lo planeado, no lo gastado; el gasto efectivo no se buscó",
+     "fuente": "Previsión del CONPES 3057 citada en la T-025 de 2004 (corte-t025-2004-estado-cosas-inconstitucional, en el catálogo desde el 9-dic): US$ 360 millones para 400.000 desplazados previstos (cálculo de M3). Es lo planeado, no lo gastado; el gasto efectivo no se buscó",
      "peldano": 1,
      "rol": "entrada (contable)"
     },
@@ -15972,7 +15972,7 @@
      "central": null,
      "alto": 1504112,
      "unidad": "personas",
-     "fuente": "Corte Constitucional, T-025 de 2004 (id corte-t025-2004-estado-cosas-inconstitucional, nuevo, no está en el catálogo); UARIV e29y-pi4y (cálculo de hueco-choque-2)",
+     "fuente": "Corte Constitucional, T-025 de 2004 (id corte-t025-2004-estado-cosas-inconstitucional, en el catálogo desde el 9-dic); UARIV e29y-pi4y (cálculo de hueco-choque-2)",
      "peldano": 1,
      "rol": "entrada (fija el techo de k_prev)"
     },
@@ -18106,7 +18106,7 @@
      "central": null,
      "alto": null,
      "unidad": "personas desplazadas por habitante y año",
-     "fuente": "Se calibra con el RUV de 1994-2012 con un solo corte (31-oct-2026): año del pico (2002) ±2, su concentración en las zonas de expansión contrainsurgente y el nivel del pico, 810.350 en la tabla nacional e29y-pi4y (que no está en el catálogo; la suma municipal de `ruv-desplazamiento-municipal-datos-gov-co` da 816.111 con el corte de 30-sep-2026), con tolerancia de ±10 %, mayor que la revisión entre cortes (765.738 en el corte de oct-2018: +5,8 %). El criterio de nivel se agrega al patrón 20 en `patrones.json`. Sin neutro: en el modo neutro M4 entrega la historia observada con sus cuñas",
+     "fuente": "Se calibra con el RUV de 1994-2012 con un solo corte (31-oct-2026): año del pico (2002) ±2, su concentración en las zonas de expansión contrainsurgente y el nivel del pico, 810.350 en la tabla nacional e29y-pi4y (`uariv-ruv-desplazamiento-cifra-nacional-e29y-pi4y`, en el catálogo desde el 9-dic; la suma municipal de `ruv-desplazamiento-municipal-datos-gov-co` da 816.111 con el corte de 30-sep-2026), con tolerancia de ±10 %, mayor que la revisión entre cortes (765.738 en el corte de oct-2018: +5,8 %). El criterio de nivel se agrega al patrón 20 en `patrones.json`. Sin neutro: en el modo neutro M4 entrega la historia observada con sus cuñas",
      "peldano": 4,
      "rol": "libre · patrón de calibración 20"
     },
@@ -18899,7 +18899,7 @@
      "central": 0,
      "alto": 0.89,
      "unidad": "logit por cobertura completa de la cabecera",
-     "fuente": "Medido en Colombia el 8-dic (pregunta 14) con el panel municipal de 2015-2020: la llegada del 4G a la cabecera no cambia la violencia de forma distinguible de cero (ATT^hom_cob: +5,1 %, de −6,5 a +18,1; ATT^CNMH_cob: −4,4 %, de −12,5 a +4,4). El intervalo en logit sale de pasar el de la estimación (homicidios y CNMH, la unión de los dos) con la inversión numérica de β_N (4,7 logit por unidad de log hacia abajo y 5,3 hacia arriba): aproximación de escritorio, que se rehace con los parámetros estimados de la cadena. Pierskalla y Hollenbach (2013) hallan más violencia en África (`pierskalla-hollenbach-2013`, sin magnitud extraída); Shapiro y Weidmann (2015, citado de memoria: no está en el catálogo) menos en Irak: aquí no se confirma ninguno de los dos. Identificación débil (selección del despliegue, registro, ventana de 6 años): se publica el intervalo, no un signo. Validación sellada con 2021-2024",
+     "fuente": "Medido en Colombia el 8-dic (pregunta 14) con el panel municipal de 2015-2020: la llegada del 4G a la cabecera no cambia la violencia de forma distinguible de cero (ATT^hom_cob: +5,1 %, de −6,5 a +18,1; ATT^CNMH_cob: −4,4 %, de −12,5 a +4,4). El intervalo en logit sale de pasar el de la estimación (homicidios y CNMH, la unión de los dos) con la inversión numérica de β_N (4,7 logit por unidad de log hacia abajo y 5,3 hacia arriba): aproximación de escritorio, que se rehace con los parámetros estimados de la cadena. Pierskalla y Hollenbach (2013) hallan más violencia en África (`pierskalla-hollenbach-2013`, sin magnitud extraída); Shapiro y Weidmann (2015, `shapiro-weidmann-2015-cellphones-iraq`, sin leer: su ficha del catálogo está pendiente) menos en Irak: aquí no se confirma ninguno de los dos. Identificación débil (selección del despliegue, registro, ventana de 6 años): se publica el intervalo, no un signo. Validación sellada con 2021-2024",
      "peldano": 2,
      "rol": "estimado (intervalo del panel 2015-2020); validación sellada 2021-2024"
     },
@@ -25639,7 +25639,7 @@
      "central": 0.042,
      "alto": 0.052,
      "unidad": "probabilidad",
-     "fuente": "Ortega y Scartascini (2015), IDB-WP-627, Tabla 2, p. 15 (`nota:T05` [2]; no está en el catálogo; la versión de 2020, JEBO 170: 286-300, no se leyó: T05, pendiente 1). Central sin controles (0,039 con controles). Rango: IC de 95 % aproximado con los tamaños de los grupos (control 6.776; carta 5.000), sin efecto de diseño; cálculo propio",
+     "fuente": "Ortega y Scartascini (2015), IDB-WP-627, Tabla 2, p. 15 (`nota:T05` [2]; en el catálogo como `ortega-scartascini-2015-dont-blame-the-messenger`; la versión de 2020, JEBO 170: 286-300, no se leyó: T05, pendiente 1). Central sin controles (0,039 con controles). Rango: IC de 95 % aproximado con los tamaños de los grupos (control 6.776; carta 5.000), sin efecto de diseño; cálculo propio",
      "peldano": 2,
      "rol": "anclado"
     },
@@ -25795,7 +25795,7 @@
      "central": 0.371,
      "alto": 0.392,
      "unidad": "unidades de esfuerzo por unidad",
-     "fuente": "Cárdenas y Ostrom (2004), CAPRi WP 32, Tabla 1, pp. 26-27 (`nota:T09` [18]; no está en el catálogo): tres tratamientos (comunicación, regulación y etapa 1), no un intervalo; juego de bienes comunes en veredas, datos de 1998. Efecto medido en Colombia pero de otro dominio: peldaño 3 por analogía, y 5 en el paso a «puntos de incumplimiento propio por punto de los demás» (T09, resumen 4a). Se publica también la variante sin pares. Vale 0 en fondos y coca. M9 usa el mismo valor para su $\\rho_s$, con un solo registro y el mismo peldaño 3 desde el 8-dic. Con F1 (M6.24) la respuesta a todos los pares a la vez es $\\rho_{\\mathrm{rec}}/\\chi_{\\rho}$ y $\\rho_s$ de M9 toma ese mismo valor efectivo",
+     "fuente": "Cárdenas y Ostrom (2004), CAPRi WP 32, Tabla 1, pp. 26-27 (`nota:T09` [18]; en el catálogo como `cardenas-ostrom-2004-what-do-people-bring-into-the-game`): tres tratamientos (comunicación, regulación y etapa 1), no un intervalo; juego de bienes comunes en veredas, datos de 1998. Efecto medido en Colombia pero de otro dominio: peldaño 3 por analogía, y 5 en el paso a «puntos de incumplimiento propio por punto de los demás» (T09, resumen 4a). Se publica también la variante sin pares. Vale 0 en fondos y coca. M9 usa el mismo valor para su $\\rho_s$, con un solo registro y el mismo peldaño 3 desde el 8-dic. Con F1 (M6.24) la respuesta a todos los pares a la vez es $\\rho_{\\mathrm{rec}}/\\chi_{\\rho}$ y $\\rho_s$ de M9 toma ese mismo valor efectivo",
      "peldano": 3,
      "rol": "anclado"
     },
@@ -32407,7 +32407,7 @@
     "Prueba de neutralidad ampliada (8-dic): con todos los mecanismos del 8-dic en su valor neutro, M7 da exactamente lo de hoy (sección «Modo neutro»)."
    ],
    "peldano_8dic": "Copia de conductas con red, memoria larga y cola pesada (8-dic): peldaño 5 (exploración) en $\\alpha$, $\\delta$, $\\eta$, $\\omega^{\\text{red}}$ y $\\beta^{\\text{red}}$, sin estudio colombiano de ninguno (con un estudio de otro país, peldaño 3 con el rango doble); la forma de los umbrales sigue en 3. El peso aleatorio de los enlaces (A1) es peldaño 5.",
-   "citas_metodo_8dic": "Citas de método nuevas del 8-dic, no verificadas en esta sesión: Podlubny, I. (1999), *Fractional Differential Equations*, Academic Press; Granger, C. y Joyeux, R. (1980), *Journal of Time Series Analysis* 1(1): 15-29; Hosking, J. (1981), *Biometrika* 68(1): 165-176; Clauset, A., Shalizi, C. y Newman, M. (2009), *SIAM Review* 51(4): 661-703; Stark, R. y Bainbridge, W. (1980), *American Journal of Sociology* 85(6): 1376-1395; McPherson, M., Smith-Lovin, L. y Cook, J. (2001), *Annual Review of Sociology* 27: 415-444. Biggs, M. (2005), «Strikes as Forest Fires: Chicago and Paris in the Late Nineteenth Century», *American Journal of Sociology* 110(6): 1684-1714: su existencia y su tesis (huelgas de Chicago y París en ley de potencia de dos a tres órdenes de magnitud) se verificaron en la página de su autor; no está en el catálogo y se cita como contexto, sin rol. No encontré en la búsqueda del 8-dic un estudio de adopción con un Bass de orden fraccional: la ecuación es una aplicación del método (derivada de Caputo con memoria; la forma de `M10.F2`), sin precedente de adopción que la respalde.",
+   "citas_metodo_8dic": "Citas de método nuevas del 8-dic, no verificadas en esta sesión: Podlubny, I. (1999), *Fractional Differential Equations*, Academic Press; Granger, C. y Joyeux, R. (1980), *Journal of Time Series Analysis* 1(1): 15-29; Hosking, J. (1981), *Biometrika* 68(1): 165-176; Clauset, A., Shalizi, C. y Newman, M. (2009), *SIAM Review* 51(4): 661-703; Stark, R. y Bainbridge, W. (1980), *American Journal of Sociology* 85(6): 1376-1395; McPherson, M., Smith-Lovin, L. y Cook, J. (2001), *Annual Review of Sociology* 27: 415-444. Biggs, M. (2005), «Strikes as Forest Fires: Chicago and Paris in the Late Nineteenth Century», *American Journal of Sociology* 110(6): 1684-1714: su existencia y su tesis (huelgas de Chicago y París en ley de potencia de dos a tres órdenes de magnitud) se verificaron en la página de su autor; está en el catálogo (`biggs-2005-strikes-forest-fires`) y se cita como contexto, sin rol. No encontré en la búsqueda del 8-dic un estudio de adopción con un Bass de orden fraccional: la ecuación es una aplicación del método (derivada de Caputo con memoria; la forma de `M10.F2`), sin precedente de adopción que la respalde.",
    "respuestas_8dic": [
     {
      "pregunta": "1 (microdatos del CINEP y la ENDR)",
@@ -32463,7 +32463,7 @@
      "**Flechas:** ninguna entre motores es nueva. Con A1 pesan las que ya existen y entran a M7 (la clasificación de `datos/acople_aleatorio.json`): M2 → M7 (ingreso y desempleo), M4 → M7 (violencia), M5 → M7 (resultado electoral), M6 → M7 (revelaciones y sanción desigual), todas del año anterior. M7 → M5 ($S$, mismo año, solo exploración) y M7 → M6 ($J$, mismo año, en escenarios; decisión 13) ya existían.",
      "**Lo que piden M5, M6, M8 y M10:** M5 puede leer $S_{k,d,t}$ donde hoy lee $\\Delta A^{\\text{mov}}$ (M5.13), solo en exploración; M5, M6 y M8 aplican A1 a lo que reciben de M7; M10 sortea los pesos $\\omega_{e,t}$, guarda las tablas de pesos de F1 (departamento por departamento, por valor de $\\alpha$), suma $\\alpha_{k}$, $\\delta_{k}$ y $\\eta$ al ensamble y los factores nuevos al cribado de Morris, y corre F3 con 100 semillas en el ensamble reducido de 10 juegos (`M10.F3`).",
      "**Formas canónicas:** M7.26, M7.27, M7.29 y M7.30 usan las de `M10.F1`, `M10.F2`, `M10.F3` y `M10.A1` con sus letras ($\\varphi_{e}$, $\\kappa = 1/(1-\\pi)$, $h_{e}$, $\\tilde w_{k}$, $\\eta$). Dos precisiones para M10: (1) F1 supone que los vecinos de hoy son el anillo más cercano de la distancia de árbol; con regiones, un limítrofe de otra región debe contarse en el primer anillo (M7.26); (2) F2 con paso de 1/12 de año necesita la corrección aditiva del neutro (M7.27), porque el esquema crudo con $\\delta = 0$ es un Euler y no el RK4 de M7.5.",
-     "**Registro de procedencia (un estudio, un rol):** Biggs (2005) se cita como contexto, sin rol (no está en el catálogo); Stark y Bainbridge (1980), McPherson y otros (2001), Podlubny (1999), Granger y Joyeux (1980), Hosking (1981) y Clauset y otros (2009) son citas de método sin verificar. Los ítems de las agendas marcados «por verificar» (LAPOP, WVS olas 2005 y 2018, Latinobarómetro) van a la ola 2c.",
+     "**Registro de procedencia (un estudio, un rol):** Biggs (2005) se cita como contexto, sin rol (`biggs-2005-strikes-forest-fires` en el catálogo); Stark y Bainbridge (1980), McPherson y otros (2001), Podlubny (1999), Granger y Joyeux (1980), Hosking (1981) y Clauset y otros (2009) son citas de método sin verificar. Los ítems de las agendas marcados «por verificar» (LAPOP, WVS olas 2005 y 2018, Latinobarómetro) van a la ola 2c.",
      "**Cuentas de ECUACIONES-MOTORES.md:** la ficha de M7 (25 ecuaciones, 96 parámetros) pasa a 31 ecuaciones y 110 parámetros; «libres: ninguno» no cambia; la sección 4 (capa de creencias) debe decir «experimental» y citar V11 y V12; la sección 9, preguntas 9, 12 y 13, quedan respondidas (la 12 con la lista propuesta, pendiente de aprobación)."
     ],
     "preguntas_para_edwin": [
@@ -44413,7 +44413,7 @@
        "central": null,
        "alto": 1.0,
        "unidad": "puntos por punto",
-       "fuente": "Sin evidencia: cota de traspaso completo (Uribe y Yue 2006 dan solo una cuota de varianza, ≈ 20 %, vía T07; no está en el catálogo)",
+       "fuente": "Sin evidencia: cota de traspaso completo (Uribe y Yue 2006 dan solo una cuota de varianza, ≈ 20 %, vía T07; en el catálogo como `h7-uribe-yue-2006-country-spreads`)",
        "sin_evidencia": true
       },
       {

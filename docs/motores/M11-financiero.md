@@ -384,7 +384,7 @@ $$
   - ε_r · Efecto de un punto más en la tasa de la Reserva Federal (log por punto): de 0 a 0,2 log por punto; **sin evidencia**. Fuente: Sin evidencia: cota contable (una subida de 5 puntos no saca más que todo el saldo).
   - ε_sp · Efecto de 100 pb más de spread (log por punto): de 0 a 0,2 log por punto; **sin evidencia**. Fuente: Sin evidencia: cota contable (idem).
   - ε_T · Efecto de los términos de intercambio (log por log): de 0 a 1 log por log; **sin evidencia**. Fuente: Sin evidencia: cota contable (elasticidad hasta 1).
-  - θ_F · Traspaso de la tasa de la Fed a la tasa neutral doméstica: de 0 a 1 puntos por punto; **sin evidencia**. Fuente: Sin evidencia: cota de traspaso completo (Uribe y Yue 2006 dan solo una cuota de varianza, ≈ 20 %, vía T07; no está en el catálogo).
+  - θ_F · Traspaso de la tasa de la Fed a la tasa neutral doméstica: de 0 a 1 puntos por punto; **sin evidencia**. Fuente: Sin evidencia: cota de traspaso completo (Uribe y Yue 2006 dan solo una cuota de varianza, ≈ 20 %, vía T07; en el catálogo como `h7-uribe-yue-2006-country-spreads`).
   - 2008-2009 · Solvencia de los establecimientos de crédito a dic-2009 (y mora de 4,6 %): 0,149 fracción. Fuente: Banco de la República, Reporte de Estabilidad Financiera de marzo de 2010 (aumentó 30 pb en el semestre; mora 4,6 % a dic-2009, 5,3 % a jun-2009).
 - **Se valida con:** `eco-crisis-financiera-global-2008-2009`, `eco-caida-petroleo-2014-2016`, `eco-inflacion-tasas-globales-2022-2023`.
 - **Anclan (no validan):** `eco-contagio-1998-1999`, `eco-crisis-deuda-1982`, `eco-entrada-capitales-1991-1994`, `eco-tasas-ee-uu-recesion-1979-1983`.
