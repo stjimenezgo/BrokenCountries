@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventos (A5) · Broken Countries 3D</title>
+<!-- INV: el importmap va antes de cualquier script de módulo; mismas rutas que index.html pero con ../../ -->
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js","three/addons/":"../../vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import { montar } from './banco.js';
+// A5: escenas incendio, incendio-mudanza, mudanza, quiebras, nacimientos, huelga, epidemia y crimen (?escena=…).
+// Con ?hud=0 se oculta el cuadro de cantidades; con ?humo=prueba se ponen emisores de chimenea de ensayo en las naves
+// (solo mientras edificios.js no registre los suyos). ?epi=0.05 / ?crimen=1.5 no existen: todo sale de corridas reales.
+const q = new URLSearchParams(location.search);
+const banco = await montar({ titulo: 'Eventos (A5)', modulos: ['terreno', 'marco', 'agua', 'edificios', 'viviendas', 'vias', 'humo', 'eventos', 'sociales', 'seleccion'], porDefecto: { escena: 'incendio' } });
+
+// ---- emisores de ensayo (chimeneas de las naves) si nadie más los registró
+if (q.get('humo') === 'prueba') {
+  const S = banco.ctx.servicios, THREE_V = banco.ctx.camara.position.constructor;
+  setTimeout(() => {
+    if (S.humo.estado().emisores > 0) return;
+    for (const s of banco.vista.oc.slots.values()) {
+      if (s.sector !== 'manufactura') continue;
+      const y = banco.ctx.relieve.alturaLote(s.tile) + 0.1 + 0.04 * s.size + 0.3 + 0.15 * s.size;
+      S.humo.emisor(new THREE_V(s.tile.i - 12.5 + 0.22, y, s.tile.j - 12.5 + 0.16), { tasa: Math.min(2, 0.5 + 0.5 * s.size) });
+    }
+  }, 300);
+}
+
+// ---- cuadro de cantidades, fórmulas y presupuesto de efectos
+if (q.get('hud') !== '0') {
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;right:8px;top:8px;z-index:20;background:#161b22e6;border:1px solid #3a4452;border-radius:6px;padding:6px 8px;font:11px/1.45 ui-monospace,Consolas,monospace;max-width:430px;color:#e9edf2;pointer-events:none;white-space:pre-wrap;';
+  document.body.appendChild(d);
+  const f2 = (x, n = 2) => (x == null ? '—' : (+x).toFixed(n));
+  const pinta = () => {
+    const w = banco.w, S = banco.ctx.servicios, cu = banco.vista.ultimoCuadro;
+    if (!w || !S.eventos || !S.sociales || !S.humo) { d.textContent = 'cargando…'; return; }
+    const now = cu?.now ?? null, so = S.sociales, ev = S.eventos, hu = S.humo;
+    const lfTot = w.regions.reduce((a, r) => a + r.lf, 0), strike = w.macro.strike;
+    const F = so.formulas(), CALg = banco.ctx.CAL.gente;
+    const filas = w.regions.map((r) => {
+      const gente = strike > 0 ? F.nGente(CALg, r.lf / lfTot, strike) : 0;
+      const epi = r.sick > 0.02 ? F.nCarpas(r.sick) : 0, rat = r.crime / r.crimeBase, pat = rat > 1.15 ? F.nPatrullas(rat) : 0;
+      return `${r.id.padEnd(11)} lf ${f2(r.lf / lfTot)} gente ${String(gente).padStart(2)}  sick ${f2(r.sick, 3)}→carpas ${epi}  crimen ${f2(rat)}→patrullas ${pat}`;
+    });
+    const est = ev.estado(now), pe = ev.presupuesto(), ps = so.presupuesto(), ph = hu.presupuesto(), eh = hu.estado();
+    const tri = pe.tri + ps.tri + ph.tri, ll = pe.llamadas + ps.llamadas + ph.llamadas;
+    const okTri = tri <= 60000, okLl = ll <= 25;
+    d.textContent = [
+      `T${w.t}  paro ${f2(strike, 3)}  hora ${f2(cu?.hora, 1)}  calidad ${banco.ctx.CAL.nivel}  CAL.gente ${CALg}`,
+      'huelga: N = min(CAL.gente, round(CAL.gente·(0,4+0,6·lf/0,34)·clamp(paro/0,08, 0,3, 1)))',
+      'carpas = clamp(1+floor(sick/0,02),1,4) · patrullas = clamp(1+floor((crimen/base−1,15)/0,15),1,4)',
+      ...filas,
+      `incendios ${est.incendios.length} ${JSON.stringify(est.incendios.map((i) => i.edadMs))} · grúas ${est.gruas.length} · camiones ${est.camiones.length}`,
+      ...est.camiones.map((c) => `  camión ${c.id}: ${c.durMs} ms, ruta ${c.largo} u, k ahora ${c.kAhora} (llega con k = 1 a los ${c.durMs} ms exactos)`),
+      `humo: ${eh.emisores} emisores · ${eh.bocanadas} bocanadas · luces ${eh.luces}`,
+      `efectos: ${(tri / 1000).toFixed(1)} mil tri ${okTri ? '≤' : '>'} 60 mil · ${ll} llamadas ${okLl ? '≤' : '>'} 25   (eventos ${(pe.tri / 1000).toFixed(1)}k/${pe.llamadas}, sociales ${(ps.tri / 1000).toFixed(1)}k/${ps.llamadas}, humo ${(ph.tri / 1000).toFixed(1)}k/${ph.llamadas})`,
+    ].join('\n');
+  };
+  setInterval(pinta, 500);
+}
+</script>
+</body>
+</html>

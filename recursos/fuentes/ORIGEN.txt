@@ -1,0 +1,7 @@
+Saira (variable: peso 100-900, ancho 50-125 %), subconjunto latino, woff2 de 98.912 bytes.
+Origen: Google Fonts, https://fonts.gstatic.com/s/saira/v23/memwYa2wxmKQyNknTZM.woff2
+(CSS: https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,100..900), descargada el 14-dic-2026.
+Autores: The Saira Project Authors (Omnibus-Type), https://github.com/Omnibus-Type/Saira
+Licencia: SIL Open Font License 1.1 (texto completo en OFL.txt, junto a este archivo). Se puede incluir y redistribuir con el juego; no se puede vender sola.
+Cobertura del subconjunto: U+0000-00FF (tildes, ñ, ¿, ¡, « »), U+2000-206F (espacios finos, –, —, …, ·), U+2212 (−), U+2191/2193 (↑ ↓).
+TRAMPA: NO trae → (U+2192). En la interfaz la flecha va como ícono SVG (i-flecha); si se escribe →, sale de la fuente del sistema.

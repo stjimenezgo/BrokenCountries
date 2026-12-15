@@ -2,114 +2,249 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Broken Countries</title>
-  <meta name="description" content="Gobierna un país latino en vista isométrica: presupuesto, impuestos, policía, bomberos, salud, huelgas y deuda, sobre un modelo económico por agentes.">
+  <meta name="description" content="Gobierna un país latino sobre un mapa vivo: presupuesto, impuestos, policía, bomberos, salud, huelgas y deuda, sobre un modelo económico por agentes.">
+  <link rel="icon" type="image/svg+xml" href="recursos/favicon.svg">
+  <link rel="preload" href="recursos/fuentes/saira-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/v3d.css">
+  <!-- INV: el importmap va ANTES de cualquier <script type="module">. three va vendorizado (sin CDN ni descargas). -->
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
+<!-- INV (game.js los lee): ids #g-date #g-stats #adv-badge #g-stage #iso #g-tip #g-alerts #g-toasts #g-demand #g-layers #g-legend #g-region
+     #g-ticker #win-* #*-body #chart-note #chart-picks #g-chart #new-seed #new-go #new-ideology #new-preset #end-title #end-body #focus
+     #focus-v #haircut #haircut-v #pause-red #aj-calidad #aj-hora #aj-aviso; data-win/speed/layer/zoom/act/close/dismiss/chart/k/d/tog/s;
+     clases .win .chrome .g-speed .g-tools .g-zoom. Las 9 cifras (.stat[data-k]) viven aquí y game.js solo cambia su texto y clases.
+     La escena (#iso) ocupa todo el visor: .g-stage es fixed e inset 0 y el HUD flota encima. -->
 <body>
   <header class="g-top">
-    <div class="g-brand">Broken Countries</div>
-    <div class="g-date" id="g-date">Año 1 · T1</div>
-    <div class="g-stats" id="g-stats"></div>
+    <div class="g-brand" title="Broken Countries">
+      <svg class="marca" aria-hidden="true"><use href="recursos/iconos.svg#i-marca"/></svg>
+      <span class="g-brand-txt">Broken<br>Countries</span>
+    </div>
+
+    <div class="g-clock">
+      <div class="g-date" id="g-date">Año 1 · T1</div>
+      <div class="g-qbar" aria-hidden="true"><i></i></div>
+    </div>
+
+    <!-- solo celular: resumen que despliega las 9 cifras -->
+    <button class="g-stats-toggle" aria-expanded="false" aria-controls="g-stats">
+      <span class="t9">Las 9</span><span class="sr"> cifras</span>
+      <span class="cuentas">
+        <span class="cuenta bad" hidden><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-alarma"/></svg><b>0</b></span>
+        <span class="cuenta warn" hidden><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-atencion"/></svg><b>0</b></span>
+        <span class="cuenta ok" hidden><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-ok"/></svg><b>todo bien</b></span>
+      </span>
+    </button>
+
+    <div class="g-stats" id="g-stats">
+      <div class="stat" data-k="gdp" title="Producto interno bruto, en billones por año">
+        <span class="k"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-pib"/></svg><span class="kt">PIB</span></span><span class="v"></span>
+        <svg class="st" hidden><use href="recursos/iconos.svg#i-ok"/></svg>
+        <svg class="spark" viewBox="0 0 64 20" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+      <div class="stat" data-k="growth" title="Crecimiento del PIB frente al año anterior">
+        <span class="k"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-crecimiento"/></svg><span class="kt">Crecimiento</span></span><span class="v"></span>
+        <svg class="st" hidden><use href="recursos/iconos.svg#i-ok"/></svg>
+        <svg class="spark" viewBox="0 0 64 20" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+      <div class="stat fija" data-k="u" title="Desempleo nacional">
+        <span class="k"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-desempleo"/></svg><span class="kt">Desempleo</span></span><span class="v"></span>
+        <svg class="st" hidden><use href="recursos/iconos.svg#i-ok"/></svg>
+        <svg class="spark" viewBox="0 0 64 20" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+      <div class="stat" data-k="inflation" title="Inflación anual">
+        <span class="k"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-inflacion"/></svg><span class="kt">Inflación</span></span><span class="v"></span>
+        <svg class="st" hidden><use href="recursos/iconos.svg#i-ok"/></svg>
+        <svg class="spark" viewBox="0 0 64 20" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+      <div class="stat" data-k="poverty" title="Población bajo la línea de pobreza">
+        <span class="k"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-pobreza"/></svg><span class="kt">Pobreza</span></span><span class="v"></span>
+        <svg class="st" hidden><use href="recursos/iconos.svg#i-ok"/></svg>
+        <svg class="spark" viewBox="0 0 64 20" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+      <div class="stat fija" data-k="debtGDP" title="Deuda pública sobre el PIB">
+        <span class="k"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-porcentaje"/></svg><span class="kt">Deuda/PIB</span></span><span class="v"></span>
+        <svg class="st" hidden><use href="recursos/iconos.svg#i-ok"/></svg>
+        <svg class="spark" viewBox="0 0 64 20" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+      <div class="stat" data-k="rating" title="Nota de las calificadoras sobre tu deuda">
+        <span class="k"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-calificacion"/></svg><span class="kt">Calificación</span></span><span class="v"></span>
+        <svg class="st" hidden><use href="recursos/iconos.svg#i-ok"/></svg>
+        <svg class="spark" viewBox="0 0 64 20" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+      <div class="stat fija" data-k="approval" title="Aprobación del gobierno: necesitas 40 % para reelegirte">
+        <span class="k"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-aprobacion"/></svg><span class="kt">Aprobación</span></span><span class="v"></span>
+        <svg class="st" hidden><use href="recursos/iconos.svg#i-ok"/></svg>
+        <svg class="spark" viewBox="0 0 64 20" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+      <div class="stat" data-k="election" title="Trimestres que faltan para las elecciones">
+        <span class="k"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-elecciones"/></svg><span class="kt">Elecciones en</span></span><span class="v"></span>
+        <svg class="st" hidden><use href="recursos/iconos.svg#i-ok"/></svg>
+        <!-- el mandato en trimestres (w.t % P.electionEvery): game.js crea las <i> y marca las vividas -->
+        <span class="pips" aria-hidden="true"></span></div>
+    </div>
+
     <div class="g-speed" role="group" aria-label="Velocidad">
-      <button data-speed="0" title="Pausa (espacio)">⏸</button>
-      <button data-speed="1" title="Tortuga">🐢</button>
-      <button data-speed="2" title="Normal">▶</button>
-      <button data-speed="3" title="Guepardo">⏩</button>
+      <button data-speed="0" title="Pausa (Espacio)" aria-label="Pausa"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-pausa"/></svg></button>
+      <button data-speed="1" title="Tortuga" aria-label="Tortuga"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-tortuga"/></svg></button>
+      <button data-speed="2" title="Normal" aria-label="Normal"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-normal"/></svg></button>
+      <button data-speed="3" title="Guepardo" aria-label="Guepardo"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-guepardo"/></svg></button>
+      <kbd class="sp-kbd">Espacio</kbd>
     </div>
   </header>
 
   <nav class="g-tools" aria-label="Herramientas">
-    <button data-win="advisors" title="Asesores (A)" class="has-badge"><span>🧑‍💼</span>Asesores<em id="adv-badge" class="badge" hidden></em></button>
-    <button data-win="budget" title="Presupuesto (B)"><span>💰</span>Presupuesto</button>
-    <button data-win="laws" title="Leyes (L)"><span>⚖️</span>Leyes</button>
-    <button data-win="debt" title="Deuda y bonos (D)"><span>🏦</span>Deuda</button>
-    <button data-win="charts" title="Gráficas (G)"><span>📈</span>Gráficas</button>
-    <button data-win="news" title="Periódico (P)"><span>📰</span>Periódico</button>
-    <button data-win="help" title="Cómo se juega"><span>❔</span>Ayuda</button>
-    <a href="lab.html" title="El modelo matemático y los experimentos"><span>🔬</span>Laboratorio</a>
-    <button data-win="new" title="Nueva partida"><span>↺</span>Nueva</button>
+    <button data-win="advisors" title="Asesores (A)" class="has-badge"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-asesores"/></svg><span class="lb">Asesores</span><kbd>A</kbd><em id="adv-badge" class="badge" hidden></em></button>
+    <button data-win="budget" title="Presupuesto (B)"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-presupuesto"/></svg><span class="lb">Presupuesto</span><kbd>B</kbd></button>
+    <button data-win="laws" title="Leyes (L)"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-leyes"/></svg><span class="lb">Leyes</span><kbd>L</kbd></button>
+    <button data-win="debt" title="Deuda y bonos (D)"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-deuda"/></svg><span class="lb">Deuda</span><kbd>D</kbd></button>
+    <!-- en el celular este grupo se abre con «Más»; en el computador es display:contents -->
+    <div class="g-tools-mas" id="g-tools-mas">
+      <button data-win="charts" title="Gráficas (G)"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-graficas"/></svg><span class="lb">Gráficas</span><kbd>G</kbd></button>
+      <button data-win="news" title="Periódico (P)"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-periodico"/></svg><span class="lb">Periódico</span><kbd>P</kbd></button>
+      <button data-win="help" title="Cómo se juega"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-ayuda"/></svg><span class="lb">Ayuda</span></button>
+      <a href="lab.html" title="El modelo matemático y los experimentos"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-laboratorio"/></svg><span class="lb">Laboratorio</span></a>
+      <button data-win="ajustes" title="Ajustes"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-ajustes"/></svg><span class="lb">Ajustes</span></button>
+      <button data-win="new" title="Nueva partida"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-nueva"/></svg><span class="lb">Nueva</span></button>
+    </div>
+    <button class="g-more" aria-expanded="false" aria-controls="g-tools-mas"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-mas-menu"/></svg><span class="lb">Más</span></button>
   </nav>
 
   <main class="g-stage" id="g-stage">
     <canvas id="iso"></canvas>
     <div class="g-tip" id="g-tip" hidden></div>
-    <div class="g-alerts" id="g-alerts"></div>
-    <div class="g-toasts" id="g-toasts"></div>
+
+    <!-- en el computador .g-avisos es display:contents (alertas arriba al centro, avisos abajo a la derecha);
+         en el celular es una columna bajo la barra, así alerta y avisos nunca se pisan -->
+    <div class="g-avisos">
+      <div class="g-alerts" id="g-alerts"></div>
+      <div class="g-toasts" id="g-toasts"></div>
+    </div>
 
     <section class="g-demand chrome">
-      <h3 title="Como el indicador RCI de SimCity, pero cada barra sale de empresas que deciden entrar, quebrar o irse al vecino">¿Quieren entrar empresas?</h3>
+      <h3 title="Como el indicador RCI de SimCity, pero cada barra sale de empresas que deciden entrar, quebrar o irse al vecino"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-empresas"/></svg><span class="t-largo">¿Quieren entrar empresas?</span><span class="t-corto">Empresas</span></h3>
       <div id="g-demand"></div>
+      <div class="dem-eje" aria-hidden="true"><span>Se van</span><span>Llegan</span></div>
     </section>
 
     <section class="g-layers chrome">
-      <h3>Capas del mapa</h3>
+      <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-capas"/></svg><span class="t-largo">Capas del mapa</span><span class="t-corto">Capas</span></h3>
       <div id="g-layers" class="g-layer-btns"></div>
       <div id="g-legend" class="g-legend"></div>
     </section>
 
-    <div class="g-zoom chrome" role="group" aria-label="Zoom del mapa">
-      <button data-zoom="in" title="Acercar (+)" aria-label="Acercar">+</button>
-      <button data-zoom="out" title="Alejar (−)" aria-label="Alejar">−</button>
-      <button data-zoom="fit" title="Ver todo el país (0)" aria-label="Ver todo el país">⤢</button>
+    <div class="g-zoom chrome" role="group" aria-label="Zoom y giro del mapa">
+      <button data-zoom="in" title="Acercar (+)" aria-label="Acercar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-mas"/></svg></button>
+      <button data-zoom="out" title="Alejar (−)" aria-label="Alejar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-menos"/></svg></button>
+      <button data-zoom="fit" title="Ver todo el país (0)" aria-label="Ver todo el país"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-encuadrar"/></svg></button>
+      <button data-zoom="rotl" title="Girar a la izquierda (Q)" aria-label="Girar a la izquierda"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-rotar-izq"/></svg></button>
+      <button data-zoom="rotr" title="Girar a la derecha (E)" aria-label="Girar a la derecha"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-rotar-der"/></svg></button>
     </div>
 
     <aside class="g-region chrome" id="g-region" hidden></aside>
   </main>
 
-  <footer class="g-ticker" id="g-ticker"><span>Bienvenido. Abre el presupuesto (💰) y elige tu velocidad.</span></footer>
+  <footer class="g-ticker" id="g-ticker">
+    <span class="tk-tag" aria-hidden="true">Teletipo</span>
+    <div class="tk-run"><span>Bienvenido. Abre el presupuesto y elige tu velocidad.</span></div>
+  </footer>
 
-  <!-- Ventanas -->
+  <!-- oscurece la escena cuando hay una ventana abierta (sin desenfoque). El CSS lo muestra con :has() -->
+  <div class="g-scrim" aria-hidden="true"></div>
+
+  <!-- ===================== Ventanas ===================== -->
   <div class="win chrome" id="win-budget" hidden>
-    <header><h2>Presupuesto de la nación</h2><span class="win-note">El juego se pausa mientras lo editas</span><button class="x" data-close>✕</button></header>
+    <header><span class="w-ic"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-presupuesto"/></svg></span><h2>Presupuesto de la nación</h2><span class="win-note"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-pausa"/></svg>El juego se pausa mientras lo editas</span><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
     <div class="win-body" id="budget-body"></div>
   </div>
+
   <div class="win chrome wide" id="win-advisors" hidden>
-    <header><h2>Consejo de asesores</h2><button class="x" data-close>✕</button></header>
+    <header><span class="w-ic"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-asesores"/></svg></span><h2>Consejo de asesores</h2><span class="win-note" id="adv-resumen"></span><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
     <div class="win-body" id="advisors-body"></div>
   </div>
+
   <div class="win chrome" id="win-laws" hidden>
-    <header><h2>Leyes y decretos</h2><button class="x" data-close>✕</button></header>
+    <header><span class="w-ic"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-leyes"/></svg></span><h2>Leyes y decretos</h2><span class="win-note"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-pausa"/></svg>El juego se pausa mientras las editas</span><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
     <div class="win-body" id="laws-body"></div>
   </div>
-  <div class="win chrome" id="win-debt" hidden>
-    <header><h2>Deuda y bonos</h2><button class="x" data-close>✕</button></header>
+
+  <div class="win chrome wide" id="win-debt" hidden>
+    <header><span class="w-ic"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-deuda"/></svg></span><h2>Deuda pública</h2><span class="win-note"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-pausa"/></svg>El juego se pausa mientras decides</span><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
     <div class="win-body" id="debt-body"></div>
   </div>
+
   <div class="win chrome wide" id="win-charts" hidden>
-    <header><h2>Gráficas</h2><button class="x" data-close>✕</button></header>
-    <div class="win-body"><p id="chart-note" class="chart-note" hidden></p><div id="chart-picks" class="chart-picks"></div><div class="chart-box"><canvas id="g-chart"></canvas></div></div>
+    <header><span class="w-ic"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-graficas"/></svg></span><h2>Gráficas</h2><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
+    <div class="win-body"><p id="chart-note" class="chart-note" hidden></p><div id="chart-picks" class="chart-picks"></div><div class="chart-box"><canvas id="g-chart"></canvas><p class="chart-vacia" hidden>No se pudo cargar la librería de gráficas (hace falta conexión a internet la primera vez).</p></div></div>
   </div>
+
+  <!-- Periódico: el nombre va en la cabecera del papel (.masthead); el h2 queda solo para lectores de pantalla -->
   <div class="win chrome paper" id="win-news" hidden>
-    <header><h2>La Gaceta del País</h2><button class="x" data-close>✕</button></header>
+    <header><h2 class="sr">La Gaceta del País</h2><span class="pa-sello"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-periodico"/></svg>Periódico</span><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
     <div class="win-body" id="news-body"></div>
   </div>
-  <div class="win chrome" id="win-help" hidden>
-    <header><h2>Cómo se juega</h2><button class="x" data-close>✕</button></header>
+
+  <div class="win chrome wide" id="win-help" hidden>
+    <header><span class="w-ic"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-ayuda"/></svg></span><h2>Cómo se juega</h2><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
     <div class="win-body help">
-      <p>Gobiernas una Colombia estilizada. Cada edificio es una <b>empresa del modelo</b>: decide cuánto producir, si se informaliza, si quiebra o si se va al <b>país vecino</b>. Tú solo mueves palancas de política.</p>
-      <ul>
-        <li><b>💰 Presupuesto:</b> impuestos y gasto (policía, bomberos, salud, educación, infraestructura, subsidios). Lo que no alcances a cobrar lo prestan los mercados… mientras quieran.</li>
-        <li><b>⚖️ Leyes:</b> salario mínimo, trámites, emisión de dinero y cláusulas de la deuda.</li>
-        <li><b>🧑‍💼 Asesores:</b> cada uno vigila una señal temprana (déficit, colchón del mercado, malestar, crimen…). Cuando se pone amarilla o roja te avisan, y con «Ver en gráfica» ves la serie con su línea de alerta. En alarma roja el juego se pausa.</li>
-        <li><b>🏦 Deuda:</b> quién te presta, a qué spread y qué hacer si dejas de pagar.</li>
-        <li><b>Clic en una región:</b> ves sus datos y puedes darle <b>prioridad de inversión</b> (el total no cambia: se lo quitas a las demás).</li>
-        <li><b>Capas:</b> colorean el mapa por desempleo, informalidad, crimen, salud, etc.</li>
-        <li><b>Mover el mapa:</b> arrastra; zoom con la rueda, pellizcando con dos dedos, con los botones + − o con las teclas + − y 0.</li>
-      </ul>
-      <p>Lo que vas a ver: <b>🔥 incendios</b> si no hay bomberos, <b>🚨 olas de robos</b> cuando suben el desempleo y la pobreza o falta policía, <b>✚ epidemias</b> donde la salud es débil, <b>🚩 huelgas</b> cuando cae el salario real o recortas, y <b>camiones</b> de empresas que se mudan al vecino.</p>
-      <p>Cada 4 años hay elecciones: necesitas 40% de aprobación. Si los mercados se cierran, el multilateral te presta de emergencia hasta 2 trimestres; si en ese tiempo no corriges, el país quiebra.</p>
+      <p class="help-lead">Gobiernas una Colombia estilizada. Cada edificio es una <b>empresa del modelo</b>: decide cuánto producir, si se informaliza, si quiebra o si se va al <b>país vecino</b>. Tú solo mueves palancas de política.</p>
+      <div class="help-grid">
+        <section>
+          <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-presupuesto"/></svg>Tus palancas</h3>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-presupuesto"/></svg><span><b>Presupuesto:</b> impuestos y gasto (policía, bomberos, salud, educación, infraestructura, subsidios). Lo que no alcances a cobrar lo prestan los mercados… mientras quieran.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-leyes"/></svg><span><b>Leyes:</b> salario mínimo, trámites, emisión de dinero y cláusulas de la deuda.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-asesores"/></svg><span><b>Asesores:</b> cada uno vigila una señal temprana (déficit, colchón del mercado, malestar, crimen…). Cuando se pone amarilla o roja te avisan, y con «Ver en gráfica» ves la serie con su línea de alerta. En alarma roja el juego se pausa.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-deuda"/></svg><span><b>Deuda:</b> quién te presta, a qué spread y qué hacer si dejas de pagar.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-region"/></svg>El mapa</h3>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-region"/></svg><span><b>Clic en una región:</b> ves sus datos y puedes darle <b>prioridad de inversión</b> (el total no cambia: se lo quitas a las demás).</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-capas"/></svg><span><b>Capas:</b> colorean el mapa por desempleo, informalidad, crimen, salud, etc.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-encuadrar"/></svg><span><b>Mover y acercar:</b> arrastra para mover; zoom con la rueda, pellizcando con dos dedos, con los botones + y − o con las teclas + − y 0.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-rotar-der"/></svg><span><b>Girar:</b> botón derecho del ratón, teclas Q y E, o dos dedos (solo en la vista 3D).</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-sirena"/></svg>Lo que vas a ver</h3>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-fuego"/></svg><span><b>Incendios</b> si no hay bomberos.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-sirena"/></svg><span><b>Olas de robos</b> cuando suben el desempleo y la pobreza o falta policía.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-virus"/></svg><span><b>Epidemias</b> donde la salud es débil.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-huelga"/></svg><span><b>Huelgas</b> cuando cae el salario real o recortas.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-contenedor"/></svg><span><b>Camiones</b> de empresas que se mudan al vecino.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-elecciones"/></svg>Elecciones y deuda</h3>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-elecciones"/></svg><span>Cada 4 años hay elecciones: necesitas <b>40 %</b> de aprobación.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-banco"/></svg><span>Si los mercados se cierran, el multilateral te presta de emergencia hasta 2 trimestres; si en ese tiempo no corriges, el país quiebra.</span></li>
+          </ul>
+          <p class="help-keys" aria-label="Atajos del teclado"><span><kbd>Espacio</kbd> pausa</span><span><kbd>A</kbd><kbd>B</kbd><kbd>L</kbd><kbd>D</kbd><kbd>G</kbd><kbd>P</kbd> ventanas</span><span><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> zoom y encuadre</span><span><kbd>Q</kbd><kbd>E</kbd> girar</span><span><kbd>Esc</kbd> cerrar</span></p>
+        </section>
+      </div>
       <p class="muted">Las ecuaciones están en el <a href="lab.html">laboratorio</a>, pestaña «Modelo matemático».</p>
     </div>
   </div>
-  <div class="win chrome" id="win-new" hidden>
-    <header><h2>Nueva partida</h2><button class="x" data-close>✕</button></header>
-    <div class="win-body" id="new-body">
-      <p>Antes de empezar: <b>¿cómo te defines políticamente?</b> No cambia el juego; sirve para comparar lo que cada quien cree con lo que pasa.</p>
-      <label class="fld">Ideología
-        <select id="new-ideology">
+
+  <!-- Pantalla de título: «Nueva partida» a pantalla completa, con el mapa detrás (la escena orbita a la derecha en modo 'fondo') -->
+  <div class="win titulo" id="win-new" hidden>
+    <div class="ti-hero">
+      <div class="ti-marca"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-marca"/></svg></div>
+      <h1 class="ti-nombre"><span>Broken</span><span>Countries</span></h1>
+      <p class="ti-lema">Gobierna una Colombia estilizada. Cada edificio es una <b>empresa del modelo</b>: decide cuánto producir, si se informaliza, si quiebra o si se va al <b>país vecino</b>. Tú solo mueves palancas de política.</p>
+      <ul class="ti-pilares" aria-label="Lo que mueves">
+        <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-presupuesto"/></svg>Presupuesto</li>
+        <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-leyes"/></svg>Leyes</li>
+        <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-deuda"/></svg>Deuda</li>
+        <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-elecciones"/></svg>Elecciones cada 4 años</li>
+      </ul>
+    </div>
+    <section class="ti-panel chrome">
+      <header><h2>Nueva partida</h2><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
+      <div class="win-body" id="new-body">
+        <div class="paso"><span class="paso-n">1</span><p>Antes de empezar: <b>¿cómo te defines políticamente?</b> No cambia el juego; sirve para comparar lo que cada quien cree con lo que pasa.</p></div>
+        <!-- INV: los <select> #new-ideology y #new-preset son la fuente de verdad (game.js lee .value); los radios los reflejan y los sincronizan al cambiar -->
+        <select id="new-ideology" hidden>
           <option value="">Prefiero no decir</option>
           <option value="izquierda">Izquierda</option>
           <option value="centro-izquierda">Centro-izquierda</option>
@@ -117,14 +252,81 @@
           <option value="centro-derecha">Centro-derecha</option>
           <option value="derecha">Derecha</option>
         </select>
-      </label>
-      <label class="fld">Empezar con un paquete de política <select id="new-preset"></select></label>
-      <label class="fld">Semilla (la suerte del mundo) <input id="new-seed" type="number" min="1" value="1"></label>
-      <div class="row-end"><button class="primary" id="new-go">Empezar a gobernar</button></div>
+        <div class="ideo" role="radiogroup" aria-label="Ideología" id="ideo-radios">
+          <label><input type="radio" name="ideologia" value="" checked><span>Prefiero no decir</span></label>
+          <label><input type="radio" name="ideologia" value="izquierda"><span>Izquierda</span></label>
+          <label><input type="radio" name="ideologia" value="centro-izquierda"><span>Centro-izquierda</span></label>
+          <label><input type="radio" name="ideologia" value="centro"><span>Centro</span></label>
+          <label><input type="radio" name="ideologia" value="centro-derecha"><span>Centro-derecha</span></label>
+          <label><input type="radio" name="ideologia" value="derecha"><span>Derecha</span></label>
+        </div>
+        <div class="paso"><span class="paso-n">2</span><p>Empezar con un <b>paquete de política</b></p></div>
+        <select id="new-preset" hidden></select>
+        <div class="paquetes" role="radiogroup" aria-label="Paquete de política" id="paq-radios"></div>
+        <div class="ti-pie">
+          <div class="paso semilla"><span class="paso-n">3</span><label for="new-seed">Semilla <small>(la suerte del mundo)</small></label>
+            <div class="stepper"><button type="button" data-semilla="-1" aria-label="Semilla anterior">−</button><input id="new-seed" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-semilla="1" aria-label="Semilla siguiente">+</button></div></div>
+          <button class="primary grande" id="new-go">Empezar a gobernar<svg aria-hidden="true"><use href="recursos/iconos.svg#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <nav class="ti-links" aria-label="Más">
+      <button data-win="help"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-ayuda"/></svg>Cómo se juega</button>
+      <a href="lab.html"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-laboratorio"/></svg>Laboratorio: el modelo matemático</a>
+    </nav>
+  </div>
+
+  <!-- Ajustes. INV: #aj-calidad y #aj-hora son la fuente de verdad (game.js lee .value y escucha 'change'); los radios los reflejan. -->
+  <div class="win chrome" id="win-ajustes" hidden>
+    <header><span class="w-ic"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-ajustes"/></svg></span><h2>Ajustes</h2><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
+    <div class="win-body" id="ajustes-body">
+      <section class="aj-sec">
+        <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-region"/></svg>Calidad gráfica</h3>
+        <select id="aj-calidad" hidden>
+          <option value="auto">Automática</option>
+          <option value="alto">Alta</option>
+          <option value="medio">Media</option>
+          <option value="celular">Celular</option>
+          <option value="2d">Clásica 2D</option>
+        </select>
+        <div class="seg" role="radiogroup" aria-label="Calidad gráfica" id="aj-calidad-r">
+          <label><input type="radio" name="aj-calidad-r" value="auto"><span><b>Automática</b><small>Elige según tu equipo.</small></span></label>
+          <label><input type="radio" name="aj-calidad-r" value="alto"><span><b>Alta</b><small>Tarjetas gráficas dedicadas.</small></span></label>
+          <label><input type="radio" name="aj-calidad-r" value="medio"><span><b>Media</b><small>Portátiles con gráficos integrados.</small></span></label>
+          <label><input type="radio" name="aj-calidad-r" value="celular"><span><b>Celular</b><small>Cuida la batería.</small></span></label>
+          <label><input type="radio" name="aj-calidad-r" value="2d"><span><b>Clásica 2D</b><small>La vista plana de siempre.</small></span></label>
+        </div>
+      </section>
+      <section class="aj-sec">
+        <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-sol"/></svg>Hora del día</h3>
+        <select id="aj-hora" hidden>
+          <option value="ciclo">Ciclo de día</option>
+          <option value="dia">Siempre de día (16 h)</option>
+        </select>
+        <div class="seg dos" role="radiogroup" aria-label="Hora del día" id="aj-hora-r">
+          <label><input type="radio" name="aj-hora-r" value="ciclo"><span><b><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-luna"/></svg>Ciclo de día</b><small>Amanece, atardece y anochece cada 8 minutos.</small></span></label>
+          <label><input type="radio" name="aj-hora-r" value="dia"><span><b><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-sol"/></svg>Siempre de día</b><small>Luz de las 16 h, la más legible.</small></span></label>
+        </div>
+      </section>
+      <p class="hint" id="aj-aviso"></p>
+      <section class="aj-sec aj-teclas">
+        <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-teclado"/></svg>Atajos del teclado</h3>
+        <div class="atajos">
+          <span><kbd>Espacio</kbd>Pausa o sigue</span><span><kbd>A</kbd><kbd>B</kbd><kbd>L</kbd><kbd>D</kbd><kbd>G</kbd><kbd>P</kbd>Abre una ventana</span>
+          <span><kbd>+</kbd><kbd>−</kbd>Acerca y aleja</span><span><kbd>0</kbd>Ver todo el país</span>
+          <span><kbd>Q</kbd><kbd>E</kbd>Gira el mapa</span><span><kbd>Esc</kbd>Cierra la ventana</span>
+        </div>
+      </section>
     </div>
   </div>
-  <div class="win chrome" id="win-end" hidden>
-    <header><h2 id="end-title">Fin del mandato</h2><button class="x" data-close>✕</button></header>
+
+  <!-- Fin del mandato: game.js pone .gano o la deja en .perdio y emite #end-body -->
+  <div class="win resultado perdio" id="win-end" hidden>
+    <header>
+      <span class="re-kicker" id="end-kicker"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-elecciones"/></svg><span>Elecciones</span></span>
+      <h2 id="end-title">Fin del mandato</h2>
+      <button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button>
+    </header>
     <div class="win-body" id="end-body"></div>
   </div>
 

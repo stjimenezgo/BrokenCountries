@@ -2,6 +2,7 @@
 // (incendios, huelgas, epidemias, empresas que se van al vecino) sobre un <canvas>.
 import { buildMap, hash } from './map.js';
 import { SECTORS } from '../config.js';
+import { Ocupacion } from './ocupacion.js';
 
 const TW = 64, TH = 32, HU = 9;
 
@@ -34,11 +35,8 @@ export class IsoView {
     this.overlay = null;          // { key, values: {regionId: 0..1}, label }
     this.selected = null;
     this.hoverTile = null;
-    this.slots = new Map();       // firm id → { tile, born, sector, size, informal, dying }
-    this.vecinoSlots = new Map();
-    this.effects = [];            // incendios, camiones, etc.
-    this.seenFires = new Set();
-    this.houses = [];
+    // Dónde va cada empresa y vivienda lo decide ocupacion.js (lo comparte con la vista 3D).
+    this.oc = new Ocupacion(this.map, { durCamion: 3200, durMuerte: 1400 });
     this.w = null;
     this.dark = matchMedia('(prefers-color-scheme: dark)').matches;
     this.resize();
@@ -52,6 +50,11 @@ export class IsoView {
     this.autoFit = true;
     this.bindInput();
   }
+
+  get slots() { return this.oc.slots; }           // firm id → { tile, born, sector, size, informal, dying }
+  get vecinoSlots() { return this.oc.vecinoSlots; }
+  get houses() { return this.oc.houses; }
+  get effects() { return this.oc.effects; }        // incendios, camiones, etc.
 
   // ------------------------------------------------------------ cámara
 
@@ -163,97 +166,8 @@ export class IsoView {
   // ------------------------------------------------------------ sincronización con el modelo
 
   sync(w, now = performance.now()) {
-    const reset = this.w !== w;
     this.w = w;
-    if (reset) { this.slots.clear(); this.vecinoSlots.clear(); this.effects = []; this.seenFires.clear(); }
-    const regionId = (f) => w.regions[f.region].id;
-    const used = new Set();
-    for (const s of this.slots.values()) used.add(s.tile.idx);
-    const alive = new Set(w.firms.map((f) => f.id));
-    const relocated = new Set(w.relocated.map((f) => f.id));
-    const burned = new Map();
-    for (const e of w.fireEvents) if (!this.seenFires.has(e.id)) { burned.set(e.id, e); this.seenFires.add(e.id); }
-
-    // Salidas: incendio, mudanza al vecino o quiebra.
-    for (const [id, s] of this.slots) {
-      if (alive.has(id) || s.dying) continue;
-      if (!reset && burned.has(id)) {
-        this.effects.push({ kind: 'fire', tile: s.tile, t0: now, dur: 7000 });
-        this.slots.delete(id);
-      } else if (!reset && relocated.has(id)) {
-        const dest = this.freeTile('vecino', this.vecinoUsed(), s.sector);
-        this.effects.push({ kind: 'truck', from: s.tile, to: dest, t0: now, dur: 3200, sector: s.sector });
-        this.slots.delete(id);
-        if (dest) this.vecinoSlots.set(id, { tile: dest, born: now + 3200, sector: s.sector, size: s.size, informal: false });
-      } else {
-        s.dying = now;
-      }
-    }
-    for (const [id, s] of this.slots) if (s.dying && now - s.dying > 1400) this.slots.delete(id);
-    used.clear();
-    for (const s of this.slots.values()) used.add(s.tile.idx);
-
-    // Empresas vivas: tamaño según ventas frente a la típica de su sector.
-    for (const f of w.firms) {
-      const typ = w.sectors[f.sector].sTypical || 1;
-      const size = Math.max(0.35, Math.min(2.2, Math.sqrt(f.sales / typ)));
-      let s = this.slots.get(f.id);
-      if (!s) {
-        const tile = this.freeTile(regionId(f), used, f.sector, f.id);
-        if (!tile) continue;
-        used.add(tile.idx);
-        s = { tile, born: reset ? now - 5000 : now, sector: f.sector };
-        this.slots.set(f.id, s);
-      }
-      s.size = size;
-      s.informal = f.e > 0.55;
-    }
-    // Empresas en el vecino que ya no existen.
-    for (const id of this.vecinoSlots.keys()) if (!relocated.has(id)) this.vecinoSlots.delete(id);
-    for (const f of w.relocated) {
-      if (this.vecinoSlots.has(f.id)) continue;
-      const tile = this.freeTile('vecino', this.vecinoUsed(), f.sector, f.id);
-      if (tile) this.vecinoSlots.set(f.id, { tile, born: now - 5000, sector: f.sector, size: 1, informal: false });
-    }
-    this.placeHouses(w, used);
-  }
-
-  vecinoUsed() {
-    return new Set([...this.vecinoSlots.values()].map((s) => s.tile.idx));
-  }
-
-  // Comercio, industria y tecnología se agrupan cerca de la capital; agro y minería van al campo.
-  freeTile(region, used, sector, seed = 0) {
-    const list = this.map.byRegion[region];
-    if (!list) return null;
-    const rural = sector === 'agro' || sector === 'mineria';
-    const start = rural ? Math.floor(list.length * 0.3) : 0;
-    if (rural) {
-      for (let k = 0; k < 12; k++) {
-        const t = list[start + Math.floor(hash(seed, k, 11) * (list.length - start))];
-        if (!used.has(t.idx)) return t;
-      }
-    }
-    for (let k = start; k < list.length; k++) if (!used.has(list[k].idx)) return list[k];
-    for (const t of list) if (!used.has(t.idx)) return t;
-    return null;
-  }
-
-  // Viviendas: más en las regiones pobladas; la fracción informal se ve como ranchos de zinc.
-  placeHouses(w, used) {
-    this.houses = [];
-    const lfTot = w.regions.reduce((a, r) => a + r.lf, 0);
-    for (const r of w.regions) {
-      const list = this.map.byRegion[r.id];
-      const n = Math.round((r.lf / lfTot) * 120);
-      let k = 0;
-      for (const t of list) {
-        if (k >= n) break;
-        if (used.has(t.idx)) continue;
-        this.houses.push({ tile: t, informal: hash(t.i, t.j, 13) < r.informality, unemployed: hash(t.i, t.j, 17) < r.u * 2.2 });
-        k++;
-      }
-    }
+    this.oc.sync(w, now);
   }
 
   // ------------------------------------------------------------ dibujo
@@ -280,7 +194,7 @@ export class IsoView {
       else if (houseAt.has(t.idx)) this.drawHouse(t, houseAt.get(t.idx));
     }
     for (const e of this.effects) this.drawEffect(e, now);
-    this.effects = this.effects.filter((e) => now - e.t0 < e.dur);
+    this.oc.effects = this.oc.effects.filter((e) => now - e.t0 < e.dur);
     if (w) this.drawRegionMarks(w, now);
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

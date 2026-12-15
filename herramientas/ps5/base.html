@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base (todos los módulos) · Broken Countries 3D</title>
+<!-- INV: el importmap va antes de cualquier script de módulo; mismas rutas que index.html pero con ../../ -->
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js","three/addons/":"../../vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import { montar } from './banco.js';
+// Todos los módulos con stubs: medir fps, contrato y el juego completo en 3D.
+montar({ titulo: 'Base (todos los módulos)', modulos: null, porDefecto: { escena: 'general' } });
+</script>
+</body>
+</html>

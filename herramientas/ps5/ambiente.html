@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambiente (A2) · Broken Countries 3D</title>
+<!-- INV: el importmap va antes de cualquier script de módulo; mismas rutas que index.html pero con ../../ -->
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js","three/addons/":"../../vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { montar } from './banco.js';
+// A2: luz, agua y marco. Horas con ?hora=7|12|16|17.5|19|21|0 (o ciclo). ?marco=maqueta para la alternativa.
+// Mediciones en consola: __ambiente.luminancias(), __ambiente.sombraRepta(0.37), __ambiente.horas().
+const banco = await montar({ titulo: 'Ambiente (A2)', modulos: ['terreno', 'marco', 'agua', 'edificios', 'viviendas', 'vegetacion', 'vias', 'humo', 'eventos'], porDefecto: { escena: 'general' } });
+
+const sRGBaLineal = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+
+// Dibuja un cuadro con la hora dada y devuelve los píxeles de pantalla (RGBA) leídos en la misma tarea (el búfer sigue válido).
+function cuadro(h, ocultar = []) {
+  const v = banco.vista; banco.pausar();
+  v.hora = h;
+  const grupos = ocultar.map((n) => v.ctx.grupos[n]);
+  grupos.forEach((g) => { g.visible = false; });
+  v.draw(performance.now()); v.draw(performance.now() + 16);
+  const gl = v.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, buf = new Uint8Array(W * H * 4);
+  gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+  grupos.forEach((g) => { g.visible = true; });
+  return { buf, W, H };
+}
+
+// Luminancia media (en luz lineal) de la TIERRA: baldosas con región, con la ciudad y los efectos ocultos.
+function luminanciaTierra(h) {
+  const v = banco.vista, { buf, W, H } = cuadro(h, ['ciudad', 'efectos']);
+  const cam = v.camara, p = new THREE.Vector3();
+  let suma = 0, n = 0, suma2 = 0;
+  for (const t of v.map.tiles) {
+    if (!t.region || t.water) continue;
+    const x = t.i - 12.5, z = t.j - 12.5;
+    p.set(x, v.ctx.relieve.alturaEn(x, z), z).project(cam);
+    if (p.z > 1 || Math.abs(p.x) > 0.98 || Math.abs(p.y) > 0.98) continue;
+    const px = Math.round((p.x * 0.5 + 0.5) * (W - 1)), py = Math.round((p.y * 0.5 + 0.5) * (H - 1)), k = (py * W + px) * 4;
+    const Y = 0.2126 * sRGBaLineal(buf[k]) + 0.7152 * sRGBaLineal(buf[k + 1]) + 0.0722 * sRGBaLineal(buf[k + 2]);
+    suma += Y; suma2 += (buf[k] + buf[k + 1] + buf[k + 2]) / 765; n++;
+  }
+  return { Y: suma / n, valor: suma2 / n, n };
+}
+
+window.__ambiente = {
+  luminancias(horas = [7, 12, 16, 17.5, 19, 21, 0]) {
+    const r = {}, ref = luminanciaTierra(16);
+    for (const h of horas) { const m = luminanciaTierra(h); r[h] = { Y: +m.Y.toFixed(4), relativa: +(m.Y / ref.Y).toFixed(3), valorPantalla: +m.valor.toFixed(3) }; }
+    banco.reanudar();
+    return r;
+  },
+  // Prueba de «no repta»: el mismo punto del mundo cae en la misma fracción de texel del mapa de sombra aunque la cámara
+  // se desplace dx unidades (mientras las extensiones cuantizadas no cambien). Devuelve la diferencia máxima en texels.
+  sombraRepta(dx = 0.37) {
+    const v = banco.vista, luz = v.servicios.luz, cam = v.camara, c = v.servicios.camara;
+    const medir = (camara, objetivo) => {
+      luz.ajustarSombra(camara, objetivo, 30);
+      luz.sol.updateMatrixWorld(true); luz.sol.target.updateMatrixWorld(true);
+      const sh = luz.sol.shadow; sh.updateMatrices(luz.sol);
+      const r = [], tam = sh.mapSize.x;
+      for (const q of [[3.17, 0.2, -2.41], [-7.9, 0.1, 5.33], [10.01, 1.1, 12.7]]) {
+        const w = new THREE.Vector4(q[0], q[1], q[2], 1).applyMatrix4(sh.matrix);
+        r.push([w.x * tam, w.y * tam]);
+      }
+      return { r, w: sh.camera.right - sh.camera.left, h: sh.camera.top - sh.camera.bottom };
+    };
+    const a = medir(cam, c.objetivo);
+    const cam2 = cam.clone(); cam2.position.x += dx; cam2.updateMatrixWorld(true);
+    const b = medir(cam2, c.objetivo.clone().setX(c.objetivo.x + dx));
+    let dif = 0;
+    a.r.forEach((pa, i) => { for (const k of [0, 1]) { const d = (pa[k] - b.r[i][k]); dif = Math.max(dif, Math.abs(d - Math.round(d))); } });
+    medir(cam, c.objetivo);                               // restituye la sombra de la cámara real
+    return { extensionIgual: Math.abs(a.w - b.w) < 1e-6 && Math.abs(a.h - b.h) < 1e-6, ancho: +a.w.toFixed(3), alto: +a.h.toFixed(3), difTexel: +dif.toExponential(2) };
+  },
+  horas: () => ({ hora: banco.vista.servicios.luz.hora, estado: banco.vista.servicios.luz.estado() }),
+};
+</script>
+</body>
+</html>
