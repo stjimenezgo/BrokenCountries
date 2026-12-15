@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de pruebas · Broken Countries 3D (aspecto PS5)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 28px 32px; font: 15px/1.5 system-ui, "Segoe UI", sans-serif; background: #12161c; color: #e8edf3; max-width: 1100px; }
+  h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 15px; margin: 26px 0 8px; color: #9fb3c8; text-transform: uppercase; letter-spacing: .06em; }
+  p, li { color: #b9c6d4; } a { color: #7cc4ff; } code { background: #1d242d; padding: 1px 6px; border-radius: 3px; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; } td, th { text-align: left; padding: 6px 10px; border-bottom: 1px solid #242d38; vertical-align: top; }
+  th { color: #9fb3c8; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Banco de pruebas de la vista 3D</h1>
+<p>Cada página monta el mundo real del modelo (semilla 1, <code>statu_quo</code>) con la vista 3D y SOLO los módulos que le tocan al agente dueño; los demás quedan en su versión mínima del stub.
+Los parámetros de la URL son los mismos en todas: <code>escena</code>, <code>semilla</code>, <code>paquete</code>, <code>trimestres</code>, <code>vista</code>, <code>capa</code>, <code>region</code>, <code>hora</code>, <code>calidad</code>, <code>marco</code>, <code>congelar</code>, <code>zona</code>, <code>modulos</code>, <code>panel=0</code>, <code>gobernador=1</code>.</p>
+
+<h2>Páginas por agente</h2>
+<table>
+<tr><th>Página</th><th>Dueño</th><th>Para ver</th><th>Ejemplos</th></tr>
+<tr><td><a href="base.html?escena=general">base.html</a></td><td>A0</td><td>Todos los módulos (stubs): el país con cajas, fichas, capas, selección</td>
+  <td><a href="base.html?escena=general">general</a> · <a href="base.html?escena=capa">capa</a> · <a href="base.html?escena=region">region</a> · <a href="base.html?escena=noche">noche</a></td></tr>
+<tr><td><a href="terreno.html?escena=general">terreno.html</a></td><td>A1</td><td>Relieve, terreno, mar, marco</td>
+  <td><a href="terreno.html?escena=general">general</a> · <a href="terreno.html?escena=cerca">cerca</a> · <a href="terreno.html?escena=general&marco=maqueta">marco=maqueta</a></td></tr>
+<tr><td><a href="ambiente.html?escena=general">ambiente.html</a></td><td>A2</td><td>Luz, materiales, agua, ciclo de día, calidad</td>
+  <td><a href="ambiente.html?escena=cerca">cerca</a> · <a href="ambiente.html?escena=noche">noche</a> · <a href="ambiente.html?escena=cerca&hora=ciclo">hora=ciclo</a> · <a href="ambiente.html?escena=cerca&calidad=medio">calidad=medio</a></td></tr>
+<tr><td><a href="edificios.html?escena=cerca">edificios.html</a></td><td>A3</td><td>Edificios, humo, nacer y morir</td>
+  <td><a href="edificios.html?escena=cerca">cerca</a> · <a href="edificios.html?escena=nacimientos">nacimientos</a> · <a href="edificios.html?escena=quiebras">quiebras</a></td></tr>
+<tr><td><a href="viviendas.html?escena=cerca">viviendas.html</a></td><td>A4</td><td>Viviendas, gente, mudanzas</td>
+  <td><a href="viviendas.html?escena=cerca">cerca</a> · <a href="viviendas.html?escena=mudanza">mudanza</a> · <a href="viviendas.html?escena=holdouts">holdouts</a></td></tr>
+<tr><td><a href="paisaje.html?escena=general">paisaje.html</a></td><td>A5</td><td>Vegetación, vías, tráfico</td>
+  <td><a href="paisaje.html?escena=general">general</a> · <a href="paisaje.html?escena=cerca">cerca</a> · <a href="paisaje.html?escena=noche">noche</a></td></tr>
+<tr><td><a href="eventos.html?escena=incendio">eventos.html</a></td><td>A6</td><td>Eventos, sociales, cámara de eventos</td>
+  <td><a href="eventos.html?escena=incendio">incendio</a> · <a href="eventos.html?escena=incendio-mudanza">incendio-mudanza</a> · <a href="eventos.html?escena=epidemia">epidemia</a> · <a href="eventos.html?escena=crimen">crimen</a> · <a href="eventos.html?escena=huelga">huelga</a></td></tr>
+<tr><td><a href="lectura.html?escena=capa">lectura.html</a></td><td>A7</td><td>Capas, etiquetas, selección, cámara</td>
+  <td><a href="lectura.html?escena=capa">capa</a> · <a href="lectura.html?escena=region">region</a> · <a href="lectura.html?escena=general&zona=80,360,120,0">zona segura</a></td></tr>
+</table>
+
+<h2>El juego completo</h2>
+<ul>
+  <li><a href="../../index.html">index.html</a> — vista por defecto (2D hasta que A8 cambie <code>POR_DEFECTO</code>)</li>
+  <li><a href="../../index.html?2d">index.html?2d</a> — vista clásica de siempre</li>
+  <li><a href="../../index.html?3d&amp;escena=general">index.html?3d&amp;escena=general</a> — vista 3D, país a los 12 trimestres (también <code>escena=inicio</code>, <code>eleccion</code>, <code>capa</code>…)</li>
+  <li><a href="../../index.html?3d&amp;escena=inicio">index.html?3d&amp;escena=inicio</a> — pantalla de inicio con el país de fondo</li>
+</ul>
+
+<h2>Comprobaciones</h2>
+<ul>
+  <li><code>node herramientas/ps5/ocupacion.mjs</code> — la colocación compartida (ocupacion.js) es idéntica a la de iso.js en 75fa998.</li>
+  <li><code>window.__banco.contrato()</code> en cualquier página — verifica que cada módulo cumple la firma del contrato.</li>
+  <li><code>window.__banco.info()</code> / <code>window.__v3d.info()</code> — fps, triángulos, llamadas, calidad, módulos cargados.</li>
+</ul>
+</body>
+</html>

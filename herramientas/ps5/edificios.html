@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edificios (A3) · Broken Countries 3D</title>
+<!-- INV: el importmap va antes de cualquier script de módulo; mismas rutas que index.html pero con ../../ -->
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js","three/addons/":"../../vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { montar } from './banco.js';
+// A3: el juego real (sin ?catalogo) o un CATÁLOGO sobre suelo plano, sin terreno ni mundo:
+//   ?catalogo=sectores  5 sectores (+ minería de los Llanos) × s 0,35 / 1 / 2,2 × formal / informal
+//   ?catalogo=estados   5 sectores × naciendo / quiebra / escombros / ruina / contenedor
+//   ?catalogo=viviendas casas formales e informales (con y sin empleo) en las tres densidades de CAL.casas
+// Extras de URL: &az=grados (rumbo de cámara), &dist=u (distancia de cámara) y &foco=columna,fila (centro de la vista, en celdas).
+const q = new URLSearchParams(location.search);
+const cat = q.get('catalogo');
+const base = { titulo: 'Edificios (A3)', modulos: ['terreno', 'marco', 'agua', 'edificios', 'viviendas', 'humo', 'vias', 'eventos', 'seleccion'], porDefecto: { escena: 'cerca' } };
+if (cat) base.modulos = ['marco', 'edificios', 'viviendas', 'humo'];
+const banco = await montar(base);
+if (cat) catalogo(banco, cat);
+
+function catalogo(banco, tipo) {
+  const { vista } = banco, ctx = vista.ctx;
+  // Suelo plano: el relieve responde 0 en todas partes y un plano claro recibe sombras.
+  ctx.relieve.alturaEn = () => 0;
+  ctx.relieve.alturaLote = () => 0;
+  const suelo = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: 0x9a9d92, roughness: 0.95 }));
+  suelo.rotation.x = -Math.PI / 2; suelo.position.y = -0.002; suelo.receiveShadow = true;
+  ctx.grupos.suelo.add(suelo);
+  // Reloj de animación: con ?congelar queda en _tSync + ms; sin él, el del cuadro en curso.
+  const ref = (vista._tSync ?? performance.now()) + (banco.P.congelar ?? 0);
+  const SECT = ['agro', 'manufactura', 'servicios', 'tecnologia', 'mineria'];
+  const PASO = 1.3;                    // separación entre celdas: el lote mide 0,88, así queda calle de sobra para las sombras
+  const tl = (c, f) => { const i = 13 + c * PASO, j = 13 + f * PASO; return { i, j, idx: 100000 + Math.round(c * 100 + f), region: 'andina' }; };
+  let n = 0;
+  const slot = (sector, size, informal, col, fila, region = 'andina', born = ref - 5000) => {
+    const tile = tl(col, fila); tile.region = region;
+    return { tile, born, sector, size, informal, region, firm: { id: 9000 + n++ }, dying: 0 };
+  };
+  const cam = (cols, filas, dist) => {
+    let x = 0.5 + PASO * (cols - 1) / 2, z = 0.5 + PASO * (filas - 1) / 2;
+    if (q.has('foco')) { const [fc, ff] = q.get('foco').split(',').map(Number); x = 0.5 + PASO * fc; z = 0.5 + PASO * ff; }   // foco = celda (columna, fila)
+    ctx.servicios.camara.volarA({ x, z, dist, az: q.has('az') ? Number(q.get('az')) * Math.PI / 180 : undefined, ms: 0 });
+  };
+  const ed = ctx.servicios.edificios, vv = ctx.servicios.viviendas;
+  const sync = (nacen, extra = {}, houses = []) => {
+    const w = banco.w;
+    const c = { w, now: ref, reset: true, nacen, vecinoNacen: [], mueren: [], borrados: [], arden: [], mudanzas: [], vecinoSeVan: [], viviendas: houses, ocupadas: new Set(), oc: { slots: new Map(nacen.map((s) => [s.firm.id, s])) }, ...extra };
+    ed.aplicar(c); vv.aplicar({ ...c, viviendas: houses });
+  };
+  if (tipo === 'sectores') {
+    const tam = [0.35, 1, 2.2], nacen = [];
+    SECT.forEach((s, f) => tam.forEach((sz, a) => [false, true].forEach((inf, b) => nacen.push(slot(s, sz, inf, a * 2 + b, f)))));
+    tam.forEach((sz, a) => [false, true].forEach((inf, b) => nacen.push(slot('mineria', sz, inf, a * 2 + b, 5, 'llanos'))));
+    sync(nacen);
+    cam(6, 6, Number(q.get('dist') ?? 13));
+  } else if (tipo === 'estados') {
+    // Cada columna es un estado; se arma con reset y luego se aplican los eventos con la hora del reloj de animación.
+    const nacen = [], dur = { nace: ref - 380, muere: ref - 700, arde: ref - 3200, mud: ref - 420 };
+    SECT.forEach((s, f) => {
+      nacen.push(slot(s, 1, false, 0, f, 'andina', dur.nace));        // naciendo (380 ms de 1100)
+      nacen.push(slot(s, 1, false, 1, f));                            // quiebra: muriendo
+      nacen.push(slot(s, 1, false, 2, f));                            // escombros (borrado tras la quiebra)
+      nacen.push(slot(s, 1, false, 3, f));                            // ruina por incendio
+      nacen.push(slot(s, 1, false, 4, f));                            // contenedor de mudanza (a 420 ms de 850)
+      nacen.push(slot(s, 1, false, 5, f));                            // estable de referencia
+    });
+    sync(nacen);
+    const por = (col) => nacen.filter((s) => Math.round((s.tile.i - 13) / PASO) === col);
+    // Un aplicar por estado, cada uno con su «ahora»: así el reloj congelado los encuentra a mitad de su animación.
+    ed.aplicar({ w: banco.w, now: ref, mueren: por(1).map((s) => ({ ...s, dying: dur.muere })), borrados: por(2).map((s) => s.firm.id) });
+    ed.aplicar({ w: banco.w, now: dur.arde, arden: por(3).map((s) => ({ id: s.firm.id, ev: { t: banco.w.t } })) });   // pasa a ruina en el 1.er cuadro
+    ed.aplicar({ w: banco.w, now: dur.mud, mudanzas: por(4).map((s) => ({ id: s.firm.id })) });
+    cam(6, 5, Number(q.get('dist') ?? 13));
+  } else if (tipo === 'viviendas') {
+    const houses = [];
+    for (let f = 0; f < 2; f++) for (let c = 0; c < 4; c++) { const t = tl(c, f); t.region = 'andina'; houses.push({ tile: t, region: 'andina', informal: f === 1, unemployed: c % 2 === 1 }); }
+    sync([], {}, houses);
+    cam(4, 2, Number(q.get('dist') ?? 7));
+  }
+  window.__catalogo = { tipo, ref };
+}
+</script>
+</body>
+</html>

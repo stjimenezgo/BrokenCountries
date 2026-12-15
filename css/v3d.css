@@ -1,0 +1,87 @@
+/* Etiquetas y capas de la vista 3D (dueño: A6). La capa va encima del canvas y NO recibe clics: rueda, arrastre y clic pasan por el
+   canvas, que resuelve la ficha bajo el puntero (etiquetas.regionEn). Usa los tokens de game.css con valor de respaldo (var(--x, valor)).
+   Reglas de la casa: nada borroso (sombras duras y cortas, sin filtros ni brillos), todo en rem, números tabulares. */
+@font-face {
+  font-family: 'Saira';
+  src: url('../recursos/fuentes/saira-latin-var.woff2') format('woff2');
+  font-weight: 100 900; font-stretch: 50% 125%; font-display: swap;
+}
+
+.v3d-capa {
+  --v3d-css: 1; /* marca: etiquetas.js comprueba que esta hoja esté cargada y, si no, la enlaza */
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  font-family: var(--f, 'Saira', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif);
+  font-size: 1rem; line-height: 1.2; color: var(--ink, #eef3fb);
+  -webkit-user-select: none; user-select: none;
+}
+
+/* Guías: la línea de cada ficha a su capital (dos trazos: borde oscuro y línea clara, legibles sobre tierra clara y oscura). */
+.v3d-guias { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.v3d-guias .g-sombra { stroke: rgba(7, 11, 18, 0.7); stroke-width: 4; stroke-linecap: round; fill: none; }
+.v3d-guias .g-linea { stroke: var(--ink, #eef3fb); stroke-width: 1.5; stroke-linecap: round; fill: none; }
+.v3d-guias .g-punto { fill: var(--ink, #eef3fb); stroke: #070b12; stroke-width: 2; }
+.v3d-guias .sel .g-linea { stroke: var(--oro, #ffc23d); }
+.v3d-guias .sel .g-punto { fill: var(--oro, #ffc23d); }
+
+/* Ficha de región: oscura y opaca, con la sombra dura de la interfaz. */
+.v3d-ficha, .v3d-cifra { position: absolute; left: 0; top: 0; box-sizing: border-box; white-space: nowrap; visibility: hidden; }
+.v3d-ficha {
+  min-width: 6.6rem; padding: 0.32rem 0.6rem 0.4rem;
+  background: var(--p1, #0f1520); border: 1px solid var(--line2, rgba(150, 175, 215, 0.26)); border-radius: 0.55rem;
+  box-shadow: 0 0.16rem 0 rgba(0, 0, 0, 0.55);
+}
+.v3d-ficha.sel { border-color: var(--oro, #ffc23d); box-shadow: 0 0 0 1px var(--oro, #ffc23d), 0 0.16rem 0 rgba(0, 0, 0, 0.55); }
+.v3d-ficha.hov:not(.sel) { border-color: var(--ink2, #b4c0d3); }
+.v3d-ficha.vecino { border-color: #7d3832; }
+.v3d-nom { font-weight: 650; font-size: 0.94rem; letter-spacing: 0.01em; color: var(--ink, #eef3fb); }
+.v3d-uc { display: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.v3d-sub { margin-top: 0.05rem; font-size: 0.75rem; color: var(--ink2, #b4c0d3); font-variant-numeric: tabular-nums; }
+.v3d-sub b { color: var(--ink, #eef3fb); font-weight: 650; }
+.v3d-barra { height: 0.2rem; margin-top: 0.3rem; background: var(--p3, #1f2a3d); border-radius: 0.1rem; overflow: hidden; }
+.v3d-barra i { display: block; height: 100%; width: 0; background: var(--ok, #3ddc8c); }
+.v3d-barra.med i { background: var(--warn, #ffb224); }
+.v3d-barra.alta i { background: var(--bad, #ff5a6b); }
+
+/* Chips de estado: ícono + texto, color propio de cada cosa (no se confía solo en el color). */
+.v3d-chips { display: flex; flex-wrap: wrap; gap: 0.22rem; margin-top: 0.34rem; max-width: 15rem; }
+.v3d-chips:empty { display: none; }
+.v3d-chip {
+  --c: var(--ink2, #b4c0d3);
+  display: inline-flex; align-items: center; gap: 0.24rem; padding: 0.05rem 0.36rem 0.07rem 0.28rem;
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.02em; color: var(--c);
+  background: var(--p2, #161f2e); border: 1px solid var(--line2, rgba(150, 175, 215, 0.26)); border-radius: 0.32rem;
+}
+.v3d-ic { width: 0.84em; height: 0.84em; flex: none; fill: currentColor; }
+.v3d-chip.c-incendio { --c: #ff8a3d; }
+.v3d-chip.c-epidemia { --c: var(--turq, #34d6c4); }
+.v3d-chip.c-crimen { --c: var(--azul, #5cc8ff); }
+.v3d-chip.c-huelga { --c: var(--bad, #ff5a6b); }
+.v3d-chip.c-muda { --c: var(--lila, #c597ff); }
+.v3d-chip.c-default { --c: var(--rosa, #ff74b4); }
+.v3d-chip.c-holdouts { --c: var(--warn, #ffb224); }
+
+/* Cifra de una columna de capa: el valor real, con el color de la rampa. */
+.v3d-cifra {
+  display: flex; align-items: center; gap: 0.36rem; padding: 0.14rem 0.5rem 0.17rem 0.36rem;
+  background: var(--p1, #0f1520); border: 1px solid var(--line2, rgba(150, 175, 215, 0.26)); border-radius: 0.45rem;
+  box-shadow: 0 0.14rem 0 rgba(0, 0, 0, 0.55);
+  font-weight: 700; font-size: 0.98rem; font-variant-numeric: tabular-nums; color: var(--ink, #eef3fb);
+}
+.v3d-cifra i { width: 0.6rem; height: 0.6rem; border-radius: 0.14rem; background: var(--k, #f0c83c); }
+
+/* Con una capa activa la ficha cede el protagonismo a las columnas: solo nombre y chips. */
+.v3d-capa.con-capa .v3d-sub, .v3d-capa.con-capa .v3d-barra { display: none; }
+
+/* Versión corta (nombre corto y cifra): en el celular siempre y, en el computador, solo cuando etiquetas.js no encuentra hueco cerca
+   (clase .corta de la ficha). El nombre largo y el corto viven los dos en el DOM: cambiar de versión no reescribe texto. */
+.v3d-nc { display: none; }
+.v3d-ficha.corta, .v3d-capa.compacta .v3d-ficha { min-width: 0; padding: 0.22rem 0.44rem 0.26rem; border-radius: 0.45rem; }
+.v3d-ficha.corta .v3d-n, .v3d-capa.compacta .v3d-n { display: none; }
+.v3d-ficha.corta .v3d-nc, .v3d-capa.compacta .v3d-nc { display: inline; }
+.v3d-ficha.corta .v3d-nom, .v3d-capa.compacta .v3d-nom { font-size: 0.8rem; }
+.v3d-ficha.corta .v3d-uc, .v3d-capa.compacta .v3d-uc { display: inline; color: var(--ink2, #b4c0d3); }
+.v3d-ficha.corta .v3d-sub, .v3d-ficha.corta .v3d-barra, .v3d-capa.compacta .v3d-sub, .v3d-capa.compacta .v3d-barra { display: none; }
+.v3d-ficha.corta .v3d-chips, .v3d-capa.compacta .v3d-chips { margin-top: 0.22rem; gap: 0.16rem; }
+.v3d-ficha.corta .v3d-chip, .v3d-capa.compacta .v3d-chip { padding: 0.1rem 0.2rem; }
+.v3d-ficha.corta .v3d-chip span, .v3d-capa.compacta .v3d-chip span { display: none; }
+.v3d-capa.compacta .v3d-cifra { font-size: 0.86rem; padding: 0.1rem 0.4rem 0.12rem 0.3rem; }

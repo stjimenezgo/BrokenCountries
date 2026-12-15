@@ -2,7 +2,7 @@
 
 Un juego tipo SimCity, con su laboratorio, para **intentar salvar la economía de un país latino** (una Colombia estilizada) y descubrir por qué la intuición suele fallar.
 
-- **El juego** (`index.html`): mapa isométrico donde cada edificio es una empresa del modelo. Presupuesto con partidas (policía, bomberos, salud, educación, infraestructura, subsidios), impuestos, leyes, bonos, capas del mapa, periódico, huelgas, incendios, olas de robos, epidemias y camiones de empresas que se mudan al vecino. Un consejo de asesores vigila las señales tempranas (déficit, colchón del mercado de deuda, malestar social, crimen…), avisa cuando se ponen amarillas o rojas y lleva a la gráfica que las muestra.
+- **El juego** (`index.html`): mapa en 3D donde cada edificio es una empresa del modelo. Presupuesto con partidas (policía, bomberos, salud, educación, infraestructura, subsidios), impuestos, leyes, bonos, capas del mapa, periódico, huelgas, incendios, olas de robos, epidemias y camiones de empresas que se mudan al vecino. Un consejo de asesores vigila las señales tempranas (déficit, colchón del mercado de deuda, malestar social, crimen…), avisa cuando se ponen amarillas o rojas y lleva a la gráfica que las muestra.
 - **El laboratorio** (`lab.html`): las mismas reglas con gráficas, el paradigma Estructura–Conducta–Desempeño, la curva de Laffer emergente, el Monte Carlo de la "tasa de países quebrados" y el documento matemático.
 
 Debajo corre un **modelo por agentes**:
@@ -50,7 +50,9 @@ node tools/headless.js laffer vat   # barrido de Laffer para el IVA
 | `src/debt.js` | Mercado de deuda, prestamistas, default, buitres, reestructuración y holdouts |
 | `src/cournot.js` | Equilibrio de Cournot con costos heterogéneos |
 | `src/experiments.js` | Paquetes de política, Monte Carlo y curva de Laffer emergente |
-| `index.html`, `src/game/`, `css/game.css` | El juego: mapa isométrico (`iso.js`), mapa de baldosas (`map.js`) y ventanas tipo SimCity (`game.js`) |
+| `index.html`, `src/game/`, `css/game.css`, `css/v3d.css` | El juego: vista 3D (`v3d/`), vista isométrica de respaldo si no hay WebGL 2 o con `?2d` (`iso.js`), mapa de baldosas (`map.js`) y ventanas tipo SimCity (`game.js`) |
+| `vendor/three/`, `recursos/` | three.js 0.187 (MIT), la fuente Saira (OFL) y los íconos del juego |
+| `herramientas/ps5/` | Bancos de prueba de la vista 3D y cotejo de que la ocupación del mapa no cambió |
 | `lab.html`, `src/ui.js`, `css/styles.css` | Interfaz del laboratorio |
 | `docs/MODELO.md` | Las ecuaciones, la calibración y los resultados preliminares |
 | `tools/` | Servidor local y corredor sin interfaz |

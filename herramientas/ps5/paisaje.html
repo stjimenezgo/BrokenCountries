@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paisaje vivo (A4) · Broken Countries 3D</title>
+<!-- INV: el importmap va antes de cualquier script de módulo; mismas rutas que index.html pero con ../../ -->
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js","three/addons/":"../../vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import { montar } from './banco.js';
+// A4: vegetación, vías, tráfico, faroles, puertos y barcos. Con ?modulos=… se pisa la lista (p. ej. sin edificios).
+// window.__paisaje.revisar() corre las comprobaciones de aceptación y deja el resultado en window.__paisaje.resultado;
+// con ?revisar=1 se corren solas al estar listo y se muestran en un panel (abajo a la izquierda).
+const banco = await montar({ titulo: 'Paisaje vivo (A4)', modulos: ['terreno', 'marco', 'agua', 'vegetacion', 'vias', 'edificios', 'viviendas', 'seleccion'], porDefecto: { escena: 'general' } });
+
+// Rectángulo (lote 0,88) de cada baldosa con suelo ocupado: empresas, agro, viviendas y vecino.
+function lotesOcupados() {
+  const oc = banco.vista.oc, set = new Map();
+  const add = (t, tipo) => { if (!set.has(t.idx)) set.set(t.idx, { cx: t.i - 12.5, cz: t.j - 12.5, tipo }); };
+  for (const s of oc.slots.values()) add(s.tile, s.sector === 'agro' ? 'agro' : 'empresa');
+  for (const h of oc.houses) add(h.tile, 'vivienda');
+  for (const s of oc.vecinoSlots.values()) add(s.tile, 'vecino');
+  return [...set.values()];
+}
+const distRect = (x, z, r, m = 0.44) => Math.hypot(Math.max(Math.abs(x - r.cx) - m, 0), Math.max(Math.abs(z - r.cz) - m, 0));
+const distSeg = (x, z, e) => {   // arista alineada a los ejes entre esquinas (a, b) y (a2, b2)
+  const x0 = e.a - 13, z0 = e.b - 13, x1 = e.a2 - 13, z1 = e.b2 - 13;
+  return Math.hypot(x - Math.min(Math.max(x, Math.min(x0, x1)), Math.max(x0, x1)), z - Math.min(Math.max(z, Math.min(z0, z1)), Math.max(z0, z1)));
+};
+
+function revisar() {
+  const S = banco.vista.servicios, veg = S.vegetacion, vias = S.vias, lotes = lotesOcupados(), red = vias.red();
+  const R = { t: banco.w.t, calidad: banco.vista.CAL.nivel };
+  // 1. Árboles sobre lotes, troncales o calles (la base del tronco).
+  const arboles = veg.arboles(), calles = red.calles, troncal = red.aristas;
+  let sobreLote = 0, sobreVia = 0, rioMuestra = 0;
+  for (const a of arboles) {
+    if (lotes.some((r) => distRect(a.x, a.z, r) < 0.012)) sobreLote++;
+    if (troncal.some((e) => distSeg(a.x, a.z, e) < red.hw.troncal) || calles.some((e) => distSeg(a.x, a.z, e) < red.hw.calle)) sobreVia++;
+  }
+  R.arboles = { visibles: arboles.length, sobreLote, sobreVia, ok: sobreLote === 0 && sobreVia === 0 };
+  // 2. Ninguna vía cruza un lote: la cinta (centro ± ancho) no entra en ningún lote.
+  let cruces = 0, muestras = 0;
+  for (const r of red.troncales) for (let k = 0; k < r.x.length; k += 2) { muestras++; if (lotes.some((l) => distRect(r.x[k], r.z[k], l) < red.hw.troncal - 0.004)) cruces++; }
+  for (const e of [...troncal, ...calles]) for (let t = 0; t <= 1; t += 0.1) {
+    const x = e.a - 13 + (e.a2 - e.a) * t, z = e.b - 13 + (e.b2 - e.b) * t; muestras++;
+    const hw = calles.includes(e) ? red.hw.calle : red.hw.troncal;
+    if (lotes.some((l) => distRect(x, z, l) < hw - 0.004)) cruces++;
+  }
+  R.cruces = { muestras, cruces, ok: cruces === 0 };
+  // 3. ruta() ≤ 2 ms: de cada empresa-capital a un lote del vecino y entre regiones.
+  const map = banco.map, tiempos = [], pares = [];
+  const vecino = map.byRegion.vecino, regs = Object.keys(map.byRegion).filter((k) => k !== 'vecino');
+  for (const r of regs) for (let k = 0; k < 6; k++) pares.push([map.byRegion[r][(k * 7) % map.byRegion[r].length], vecino[(k * 5) % vecino.length]]);
+  for (const [a, b] of pares) { const t0 = performance.now(); const x = vias.ruta(a, b); tiempos.push(performance.now() - t0); if (!(x.largo > 0)) R.rutaMala = true; }
+  tiempos.sort((x, y) => x - y);
+  const r0 = vias.ruta(map.byRegion.caribe[3], vecino[2]);
+  R.ruta = { llamadas: tiempos.length, ms_prom: +(tiempos.reduce((s, x) => s + x, 0) / tiempos.length).toFixed(3), ms_max: +tiempos.at(-1).toFixed(3), largoEjemplo: +r0.largo.toFixed(1), ok: tiempos.at(-1) <= 2 && !R.rutaMala };
+  // 4. Triángulos y llamadas por módulo.
+  R.veg = veg.stats(); R.vias = vias.stats();
+  // Vegetación subida de 250/120 mil a 380/230 mil (copas de varios lóbulos y sotobosque; el cuadro total sigue muy por debajo del tope de calidad.js).
+  const tope = { alto: [380e3, 80e3], medio: [230e3, 80e3], celular: [50e3, 80e3] }[R.calidad];
+  R.topes = { veg: tope[0], vias: tope[1], ok: R.veg.triangulos <= tope[0] && R.vias.triangulos <= tope[1] };
+  // 5. Tráfico ∝ ventas, huelga y puertos.
+  R.trafico = { vehiculos: R.vias.vehiculos, huelga: R.vias.huelga, porRuta: R.vias.porRuta };
+  R.puertos = R.vias.puertos;
+  R.rutas = { troncales: red.troncales.length, pares: red.troncales.map((r) => `${r.a}-${r.b}`).join(' ') };
+  window.__paisaje.resultado = R;
+  return R;
+}
+window.__paisaje = { revisar, resultado: null };
+
+if (new URLSearchParams(location.search).get('revisar') === '1') {
+  const pre = document.createElement('pre');
+  pre.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:30;margin:0;max-width:46vw;max-height:60vh;overflow:auto;background:#161b22;border:1px solid #3a4452;border-radius:6px;padding:6px 8px;font:11px/1.35 ui-monospace,Consolas,monospace;color:#e9edf2;';
+  document.body.appendChild(pre);
+  const esperar = () => { if (banco.listo) { try { pre.textContent = JSON.stringify(revisar(), null, 1); } catch (e) { pre.textContent = 'error: ' + e.message; console.error(e); } } else setTimeout(esperar, 400); };
+  esperar();
+}
+</script>
+</body>
+</html>

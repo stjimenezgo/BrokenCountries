@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terreno (A1) · Broken Countries 3D</title>
+<!-- INV: el importmap va antes de cualquier script de módulo; mismas rutas que index.html pero con ../../ -->
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js","three/addons/":"../../vendor/three/examples/jsm/"}}</script>
+<style>
+  #medidas-terreno { position: fixed; left: 8px; bottom: 8px; z-index: 5; max-width: min(92vw, 760px); padding: 6px 9px; font: 12px/1.45 ui-monospace, Consolas, monospace;
+    color: #f4f1ea; background: rgba(18, 22, 26, 0.86); border: 1px solid #5b6770; border-radius: 4px; pointer-events: none; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<script type="module">
+import { montar } from './banco.js';
+// A1: relieve y terreno. Por defecto solo el suelo (terreno, marco, agua, selección). Extras de URL:
+//   &lotes=1   suma vegetación, vías, humo, edificios, viviendas y eventos (para ver los lotes en ladera, p. ej. &vista=baldosa:17,7)
+//   &panel=0   sin panel ni medidas (capturas)
+// Medidas del relieve en window.__terreno y, con panel, en el recuadro de abajo a la izquierda.
+const q = new URLSearchParams(location.search);
+const modulos = ['terreno', 'marco', 'agua', 'seleccion'];
+if (q.get('lotes') === '1') modulos.push('vegetacion', 'vias', 'humo', 'edificios', 'viviendas', 'eventos');
+const banco = await montar({ titulo: 'Terreno (A1)', modulos, porDefecto: { escena: 'general' } });
+
+// El relieve es una superficie continua (sin terrazas por baldosa). Criterio de aceptación por lote (huella de 0,88 u):
+//  - la huella varía <= 0,12 u en el 90 % de las baldosas con región (el resto son lechos de río y costa, que se señalan);
+//  - alturaLote de dos baldosas vecinas con región difiere <= 0,12 u.
+// Las mesetas urbanas (R.meseta) se siguen contando: son solo el techo del campo macro, no tableros planos.
+function medidas() {
+  const { map, ctx } = banco, R = ctx.relieve;
+  let n = 0, suma = 0, peor = 0;
+  const rangos = [];
+  let dVecinas = 0;
+  const huella = (t) => {
+    const x = t.i - 12.5, z = t.j - 12.5, m = 0.44;
+    let mn = Infinity, mx = -Infinity;
+    for (let p = -4; p <= 4; p++) for (let q = -4; q <= 4; q++) { const h = R.alturaEn(x + (p * m) / 4, z + (q * m) / 4); mn = Math.min(mn, h); mx = Math.max(mx, h); }
+    return mx - mn;
+  };
+  for (const t of map.tiles) {
+    if (R.meseta(t)) { const p = R.pendiente(t); n++; suma += p; peor = Math.max(peor, p); }
+    if (!t.region) continue;
+    rangos.push(huella(t));
+    for (const [a, b] of [[1, 0], [0, 1]]) { const v = map.at(t.i + a, t.j + b); if (v && v.region) dVecinas = Math.max(dVecinas, Math.abs(R.alturaLote(t) - R.alturaLote(v))); }
+  }
+  rangos.sort((x, y) => x - y);
+  const tris = banco.vista.servicios.terreno?.triangulos ?? 0, G = R.rejilla.G;
+  const m = {
+    S: R.S, rejilla: G, triangulos: tris, marco: R.marco,
+    mesetas: { n, pendienteMedia: n ? suma / n : 0, pendientePeor: peor },
+    lotes: { n: rangos.length, rangoP90: rangos.length ? rangos[Math.floor(0.9 * (rangos.length - 1))] : 0, rangoMax: rangos.length ? rangos[rangos.length - 1] : 0, sobreUmbral: rangos.filter((r) => r > 0.12).length, dVecinasMax: dVecinas },
+  };
+  window.__terreno = m;
+  return m;
+}
+function pintar() {
+  if (q.get('panel') === '0') return;
+  const m = medidas(), f = (x, d = 3) => x.toFixed(d).replace('.', ',');
+  const div = document.createElement('div');
+  div.id = 'medidas-terreno';
+  div.textContent = `Relieve · S ${m.S} · rejilla ${m.rejilla}×${m.rejilla} · terreno ${(m.triangulos / 1000).toFixed(1).replace('.', ',')} mil triángulos por pasada · marco ${m.marco}\n`
+    + `Lotes · ${m.lotes.n} · huella p90 ${f(m.lotes.rangoP90)} (máx ${f(m.lotes.rangoMax)}; ${m.lotes.sobreUmbral} sobre 0,12) · vecinas ≤ ${f(m.lotes.dVecinasMax)} (tope 0,12) · `
+    + `mesetas ${m.mesetas.n}, pendiente media ${f(m.mesetas.pendienteMedia)}`;
+  document.body.appendChild(div);
+}
+medidas();
+pintar();
+// Al cambiar la calidad el relieve se rehace: las medidas se recalculan.
+if (q.get('panel') !== '0') setInterval(() => { const d = document.getElementById('medidas-terreno'); if (d) { d.remove(); pintar(); } }, 4000);
+</script>
+</body>
+</html>

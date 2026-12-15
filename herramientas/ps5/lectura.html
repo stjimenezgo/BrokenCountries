@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cámara y lectura (A6) · Broken Countries 3D</title>
+<link rel="stylesheet" href="../../css/v3d.css">
+<!-- Raíz como la del juego (15 px a 1920, 18,5 a 2560): las fichas van en rem. -->
+<style>html { font-size: clamp(14px, 0.547vw + 4.5px, 21px); }</style>
+<!-- INV: el importmap va antes de cualquier script de módulo; mismas rutas que index.html pero con ../../ -->
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js","three/addons/":"../../vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import { montar } from './banco.js';
+// A6: cámara, selección, etiquetas y capas sobre terreno, agua, edificios y casas. ?zona=arr,der,aba,izq simula los paneles
+// (1920: 83,9,50,103 · 2560: 103,11,61,128 · celular 390×844: 101,7,92,7). ?modulos=… pisa la lista blanca.
+const banco = await montar({
+  titulo: 'Cámara y lectura (A6)',
+  modulos: ['terreno', 'marco', 'agua', 'edificios', 'viviendas', 'vegetacion', 'vias', 'capas', 'etiquetas', 'seleccion'],
+  porDefecto: { escena: 'general' },
+});
+// Ayudas para los guiones de prueba (solo lectura; no tocan el modelo).
+const cam = () => banco.vista.servicios.camara;
+window.__lectura = {
+  cobertura: () => cam().cobertura(),
+  // Posición en pantalla (px del canvas) del techo de la capital de cada región: donde se hace clic en las pruebas.
+  // dy: altura sobre la terraza del lote. TRAMPA: con cabeceo 17° (panorama) 0,2 de altura desplazan el rayo 0,65 u sobre el suelo: más de media baldosa; allí se prueba con dy ≈ 0.
+  capitales(dy = 0.2) {
+    const S = banco.vista.servicios, out = {};
+    for (const [id, t] of Object.entries(banco.map.capitals)) {
+      const x = t.i - 12.5, z = t.j - 12.5, y = banco.ctx.relieve.alturaLote(t) + dy;
+      const [sx, sy, ok] = cam().aPantalla(x, y, z);
+      out[id] = { x: Math.round(sx), y: Math.round(sy), ok, tile: [t.i, t.j] };
+    }
+    void S; return out;
+  },
+  // Qué baldosa y región devuelve la selección para cada capital (sin clics: prueba de la lógica de raycast).
+  seleccionEnCapitales() {
+    const S = banco.vista.servicios, out = {};
+    for (const [id, p] of Object.entries(this.capitales())) { const t = S.seleccion.baldosaEn(p.x, p.y); out[id] = { esperada: id, obtenida: t?.region ?? null, tile: t ? [t.i, t.j] : null }; }
+    return out;
+  },
+  estado() { const c = cam(); return { x: +c.objetivo.x.toFixed(3), z: +c.objetivo.z.toFixed(3), d: +c.distancia.toFixed(3), az: +(c.az * 180 / Math.PI).toFixed(2), elev: +(c.elev * 180 / Math.PI).toFixed(2), autoFit: c.autoFit, modo: c.modo, dAjuste: +c.dAjuste.toFixed(2) }; },
+  // Guarda el punto del suelo bajo un píxel y, más tarde, dice dónde está en pantalla (prueba: el zoom y el giro no lo mueven).
+  guardarBajo(sx, sy) { this._p = banco.vista.servicios.seleccion.puntoEn(sx, sy); return this._p; },
+  dondeEsta() { const p = this._p, [sx, sy] = cam().aPantalla(p.x, p.y, p.z); return [Math.round(sx), Math.round(sy)]; },
+  // Memoria: reconstruye todos los módulos n veces (como la pérdida de contexto) y compara recursos y nodos HTML antes y después.
+  ciclos(n = 5) {
+    const v = banco.vista, med = () => { const i = v.info(); return { geo: i.geometrias, tex: i.texturas, prog: i.programas, nodos: v._capa.querySelectorAll('*').length, hijos: v._capa.children.length, oyentes: 0 }; };
+    v.draw(performance.now()); const antes = med();
+    for (let k = 0; k < n; k++) v._recuperar();
+    v.draw(performance.now()); v.draw(performance.now() + 16);
+    return { antes, despues: med() };
+  },
+  // Cuenta las veces que la vista avisa una selección (prueba de fugas de oyentes tras reconstruir).
+  contarSelecciones() { const n = this._sel = []; banco.vista.onSelect = (id) => n.push(id); return 'ok'; },
+  seleccionesHechas() { return JSON.stringify(this._sel); },
+  // Rectángulos de las fichas visibles y cuántos pares se solapan.
+  fichas() {
+    const el = [...document.querySelectorAll('.v3d-ficha, .v3d-cifra')].filter((e) => e.style.visibility === 'visible');
+    const rs = el.map((e) => { const r = e.getBoundingClientRect(); return { id: e.dataset.region ?? 'cifra', x0: Math.round(r.left), y0: Math.round(r.top), x1: Math.round(r.right), y1: Math.round(r.bottom) }; });
+    let solapes = 0;
+    for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) { const a = rs[i], b = rs[j]; if (a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0) solapes++; }
+    return { n: rs.length, solapes, rs };
+  },
+};
+</script>
+</body>
+</html>
