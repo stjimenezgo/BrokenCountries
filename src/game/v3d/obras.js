@@ -56,7 +56,7 @@ function enConstruccion(p, L) {
 }
 
 const _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _m = new THREE.Matrix4(), _c = new THREE.Color();
-const MAX = 120;
+const MAX = 400;
 
 export function crearObras(ctx) {
   const { kit, relieve } = ctx, R = ciudad(ctx), { L } = R;

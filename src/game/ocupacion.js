@@ -19,12 +19,12 @@ export class Ocupacion {
     this.effects = [];            // solo para iso.js; la 3D usa cambios.arden y cambios.mudanzas
     this.seenFires = new Set();
     this.w = null;
-    // Baldosas apartadas por «en el terreno» (src/toque/reglas.js): { region, obras: Map idx → obra, casas: Map idx → { tile, informal } }.
+    // Baldosas apartadas por «en el terreno» (src/toque/reglas.js): { obras: Map idx → obra, casas: Map idx → { tile, informal }, lotes: Set idx }.
     // INV: null en las demás partidas, y entonces nada de este archivo cambia.
     this.fijas = null;
   }
 
-  apartar(used) { if (this.fijas) for (const m of [this.fijas.obras, this.fijas.casas]) for (const idx of m.keys()) used.add(idx); }
+  apartar(used) { if (this.fijas) for (const m of [this.fijas.obras, this.fijas.casas, this.fijas.lotes]) for (const idx of m.keys()) used.add(idx); }
 
   // Compara el mundo con lo que ya estaba puesto y devuelve qué cambió.
   // `now` es el reloj de animación en ms; `born` y `dying` se miden con él.
@@ -134,8 +134,8 @@ export class Ocupacion {
     this.houses = [];
     const lfTot = w.regions.reduce((a, r) => a + r.lf, 0);
     for (const r of w.regions) {
-      if (this.fijas?.region === r.id) {
-        for (const { tile: t, informal } of this.fijas.casas.values()) this.houses.push({ tile: t, region: r.id, informal, unemployed: hash(t.i, t.j, 17) < r.u * 2.2 });
+      if (this.fijas) {
+        for (const { tile: t, informal } of this.fijas.casas.values()) if (t.region === r.id) this.houses.push({ tile: t, region: r.id, informal, unemployed: hash(t.i, t.j, 17) < r.u * 2.2 });
         continue;
       }
       const list = this.map.byRegion[r.id];

@@ -1094,7 +1094,7 @@ const mesa = crearControl({
   },
 });
 
-// En el terreno (el Pacífico, baldosa por baldosa): reglas y pantallas en src/toque/. Es la partida de una persona con eso encima.
+// En el terreno (el país, baldosa por baldosa): reglas y pantallas en src/toque/. Es la partida de una persona con eso encima.
 const terreno = crearTerreno({
   G, ic, num, vista: () => iso,
   // El reloj del trimestre arranca de nuevo: el que venía corriendo no se suma al que se acaba de pasar.
@@ -1108,8 +1108,8 @@ function empezarTerreno(seed = 1) {
   setSpeed(0);
   terreno.empezar();
   medirZonaSegura();
-  iso.enfocar('region:pacifico');
-  setTicker(['Tienes cinco acciones por trimestre. Toca un negocio, un barrio o un lote del Pacífico. El resto del país se gobierna con el presupuesto y las leyes.']);
+  iso.fit();
+  setTicker(['Tienes cinco acciones por trimestre. Toca cualquier negocio, barrio o lote del mapa. El presupuesto, las leyes y la deuda siguen en el menú.']);
 }
 
 function elegirModo(modo) {

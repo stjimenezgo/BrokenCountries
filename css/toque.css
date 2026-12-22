@@ -1,4 +1,4 @@
-/* En el terreno (src/toque/toque.js): columna del Pacífico, barra de obras y letreros sobre el mapa. Usa los tokens de game.css. INV: sin desenfoque. */
+/* En el terreno (src/toque/toque.js): columna de la región, barra de obras y letreros sobre el mapa. Usa los tokens de game.css. INV: sin desenfoque. */
 .en-toque { --lado-w: 27rem; }
 .en-toque .g-demand, .en-toque .g-layers { display: none; }
 .en-toque .g-zoom { left: var(--zl); }
@@ -9,7 +9,9 @@
 
 #toque-lado { position: fixed; z-index: 5; right: var(--gap); top: var(--zt); bottom: var(--zb); width: var(--lado-w); display: flex; flex-direction: column; }
 .tq-cab { padding: 0.9rem 1.05rem; border-bottom: 1px solid var(--line); }
-.tq-cab h2 { margin: 0 0 0.5rem; font-size: 1.35rem; font-weight: 700; font-stretch: 108%; }
+.tq-tit { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; } .tq-tit button { flex: none; min-height: 2rem; padding: 0.2rem 0.7rem; font-size: 0.86rem; }
+.tq-reg { display: block; width: 100%; text-align: left; padding: 0.6rem 0.8rem; margin-bottom: 0.45rem; font-weight: 450; } .tq-reg > * { display: block; } .tq-reg .tq-apoyo { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; } .tq-reg .tq-apoyo b { font-size: 1.05rem; } .tq-reg small { font-size: 0.84rem; color: var(--ink2); } .tq-reg .su { color: var(--ok); } .tq-reg .ba { color: var(--bad); }
+.tq-cab h2 { margin: 0; font-size: 1.35rem; font-weight: 700; font-stretch: 108%; }
 .tq-apoyo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 0.7rem; font-size: 0.95rem; color: var(--ink2); }
 .tq-apoyo b { font-size: 1.3rem; color: var(--ink); } .tq-apoyo em { font-weight: 650; min-width: 2rem; text-align: right; }
 .tq-m { position: relative; display: block; height: 0.55rem; border-radius: 0.3rem; background: var(--p3); overflow: hidden; }
@@ -58,8 +60,8 @@
   #toque-lado { left: 0; right: 0; top: auto; bottom: calc(var(--dock-h) + env(safe-area-inset-bottom)); width: auto; max-height: 50vh; border-radius: 1.1rem 1.1rem 0 0; background: #101826; }
   .en-toque .g-ticker { display: none; }
   .en-toque .g-toasts { top: auto; right: 0; }
-  .en-toque .g-zoom { left: auto; bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 13.5rem); }
-  .tq-cab { padding: 0.65rem 0.85rem; } .tq-cab h2 { display: none; } .tq-cuentas { margin-top: 0.45rem; }
+  .en-toque .g-zoom { left: auto; bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 19rem); }
+  .tq-cab { padding: 0.65rem 0.85rem; } .tq-tit { margin-bottom: 0.3rem; } .tq-cab h2 { font-size: 1.05rem; } .tq-cuentas { margin-top: 0.45rem; }
   .tq-cuerpo { padding: 0.75rem 0.85rem; }
   #toque-lado:not(.abierto) .tq-cuerpo, #toque-lado:not(.abierto) .tq-hoja span + span, #toque-lado.abierto .tq-hoja span:first-child { display: none; }
   .tq-hoja { display: block; margin: 0.6rem 0.85rem 0; min-height: var(--tap); }

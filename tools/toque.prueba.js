@@ -4,16 +4,16 @@ import { step } from '../src/model.js';
 import { buildMap } from '../src/game/map.js';
 import { Ocupacion } from '../src/game/ocupacion.js';
 
-function partida(seed = 1, policy = {}) {
+function partida(seed = 1, policy = {}, region = 'pacifico') {
   const w = R.mundo({ seed, policy }), map = buildMap(), oc = new Ocupacion(map);
   let now = 0;
   oc.sync(w, now);
-  const T = R.crearToque({ w, oc: () => oc, map });
-  oc.fijas = T.fijas;
+  const Q = R.crearPais({ w, oc: () => oc, map }), T = Q.regiones.get(region);
+  oc.fijas = Q.fijas;
   const sync = () => oc.sync(w, (now += 12000));
-  return { T, w, oc, sync, pasar(n = 1) { let u; for (let i = 0; i < n; i++) { u = R.trimestre(T); sync(); } return u; } };
+  return { Q, T, w, oc, sync, pasar(n = 1) { let u; for (let i = 0; i < n; i++) { u = R.trimestre(Q); sync(); } return u; } };
 }
-const rico = (T) => { T.fondo = 1e5; T.quedan = 99; };
+const rico = (T) => { T.caja.fondo = 1e5; T.caja.quedan = 99; };
 const barrio = (T, n = 0) => [...T.barrios.values()][n];
 const empresas = (T) => T.w.firms.filter((f) => f.region === T.region.idx && R.baldosaDe(T, f));
 let fallas = 0;
@@ -25,18 +25,18 @@ prueba('sin tocar nada, el país es el mismo del motor solo (32 trimestres, idé
   return JSON.stringify([p.w.hist, p.w.regions, p.w.firms]) === JSON.stringify([w.hist, w.regions, w.firms]);
 }));
 prueba('las mismas acciones con la misma semilla dan la misma partida', () => {
-  const una = () => { const p = partida(2); R.hacer(p.T, 'agua', barrio(p.T).tile); R.hacer(p.T, 'colegio', R.lotesLibres(p.T)[0]); p.pasar(12); return JSON.stringify([p.T.hist, p.w.hist.at(-1), p.T.familias.map((f) => f.historia)]); };
+  const una = () => { const p = partida(2); R.hacer(p.T, 'agua', barrio(p.T).tile); R.hacer(p.T, 'colegio', R.lotesLibres(p.T)[0]); p.pasar(12); return JSON.stringify([p.T.hist, p.w.hist.at(-1), p.T.familias.map((f) => f.historia), p.Q.hist]); };
   return una() === una();
 });
 prueba('cinco acciones por trimestre; la sexta no se puede y al pasar el trimestre vuelven', () => {
-  const p = partida(); p.T.fondo = 1e5;
+  const p = partida(); p.T.caja.fondo = 1e5;
   const r = [0, 1, 2, 3, 4, 5].map((i) => R.hacer(p.T, 'agua', barrio(p.T, i).tile).ok);
   p.pasar();
-  return r.join() === 'true,true,true,true,true,false' && p.T.quedan === 5;
+  return r.join() === 'true,true,true,true,true,false' && p.T.caja.quedan === 5;
 });
 prueba('sin plata no se construye, y se dice cuánto falta', () => {
-  const p = partida(); p.T.fondo = 10; const x = R.hacer(p.T, 'hospital', R.lotesLibres(p.T)[0]);
-  return !x.ok && /590/.test(x.texto) && p.T.fondo === 10 && p.T.obras.length === 0 && p.w.settlement === 0;
+  const p = partida(); p.T.caja.fondo = 10; const x = R.hacer(p.T, 'hospital', R.lotesLibres(p.T)[0]);
+  return !x.ok && /590/.test(x.texto) && p.T.caja.fondo === 10 && p.T.obras.length === 0 && p.w.settlement === 0;
 });
 prueba('lo que se gasta lo paga el presupuesto del país', () => {
   const a = partida(), b = partida(); R.hacer(b.T, 'credito', R.baldosaDe(b.T, empresas(b.T)[2]));
@@ -61,9 +61,9 @@ prueba('con hospital y policía la región tiene mejor salud y menos crimen que 
 });
 prueba('el crédito le sube la ganancia al negocio y se paga en cuatro trimestres', () => {
   const a = partida(3), b = partida(3), id = empresas(a.T)[1].id, f = (p) => p.w.firms.find((x) => x.id === id);
-  R.hacer(b.T, 'credito', R.baldosaDe(b.T, f(b))); const f0 = b.T.fondo;
+  R.hacer(b.T, 'credito', R.baldosaDe(b.T, f(b))); const f0 = b.T.caja.fondo;
   a.pasar(); b.pasar(); const m = R.margen(f(b)) > R.margen(f(a)); b.pasar(4);
-  return m && b.T.creditos.length === 0 && Math.abs(b.T.fondo - f0 - 5 * R.APORTE - 176) < 1e-6;
+  return m && b.T.creditos.length === 0 && Math.abs(b.T.caja.fondo - f0 - 5 * R.APORTE - 176) < 1e-6;
 });
 prueba('formalizar dura: el motor no lo devuelve a la informalidad', () => {
   const p = partida(), f = empresas(p.T).find(R.esInformal), t = R.baldosaDe(p.T, f);
@@ -105,13 +105,52 @@ prueba('jugar bien se nota: a los cuatro años el apoyo sube 15 puntos frente a 
     for (let t = 0; t < 16; t++) {
       for (const f of b.T.familias) if (['agua', 'titulos', 'calles'].includes(f.pedido?.k)) R.hacer(b.T, f.pedido.k, f.barrio.tile);
       for (const k of ['policia', 'colegio', 'hospital']) if (b.T.obras.filter((o) => o.tipo === k).length < 1) { const L = R.lotesLibres(b.T).sort((x, y) => R.alcance(b.T, k, y).barrios.length - R.alcance(b.T, k, x).barrios.length)[0]; R.hacer(b.T, k, L); }
-      for (const x of b.T.barrios.values()) for (const k of ['agua', 'titulos', 'calles']) if (b.T.quedan && !R.motivo(b.T, k, { b: x })) R.hacer(b.T, k, x.tile);
+      for (const x of b.T.barrios.values()) for (const k of ['agua', 'titulos', 'calles']) if (b.T.caja.quedan && !R.motivo(b.T, k, { b: x })) R.hacer(b.T, k, x.tile);
       b.pasar();
     }
     return R.apoyo(b.T) - R.apoyo(a.T);
   });
   console.log(`        diferencia de apoyo por semilla: ${dif.map((x) => x.toFixed(0)).join(', ')}`);
   return dif.every((d) => d > 15 && d < 70);
+});
+const REGIONES = [...partida().Q.regiones.keys()];
+prueba('las seis regiones: dos familias con barrio y pedido, nombres sin huecos y alguna acción en cada negocio, barrio y obra', () => REGIONES.length === 6 && [1, 2, 3, 4, 5].every((s) => REGIONES.every((id) => {
+  const { T } = partida(s, {}, id);
+  const textos = [...T.familias.flatMap((f) => [f.nombre, f.corto, f.quienes, R.oficioDe(T, f), R.textoPedido(f)]), ...empresas(T).map(R.nombreDe)];
+  return T.familias.length === 2 && T.familias.every((f) => T.barrios.get(f.barrio.tile.idx) === f.barrio && f.pedido) && textos.every((x) => x && !/undefined|null|NaN/.test(x))
+    && T.map.byRegion[id].every((t) => R.accionesDe(T, R.queHay(T, t)).length > 0);
+})));
+prueba('una sola caja: lo que se gasta en una región falta en otra', () => {
+  const p = partida(), c = p.Q.regiones.get('caribe'); p.T.caja.fondo = 1e5;
+  for (let i = 0; i < 5; i++) R.hacer(p.T, 'agua', barrio(p.T, i).tile);
+  return !R.hacer(c, 'parque', R.lotesLibres(c)[0]).ok && c.caja.fondo === 1e5 - 550;
+});
+prueba('sin lotes libres se compra un predio: queda apartado, se puede construir y ninguna empresa lo toma', () => ['antioquia', 'andina', 'santanderes'].every((id) => {
+  const p = partida(1, {}, id); rico(p.T);
+  const f = empresas(p.T).find((x) => x.sector === 'servicios'), t = R.baldosaDe(p.T, f), antes = R.lotesLibres(p.T).length;
+  if (!R.hacer(p.T, 'comprar', t).ok || R.queHay(p.T, t).tipo !== 'lote' || R.lotesLibres(p.T).length !== antes + 1) return false;
+  p.sync(); p.pasar(6);
+  if (R.queHay(p.T, t).tipo !== 'lote' || [...p.oc.slots.values()].some((s) => s.tile === t)) return false;
+  p.T.caja.fondo = 1e5;
+  return R.hacer(p.T, 'colegio', t).ok && R.queHay(p.T, t).tipo === 'obra';
+}));
+prueba('un barrio no se muda a otra región', () => {
+  const p = partida(); rico(p.T); const x = R.hacer(p.T, 'reubicar', barrio(p.T).tile, R.lotesLibres(p.Q.regiones.get('caribe'))[0]);
+  return !x.ok && p.T.caja.quedan === 99;
+});
+prueba('jugar bien en el país sube la aprobación nacional: entre 3 y 12 puntos a los cuatro años', () => {
+  const dif = [1, 2, 3, 4].map((s) => {
+    const a = partida(s), b = partida(s); a.pasar(16);
+    for (let t = 0; t < 16; t++) {
+      const J = [...b.Q.regiones.values()].flatMap((T) => [...T.barrios.values()].flatMap((x) => ['agua', 'titulos', 'calles'].filter((k) => !R.motivo(T, k, { b: x })).map((k) => [T, k, x.tile, T.region.lf / T.barrios.size * { agua: 14, titulos: 16, calles: 6 }[k] / R.ACCION[k].costo])));
+      for (const [T, k, t] of J.sort((x, y) => y[3] - x[3]).slice(0, 5)) R.hacer(T, k, t);
+      b.pasar();
+    }
+    const A = (p) => 100 * p.w.hist.at(-1).approval;
+    console.log(`        semilla ${s}: ${A(a).toFixed(0)} % sin jugar, ${A(b).toFixed(0)} % jugando; apoyo ${R.apoyoPais(a.Q).toFixed(0)} y ${R.apoyoPais(b.Q).toFixed(0)}; fondo ${b.T.caja.fondo.toFixed(0)}; dicho en pantalla ${(100 * b.Q.suma).toFixed(1)}`);
+    return A(b) - A(a);
+  });
+  return dif.every((d) => d > 3 && d < 12);
 });
 console.log(fallas ? `${fallas} fallas` : 'Todo en orden');
 process.exitCode = fallas ? 1 : 0;
