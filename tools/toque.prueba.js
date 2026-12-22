@@ -1,15 +1,17 @@
 // Reglas de «en el terreno» (src/toque/reglas.js). node tools/toque.prueba.js  → sale con código 1 si algo falla.
 import * as R from '../src/toque/reglas.js';
 import { CHICAS, conRed, crearInterior, porQueNo } from '../src/toque/interior.js';
+import { FENOMENOS } from '../src/toque/fenomenos.js';
 import { step } from '../src/model.js';
 import { buildMap } from '../src/game/map.js';
 import { Ocupacion } from '../src/game/ocupacion.js';
 
-function partida(seed = 1, policy = {}, region = 'pacifico') {
+// Los fenómenos van apagados salvo en sus pruebas: aquí se mide lo demás.
+function partida(seed = 1, policy = {}, region = 'pacifico', fenomenos = false) {
   const w = R.mundo({ seed, policy }), map = buildMap(), oc = new Ocupacion(map);
   let now = 0;
   oc.sync(w, now);
-  const Q = R.crearPais({ w, oc: () => oc, map }), T = Q.regiones.get(region);
+  const Q = R.crearPais({ w, oc: () => oc, map, fenomenos }), T = Q.regiones.get(region);
   oc.fijas = Q.fijas;
   const sync = () => oc.sync(w, (now += 12000));
   return { Q, T, w, oc, sync, pasar(n = 1) { let u; for (let i = 0; i < n; i++) { u = R.trimestre(Q); sync(); } return u; } };
@@ -207,6 +209,50 @@ prueba('un lote con obras pequeñas ya no recibe una obra grande; vacío, sí', 
   const p = partida(); rico(p.T); const [a, b] = R.lotesLibres(p.T); R.entrar(p.T, a); R.salir(p.T, a);
   dentro(p.T, 'parque', b);
   return R.hacer(p.T, 'via', a).ok && !R.hacer(p.T, 'via', b).ok && !R.lotesLibres(p.T).includes(b);
+});
+// ---- fenómenos naturales
+const casas = (p) => [...p.Q.regiones.values()].flatMap((T) => [...T.barrios.values()].flatMap((b) => b.I.casas.map((h) => ({ T, b, h }))));
+const sucesos = (p, n) => { const S = []; for (let i = 0; i < n; i++) { p.pasar(); if (p.Q.suceso?.t === p.w.t) S.push(p.Q.suceso); } return S; };
+prueba('llega un fenómeno cada tres trimestres, más o menos, y solo de los que son de esa región', () => {
+  const S = [1, 2, 3, 4, 5].flatMap((s) => sucesos(partida(s, {}, 'pacifico', true), 16));
+  return S.length >= 18 && S.length <= 40 && S.every((s) => FENOMENOS[s.k].regiones.includes(s.region) && s.t >= 2);
+});
+prueba('lo que se construye no cambia cuándo, dónde ni con qué fuerza llega', () => {
+  const a = partida(2, {}, 'pacifico', true), b = partida(2, {}, 'pacifico', true); b.T.caja.fondo = 1e5;
+  for (let i = 0; i < 8; i++) { dentro(b.T, 'bomberos', barrio(b.T, i).tile); dentro(b.T, 'muro', barrio(b.T, i).tile); }
+  R.hacer(b.T, 'reubicar', barrio(b.T).tile, R.lotesLibres(b.T)[0]);
+  const f = (p) => sucesos(p, 16).map((s) => `${s.t}${s.nombre}${s.tile.idx}`).join();
+  return f(a) === f(b);
+});
+prueba('mientras más se invierte antes, menos casas se dañan: nada > muro > muro y bomberos; y ninguna casa sale peor por eso', () => [1, 2, 3].every((seed) => {
+  const con = (K) => { const p = partida(seed, {}, 'pacifico', true); p.T.caja.fondo = 1e7; for (const T of p.Q.regiones.values()) for (const b of T.barrios.values()) for (const k of K) dentro(T, k, b.tile); const S = []; const D = new Set();
+    for (let i = 0; i < 6; i++) { p.pasar(); if (p.Q.suceso?.t === p.w.t) { S.push(p.Q.suceso); break; } }
+    for (const { b, h } of casas(p)) if (h.dano != null) D.add(`${b.tile.idx}/${h.c}`); return { D, s: S[0] }; };
+  const a = con([]), m = con(['muro']), t = con(['muro', 'bomberos']);
+  console.log(`        semilla ${seed}: ${a.s.nombre}, ${a.D.size} casas sin nada, ${m.D.size} con muro, ${t.D.size} con muro y bomberos`);
+  return a.D.size > 0 && t.D.size < a.D.size && m.D.size <= a.D.size && [...t.D].every((x) => m.D.has(x)) && [...m.D].every((x) => a.D.has(x)) && t.D.size + t.s.salvadas === a.D.size && a.s.salvadas === 0;
+}));
+prueba('las casas de material aguantan mejor un sismo y las arregladas cuentan como salvadas', () => {
+  const p = partida(1, {}, 'santanderes', true), b = [...p.T.barrios.values()].find((x) => x.informal), n = () => R.expuestas(p.T, [b]).find((x) => x.k === 'sismo').n; p.T.caja.fondo = 1e5;
+  const antes = n(); for (const h of b.I.casas) R.hacerDentro(p.T, 'techo', b.tile, h.c);
+  return n() < 0.35 * antes;
+});
+prueba('recortar el gasto nacional en bomberos agranda el daño', () => {
+  const n = (fire) => { const p = partida(1, { fire }); p.pasar(8); return R.expuestas(p.T, [barrio(p.T)])[0].n; };
+  return n(0.0005) > 1.05 * n(0.002) && n(0.004) < 0.97 * n(0.002);
+});
+prueba('una casa dañada baja la vida; repararla la devuelve, y sin ayuda la familia tarda seis trimestres', () => {
+  const p = partida(), b = barrio(p.T), v = R.vida(p.T, b).valor; for (const h of b.I.casas) h.dano = 0;
+  const mal = R.vida(p.T, b).valor, precio = R.costoDe(p.T, 'reconstruir', b.tile), c = b.I.casas[0].c, f0 = p.T.caja.fondo;
+  const uno = R.hacerDentro(p.T, 'reparar', b.tile, c).ok && p.T.caja.fondo === f0 - 8 && !R.hacerDentro(p.T, 'reparar', b.tile, c).ok;
+  const todas = R.hacer(p.T, 'reconstruir', b.tile).ok && R.vida(p.T, b).valor === v && !R.accionesDe(p.T, R.queHay(p.T, b.tile)).includes('reconstruir');
+  const x = barrio(p.T, 1); x.I.casas[0].dano = 0; p.pasar(5); const cinco = R.danadas(x).length; p.pasar();
+  return Math.abs(v - mal - 14) < 1e-9 && precio === 12 * b.I.casas.length && uno && todas && cinco === 1 && !R.danadas(x).length;
+});
+prueba('la familia con la casa dañada pide ayuda primero y la agradece', () => {
+  const p = partida(), f = p.T.familias[0]; f.casa.dano = p.w.t; p.pasar();
+  const pide = f.pedido.k === 'casa'; R.hacerDentro(p.T, 'reparar', f.barrio.tile, f.casa.c);
+  return pide && f.pedido.k !== 'casa' && /en pie/.test(f.historia[0].texto);
 });
 console.log(fallas ? `${fallas} fallas` : 'Todo en orden');
 process.exitCode = fallas ? 1 : 0;

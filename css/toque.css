@@ -60,6 +60,8 @@
 .en-dentro #toque-obras button { min-width: 5.5rem; padding: 0.4rem 0.35rem; font-size: 0.82rem; } .en-dentro #toque-obras svg { width: 1.35rem; height: 1.35rem; }
 .tq-partes .medio { color: var(--ink2); } .tq-partes .medio svg, .tq-partes .medio em { color: var(--warn); }
 .tq-tira { display: none; }
+.tq-suceso { margin-bottom: 0.9rem; padding: 0.75rem 0.85rem; border: 2px solid var(--bad); border-radius: 0.7rem; } .tq-suceso h3 { display: flex; align-items: center; gap: 0.45rem; margin: 0; } .tq-suceso svg { width: 1.3rem; height: 1.3rem; color: var(--bad); } .tq-suceso small { color: var(--ink2); } .tq-suceso p { margin: 0.4rem 0 0; font-size: 0.94rem; } .tq-suceso button { width: 100%; margin-top: 0.6rem; min-height: 2.4rem; }
+.tq-riesgo { display: grid; gap: 0.55rem; margin: 0 0 0.9rem; padding: 0; list-style: none; font-size: 0.9rem; } .tq-riesgo li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; align-items: center; gap: 0.1rem 0.6rem; } .tq-riesgo small { grid-column: 1 / -1; font-size: 0.82rem; color: var(--ink2); }
 
 @media (max-width: 760px) {
   #toque-obras { display: none; }   /* en el celular se construye tocando el lote */

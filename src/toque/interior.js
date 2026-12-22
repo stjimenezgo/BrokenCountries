@@ -15,6 +15,8 @@ export const CHICAS = {
   escuela: { nombre: 'Escuela', icono: 'educacion', costo: 130, mant: 8, tarda: 1, ancho: 2, radio: 1.6, hace: 'Los niños de este barrio y de los de al lado estudian.' },
   policia: { nombre: 'Puesto de policía', icono: 'seguridad', costo: 90, mant: 6, tarda: 1, ancho: 1, radio: 1.6, hace: 'Baja el crimen y el miedo aquí y en los barrios de al lado.' },
   cancha:  { nombre: 'Cancha', icono: 'aprobacion', costo: 45, mant: 1, tarda: 0, ancho: 2, radio: 0.8, hace: 'Un sitio para jugar. Alcanza a todo el barrio.' },
+  muro:    { nombre: 'Muro de contención', icono: 'capas', costo: 40, mant: 1, tarda: 0, ancho: 1, radio: 0.6, hace: 'Frena crecientes y deslizamientos: en este barrio se dañan tres de cada cuatro casas menos.' },
+  bomberos: { nombre: 'Bomberos y rescate', icono: 'sirena', costo: 110, mant: 6, tarda: 1, ancho: 1, radio: 2.3, hace: 'Atienden cualquier fenómeno: aquí y en los barrios cercanos el daño baja a la mitad.' },
   parque:  { nombre: 'Parque', icono: 'corazon', costo: 15, mant: 0, tarda: 0, ancho: 1, radio: 0.27, hace: 'Un sitio para sentarse. Sirve a las casas cercanas.' },
   tienda:  { nombre: 'Tienda', icono: 'tienda', costo: 15, mant: 0, tarda: 0, ancho: 1, radio: 0.27, hace: 'Las casas cercanas compran sin ir lejos. Paga arriendo según las casas que atiende.' },
   mercado: { nombre: 'Mercado', icono: 'carrito', costo: 90, mant: 0, tarda: 1, ancho: 2, radio: 1.3, hace: 'Atiende este barrio y los de al lado. Paga arriendo según las casas que atiende.' },

@@ -36,6 +36,15 @@ const DIBUJO = {
     for (const [x, z, w, d] of [[0, 0.075, 0.19, 0.004], [0, -0.075, 0.19, 0.004], [0.095, 0, 0.004, 0.154], [-0.095, 0, 0.004, 0.154], [0, 0, 0.004, 0.154]]) p(L.liso, x, T0 + 0.004, z, w, 0.001, d, BLANCO);
     for (const x of [-0.095, 0.095]) { for (const z of [-0.025, 0.025]) p(L.met, x, T0, z, 0.005, 0.035, 0.005, BLANCO); p(L.met, x, T0 + 0.035, 0, 0.005, 0.005, 0.055, BLANCO); }
   },
+  muro(p, L) {
+    for (let y = 0; y < 3; y++) for (let k = 0; k < 3; k++) p(L.lad, (k - 1) * 0.034, T0 + y * 0.022, 0.02 - y * 0.014, 0.032, 0.02, 0.045 - y * 0.008, (k + y) % 2 ? '#a7a294' : '#8f8a7d');
+    p(L.liso, 0, T0, 0.046, 0.102, 0.006, 0.012, AGUA);
+  },
+  bomberos(p, L) {
+    p(L.fach, 0, T0, -0.018, 0.092, 1.6 * PISO, 0.056, ROJO); p(L.liso, 0, T0 + 1.6 * PISO, -0.018, 0.098, 0.006, 0.062, BLANCO); p(L.met, -0.036, T0 + 1.6 * PISO, -0.03, 0.014, 0.05, 0.014, BLANCO); p(L.emi, -0.036, T0 + 1.6 * PISO + 0.05, -0.03, 0.018, 0.008, 0.018, AMARILLO);
+    for (const x of [-0.022, 0.022]) p(L.liso, x, T0, 0.0105, 0.032, 0.036, 0.003, BLANCO);
+    p(L.liso, 0.012, T0 + 0.004, 0.036, 0.056, 0.02, 0.02, ROJO); p(L.met, 0.006, T0 + 0.026, 0.036, 0.044, 0.004, 0.008, BLANCO);
+  },
   parque(p, L) {
     p(L.liso, 0, T0, 0, 0.102, 0.004, 0.102, PASTO); p(L.liso, 0, T0 + 0.004, 0, 0.102, 0.001, 0.018, '#d9c39a');
     arbol(p, L, -0.03, -0.03, 0.075); arbol(p, L, 0.032, -0.028, 0.06); arbol(p, L, 0.03, 0.034, 0.068); p(L.met, -0.025, T0 + 0.004, 0.026, 0.034, 0.01, 0.011, MADERA);
@@ -74,7 +83,7 @@ export function crearInterior3D(ctx) {
 
   const base = (o, k) => _m.compose(_v.set(o.x, o.y, o.z), _q.identity(), _s.set(1, Math.max(0.001, k), 1));
   const soltar = (o) => { olvidar(R, o.g); o.g.quitar(); };
-  const firmaDe = (I, t, paro) => [I.tile.idx, I.tile.idx === mirada, I.tile.idx === mirada && tubos && [...I.tubo].join(), paro, I.casas.map((h) => +h.informal).join(''), [...I.calle].join(), I.obras.map((o) => `${o.tipo}${o.c}${o.listaEn <= t}`).join()].join('|');
+  const firmaDe = (I, t, paro) => [I.tile.idx, I.tile.idx === mirada, I.tile.idx === mirada && tubos && [...I.tubo].join(), paro, I.casas.map((h) => `${+h.informal}${+(h.dano != null)}`).join(''), [...I.calle].join(), I.obras.map((o) => `${o.tipo}${o.c}${o.listaEn <= t}`).join()].join('|');
 
   function levantar(I, t, paro, firma, nace) {
     const T = I.tile, o = { firma, x: T.i - 12.5, z: T.j - 12.5, y: relieve.alturaLote(T), nace };
@@ -93,7 +102,12 @@ export function crearInterior3D(ctx) {
     }
     for (const casa of I.casas) {
       const [x, z] = en(casa.c), c = casa.c, pisos = h(500, c) < 0.35 ? 2 : 1, y = T0 + pisos * PISO;
-      if (casa.informal) {
+      if (casa.dano != null) {   // sin techo, un muro en pie y el resto en el suelo
+        const muroC = casa.informal ? MUROS_RANCHO[Math.floor(h(600, c) * MUROS_RANCHO.length)] : PASTEL[Math.floor(h(600, c) * PASTEL.length)], techo = casa.informal ? PALETA.suelo.zinc : PALETA.suelo.teja;
+        p(L.liso, x, T0, z, 0.094, 0.005, 0.094, '#6f6459'); p(L.lad, x, T0, z - 0.036, 0.084, PISO * 0.8, 0.01, muroC); p(L.lad, x - 0.036, T0, z, 0.01, PISO * 0.45, 0.07, muroC);
+        p(L.liso, x + 0.012, T0 + 0.012, z + 0.012, 0.08, 0.005, 0.06, techo, 0.5, 0.35, 0.2);
+        for (let n = 0; n < 4; n++) p(L.liso, x + (h(510 + n, c) - 0.5) * 0.08, T0, z + (h(520 + n, c) - 0.3) * 0.06, 0.018, 0.012, 0.014, n % 2 ? muroC : '#9a9086', h(530 + n, c) * 3);
+      } else if (casa.informal) {
         p(L.lad, x, T0, z, 0.082, pisos * PISO, 0.082, muro(MUROS_RANCHO[Math.floor(h(600, c) * MUROS_RANCHO.length)]));
         p(L.zincC, x, y + 0.006, z, 0.102, 0.005, 0.102, h(800, c) < 0.7 ? PALETA.suelo.zinc : '#8a5a3c', 0, (h(700, c) - 0.5) * 0.2, 0.08);
         if (h(950, c) < 0.4) p(L.cilL, x + 0.02, y + 0.008, z - 0.015, 0.024, 0.026, 0.024, TANQUE);
