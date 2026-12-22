@@ -9,6 +9,7 @@
   <link rel="preload" href="recursos/fuentes/saira-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/game.css">
   <link rel="stylesheet" href="css/v3d.css">
+  <link rel="stylesheet" href="css/mesa.css">
   <!-- INV: el importmap va ANTES de cualquier <script type="module">. three va vendorizado (sin CDN ni descargas). -->
   <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -79,6 +80,10 @@
         <!-- el mandato en trimestres (w.t % P.electionEvery): game.js crea las <i> y marca las vividas -->
         <span class="pips" aria-hidden="true"></span></div>
     </div>
+
+    <!-- la mesa (varias personas): reemplaza las 9 cifras y la velocidad; la llena src/mesa/mesa.js -->
+    <div class="mesa-stats" id="mesa-stats" hidden></div>
+    <div class="mesa-turno" id="mesa-turno" aria-live="polite" hidden></div>
 
     <div class="g-speed" role="group" aria-label="Velocidad">
       <button data-speed="0" title="Pausa (Espacio)" aria-label="Pausa"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-pausa"/></svg></button>
@@ -242,6 +247,16 @@
     <section class="ti-panel chrome">
       <header><h2>Nueva partida</h2><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
       <div class="win-body" id="new-body">
+        <div class="seg dos" role="radiogroup" aria-label="Quién juega" id="new-modo">
+          <label><input type="radio" name="modo" value="una" checked><span><b>Una persona</b><small>Gobiernas todo el país.</small></span></label>
+          <label><input type="radio" name="modo" value="varias"><span><b>Varias personas</b><small>Cada una gobierna una región.</small></span></label>
+        </div>
+        <div id="new-varias" hidden>
+          <div class="paso"><span class="paso-n">1</span><p><b>¿Quién gobierna cada región?</b> Mínimo dos personas, por turnos en este mismo equipo. La región sin nombre sigue como hoy.</p></div>
+          <div class="mesa-form" id="mesa-form"></div>
+          <p class="mesa-falta" id="mesa-falta" role="alert" hidden>Escribe al menos dos nombres.</p>
+        </div>
+        <div id="new-una">
         <div class="paso"><span class="paso-n">1</span><p>Antes de empezar: <b>¿cómo te defines políticamente?</b> No cambia el juego; sirve para comparar lo que cada quien cree con lo que pasa.</p></div>
         <!-- INV: los <select> #new-ideology y #new-preset son la fuente de verdad (game.js lee .value); los radios los reflejan y los sincronizan al cambiar -->
         <select id="new-ideology" hidden>
@@ -263,8 +278,9 @@
         <div class="paso"><span class="paso-n">2</span><p>Empezar con un <b>paquete de política</b></p></div>
         <select id="new-preset" hidden></select>
         <div class="paquetes" role="radiogroup" aria-label="Paquete de política" id="paq-radios"></div>
+        </div>
         <div class="ti-pie">
-          <div class="paso semilla"><span class="paso-n">3</span><label for="new-seed">Semilla <small>(la suerte del mundo)</small></label>
+          <div class="paso semilla"><label for="new-seed">Semilla <small>(la suerte del mundo)</small></label>
             <div class="stepper"><button type="button" data-semilla="-1" aria-label="Semilla anterior">−</button><input id="new-seed" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-semilla="1" aria-label="Semilla siguiente">+</button></div></div>
           <button class="primary grande" id="new-go">Empezar a gobernar<svg aria-hidden="true"><use href="recursos/iconos.svg#i-flecha"/></svg></button>
         </div>
@@ -329,6 +345,9 @@
     </header>
     <div class="win-body" id="end-body"></div>
   </div>
+
+  <aside class="mesa-lado chrome" id="mesa-lado" aria-label="Tabla de la partida" hidden></aside>
+  <section class="chrome" id="mesa-panel" aria-label="Decisiones" hidden></section>
 
   <script type="module" src="src/game/game.js"></script>
 </body>
