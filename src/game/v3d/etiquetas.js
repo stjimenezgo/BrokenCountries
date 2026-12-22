@@ -67,7 +67,7 @@ export function crearEtiquetas(ctx) {
   const guias = nodoSvg('svg', 'v3d-guias');
   contenedor.appendChild(guias);
   const fichas = new Map();                             // id → ficha
-  let elegir = null, ov = null, sel = null, hov = null, w = null, oc = null, muda = new Set(), compacta = false;
+  let elegir = null, ov = null, sel = null, hov = null, w = null, oc = null, muda = new Set(), compacta = false, duenos = null, oculta = null;
   const cifras = new Map();                             // id → elemento de cifra de capa
 
   for (const id of ids) {
@@ -75,9 +75,11 @@ export function crearEtiquetas(ctx) {
     el.dataset.region = id;
     const nom = elemento('div', 'v3d-nom'), n = elemento('span', 'v3d-n'), nc = elemento('span', 'v3d-nc'), uc = elemento('span', 'v3d-uc');
     nom.append(n, nc, uc);
+    const due = elemento('span', 'v3d-dueno');
+    due.hidden = true;
     const sub = elemento('div', 'v3d-sub'), barra = elemento('div', 'v3d-barra'), rel = document.createElement('i'), chips = elemento('div', 'v3d-chips');
     barra.appendChild(rel);
-    el.append(nom, sub, barra, chips);
+    el.append(due, nom, sub, barra, chips);
     contenedor.appendChild(el);
     const g = nodoSvg('g'), sombra = nodoSvg('line', 'g-sombra'), linea = nodoSvg('line', 'g-linea'), punto = nodoSvg('circle', 'g-punto');
     punto.setAttribute('r', '3.5');
@@ -85,7 +87,7 @@ export function crearEtiquetas(ctx) {
     guias.appendChild(g);
     const c = map.capitals[id], pos = aMundo(c.i, c.j);
     fichas.set(id, {
-      id, el, n, nc, uc, sub, barra, rel, chips, g, sombra, linea, punto, cap: c, x: pos.x, z: pos.z, yAnc: relieve.alturaLote(c) + 0.9, yBase: relieve.alturaLote(c),
+      id, el, due, n, nc, uc, sub, barra, rel, chips, g, sombra, linea, punto, cap: c, x: pos.x, z: pos.z, yAnc: relieve.alturaLote(c) + 0.9, yBase: relieve.alturaLote(c),
       chip: new Map(), firma: '', guia: '', ancho: 0, alto: 0, anchoC: 0, altoC: 0, corta: false, px: NaN, py: NaN, rect: null, vista: false, ax: 0, ay: 0, bx: 0, by: 0, vis: '',
     });
   }
@@ -128,9 +130,12 @@ export function crearEtiquetas(ctx) {
       sub = k ? `<b>${k}</b> ${k === 1 ? 'empresa que se fue' : 'empresas que se fueron'}` : 'sin empresas que se fueron';
     }
     const ucTexto = u == null ? '' : ` ${Math.round(u * 100)} %`;
-    const firma = `${nombre}|${cortoN}|${ucTexto}|${sub}|${u == null ? '' : Math.round(u * 1000)}|${chips.join(',')}`;
+    const d = duenos?.[f.id];
+    const firma = `${d ? `${d.nombre}${d.preside}` : ''}|${nombre}|${cortoN}|${ucTexto}|${sub}|${u == null ? '' : Math.round(u * 1000)}|${chips.join(',')}`;
     if (firma === f.firma) return;
     f.firma = firma; sucio = true;
+    f.due.hidden = !d;
+    if (d) { f.due.textContent = d.preside ? `${d.nombre} · presidencia` : d.nombre; f.due.style.setProperty('--j', d.color); }
     f.n.textContent = nombre; f.nc.textContent = cortoN; f.uc.textContent = ucTexto; f.sub.innerHTML = sub;
     if (u == null) f.barra.style.display = 'none';
     else {
@@ -160,7 +165,7 @@ export function crearEtiquetas(ctx) {
   // ------------------------------------------------------------ obstáculos del HUD
   // Rectángulos (px del lienzo) de lo que cuelga sobre el mapa. Caché de 160 ms: leer el DOM fuerza el diseño de la página.
   // TRAMPA: game.js mide el panel de región una sola vez, a mitad de su animación de entrada: por eso se lee aquí del DOM, no de camara.panelRegion.
-  const OBST = ['.g-top', '.g-tools', '#g-ticker', '.g-demand', '.g-layers', '.g-zoom', '#g-region', '#g-alerts > *', '#g-toasts > *'];
+  const OBST = ['.g-top', '.g-tools', '#g-ticker', '.g-demand', '.g-layers', '.g-zoom', '#g-region', '#g-alerts > *', '#g-toasts > *', '#mesa-lado', '#mesa-panel', '#toque-lado', '#toque-obras'];
   let hud = [], hudT = -Infinity, hudAncho = 0, hudAlto = 0;
   function medirHud(W, H) {
     const ahora = performance.now();
@@ -356,7 +361,7 @@ export function crearEtiquetas(ctx) {
       const orden = [];
       for (const f of fichas.values()) {
         v.set(f.x, f.yAnc, f.z).project(cam);
-        f.vista = v.z < 1 && v.z > -1;
+        f.vista = v.z < 1 && v.z > -1 && f.id !== oculta;
         f.ax = ((v.x + 1) / 2) * W; f.ay = ((1 - v.y) / 2) * H;
         v.set(f.x, f.yBase, f.z).project(cam);
         f.bx = ((v.x + 1) / 2) * W; f.by = ((1 - v.y) / 2) * H;       // pie del lote en pantalla (el edificio va entre el ancla y el pie)
@@ -390,6 +395,10 @@ export function crearEtiquetas(ctx) {
       }
     },
     alElegir(fn) { elegir = fn; },
+    // { region: { nombre, color, preside } } o null: la mesa dice quién gobierna cada región.
+    // En el terreno, la ficha de la región que se juega tapaba baldosas y se quedaba con sus clics.
+    ocultar(id) { oculta = id; },
+    ponerDuenos(d) { duenos = d; if (w) for (const f of fichas.values()) pintar(f); },
     dispose() {
       for (const f of fichas.values()) f.el.remove();
       for (const e of cifras.values()) e.el.remove();

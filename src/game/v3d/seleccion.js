@@ -12,6 +12,7 @@
 // TRAMPA: vista3d.js solo avisa ponerSeleccion a terreno y etiquetas; etiquetas.ponerSeleccion reenvía aquí. ponerHover sí llega a todos.
 import * as THREE from 'three';
 import { aBaldosa, clamp, facil } from './comun.js';
+import { N, PASO as LADO } from '../../toque/interior.js';
 
 const Y_MAX = 2.1, Y_MIN = -0.05, PASO = 0.08;   // la tierra más alta mide ~1,7; el agua es el suelo en y = 0
 const SOBRE = 0.03, MUESTRA = 0.25, MS_DIBUJO = 300;
@@ -168,6 +169,15 @@ export function crearSeleccion(ctx) {
       if (!q) return null;
       const { i, j } = aBaldosa(q.x, q.z);
       return map.at(i, j);
+    },
+    // Lote (0..63) de una baldosa que se mira por dentro, o null si el punto cae fuera de ella. Las baldosas vecinas no estorban.
+    loteEn(t, sx, sy, suelo = false) {
+      const r = rayoDe(sx, sy), ed = ctx.servicios.edificios;
+      if (!r) return null;
+      let q = suelo ? null : r.intersectObjects(ed?.pickables ?? [], false).find((h) => ed.baldosaDeInstancia(h.object, h.instanceId) === t.idx)?.point;
+      if (!q) { const o = r.ray.origin, d = r.ray.direction; if (d.y > -1e-4) return null; q = p.copy(d).multiplyScalar((relieve.alturaLote(t) + 0.012 - o.y) / d.y).add(o); }
+      const x = Math.floor((q.x - t.i + 12.5) / LADO + N / 2), y = Math.floor((q.z - t.j + 12.5) / LADO + N / 2);
+      return x < 0 || y < 0 || x >= N || y >= N ? null : y * N + x;
     },
     // Punto del mundo bajo el píxel ({x, y, z}) o null: lo usan las pruebas.
     puntoEn(sx, sy) { const q = sueloEn(sx, sy); return q ? { x: q.x, y: Math.max(0, relieve.alturaEn(q.x, q.z)), z: q.z } : null; },

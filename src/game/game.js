@@ -1,10 +1,12 @@
 // Controlador del juego: une el motor (model.js) con la vista del mapa (3D o clásica) y la interfaz de consola.
 import { createWorld, step, setPolicy, actions } from '../model.js';
-import { DEFAULT_POLICY, LEVERS, TOGGLES, SECTORS, SECTOR_KEYS, LENDER_TYPES, P } from '../config.js';
+import { DEFAULT_POLICY, LEVERS, TOGGLES, SECTORS, SECTOR_KEYS, LENDER_TYPES, REGIONS, P } from '../config.js';
 import { STRATEGIES } from '../experiments.js';
 import { crearVista } from './vista.js';
 import { leerPrueba } from './escenas.js';
 import { advise } from './advisors.js';
+import { crearControl, formulario, leerFormulario } from '../mesa/mesa.js';
+import { crearTerreno } from '../toque/toque.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -59,9 +61,12 @@ const H = { stats: {}, demand: {}, alerts: new Map(), reg: null, adv: new Map(),
 
 // ------------------------------------------------------------ partida
 
-function newGame({ seed = 1, preset = 'statu_quo', ideology = '' } = {}) {
+// `mundo`: el de la mesa, que ya viene creado con sus reglas (mesa.js). Sin él, partida de una persona.
+function newGame({ seed = 1, preset = 'statu_quo', ideology = '', mundo = null } = {}) {
   const S = STRATEGIES.find((s) => s.id === preset) ?? STRATEGIES[0];
-  G.w = createWorld({ seed, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} } });
+  if (!mundo) mesa.terminar();
+  terreno.terminar();
+  G.w = mundo ?? createWorld({ seed, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} } });
   G.base = { ...G.w.policy };
   G.ideology = ideology;
   G.preset = preset;
@@ -80,13 +85,14 @@ function newGame({ seed = 1, preset = 'statu_quo', ideology = '' } = {}) {
   G.last = performance.now();
   G.frac = 0;
   qbarSync(0);
-  setTicker([`Comienza tu gobierno con el paquete «${S.name}». Elige Normal (o pulsa Espacio) para que corra el tiempo.`]);
+  setTicker([mundo ? 'Comienza la partida de la mesa.' : `Comienza tu gobierno con el paquete «${S.name}». Elige Normal (o pulsa Espacio) para que corra el tiempo.`]);
 }
 
 // GANCHO 2 (INV): tick(now) pasa el reloj de animación a iso.sync(w, now) (ocupacion.js mide born y dying con él).
-function tick(now = performance.now()) {
+// `paso`: en la mesa, el trimestre lo corren sus reglas, que llaman al mismo step.
+function tick(now = performance.now(), paso = null) {
   const w = G.w;
-  step(w);
+  if (paso) paso(); else if (terreno.activa) terreno.paso(); else step(w);
   for (const k of SECTOR_KEYS) {
     const s = w.sectors[k];
     G.flows[k].push(s.entries - s.exits - s.relocs);
@@ -104,6 +110,8 @@ function tick(now = performance.now()) {
     return;
   }
   handleEvents(fresh);
+  if (terreno.activa) { terreno.alPasar(); G.advice = advise(w); refresh(); checkElection(); return; }   // los asesores se consultan, pero no interrumpen
+  if (mesa.activa) { refresh(); return; }   // la mesa tiene sus propias elecciones y no usa asesores que pausan
   updateAdvice();
   refresh();
   checkElection();
@@ -125,12 +133,14 @@ function avanzar(T) {
 function loop(now) {
   if (G.speed > 0 && now - G.last > SPEED_MS[G.speed]) { G.last = now; tick(); }
   iso.draw(now);
+  terreno.cuadro(now);
   requestAnimationFrame(loop);
 }
 
 // INV: el tiempo en pausa no cuenta. G.frac guarda la fracción ya corrida del trimestre y G.last se recoloca al seguir; sin eso,
 // cada pausa (y cada cierre del presupuesto) cumplía el trimestre de golpe. Cambiar de velocidad también conserva la fracción.
 function setSpeed(s) {
+  if (mesa.activa) s = 0;   // en la mesa el tiempo lo corre mesa.js
   const now = performance.now();
   if (G.speed > 0) G.frac = Math.min(1, Math.max(0, (now - G.last) / SPEED_MS[G.speed]));
   G.speed = s;
@@ -404,6 +414,7 @@ function construirVecino(box) {
 }
 
 function renderRegion() {
+  if (mesa.activa) { mesa.verRegion(G.selected); return; }
   const box = $('#g-region'), w = G.w;
   const r = w.regions.find((x) => x.id === G.selected);
   const vecino = !r && G.selected === 'vecino';
@@ -912,6 +923,7 @@ function checkElection() {
   const term = w.t / P.electionEvery;
   const final = won && term >= 2;
   setSpeed(0);
+  terreno.afuera();
   $('#end-title').textContent = won ? (final ? 'Terminaste dos mandatos' : '¡Reelegido!') : 'Perdiste las elecciones';
   $('#win-end').classList.toggle('gano', won);
   $('#win-end').classList.toggle('perdio', !won);
@@ -944,6 +956,7 @@ function checkElection() {
       <div class="re-c"><span class="k">Empresas que se fueron al vecino</span><b>${w.totals.relocations}</b></div>
       <div class="re-c"><span class="k">Incendios · huelgas</span><b>${w.totals.fires} · ${cierres}</b></div>
     </div>
+    ${terreno.balance()}
     <p class="hint">Exporta la partida para sumar tu resultado al experimento: ¿qué tan seguido quiebra el país según lo que cada quien cree?</p>
     <div class="row-end"><button data-act="export">${ic('exportar', '')}Exportar partida (JSON)</button>${final ? '' : `<button ${won ? 'class="primary"' : ''} data-act="continue">${won ? 'Seguir gobernando' : 'Seguir de todas formas'}</button>`}<button ${won ? '' : 'class="primary"'} data-act="new">Nueva partida</button></div>`;
   openWin('end');
@@ -1038,7 +1051,9 @@ function medirZonaSegura(ventana = null) {
     else if ((x0 + x1) / 2 < (C.left + C.right) / 2) z.left = Math.max(z.left, x1 - C.left);
     else z.right = Math.max(z.right, C.right - x0);
   };
-  for (const sel of ['.g-top', '.g-tools', '#g-ticker']) acumular($(sel));
+  for (const sel of ['.g-top', '.g-tools', '#g-ticker', '#mesa-lado', '#toque-lado']) acumular($(sel));
+  const obras = $('#toque-obras');   // por dentro de una baldosa la barra es alta y taparía los lotes de abajo
+  if (terreno.dentro && obras.offsetHeight) z.bottom = Math.max(z.bottom, C.bottom - obras.getBoundingClientRect().top);
   acumular(ventana);
   let panel = null;
   const reg = $('#g-region');
@@ -1069,6 +1084,58 @@ function act(name) {
 }
 
 // ------------------------------------------------------------ arranque
+
+// La mesa (varias personas en este computador): sus reglas y pantallas están en src/mesa/.
+const mesa = crearControl({
+  G, ic, num, pct, vista: () => iso, abrirNueva: () => openWin('new'),
+  // Sin paso, solo saca los avisos que las reglas dejaron en w.events al firmar algo.
+  correr(paso) {
+    if (paso) { tick(performance.now(), paso); return; }
+    const nuevos = G.w.events.slice(G.seenEvents);
+    G.seenEvents = G.w.events.length;
+    handleEvents(nuevos);
+  },
+});
+
+// En el terreno (el país, baldosa por baldosa): reglas y pantallas en src/toque/. Es la partida de una persona con eso encima.
+const terreno = crearTerreno({
+  G, ic, num, vista: () => iso,
+  // El reloj del trimestre arranca de nuevo: el que venía corriendo no se suma al que se acaba de pasar.
+  pasar() { G.last = performance.now(); G.frac = 0; tick(); },
+  medir: () => medirZonaSegura(),
+  avisar() { G.seenEvents = G.w.events.length; },   // lo que se acaba de hacer ya se ve en el mapa: no sale además como aviso
+});
+
+function empezarTerreno(seed = 1) {
+  newGame({ seed });
+  closeWins();
+  setSpeed(0);
+  terreno.empezar();
+  medirZonaSegura();
+  iso.fit();
+  setTicker(['Tienes cinco acciones por trimestre. Toca un barrio para entrar y construir lote por lote. El presupuesto, las leyes y la deuda siguen en el menú.']);
+}
+
+function elegirModo(modo) {
+  const varias = modo === 'varias';
+  $('#new-terreno').hidden = modo !== 'terreno';
+  $('#new-una').hidden = modo !== 'una';
+  $('#new-varias').hidden = !varias;
+  $('#new-go').firstChild.data = varias ? 'Empezar la partida' : 'Empezar a gobernar';
+}
+
+function empezarMesa() {
+  const jugadores = leerFormulario($('#mesa-form'));
+  $('#mesa-falta').hidden = jugadores.length >= 2;
+  if (jugadores.length < 2) return;
+  mesa.terminar();
+  const seed = Math.max(1, +$('#new-seed').value || 1);
+  newGame({ seed, mundo: mesa.crear({ jugadores, seed }) });
+  closeWins();
+  setSpeed(0);
+  mesa.mostrar();
+  medirZonaSegura();
+}
 
 // Los <select> ocultos (#new-ideology, #new-preset, #aj-calidad, #aj-hora) son la fuente de verdad: game.js lee su .value.
 // Los radios de la interfaz los reflejan y, al cambiar, los sincronizan (y disparan 'change' si hay quien escuche).
@@ -1130,7 +1197,13 @@ function init() {
   });
   $('#laws-body').addEventListener('change', (e) => { if (e.target.dataset.tog) setPolicy(G.w, { [e.target.dataset.tog]: e.target.checked }); });
   $('#debt-body').addEventListener('input', (e) => { if (e.target.id === 'haircut') setText($('#haircut-v'), pct(+e.target.value, 0)); });
+  $('#mesa-form').innerHTML = formulario(REGIONS);
+  $('#mesa-form').addEventListener('input', () => { $('#mesa-falta').hidden = true; });
+  for (const r of $$('#new-modo input')) r.addEventListener('change', () => elegirModo(r.value));
   $('#new-go').addEventListener('click', () => {
+    const modo = $('#new-modo input:checked').value;
+    if (modo === 'varias') { empezarMesa(); return; }
+    if (modo === 'terreno') { empezarTerreno(Math.max(1, +$('#new-seed').value || 1)); return; }
     const ideology = $('#new-ideology').value;
     try { localStorage.setItem('bc-ideology', ideology); } catch { /* sin almacenamiento */ }
     newGame({ seed: Math.max(1, +$('#new-seed').value || 1), preset: $('#new-preset').value, ideology });
@@ -1144,6 +1217,7 @@ function init() {
     if (document.body.classList.contains('en-titulo')) return;   // en el título no hay mapa ni ventanas que abrir
     if (e.code === 'Space') { e.preventDefault(); setSpeed(G.speed ? 0 : G.resume); }
     const k = { a: 'advisors', b: 'budget', l: 'laws', d: 'debt', g: 'charts', p: 'news' }[e.key.toLowerCase()];
+    if (mesa.activa && ['advisors', 'budget', 'laws', 'debt'].includes(k)) return;
     if (k) openWin(k);
     if (e.key === '+' || e.key === '=') iso.zoomBy(1.25);
     if (e.key === '-') iso.zoomBy(0.8);
@@ -1176,27 +1250,31 @@ function init() {
   $('#aj-hora')?.addEventListener('change', (e) => { guardar('bc-hora', e.target.value); iso.hora = e.target.value === 'dia' ? 16 : 'ciclo'; });
   $('#aj-calidad')?.addEventListener('change', (e) => cambiarCalidad(e.target.value));
 
+  const en3D = document.body.classList.contains('vista-3d');
+  $('#new-modo [value="terreno"]').closest('label').hidden = !en3D;
   if (prueba) arrancarPrueba(prueba);
+  else if (en3D && new URLSearchParams(location.search).has('toque')) empezarTerreno();   // ?toque entra directo al terreno
   else {
     newGame({});
     setSpeed(0);
     openWin('new');
   }
-  window.__juego = { listo: true, prueba, G, get iso() { return iso; } };
+  window.__juego = { listo: true, prueba, G, mesa, terreno, get iso() { return iso; } };
   requestAnimationFrame(loop);
 }
 
 // Clics y puntero de la vista (se vuelven a conectar al cambiar de nivel de calidad en vivo).
 function conectarVista() {
-  iso.onSelect = (id) => { G.selected = iso.selected = id; renderRegion(); medirZonaSegura(); };
+  if (iso.oc) iso.oc.fijas = terreno.fijas;   // la vista nueva trae otra Ocupacion
+  iso.onSelect = (id, tile, sx, sy) => { if (terreno.activa && terreno.tocar(id, tile, sx, sy)) id = null; G.selected = iso.selected = id; renderRegion(); medirZonaSegura(); };
   iso.onHover = (t, x, y) => {
     const tip = $('#g-tip');
-    const r = t && G.w.regions.find((q) => q.id === t.region);
+    const r = t && G.w.regions.find((q) => q.id === t.region), toque = terreno.activa ? terreno.encima(t, x, y) : null;
     if (!t || (!r && t.region !== 'vecino')) { tip.hidden = true; return; }
     tip.hidden = false;
-    tip.innerHTML = r
+    tip.innerHTML = toque ?? (r
       ? `<b>${r.name}</b><br>Desempleo ${pct(r.u)} · informalidad ${pct(r.informality, 0)}<br>Crimen ${Math.round((r.crime / r.crimeBase) * 100)} · salud ${num(r.health, 2)}<br><span class="muted">Clic para ver y priorizar inversión</span>`
-      : `<b>País vecino estable</b><br>${G.w.relocated.length} empresas se mudaron aquí`;
+      : `<b>País vecino estable</b><br>${G.w.relocated.length} empresas se mudaron aquí`);
     tip.style.left = `${Math.min(x + 14, $('#g-stage').clientWidth - 250)}px`;
     tip.style.top = `${y + 14}px`;
   };

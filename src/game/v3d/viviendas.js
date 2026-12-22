@@ -136,7 +136,8 @@ export function crearViviendas(ctx) {
     aplicar(c) {
       if (c.reset) { for (const r of tiles.values()) soltar(r); tiles.clear(); }
       const reveal = !!c.reset && !prueba;
-      const nuevas = new Map((c.viviendas ?? []).map((h) => [h.tile.idx, h]));
+      const dentro = c.oc?.fijas?.dentro;   // en «en el terreno» los barrios los dibuja interior.js
+      const nuevas = new Map((c.viviendas ?? []).filter((h) => !dentro?.has(h.tile.idx)).map((h) => [h.tile.idx, h]));
       for (const [idx, r] of [...tiles]) {
         const h = nuevas.get(idx);
         if (!h) { if (r.estado !== 'sale') { r.estado = 'sale'; r.t1 = c.now; r.durSale = 400; r.luego = null; } continue; }
