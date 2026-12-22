@@ -67,7 +67,7 @@ export function crearEtiquetas(ctx) {
   const guias = nodoSvg('svg', 'v3d-guias');
   contenedor.appendChild(guias);
   const fichas = new Map();                             // id → ficha
-  let elegir = null, ov = null, sel = null, hov = null, w = null, oc = null, muda = new Set(), compacta = false, duenos = null;
+  let elegir = null, ov = null, sel = null, hov = null, w = null, oc = null, muda = new Set(), compacta = false, duenos = null, oculta = null;
   const cifras = new Map();                             // id → elemento de cifra de capa
 
   for (const id of ids) {
@@ -165,7 +165,7 @@ export function crearEtiquetas(ctx) {
   // ------------------------------------------------------------ obstáculos del HUD
   // Rectángulos (px del lienzo) de lo que cuelga sobre el mapa. Caché de 160 ms: leer el DOM fuerza el diseño de la página.
   // TRAMPA: game.js mide el panel de región una sola vez, a mitad de su animación de entrada: por eso se lee aquí del DOM, no de camara.panelRegion.
-  const OBST = ['.g-top', '.g-tools', '#g-ticker', '.g-demand', '.g-layers', '.g-zoom', '#g-region', '#g-alerts > *', '#g-toasts > *', '#mesa-lado', '#mesa-panel'];
+  const OBST = ['.g-top', '.g-tools', '#g-ticker', '.g-demand', '.g-layers', '.g-zoom', '#g-region', '#g-alerts > *', '#g-toasts > *', '#mesa-lado', '#mesa-panel', '#toque-lado', '#toque-obras'];
   let hud = [], hudT = -Infinity, hudAncho = 0, hudAlto = 0;
   function medirHud(W, H) {
     const ahora = performance.now();
@@ -361,7 +361,7 @@ export function crearEtiquetas(ctx) {
       const orden = [];
       for (const f of fichas.values()) {
         v.set(f.x, f.yAnc, f.z).project(cam);
-        f.vista = v.z < 1 && v.z > -1;
+        f.vista = v.z < 1 && v.z > -1 && f.id !== oculta;
         f.ax = ((v.x + 1) / 2) * W; f.ay = ((1 - v.y) / 2) * H;
         v.set(f.x, f.yBase, f.z).project(cam);
         f.bx = ((v.x + 1) / 2) * W; f.by = ((1 - v.y) / 2) * H;       // pie del lote en pantalla (el edificio va entre el ancla y el pie)
@@ -396,6 +396,8 @@ export function crearEtiquetas(ctx) {
     },
     alElegir(fn) { elegir = fn; },
     // { region: { nombre, color, preside } } o null: la mesa dice quién gobierna cada región.
+    // En el terreno, la ficha de la región que se juega tapaba baldosas y se quedaba con sus clics.
+    ocultar(id) { oculta = id; },
     ponerDuenos(d) { duenos = d; if (w) for (const f of fichas.values()) pintar(f); },
     dispose() {
       for (const f of fichas.values()) f.el.remove();

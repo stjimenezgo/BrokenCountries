@@ -21,6 +21,7 @@ import { crearVias } from './vias.js';
 import { crearHumo } from './humo.js';
 import { crearEdificios } from './edificios.js';
 import { crearViviendas } from './viviendas.js';
+import { crearObras } from './obras.js';
 import { crearEventos } from './eventos.js';
 import { crearSociales } from './sociales.js';
 import { crearCapas } from './capas.js';
@@ -45,6 +46,7 @@ export const CONTRATO = {
   marco: { fn: ['ponerPlaca'], props: ['grupo', 'puntosEncuadre', 'pisoY'] },
   edificios: { fn: ['aplicar', 'actualizar', 'anclaDe', 'baldosaDeInstancia'], props: ['pickables'] },
   viviendas: { fn: ['aplicar', 'actualizar'] },
+  obras: { fn: ['aplicar', 'actualizar', 'resaltar'] },
   vegetacion: { fn: ['aplicar', 'actualizar'] },
   vias: { fn: ['aplicar', 'actualizar', 'ruta'], props: ['puertos'] },
   humo: { fn: ['emisor', 'mover', 'ajustar', 'quitar', 'actualizar'] },
@@ -70,7 +72,7 @@ export function comprobarContrato(nombre, api) {
 // Orden de creación (relieve y materiales siempre van primero). luz y camara son esenciales aun con lista blanca.
 const ORDEN = [
   ['luz', crearLuz], ['terreno', crearTerreno], ['marco', crearMarco], ['agua', crearAgua], ['vegetacion', crearVegetacion],
-  ['vias', crearVias], ['humo', crearHumo], ['edificios', crearEdificios], ['viviendas', crearViviendas], ['eventos', crearEventos],
+  ['vias', crearVias], ['humo', crearHumo], ['edificios', crearEdificios], ['viviendas', crearViviendas], ['obras', crearObras], ['eventos', crearEventos],
   ['sociales', crearSociales], ['capas', crearCapas], ['etiquetas', crearEtiquetas], ['seleccion', crearSeleccion], ['camara', crearCamara],
 ];
 const ESENCIALES = new Set(['luz', 'camara']);
@@ -211,7 +213,7 @@ export class Vista3D {
     this._aplicarEstado();
     if (estado) this.estadoCamara = estado;
     this._perdido = false;
-    if (w) { this.oc = new Ocupacion(this.map, { durCamion: 4500, durMuerte: 1400 }); this.sync(w, performance.now()); }
+    if (w) { const { fijas } = this.oc; this.oc = new Ocupacion(this.map, { durCamion: 4500, durMuerte: 1400 }); this.oc.fijas = fijas; this.sync(w, performance.now()); }
   }
 
   // ------------------------------------------------------------ tamaño
@@ -240,7 +242,7 @@ export class Vista3D {
   // ------------------------------------------------------------ entrada
   _alTocar(sx, sy) {
     const tile = this.servicios.seleccion?.baldosaEn(sx, sy) ?? null;
-    this.onSelect?.(tile?.region ?? null);     // agua o fuera del mapa → null, igual que iso.js
+    this.onSelect?.(tile?.region ?? null, tile);     // agua o fuera del mapa → null, igual que iso.js
   }
   _alMover(sx, sy) {
     const S = this.servicios;
@@ -331,6 +333,13 @@ export class Vista3D {
     try { S.etiquetas?.colocar(cuadro); } catch (e) { this._avisar('etiquetas.colocar', e); }
     if (this._syncs && this._postSync < 2) this._postSync++;
     this._gob?.medir(dtReal * 1000);
+  }
+
+  // Para «en el terreno»: baldosas resaltadas y el punto de pantalla (px del lienzo) a `alto` u sobre el lote, o null si queda detrás.
+  resaltar(lista) { this.servicios.obras?.resaltar(lista); }
+  puntoDe(tile, alto = 0) {
+    const [x, y, ok] = this.servicios.camara.aPantalla(tile.i - 12.5, this.ctx.relieve.alturaLote(tile) + alto, tile.j - 12.5);
+    return ok ? { x, y } : null;
   }
 
   fit() { this.servicios.camara?.fit(); }

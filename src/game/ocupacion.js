@@ -19,7 +19,12 @@ export class Ocupacion {
     this.effects = [];            // solo para iso.js; la 3D usa cambios.arden y cambios.mudanzas
     this.seenFires = new Set();
     this.w = null;
+    // Baldosas apartadas por «en el terreno» (src/toque/reglas.js): { region, obras: Map idx → obra, casas: Map idx → { tile, informal } }.
+    // INV: null en las demás partidas, y entonces nada de este archivo cambia.
+    this.fijas = null;
   }
+
+  apartar(used) { if (this.fijas) for (const m of [this.fijas.obras, this.fijas.casas]) for (const idx of m.keys()) used.add(idx); }
 
   // Compara el mundo con lo que ya estaba puesto y devuelve qué cambió.
   // `now` es el reloj de animación en ms; `born` y `dying` se miden con él.
@@ -31,6 +36,7 @@ export class Ocupacion {
     const regionId = (f) => w.regions[f.region].id;
     const used = new Set();
     for (const s of this.slots.values()) used.add(s.tile.idx);
+    this.apartar(used);
     const alive = new Set(w.firms.map((f) => f.id));
     const relocated = new Set(w.relocated.map((f) => f.id));
     const burned = new Map();
@@ -61,6 +67,7 @@ export class Ocupacion {
     for (const [id, s] of this.slots) if (s.dying && now - s.dying > this.durMuerte) { this.slots.delete(id); borrados.push(id); }
     used.clear();
     for (const s of this.slots.values()) used.add(s.tile.idx);
+    this.apartar(used);
 
     // Empresas vivas: tamaño según ventas frente a la típica de su sector.
     for (const f of w.firms) {
@@ -96,6 +103,7 @@ export class Ocupacion {
     const ocupadas = new Set();
     for (const s of this.slots.values()) if (s.sector !== 'agro') ocupadas.add(s.tile.idx);
     for (const h of this.houses) ocupadas.add(h.tile.idx);
+    if (this.fijas) for (const idx of this.fijas.obras.keys()) ocupadas.add(idx);
     for (const s of this.vecinoSlots.values()) ocupadas.add(s.tile.idx);
     return { w, now, reset, oc: this, nacen, mueren, borrados, arden, mudanzas, vecinoNacen, vecinoSeVan, viviendas: this.houses, ocupadas };
   }
@@ -126,6 +134,10 @@ export class Ocupacion {
     this.houses = [];
     const lfTot = w.regions.reduce((a, r) => a + r.lf, 0);
     for (const r of w.regions) {
+      if (this.fijas?.region === r.id) {
+        for (const { tile: t, informal } of this.fijas.casas.values()) this.houses.push({ tile: t, region: r.id, informal, unemployed: hash(t.i, t.j, 17) < r.u * 2.2 });
+        continue;
+      }
       const list = this.map.byRegion[r.id];
       const n = Math.round((r.lf / lfTot) * 120);
       let k = 0;

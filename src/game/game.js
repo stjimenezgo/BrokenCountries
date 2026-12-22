@@ -6,6 +6,7 @@ import { crearVista } from './vista.js';
 import { leerPrueba } from './escenas.js';
 import { advise } from './advisors.js';
 import { crearControl, formulario, leerFormulario } from '../mesa/mesa.js';
+import { crearTerreno } from '../toque/toque.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -64,6 +65,7 @@ const H = { stats: {}, demand: {}, alerts: new Map(), reg: null, adv: new Map(),
 function newGame({ seed = 1, preset = 'statu_quo', ideology = '', mundo = null } = {}) {
   const S = STRATEGIES.find((s) => s.id === preset) ?? STRATEGIES[0];
   if (!mundo) mesa.terminar();
+  terreno.terminar();
   G.w = mundo ?? createWorld({ seed, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} } });
   G.base = { ...G.w.policy };
   G.ideology = ideology;
@@ -90,7 +92,7 @@ function newGame({ seed = 1, preset = 'statu_quo', ideology = '', mundo = null }
 // `paso`: en la mesa, el trimestre lo corren sus reglas, que llaman al mismo step.
 function tick(now = performance.now(), paso = null) {
   const w = G.w;
-  if (paso) paso(); else step(w);
+  if (paso) paso(); else if (terreno.activa) terreno.paso(); else step(w);
   for (const k of SECTOR_KEYS) {
     const s = w.sectors[k];
     G.flows[k].push(s.entries - s.exits - s.relocs);
@@ -108,6 +110,7 @@ function tick(now = performance.now(), paso = null) {
     return;
   }
   handleEvents(fresh);
+  if (terreno.activa) { terreno.alPasar(); G.advice = advise(w); refresh(); checkElection(); return; }   // los asesores se consultan, pero no interrumpen
   if (mesa.activa) { refresh(); return; }   // la mesa tiene sus propias elecciones y no usa asesores que pausan
   updateAdvice();
   refresh();
@@ -130,6 +133,7 @@ function avanzar(T) {
 function loop(now) {
   if (G.speed > 0 && now - G.last > SPEED_MS[G.speed]) { G.last = now; tick(); }
   iso.draw(now);
+  terreno.cuadro(now);
   requestAnimationFrame(loop);
 }
 
@@ -951,6 +955,7 @@ function checkElection() {
       <div class="re-c"><span class="k">Empresas que se fueron al vecino</span><b>${w.totals.relocations}</b></div>
       <div class="re-c"><span class="k">Incendios · huelgas</span><b>${w.totals.fires} · ${cierres}</b></div>
     </div>
+    ${terreno.balance()}
     <p class="hint">Exporta la partida para sumar tu resultado al experimento: ¿qué tan seguido quiebra el país según lo que cada quien cree?</p>
     <div class="row-end"><button data-act="export">${ic('exportar', '')}Exportar partida (JSON)</button>${final ? '' : `<button ${won ? 'class="primary"' : ''} data-act="continue">${won ? 'Seguir gobernando' : 'Seguir de todas formas'}</button>`}<button ${won ? '' : 'class="primary"'} data-act="new">Nueva partida</button></div>`;
   openWin('end');
@@ -1045,7 +1050,7 @@ function medirZonaSegura(ventana = null) {
     else if ((x0 + x1) / 2 < (C.left + C.right) / 2) z.left = Math.max(z.left, x1 - C.left);
     else z.right = Math.max(z.right, C.right - x0);
   };
-  for (const sel of ['.g-top', '.g-tools', '#g-ticker', '#mesa-lado']) acumular($(sel));
+  for (const sel of ['.g-top', '.g-tools', '#g-ticker', '#mesa-lado', '#toque-lado']) acumular($(sel));
   acumular(ventana);
   let panel = null;
   const reg = $('#g-region');
@@ -1089,9 +1094,28 @@ const mesa = crearControl({
   },
 });
 
+// En el terreno (el Pacífico, baldosa por baldosa): reglas y pantallas en src/toque/. Es la partida de una persona con eso encima.
+const terreno = crearTerreno({
+  G, ic, num, vista: () => iso,
+  // El reloj del trimestre arranca de nuevo: el que venía corriendo no se suma al que se acaba de pasar.
+  pasar() { G.last = performance.now(); G.frac = 0; tick(); },
+  avisar() { G.seenEvents = G.w.events.length; },   // lo que se acaba de hacer ya se ve en el mapa: no sale además como aviso
+});
+
+function empezarTerreno(seed = 1) {
+  newGame({ seed });
+  closeWins();
+  setSpeed(0);
+  terreno.empezar();
+  medirZonaSegura();
+  iso.enfocar('region:pacifico');
+  setTicker(['Tienes cinco acciones por trimestre. Toca un negocio, un barrio o un lote del Pacífico. El resto del país se gobierna con el presupuesto y las leyes.']);
+}
+
 function elegirModo(modo) {
   const varias = modo === 'varias';
-  $('#new-una').hidden = varias;
+  $('#new-terreno').hidden = modo !== 'terreno';
+  $('#new-una').hidden = modo !== 'una';
   $('#new-varias').hidden = !varias;
   $('#new-go').firstChild.data = varias ? 'Empezar la partida' : 'Empezar a gobernar';
 }
@@ -1173,7 +1197,9 @@ function init() {
   $('#mesa-form').addEventListener('input', () => { $('#mesa-falta').hidden = true; });
   for (const r of $$('#new-modo input')) r.addEventListener('change', () => elegirModo(r.value));
   $('#new-go').addEventListener('click', () => {
-    if ($('#new-modo input:checked').value === 'varias') { empezarMesa(); return; }
+    const modo = $('#new-modo input:checked').value;
+    if (modo === 'varias') { empezarMesa(); return; }
+    if (modo === 'terreno') { empezarTerreno(Math.max(1, +$('#new-seed').value || 1)); return; }
     const ideology = $('#new-ideology').value;
     try { localStorage.setItem('bc-ideology', ideology); } catch { /* sin almacenamiento */ }
     newGame({ seed: Math.max(1, +$('#new-seed').value || 1), preset: $('#new-preset').value, ideology });
@@ -1220,27 +1246,31 @@ function init() {
   $('#aj-hora')?.addEventListener('change', (e) => { guardar('bc-hora', e.target.value); iso.hora = e.target.value === 'dia' ? 16 : 'ciclo'; });
   $('#aj-calidad')?.addEventListener('change', (e) => cambiarCalidad(e.target.value));
 
+  const en3D = document.body.classList.contains('vista-3d');
+  $('#new-modo [value="terreno"]').closest('label').hidden = !en3D;
   if (prueba) arrancarPrueba(prueba);
+  else if (en3D && new URLSearchParams(location.search).has('toque')) empezarTerreno();   // ?toque entra directo al terreno
   else {
     newGame({});
     setSpeed(0);
     openWin('new');
   }
-  window.__juego = { listo: true, prueba, G, mesa, get iso() { return iso; } };
+  window.__juego = { listo: true, prueba, G, mesa, terreno, get iso() { return iso; } };
   requestAnimationFrame(loop);
 }
 
 // Clics y puntero de la vista (se vuelven a conectar al cambiar de nivel de calidad en vivo).
 function conectarVista() {
-  iso.onSelect = (id) => { G.selected = iso.selected = id; renderRegion(); medirZonaSegura(); };
+  if (iso.oc) iso.oc.fijas = terreno.fijas;   // la vista nueva trae otra Ocupacion
+  iso.onSelect = (id, tile) => { if (terreno.activa && terreno.tocar(id, tile)) id = null; G.selected = iso.selected = id; renderRegion(); medirZonaSegura(); };
   iso.onHover = (t, x, y) => {
     const tip = $('#g-tip');
-    const r = t && G.w.regions.find((q) => q.id === t.region);
+    const r = t && G.w.regions.find((q) => q.id === t.region), toque = terreno.activa ? terreno.encima(t) : null;
     if (!t || (!r && t.region !== 'vecino')) { tip.hidden = true; return; }
     tip.hidden = false;
-    tip.innerHTML = r
+    tip.innerHTML = toque ?? (r
       ? `<b>${r.name}</b><br>Desempleo ${pct(r.u)} · informalidad ${pct(r.informality, 0)}<br>Crimen ${Math.round((r.crime / r.crimeBase) * 100)} · salud ${num(r.health, 2)}<br><span class="muted">Clic para ver y priorizar inversión</span>`
-      : `<b>País vecino estable</b><br>${G.w.relocated.length} empresas se mudaron aquí`;
+      : `<b>País vecino estable</b><br>${G.w.relocated.length} empresas se mudaron aquí`);
     tip.style.left = `${Math.min(x + 14, $('#g-stage').clientWidth - 250)}px`;
     tip.style.top = `${y + 14}px`;
   };
