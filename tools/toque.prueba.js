@@ -2,6 +2,7 @@
 import * as R from '../src/toque/reglas.js';
 import { CHICAS, conRed, crearInterior, porQueNo } from '../src/toque/interior.js';
 import { FENOMENOS } from '../src/toque/fenomenos.js';
+import { AFILIAR, condiciones, crearNegocio, puestosDe } from '../src/toque/negocios.js';
 import { step } from '../src/model.js';
 import { buildMap } from '../src/game/map.js';
 import { Ocupacion } from '../src/game/ocupacion.js';
@@ -246,13 +247,109 @@ prueba('una casa dañada baja la vida; repararla la devuelve, y sin ayuda la fam
   const mal = R.vida(p.T, b).valor, precio = R.costoDe(p.T, 'reconstruir', b.tile), c = b.I.casas[0].c, f0 = p.T.caja.fondo;
   const uno = R.hacerDentro(p.T, 'reparar', b.tile, c).ok && p.T.caja.fondo === f0 - 8 && !R.hacerDentro(p.T, 'reparar', b.tile, c).ok;
   const todas = R.hacer(p.T, 'reconstruir', b.tile).ok && R.vida(p.T, b).valor === v && !R.accionesDe(p.T, R.queHay(p.T, b.tile)).includes('reconstruir');
-  const x = barrio(p.T, 1); x.I.casas[0].dano = 0; p.pasar(5); const cinco = R.danadas(x).length; p.pasar();
-  return Math.abs(v - mal - 14) < 1e-9 && precio === 12 * b.I.casas.length && uno && todas && cinco === 1 && !R.danadas(x).length;
+  const x = barrio(p.T, 1); x.I.casas[0].dano = 0; p.pasar(5); const cinco = R.danadas(x.I).length; p.pasar();
+  return Math.abs(v - mal - 14) < 1e-9 && precio === 12 * b.I.casas.length && uno && todas && cinco === 1 && !R.danadas(x.I).length;
 });
 prueba('la familia con la casa dañada pide ayuda primero y la agradece', () => {
   const p = partida(), f = p.T.familias[0]; f.casa.dano = p.w.t; p.pasar();
   const pide = f.pedido.k === 'casa'; R.hacerDentro(p.T, 'reparar', f.barrio.tile, f.casa.c);
   return pide && f.pedido.k !== 'casa' && /en pie/.test(f.historia[0].texto);
+});
+// Los negocios por dentro. `en(p, f)`: entra; `todos(p, f, k)`: aplica la herramienta a cada puesto que la admita y devuelve en cuántos.
+const en = (p, f) => R.entrar(p.T, R.baldosaDe(p.T, f)), todos = (p, f, k) => en(p, f).puestos.filter((x) => R.hacerDentro(p.T, k, R.baldosaDe(p.T, f), x.c).ok).length;
+const igual = (p, f) => p.w.firms.find((x) => x.id === f.id);
+prueba('cada negocio tiene de 5 a 8 puestos bajo techo, sin tapar la entrada y con espacio para sus obras', () => {
+  const p = partida(3), q = partida(3), E = p.w.firms;
+  return E.every((f) => {
+    const N = crearNegocio(f, { idx: 1, i: 1, j: 1 }, { apellidos: ['Mosquera', 'Angulo'], margen: R.margen(f) }), otra = crearNegocio(igual(q, f), { idx: 1, i: 1, j: 1 }, { apellidos: ['Mosquera', 'Angulo'], margen: R.margen(f) });
+    const libre = (k) => [...Array(64).keys()].some((c) => !porQueNo(N, k, c)), v = condiciones(N, 0).valor;
+    return N.puestos.length === puestosDe(f.id) && N.puestos.length >= 5 && N.puestos.length <= 8 && new Set(N.puestos.map((x) => x.c)).size === N.puestos.length && N.puestos.every((x) => x.c < 32 && x.nombre && x.oficio)
+      && ['comedor', 'jardin', 'paneles', 'bodega', 'refuerzo'].every(libre) && v >= 20 && v <= 100 && JSON.stringify(N.puestos) === JSON.stringify(otra.puestos);
+  });
+});
+prueba('mirar los negocios por dentro no cambia el país ni a las familias, tampoco al pasar los trimestres', () => {
+  const a = partida(2), b = partida(2), mira = () => { for (const T of b.Q.regiones.values()) for (const f of empresas(T)) R.entrar(T, R.baldosaDe(T, f)); };
+  for (let k = 0; k < 6; k++) { mira(); a.pasar(4); b.pasar(4); }
+  const ver = (p) => JSON.stringify([p.w.hist, p.w.regions, p.w.firms, p.Q.hist, [...p.Q.regiones.values()].map((T) => [T.hist, T.familias.map((f) => [f.animo, f.historia, f.pedido])])]);
+  return ver(a) === ver(b);
+});
+prueba('equipo y capacitación le dejan más ganancia al negocio; cuestan plata y no acciones', () => {
+  const a = partida(3), b = partida(3), f = empresas(a.T)[1], g = igual(b, f); rico(a.T); rico(b.T);
+  const antes = R.margenSigue(b.T, g), n = todos(b, g, 'equipo'), m = todos(b, g, 'capaz'), sigue = R.margenSigue(b.T, g);
+  const gasto = 1e5 - b.T.caja.fondo === 15 * n + 5 * m && b.T.caja.quedan === 99 && !todos(b, g, 'equipo');
+  a.pasar(); b.pasar();
+  return n > 0 && m > 0 && gasto && sigue > antes + 0.02 && R.margen(g) > R.margen(f) + 0.02;
+});
+prueba('afiliar dura: el motor no lo devuelve, al negocio le cuesta más y mejoran las condiciones', () => {
+  const p = partida(), f = empresas(p.T).find((x) => x.e > 0.6 && !p.T.familias.some((y) => y.trabajo === x.id)); rico(p.T);
+  const N = en(p, f), sin = N.puestos.filter((x) => !x.formal).length, v = condiciones(N, 0).valor, m = R.margenSigue(p.T, f);
+  const uno = R.hacerDentro(p.T, 'formal', N.tile, N.puestos.find((x) => !x.formal).c).ok && N.puestos.filter((x) => !x.formal).length === sin - 1;
+  const e = f.e, a = 1 + todos(p, f, 'formal'), caro = R.margenSigue(p.T, f) < m && f.e < e;
+  let bien = true, tr = 0; for (; tr < 8 && igual(p, f); tr++) { p.pasar(); if (igual(p, f)) bien &&= igual(p, f).e <= N.e0 - AFILIAR * a / N.puestos.length + 1e-9 && N.puestos.every((x) => x.formal); }
+  bien &&= tr > 2;
+  return uno && caro && bien && condiciones(N, 0).valor > v + 10;
+});
+prueba('afiliar le cuesta a todos los negocios, también a los que ya estaban casi en regla, y capacitar lo compensa', () => {
+  let n = 0, cuesta = 0, compensa = 0;
+  for (const r of ['andina', 'antioquia', 'caribe', 'pacifico']) {
+    const p = partida(2, {}, r); p.T.caja.fondo = 1e6;
+    for (const f of empresas(p.T).filter((x) => x.sales > 0)) {
+      const m = R.margenSigue(p.T, f); if (!todos(p, f, 'formal')) continue;
+      n++; const con = R.margenSigue(p.T, f); cuesta += con < m; if (todos(p, f, 'capaz') === en(p, f).puestos.length) compensa += R.margenSigue(p.T, f) > con; else compensa++;
+    }
+  }
+  return n > 20 && cuesta === n && compensa === n;
+});
+prueba('afiliar a una persona nunca le quita la afiliación a otra, y tras una inspección no deja al negocio en regla para siempre', () => {
+  let ok = true;
+  for (const seed of [1, 2, 3]) {
+    const p = partida(seed); rico(p.T);
+    for (const f of empresas(p.T).slice(0, 14)) { const N = en(p, f); for (const x of N.puestos) { const antes = N.puestos.filter((y) => y.formal); R.hacerDentro(p.T, 'formal', N.tile, x.c); ok &&= antes.every((y) => y.formal); } ok &&= N.puestos.every((y) => y.formal); }
+  }
+  const p = ['andina', 'antioquia', 'caribe', 'pacifico'].map((r) => partida(3, {}, r)).find((x) => empresas(x.T).some((f) => f.e > 0.25 && !R.esInformal(f) && R.margen(f) > 0.05));
+  const f = empresas(p.T).find((x) => x.e > 0.25 && !R.esInformal(x) && R.margen(x) > 0.05), t = R.baldosaDe(p.T, f), e0 = f.e; rico(p.T);
+  en(p, f); R.hacer(p.T, 'inspeccionar', t); const uno = R.hacerDentro(p.T, 'formal', t, en(p, f).puestos.find((x) => !x.formal)?.c ?? -1).ok; p.pasar(10);
+  return ok && uno && igual(p, f)?.e > e0 - 0.15;
+});
+prueba('a la familia le sirve: con salud y pensión y capacitación, quien trabaja ahí gana más, y el pedido se cumple', () => {
+  const p = partida(), f = p.T.familias[1], e = R.empresaDe(p.T, f); rico(p.T); e.e = 0.7;
+  const N = en(p, e), x = R.puestoDe(p.T, f), i0 = R.ingreso(p.T, f); f.pedido = { k: 'seguro', desde: 0 };
+  const formal = R.hacerDentro(p.T, 'formal', N.tile, x.c), i1 = R.ingreso(p.T, f), si = f.historia[0]?.texto; R.hacerDentro(p.T, 'capaz', N.tile, x.c);
+  return x.nombre === f.cabeza && formal.ok && Math.abs(i1 / i0 - 11 / 9) < 1e-9 && Math.abs(R.ingreso(p.T, f) / i1 - 1.06) < 1e-9 && /salud y pensión/.test(si) && f.pedido.k !== 'seguro';
+});
+prueba('si cierran el negocio, la familia no agradece una afiliación que no tuvo: pide empleo', () => {
+  const p = partida(), f = p.T.familias[1], e = R.empresaDe(p.T, f); rico(p.T); e.e = 0.7; e.lossStreak = 1; f.pedido = { k: 'seguro', desde: 0 };
+  R.hacer(p.T, 'cerrar', R.baldosaDe(p.T, e)); p.pasar();
+  return !f.historia.some((x) => /salud y pensión/.test(x.texto)) && ['empleo', 'agua', 'hospital'].includes(f.pedido.k);
+});
+prueba('dentro de un negocio cabe un comedor y no dos, tres paneles y no cuatro; ni tubería ni obras encima de un puesto', () => {
+  const p = partida(), f = empresas(p.T)[0], t = R.baldosaDe(p.T, f), N = en(p, f); rico(p.T);
+  const pone = (k) => { for (let c = 0; c < 64; c++) if (!porQueNo(N, k, c)) return R.hacerDentro(p.T, k, t, c).ok; return false; };
+  const m0 = R.aporte(p.T).mant, r = ['comedor', 'comedor', 'paneles', 'paneles', 'paneles', 'paneles', 'jardin', 'bodega', 'refuerzo'].map(pone).join();
+  return r === 'true,false,true,true,true,false,true,true,true' && R.aporte(p.T).mant === m0 + 2 && !!porQueNo(N, 'refuerzo', N.puestos[0].c) && !!R.plan(p.T, 'tubo', t, 40).no && !!R.plan(p.T, 'quitar', t, N.puestos[0].c).no;
+});
+prueba('mejorar todos los puestos de un negocio sube el apoyo de la región; si el negocio cierra, se pierde con sus obras', () => {
+  const p = partida(), f = empresas(p.T)[0], t = R.baldosaDe(p.T, f), a = R.apoyo(p.T); rico(p.T);
+  for (const k of ['equipo', 'capaz', 'formal']) todos(p, f, k); dentro(p.T, 'comedor', t);
+  const sube = R.apoyo(p.T) - a, medio = R.mejora(p.T); f.lossStreak = 1; R.hacer(p.T, 'cerrar', t);
+  return sube > 0.3 && sube < 3 && Math.abs(medio - sube) < 1e-9 && !p.T.negocios.size && !p.T.chicas.length && R.mejora(p.T) === 0;
+});
+prueba('el crédito renueva equipos sin contar dos veces: el negocio mejora lo mismo que antes', () => {
+  const p = partida(3), f = empresas(p.T)[1], N = en(p, f), A = f.A, viejos = N.puestos.filter((x) => !x.equipo).length; R.hacer(p.T, 'credito', N.tile);
+  return viejos > 0 && N.puestos.filter((x) => !x.equipo).length === Math.floor(viejos / 2) && Math.abs(f.A / A - 1.07) < 1e-9 && R.mejora(p.T) === 0;
+});
+prueba('un fenómeno daña puestos: el negocio produce más caro, se reparan uno a uno o todos, y solos en seis trimestres', () => {
+  const p = partida(), E = empresas(p.T), f = E[0], N = en(p, f), t = N.tile, A = f.A, n = N.puestos.length; rico(p.T);
+  for (const x of N.puestos) x.dano = 0; R.hacerDentro(p.T, 'arreglar', t, N.puestos[0].c); const mal = f.A < 0.93 * A, f0 = p.T.caja.fondo, peor = R.mejora(p.T) < 0;
+  const precio = R.costoDe(p.T, 'levantar', t) === 12 * (n - 1), si = R.hacer(p.T, 'levantar', t).ok && p.T.caja.fondo === f0 - 12 * (n - 1);
+  const bien = Math.abs(f.A / A - 1) < 1e-9 && R.mejora(p.T) === 0 && !R.accionesDe(p.T, R.queHay(p.T, t)).includes('levantar');
+  const g = E.find((x) => x !== f && R.margen(x) > 0.1), M = en(p, g); M.puestos[0].dano = 0; p.pasar(5); const cinco = R.danadas(M).length; p.pasar();
+  return mal && peor && precio && si && bien && (!igual(p, g) || (cinco === 1 && !R.danadas(M).length));
+});
+prueba('los fenómenos dañan menos puestos si el negocio tiene refuerzo y brigada', () => {
+  const n = (refuerzo) => { let s = 0; for (const seed of [1, 2, 3, 4]) { const p = partida(seed, {}, 'pacifico', true); for (const T of p.Q.regiones.values()) for (const f of empresas(T)) { const N = R.entrar(T, R.baldosaDe(T, f)); if (refuerzo) N.obras.push({ tipo: 'refuerzo', listaEn: 0 }); } for (let k = 0; k < 6; k++) { p.pasar(); if (p.Q.suceso?.t === p.w.t) s += p.Q.suceso.puestos; } } return s; };
+  const sin = n(false), con = n(true); console.log(`        puestos dañados en 4 partidas de 6 trimestres: ${sin} sin refuerzo, ${con} con refuerzo`);
+  return sin > 10 && con < 0.75 * sin && con > 0;
 });
 console.log(fallas ? `${fallas} fallas` : 'Todo en orden');
 process.exitCode = fallas ? 1 : 0;

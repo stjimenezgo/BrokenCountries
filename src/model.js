@@ -31,7 +31,7 @@ function newFirm(w, sector, region, A) {
 // Costo marginal: capital (sensible al costo de financiarse), trabajo (salario mínimo,
 // prestaciones, parafiscales), costo esperado de ser informal, trámites y robos/extorsión.
 // Las epidemias y las huelgas encarecen temporalmente todo lo que se produce en la región.
-function firmCost(w, f) {
+export function firmCost(w, f) {
   const S = SECTORS[f.sector], r = w.regions[f.region], pol = w.policy;
   const base = (regionFactor(r, S.regionSens) / f.A) * (S.unitCost ?? 1) * (1 + r.sick + w.macro.strike);
   const mw = Math.max(1, pol.minWage / marketWage(r));

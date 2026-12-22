@@ -668,10 +668,14 @@ export function crearEdificios(ctx) {
     _c.compose(_v.set(0, 0, 0), r.rot ? _q.setFromAxisAngle(EJE_Y, r.rot * Math.PI / 2) : _q.identity(), _s.set(p.kxz, p.ky, p.kxz));
     return out.copy(_a).multiply(_b).multiply(_c);
   };
-  let lastT = 0;
+  // `oculta`: baldosa cuyo negocio se mira por dentro (interior.js dibuja su planta): el edificio se encoge hasta no verse y vuelve al salir.
+  let lastT = 0, lastNow = 0, oculta = null;
+  const tapado = (r) => r.idx === oculta && !r.vecino;
   const poner = (r, p) => {
-    r.lote?.ponerBase(baseDe(r.x, r.y0, r.z, 1, p.kl, _m));
-    r.deco?.ponerBase(baseDe(r.x, r.y0, r.z, 1, p.kl, _m));
+    if (tapado(r)) { p.kl = p.ky = p.kxz = 1e-4; }
+    const ancho = tapado(r) ? 1e-4 : 1;
+    r.lote?.ponerBase(baseDe(r.x, r.y0, r.z, ancho, p.kl, _m));
+    r.deco?.ponerBase(baseDe(r.x, r.y0, r.z, ancho, p.kl, _m));
     r.ed.ponerBase(baseDe(r.x, r.y0, r.z, p.kxz, p.ky, _m, r.rot));
     if (r.techo) r.techo.ponerBase(techoBase(r, p, _m));
     if (r.bal) moverBalancin(r, lastT);
@@ -907,7 +911,7 @@ export function crearEdificios(ctx) {
     },
 
     actualizar(cuadro) {
-      const now = cuadro.now;
+      const now = lastNow = cuadro.now;
       lastT = cuadro.t;
       animarCiudad(ctx, cuadro);
       const strike = (cuadro.w?.macro?.strike ?? 0) > 0;
@@ -962,16 +966,16 @@ export function crearEdificios(ctx) {
           default: break;
         }
         // 2) humo de las chimeneas: ∝ s, apagado en huelga y mientras la empresa no esté estable
-        if (r.chim && r.estado === 'estable') {
+        if (r.chim && r.estado === 'estable' && !tapado(r)) {
           const tasa = strike ? 0 : 0.6 + 0.5 * Math.min(r.size, 1.8);
           const sv = humoSvc();
           if (sv) {
             if (r.hh == null) { const c0 = r.chim[0]; r.hh = sv.emisor(new THREE.Vector3(r.x + c0.x, r.y0 + c0.y, r.z + c0.z), { tasa, color: PALETA.efectos.humoChimenea, escala: 0.6 + 0.25 * Math.min(r.size, 1.8), vida: 4 }); r.hTasa = tasa; }
             else if (r.hTasa !== tasa) { sv.ajustar(r.hh, { tasa }); r.hTasa = tasa; }
           }
-        } else if (r.hh != null && r.estado !== 'estable') quitarHumo(r);
+        } else if (r.hh != null) quitarHumo(r);
         // 3) banderas de huelga sobre los techos (naves y 1/4 del comercio, como iso.js); escala 2: con 1 casi no se veían en la vista general
-        if (r.bandera && r.estado === 'estable' && (r.sector === 'manufactura' || (r.sector === 'servicios' && hash(r.tile.i, r.tile.j, 40) < 0.25))) {
+        if (r.bandera && r.estado === 'estable' && !tapado(r) && (r.sector === 'manufactura' || (r.sector === 'servicios' && hash(r.tile.i, r.tile.j, 40) < 0.25))) {
           if (strike && !r.flag) {
             const g = kit.grupo(baseDe(r.x + r.bandera.x, r.y0 + r.bandera.y, r.z + r.bandera.z, 2, 0.002));
             pz(g, L.met, 0, 0, 0, 0.006, 0.075, 0.006, '#4a4f53');
@@ -984,11 +988,17 @@ export function crearEdificios(ctx) {
             if (r.flag.k !== k0 || cuadro.dt === 0) r.flag.g.ponerBase(baseDe(r.x + r.bandera.x, r.y0 + r.bandera.y, r.z + r.bandera.z, 2, 2 * Math.max(0.001, r.flag.k), _m));
             if (r.flag.k <= 0 && !strike) quitarBandera(r);
           }
-        } else if (r.flag && r.estado !== 'estable') quitarBandera(r);
+        } else if (r.flag) quitarBandera(r);
       }
       campos.reconstruir();
     },
 
+    // idx de la baldosa que se mira por dentro, o null.
+    ocultar(idx) {
+      if (idx === oculta) return;
+      const antes = oculta; oculta = idx; campos.ocultar(idx);
+      for (const r of regs.values()) if (r.ed && (r.idx === antes || r.idx === idx)) poner(r, pose(r, lastNow));
+    },
     anclaDe(firmId) {
       const r = regs.get(firmId);
       if (!r || !r.ed) return null;
@@ -1022,7 +1032,7 @@ export function crearEdificios(ctx) {
 function crearCampos(ctx) {
   const { relieve, mats } = ctx;
   const filas = new Map();       // firm id → [{cx, cz, w, dir, tipo, color}]
-  let mesh = null, sucio = false;
+  let mesh = null, sucio = false, oculta = null;
   const N = 6;
   return {
     poner(r) {
@@ -1041,16 +1051,17 @@ function crearCampos(ctx) {
         const inv = region === 'andina' && hash(t.i, t.j, 12 + q) < 0.45;
         lista.push({ cx: cx + dx, cz: cz + dz, w, dir: hash(t.i, t.j, 20 + q) < 0.5 ? 0 : 1, inv, color: new THREE.Color(cols[Math.floor(hash(t.i, t.j, 30 + q) * cols.length)]) });
       });
-      filas.set(r.key, lista);
+      filas.set(r.key, Object.assign(lista, { idx: r.idx }));
       sucio = true;
     },
     quitar(id) { if (filas.delete(id)) sucio = true; },
     limpiar() { filas.clear(); sucio = true; },
+    ocultar(idx) { for (const l of filas.values()) if (l.idx === oculta || l.idx === idx) sucio = true; oculta = idx; },
     reconstruir() {
       if (!sucio) return;
       sucio = false;
       if (mesh) { ctx.grupos.ciudad.remove(mesh); mesh.geometry.dispose(); mesh = null; }
-      const parcelas = [...filas.values()].flat();
+      const parcelas = [...filas.values()].filter((l) => l.idx !== oculta).flat();
       if (!parcelas.length) return;
       const V = (N + 1) * (N + 1), pos = new Float32Array(parcelas.length * V * 3), col = new Float32Array(parcelas.length * V * 3), sur = new Float32Array(parcelas.length * V);
       const idx = new Uint32Array(parcelas.length * N * N * 6);
