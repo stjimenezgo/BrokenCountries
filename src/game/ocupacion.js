@@ -19,12 +19,12 @@ export class Ocupacion {
     this.effects = [];            // solo para iso.js; la 3D usa cambios.arden y cambios.mudanzas
     this.seenFires = new Set();
     this.w = null;
-    // Baldosas apartadas por «en el terreno» (src/toque/reglas.js): { obras: Map idx → obra, casas: Map idx → { tile, informal }, lotes: Set idx }.
+    // Baldosas apartadas por «en el terreno» (src/toque/reglas.js): { obras: Map idx → obra, casas: Map idx → { tile, informal }, lotes: Set idx, dentro: Map idx → interior }.
     // INV: null en las demás partidas, y entonces nada de este archivo cambia.
     this.fijas = null;
   }
 
-  apartar(used) { if (this.fijas) for (const m of [this.fijas.obras, this.fijas.casas, this.fijas.lotes]) for (const idx of m.keys()) used.add(idx); }
+  apartar(used) { if (this.fijas) for (const m of [this.fijas.obras, this.fijas.casas, this.fijas.lotes, this.fijas.dentro]) for (const idx of m.keys()) used.add(idx); }
 
   // Compara el mundo con lo que ya estaba puesto y devuelve qué cambió.
   // `now` es el reloj de animación en ms; `born` y `dying` se miden con él.
@@ -103,7 +103,7 @@ export class Ocupacion {
     const ocupadas = new Set();
     for (const s of this.slots.values()) if (s.sector !== 'agro') ocupadas.add(s.tile.idx);
     for (const h of this.houses) ocupadas.add(h.tile.idx);
-    if (this.fijas) for (const idx of this.fijas.obras.keys()) ocupadas.add(idx);
+    if (this.fijas) for (const m of [this.fijas.obras, this.fijas.dentro]) for (const idx of m.keys()) ocupadas.add(idx);
     for (const s of this.vecinoSlots.values()) ocupadas.add(s.tile.idx);
     return { w, now, reset, oc: this, nacen, mueren, borrados, arden, mudanzas, vecinoNacen, vecinoSeVan, viviendas: this.houses, ocupadas };
   }

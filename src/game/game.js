@@ -923,6 +923,7 @@ function checkElection() {
   const term = w.t / P.electionEvery;
   const final = won && term >= 2;
   setSpeed(0);
+  terreno.afuera();
   $('#end-title').textContent = won ? (final ? 'Terminaste dos mandatos' : '¡Reelegido!') : 'Perdiste las elecciones';
   $('#win-end').classList.toggle('gano', won);
   $('#win-end').classList.toggle('perdio', !won);
@@ -1051,6 +1052,8 @@ function medirZonaSegura(ventana = null) {
     else z.right = Math.max(z.right, C.right - x0);
   };
   for (const sel of ['.g-top', '.g-tools', '#g-ticker', '#mesa-lado', '#toque-lado']) acumular($(sel));
+  const obras = $('#toque-obras');   // por dentro de una baldosa la barra es alta y taparía los lotes de abajo
+  if (terreno.dentro && obras.offsetHeight) z.bottom = Math.max(z.bottom, C.bottom - obras.getBoundingClientRect().top);
   acumular(ventana);
   let panel = null;
   const reg = $('#g-region');
@@ -1099,6 +1102,7 @@ const terreno = crearTerreno({
   G, ic, num, vista: () => iso,
   // El reloj del trimestre arranca de nuevo: el que venía corriendo no se suma al que se acaba de pasar.
   pasar() { G.last = performance.now(); G.frac = 0; tick(); },
+  medir: () => medirZonaSegura(),
   avisar() { G.seenEvents = G.w.events.length; },   // lo que se acaba de hacer ya se ve en el mapa: no sale además como aviso
 });
 
@@ -1109,7 +1113,7 @@ function empezarTerreno(seed = 1) {
   terreno.empezar();
   medirZonaSegura();
   iso.fit();
-  setTicker(['Tienes cinco acciones por trimestre. Toca cualquier negocio, barrio o lote del mapa. El presupuesto, las leyes y la deuda siguen en el menú.']);
+  setTicker(['Tienes cinco acciones por trimestre. Toca un barrio para entrar y construir lote por lote. El presupuesto, las leyes y la deuda siguen en el menú.']);
 }
 
 function elegirModo(modo) {
@@ -1262,10 +1266,10 @@ function init() {
 // Clics y puntero de la vista (se vuelven a conectar al cambiar de nivel de calidad en vivo).
 function conectarVista() {
   if (iso.oc) iso.oc.fijas = terreno.fijas;   // la vista nueva trae otra Ocupacion
-  iso.onSelect = (id, tile) => { if (terreno.activa && terreno.tocar(id, tile)) id = null; G.selected = iso.selected = id; renderRegion(); medirZonaSegura(); };
+  iso.onSelect = (id, tile, sx, sy) => { if (terreno.activa && terreno.tocar(id, tile, sx, sy)) id = null; G.selected = iso.selected = id; renderRegion(); medirZonaSegura(); };
   iso.onHover = (t, x, y) => {
     const tip = $('#g-tip');
-    const r = t && G.w.regions.find((q) => q.id === t.region), toque = terreno.activa ? terreno.encima(t) : null;
+    const r = t && G.w.regions.find((q) => q.id === t.region), toque = terreno.activa ? terreno.encima(t, x, y) : null;
     if (!t || (!r && t.region !== 'vecino')) { tip.hidden = true; return; }
     tip.hidden = false;
     tip.innerHTML = toque ?? (r

@@ -2,12 +2,14 @@
 // Reglas sin DOM: las usan la pantalla (toque.js) y la prueba (tools/toque.prueba.js).
 // INV: sin acciones, el país es el mismo del motor solo, cifra por cifra: aquí nada consume w.rng (azar propio T.rng) ni cambia nada de w
 //      hasta que se toque algo. Lo mira la primera prueba.
+// INV: una baldosa entera es solo para obras grandes (OBRAS) y gasta acciones; lo pequeño va por dentro (interior.js, hacerDentro) y solo gasta plata.
 // INV: la plata sale de w.settlement (pago único que el motor cobra en el trimestre siguiente); solo se le pasa lo que se gasta.
 // INV: los barrios, las obras y las casas de las familias tienen baldosa fija (T.fijas → Ocupacion.fijas): ninguna empresa nueva las tapa.
 import { createWorld, step } from '../model.js';
 import { DEFAULT_POLICY, P, SECTORS } from '../config.js';
 import { makeRng } from '../rng.js';
 import { hash } from '../game/map.js';
+import { CHICAS, cambio, camino, completar, conRed, crearInterior, ponerObra, porQueNo, posDe, quitarObra, vacio } from './interior.js';
 
 export const ACCIONES = 5, FONDO0 = 1200, APORTE = 450;   // plata en miles de millones de pesos
 // Lo que suma a la aprobación nacional cada trimestre, por punto de mejora de vida que hizo quien juega. El motor guarda el 75 % de la aprobación
@@ -19,11 +21,8 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 // radio: en baldosas, entre centros. mant: lo que cuesta sostenerla cada trimestre. tarda: trimestres en obra.
 export const OBRAS = {
   hospital:  { nombre: 'Hospital', lista: 'Queda listo el hospital.', icono: 'salud', costo: 600, mant: 30, tarda: 2, radio: 3.2, hace: 'Atiende a los barrios cercanos: menos enfermos y mejor vida.' },
-  colegio:   { nombre: 'Colegio', lista: 'Queda listo el colegio.', icono: 'educacion', costo: 300, mant: 18, tarda: 1, radio: 2.3, hace: 'Los niños de los barrios cercanos estudian. En la región se nota con los años.' },
-  policia:   { nombre: 'Estación de policía', lista: 'Queda lista la estación de policía.', icono: 'seguridad', costo: 200, mant: 15, tarda: 1, radio: 3.2, hace: 'Baja el crimen de la región y el miedo en los barrios cercanos.' },
   via:       { nombre: 'Vía', lista: 'Queda lista la vía.', icono: 'via', costo: 260, mant: 5, tarda: 1, radio: 2.3, hace: 'A los negocios cercanos les cuesta menos producir y vender.' },
-  parque:    { nombre: 'Parque', lista: 'Queda listo el parque.', icono: 'sol', costo: 80, mant: 3, tarda: 1, radio: 1.5, hace: 'Mejora la vida de los barrios de al lado.' },
-  acueducto: { nombre: 'Acueducto', lista: 'Queda listo el acueducto.', icono: 'globo', costo: 450, mant: 12, tarda: 2, radio: 2.9, hace: 'Lleva agua limpia a todos los barrios cercanos de una vez.' },
+  acueducto: { nombre: 'Acueducto', lista: 'Queda listo el acueducto.', icono: 'globo', costo: 450, mant: 12, tarda: 2, radio: 2.9, hace: 'Trae el agua hasta los barrios cercanos: ahí la tubería sale a la quinta parte.' },
 };
 
 // Nombres de negocios: tipo del sector + nombre propio de la región (comercio, industria y tecnología usan `calle`; agro y minería, `campo`).
@@ -50,7 +49,7 @@ export function nombreDe(f) {
 // El país: una T por región (casi todas las funciones reciben una T) y una sola caja de plata y acciones para todas.
 // `oc`: función que devuelve la Ocupacion viva (en pantalla es la de la vista, que se rehace al cambiar de calidad).
 export function crearPais({ w, oc, map }) {
-  const caja = { quedan: ACCIONES, fondo: FONDO0 }, fijas = { obras: new Map(), casas: new Map(), lotes: new Set() };
+  const caja = { quedan: ACCIONES, fondo: FONDO0 }, fijas = { obras: new Map(), casas: new Map(), lotes: new Set(), dentro: new Map() };
   const Q = { w, oc, map, caja, fijas, regiones: new Map(), hist: [], suma: 0 };
   for (const [k, region] of w.regions.entries()) Q.regiones.set(region.id, crearToque({ w, oc, map, caja, fijas, region, k }));
   Q.hist.push(apoyoPais(Q));
@@ -64,10 +63,10 @@ export const aportePais = (Q) => APORTE + suma([...Q.regiones.values()].map((T) 
 function crearToque({ w, oc, map, caja, fijas, region, k }) {
   const T = {
     w, oc, map, region, caja, fijas, rng: makeRng(w.seed * 6007 + 29 + 101 * k), humor: 0,
-    barrios: new Map(), obras: [], topes: new Map(), creditos: [], vias: new Map(), familias: [], hist: [],
+    barrios: new Map(), obras: [], chicas: [], topes: new Map(), creditos: [], vias: new Map(), familias: [], hist: [],
   };
   for (const h of oc().houses) if (h.region === region.id) nuevoBarrio(T, h.tile, h.informal);
-  T.agua0 = [...T.barrios.values()].filter((b) => b.agua).length;
+  T.agua0 = conAgua(T);
   T.familias = crearFamilias(T);
   for (const f of T.familias) { f.animo = f.animo0 = metaAnimo(T, f); f.pedido = elegirPedido(T, f); }
   T.hist.push(foto(T));
@@ -76,10 +75,9 @@ function crearToque({ w, oc, map, caja, fijas, region, k }) {
 export function mundo({ seed = 1, policy = {} } = {}) { return createWorld({ seed, policy: { ...DEFAULT_POLICY, focus: {}, ...policy } }); }
 
 function nuevoBarrio(T, tile, informal) {
-  // Las casas de material ya tienen agua, títulos y calle; `partes0` es de dónde partió el barrio: lo que suba de ahí es obra de quien juega.
-  const b = { tile, informal, agua: !informal, titulos: informal ? null : -1, calles: !informal, arreglado: false };
-  T.barrios.set(tile.idx, b);
-  T.fijas.casas.set(tile.idx, b);
+  // `partes0` es de dónde partió el barrio: lo que suba de ahí es obra de quien juega.
+  const b = { tile, informal, I: crearInterior(tile, informal) };
+  T.barrios.set(tile.idx, b); T.fijas.casas.set(tile.idx, b); T.fijas.dentro.set(tile.idx, b.I);
   b.partes0 = puntos(T, b);
   return b;
 }
@@ -89,7 +87,18 @@ function nuevoBarrio(T, tile, informal) {
 const dist = (a, b) => Math.hypot(a.i - b.i, a.j - b.j);
 const lista = (T) => T.obras.filter((o) => o.listaEn <= T.w.t);
 export const cerca = (T, tile, tipo) => lista(T).some((o) => o.tipo === tipo && dist(o.tile, tile) <= OBRAS[tipo].radio);
-export const tieneAgua = (T, b) => b.agua || cerca(T, b.tile, 'acueducto');
+const parte = (b, k) => conRed(b.I, k).size / b.I.casas.length;   // de 0 a 1: cuántas casas tienen agua (tubo) o calle
+const conAgua = (T) => suma([...T.barrios.values()].map((b) => parte(b, 'tubo'))) / T.barrios.size;
+export const tieneAgua = (b, h) => conRed(b.I, 'tubo').has(h);
+// Lo que recibe una casa (o el centro de la baldosa si h es null), de 0 a 1. `cuales`: las obras pequeñas que se miran.
+const SERVICIO = { colegio: { escuela: 1 }, hospital: { salud: 0.5 }, policia: { policia: 1, poste: 0.5 }, parque: { parque: 1, cancha: 1 }, comercio: { tienda: 1, mercado: 1 } };
+export function servicio(T, tile, h, k, cuales = T.chicas) {
+  if (k === 'hospital' && cerca(T, tile, 'hospital')) return 1;
+  const p = posDe(tile, h?.c ?? null);
+  let m = 0;
+  for (const o of cuales) { const v = SERVICIO[k][o.tipo] ?? 0; if (v > m && o.listaEn <= T.w.t && dist(o.pos, p) <= CHICAS[o.tipo].radio) m = v; }
+  return m;
+}
 const empresas = (T) => T.w.firms.filter((f) => f.region === T.region.idx);
 export const baldosaDe = (T, f) => T.oc().slots.get(f.id)?.tile ?? null;
 
@@ -100,18 +109,19 @@ export function queHay(T, tile) {
   if (o) return { tipo: 'obra', tile, o };
   const b = T.barrios.get(tile.idx);
   if (b) return { tipo: 'barrio', tile, b };
-  if (T.fijas.lotes.has(tile.idx)) return { tipo: 'lote', tile };   // recién comprado: el edificio puede estar todavía cayendo
+  if (T.fijas.lotes.has(tile.idx)) return { tipo: 'lote', tile, I: T.fijas.dentro.get(tile.idx) };   // recién comprado: el edificio puede estar todavía cayendo
   for (const [id, s] of T.oc().slots) {
     if (s.tile.idx !== tile.idx) continue;
     const f = T.w.firms.find((x) => x.id === id);
     return f ? { tipo: 'empresa', tile, f } : null;   // cerrando: el edificio todavía se está yendo
   }
-  return { tipo: 'lote', tile };
+  return { tipo: 'lote', tile, I: T.fijas.dentro.get(tile.idx) };
 }
 export function lotesLibres(T) {
   const hay = new Set([...T.barrios.keys(), ...T.obras.map((o) => o.tile.idx)]);
   for (const s of T.oc().slots.values()) hay.add(s.tile.idx);
-  return T.map.byRegion[T.region.id].filter((t) => !hay.has(t.idx) || T.fijas.lotes.has(t.idx));
+  const conObras = (t) => { const I = T.fijas.dentro.get(t.idx); return I && !vacio(I); };
+  return T.map.byRegion[T.region.id].filter((t) => (!hay.has(t.idx) || T.fijas.lotes.has(t.idx)) && !conObras(t));
 }
 
 // A quién alcanza una obra si se pone en esa baldosa.
@@ -126,17 +136,22 @@ export function alcance(T, tipo, tile) {
 
 // ------------------------------------------------------------ cómo va cada cosa
 
-function partesDe(T, b) {
-  return [
-    ['Agua limpia', 14, tieneAgua(T, b)], ['Casas arregladas', 10, !b.informal], ['Títulos de propiedad', 6, b.titulos != null], ['Calles pavimentadas', 6, b.calles],
-    ['Colegio cerca', 9, cerca(T, b.tile, 'colegio')], ['Hospital cerca', 9, cerca(T, b.tile, 'hospital')], ['Policía cerca', 7, cerca(T, b.tile, 'policia')], ['Parque al lado', 6, cerca(T, b.tile, 'parque')],
-  ];
+// Lo que hace buena la vida en una casa: [nombre, puntos, de 0 a 1 en esa casa].
+const PARTES = [
+  ['Agua limpia', 14, (T, b, h) => +tieneAgua(b, h)], ['Casas arregladas', 10, (T, b, h) => +!h.informal], ['Títulos de propiedad', 6, (T, b, h) => +(h.titulo != null)], ['Calle hasta la casa', 6, (T, b, h) => +conRed(b.I, 'calle').has(h)],
+  ['Escuela cerca', 9, (T, b, h, O) => servicio(T, b.tile, h, 'colegio', O)], ['Médico cerca', 9, (T, b, h, O) => servicio(T, b.tile, h, 'hospital', O)], ['Seguridad', 7, (T, b, h, O) => servicio(T, b.tile, h, 'policia', O)],
+  ['Parque o cancha', 6, (T, b, h, O) => servicio(T, b.tile, h, 'parque', O)], ['Tienda cerca', 4, (T, b, h, O) => servicio(T, b.tile, h, 'comercio', O)],
+];
+// Sin `h`, el promedio de las casas del barrio.
+function partesDe(T, b, h = null) {
+  const O = T.chicas.filter((o) => dist(o.tile, b.tile) < 3), C = h ? [h] : b.I.casas;
+  return PARTES.map(([n, x, f]) => [n, x, suma(C.map((c) => f(T, b, c, O))) / C.length]);
 }
-const puntos = (T, b) => suma(partesDe(T, b).map(([, n, si]) => (si ? n : 0)));
-// Vida de un barrio, de 0 a 100, y de dónde sale (la ficha muestra las partes).
-export function vida(T, b) {
-  const r = T.region, crimen = Math.max(-0.5, r.crime / r.crimeBase - 1), pol = cerca(T, b.tile, 'policia'), partes = partesDe(T, b);
-  const v = 34 + suma(partes.map(([, n, si]) => (si ? n : 0))) - 90 * (r.u - r.u0) - (pol ? 6 : 14) * crimen - 60 * r.sick;
+const puntos = (T, b) => suma(partesDe(T, b).map(([, n, p]) => n * p));
+// Vida de un barrio (o de una casa), de 0 a 100, y de dónde sale (la ficha muestra las partes).
+export function vida(T, b, h = null) {
+  const r = T.region, crimen = Math.max(-0.5, r.crime / r.crimeBase - 1), partes = partesDe(T, b, h), pol = partes[6][2];
+  const v = 34 + suma(partes.map(([, n, p]) => n * p)) - 90 * (r.u - r.u0) - (14 - 8 * pol) * crimen - 60 * r.sick;
   return { valor: clamp(v, 0, 100), partes };
 }
 // Cuánto mejoró la región por lo que hizo quien juega. INV: exactamente 0 si no se ha tocado nada (de eso depende que el motor no cambie).
@@ -149,9 +164,12 @@ export const enApuros = (f) => f.lossStreak > 0 || margen(f) < 0.02;
 export const esInformal = (f) => f.e > 0.5;
 
 export function aporte(T) {
-  const barriosAlDia = [...T.barrios.values()].filter((b) => b.arreglado).length, formales = empresas(T).filter((f) => T.topes.has(f.id) && !esInformal(f)).length;
-  const cuotas = suma(T.creditos.map((c) => c.cuota)), mant = suma(lista(T).map((o) => OBRAS[o.tipo].mant));
-  return { predial: 8 * barriosAlDia, negocios: 10 * formales, cuotas, mant, total: 8 * barriosAlDia + 10 * formales + cuotas - mant };
+  const B = [...T.barrios.values()], predial = 8 * suma(B.map((b) => b.I.casas.filter((h) => h.mia).length / b.I.casas.length)), formales = empresas(T).filter((f) => T.topes.has(f.id) && !esInformal(f)).length;
+  // Arriendo de tiendas y mercados: cada casa atendida cuenta una vez, aunque tenga varios cerca.
+  const atendidas = T.chicas.some((o) => SERVICIO.comercio[o.tipo]) ? suma(B.map((b) => b.I.casas.filter((h) => servicio(T, b.tile, h, 'comercio')).length)) : 0;
+  const cuotas = suma(T.creditos.map((c) => c.cuota)), mant = suma(lista(T).map((o) => OBRAS[o.tipo].mant)) + suma(T.chicas.filter((o) => o.listaEn <= T.w.t).map((o) => CHICAS[o.tipo].mant));
+  const entra = predial + 10 * formales + 0.25 * atendidas;
+  return { entra, cuotas, mant, total: entra + cuotas - mant };
 }
 const foto = (T) => ({ t: T.w.t, apoyo: apoyo(T) });
 
@@ -167,9 +185,9 @@ export const ACCION = {
   multar: { nombre: 'Multarlo', icono: 'recibo', gana: 50, hace: 'Entra plata ya. El negocio queda golpeado y al barrio no le gusta.' },
   tolerar: { nombre: 'Dejarlo trabajar tranquilo', icono: 'aprobacion', costo: 0, hace: 'A la gente le gusta. Los negocios de al lado ven que no pasa nada y se vuelven más informales.' },
   comprar: { nombre: 'Comprar el predio', icono: 'recibo', costo: 140, hace: 'El negocio cierra y el lote queda apartado para una obra. Quienes trabajaban ahí pierden el empleo.' },
-  agua: { nombre: 'Llevar agua', icono: 'globo', costo: 110, hace: 'Tubería para este barrio.' },
-  titulos: { nombre: 'Dar títulos de propiedad', icono: 'politica', costo: 50, hace: 'La casa es de quien vive en ella. Con títulos y agua, en dos trimestres la gente la arregla.' },
-  calles: { nombre: 'Pavimentar las calles', icono: 'via', costo: 70, hace: 'Se camina sin barro. Mejora la vida del barrio.' },
+  agua: { nombre: 'Agua para todas las casas', icono: 'globo', costo: 110, hace: 'Un contratista traza la tubería que falta.' },
+  titulos: { nombre: 'Títulos para todo el barrio', icono: 'politica', costo: 50, hace: 'Con título y agua, en dos trimestres la gente arregla su casa.' },
+  calles: { nombre: 'Calle hasta todas las casas', icono: 'via', costo: 70, hace: 'Un contratista traza las calles que faltan.' },
   reubicar: { nombre: 'Reubicar el barrio', icono: 'flecha', costo: 180, lugar: true, hace: 'Tú escoges el lote. Aquí queda un lote libre, pero a la gente no le gusta que la muevan.' },
   demoler: { nombre: 'Quitar la obra', icono: 'cerrar', costo: 20, hace: 'Deja de costar cada trimestre y el lote queda libre.' },
 };
@@ -178,24 +196,26 @@ export function accionesDe(T, q) {
   if (q.tipo === 'empresa') return [...(esInformal(q.f) ? ['formalizar', 'multar', 'tolerar'] : ['tramites', 'inspeccionar']), 'credito', ...(enApuros(q.f) ? ['cerrar'] : []), ...(q.f.sector === 'servicios' || q.f.sector === 'agro' ? ['comprar'] : [])];
   if (q.tipo === 'barrio') return ['agua', 'titulos', 'calles', 'reubicar'];
   if (q.tipo === 'obra') return ['demoler'];
-  return Object.keys(OBRAS);
+  return q.I && !vacio(q.I) ? [] : Object.keys(OBRAS);
 }
-const costoDe = (k) => (OBRAS[k] ?? ACCION[k]).costo ?? 0;
+// Con el acueducto cerca, la tubería cuesta la quinta parte.
+export const costoDe = (T, k, tile) => ((OBRAS[k] ?? ACCION[k] ?? CHICAS[k]).costo ?? 0) * ((k === 'agua' || k === 'tubo') && cerca(T, tile, 'acueducto') ? 0.2 : 1);
 
 export function motivo(T, k, q) {
   const { b, f } = q ?? {};
-  if (k === 'agua' && tieneAgua(T, b)) return 'Este barrio ya tiene agua.';
-  if (k === 'titulos' && b.titulos != null) return 'Ya tienen títulos.';
-  if (k === 'calles' && b.calles) return 'Las calles ya están pavimentadas.';
+  if (k === 'agua' && parte(b, 'tubo') === 1) return 'Todas las casas ya tienen agua.';
+  if (k === 'titulos' && b.I.casas.every((h) => h.titulo != null)) return 'Ya tienen títulos.';
+  if (k === 'calles' && parte(b, 'calle') === 1) return 'La calle ya llega a todas las casas.';
+  if (k === 'calles' && !b.I.casas.some((h) => camino(b.I, 'calle', h.c)?.length)) return 'No hay por dónde trazar otra calle.';
   if (k === 'tramites' && f.sinTramites) return 'A este negocio ya se le quitaron.';
   if (k === 'credito' && T.creditos.some((c) => c.id === f.id)) return 'Todavía está pagando el anterior.';
   if (k === 'inspeccionar' && T.topes.has(f.id)) return 'Está en regla.';
   if (k === 'tolerar' && f.tolerado) return 'Ya se le dejó tranquilo.';
   if (k === 'reubicar' && !lotesLibres(T).length) return 'No hay lotes libres en esta región. Se puede comprar un predio.';
   if (T.caja.quedan < 1) return 'Ya usaste las cinco acciones de este trimestre.';
-  if (costoDe(k) > T.caja.fondo) return `Faltan ${Math.ceil(costoDe(k) - T.caja.fondo)} mil millones en el fondo.`;
-  return null;
+  return sinPlata(T, costoDe(T, k, q.tile));
 }
+const sinPlata = (T, costo) => (costo > T.caja.fondo ? `Faltan ${Math.ceil(costo - T.caja.fondo)} mil millones en el fondo.` : null);
 
 // Pasa plata del fondo al presupuesto del país: el motor la cobra como fracción del PIB del trimestre.
 function pagar(T, x) {
@@ -212,12 +232,12 @@ export function hacer(T, k, tile, destino = null) {
   const { b, f } = q, antes = b ? vida(T, b).valor : 0, flota = [];
   let texto;
   T.caja.quedan--;
-  if (costoDe(k)) pagar(T, costoDe(k));
+  if (costoDe(T, k, tile)) pagar(T, costoDe(T, k, tile));
   if (ACCION[k]?.gana) pagar(T, -ACCION[k].gana);
   const di = (t, bueno = true, en = tile) => flota.push({ tile: en, texto: t, bueno });
   if (OBRAS[k]) {
     const o = { tipo: k, tile, desde: T.w.t, listaEn: T.w.t + OBRAS[k].tarda };
-    T.obras.push(o); T.fijas.obras.set(tile.idx, o); T.fijas.lotes.delete(tile.idx);
+    T.obras.push(o); T.fijas.obras.set(tile.idx, o); T.fijas.lotes.delete(tile.idx); T.fijas.dentro.delete(tile.idx);
     texto = `Empieza la obra: ${OBRAS[k].nombre.toLowerCase()}. Queda lista en ${OBRAS[k].tarda === 1 ? 'un trimestre' : `${OBRAS[k].tarda} trimestres`}.`;
     di('En obra');
   } else if (k === 'credito') {
@@ -241,13 +261,15 @@ export function hacer(T, k, tile, destino = null) {
     T.w.firms = T.w.firms.filter((x) => x !== f); T.capacitados = T.w.t + 4; texto = `${nombreDe(f)} cierra. Su gente entra a capacitarse.`; di('Cerrado', false);
   } else if (k === 'comprar') {
     T.w.firms = T.w.firms.filter((x) => x !== f); T.fijas.lotes.add(tile.idx); T.humor -= 1; texto = `${nombreDe(f)} vende el predio. El lote queda libre.`; di('Lote libre');
-  } else if (k === 'agua') { b.agua = true; texto = 'El barrio ya tiene agua limpia.'; }
-  else if (k === 'titulos') { b.titulos = T.w.t; texto = 'Las familias del barrio reciben los títulos de sus casas.'; }
-  else if (k === 'calles') { b.calles = true; texto = 'Las calles del barrio quedan pavimentadas.'; }
+  } else if (k === 'agua') { completar(b.I, 'tubo'); texto = 'El agua llega a todas las casas del barrio.'; }
+  else if (k === 'titulos') { for (const h of b.I.casas) h.titulo ??= T.w.t; texto = 'Las familias del barrio reciben los títulos de sus casas.'; }
+  else if (k === 'calles') { completar(b.I, 'calle'); texto = 'Las calles del barrio quedan pavimentadas.'; }
   else if (k === 'reubicar') {
-    T.barrios.delete(tile.idx); T.fijas.casas.delete(tile.idx);
-    Object.assign(b, { tile: destino, agua: false, calles: false });
-    T.barrios.set(destino.idx, b); T.fijas.casas.set(destino.idx, b); T.fijas.lotes.delete(destino.idx);
+    // Llegan con sus casas y sus títulos; redes y obras pequeñas se quedan atrás.
+    for (const m of [T.barrios, T.fijas.casas, T.fijas.dentro]) m.delete(tile.idx);
+    T.chicas = T.chicas.filter((o) => o.tile !== tile); for (const o of b.I.obras) quitarObra(b.I, o);
+    b.tile = b.I.tile = destino; b.I.tubo.clear(); b.I.calle.clear(); cambio(b.I);
+    T.barrios.set(destino.idx, b); T.fijas.casas.set(destino.idx, b); T.fijas.dentro.set(destino.idx, b.I); T.fijas.lotes.delete(destino.idx);
     T.humor -= 4;
     for (const x of T.familias) if (x.barrio === b) { x.bono -= 12; contar(T, x, 'Los movieron de barrio. Dejaron atrás a los vecinos de siempre.', false); }
     texto = 'El barrio se muda al lote nuevo.'; di('Barrio nuevo', true, destino);
@@ -256,6 +278,77 @@ export function hacer(T, k, tile, destino = null) {
   }
   if (b && k !== 'reubicar') di(`+${Math.round(vida(T, b).valor - antes)} vida`);
   T.w.log('social', `${T.region.name}: ${texto}`);
+  revisarPedidos(T);
+  return { ok: true, texto, flota };
+}
+
+// ------------------------------------------------------------ por dentro de la baldosa: obras pequeñas, redes y casas
+
+// Al mirar un lote por dentro se aparta mientras se está ahí; si se sale sin construir, vuelve a quedar para cualquiera.
+export function entrar(T, tile) {
+  const q = queHay(T, tile);
+  if (q?.tipo !== 'barrio' && q?.tipo !== 'lote') return null;
+  if (!T.fijas.dentro.has(tile.idx)) T.fijas.dentro.set(tile.idx, crearInterior(tile, null));
+  return T.fijas.dentro.get(tile.idx);
+}
+// ¿La obra (puesta o por poner: { tipo, tile, c }) alcanza a esa casa de su misma baldosa?
+export const alcanzaCasa = (o, h) => dist(posDe(o.tile, o.c, CHICAS[o.tipo].ancho), posDe(o.tile, h.c)) <= CHICAS[o.tipo].radio;
+export function salir(T, tile) { const I = T.fijas.dentro.get(tile.idx); if (I && vacio(I)) T.fijas.dentro.delete(tile.idx); }
+
+export const EN_CASA = {
+  techo: { nombre: 'Arreglar la casa', icono: 'mazo', costo: 6, hace: 'Muros de ladrillo y techo de teja, ya.' },
+  titulo: { nombre: 'Dar el título', icono: 'politica', costo: 4, hace: 'Con título y agua, la familia la arregla sola en dos trimestres.' },
+};
+// Qué pasaría: { no } con el motivo, o { costo, lotes }. La pantalla lo usa para mostrar el trazo y el precio antes del clic.
+export function plan(T, k, tile, c) {
+  const I = T.fijas.dentro.get(tile.idx), q = I.que.get(c), h = q?.casa;
+  let lotes = [c], costo = 0;
+  if (CHICAS[k]?.red) {
+    if (!I.casas.length) return { no: 'Aquí no vive nadie: no hace falta.' };
+    lotes = camino(I, k, c);
+    if (!lotes) return { no: q ? 'Ahí ya hay algo.' : 'No hay por dónde llegar.' };
+    if (!lotes.length) return { no: h ? 'Ya llega a esa casa.' : 'Ya llega hasta ahí.' };
+    costo = lotes.length * costoDe(T, k, tile);
+  } else if (CHICAS[k]) {
+    const no = porQueNo(I, k, c);
+    if (no) return { no };
+    costo = CHICAS[k].costo;
+  } else if (k === 'quitar') {
+    if (h) return { no: 'Ahí vive gente.' };
+    if (!q && !I.calle.has(c) && !I.tubo.has(c)) return { no: 'Ahí no hay nada que quitar.' };
+  } else {
+    if (!h) return { no: 'Ahí no hay una casa.' };
+    if (k === 'techo' && !h.informal) return { no: 'Esta casa ya está arreglada.' };
+    if (k === 'titulo' && h.titulo != null) return { no: 'Ya tiene título.' };
+    costo = EN_CASA[k].costo;
+  }
+  const no = sinPlata(T, costo);
+  return no ? { no, costo, lotes } : { costo, lotes };
+}
+
+// INV: por dentro no se gastan acciones: el límite es la plata.
+export function hacerDentro(T, k, tile, c) {
+  const x = plan(T, k, tile, c);
+  if (x.no) return { ok: false, texto: x.no };
+  const I = T.fijas.dentro.get(tile.idx), b = T.barrios.get(tile.idx), q = I.que.get(c), antes = b ? vida(T, b).valor : 0, flota = [];
+  let texto;
+  if (x.costo) pagar(T, x.costo);
+  if (CHICAS[k]?.red) {
+    const n = conRed(I, k).size; for (const y of x.lotes) I[k].add(y); cambio(I);
+    const mas = conRed(I, k).size - n, casas = mas === 1 ? 'una casa más' : `${mas} casas más`;
+    texto = k === 'tubo' ? (mas ? `El agua llega a ${casas}.` : 'El tubo avanza. Todavía no llega a otra casa.') : (mas ? `La calle llega a ${casas}.` : 'La calle avanza. Todavía no llega a otra casa.');
+  } else if (CHICAS[k]) {
+    const C = CHICAS[k];
+    T.chicas.push(ponerObra(I, k, c, T.w.t + C.tarda));
+    if (!b) T.fijas.lotes.add(tile.idx);
+    texto = C.tarda ? `Empieza la obra: ${C.nombre.toLowerCase()}. Queda lista en un trimestre.` : `Queda listo: ${C.nombre.toLowerCase()}.`;
+    if (C.tarda) { flota.push({ tile, c, texto: 'En obra', bueno: true }); T.w.log('social', `${T.region.name}: ${texto}`); }
+  } else if (k === 'quitar') {
+    if (q) { quitarObra(I, q.obra); T.chicas = T.chicas.filter((o) => o !== q.obra); texto = `Se quita: ${CHICAS[q.obra.tipo].nombre.toLowerCase()}.`; }
+    else { const red = I.calle.has(c) ? 'calle' : 'tubo'; I[red].delete(c); cambio(I); texto = red === 'calle' ? 'Se quita un tramo de calle.' : 'Se quita un tramo de tubería.'; }
+  } else if (k === 'techo') { q.casa.informal = false; q.casa.mia = true; b.informal = I.casas.some((h) => h.informal); texto = `${q.casa.nombre}: la casa queda con muros de ladrillo y techo de teja.`; }
+  else { q.casa.titulo = T.w.t; texto = `${q.casa.nombre}: la casa ya es de ellos, con papeles.`; }
+  if (b) { const d = Math.round(10 * (vida(T, b).valor - antes)) / 10; if (d) flota.push({ tile, c, texto: `${d > 0 ? '+' : '−'}${String(Math.abs(d)).replace('.', ',')} vida`, bueno: d > 0 }); }
   revisarPedidos(T);
   return { ok: true, texto, flota };
 }
@@ -291,12 +384,18 @@ function pasarRegion(T, antes) {
   const plata = aporte(T);
   T.caja.fondo += plata.total;
   // El aporte fijo se le cobra al país cuando se gasta (pagar); aquí va solo lo que sale por mantener obras y lo que entra de aquí.
-  const neto = plata.mant - plata.predial - plata.negocios - plata.cuotas;
+  const neto = plata.mant - plata.entra - plata.cuotas;
   if (neto) w.settlement += neto / ((w.hist.at(-1).gdp * 1000) / 4);
   for (const c of T.creditos) c.quedan--;
   for (const o of T.obras) if (o.listaEn === w.t) { avisos.push(OBRAS[o.tipo].lista); flota.push({ tile: o.tile, texto: 'Obra lista', bueno: true }); }
+  for (const o of T.chicas) if (CHICAS[o.tipo].tarda && o.listaEn === w.t) { avisos.push(`Queda listo: ${CHICAS[o.tipo].nombre.toLowerCase()}.`); flota.push({ tile: o.tile, c: o.c, texto: 'Obra lista', bueno: true }); }
   efectosDeObras(T, r);
-  for (const b of T.barrios.values()) if (b.informal && b.titulos != null && tieneAgua(T, b) && w.t - b.titulos >= 2) { b.informal = false; b.arreglado = true; avisos.push('Un barrio con títulos y agua arregló sus casas.'); }
+  let arregladas = 0;
+  for (const b of T.barrios.values()) {
+    for (const h of b.I.casas) if (h.informal && h.titulo != null && w.t - h.titulo >= 2 && tieneAgua(b, h)) { h.informal = false; h.mia = true; arregladas++; }
+    b.informal = b.I.casas.some((h) => h.informal);
+  }
+  if (arregladas) avisos.push(arregladas === 1 ? 'Una familia con título y agua arregló su casa.' : `${arregladas} familias con título y agua arreglaron su casa.`);
   T.humor *= 0.8;
   for (const f of T.familias) vivir(T, f, vivas);
   revisarPedidos(T);
@@ -310,9 +409,9 @@ function pasarRegion(T, antes) {
 // no crece sin fin. TRAMPA: no se toca r.health0 ni r.sec0: el motor divide por ellos y el bono se anularía solo.
 function efectosDeObras(T, r) {
   const L = lista(T), B = [...T.barrios.values()], E = empresas(T);
-  const agua = Math.max(0, B.filter((b) => tieneAgua(T, b)).length - T.agua0) / B.length;   // solo el agua que llevó quien juega
-  if (!L.length && !agua) return;
-  const deBarrios = (k) => B.filter((b) => cerca(T, b.tile, k)).length / B.length;
+  const agua = Math.max(0, conAgua(T) - T.agua0);   // solo el agua que llevó quien juega
+  if (!L.length && !T.chicas.length && !agua) return;
+  const deBarrios = (k) => suma(B.map((b) => suma(b.I.casas.map((h) => servicio(T, b.tile, h, k))) / b.I.casas.length)) / B.length;
   const conVia = E.filter((f) => { const t = baldosaDe(T, f); return t && cerca(T, t, 'via'); });
   r.health += P.healthSpeed * (0.35 * deBarrios('hospital') + 0.15 * agua);
   r.hc += P.hcSpeed * 0.2 * deBarrios('colegio');
@@ -335,11 +434,15 @@ const GENTE = {
 function crearFamilias(T) {
   const todos = [...T.barrios.values()].sort((a, b) => a.tile.dist - b.tile.dist), ranchos = todos.filter((b) => b.informal), B = ranchos.length > 1 ? ranchos : todos;
   const emp = empresas(T).filter((f) => baldosaDe(T, f)).sort((a, b) => margen(a) - margen(b));   // trabaja en el negocio que menos gana: hay algo que cuidar
-  return GENTE[T.region.id].map((g, k) => ({
+  return GENTE[T.region.id].map((g, k) => {
+    const barrio = B[Math.floor(B.length * (k ? 0.8 : 0.35))], casa = barrio.I.casas[k];
+    casa.nombre = g.nombre;
+    return {
     ...g, id: `${T.region.id}${k}`, corto: k ? g.nombre : g.nombre.replace(/ \S+$/, ''), base: k ? 1500 : 1100, trabajo: k ? emp[0]?.id ?? null : null,
-    quienes: g.quienes ?? `${g.cabeza} y su mamá ${g.mayor}, de ${g.edad} años.`, barrio: B[Math.floor(B.length * (k ? 0.8 : 0.35))],
+    quienes: g.quienes ?? `${g.cabeza} y su mamá ${g.mayor}, de ${g.edad} años.`, barrio, casa,
     animo: 50, animo0: 50, bono: 0, golpe: 0, espera: 0, pedido: null, cumplidos: 0, historia: [],
-  }));
+    };
+  });
 }
 export const empresaDe = (T, f) => (f.trabajo == null ? null : T.w.firms.find((x) => x.id === f.trabajo) ?? null);
 export const oficioDe = (T, f) => { if (f.hijo) return f.oficio; const e = empresaDe(T, f); return e ? `${f.cabeza} trabaja en ${nombreDe(e)}` : `${f.cabeza} está sin empleo y se rebusca`; };
@@ -351,17 +454,17 @@ export function ingreso(T, f) {
   const e = empresaDe(T, f);
   return e ? f.base * m.realWage * (esInformal(e) ? 0.9 : 1.1) * (1 - f.golpe) : 600 * r.d * (1 - f.golpe);
 }
-const metaAnimo = (T, f) => clamp(48 + 0.7 * (vida(T, f.barrio).valor - 34) + 55 * clamp(ingreso(T, f) / f.base - 1, -0.6, 0.6) + f.bono, 0, 100);
+const metaAnimo = (T, f) => clamp(48 + 0.7 * (vida(T, f.barrio, f.casa).valor - 34) + 55 * clamp(ingreso(T, f) / f.base - 1, -0.6, 0.6) + f.bono, 0, 100);
 
 // `texto(f)`: cómo lo pide cada familia (f.hijo: vende en la calle; f.cabeza y f.mayor: la otra).
 const PEDIDO = {
-  agua: { texto: (f) => (f.hijo ? 'Que llegue agua limpia al barrio. Hoy la compra en carrotanque.' : `Agua limpia para la casa: ${f.mayor} no puede cargar baldes.`), listo: (T, f) => tieneAgua(T, f.barrio), gracias: () => 'Ya abren la llave y sale agua.' },
-  colegio: { texto: (f) => `Un colegio cerca. ${f.hijo} camina más de una hora para llegar.`, listo: (T, f) => cerca(T, f.barrio.tile, 'colegio'), gracias: (f) => `${f.hijo} estudia a pocas cuadras de la casa.` },
-  hospital: { texto: (f) => `Un hospital cerca. A ${f.mayor} la llevan ${f.viaje} cuando se enferma.`, listo: (T, f) => cerca(T, f.barrio.tile, 'hospital'), gracias: (f) => `A ${f.mayor} la atienden cerca de la casa.` },
-  policia: { texto: (f) => (f.hijo ? 'Policía cerca: la han robado dos veces este año.' : `Policía cerca: ${f.cabeza} llega de noche y le da miedo.`), listo: (T, f) => cerca(T, f.barrio.tile, 'policia'), gracias: () => 'Vuelven a salir de noche.' },
-  titulos: { texto: (f) => (f.hijo ? 'El título de la casa donde ha vivido siempre.' : `El título de la casa: la construyó el papá de ${f.cabeza}.`), listo: (T, f) => f.barrio.titulos != null, gracias: () => 'La casa ya es de ellos, con papeles.' },
-  calles: { texto: (f) => `Pavimentar la calle: con lluvia ${f.mayor} no puede salir.`, listo: (T, f) => f.barrio.calles, gracias: (f) => `${f.mayor} vuelve a salir a caminar.` },
-  parque: { texto: (f) => `Un parque al lado, para que ${f.hijo} juegue.`, listo: (T, f) => cerca(T, f.barrio.tile, 'parque'), gracias: (f) => `${f.hijo} pasa las tardes en el parque.` },
+  agua: { texto: (f) => (f.hijo ? 'Que llegue agua limpia al barrio. Hoy la compra en carrotanque.' : `Agua limpia para la casa: ${f.mayor} no puede cargar baldes.`), listo: (T, f) => tieneAgua(f.barrio, f.casa), gracias: () => 'Ya abren la llave y sale agua.' },
+  colegio: { texto: (f) => `Una escuela cerca. ${f.hijo} camina más de una hora para llegar.`, listo: (T, f) => servicio(T, f.barrio.tile, f.casa, 'colegio') > 0, gracias: (f) => `${f.hijo} estudia a pocas cuadras de la casa.` },
+  hospital: { texto: (f) => `Un médico cerca. A ${f.mayor} la llevan ${f.viaje} cuando se enferma.`, listo: (T, f) => servicio(T, f.barrio.tile, f.casa, 'hospital') > 0, gracias: (f) => `A ${f.mayor} la atienden cerca de la casa.` },
+  policia: { texto: (f) => (f.hijo ? 'Policía cerca: la han robado dos veces este año.' : `Policía cerca: ${f.cabeza} llega de noche y le da miedo.`), listo: (T, f) => servicio(T, f.barrio.tile, f.casa, 'policia') === 1, gracias: () => 'Vuelven a salir de noche.' },
+  titulos: { texto: (f) => (f.hijo ? 'El título de la casa donde ha vivido siempre.' : `El título de la casa: la construyó el papá de ${f.cabeza}.`), listo: (T, f) => f.casa.titulo != null, gracias: () => 'La casa ya es de ellos, con papeles.' },
+  calles: { texto: (f) => `Pavimentar la calle: con lluvia ${f.mayor} no puede salir.`, listo: (T, f) => conRed(f.barrio.I, 'calle').has(f.casa), gracias: (f) => `${f.mayor} vuelve a salir a caminar.` },
+  parque: { texto: (f) => `Un parque al lado, para que ${f.hijo} juegue.`, listo: (T, f) => servicio(T, f.barrio.tile, f.casa, 'parque') > 0, gracias: (f) => `${f.hijo} pasa las tardes en el parque.` },
   iva: { texto: () => 'Que baje el IVA: la gente compra menos en la calle.', listo: (T) => T.w.policy.vat <= 0.19, gracias: () => 'Con el IVA más bajo volvió la clientela.' },
   empresa: { texto: (f) => `Que no cierre el negocio donde trabaja ${f.cabeza}.`, listo: (T, f) => { const e = empresaDe(T, f); return !!e && !enApuros(e); }, gracias: (f) => `El negocio de ${f.cabeza} salió del apuro.` },
   empleo: { texto: (f) => `Trabajo para ${f.cabeza}. Consigue más fácil si hay menos desempleo o si se capacita.`, listo: (T, f) => !!empresaDe(T, f), gracias: (f) => `${f.cabeza} volvió a tener salario.` },
@@ -397,10 +500,10 @@ function vivir(T, f, vivas) {
     const E = empresas(T).filter((x) => baldosaDe(T, x) && !enApuros(x));
     if (E.length) { const e = E[Math.floor(b * E.length)]; f.trabajo = e.id; contar(T, f, `${f.cabeza} consiguió trabajo en ${nombreDe(e)}.`); }
   }
-  const riesgo = (tieneAgua(T, f.barrio) ? 0.03 : 0.14) + 2 * r.sick, atiende = cerca(T, f.barrio.tile, 'hospital');
+  const riesgo = (tieneAgua(f.barrio, f.casa) ? 0.03 : 0.14) + 2 * r.sick, atiende = servicio(T, f.barrio.tile, f.casa, 'hospital') > 0;
   if (c < riesgo) {
     f.golpe = atiende ? 0.04 : 0.2;
-    contar(T, f, `${f.hijo ?? f.mayor} se enfermó${tieneAgua(T, f.barrio) ? '' : ' por el agua'}. ${atiende ? 'El hospital queda cerca y no perdieron días de trabajo.' : 'Perdieron días de trabajo buscando médico.'}`, atiende);
+    contar(T, f, `${f.hijo ?? f.mayor} se enfermó${tieneAgua(f.barrio, f.casa) ? '' : ' por el agua'}. ${atiende ? 'El médico queda cerca y no perdieron días de trabajo.' : 'Perdieron días de trabajo buscando médico.'}`, atiende);
   }
   const p = f.pedido;
   if (p && T.w.t - p.desde === 6) { f.bono = clamp(f.bono - 8, -30, 30); contar(T, f, 'Siguen esperando lo que pidieron.', false); }

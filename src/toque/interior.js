@@ -1,0 +1,126 @@
+// Por dentro de una baldosa: 8 × 8 lotes con casas, redes (tubería y calles) y obras pequeñas. Reglas puras de la cuadrícula: ni plata ni motor.
+// INV: un lote es c = fila * 8 + columna; la columna va con i (x del mundo) y la fila con j (z del mundo).
+// INV: las casas solo ocupan las columnas y filas 1 a 6: el borde queda libre y siempre hay por dónde rodearlas.
+import { hash } from '../game/map.js';
+
+export const N = 8, PASO = 0.11;   // PASO: lado del lote en baldosas (LOTE de v3d / 8)
+
+// ancho: lotes por lado. radio: en baldosas, desde el centro de la obra; puede salir a los barrios de al lado. tarda: trimestres.
+// `red`: se traza lote por lote desde la entrada y solo sirve si está conectada.
+export const CHICAS = {
+  tubo:    { nombre: 'Tubería', icono: 'globo', costo: 5, red: true, hace: 'Sale de la entrada del barrio. Una casa tiene agua si el tubo llega a su lado.' },
+  calle:   { nombre: 'Calle', icono: 'via', costo: 3, red: true, hace: 'Sale de la entrada del barrio. Sirve a las casas que quedan a su lado.' },
+  poste:   { nombre: 'Alumbrado', icono: 'sol', costo: 6, mant: 0, tarda: 0, ancho: 1, radio: 0.3, hace: 'Da la mitad de la seguridad que da la policía, a pocas casas.' },
+  salud:   { nombre: 'Puesto de salud', icono: 'salud', costo: 110, mant: 6, tarda: 1, ancho: 1, radio: 1.3, hace: 'Atiende lo sencillo: vale la mitad de un hospital.' },
+  escuela: { nombre: 'Escuela', icono: 'educacion', costo: 130, mant: 8, tarda: 1, ancho: 2, radio: 1.6, hace: 'Los niños de este barrio y de los de al lado estudian.' },
+  policia: { nombre: 'Puesto de policía', icono: 'seguridad', costo: 90, mant: 6, tarda: 1, ancho: 1, radio: 1.6, hace: 'Baja el crimen y el miedo aquí y en los barrios de al lado.' },
+  cancha:  { nombre: 'Cancha', icono: 'aprobacion', costo: 45, mant: 1, tarda: 0, ancho: 2, radio: 0.8, hace: 'Un sitio para jugar. Alcanza a todo el barrio.' },
+  parque:  { nombre: 'Parque', icono: 'corazon', costo: 15, mant: 0, tarda: 0, ancho: 1, radio: 0.27, hace: 'Un sitio para sentarse. Sirve a las casas cercanas.' },
+  tienda:  { nombre: 'Tienda', icono: 'tienda', costo: 15, mant: 0, tarda: 0, ancho: 1, radio: 0.27, hace: 'Las casas cercanas compran sin ir lejos. Paga arriendo según las casas que atiende.' },
+  mercado: { nombre: 'Mercado', icono: 'carrito', costo: 90, mant: 0, tarda: 1, ancho: 2, radio: 1.3, hace: 'Atiende este barrio y los de al lado. Paga arriendo según las casas que atiende.' },
+};
+
+const APELLIDOS = {
+  caribe: ['Pérez', 'Barrios', 'Cantillo', 'De la Hoz', 'Meza', 'Pushaina', 'Ariza', 'Charris', 'Polo', 'Orozco'],
+  antioquia: ['Restrepo', 'Londoño', 'Ospina', 'Arango', 'Vélez', 'Cardona', 'Henao', 'Zuluaga', 'Mejía', 'Montoya'],
+  andina: ['Rodríguez', 'Cifuentes', 'Forero', 'Chaparro', 'Bernal', 'Pinzón', 'Moreno', 'Quintero', 'Torres', 'Acosta'],
+  santanderes: ['Ardila', 'Rueda', 'Serrano', 'Pabón', 'Galvis', 'Contreras', 'Mantilla', 'Peñaranda', 'Ortiz', 'Gómez'],
+  pacifico: ['Caicedo', 'Hinestroza', 'Valencia', 'Riascos', 'Palacios', 'Murillo', 'Cuero', 'Asprilla', 'Rentería', 'Córdoba'],
+  llanos: ['Parales', 'Gaitán', 'Unda', 'Colmenares', 'Rey', 'Barragán', 'Curvelo', 'Ladino', 'Yepes', 'Rincón'],
+};
+
+const col = (c) => c % N, fila = (c) => Math.floor(c / N);
+export const vecinos = (c) => [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([a, b]) => [col(c) + a, fila(c) + b]).filter(([x, y]) => x >= 0 && y >= 0 && x < N && y < N).map(([x, y]) => y * N + x);
+// Centro de un lote (o de una obra de `ancho` lotes que empieza en él), en baldosas del mapa. c = null: el centro de la baldosa.
+export const posDe = (tile, c, ancho = 1) => (c == null ? { i: tile.i, j: tile.j } : { i: tile.i + (col(c) + ancho / 2 - N / 2) * PASO, j: tile.j + (fila(c) + ancho / 2 - N / 2) * PASO });
+export const celdas = (c, ancho = 1) => (col(c) + ancho > N || fila(c) + ancho > N ? null : Array.from({ length: ancho * ancho }, (_, k) => c + (k % ancho) + N * Math.floor(k / ancho)));
+
+// `ranchos`: true = casas de madera y zinc sin nada; false = barrio hecho, con todo trazado; null = lote sin casas.
+export function crearInterior(tile, ranchos) {
+  const { i, j } = tile, lado = Math.floor(hash(i, j, 41) * 4), p = 2 + Math.floor(hash(i, j, 42) * 4);
+  const I = { tile, entrada: [p, p * N + 7, 56 + p, p * N][lado], casas: [], obras: [], tubo: new Set(), calle: new Set(), que: new Map() };
+  if (ranchos == null) return I;
+  // INV: los mismos números con que viviendas.js reparte las casas en la baldosa, llevados al lote más cercano: el barrio no se ve distinto.
+  const cols = ranchos ? [1, 3, 4, 6] : [1, 3 + (i + j) % 2, 6], total = cols.length * 3;
+  const n = Math.round(ranchos ? 9 + 3 * hash(i, j, 5) : 6 + 2 * hash(i, j, 5));
+  const orden = Array.from({ length: total }, (_, k) => k).sort((a, b) => hash(i, j, 100 + a) - hash(i, j, 100 + b)).slice(0, n).sort((a, b) => a - b);
+  const A = APELLIDOS[tile.region], z = Math.floor(hash(i, j, 43) * A.length);
+  orden.forEach((k, m) => {
+    const c = cols[k % cols.length] + N * [1, 3 + Math.floor(hash(i, j, 300 + k) * 2), 6][Math.floor(k / cols.length)];
+    const casa = { c, nombre: `Los ${A[(z + m) % A.length]}${m >= A.length ? ' de abajo' : ''}`, informal: ranchos, titulo: ranchos ? null : -1, mia: false };
+    I.casas.push(casa); I.que.set(c, { casa });
+  });
+  if (!ranchos) { completar(I, 'tubo'); completar(I, 'calle'); }
+  return I;
+}
+export const vacio = (I) => !I.casas.length && !I.obras.length;
+
+// ------------------------------------------------------------ redes
+
+const cabe = (I, k, c) => k === 'tubo' || !I.que.has(c);   // el tubo va por debajo de todo; la calle necesita el lote libre
+// Lotes de la red que sí llegan a la entrada.
+export function conectados(I, k) {
+  const red = I[k], si = new Set(), cola = red.has(I.entrada) ? [I.entrada] : [];
+  for (const c of cola) { if (si.has(c)) continue; si.add(c); for (const v of vecinos(c)) if (red.has(v)) cola.push(v); }
+  return si;
+}
+const llega = (si, c) => si.has(c) || vecinos(c).some((v) => si.has(v));
+// Casas que la red atiende. TRAMPA: se guarda hasta que cambie la red; quien toque I.tubo o I.calle llama a cambio(I).
+export function conRed(I, k) {
+  I.cache ??= {};
+  if (!I.cache[k]) { const si = conectados(I, k); I.cache[k] = new Set(I.casas.filter((h) => llega(si, h.c))); }
+  return I.cache[k];
+}
+export const cambio = (I) => { I.cache = null; };
+
+// Lotes que faltan para llevar la red hasta c por el camino más corto (los tramos sueltos que ya estén no cuentan). [] si ya llega; null si no hay paso.
+export function camino(I, k, c) {
+  const si = conectados(I, k), casa = I.que.get(c)?.casa;
+  if (casa ? llega(si, c) : si.has(c)) return [];
+  if (!casa && !cabe(I, k, c)) return null;
+  const fin = (x) => (casa ? x === c || vecinos(c).includes(x) : x === c);
+  const costo = new Map(), de = new Map();
+  let frente = si.size ? [...si] : cabe(I, k, I.entrada) ? [I.entrada] : [];
+  for (const x of frente) costo.set(x, si.has(x) || I[k].has(x) ? 0 : 1);
+  while (frente.length) {
+    frente.sort((a, b) => costo.get(a) - costo.get(b));
+    const x = frente.shift();
+    if (fin(x)) { const r = []; for (let y = x; y != null; y = de.get(y)) if (!I[k].has(y)) r.push(y); return r.reverse(); }
+    for (const v of vecinos(x)) {
+      if (!cabe(I, k, v)) continue;
+      const n = costo.get(x) + (I[k].has(v) ? 0 : 1);
+      if (n < (costo.get(v) ?? Infinity)) { costo.set(v, n); de.set(v, x); if (!frente.includes(v)) frente.push(v); }
+    }
+  }
+  return null;
+}
+// Lleva la red a todas las casas que se pueda, siempre a la que quede más cerca. Devuelve cuántos lotes trazó.
+export function completar(I, k) {
+  let n = 0;
+  for (;;) {
+    const r = I.casas.filter((h) => !conRed(I, k).has(h)).map((h) => camino(I, k, h.c)).filter(Boolean).sort((a, b) => a.length - b.length)[0];
+    if (!r) return n;
+    for (const c of r) I[k].add(c);
+    n += r.length; cambio(I);
+  }
+}
+
+// ------------------------------------------------------------ obras pequeñas
+
+export function porQueNo(I, tipo, c) {
+  const L = celdas(c, CHICAS[tipo].ancho);
+  if (!L) return 'No cabe: se sale del borde.';
+  if (L.includes(I.entrada)) return 'Es la entrada: por ahí llegan la calle y el agua.';
+  if (L.some((x) => I.que.has(x) || I.calle.has(x))) return CHICAS[tipo].ancho > 1 ? 'No cabe: necesita cuatro lotes libres.' : 'Ese lote está ocupado.';
+  return null;
+}
+export function ponerObra(I, tipo, c, listaEn) {
+  const o = { tipo, c, listaEn, tile: I.tile, pos: posDe(I.tile, c, CHICAS[tipo].ancho) };
+  I.obras.push(o);
+  for (const x of celdas(c, CHICAS[tipo].ancho)) I.que.set(x, { obra: o });
+  return o;
+}
+export function quitarObra(I, o) {
+  I.obras = I.obras.filter((x) => x !== o);
+  for (const [c, q] of I.que) if (q.obra === o) I.que.delete(c);
+}

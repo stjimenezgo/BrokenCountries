@@ -1,5 +1,6 @@
 // Reglas de «en el terreno» (src/toque/reglas.js). node tools/toque.prueba.js  → sale con código 1 si algo falla.
 import * as R from '../src/toque/reglas.js';
+import { CHICAS, conRed, crearInterior, porQueNo } from '../src/toque/interior.js';
 import { step } from '../src/model.js';
 import { buildMap } from '../src/game/map.js';
 import { Ocupacion } from '../src/game/ocupacion.js';
@@ -16,6 +17,8 @@ function partida(seed = 1, policy = {}, region = 'pacifico') {
 const rico = (T) => { T.caja.fondo = 1e5; T.caja.quedan = 99; };
 const barrio = (T, n = 0) => [...T.barrios.values()][n];
 const empresas = (T) => T.w.firms.filter((f) => f.region === T.region.idx && R.baldosaDe(T, f));
+// Pone una obra pequeña en el primer lote donde quepa.
+const dentro = (T, k, tile) => { const I = R.entrar(T, tile); for (let c = 0; c < 64; c++) if (!porQueNo(I, k, c)) return R.hacerDentro(T, k, tile, c); return { ok: false }; };
 let fallas = 0;
 const prueba = (nombre, fn) => { let ok = false, por = ''; try { ok = fn(); } catch (e) { por = ` (${e.message})`; } if (!ok) fallas++; console.log(`${ok ? 'ok   ' : 'FALLA'}  ${nombre}${por}`); };
 
@@ -25,7 +28,7 @@ prueba('sin tocar nada, el país es el mismo del motor solo (32 trimestres, idé
   return JSON.stringify([p.w.hist, p.w.regions, p.w.firms]) === JSON.stringify([w.hist, w.regions, w.firms]);
 }));
 prueba('las mismas acciones con la misma semilla dan la misma partida', () => {
-  const una = () => { const p = partida(2); R.hacer(p.T, 'agua', barrio(p.T).tile); R.hacer(p.T, 'colegio', R.lotesLibres(p.T)[0]); p.pasar(12); return JSON.stringify([p.T.hist, p.w.hist.at(-1), p.T.familias.map((f) => f.historia), p.Q.hist]); };
+  const una = () => { const p = partida(2); R.hacer(p.T, 'agua', barrio(p.T).tile); dentro(p.T, 'escuela', barrio(p.T).tile); R.hacer(p.T, 'via', R.lotesLibres(p.T)[0]); p.pasar(12); return JSON.stringify([p.T.hist, p.w.hist.at(-1), p.T.familias.map((f) => f.historia), p.Q.hist]); };
   return una() === una();
 });
 prueba('cinco acciones por trimestre; la sexta no se puede y al pasar el trimestre vuelven', () => {
@@ -47,7 +50,7 @@ prueba('lo que se gasta lo paga el presupuesto del país', () => {
 prueba('importa dónde se pone: el hospital solo mejora los barrios que alcanza', () => {
   const p = partida(); rico(p.T);
   const lote = R.lotesLibres(p.T).sort((a, b) => R.alcance(p.T, 'hospital', b).barrios.length - R.alcance(p.T, 'hospital', a).barrios.length)[0];
-  const cerca = new Set(R.alcance(p.T, 'hospital', lote).barrios), antes = new Map([...p.T.barrios.values()].map((b) => [b, R.vida(p.T, b).partes.find((x) => x[0] === 'Hospital cerca')[2]]));
+  const cerca = new Set(R.alcance(p.T, 'hospital', lote).barrios), antes = new Map([...p.T.barrios.values()].map((b) => [b, R.vida(p.T, b).partes.find((x) => x[0] === 'Médico cerca')[2]]));
   R.hacer(p.T, 'hospital', lote); const enObra = [...cerca].some((b) => R.cerca(p.T, b.tile, 'hospital')); p.pasar(2);
   const con = [...p.T.barrios.values()].filter((b) => R.cerca(p.T, b.tile, 'hospital'));
   return !enObra && cerca.size > 0 && cerca.size < p.T.barrios.size && con.length === cerca.size && con.every((b) => cerca.has(b) && !antes.get(b));
@@ -55,7 +58,7 @@ prueba('importa dónde se pone: el hospital solo mejora los barrios que alcanza'
 prueba('con hospital y policía la región tiene mejor salud y menos crimen que sin ellos', () => {
   const a = partida(4), b = partida(4); rico(b.T);
   const mejor = (k) => R.lotesLibres(b.T).sort((x, y) => R.alcance(b.T, k, y).barrios.length - R.alcance(b.T, k, x).barrios.length)[0];
-  R.hacer(b.T, 'hospital', mejor('hospital')); R.hacer(b.T, 'policia', mejor('policia'));
+  R.hacer(b.T, 'hospital', mejor('hospital')); for (const x of [...b.T.barrios.values()].slice(0, 12)) dentro(b.T, 'policia', x.tile);
   a.pasar(12); b.pasar(12);
   return b.T.region.health > a.T.region.health + 0.03 && b.T.region.crime < a.T.region.crime - 0.02;
 });
@@ -79,9 +82,9 @@ prueba('con títulos y agua, el barrio arregla sus casas a los dos trimestres; c
 prueba('ninguna empresa nueva tapa un barrio ni una obra; el barrio reubicado queda en su lote', () => {
   for (const seed of [1, 2, 3, 4]) {
     const p = partida(seed); rico(p.T);
-    const L = R.lotesLibres(p.T); R.hacer(p.T, 'parque', L[0]); R.hacer(p.T, 'via', L[1]); const b = barrio(p.T, 3); R.hacer(p.T, 'reubicar', b.tile, L[2]);
+    const L = R.lotesLibres(p.T); dentro(p.T, 'parque', L[0]); R.hacer(p.T, 'via', L[1]); const b = barrio(p.T, 3); R.hacer(p.T, 'reubicar', b.tile, L[2]);
     if (b.tile !== L[2]) return false;
-    for (let i = 0; i < 40; i++) { p.pasar(); const v = [...p.oc.slots.values()].map((s) => s.tile.idx); if (new Set(v).size !== v.length || v.some((x) => p.T.barrios.has(x) || p.T.fijas.obras.has(x))) return false; }
+    for (let i = 0; i < 40; i++) { p.pasar(); const v = [...p.oc.slots.values()].map((s) => s.tile.idx); if (new Set(v).size !== v.length || v.some((x) => p.T.barrios.has(x) || p.T.fijas.obras.has(x) || x === L[0].idx)) return false; }
   }
   return true;
 });
@@ -104,7 +107,7 @@ prueba('jugar bien se nota: a los cuatro años el apoyo sube 15 puntos frente a 
     const a = partida(s), b = partida(s); a.pasar(16);
     for (let t = 0; t < 16; t++) {
       for (const f of b.T.familias) if (['agua', 'titulos', 'calles'].includes(f.pedido?.k)) R.hacer(b.T, f.pedido.k, f.barrio.tile);
-      for (const k of ['policia', 'colegio', 'hospital']) if (b.T.obras.filter((o) => o.tipo === k).length < 1) { const L = R.lotesLibres(b.T).sort((x, y) => R.alcance(b.T, k, y).barrios.length - R.alcance(b.T, k, x).barrios.length)[0]; R.hacer(b.T, k, L); }
+      for (const f of b.T.familias) for (const k of ['policia', 'escuela', 'salud']) if (!f.barrio.I.obras.some((o) => o.tipo === k)) dentro(b.T, k, f.barrio.tile);
       for (const x of b.T.barrios.values()) for (const k of ['agua', 'titulos', 'calles']) if (b.T.caja.quedan && !R.motivo(b.T, k, { b: x })) R.hacer(b.T, k, x.tile);
       b.pasar();
     }
@@ -123,7 +126,7 @@ prueba('las seis regiones: dos familias con barrio y pedido, nombres sin huecos 
 prueba('una sola caja: lo que se gasta en una región falta en otra', () => {
   const p = partida(), c = p.Q.regiones.get('caribe'); p.T.caja.fondo = 1e5;
   for (let i = 0; i < 5; i++) R.hacer(p.T, 'agua', barrio(p.T, i).tile);
-  return !R.hacer(c, 'parque', R.lotesLibres(c)[0]).ok && c.caja.fondo === 1e5 - 550;
+  return !R.hacer(c, 'via', R.lotesLibres(c)[0]).ok && c.caja.fondo === 1e5 - 550;
 });
 prueba('sin lotes libres se compra un predio: queda apartado, se puede construir y ninguna empresa lo toma', () => ['antioquia', 'andina', 'santanderes'].every((id) => {
   const p = partida(1, {}, id); rico(p.T);
@@ -132,7 +135,7 @@ prueba('sin lotes libres se compra un predio: queda apartado, se puede construir
   p.sync(); p.pasar(6);
   if (R.queHay(p.T, t).tipo !== 'lote' || [...p.oc.slots.values()].some((s) => s.tile === t)) return false;
   p.T.caja.fondo = 1e5;
-  return R.hacer(p.T, 'colegio', t).ok && R.queHay(p.T, t).tipo === 'obra';
+  return R.hacer(p.T, 'hospital', t).ok && R.queHay(p.T, t).tipo === 'obra';
 }));
 prueba('un barrio no se muda a otra región', () => {
   const p = partida(); rico(p.T); const x = R.hacer(p.T, 'reubicar', barrio(p.T).tile, R.lotesLibres(p.Q.regiones.get('caribe'))[0]);
@@ -151,6 +154,59 @@ prueba('jugar bien en el país sube la aprobación nacional: entre 3 y 12 puntos
     return A(b) - A(a);
   });
   return dif.every((d) => d > 3 && d < 12);
+});
+// ---- por dentro
+prueba('mirar todos los barrios y lotes por dentro no cambia ninguna cifra', () => {
+  const a = partida(3), b = partida(3);
+  for (let t = 0; t < 8; t++) { for (const T of b.Q.regiones.values()) for (const x of T.map.byRegion[T.region.id]) if (R.entrar(T, x)) R.salir(T, x); a.pasar(); b.pasar(); }
+  const f = (p) => JSON.stringify([p.w.hist, p.w.regions, p.w.firms, p.Q.hist, p.Q.caja]);
+  return f(a) === f(b);
+});
+prueba('el tubo suelto no da agua: solo cuenta conectado a la entrada, y si se corta la casa la pierde', () => {
+  const p = partida(), b = barrio(p.T), t = b.tile, I = b.I; p.T.caja.fondo = 1e5;
+  const lejos = I.casas.at(-1); I.tubo.add(lejos.c); I.cache = null;
+  if (R.tieneAgua(b, lejos)) return false;
+  const x = R.hacerDentro(p.T, 'tubo', t, lejos.c);
+  if (!x.ok || !R.tieneAgua(b, lejos) || !I.tubo.has(I.entrada)) return false;
+  R.hacerDentro(p.T, 'quitar', t, I.entrada);
+  return !R.tieneAgua(b, lejos);
+});
+prueba('por dentro se gasta plata y no acciones; trazar uno mismo cuesta menos que contratarlo', () => {
+  const p = partida(), b = barrio(p.T), f0 = p.T.caja.fondo;
+  for (const k of ['tubo', 'calle']) for (const h of [...b.I.casas].sort((x, y) => R.plan(p.T, k, b.tile, x.c).costo - R.plan(p.T, k, b.tile, y.c).costo)) R.hacerDentro(p.T, k, b.tile, h.c);
+  const g = f0 - p.T.caja.fondo;
+  return conRed(b.I, 'tubo').size === b.I.casas.length && conRed(b.I, 'calle').size === b.I.casas.length && g > 60 && g < 180 && p.T.caja.quedan === R.ACCIONES && Math.abs(p.w.settlement * p.w.hist.at(-1).gdp * 250 - g) < 1e-6;
+});
+prueba('el agua llega casa por casa: la vida del barrio sube según cuántas la tienen', () => {
+  const p = partida(), b = barrio(p.T), v0 = R.vida(p.T, b).valor; R.hacerDentro(p.T, 'tubo', b.tile, b.I.casas[0].c);
+  const n = conRed(b.I, 'tubo').size, t = b.I.casas.length;
+  return n >= 1 && n < t && Math.abs(R.vida(p.T, b).valor - v0 - 14 * n / t) < 1e-9;
+});
+prueba('una obra pequeña no cabe encima de una casa, de una calle, de la entrada ni fuera del borde', () => {
+  const I = crearInterior(barrio(partida().T).tile, false), calle = [...I.calle].find((c) => c !== I.entrada);
+  return [I.casas[0].c, calle, I.entrada].every((c) => porQueNo(I, 'parque', c)) && !!porQueNo(I, 'escuela', 63) && Object.keys(CHICAS).filter((k) => !CHICAS[k].red).every((k) => Array.from({ length: 64 }, (_, c) => c).some((c) => !porQueNo(I, k, c)));
+});
+prueba('la escuela sirve a los barrios de al lado, y el alumbrado solo a las casas cercanas', () => {
+  const p = partida(), b = barrio(p.T, 3); p.T.caja.fondo = 1e5;
+  const con = (k) => [...p.T.barrios.values()].filter((x) => x.I.casas.some((h) => R.servicio(p.T, x.tile, h, k) > 0));
+  dentro(p.T, 'escuela', b.tile); const antes = con('colegio').length; dentro(p.T, 'poste', b.tile); p.pasar();
+  const luz = b.I.casas.filter((h) => R.servicio(p.T, b.tile, h, 'policia') > 0).length;
+  return antes === 0 && con('colegio').length > 1 && con('colegio').includes(b) && luz < b.I.casas.length;
+});
+prueba('las tiendas pagan arriendo por casa atendida, sin contar dos veces la misma casa', () => {
+  const p = partida(), b = barrio(p.T); p.T.caja.fondo = 1e5; dentro(p.T, 'mercado', b.tile); p.pasar(); const una = R.aporte(p.T).entra;
+  dentro(p.T, 'tienda', b.tile); const dos = R.aporte(p.T).entra;   // sus casas ya las atiende el mercado
+  return una >= 0.25 * b.I.casas.length && una === dos;
+});
+prueba('con el acueducto cerca la tubería cuesta la quinta parte', () => {
+  const p = partida(); rico(p.T); const L = R.lotesLibres(p.T).sort((a, b) => R.alcance(p.T, 'acueducto', b).barrios.length - R.alcance(p.T, 'acueducto', a).barrios.length)[0], b = R.alcance(p.T, 'acueducto', L).barrios[0];
+  const c = b.I.casas[0].c, a = R.plan(p.T, 'tubo', b.tile, c).costo; R.hacer(p.T, 'acueducto', L); p.pasar(2);
+  return Math.abs(R.plan(p.T, 'tubo', b.tile, c).costo - a / 5) < 1e-9;
+});
+prueba('un lote con obras pequeñas ya no recibe una obra grande; vacío, sí', () => {
+  const p = partida(); rico(p.T); const [a, b] = R.lotesLibres(p.T); R.entrar(p.T, a); R.salir(p.T, a);
+  dentro(p.T, 'parque', b);
+  return R.hacer(p.T, 'via', a).ok && !R.hacer(p.T, 'via', b).ok && !R.lotesLibres(p.T).includes(b);
 });
 console.log(fallas ? `${fallas} fallas` : 'Todo en orden');
 process.exitCode = fallas ? 1 : 0;

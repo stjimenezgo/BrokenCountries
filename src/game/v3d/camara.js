@@ -19,6 +19,7 @@ import { lerp, clamp, suave, facil, aMundo } from './comun.js';
 
 const RAD = Math.PI / 180, D_MIN = 3.5, CAJA = 14, ELEV_GENERAL = 47 * RAD, ELEV_VERTICAL = 58 * RAD;   // general ~47°: así lo jugable llena ≥ 80 % del ancho y ≥ 90 % del alto; en vertical sube a 58° para llenar más alto
 const ELEV_PANO = 17 * RAD, FOV_PANO = 52, ELEV_FONDO = 17 * RAD, FOV_FONDO = 56;   // panorama: ver el cabecero del archivo
+const ELEV_DENTRO = 52 * RAD, D_MIN_DENTRO = 1.3;                                    // por dentro de una baldosa: más desde arriba y más cerca
 const ELEV_FONDO_CORTO = 36 * RAD;                                                  // fondo con la zona libre baja (celular con la ventana de título): el horizonte no cabe y el país quedaba tras el panel
 const D_MAX_K = 1.7, PANO_D0 = 1.1, PANO_D1 = 1.7;                                  // múltiplos de dAjuste: zoom máximo y rampa del panorama (a 2,1× el país era un punto y se veían los bordes del mundo)
 const FONDO_K = 0.85, FONDO_DESV = 0.1;                                            // fondo: distancia = 0,85 de la que encaja el país y el país queda 10 % de la zona más abajo, para que el horizonte caiga en el tercio superior
@@ -44,6 +45,8 @@ export function crearCamara(ctx) {
   let velAz = 0, pivoteGiro = null;             // inercia del giro (rad/s) y su punto fijo
   let fondoK = 0, fondoPivote = null;           // mezcla hacia el panorama de fondo (0..1) y punto sobre el que orbita el fondo
   let fovBase = cam.fov, fovPuesto = cam.fov;   // FOV de Vista3D y el último que puso esta cámara
+  let dentro = null, dentroK = 0, afuera = null;   // baldosa que se mira por dentro, su mezcla (0..1) y la pose a la que se vuelve al salir
+  const dMin = () => (dentro ? D_MIN_DENTRO : D_MIN);
   let pendiente = null, hoverPend = null;       // región por traer a la zona y puntero por avisar (una vez por cuadro)
   let toqueAnt = null;
   const tactilPrevio = canvas.style.touchAction;
@@ -72,7 +75,7 @@ export function crearCamara(ctx) {
   // TRAMPA: con cabeceo 17° y FOV 56° el horizonte cae al 21 % del alto; si la zona libre acaba por encima, el pivote no tiene suelo bajo
   // ese píxel (puntoSuelo = null, fijarPunto no hace nada) y el país se queda tras la ventana. Zona corta (< 55 % del alto): se mira más hacia abajo.
   const elevFondo = () => { const z = zonaPx(); return (z.y1 - z.y0) < 0.55 * z.H ? ELEV_FONDO_CORTO : ELEV_FONDO; };
-  const elevActual = () => lerp(lerp(elevDe(api.distancia, api.dAjuste, vertical()), ELEV_PANO, panoJuego()), elevFondo(), suave(0, 1, fondoK));
+  const elevActual = () => lerp(lerp(lerp(elevDe(api.distancia, api.dAjuste, vertical()), ELEV_PANO, panoJuego()), ELEV_DENTRO, suave(0, 1, dentroK)), elevFondo(), suave(0, 1, fondoK));
   const fovActual = () => lerp(lerp(fovBase, FOV_PANO, panoJuego()), FOV_FONDO, suave(0, 1, fondoK));
   // Si alguien más (Vista3D al medir) cambió el FOV, ese valor es la nueva base.
   const leerFovBase = () => { if (Math.abs(cam.fov - fovPuesto) > 1e-3) { fovBase = cam.fov; fovPuesto = cam.fov; } };
@@ -178,7 +181,7 @@ export function crearCamara(ctx) {
     // deja ~2 % de aire en el lado que manda.
     let d = 500;
     for (let pasada = 0; pasada < 3; pasada++) {
-      let lo = D_MIN, hi = pasada ? Math.min(500, d * 1.15) : 500;
+      let lo = dMin(), hi = pasada ? Math.min(500, d * 1.15) : 500;
       for (let it = 0; it < 26; it++) {
         const m = (lo + hi) / 2;
         ponerPose(t, m, az, elevDeD(m));
@@ -233,6 +236,7 @@ export function crearCamara(ctx) {
   }
 
   api.fit = function fit({ animar = false } = {}) {
+    dentro = afuera = null;
     const az = rumbo();
     const { t, d } = encajar(puntosGenerales(), az, () => (vertical() ? ELEV_VERTICAL : ELEV_GENERAL));
     api.dAjuste = d;
@@ -243,7 +247,25 @@ export function crearCamara(ctx) {
     if (animar && !reducido()) { vel.x = vel.z = velAz = 0; vuelo = { a: estadoActual(), b: fin, t: 0, ms: 800, anc: null }; }
     else { vuelo = null; aplicar(fin); }
   };
-  api.recenter = function recenter() { api.fit(); };
+  api.recenter = function recenter() { if (dentro) api.entrar(dentro); else api.fit(); };
+  // Baja a una baldosa hasta que llene la zona libre; con null vuelve a donde estaba.
+  // En vertical la baldosa va derecha (no en rombo): así cada lote mide lo que un dedo.
+  api.entrar = function entrar(tile) {
+    if (!tile && !dentro) return;
+    let fin = afuera;
+    if (tile) {
+      afuera ??= estadoActual();
+      dentro = tile;
+      const giro = Math.PI / 2, desfase = vertical() ? 0 : giro / 2, az = Math.round((api.az - desfase) / giro) * giro + desfase;
+      const y = relieve.alturaLote(tile), p = [];
+      for (const a of [-0.45, 0.45]) for (const b of [-0.45, 0.45]) for (const h of [0, 0.1]) p.push(new THREE.Vector3(tile.i - 12.5 + a, y + h, tile.j - 12.5 + b));
+      const { t, d } = encajar(p, az, () => ELEV_DENTRO);
+      fin = { x: t.x, y: t.y, z: t.z, dist: d, az };
+      pose();   // encajar() deja la cámara en una pose de prueba
+    } else dentro = afuera = null;
+    api.autoFit = false; vel.x = vel.z = velAz = 0; zoomAnc = null;
+    if (reducido()) { vuelo = null; dentroK = dentro ? 1 : 0; aplicar(fin); } else vuelo = { a: estadoActual(), b: fin, t: 0, ms: 800, anc: null };
+  };
 
   // Fracción de la zona segura que ocupan los puntos de encuadre con la pose actual (para pruebas).
   api.cobertura = function cobertura() {
@@ -309,13 +331,13 @@ export function crearCamara(ctx) {
   // Zoom suavizado (τ = 0,12 s) que mantiene bajo el cursor el punto del suelo que estaba bajo él al empezar.
   api.zoomAt = function zoomAt(sx, sy, k) {
     vuelo = null; api.autoFit = false; vel.x = vel.z = 0;
-    metaDist = clamp(metaDist / k, D_MIN, D_MAX_K * api.dAjuste);
+    metaDist = clamp(metaDist / k, dMin(), D_MAX_K * api.dAjuste);
     const P = puntoBajo(sx, sy);
     zoomAnc = P ? { P, sx, sy } : null;
     if (reducido()) { api.distancia = metaDist; pose(); if (zoomAnc) fijarPunto(P, sx, sy); zoomAnc = null; }
   };
   api.zoomBy = function zoomBy(k) { const z = zonaPx(); api.zoomAt(z.cx, z.cy, k); };
-  function zoomDirecto(k) { api.distancia = clamp(api.distancia / k, D_MIN, D_MAX_K * api.dAjuste); metaDist = api.distancia; zoomAnc = null; }
+  function zoomDirecto(k) { api.distancia = clamp(api.distancia / k, dMin(), D_MAX_K * api.dAjuste); metaDist = api.distancia; zoomAnc = null; }
 
   // ------------------------------------------------------------ región tapada por el panel
   // Si la capital de la región elegida queda fuera de la zona libre (zona menos panel), el objetivo se corre 600 ms lo justo.
@@ -474,6 +496,8 @@ export function crearCamara(ctx) {
     dt = clamp(dt, 0, 0.1);
     const objK = _modo === 'fondo' ? 1 : 0;
     if (fondoK !== objK) { fondoK = reducido() ? objK : haciaValor(fondoK, objK, dt / (objK ? 1.2 : 0.8)); sucia = true; if (!vuelo) pose(); }
+    const objD = dentro ? 1 : 0;
+    if (dentroK !== objD) { dentroK = haciaValor(dentroK, objD, dt / 0.8); sucia = true; if (!vuelo) pose(); }
     if (vuelo) {
       vuelo.t += dt * 1000;
       const k = facil.entradaSalida(vuelo.t / vuelo.ms), { a, b, anc } = vuelo;

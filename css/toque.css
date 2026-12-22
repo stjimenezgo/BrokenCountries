@@ -55,6 +55,12 @@
 .tq-flota { padding: 0.12rem 0.5rem; border-radius: 0.5rem; background: #0a0e16; font-size: 1rem; font-weight: 700; }
 #toque-capa .su { color: var(--ok); } #toque-capa .ba { color: var(--bad); }
 
+.en-dentro .v3d-capa { display: none; }   /* los nombres de las regiones estorban por dentro */
+.en-dentro #toque-obras { flex-wrap: wrap; justify-content: center; }
+.en-dentro #toque-obras button { min-width: 5.5rem; padding: 0.4rem 0.35rem; font-size: 0.82rem; } .en-dentro #toque-obras svg { width: 1.35rem; height: 1.35rem; }
+.tq-partes .medio { color: var(--ink2); } .tq-partes .medio svg, .tq-partes .medio em { color: var(--warn); }
+.tq-tira { display: none; }
+
 @media (max-width: 760px) {
   #toque-obras { display: none; }   /* en el celular se construye tocando el lote */
   #toque-lado { left: 0; right: 0; top: auto; bottom: calc(var(--dock-h) + env(safe-area-inset-bottom)); width: auto; max-height: 50vh; border-radius: 1.1rem 1.1rem 0 0; background: #101826; }
@@ -69,4 +75,9 @@
   #toque-lado.abierto .tq-pie { display: none; }
   body:has(#toque-lado.abierto:not([hidden])) .g-zoom { display: none; }
   .tq-pie { padding: 0.55rem 0.85rem 0.7rem; }
+  .en-dentro .g-zoom { display: none; }   /* taparía lotes; con dos dedos se acerca */
+  .tq-tira { display: flex; flex: none; gap: 0.4rem; overflow-x: auto; padding: 0.55rem 0.85rem 0; scrollbar-width: none; }
+  .tq-tira button { flex: none; flex-direction: column; gap: 0.1rem; min-width: 5.2rem; min-height: var(--tap); padding: 0.35rem 0.4rem; font-size: 0.78rem; line-height: 1.1; } .tq-tira svg { width: 1.3rem; height: 1.3rem; color: var(--oro); }
+  .tq-tira button.on { border-color: var(--oro); background: #4a3c1c; }
+  #toque-lado.abierto .tq-tira, .en-dentro .tq-acc { display: none; }
 }

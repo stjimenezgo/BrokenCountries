@@ -1,9 +1,10 @@
-// Obras puestas por quien juega «en el terreno» (src/toque/): seis tipos, con su etapa en construcción, y el resaltado de baldosas.
+// Obras puestas por quien juega «en el terreno» (src/toque/): tres tipos, con su etapa en construcción, y el resaltado de baldosas.
 // INV: el contenido sale de cambios.oc.fijas.obras (idx → { tipo, tile, listaEn }); sin fijas (las demás partidas) no dibuja nada.
 // INV: usa los lotes de ciudad(ctx) y registra sus piezas: el clic sobre una obra da su baldosa sin código aparte.
 import * as THREE from 'three';
 import { LOTE, PALETA, PISO, clamp, facil, hash } from './comun.js';
 import { ciudad, registrar, olvidar } from './materiales.js';
+import { PASO, posDe } from '../../toque/interior.js';
 
 const T0 = 0.014, MS = 900;
 const BLANCO = '#f2f4f5', ROJO = '#d8323f', AZUL = '#2f6fd0', AGUA = '#3aa7d8', PASTO = '#5f9e3f', GRIS = '#8c9096', ASFALTO = '#3d4249', AMARILLO = '#ffc23d', LADRILLO = '#c96f43';
@@ -17,29 +18,12 @@ const DIBUJO = {
     p(L.liso, -0.22, T0, 0.24, 0.12, 0.05, 0.055, '#ffffff'); p(L.emi, -0.22, T0 + 0.05, 0.24, 0.03, 0.012, 0.03, ROJO);
     p(L.copa, -0.36, T0, 0.34, 0.12, 0.14, 0.12, PASTO); p(L.copa, 0.02, T0, 0.36, 0.1, 0.12, 0.1, PASTO);
   },
-  colegio(p, L) {
-    p(L.fach, 0, T0, -0.28, 0.74, 3 * PISO, 0.2, '#f4c95d'); p(L.fach, -0.29, T0, 0.05, 0.17, 2 * PISO, 0.46, '#f4c95d'); p(L.fach, 0.29, T0, 0.05, 0.17, 2 * PISO, 0.46, '#f4c95d');
-    p(L.teja, 0, T0 + 3 * PISO, -0.28, 0.24, 0.07, 0.78, PALETA.suelo.teja, Math.PI / 2); p(L.teja, -0.29, T0 + 2 * PISO, 0.05, 0.2, 0.055, 0.5, PALETA.suelo.teja); p(L.teja, 0.29, T0 + 2 * PISO, 0.05, 0.2, 0.055, 0.5, PALETA.suelo.teja);
-    p(L.liso, 0, T0, 0.08, 0.32, 0.006, 0.34, '#3f8f6b'); p(L.liso, 0, T0 + 0.006, 0.08, 0.3, 0.002, 0.012, BLANCO);
-    p(L.met, 0, T0, 0.37, 0.012, 0.3, 0.012, '#dfe5e8'); p(L.ban, 0.006, T0 + 0.21, 0.37, 0.12, 0.08, 0.1, AMARILLO);
-  },
-  policia(p, L) {
-    p(L.fach, -0.08, T0, -0.1, 0.5, 3 * PISO, 0.36, BLANCO); p(L.liso, -0.08, T0 + 3 * PISO, -0.1, 0.52, 0.03, 0.38, AZUL);
-    p(L.fach, 0.27, T0, -0.2, 0.15, 6 * PISO, 0.15, AZUL); p(L.liso, 0.27, T0 + 6 * PISO, -0.2, 0.19, 0.02, 0.19, BLANCO); p(L.emi, 0.27, T0 + 6 * PISO + 0.02, -0.2, 0.06, 0.04, 0.06, '#5cc8ff');
-    for (const x of [-0.24, -0.06, 0.12]) { p(L.liso, x, T0, 0.24, 0.07, 0.035, 0.14, BLANCO); p(L.liso, x, T0 + 0.035, 0.24, 0.06, 0.02, 0.07, AZUL); p(L.emi, x, T0 + 0.055, 0.24, 0.04, 0.008, 0.015, ROJO); }
-  },
   via(p, L) {
     p(L.liso, 0, T0, 0, LOTE, 0.008, 0.34, ASFALTO); p(L.liso, 0, T0, 0, 0.34, 0.009, LOTE, ASFALTO);
     for (let k = -3; k <= 3; k++) if (k) { p(L.liso, k * 0.12, T0 + 0.009, 0, 0.06, 0.002, 0.014, AMARILLO); p(L.liso, 0, T0 + 0.009, k * 0.12, 0.014, 0.002, 0.06, AMARILLO); }
     for (const [x, z] of [[-0.31, -0.31], [0.31, 0.31], [-0.31, 0.31], [0.31, -0.31]]) p(L.liso, x, T0, z, 0.24, 0.02, 0.24, PASTO);
     p(L.liso, -0.28, T0 + 0.01, 0.08, 0.2, 0.07, 0.075, ROJO); p(L.liso, 0.26, T0 + 0.01, -0.08, 0.17, 0.08, 0.075, BLANCO); p(L.liso, 0.375, T0 + 0.01, -0.08, 0.05, 0.055, 0.07, AZUL);
     for (const [x, z] of [[-0.21, -0.21], [0.21, 0.21]]) { p(L.met, x, T0, z, 0.012, 0.22, 0.012, GRIS); p(L.emi, x, T0 + 0.22, z, 0.05, 0.01, 0.02, '#ffe7a8'); }
-  },
-  parque(p, L) {
-    p(L.liso, 0, T0, 0, LOTE * 0.98, 0.01, LOTE * 0.98, PASTO); p(L.liso, 0, T0 + 0.01, 0, LOTE * 0.98, 0.003, 0.07, '#d9c39a'); p(L.liso, 0, T0 + 0.01, 0, 0.07, 0.003, LOTE * 0.98, '#d9c39a');
-    p(L.cilL, 0, T0 + 0.01, 0, 0.26, 0.02, 0.26, '#cfd6d9'); p(L.cilL, 0, T0 + 0.03, 0, 0.21, 0.004, 0.21, AGUA); p(L.cilL, 0, T0 + 0.03, 0, 0.03, 0.09, 0.03, '#cfd6d9');
-    [[-0.3, -0.3], [-0.18, -0.34], [-0.34, -0.17], [0.3, 0.3], [0.32, 0.16], [0.3, -0.32], [0.17, -0.3], [-0.31, 0.33]].forEach(([x, z], k) => { const h = 0.12 + 0.07 * hash(k, 3); p(L.met, x, T0, z, 0.02, 0.07, 0.02, '#6b4a2e'); p(L.copa, x, T0 + 0.05, z, h, h * 1.2, h, k % 3 ? '#4d8f3a' : '#74b04a'); });
-    p(L.met, -0.2, T0, 0.2, 0.012, 0.13, 0.012, ROJO); p(L.met, -0.06, T0, 0.2, 0.012, 0.13, 0.012, ROJO); p(L.met, -0.13, T0 + 0.13, 0.2, 0.16, 0.012, 0.012, ROJO); p(L.liso, -0.13, T0 + 0.04, 0.2, 0.05, 0.01, 0.03, AMARILLO);
   },
   acueducto(p, L) {
     for (const [x, z] of [[-0.09, -0.09], [0.09, -0.09], [-0.09, 0.09], [0.09, 0.09]]) p(L.met, -0.2 + x, T0, -0.2 + z, 0.02, 0.28, 0.02, GRIS);
@@ -91,12 +75,12 @@ export function crearObras(ctx) {
         levantar(idx, obra, lista, c.now);
       }
     },
-    // [{ tile, color }] o [] para quitar.
+    // [{ tile, color }] o [] para quitar. Con `c` (y `ancho`) se marca ese lote de adentro y no la baldosa entera.
     resaltar(lista) {
       marcas.count = Math.min(MAX, lista.length);
       for (let k = 0; k < marcas.count; k++) {
-        const { tile: t, color } = lista[k];
-        marcas.setMatrixAt(k, _m.makeTranslation(t.i - 12.5, relieve.alturaLote(t) + 0.03, t.j - 12.5));
+        const { tile: t, color, c = null, ancho = 1 } = lista[k], p = posDe(t, c, ancho), e = c == null ? 1 : (PASO * ancho - 0.006) / 0.94;
+        marcas.setMatrixAt(k, _m.makeScale(e, 1, e).setPosition(p.i - 12.5, relieve.alturaLote(t) + (c == null ? 0.03 : 0.021), p.j - 12.5));
         marcas.setColorAt(k, _c.set(color));
       }
       marcas.instanceMatrix.needsUpdate = true;
