@@ -6,7 +6,7 @@ import { hash } from '../game/map.js';
 export const N = 8, PASO = 0.11;   // PASO: lado del lote en baldosas (LOTE de v3d / 8)
 
 // ancho: lotes por lado. radio: en baldosas, desde el centro de la obra; puede salir a los barrios de al lado. tarda: trimestres.
-// `red`: se traza lote por lote desde la entrada y solo sirve si está conectada.
+// `red`: se traza lote por lote desde la entrada y solo sirve si está conectada. `max`: solo va dentro de un negocio (negocios.js), y cuántas caben.
 export const CHICAS = {
   tubo:    { nombre: 'Tubería', icono: 'globo', costo: 5, red: true, hace: 'Sale de la entrada del barrio. Una casa tiene agua si el tubo llega a su lado.' },
   calle:   { nombre: 'Calle', icono: 'via', costo: 3, red: true, hace: 'Sale de la entrada del barrio. Sirve a las casas que quedan a su lado.' },
@@ -20,9 +20,14 @@ export const CHICAS = {
   parque:  { nombre: 'Parque', icono: 'corazon', costo: 15, mant: 0, tarda: 0, ancho: 1, radio: 0.27, hace: 'Un sitio para sentarse. Sirve a las casas cercanas.' },
   tienda:  { nombre: 'Tienda', icono: 'tienda', costo: 15, mant: 0, tarda: 0, ancho: 1, radio: 0.27, hace: 'Las casas cercanas compran sin ir lejos. Paga arriendo según las casas que atiende.' },
   mercado: { nombre: 'Mercado', icono: 'carrito', costo: 90, mant: 0, tarda: 1, ancho: 2, radio: 1.3, hace: 'Atiende este barrio y los de al lado. Paga arriendo según las casas que atiende.' },
+  comedor: { nombre: 'Comedor y baños', icono: 'corazon', costo: 30, mant: 1, tarda: 0, ancho: 1, max: 1, hace: 'Quienes trabajan aquí almuerzan bajo techo y tienen baño.' },
+  jardin:  { nombre: 'Jardín infantil', icono: 'educacion', costo: 60, mant: 3, tarda: 1, ancho: 2, max: 1, hace: 'Cuida a los niños mientras sus papás trabajan.' },
+  paneles: { nombre: 'Paneles solares', icono: 'sol', costo: 25, mant: 0, tarda: 0, ancho: 1, max: 3, hace: 'La luz sale más barata y el negocio produce con menos costo. Caben tres.' },
+  bodega:  { nombre: 'Bodega', icono: 'contenedor', costo: 45, mant: 0, tarda: 1, ancho: 2, max: 1, hace: 'Guarda mercancía y pierde menos: el negocio produce más barato.' },
+  refuerzo: { nombre: 'Refuerzo y brigada', icono: 'sirena', costo: 30, mant: 1, tarda: 0, ancho: 1, max: 1, hace: 'Si llega un fenómeno, se dañan la mitad de los puestos.' },
 };
 
-const APELLIDOS = {
+export const APELLIDOS = {
   caribe: ['Pérez', 'Barrios', 'Cantillo', 'De la Hoz', 'Meza', 'Pushaina', 'Ariza', 'Charris', 'Polo', 'Orozco'],
   antioquia: ['Restrepo', 'Londoño', 'Ospina', 'Arango', 'Vélez', 'Cardona', 'Henao', 'Zuluaga', 'Mejía', 'Montoya'],
   andina: ['Rodríguez', 'Cifuentes', 'Forero', 'Chaparro', 'Bernal', 'Pinzón', 'Moreno', 'Quintero', 'Torres', 'Acosta'],
@@ -107,9 +112,28 @@ export function completar(I, k) {
   }
 }
 
+// Por dónde va una persona de un lote a otro sin pasar por encima de casas ni obras, por la calle si la hay: [lotes], con los dos extremos. null si no hay paso.
+export function paseo(I, de, a) {
+  const costo = new Map([[de, 0]]), antes = new Map(), frente = [de];
+  while (frente.length) {
+    frente.sort((x, y) => costo.get(x) - costo.get(y));
+    const x = frente.shift();
+    if (x === a) { const r = []; for (let y = x; y != null; y = antes.get(y)) r.push(y); return r.reverse(); }
+    for (const v of vecinos(x)) {
+      if (v !== a && I.que.has(v)) continue;
+      const n = costo.get(x) + (I.calle.has(v) ? 1 : 2);
+      if (n < (costo.get(v) ?? Infinity)) { costo.set(v, n); antes.set(v, x); if (!frente.includes(v)) frente.push(v); }
+    }
+  }
+  return null;
+}
+
 // ------------------------------------------------------------ obras pequeñas
 
 export function porQueNo(I, tipo, c) {
+  const { max } = CHICAS[tipo];
+  if (I.puestos && c < I.patio) return 'Las obras van en el patio.';
+  if (max && I.obras.filter((o) => o.tipo === tipo).length >= max) return max > 1 ? `Ya tiene ${max}: no caben más.` : 'Ya tiene.';
   const L = celdas(c, CHICAS[tipo].ancho);
   if (!L) return 'No cabe: se sale del borde.';
   if (L.includes(I.entrada)) return 'Es la entrada: por ahí llegan la calle y el agua.';

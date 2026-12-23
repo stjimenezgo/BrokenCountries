@@ -46,11 +46,11 @@ export const CONTRATO = {
   terreno: { fn: ['ponerCapa', 'ponerSeleccion', 'ponerHover', 'aplicar', 'actualizar'], props: ['malla'] },
   agua: { fn: ['actualizar'], props: ['malla'] },
   marco: { fn: ['ponerPlaca'], props: ['grupo', 'puntosEncuadre', 'pisoY'] },
-  edificios: { fn: ['aplicar', 'actualizar', 'anclaDe', 'baldosaDeInstancia'], props: ['pickables'] },
+  edificios: { fn: ['aplicar', 'actualizar', 'anclaDe', 'baldosaDeInstancia', 'ocultar'], props: ['pickables'] },
   viviendas: { fn: ['aplicar', 'actualizar'] },
   obras: { fn: ['aplicar', 'actualizar', 'resaltar'] },
   interior: { fn: ['aplicar', 'actualizar', 'mirar'] },
-  vegetacion: { fn: ['aplicar', 'actualizar'] },
+  vegetacion: { fn: ['aplicar', 'actualizar', 'despejar'] },
   vias: { fn: ['aplicar', 'actualizar', 'ruta'], props: ['puertos'] },
   humo: { fn: ['emisor', 'mover', 'ajustar', 'quitar', 'actualizar'] },
   eventos: { fn: ['aplicar', 'actualizar', 'eventoPrincipal'] },
@@ -345,8 +345,8 @@ export class Vista3D {
     return ok ? { x, y } : null;
   }
 
-  // Por dentro de una baldosa (null = salir): baja la cámara y muestra la rejilla. loteEn: el lote de esa baldosa bajo el punto de pantalla, o null.
-  entrar(tile) { this.servicios.interior?.mirar(tile); this._ponerHover(null); this.servicios.camara?.entrar(tile); }
+  // Por dentro de una baldosa (null = salir; `I`: su planta si es un negocio): baja la cámara y muestra la rejilla. loteEn: el lote de esa baldosa bajo el punto de pantalla, o null.
+  entrar(tile, I = null) { this.servicios.interior?.mirar(tile, false, I); this._ponerHover(null); this.servicios.camara?.entrar(tile); }
   // `suelo`: sin contar lo que haya encima (para poner una obra detrás de una casa alta).
   loteEn(tile, sx, sy, suelo = false) { return this.servicios.seleccion?.loteEn(tile, sx, sy, suelo) ?? null; }
 

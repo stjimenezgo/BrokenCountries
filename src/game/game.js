@@ -513,6 +513,7 @@ function construirPresupuesto() {
       </div>
     </div>
     <p class="hint">Los ingresos que ves son los del último trimestre: <b>si subes un impuesto, el recaudo cambia cuando las empresas reaccionen</b> (se informalizan, producen menos o se van). Por eso no basta con subir todas las tasas. Los gastos sí cambian de inmediato. La marca fina en cada barra es el valor con que empezaste.</p>
+    <p class="hint" data-f="terreno" hidden></p>
     <p class="hint" data-f="aust" style="color:var(--bad)" hidden></p>
     <div class="row-end"><button data-act="reset-budget">${ic('nueva', '')}Volver al presupuesto inicial</button><button class="primary" data-close>Listo</button></div>`;
   const body = $('#budget-body'), fila = {};
@@ -521,10 +522,14 @@ function construirPresupuesto() {
     fila[tr.dataset.r] = { pct: cel[0], bill: cel[1], wrap: tr.querySelector('.ctl-wrap'), slider: tr.querySelector('input'), v: tr.querySelector('.ctl-wrap .v') };
   }
   const bs = (s) => { const e = body.querySelector(`.bs[data-s="${s}"]`); return { el: e, b: e.querySelector('b'), small: e.querySelector('small'), bar: e.querySelector('.bs-bar'), k: e.querySelector('.k span:last-child'), ico: e.querySelector('.k svg use') }; };
-  H.bud = { fila, ingH: body.querySelector('[data-f="ing-h"]'), gasH: body.querySelector('[data-f="gas-h"]'), aust: body.querySelector('[data-f="aust"]'), ing: bs('ing'), gas: bs('gas'), bal: bs('bal') };
+  H.bud = { fila, ingH: body.querySelector('[data-f="ing-h"]'), gasH: body.querySelector('[data-f="gas-h"]'), aust: body.querySelector('[data-f="aust"]'), terreno: body.querySelector('[data-f="terreno"]'), ing: bs('ing'), gas: bs('gas'), bal: bs('bal') };
 }
 
+// En el terreno subir un gasto le quita plata al fondo: se dice aquí mismo, también mientras se arrastra.
+function notaFondo() { const t = terreno.gasto(); setText(H.bud.terreno, t); H.bud.terreno.toggleAttribute('hidden', !t); }
+
 function renderBudget() {
+  notaFondo();
   const w = G.w, h = w.hist.at(-1), gdp = h.gdp, B = H.bud;
   const bill = (s) => num(s * gdp);
   const fila = (k, p, bl) => { setText(B.fila[k].pct, p); setText(B.fila[k].bill, bl); };
@@ -581,6 +586,7 @@ function bindControls(root, rerender) {
     const val = wrap.querySelector('.v');
     setText(val, fmtLever(lever(k), v));
     val.classList.toggle('changed', Math.abs(v - G.base[k]) > 1e-9);
+    if (H.bud) notaFondo();
   });
   root.addEventListener('change', (e) => { if (e.target.closest('.ctl-wrap')) rerender(); });
   root.addEventListener('click', (e) => {
@@ -957,7 +963,7 @@ function checkElection() {
       <div class="re-c"><span class="k">Incendios · huelgas</span><b>${w.totals.fires} · ${cierres}</b></div>
     </div>
     ${terreno.balance()}
-    <p class="hint">Exporta la partida para sumar tu resultado al experimento: ¿qué tan seguido quiebra el país según lo que cada quien cree?</p>
+    <p class="hint">Exporta la partida para sumar tu resultado al experimento: ¿qué tan seguido deja de pagar el país según lo que cada quien cree?</p>
     <div class="row-end"><button data-act="export">${ic('exportar', '')}Exportar partida (JSON)</button>${final ? '' : `<button ${won ? 'class="primary"' : ''} data-act="continue">${won ? 'Seguir gobernando' : 'Seguir de todas formas'}</button>`}<button ${won ? '' : 'class="primary"'} data-act="new">Nueva partida</button></div>`;
   openWin('end');
 }
@@ -1113,7 +1119,7 @@ function empezarTerreno(seed = 1) {
   terreno.empezar();
   medirZonaSegura();
   iso.fit();
-  setTicker(['Tienes cinco acciones por trimestre. Toca un barrio para entrar y construir lote por lote. El presupuesto, las leyes y la deuda siguen en el menú.']);
+  setTicker(['Ganas si llegas a las elecciones con 40 % de aprobación. Tienes cinco acciones por trimestre. Toca un barrio para entrar y construir lote por lote. El presupuesto, las leyes y la deuda siguen en el menú.']);
 }
 
 function elegirModo(modo) {
@@ -1266,7 +1272,7 @@ function init() {
 // Clics y puntero de la vista (se vuelven a conectar al cambiar de nivel de calidad en vivo).
 function conectarVista() {
   if (iso.oc) iso.oc.fijas = terreno.fijas;   // la vista nueva trae otra Ocupacion
-  iso.onSelect = (id, tile, sx, sy) => { if (terreno.activa && terreno.tocar(id, tile, sx, sy)) id = null; G.selected = iso.selected = id; renderRegion(); medirZonaSegura(); };
+  iso.onSelect = (id, tile, sx, sy) => { if (terreno.activa && terreno.tocar(id, tile, sx, sy)) { id = null; $('#g-tip').hidden = true; } G.selected = iso.selected = id; renderRegion(); medirZonaSegura(); };
   iso.onHover = (t, x, y) => {
     const tip = $('#g-tip');
     const r = t && G.w.regions.find((q) => q.id === t.region), toque = terreno.activa ? terreno.encima(t, x, y) : null;

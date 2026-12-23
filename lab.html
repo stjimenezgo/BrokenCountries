@@ -15,7 +15,7 @@
   <header class="top">
     <div class="brand">
       <h1>Broken Countries</h1>
-      <span class="sub">laboratorio del modelo · <a href="index.html">volver al juego</a></span>
+      <span class="sub">laboratorio del modelo · <a href="index.html" id="volver">volver al juego</a></span>
     </div>
     <div class="controls">
       <button id="btn-play" class="primary">▶ Jugar</button>
@@ -29,6 +29,9 @@
       <span id="clock-status" class="chip">Normal</span>
     </div>
   </header>
+
+  <!-- El juego abre el laboratorio en otra pestaña: volver es cerrarla. Seguir el enlace abriría una partida nueva y parecería que la otra se borró. -->
+  <script>document.getElementById('volver').addEventListener('click', (e) => { if (window.opener && !window.opener.closed) { e.preventDefault(); window.close(); } });</script>
 
   <div id="banner" class="banner" hidden></div>
 

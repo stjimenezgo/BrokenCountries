@@ -615,7 +615,8 @@ export function crearVegetacion(ctx) {
     }
     return false;
   };
-  function ver(a, clave) { return a.rank < corte && !bloqueada.has(clave) && !solapa(a); }
+  let despejadas = new Set();   // la baldosa que se mira por dentro y sus vecinas (despejar)
+  function ver(a, clave) { return a.rank < corte && !bloqueada.has(clave) && !despejadas.has(clave) && !solapa(a); }
   function poner(a) {
     _q.setFromAxisAngle(_ey, a.ry);
     _m.compose(_p.set(a.x, a.y - 0.006, a.z), _q, _s.set(a.esc * a.asp, a.esc * a.alto, a.esc));
@@ -671,6 +672,12 @@ export function crearVegetacion(ctx) {
 
   const api = {
     aplicar,
+    // Esconde los árboles de esa baldosa y las ocho de alrededor mientras se mira por dentro (null = vuelven).
+    despejar(tile) {
+      const antes = despejadas; despejadas = new Set();
+      if (tile) for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) despejadas.add(CLAVE(tile.i + di, tile.j + dj));
+      for (const k of new Set([...antes, ...despejadas])) refrescar(k);
+    },
     actualizar(cuadro) {
       const objetivo = U.uCapaActiva.value ? 1 : 0;
       desat = cuadro.dt > 0 ? desat + (objetivo - desat) * Math.min(1, cuadro.dt * 6) : objetivo;

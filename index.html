@@ -105,7 +105,7 @@
       <button data-win="charts" title="Gráficas (G)"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-graficas"/></svg><span class="lb">Gráficas</span><kbd>G</kbd></button>
       <button data-win="news" title="Periódico (P)"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-periodico"/></svg><span class="lb">Periódico</span><kbd>P</kbd></button>
       <button data-win="help" title="Cómo se juega"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-ayuda"/></svg><span class="lb">Ayuda</span></button>
-      <a href="lab.html" title="El modelo matemático y los experimentos"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-laboratorio"/></svg><span class="lb">Laboratorio</span></a>
+      <a href="lab.html" target="_blank" rel="opener" title="El modelo matemático y los experimentos, en otra pestaña"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-laboratorio"/></svg><span class="lb">Laboratorio</span></a>
       <button data-win="ajustes" title="Ajustes"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-ajustes"/></svg><span class="lb">Ajustes</span></button>
       <button data-win="new" title="Nueva partida"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-nueva"/></svg><span class="lb">Nueva</span></button>
     </div>
@@ -190,6 +190,44 @@
   <div class="win chrome wide" id="win-help" hidden>
     <header><span class="w-ic"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-ayuda"/></svg></span><h2>Cómo se juega</h2><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
     <div class="win-body help">
+      <div id="help-toque">
+        <p class="help-lead">Gobiernas un país que se toca: cada negocio, barrio y lote. <b>Ganas si a los cuatro años llegas a las elecciones con 40 % de aprobación.</b> Arriba en la columna ves cuánto llevas y cuánto falta.</p>
+        <div class="help-grid">
+          <section>
+            <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-region"/></svg>Qué se toca</h3>
+            <ul>
+              <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-corazon"/></svg><span><b>Un barrio:</b> entras y construyes lote por lote. Lleva agua y calle, arregla casas, pon escuela, médico, policía o parque.</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-tienda"/></svg><span><b>Un negocio:</b> entras y mejoras cada puesto. Si le va mal tres trimestres seguidos, cierra.</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-mas"/></svg><span><b>Un lote libre:</b> hospital, vía o acueducto, que sirven a todo lo que quede cerca.</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-elecciones"/></svg><span><b>Las familias:</b> hay dos por región. Toca su nombre en el mapa para ir a su casa y ver qué piden. Si esperan mucho, dejan de votar por ti.</span></li>
+            </ul>
+          </section>
+          <section>
+            <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-banco"/></svg>La plata y las acciones</h3>
+            <ul>
+              <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-banco"/></svg><span><b>El fondo</b> es uno para todo el país. Cada trimestre entra plata y sale lo que cuesta mantener las obras.</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-mazo"/></svg><span><b>Las acciones:</b> son cinco por trimestre. Las gastan las obras grandes y lo que se encarga para todo un barrio o negocio. Construir lote por lote solo gasta plata.</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-presupuesto"/></svg><span><b>El Presupuesto:</b> subir subsidios, policía, salud o cualquier otro gasto sale de tu fondo cada trimestre.</span></li>
+            </ul>
+          </section>
+          <section>
+            <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-atencion"/></svg>Lo que llega solo</h3>
+            <ul>
+              <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-politica"/></svg><span><b>Decisiones:</b> cada salida le sirve a alguien y le cuesta a otro. Si pasas el trimestre sin decidir, pasa lo que dice abajo de las opciones.</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-atencion"/></svg><span><b>Avisos:</b> las crecientes, los deslizamientos y los vendavales se saben un trimestre antes. Un sismo no avisa.</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-sirena"/></svg><span><b>Los daños</b> dependen de lo que construiste antes: muros, bomberos y casas de material.</span></li>
+            </ul>
+          </section>
+          <section>
+            <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-graficas"/></svg>Al pasar el trimestre</h3>
+            <ul>
+              <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-graficas"/></svg><span><b>Qué cambió</b> dice por qué subió o bajó tu aprobación y en cuánto estaría sin tus decisiones.</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-pausa"/></svg><span>El tiempo no corre hasta que tú pases el trimestre.</span></li>
+            </ul>
+            <p class="help-keys" aria-label="Atajos del teclado"><span><kbd>Esc</kbd> soltar o salir</span><span><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> zoom y encuadre</span><span><kbd>Q</kbd><kbd>E</kbd> girar</span><span><kbd>B</kbd><kbd>L</kbd><kbd>D</kbd><kbd>G</kbd> ventanas</span></p>
+          </section>
+        </div>
+      </div>
       <p class="help-lead">Gobiernas una Colombia estilizada. Cada edificio es una <b>empresa del modelo</b>: decide cuánto producir, si se informaliza, si quiebra o si se va al <b>país vecino</b>. Tú solo mueves palancas de política.</p>
       <div class="help-grid">
         <section>
@@ -224,12 +262,12 @@
           <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-elecciones"/></svg>Elecciones y deuda</h3>
           <ul>
             <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-elecciones"/></svg><span>Cada 4 años hay elecciones: necesitas <b>40 %</b> de aprobación.</span></li>
-            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-banco"/></svg><span>Si los mercados se cierran, el multilateral te presta de emergencia hasta 2 trimestres; si en ese tiempo no corriges, el país quiebra.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-banco"/></svg><span>Si los mercados se cierran, el multilateral te presta de emergencia hasta 2 trimestres; si en ese tiempo no corriges, el país deja de pagar.</span></li>
           </ul>
           <p class="help-keys" aria-label="Atajos del teclado"><span><kbd>Espacio</kbd> pausa</span><span><kbd>A</kbd><kbd>B</kbd><kbd>L</kbd><kbd>D</kbd><kbd>G</kbd><kbd>P</kbd> ventanas</span><span><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> zoom y encuadre</span><span><kbd>Q</kbd><kbd>E</kbd> girar</span><span><kbd>Esc</kbd> cerrar</span></p>
         </section>
       </div>
-      <p class="muted">Las ecuaciones están en el <a href="lab.html">laboratorio</a>, pestaña «Modelo matemático».</p>
+      <p class="muted">Las ecuaciones están en el <a href="lab.html" target="_blank" rel="opener">laboratorio</a>, pestaña «Modelo matemático».</p>
     </div>
   </div>
 
@@ -260,7 +298,7 @@
           <p class="mesa-falta" id="mesa-falta" role="alert" hidden>Escribe al menos dos nombres.</p>
         </div>
         <div id="new-terreno" hidden>
-          <div class="paso"><span class="paso-n">1</span><p><b>Cada negocio, barrio y lote del país se toca.</b> Tienes cinco acciones por trimestre y un fondo. En cada región, dos familias te dicen qué necesitan.</p></div>
+          <div class="paso"><span class="paso-n">1</span><p><b>Cada negocio, barrio y lote del país se toca.</b> Tienes cinco acciones por trimestre y un fondo. En cada región, dos familias te dicen qué necesitan. Ganas si a los cuatro años llegas a las elecciones con <b>40 % de aprobación</b>.</p></div>
         </div>
         <div id="new-una">
         <div class="paso"><span class="paso-n">1</span><p>Antes de empezar: <b>¿cómo te defines políticamente?</b> No cambia el juego; sirve para comparar lo que cada quien cree con lo que pasa.</p></div>
@@ -294,7 +332,7 @@
     </section>
     <nav class="ti-links" aria-label="Más">
       <button data-win="help"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-ayuda"/></svg>Cómo se juega</button>
-      <a href="lab.html"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-laboratorio"/></svg>Laboratorio: el modelo matemático</a>
+      <a href="lab.html" target="_blank" rel="opener"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-laboratorio"/></svg>Laboratorio: el modelo matemático</a>
     </nav>
   </div>
 

@@ -31,7 +31,7 @@ function newFirm(w, sector, region, A) {
 // Costo marginal: capital (sensible al costo de financiarse), trabajo (salario mínimo,
 // prestaciones, parafiscales), costo esperado de ser informal, trámites y robos/extorsión.
 // Las epidemias y las huelgas encarecen temporalmente todo lo que se produce en la región.
-function firmCost(w, f) {
+export function firmCost(w, f) {
   const S = SECTORS[f.sector], r = w.regions[f.region], pol = w.policy;
   const base = (regionFactor(r, S.regionSens) / f.A) * (S.unitCost ?? 1) * (1 + r.sick + w.macro.strike);
   const mw = Math.max(1, pol.minWage / marketWage(r));
@@ -732,18 +732,13 @@ function updateApproval(w, fl) {
     + 0.3 * Math.max(0, m.inflA - 0.04) - 2.5 * (ex.transfers - 0.07) - 0.5 * (m.realWage - 1)
     - 1.0 * (ex.health - 0.03) + 0.5 * sum(w.regions.map((r) => r.sick * r.pop)), 0.05, 0.8);
   m.crimeIdx = sum(w.regions.map((r) => r.crime * r.pop)) / sum(w.regions.map((r) => r.crimeBase * r.pop));
-  const x = -10 * (m.uNat - P.targetUnemployment)
-    - 6 * (m.poverty - P.poverty0)
-    - 5 * (m.inflA - 0.04)
-    + 4 * (m.growthYoY - 0.025)
-    + 4 * (ex.transfers - 0.07)
-    + 3 * (ex.infra + ex.education + ex.security - 0.09)
-    + 4 * (ex.health - 0.03)
-    - 1.0 * (m.crimeIdx - 1)
-    - 4 * m.strike
-    - 5 * m.taxShock
-    - 4 * w.austerity
-    - (d.status === 'default' ? 0.6 : 0);
+  // Cada parte con su nombre, para que la pantalla pueda decir de dónde sale la aprobación. INV: se suman en este orden; otro orden cambia el último decimal y con él toda la partida.
+  m.porque = {
+    empleo: -10 * (m.uNat - P.targetUnemployment), pobreza: -6 * (m.poverty - P.poverty0), precios: -5 * (m.inflA - 0.04), crecimiento: 4 * (m.growthYoY - 0.025),
+    subsidios: 4 * (ex.transfers - 0.07), gasto: 3 * (ex.infra + ex.education + ex.security - 0.09), salud: 4 * (ex.health - 0.03),
+    crimen: -1.0 * (m.crimeIdx - 1), paro: -4 * m.strike, impuestos: -5 * m.taxShock, recorte: -4 * w.austerity, deuda: d.status === 'default' ? -0.6 : 0,
+  };
+  const x = sum(Object.values(m.porque));
   const target = 0.45 + 0.33 * Math.tanh(x);
   m.approval = clamp(0.75 * m.approval + 0.25 * target, 0.02, 0.98);
   m.lowStreak = m.approval < 0.25 || m.poverty > P.poverty0 + 0.1 ? m.lowStreak + 1 : 0;
