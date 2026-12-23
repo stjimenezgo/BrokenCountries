@@ -1195,6 +1195,13 @@ function init() {
   });
   // Cualquier deslizador del juego pinta su relleno (--p) al moverse.
   document.addEventListener('input', (e) => { if (e.target.matches?.('input[type=range]')) pintarSlider(e.target); });
+  // TRAMPA: con el dedo, el deslizador salta apenas se toca. Si el gesto resulta ser deslizar la página, llega pointercancel: se devuelve el valor de antes.
+  let previa = null;
+  document.addEventListener('pointerdown', (e) => { previa = e.target.matches?.('input[type=range]') ? e.target.value : null; });
+  document.addEventListener('pointercancel', (e) => {
+    if (previa === null || !e.target.matches?.('input[type=range]')) return;
+    e.target.value = previa; e.target.dispatchEvent(new Event('input', { bubbles: true }));
+  });
   $('#advisors-body').addEventListener('change', (e) => { if (e.target.id === 'pause-red') G.pauseOnRed = e.target.checked; });
   bindControls($('#budget-body'), renderBudget);
   $('#laws-body').addEventListener('input', (e) => {
