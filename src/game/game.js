@@ -110,7 +110,7 @@ function tick(now = performance.now(), paso = null) {
     return;
   }
   handleEvents(fresh);
-  if (terreno.activa) { terreno.alPasar(); G.advice = advise(w); refresh(); checkElection(); return; }   // los asesores se consultan, pero no interrumpen
+  if (terreno.activa) { if (terreno.alPasar()) setSpeed(0); G.advice = advise(w); refresh(); checkElection(); return; }   // los asesores se consultan, pero no interrumpen
   if (mesa.activa) { refresh(); return; }   // la mesa tiene sus propias elecciones y no usa asesores que pausan
   updateAdvice();
   refresh();
@@ -937,9 +937,9 @@ function checkElection() {
   // Cada cifra: antes → después, con «mejor» o «peor» según el sentido (dir +1: subir es bueno; −1: bajar es bueno).
   const celda = (k, a, b, ta, tb, dir, em = null) => {
     const d = (typeof b === 'number' ? b : 0) - (typeof a === 'number' ? a : 0);
-    const cls = !dir || Math.abs(d) < 1e-9 ? '' : d * dir > 0 ? 'mejor' : 'peor';
+    const cls = !dir || Math.abs(d) < 1e-9 || (ta && ta === tb) ? '' : d * dir > 0 ? 'mejor' : 'peor';
     const texto = em ?? (cls ? cls : '');
-    const flecha = d === 0 ? '' : ic(d > 0 ? 'sube' : 'baja', '');
+    const flecha = d === 0 || (ta && ta === tb) ? '' : ic(d > 0 ? 'sube' : 'baja', '');
     return `<div class="re-c ${cls}"><span class="k">${k}</span><b>${ta}${ic('flecha', '')}${tb}</b>${texto ? `<em>${flecha}${texto}</em>` : ''}</div>`;
   };
   const idx = (r) => Math.max(0, RATING_ORDER.indexOf(r));
@@ -1217,7 +1217,7 @@ function init() {
     setSpeed(2);
   });
   addEventListener('keydown', (e) => {
-    if (e.target.matches?.('input, select, textarea')) return;
+    if (e.target.matches?.('input, select, textarea') && !(e.key === 'Escape' && e.target.type === 'range')) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;   // Ctrl+D, Ctrl+L… son del navegador
     if (e.key === 'Escape') { closeWins(); return; }
     if (document.body.classList.contains('en-titulo')) return;   // en el título no hay mapa ni ventanas que abrir

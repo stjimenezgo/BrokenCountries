@@ -318,7 +318,8 @@ export function crearEtiquetas(ctx) {
         if (e.texto !== c.texto) { e.b.textContent = c.texto; e.texto = c.texto; sucio = true; }
         if (e.color !== c.color) { e.el.style.setProperty('--k', c.color); e.color = c.color; }
       }
-      if (sucio) medir();
+      // TRAMPA: por dentro de un barrio toque.css esconde esta capa (display: none) y todo mide cero. Medir ahí dejaba las fichas corridas, encimadas y sin clic al salir.
+      if (sucio && contenedor.getClientRects().length) medir();
       // En el título y en las elecciones (modo fondo) la escena orbita sin datos encima: las fichas se esconden.
       if (ctx.servicios.camara?.modo === 'fondo') {
         colocadas.length = 0;
