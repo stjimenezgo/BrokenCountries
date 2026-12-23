@@ -6,14 +6,30 @@
 import { hash } from '../game/map.js';
 
 const NOMBRES = ['Yesenia', 'Jhon', 'Milena', 'Andrés', 'Paola', 'Carlos', 'Diana', 'Luis', 'Katherine', 'Jorge', 'Viviana', 'Hernán', 'Adriana', 'Fabián', 'Ingrid', 'Mauricio'];
-const OFICIOS = {
-  servicios: ['Atiende a la clientela', 'Lleva las cuentas', 'Recibe los pedidos', 'Organiza la mercancía', 'Hace los domicilios', 'Limpia el local'],
-  agro: ['Siembra y cosecha', 'Maneja el riego', 'Abona y fumiga', 'Selecciona la cosecha', 'Cuida los animales', 'Carga el camión'],
-  mineria: ['Opera la excavadora', 'Revisa el terreno', 'Maneja la volqueta', 'Separa el material', 'Arregla los equipos', 'Lleva el registro'],
-  manufactura: ['Opera la máquina', 'Corta el material', 'Revisa la calidad', 'Empaca', 'Arregla los equipos', 'Carga el camión'],
-  tecnologia: ['Programa', 'Analiza datos', 'Da soporte', 'Diseña pantallas', 'Prueba los programas', 'Habla con los clientes'],
+// Por tipo de negocio (TIPOS de reglas.js): qué equipo hay en sus puestos y qué hace cada quien, en orden. En el hotel el primer puesto es la recepción.
+export const OFICIOS = {
+  Tienda: ['Mostrador y nevera', 'Atiende a la clientela', 'Lleva las cuentas', 'Recibe los pedidos', 'Organiza la mercancía', 'Hace los domicilios'],
+  Restaurante: ['Estufa y mesas', 'Cocina', 'Atiende las mesas', 'Prepara los jugos', 'Recibe los pagos', 'Hace los domicilios'],
+  Ferretería: ['Vitrina de herramientas', 'Atiende a la clientela', 'Corta y mide', 'Mezcla las pinturas', 'Recibe los pedidos', 'Lleva las cuentas'],
+  Panadería: ['Horno', 'Hornea', 'Amasa', 'Atiende la vitrina', 'Decora las tortas', 'Reparte el pan'],
+  Hotel: ['Camas y recepción', 'Recibe a los huéspedes', 'Arregla las habitaciones', 'Lava la ropa', 'Prepara el desayuno', 'Lleva las maletas'],
+  Droguería: ['Vitrina de medicinas', 'Entrega las fórmulas', 'Atiende a la clientela', 'Revisa los vencimientos', 'Recibe los pedidos', 'Hace los domicilios'],
+  Taller: ['Elevador de carros', 'Arregla motores', 'Cambia llantas', 'Revisa los frenos', 'Pinta y pule', 'Recibe los carros'],
+  Almacén: ['Percheros y vitrina', 'Atiende a la clientela', 'Arregla la vitrina', 'Organiza las tallas', 'Recibe los pagos', 'Recibe los pedidos'],
+  Peluquería: ['Silla y espejo', 'Corta el pelo', 'Tintura', 'Arregla las uñas', 'Peina', 'Da las citas'],
+  Papelería: ['Fotocopiadora', 'Saca copias', 'Atiende a la clientela', 'Empasta trabajos', 'Organiza los útiles', 'Lleva las cuentas'],
+  Finca: ['Riego y herramientas', 'Siembra y cosecha', 'Maneja el riego', 'Abona y fumiga', 'Selecciona la cosecha', 'Carga el camión'],
+  Hacienda: ['Bebedero y ordeño', 'Ordeña', 'Cuida el ganado', 'Arregla las cercas', 'Vacuna', 'Lleva la leche'],
+  Granja: ['Galpón y comederos', 'Recoge los huevos', 'Alimenta las gallinas', 'Limpia el galpón', 'Empaca los huevos', 'Carga el camión'],
+  Mina: ['Vagoneta y luces', 'Pica en el frente', 'Empuja la vagoneta', 'Revisa el aire', 'Asegura el túnel', 'Lleva el registro'],
+  Cantera: ['Excavadora', 'Opera la excavadora', 'Maneja la volqueta', 'Tritura la piedra', 'Separa el material', 'Arregla los equipos'],
+  Fábrica: ['Máquina', 'Opera la máquina', 'Corta el material', 'Revisa la calidad', 'Empaca', 'Arregla los equipos'],
+  Confecciones: ['Máquina de coser', 'Cose', 'Corta la tela', 'Plancha', 'Revisa las costuras', 'Empaca'],
+  Alimentos: ['Banda y envasadora', 'Cocina la mezcla', 'Envasa', 'Pone las etiquetas', 'Revisa la calidad', 'Carga el camión'],
+  Software: ['Computador', 'Programa', 'Diseña pantallas', 'Prueba los programas', 'Da soporte', 'Habla con los clientes'],
+  Datos: ['Servidores', 'Analiza datos', 'Cuida los servidores', 'Programa', 'Hace los informes', 'Da soporte'],
+  Laboratorio: ['Microscopio', 'Analiza muestras', 'Recibe las muestras', 'Prepara los reactivos', 'Escribe los resultados', 'Lava el material'],
 };
-export const EQUIPO = { servicios: 'Mostrador y nevera', agro: 'Riego y herramientas', mineria: 'Excavadora', manufactura: 'Máquina', tecnologia: 'Computador' };
 
 export const EN_PUESTO = {
   equipo: { nombre: 'Cambiar el equipo', icono: 'ajustes', costo: 15, hace: 'Equipo nuevo en ese puesto: el negocio produce más barato.' },
@@ -38,12 +54,12 @@ const cuantos = (N, k) => N.puestos.filter((p) => p[k]).length;
 export const puestosDe = (id) => 5 + Math.floor(hash(id, 7, 21) * 4);   // 5 a 8, fijo por empresa
 
 // `cabeza`: quien trabaja aquí de una de las familias (o null). `margen`: a mejor negocio, mejor equipo de partida.
-export function crearNegocio(f, tile, { apellidos, margen, cabeza = null }) {
+export function crearNegocio(f, tile, { tipo, apellidos, margen, cabeza = null }) {
   const h = (a, b) => hash(f.id, a, b), n = puestosDe(f.id), entrada = 58 + Math.floor(h(3, 22) * 4);
-  const N = { id: f.id, sector: f.sector, tile, entrada, patio: 40, casas: [], obras: [], tubo: new Set(), calle: new Set(), que: new Map(), puestos: [], e0: f.e, rinde: 1 };
+  const N = { id: f.id, sector: f.sector, tipo, tile, entrada, patio: 40, casas: [], obras: [], tubo: new Set(), calle: new Set(), que: new Map(), puestos: [], e0: f.e, rinde: 1 };
   const bueno = 0.4 + (margen > 0.12 ? 0.2 : margen < 0.02 ? -0.2 : 0);
   const sitios = [9, 11, 12, 14, 25, 27, 28, 30].sort((a, b) => h(a, 23) - h(b, 23)).slice(0, n).sort((a, b) => a - b);
-  const z = Math.floor(h(1, 24) * NOMBRES.length), y = Math.floor(h(2, 24) * apellidos.length), o = OFICIOS[f.sector];
+  const z = Math.floor(h(1, 24) * NOMBRES.length), y = Math.floor(h(2, 24) * apellidos.length), [, ...o] = OFICIOS[tipo];
   sitios.forEach((c, k) => {
     const p = { c, nombre: `${NOMBRES[(z + 3 * k) % NOMBRES.length]} ${apellidos[(y + k) % apellidos.length]}`, oficio: o[k % o.length], equipo: h(c, 25) < bueno, capaz: h(c, 26) < 0.3, formal: true, dano: null, mio: {}, cabeza: false };
     if (cabeza && k === 0) Object.assign(p, { nombre: cabeza, cabeza: true, capaz: false });

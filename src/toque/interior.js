@@ -112,6 +112,22 @@ export function completar(I, k) {
   }
 }
 
+// Por dónde va una persona de un lote a otro sin pasar por encima de casas ni obras, por la calle si la hay: [lotes], con los dos extremos. null si no hay paso.
+export function paseo(I, de, a) {
+  const costo = new Map([[de, 0]]), antes = new Map(), frente = [de];
+  while (frente.length) {
+    frente.sort((x, y) => costo.get(x) - costo.get(y));
+    const x = frente.shift();
+    if (x === a) { const r = []; for (let y = x; y != null; y = antes.get(y)) r.push(y); return r.reverse(); }
+    for (const v of vecinos(x)) {
+      if (v !== a && I.que.has(v)) continue;
+      const n = costo.get(x) + (I.calle.has(v) ? 1 : 2);
+      if (n < (costo.get(v) ?? Infinity)) { costo.set(v, n); antes.set(v, x); if (!frente.includes(v)) frente.push(v); }
+    }
+  }
+  return null;
+}
+
 // ------------------------------------------------------------ obras pequeñas
 
 export function porQueNo(I, tipo, c) {

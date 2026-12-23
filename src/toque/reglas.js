@@ -6,14 +6,19 @@
 // INV: la plata sale de w.settlement (pago único que el motor cobra en el trimestre siguiente); solo se le pasa lo que se gasta.
 // INV: los barrios, las obras y las casas de las familias tienen baldosa fija (T.fijas → Ocupacion.fijas): ninguna empresa nueva las tapa.
 import { createWorld, firmCost, step } from '../model.js';
-import { DEFAULT_POLICY, P, SECTORS } from '../config.js';
+import { DEFAULT_POLICY, P, SECTORS, SPEND_KEYS } from '../config.js';
 import { makeRng } from '../rng.js';
 import { hash } from '../game/map.js';
+import { Ocupacion } from '../game/ocupacion.js';
+import { sortearDilema } from './dilemas.js';
 import { FENOMENOS, deRegion, sortear } from './fenomenos.js';
 import { EN_PUESTO, crearNegocio, contratar, cuadrar, logro, puestosDe, rendimiento, renovar, tope } from './negocios.js';
 import { APELLIDOS, CHICAS, cambio, camino, completar, conRed, crearInterior, ponerObra, porQueNo, posDe, quitarObra, vacio } from './interior.js';
 
 export const ACCIONES = 5, FONDO0 = 1200, APORTE = 450;   // plata en miles de millones de pesos
+export const META = 0.4;   // la aprobación con la que se gana (game.js, checkElection)
+// Lo que le quita al fondo, cada trimestre, subir un punto del PIB cualquier gasto del Presupuesto. Sin esto, con una sola barra (policía, subsidios, salud) se ganaba sin tocar el mapa.
+export const PRECIO = 900;
 // Lo que suma a la aprobación nacional cada trimestre, por punto de mejora de vida que hizo quien juega. El motor guarda el 75 % de la aprobación
 // anterior: sostenida, una mejora de 10 puntos en todo el país termina sumando 3 × 10 × AFECTO.
 const AFECTO = 0.0016;
@@ -31,10 +36,12 @@ export const OBRAS = {
 };
 
 // Nombres de negocios: tipo del sector + nombre propio de la región (comercio, industria y tecnología usan `calle`; agro y minería, `campo`).
-const TIPOS = {
+// INV: cada tipo tiene su equipo y sus oficios en negocios.js (OFICIOS) y su dibujo en v3d/interior.js (EQUIPO).
+export const TIPOS = {
   servicios: ['Tienda', 'Restaurante', 'Ferretería', 'Panadería', 'Hotel', 'Droguería', 'Taller', 'Almacén', 'Peluquería', 'Papelería'],
   agro: ['Finca', 'Hacienda', 'Granja'], mineria: ['Mina', 'Cantera'], manufactura: ['Fábrica', 'Confecciones', 'Alimentos'], tecnologia: ['Software', 'Datos', 'Laboratorio'],
 };
+export const tipoDe = (f) => { const t = TIPOS[f.sector]; return t[Math.floor(hash(f.id, 5, 3) * t.length)]; };
 const PROPIOS = {
   caribe: { calle: ['La Brisa', 'El Malecón', 'La Cumbia', 'Los Almendros', 'El Totumo', 'La Ciénaga', 'Mar de Leva', 'La Muralla', 'El Porro', 'Palma Real'], campo: ['La Trinitaria', 'El Trupillo', 'Los Mangos', 'La Sabana', 'El Dividivi'] },
   antioquia: { calle: ['La Montaña', 'El Silletero', 'Los Paisas', 'La Candelaria', 'El Cafetal', 'La Ladera', 'Los Guayacanes', 'El Tranvía', 'La Quinta', 'El Zurriago'], campo: ['La Esmeralda', 'El Guadual', 'La Arabia', 'Buenavista', 'El Ocaso'] },
@@ -45,8 +52,8 @@ const PROPIOS = {
 };
 const IDS = Object.keys(PROPIOS);   // INV: el mismo orden de w.regions (f.region es el índice)
 export function nombreDe(f) {
-  const t = TIPOS[f.sector], l = PROPIOS[IDS[f.region]][f.sector === 'agro' || f.sector === 'mineria' ? 'campo' : 'calle'];
-  return `${t[Math.floor(hash(f.id, 5, 3) * t.length)]} ${l[Math.floor(hash(f.id, 9, 4) * l.length)]}`;
+  const l = PROPIOS[IDS[f.region]][f.sector === 'agro' || f.sector === 'mineria' ? 'campo' : 'calle'];
+  return `${tipoDe(f)} ${l[Math.floor(hash(f.id, 9, 4) * l.length)]}`;
 }
 
 // ------------------------------------------------------------ crear
@@ -56,18 +63,43 @@ export function nombreDe(f) {
 // `oc`: función que devuelve la Ocupacion viva (en pantalla es la de la vista, que se rehace al cambiar de calidad).
 export function crearPais({ w, oc, map, fenomenos = true }) {
   const caja = { quedan: ACCIONES, fondo: FONDO0 }, fijas = { obras: new Map(), casas: new Map(), lotes: new Set(), dentro: new Map() };
-  const Q = { w, oc, map, caja, fijas, regiones: new Map(), hist: [], suma: 0 };
+  const Q = { w, oc, map, caja, fijas, regiones: new Map(), hist: [] };
   for (const [k, region] of w.regions.entries()) Q.regiones.set(region.id, crearToque({ w, oc, map, caja, fijas, region, k }));
   Q.suceso = null;   // el último fenómeno (golpear)
+  Q.dilema = Q.resumen = null; Q.politica0 = { ...w.policy };
   const semilla = fenomenos === true ? w.seed : fenomenos;
   Q.azar = semilla ? { semilla, rng: makeRng(semilla * 7919 + 13), sitios: [...fijas.casas.values()].map((b) => b.tile), sin: 0 } : null;
+  // El fenómeno del trimestre que viene se sortea desde ahora, para poder avisarlo. INV: el sorteo no mira nada de lo que se construye.
+  Q.viene = Q.azar && sortear(Q.azar, w.t + 1);
+  Q.dilemas = semilla ? { rng: makeRng(semilla * 104729 + 7), sin: 0, vistos: [] } : null;
   Q.hist.push(apoyoPais(Q));
   return Q;
 }
 export const regionDe = (Q, tile) => Q.regiones.get(tile?.region) ?? null;
 const peso = (Q, T) => T.region.lf / suma(Q.w.regions.map((r) => r.lf));   // cada región pesa por su gente
 export const apoyoPais = (Q) => suma([...Q.regiones.values()].map((T) => peso(Q, T) * apoyo(T)));
-export const aportePais = (Q) => APORTE + suma([...Q.regiones.values()].map((T) => aporte(T).total));
+export const aportePais = (Q) => APORTE + suma([...Q.regiones.values()].map((T) => aporte(T).total)) - gastoDeMas(Q);
+// Lo que cuesta cada trimestre haber subido el gasto. INV: se mira gasto por gasto; bajar otro no devuelve plata, o se ganaba recortando educación para dar subsidios.
+export const gastoDeMas = (Q) => 100 * PRECIO * suma(SPEND_KEYS.map((k) => Math.max(0, Q.w.policy[k] - Q.politica0[k])));
+// Si el fondo no alcanza para todo, cada gasto baja en la misma proporción hasta lo que se pueda pagar.
+function ajustarGasto(Q) {
+  const mas = gastoDeMas(Q), hay = Math.max(0, Q.caja.fondo + aportePais(Q) + mas);
+  if (mas <= hay) return false;
+  for (const k of SPEND_KEYS) { const v0 = Q.politica0[k], v = Q.w.policy[k]; if (v > v0) Q.w.policy[k] = v0 + (v - v0) * (hay / mas); }
+  return true;
+}
+// El mismo país sin nada de lo que hizo quien juega: la misma semilla, el Presupuesto del comienzo, los mismos fenómenos y ningún dilema decidido.
+// Se guarda y solo avanza lo que falte. INV: sin tocar nada da exactamente la misma aprobación.
+export function sinDecidir(Q) {
+  if (!Q.sombra) {
+    const w = createWorld({ seed: Q.w.seed, policy: { ...Q.politica0 } }), oc = new Ocupacion(Q.map); let now = 0;
+    oc.sync(w, now);
+    const S = Q.sombra = crearPais({ w, oc: () => oc, map: Q.map, fenomenos: Q.azar?.semilla ?? false });
+    oc.fijas = S.fijas; S.avanzar = () => { trimestre(S); oc.sync(w, (now += 12000)); };
+  }
+  while (Q.sombra.w.t < Q.w.t) Q.sombra.avanzar();
+  return Q.sombra.w.macro.approval;
+}
 
 function crearToque({ w, oc, map, caja, fijas, region, k }) {
   const T = {
@@ -93,7 +125,7 @@ function nuevoBarrio(T, tile, informal) {
 
 // ------------------------------------------------------------ el terreno
 
-const dist = (a, b) => Math.hypot(a.i - b.i, a.j - b.j);
+export const dist = (a, b) => Math.hypot(a.i - b.i, a.j - b.j);
 const lista = (T) => T.obras.filter((o) => o.listaEn <= T.w.t);
 export const cerca = (T, tile, tipo) => lista(T).some((o) => o.tipo === tipo && dist(o.tile, tile) <= OBRAS[tipo].radio);
 const parte = (b, k) => conRed(b.I, k).size / b.I.casas.length;   // de 0 a 1: cuántas casas tienen agua (tubo) o calle
@@ -108,7 +140,7 @@ export function servicio(T, tile, h, k, cuales = T.chicas) {
   for (const o of cuales) { const v = SERVICIO[k][o.tipo] ?? 0; if (v > m && o.listaEn <= T.w.t && dist(o.pos, p) <= CHICAS[o.tipo].radio) m = v; }
   return m;
 }
-const empresas = (T) => T.w.firms.filter((f) => f.region === T.region.idx);
+export const empresas = (T) => T.w.firms.filter((f) => f.region === T.region.idx);
 export const baldosaDe = (T, f) => T.oc().slots.get(f.id)?.tile ?? null;
 
 // Qué hay en una baldosa: { tipo: 'empresa', f } | { tipo: 'barrio', b } | { tipo: 'obra', o } | { tipo: 'lote' }.
@@ -240,7 +272,7 @@ function pagar(T, x) {
   T.caja.fondo -= x;
   T.w.settlement += x / ((T.w.hist.at(-1).gdp * 1000) / 4);
 }
-const bajarCosto = (f, k) => { f.A *= 1 + k; };
+export const bajarCosto = (f, k) => { f.A *= 1 + k; };
 
 // Hace la acción. `destino`: baldosa para reubicar. Devuelve { ok, texto, flota: [{ tile, texto, bueno }] } o { ok: false, texto }.
 export function hacer(T, k, tile, destino = null) {
@@ -400,7 +432,7 @@ export function hacerDentro(T, k, tile, c) {
 export function negocioDe(T, f) {
   let N = T.negocios.get(f.id);
   if (!N) {
-    N = crearNegocio(f, baldosaDe(T, f), { apellidos: APELLIDOS[T.region.id], margen: margen(f), cabeza: T.familias.find((x) => x.trabajo === f.id)?.cabeza });
+    N = crearNegocio(f, baldosaDe(T, f), { tipo: tipoDe(f), apellidos: APELLIDOS[T.region.id], margen: margen(f), cabeza: T.familias.find((x) => x.trabajo === f.id)?.cabeza });
     T.negocios.set(f.id, N);
   }
   return N;
@@ -422,7 +454,7 @@ function alDia(T, f) {
   const t = baldosaDe(T, f);
   if (t && t !== N.tile) { N.tile = t; for (const o of N.obras) o.tile = t; }
 }
-function quitarNegocio(T, id) {
+export function quitarNegocio(T, id) {
   const N = T.negocios.get(id);
   if (N) { T.chicas = T.chicas.filter((o) => !N.obras.includes(o)); T.negocios.delete(id); }
 }
@@ -434,19 +466,58 @@ export const porQueSeFue = (T, id, nombre) => (T.w.fireEvents.some((e) => e.id =
 export function trimestre(Q) {
   const w = Q.w, R = [...Q.regiones.values()], antes = R.map((T) => new Map([...T.barrios].map(([i, b]) => [i, vida(T, b).valor])));
   // Va ANTES de step: el motor decide las elecciones adentro, con la aprobación que calcula a partir de esta.
-  const x = AFECTO * suma(R.map((T) => peso(Q, T) * mejora(T))) - PESAR * suma(R.map((T) => suma([...T.barrios.values()].map((b) => danadas(b.I).length))));
-  w.macro.approval += x; Q.suma = 0.75 * (Q.suma + x);
+  const a0 = w.macro.approval, habia = new Set(w.firms.map((f) => f.id)), familias = R.flatMap((T) => T.familias), votaban = new Set(familias.filter(votaria)), pendiente = dilemaDe(Q), callado = pendiente ? cerrarDilema(Q, pendiente.nada) : null, ajuste = ajustarGasto(Q);
+  const terreno = AFECTO * suma(R.map((T) => peso(Q, T) * mejora(T))), casas = -PESAR * suma(R.map((T) => suma([...T.barrios.values()].map((b) => danadas(b.I).length)))), x = terreno + casas;
+  const gasto = gastoDeMas(Q);
+  w.macro.approval += x;
   step(w);
-  Q.caja.fondo += APORTE;
-  const flota = [], avisos = [], s = Q.azar && sortear(Q.azar, w.t);
+  Q.caja.fondo += APORTE - gasto;
+  const flota = [], avisos = [], platas = [], s = Q.viene;
+  Q.viene = Q.azar && sortear(Q.azar, w.t + 1);
   if (s) golpear(Q, s);
-  R.forEach((T, k) => { const s = pasarRegion(T, antes[k]); flota.push(...s.flota); avisos.push(...s.avisos); });
+  R.forEach((T, k) => { const s = pasarRegion(T, antes[k]); flota.push(...s.flota); avisos.push(...s.avisos.map((a) => `${T.region.name}: ${a}`)); platas.push(s.plata); });
   // En la zona golpeada el mapa ya dice cuántas casas se dañaron: un texto más por barrio se monta encima.
   if (s) { const z = new Set(Q.suceso.baldosas); for (let k = flota.length - 1; k >= 0; k--) if (z.has(flota[k].tile) && !flota[k].bueno) flota.splice(k, 1); }
   Q.caja.quedan = ACCIONES;
   Q.hist.push(apoyoPais(Q));
+  // Sostenido, lo del terreno termina pesando 3 veces (el motor guarda el 75 %); 0,33 es lo que vale en aprobación una unidad de m.porque.
+  const partes = { ...w.macro.porque, terreno: 3 * terreno / 0.33, casas: 3 * casas / 0.33 }, orden = Object.entries(partes).filter(([, v]) => Math.abs(v) > 0.02).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  Q.resumen = {
+    t: w.t, aprobacion: [a0, w.macro.approval], suma: orden.filter(([, v]) => v > 0).slice(0, 3).map(([k]) => k), resta: orden.filter(([, v]) => v < 0).slice(0, 3).map(([k]) => k),
+    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, ajuste, callado, avisos,
+    ganas: familias.filter((f) => votaria(f) && !votaban.has(f)), pierdes: familias.filter((f) => !votaria(f) && votaban.has(f)),
+    abren: w.firms.filter((f) => !habia.has(f.id)).length, cierran: [...habia].filter((id) => !w.firms.some((f) => f.id === id)).length,
+  };
+  Q.dilema = Q.dilemas && sortearDilema(Q.dilemas, Q, !s);
   return { flota, avisos };
 }
+
+// ------------------------------------------------------------ dilemas (qué se pregunta está en dilemas.js)
+
+// El que está sin decidir, o null. Si lo que se hizo entre tanto lo dejó sin sentido (se cerró el negocio, se quitó la obra), se olvida.
+export function dilemaDe(Q) {
+  if (Q.dilema && !Q.dilema.vale()) Q.dilema = null;
+  return Q.dilema;
+}
+function cerrarDilema(Q, salida) {
+  const d = Q.dilema, T = Q.regiones.get(d.region), texto = salida.si();
+  Q.dilema = null;
+  for (const f of empresas(T)) alDia(T, f);
+  Q.w.log('social', `${T.region.name}: ${texto}`);
+  revisarPedidos(T);
+  return texto;
+}
+// INV: decidir no gasta acciones: el límite es la plata.
+export function decidir(Q, n) {
+  const d = dilemaDe(Q), o = d?.opciones[n], T = d && Q.regiones.get(d.region);
+  if (!o) return { ok: false, texto: 'Eso ya no está por decidir.' };
+  const no = sinPlata(T, o.costo ?? 0);
+  if (no) return { ok: false, texto: no };
+  if (o.costo) pagar(T, o.costo);
+  if (o.gana) pagar(T, -o.gana);
+  return { ok: true, texto: cerrarDilema(Q, o), flota: [{ tile: d.tile, texto: o.nombre, bueno: true }] };
+}
+
 // ------------------------------------------------------------ fenómenos naturales
 
 // Probabilidad de que una casa quede dañada. `lejos`: 0 en el centro, 1 en el borde. `sin`: como si quien juega no hubiera construido nada.
@@ -459,6 +530,18 @@ function riesgo(T, b, h, k, fuerza, lejos, sin = false) {
 }
 // Cuántas casas se dañarían en estos barrios si les cae encima uno fuerte: [{ k, nombre, frena, n }].
 export const expuestas = (T, B) => deRegion(T.region.id).map((k) => ({ k, nombre: FENOMENOS[k].nombre, frena: FENOMENOS[k].frena, n: suma(B.map((b) => suma(b.I.casas.map((h) => riesgo(T, b, h, k, 0.7, 0))))) }));
+
+// El fenómeno que viene el próximo trimestre, si se puede saber: { nombre, avisa, frena, T, tile, baldosas, barrios, casas }. casas: las que se dañarían con lo que hay construido hoy.
+export function avisoDe(Q) {
+  const v = Q.viene, F = v && FENOMENOS[v.k];
+  if (!F?.avisa) return null;
+  const T = Q.regiones.get(v.tile.region), { fuerza, radio, nombre } = v.nivel, barrios = [...T.barrios.values()].filter((b) => dist(b.tile, v.tile) <= radio);
+  // Lo que se construya hoy y tarde un trimestre alcanza a estar listo: se cuenta desde ya, que es lo que se está decidiendo.
+  const w0 = T.w; T.w = { ...w0, t: w0.t + 1 };
+  const casas = Math.round(suma(barrios.map((b) => suma(b.I.casas.filter((h) => h.dano == null).map((h) => riesgo(T, b, h, v.k, fuerza, dist(b.tile, v.tile) / radio))))));
+  T.w = w0;
+  return { nombre: `${F.nombre} ${nombre}`, avisa: F.avisa, frena: F.frena, muro: !!F.muro, T, tile: v.tile, baldosas: T.map.byRegion[T.region.id].filter((x) => dist(x, v.tile) <= radio), barrios, casas };
+}
 
 const riesgoPuesto = (T, N, tile, fuerza, lejos) => fuerza * (1 - 0.5 * lejos) * 0.6 * clamp(1.5 - 0.5 * T.region.fire, 0.7, 1.5) * (1 - 0.5 * servicio(T, tile, null, 'rescate')) * (N.obras.some((o) => o.tipo === 'refuerzo') ? 0.5 : 1);
 // Cuántos puestos de un negocio se dañarían si le cae encima un fenómeno fuerte.
@@ -542,7 +625,7 @@ function pasarRegion(T, antes) {
   for (const [i, b] of T.barrios) { const d = vida(T, b).valor - (antes.get(i) ?? 0); if (antes.has(i) && Math.abs(d) >= 4) flota.push({ tile: b.tile, texto: `${d > 0 ? '+' : '−'}${Math.round(Math.abs(d))} vida`, bueno: d > 0 }); }
   T.hist.push(foto(T));
   for (const a of avisos) w.log('social', `${T.region.name}: ${a}`);
-  return { flota, avisos };
+  return { flota, avisos, plata };
 }
 
 // Las obras corren hacia arriba lo que la región sostiene. INV: suma a la misma velocidad del motor (P.*Speed), así el tope es base + bono y
@@ -619,7 +702,7 @@ function elegirPedido(T, f) {
   const k = ['casa', ...urge, ...f.orden, ...(f.hijo ? [] : ['seguro'])].find((x) => !PEDIDO[x].listo(T, f));
   return k ? { k, desde: T.w.t } : null;
 }
-const contar = (T, f, texto, bueno = true) => f.historia.unshift({ t: T.w.t, texto, bueno });
+export const contar = (T, f, texto, bueno = true) => f.historia.unshift({ t: T.w.t, texto, bueno });
 
 // Se llama al hacer algo y al pasar el trimestre: un pedido cumplido se agradece y sale el siguiente.
 function revisarPedidos(T) {
@@ -658,4 +741,5 @@ function vivir(T, f, vivas) {
   f.animo += 0.4 * (metaAnimo(T, f) - f.animo);
 }
 export const votaria = (f) => f.animo >= 50;
+export { puestosDe };
 export const sectorDe = (f) => SECTORS[f.sector].name;

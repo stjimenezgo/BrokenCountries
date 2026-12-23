@@ -64,6 +64,18 @@
 .tq-suceso { margin-bottom: 0.9rem; padding: 0.75rem 0.85rem; border: 2px solid var(--bad); border-radius: 0.7rem; } .tq-suceso h3 { display: flex; align-items: center; gap: 0.45rem; margin: 0; } .tq-suceso svg { width: 1.3rem; height: 1.3rem; color: var(--bad); } .tq-suceso small { color: var(--ink2); } .tq-suceso p { margin: 0.4rem 0 0; font-size: 0.94rem; } .tq-suceso button { width: 100%; margin-top: 0.6rem; min-height: 2.4rem; }
 .tq-riesgo { display: grid; gap: 0.55rem; margin: 0 0 0.9rem; padding: 0; list-style: none; font-size: 0.9rem; } .tq-riesgo li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; align-items: center; gap: 0.1rem 0.6rem; } .tq-riesgo small { grid-column: 1 / -1; font-size: 0.82rem; color: var(--ink2); }
 
+/* La meta y lo que llega solo: decisión, aviso y resumen del trimestre */
+.tq-meta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.1rem 0.7rem; margin-top: 0.45rem; font-size: 0.95rem; color: var(--ink2); } .tq-meta b { font-size: 1.15rem; color: var(--ink); } .tq-meta small { grid-column: 1 / -1; font-size: 0.8rem; }
+.tq-m u { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #fff; }
+.tq-nov { margin-bottom: 0.9rem; padding: 0.75rem 0.85rem; border: 2px solid var(--oro); border-radius: 0.7rem; } .tq-nov.avi { border-color: #ffb020; border-style: dashed; } .tq-nov.res { border-width: 1px; border-color: var(--line); background: var(--p1); }
+.tq-nov h3 { display: flex; align-items: center; gap: 0.45rem; margin: 0; } .tq-nov h3 svg { width: 1.3rem; height: 1.3rem; color: var(--oro); } .tq-nov > small { color: var(--ink2); } .tq-nov p { margin: 0.4rem 0 0.6rem; font-size: 0.94rem; } .tq-nov > button:not(.tq-plegar) { width: 100%; min-height: 2.4rem; margin-top: 0.3rem; }
+.tq-nov ul { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--ink2); } .tq-nov .su { color: var(--ok); } .tq-nov .ba { color: var(--bad); }
+.tq-plegar { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; width: 100%; padding: 0; border: 0; background: none; box-shadow: none; text-align: left; font-weight: 450; } .tq-plegar > span { text-align: right; font-size: 0.92rem; } .tq-plegar svg { width: 1.1rem; height: 1.1rem; } .tq-plegar[aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
+.tq-linea { display: flex; align-items: center; gap: 0.5rem; width: 100%; margin-bottom: 0.5rem; padding: 0.45rem 0.7rem; text-align: left; font-size: 0.9rem; font-weight: 500; border-color: var(--oro); } .tq-linea svg { flex: none; width: 1.15rem; height: 1.15rem; color: var(--oro); } .tq-linea.avi { border-style: dashed; }
+.tq-pin.avi { --c: #ffb020; border-style: dashed; }
+.tq-balance { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 0.9rem; margin: 0.9rem 0 0.6rem; } .tq-balance b { font-size: 1.25rem; text-align: right; }
+#help-toque, .en-toque #win-help .help > :not(#help-toque) { display: none; } .en-toque #help-toque { display: block; }   /* la ayuda es la del modo que se está jugando */
+
 @media (max-width: 760px) {
   #toque-obras { display: none; }   /* en el celular se construye tocando el lote */
   #toque-lado { left: 0; right: 0; top: auto; bottom: calc(var(--dock-h) + env(safe-area-inset-bottom)); width: auto; max-height: 50vh; border-radius: 1.1rem 1.1rem 0 0; background: #101826; }

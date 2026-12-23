@@ -1,8 +1,10 @@
 // Reglas de «en el terreno» (src/toque/reglas.js). node tools/toque.prueba.js  → sale con código 1 si algo falla.
+import { readFileSync } from 'node:fs';
 import * as R from '../src/toque/reglas.js';
-import { CHICAS, conRed, crearInterior, porQueNo } from '../src/toque/interior.js';
+import { CHICAS, conRed, crearInterior, porQueNo, paseo } from '../src/toque/interior.js';
 import { FENOMENOS } from '../src/toque/fenomenos.js';
-import { AFILIAR, condiciones, crearNegocio, puestosDe } from '../src/toque/negocios.js';
+import { AFILIAR, OFICIOS, condiciones, crearNegocio, puestosDe } from '../src/toque/negocios.js';
+import { DILEMAS } from '../src/toque/dilemas.js';
 import { step } from '../src/model.js';
 import { buildMap } from '../src/game/map.js';
 import { Ocupacion } from '../src/game/ocupacion.js';
@@ -153,7 +155,7 @@ prueba('jugar bien en el país sube la aprobación nacional: entre 3 y 12 puntos
       b.pasar();
     }
     const A = (p) => 100 * p.w.hist.at(-1).approval;
-    console.log(`        semilla ${s}: ${A(a).toFixed(0)} % sin jugar, ${A(b).toFixed(0)} % jugando; apoyo ${R.apoyoPais(a.Q).toFixed(0)} y ${R.apoyoPais(b.Q).toFixed(0)}; fondo ${b.T.caja.fondo.toFixed(0)}; dicho en pantalla ${(100 * b.Q.suma).toFixed(1)}`);
+    console.log(`        semilla ${s}: ${A(a).toFixed(0)} % sin jugar, ${A(b).toFixed(0)} % jugando; apoyo ${R.apoyoPais(a.Q).toFixed(0)} y ${R.apoyoPais(b.Q).toFixed(0)}; fondo ${b.T.caja.fondo.toFixed(0)}; sin decidir ${(100 * R.sinDecidir(b.Q)).toFixed(0)} %`);
     return A(b) - A(a);
   });
   return dif.every((d) => d > 3 && d < 12);
@@ -261,7 +263,7 @@ const igual = (p, f) => p.w.firms.find((x) => x.id === f.id);
 prueba('cada negocio tiene de 5 a 8 puestos bajo techo, sin tapar la entrada y con espacio para sus obras', () => {
   const p = partida(3), q = partida(3), E = p.w.firms;
   return E.every((f) => {
-    const N = crearNegocio(f, { idx: 1, i: 1, j: 1 }, { apellidos: ['Mosquera', 'Angulo'], margen: R.margen(f) }), otra = crearNegocio(igual(q, f), { idx: 1, i: 1, j: 1 }, { apellidos: ['Mosquera', 'Angulo'], margen: R.margen(f) });
+    const N = crearNegocio(f, { idx: 1, i: 1, j: 1 }, { tipo: R.tipoDe(f), apellidos: ['Mosquera', 'Angulo'], margen: R.margen(f) }), otra = crearNegocio(igual(q, f), { idx: 1, i: 1, j: 1 }, { tipo: R.tipoDe(f), apellidos: ['Mosquera', 'Angulo'], margen: R.margen(f) });
     const libre = (k) => [...Array(64).keys()].some((c) => !porQueNo(N, k, c)), v = condiciones(N, 0).valor;
     return N.puestos.length === puestosDe(f.id) && N.puestos.length >= 5 && N.puestos.length <= 8 && new Set(N.puestos.map((x) => x.c)).size === N.puestos.length && N.puestos.every((x) => x.c < 32 && x.nombre && x.oficio)
       && ['comedor', 'jardin', 'paneles', 'bodega', 'refuerzo'].every(libre) && v >= 20 && v <= 100 && JSON.stringify(N.puestos) === JSON.stringify(otra.puestos);
@@ -351,5 +353,109 @@ prueba('los fenómenos dañan menos puestos si el negocio tiene refuerzo y briga
   const sin = n(false), con = n(true); console.log(`        puestos dañados en 4 partidas de 6 trimestres: ${sin} sin refuerzo, ${con} con refuerzo`);
   return sin > 10 && con < 0.75 * sin && con > 0;
 });
+// ------------------------------------------------------------ la meta, el gasto de más, los dilemas y los avisos
+
+prueba('«sin tus decisiones» es el mismo país: si no se toca nada da la misma aprobación, y con obras se separa', () => [1, 4].every((seed) => {
+  const p = partida(seed, {}, 'pacifico', 77 * seed), g = partida(seed, {}, 'pacifico', 77 * seed); let ok = true;
+  for (let k = 0; k < 8; k++) { p.pasar(); ok &&= R.sinDecidir(p.Q) === p.w.macro.approval; }
+  rico(g.T); for (const b of g.T.barrios.values()) { R.hacer(g.T, 'agua', b.tile); R.hacer(g.T, 'calles', b.tile); }
+  g.pasar(8);
+  return ok && R.sinDecidir(g.Q) === p.w.macro.approval && g.w.macro.approval > p.w.macro.approval;
+}));
+prueba('lo que se sube un gasto en el Presupuesto sale del fondo cada trimestre; bajarlo no da plata', () => {
+  const f = (d) => { const p = partida(); p.w.policy.transfers += d; p.pasar(); return [p.T.caja.fondo, p.Q.resumen.gasto]; };
+  const [n] = f(0), [s, x] = f(0.001), [b, y] = f(-0.01);
+  return Math.abs(n - s - R.PRECIO / 10) < 1e-6 && Math.abs(x - R.PRECIO / 10) < 1e-6 && b === n && y === 0;
+});
+prueba('si el fondo no alcanza para el gasto que se subió, baja a lo que se pueda pagar, se dice, y el fondo nunca queda debiendo', () => {
+  const p = partida(), v0 = p.w.policy.security; p.T.caja.fondo = 0; p.w.policy.security = v0 + 0.03; let ok = true;
+  for (let k = 0; k < 4; k++) { p.w.policy.security = v0 + 0.03; p.pasar(); ok &&= p.Q.resumen.ajuste && p.T.caja.fondo >= -1e-6 && p.w.policy.security > v0 && p.w.policy.security < v0 + 0.03; }
+  return ok;
+});
+// Deja un dilema de ese tipo listo para decidir. INV: con el mismo `k` arma siempre el mismo país, así cada salida se compara contra lo mismo.
+function conDilema(k) {
+  for (let seed = 1; seed < 9; seed++) {
+    const p = partida(seed), azar = () => 0.4; rico(p.T);
+    for (const T of p.Q.regiones.values()) if (k === 'contratista') R.hacer(T, 'hospital', R.lotesLibres(T)[0]);
+    if (k !== 'contratista') p.pasar(2);
+    if (k === 'llegan') p.Q.suceso = { t: p.w.t, casas: 30, region: 'caribe', nombre: 'Creciente' };
+    for (const T of p.Q.regiones.values()) { const d = DILEMAS[k](T, azar, p.Q); if (d) { p.Q.dilema = { k, t: p.w.t, region: T.region.id, ...d }; rico(T); return p; } }
+  }
+  return null;
+}
+const pais = (p) => JSON.stringify([p.w.firms, Math.round(p.Q.caja.fondo), [...p.Q.regiones.values()].map((T) => [T.humor, T.familias.map((f) => [f.bono, f.historia.length]), T.obras.map((o) => o.listaEn), T.chicas.length, [...T.barrios.values()].map((b) => [b.I.tubo.size, b.I.calle.size, b.I.casas.filter((h) => h.titulo != null).length])])]);
+prueba('armar un dilema no cambia el país; cada salida lo cambia distinto, cobra o paga lo que dice, y no se decide dos veces', () => Object.keys(DILEMAS).every((k) => {
+  const p0 = conDilema(k), antes = pais(p0), n = p0.Q.dilema.opciones.length, fin = new Set();
+  const q = conDilema(k); q.Q.dilema = null; if (pais(q) !== antes) throw new Error(`${k}: armarlo cambió algo`);
+  for (let i = 0; i < n; i++) {
+    const p = conDilema(k), o = p.Q.dilema.opciones[i], f0 = p.Q.caja.fondo, r = R.decidir(p.Q, i);
+    if (!r.ok || !r.texto || Math.abs(p.Q.caja.fondo - f0 + (o.costo ?? 0) - (o.gana ?? 0)) > 1e-6) throw new Error(`${k} ${i}: ${r.texto}`);
+    if (pais(p) === antes || R.decidir(p.Q, i).ok) throw new Error(`${k} ${i}: no cambió nada o se pudo repetir`);
+    fin.add(pais(p));
+  }
+  if (fin.size !== n || n < 2) throw new Error(`${k}: dos salidas dan lo mismo`);
+  return true;
+}));
+prueba('un dilema sin plata no se paga; si se pasa el trimestre sin decidir ocurre lo que se avisó, y el resumen lo cuenta', () => Object.keys(DILEMAS).every((k) => {
+  const p = conDilema(k), d = p.Q.dilema, i = d.opciones.findIndex((o) => o.costo); p.Q.caja.fondo = 0;
+  const antes = pais(p), sin = i < 0 || (!R.decidir(p.Q, i).ok && pais(p) === antes && p.Q.dilema === d), dice = d.nada.hace;
+  p.pasar();
+  if (!sin || !/\.$/.test(dice) || !p.Q.resumen.callado || p.Q.dilema === d) throw new Error(k);
+  return true;
+}));
+prueba('los dilemas llegan solos, unos tres a ocho por gobierno, sin repetir seguido ni caer en las elecciones, y con la misma semilla son los mismos', () => {
+  const una = (s) => { const p = partida(s, {}, 'pacifico', 131 * s), l = []; for (let k = 0; k < 16; k++) { p.pasar(); if (p.Q.dilema) l.push([p.w.t, p.Q.dilema.k, p.Q.dilema.region]); } return l; };
+  return [2, 3, 5].every((s) => { const l = una(s); return JSON.stringify(l) === JSON.stringify(una(s)) && l.length >= 3 && l.length <= 9 && l.every(([t, k], i) => t % 16 && t > 1 && k !== l[i - 1]?.[1]); });
+});
+prueba('el aviso acierta: dice el fenómeno, el sitio y el trimestre que llegan; un sismo no avisa; leerlo no cambia nada', () => {
+  let n = 0, sismos = 0;
+  for (const s of [1, 2, 3]) {
+    const p = partida(s, {}, 'pacifico', 131 * s), g = partida(s, {}, 'pacifico', 131 * s);
+    for (let k = 0; k < 16; k++) {
+      const v = p.Q.viene, a = R.avisoDe(p.Q); p.pasar(); g.pasar();
+      const llego = p.Q.suceso?.t === p.w.t ? p.Q.suceso : null;
+      if (!!v !== !!llego || (!!v && !a) !== !!llego?.nombre.startsWith('Sismo')) throw new Error(`semilla ${s}, trimestre ${k + 1}`);
+      if (a) { n++; if (a.nombre !== llego.nombre || a.T.region.id !== llego.region) throw new Error(`avisó ${a.nombre} y llegó ${llego.nombre}`); } else if (llego) sismos++;
+    }
+    if (pais(p) !== pais(g)) return false;
+  }
+  return n > 3 && sismos > 0;
+});
+prueba('construir después del aviso sirve: con muros en los barrios avisados se dañan menos casas', () => {
+  let con = 0, sin = 0, esperaba = 0;
+  for (const s of [1, 2, 3, 4]) for (const muro of [false, true]) {
+    const p = partida(s, {}, 'pacifico', 131 * s); rico(p.T);
+    for (let k = 0; k < 16; k++) {
+      const a = R.avisoDe(p.Q), sirve = a?.muro; if (sirve) { if (muro) for (const b of a.barrios) dentro(a.T, 'muro', b.tile); else esperaba += a.casas; }
+      p.pasar(); if (sirve) { if (muro) con += p.Q.suceso.casas; else sin += p.Q.suceso.casas; }
+    }
+  }
+  console.log(`        casas dañadas en crecientes y deslizamientos avisados: ${sin} sin muros (el aviso decía ${esperaba}), ${con} con muros`);
+  return sin > 10 && con < 0.6 * sin && Math.abs(esperaba - sin) < 0.35 * sin;
+});
+prueba('el resumen dice lo que cambió: aprobación, votos, plata y negocios cuadran con el país', () => {
+  const p = partida(2, {}, 'pacifico', 262); let ok = true;
+  for (let k = 0; k < 10; k++) {
+    const a = p.w.macro.approval, F = [...p.Q.regiones.values()].flatMap((T) => T.familias), v = F.map((f) => R.votaria(f)), ids = new Set(p.w.firms.map((f) => f.id)), f0 = p.Q.caja.fondo;
+    p.pasar(); const r = p.Q.resumen, hoy = new Set(p.w.firms.map((f) => f.id));
+    ok &&= r.t === p.w.t && r.aprobacion[0] === a && r.aprobacion[1] === p.w.macro.approval && r.ganas.length === F.filter((f, i) => !v[i] && R.votaria(f)).length && r.pierdes.length === F.filter((f, i) => v[i] && !R.votaria(f)).length;
+    ok &&= r.abren === [...hoy].filter((x) => !ids.has(x)).length && r.cierran === [...ids].filter((x) => !hoy.has(x)).length && Math.abs(p.Q.caja.fondo - f0 - (R.APORTE + r.entra - r.mant - r.gasto)) < 1;
+  }
+  return ok;
+});
+prueba('cada tipo de negocio tiene sus oficios y su dibujo, y cada causa de la aprobación, su frase', () => {
+  const lee = (f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8'), dibujo = lee('game/v3d/interior.js'), frases = lee('toque/toque.js').split('const PORQUE = {')[1].split('};')[0], p = partida(); p.pasar();
+  return Object.values(R.TIPOS).flat().every((t) => OFICIOS[t]?.length === 6 && new RegExp(`^  ${t}\\(p, L, b`, 'm').test(dibujo)) && [...Object.keys(p.w.macro.porque), 'terreno', 'casas'].every((k) => new RegExp(`\\b${k}: \\[`).test(frases));
+});
+prueba('la gente camina sin pasar por encima de casas ni obras, y prefiere la calle', () => {
+  const p = partida(); rico(p.T); let n = 0;
+  for (const b of p.T.barrios.values()) {
+    dentro(p.T, 'escuela', b.tile); const o = b.I.obras[0];
+    for (const h of b.I.casas) for (const a of [b.I.entrada, o?.c]) { const r = a != null && paseo(b.I, h.c, a); if (!r) continue; n++; if (r[0] !== h.c || r.at(-1) !== a || r.slice(1, -1).some((c) => b.I.que.has(c))) return false; }
+  }
+  const I = barrio(p.T).I, h = I.casas[0]; R.hacer(p.T, 'calles', barrio(p.T).tile);
+  return n > 50 && paseo(I, h.c, I.entrada).slice(1).every((c) => I.calle.has(c));
+});
+
 console.log(fallas ? `${fallas} fallas` : 'Todo en orden');
 process.exitCode = fallas ? 1 : 0;
