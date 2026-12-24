@@ -25,19 +25,20 @@ function cumplir(T, f) {
   else completar(I, k === 'agua' ? 'tubo' : 'calle');
 }
 
-// arma(T, azar, Q) → null si en esa región no cabe, o { tile, titulo, texto, opciones: [{ nombre, hace, costo?, gana?, si() → texto }], nada: { hace, si() → texto }, vale() }.
+// `voto`: los puntos que esa salida le suma o le quita a la aprobación nacional al cabo de un año (reglas.js, HUELLA). INV: lo lleva cada salida y también `nada`.
+// arma(T, azar, Q) → null si en esa región no cabe, o { tile, titulo, texto, opciones: [{ nombre, hace, voto, costo?, gana?, si() → texto }], nada: { hace, voto, si() → texto }, vale() }.
 export const DILEMAS = {
   cooperacion(T) {
     const F = T.familias.filter((f) => PIDE[f.pedido?.k] && sitio(f) != null), [a, b] = F;
     if (F.length < 2 || a.pedido.k === b.pedido.k) return null;
     const pa = a.pedido, pb = b.pedido;
     const para = (f, otra, p) => ({
-      nombre: `${PIDE[p.k][0].toUpperCase()}${PIDE[p.k].slice(1)}`, hace: `Es lo que ${f.hijo ? 'pide' : 'piden'} ${f.nombre}. ${otra.nombre} ${otra.hijo ? 'se queda' : 'se quedan'} esperando.`,
+      nombre: `${PIDE[p.k][0].toUpperCase()}${PIDE[p.k].slice(1)}`, voto: 0.75, hace: `Es lo que ${f.hijo ? 'pide' : 'piden'} ${f.nombre}. ${otra.nombre} ${otra.hijo ? 'se queda' : 'se quedan'} esperando.`,
       si() { cumplir(T, f); animo(otra, -8); R.contar(T, otra, 'La única obra de la cooperación fue para otra familia.', false); return `${f.nombre}: ${PIDE[p.k]}, pagada por la cooperación.`; },
     });
     return {
       tile: a.barrio.tile, titulo: 'Plata para una sola obra', texto: `Una agencia de cooperación paga una obra en ${T.region.name}, y solo una. ${a.nombre} ${a.hijo ? 'pide' : 'piden'} ${PIDE[pa.k]}. ${b.nombre} ${b.hijo ? 'pide' : 'piden'} ${PIDE[pb.k]}.`,
-      opciones: [para(a, b, pa), para(b, a, pb)], nada: { hace: 'la plata se devuelve.', si: () => 'Nadie escogió la obra y la cooperación se llevó la plata.' },
+      opciones: [para(a, b, pa), para(b, a, pb)], nada: { voto: -0.75, hace: 'la plata se devuelve.', si: () => 'Nadie escogió la obra y la cooperación se llevó la plata.' },
       vale: () => a.pedido === pa && b.pedido === pb && sitio(a) != null && sitio(b) != null,
     };
   },
@@ -48,8 +49,8 @@ export const DILEMAS = {
     const irse = () => { T.w.firms = T.w.firms.filter((x) => x !== f); T.w.relocated.push(f); T.w.totals.relocations++; R.quitarNegocio(T, f.id); return `${nombre} se fue al país vecino.`; };
     return {
       tile, titulo: 'Un negocio que se quiere ir', texto: `${nombre} dice que en el país vecino le cuesta menos producir. ${quien ? `Ahí trabaja ${quien.cabeza}.` : `Ahí trabajan ${R.puestosDe(f.id)} personas.`}`,
-      opciones: [{ nombre: 'Ayudarle a quedarse', costo: 120, hace: 'Moderniza el local, produce más barato y se queda.', si() { R.bajarCosto(f, 0.05); return `${nombre} se queda y moderniza el local.`; } }, { nombre: 'Dejarlo ir', hace: 'Se pierden los empleos y el lote queda libre.', si: irse }],
-      nada: { hace: 'el negocio se va.', si: irse }, vale: () => T.w.firms.includes(f),
+      opciones: [{ nombre: 'Ayudarle a quedarse', voto: 1, costo: 120, hace: 'Moderniza el local, produce más barato y se queda.', si() { R.bajarCosto(f, 0.05); return `${nombre} se queda y moderniza el local.`; } }, { nombre: 'Dejarlo ir', voto: -1, hace: 'Se pierden los empleos y el lote queda libre.', si: irse }],
+      nada: { voto: -1, hace: 'el negocio se va.', si: irse }, vale: () => T.w.firms.includes(f),
     };
   },
   bloqueo(T, azar) {
@@ -58,8 +59,8 @@ export const DILEMAS = {
     const esperar = () => { for (const x of R.empresas(T)) R.bajarCosto(x, -0.02); return 'El bloqueo duró semanas y los negocios de la región perdieron mercancía.'; };
     return {
       tile: R.baldosaDe(T, f), titulo: 'Bloquearon la vía', texto: `Los camioneros cerraron la salida de ${T.region.name}. No entra mercancía ni sale lo que se produce.`,
-      opciones: [{ nombre: 'Negociar', costo: 110, hace: 'Se paga lo que se les debe y abren la vía.', si: () => 'Se firmó un acuerdo y la vía quedó abierta.' }, { nombre: 'Mandar a la policía', hace: 'La vía se abre ya. En los barrios de la región no gusta.', si() { T.humor -= 4; return 'La policía abrió la vía. Hubo heridos y en la región quedó malestar.'; } }, { nombre: 'Esperar a que se cansen', hace: 'A todos los negocios de la región les cuesta más producir.', si: esperar }],
-      nada: { hace: 'el bloqueo sigue y los negocios de la región pierden.', si: esperar }, vale: () => true,
+      opciones: [{ nombre: 'Negociar', voto: 0.75, costo: 110, hace: 'Se paga lo que se les debe y abren la vía.', si: () => 'Se firmó un acuerdo y la vía quedó abierta.' }, { nombre: 'Mandar a la policía', voto: -1, hace: 'La vía se abre ya. En los barrios de la región no gusta.', si() { T.humor -= 4; return 'La policía abrió la vía. Hubo heridos y en la región quedó malestar.'; } }, { nombre: 'Esperar a que se cansen', voto: -0.75, hace: 'A todos los negocios de la región les cuesta más producir.', si: esperar }],
+      nada: { voto: -0.75, hace: 'el bloqueo sigue y los negocios de la región pierden.', si: esperar }, vale: () => true,
     };
   },
   ambulantes(T) {
@@ -68,11 +69,11 @@ export const DILEMAS = {
     return {
       tile: f.barrio.tile, titulo: 'Los que venden en la calle', texto: `Los comerciantes de ${T.region.name} piden sacar a quienes venden sin pagar local. Entre ellos está ${f.nombre}.`,
       opciones: [
-        { nombre: 'Darles un puesto fijo', costo: 100, hace: 'Quedan bajo techo y los comerciantes tranquilos.', si() { animo(f, 10); R.contar(T, f, 'Tiene un puesto fijo para vender.'); return `${f.corto} ya tiene un puesto fijo.`; } },
-        { nombre: 'Sacarlos de la calle', hace: `A las tiendas les va mejor. ${f.corto} pierde su sitio.`, si() { for (const x of R.empresas(T)) if (x.sector === 'servicios') R.bajarCosto(x, 0.02); animo(f, -14); f.oficio = 'Vendía en la calle y ahora se rebusca'; T.humor -= 1; R.contar(T, f, 'La sacaron de la calle donde vendía.', false); return `Sacaron a ${f.corto} de su esquina. Las tiendas venden más.`; } },
-        { nombre: 'Dejarlos donde están', hace: 'A las tiendas les va un poco peor.', si: dejar },
+        { nombre: 'Darles un puesto fijo', voto: 1, costo: 100, hace: 'Quedan bajo techo y los comerciantes tranquilos.', si() { animo(f, 10); R.contar(T, f, 'Tiene un puesto fijo para vender.'); return `${f.corto} ya tiene un puesto fijo.`; } },
+        { nombre: 'Sacarlos de la calle', voto: -1, hace: `A las tiendas les va mejor. ${f.corto} pierde su sitio.`, si() { for (const x of R.empresas(T)) if (x.sector === 'servicios') R.bajarCosto(x, 0.02); animo(f, -14); f.oficio = 'Vendía en la calle y ahora se rebusca'; T.humor -= 1; R.contar(T, f, 'La sacaron de la calle donde vendía.', false); return `Sacaron a ${f.corto} de su esquina. Las tiendas venden más.`; } },
+        { nombre: 'Dejarlos donde están', voto: 0, hace: 'A las tiendas les va un poco peor.', si: dejar },
       ],
-      nada: { hace: 'se quedan donde están.', si: dejar }, vale: () => true,
+      nada: { voto: 0, hace: 'se quedan donde están.', si: dejar }, vale: () => true,
     };
   },
   contratista(T) {
@@ -82,8 +83,8 @@ export const DILEMAS = {
     const demora = () => { o.listaEn++; return `Otro contratista toma ${la} ${nombre}. Se demora un trimestre más.`; };
     return {
       tile: o.tile, titulo: 'El contratista pide más plata', texto: `Quien construye ${la} ${nombre} en ${T.region.name} dice que subieron el cemento y el hierro.`,
-      opciones: [{ nombre: 'Pagarle', costo, hace: 'La obra queda lista a tiempo.', si: () => `La obra sigue: ${nombre} a tiempo.` }, { nombre: 'Buscar otro', hace: 'La obra se demora un trimestre más.', si: demora }],
-      nada: { hace: 'la obra se demora un trimestre más.', si: demora }, vale: () => T.obras.includes(o) && o.listaEn > T.w.t,
+      opciones: [{ nombre: 'Pagarle', voto: 0.5, costo, hace: 'La obra queda lista a tiempo.', si: () => `La obra sigue: ${nombre} a tiempo.` }, { nombre: 'Buscar otro', voto: -0.5, hace: 'La obra se demora un trimestre más.', si: demora }],
+      nada: { voto: -0.5, hace: 'la obra se demora un trimestre más.', si: demora }, vale: () => T.obras.includes(o) && o.listaEn > T.w.t,
     };
   },
   mina(T, azar) {
@@ -93,8 +94,8 @@ export const DILEMAS = {
     const nombre = R.nombreDe(f), F = T.familias.filter((x) => x.barrio === b), cual = F.length ? `barrio de ${F.map((x) => x.corto).join(' y ')}` : 'barrio más cercano';
     return {
       tile: b.tile, titulo: 'La mina quiere crecer', texto: `${nombre} ofrece plata por crecer hasta la quebrada que surte al ${cual}.`,
-      opciones: [{ nombre: 'Dejarla crecer', gana: 220, hace: 'Ese barrio se queda sin agua y hay que volver a llevarla.', si() { b.I.tubo.clear(); cambio(b.I); T.humor -= 2; for (const x of F) R.contar(T, x, 'La mina dañó la quebrada y se quedaron sin agua.', false); return `${nombre} crece y paga. El ${cual} se quedó sin agua.`; } }, { nombre: 'Decirle que no', hace: 'No entra plata. En los barrios lo agradecen.', si() { T.humor += 1; return `${nombre} no crece. El agua del barrio sigue limpia.`; } }],
-      nada: { hace: 'la mina no crece.', si: () => `${nombre} retiró la propuesta.` }, vale: () => T.barrios.get(b.tile.idx) === b && T.w.firms.includes(f) && conRed(b.I, 'tubo').size > 0,
+      opciones: [{ nombre: 'Dejarla crecer', voto: -1, gana: 220, hace: 'Ese barrio se queda sin agua y hay que volver a llevarla.', si() { b.I.tubo.clear(); cambio(b.I); T.humor -= 2; for (const x of F) R.contar(T, x, 'La mina dañó la quebrada y se quedaron sin agua.', false); return `${nombre} crece y paga. El ${cual} se quedó sin agua.`; } }, { nombre: 'Decirle que no', voto: 0.75, hace: 'No entra plata. En los barrios lo agradecen.', si() { T.humor += 1; return `${nombre} no crece. El agua del barrio sigue limpia.`; } }],
+      nada: { voto: 0, hace: 'la mina no crece.', si: () => `${nombre} retiró la propuesta.` }, vale: () => T.barrios.get(b.tile.idx) === b && T.w.firms.includes(f) && conRed(b.I, 'tubo').size > 0,
     };
   },
   llegan(T, azar, Q) {
@@ -103,8 +104,8 @@ export const DILEMAS = {
     const b = uno(azar, [...T.barrios.values()]), negar = () => { T.humor -= 3; return `Las familias siguieron de largo. En ${T.region.name} mucha gente lo lamentó.`; };
     return {
       tile: b.tile, titulo: 'Familias sin casa', texto: `Familias que perdieron la casa en ${Q.regiones.get(s.region).region.name} llegaron a ${T.region.name} y piden dónde quedarse.`,
-      opciones: [{ nombre: 'Recibirlas', costo: 90, hace: 'Se les da techo y comida. En la región gusta.', si() { T.humor += 3; return `${T.region.name} recibió a las familias.`; } }, { nombre: 'Pedirles que sigan', hace: 'No cuesta plata. En la región cae mal.', si: negar }],
-      nada: { hace: 'las familias se van y en la región cae mal.', si: negar }, vale: () => true,
+      opciones: [{ nombre: 'Recibirlas', voto: 1, costo: 90, hace: 'Se les da techo y comida. En la región gusta.', si() { T.humor += 3; return `${T.region.name} recibió a las familias.`; } }, { nombre: 'Pedirles que sigan', voto: -1, hace: 'No cuesta plata. En la región cae mal.', si: negar }],
+      nada: { voto: -1, hace: 'las familias se van y en la región cae mal.', si: negar }, vale: () => true,
     };
   },
 };

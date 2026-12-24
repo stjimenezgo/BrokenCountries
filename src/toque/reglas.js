@@ -19,9 +19,17 @@ export const ACCIONES = 5, FONDO0 = 1200, APORTE = 450;   // plata en miles de m
 export const META = 0.4;   // la aprobación con la que se gana (game.js, checkElection)
 // Lo que le quita al fondo, cada trimestre, subir un punto del PIB cualquier gasto del Presupuesto. Sin esto, con una sola barra (policía, subsidios, salud) se ganaba sin tocar el mapa.
 export const PRECIO = 900;
+// Lo que le quita al fondo, cada trimestre, mover los trámites una décima (ley `regulation`, de 0 a 1), para cualquier lado: ponerlos pide más funcionarios y quitarlos, oficinas y sistemas que hagan lo mismo.
+// Sin esto, bajarlos a cero sumaba 13 puntos gratis y se ganaba sin tocar el mapa. Con este precio el fondo entero alcanza para unas dos décimas y media: con 150 todavía se ganaba solo con eso, y con 250 no servía ni un recorte pequeño.
+export const TRAMITES = 200;
 // Lo que suma a la aprobación nacional cada trimestre, por punto de mejora de vida que hizo quien juega. El motor guarda el 75 % de la aprobación
 // anterior: sostenida, una mejora de 10 puntos en todo el país termina sumando 3 × 10 × AFECTO.
 const AFECTO = 0.0016;
+// Lo que suma cada trimestre, por punto de agradecimiento promedio de las doce familias (f.mio: 10 por cada pedido cumplido, 20 como mucho). Con un pedido cumplido en cada familia son
+// unos 4 puntos; con dos, unos 9: más que cualquier decisión suelta.
+const VOTO = 0.0015;
+// Lo que se decide en un dilema trae su huella en puntos de aprobación (`voto`, en dilemas.js). Se borra 10 % cada trimestre; con el 75 % que guarda el motor, HUELLA hace que llegue a `voto` en un año.
+const OLVIDO = 0.9, HUELLA = 0.01 / 1.77;
 // Lo que quita a la aprobación nacional, cada trimestre, una casa dañada que sigue sin reparar.
 const PESAR = 0.0003, SOLOS = 6;   // SOLOS: trimestres que tarda una familia (o un negocio) en reparar sin ayuda
 const TRABAJO = 0.5;   // puntos de apoyo por cada punto que mejoran las condiciones de todos los puestos de la región
@@ -67,6 +75,7 @@ export function crearPais({ w, oc, map, fenomenos = true }) {
   for (const [k, region] of w.regions.entries()) Q.regiones.set(region.id, crearToque({ w, oc, map, caja, fijas, region, k }));
   Q.suceso = null;   // el último fenómeno (golpear)
   Q.dilema = Q.resumen = null; Q.politica0 = { ...w.policy };
+  Q.llega = {}; Q.huellas = []; Q.cuenta = new Map();   // el gasto que ya le llega a la gente (correr), lo decidido en los dilemas y los puntos de aprobación por causa (anotar)
   const semilla = fenomenos === true ? w.seed : fenomenos;
   Q.azar = semilla ? { semilla, rng: makeRng(semilla * 7919 + 13), sitios: [...fijas.casas.values()].map((b) => b.tile), sin: 0 } : null;
   // El fenómeno del trimestre que viene se sortea desde ahora, para poder avisarlo. INV: el sorteo no mira nada de lo que se construye.
@@ -79,16 +88,17 @@ export const regionDe = (Q, tile) => Q.regiones.get(tile?.region) ?? null;
 const peso = (Q, T) => T.region.lf / suma(Q.w.regions.map((r) => r.lf));   // cada región pesa por su gente
 export const apoyoPais = (Q) => suma([...Q.regiones.values()].map((T) => peso(Q, T) * apoyo(T)));
 export const aportePais = (Q) => APORTE + suma([...Q.regiones.values()].map((T) => aporte(T).total)) - gastoDeMas(Q);
-// Lo que cuesta cada trimestre haber subido el gasto. INV: se mira gasto por gasto; bajar otro no devuelve plata, o se ganaba recortando educación para dar subsidios.
-export const gastoDeMas = (Q) => 100 * PRECIO * suma(SPEND_KEYS.map((k) => Math.max(0, Q.w.policy[k] - Q.politica0[k])));
-// Si el fondo no alcanza para todo, cada gasto baja en la misma proporción hasta lo que se pueda pagar.
+// Lo que cuesta cada trimestre haber movido los trámites y haber subido el gasto. INV: se mira gasto por gasto; bajar otro no devuelve plata, o se ganaba recortando educación para dar subsidios.
+export const costoTramites = (Q) => 10 * TRAMITES * Math.abs(Q.w.policy.regulation - Q.politica0.regulation);
+export const gastoDeMas = (Q) => costoTramites(Q) + 100 * PRECIO * suma(SPEND_KEYS.map((k) => Math.max(0, Q.w.policy[k] - Q.politica0[k])));
+// Si el fondo no alcanza para todo, cada gasto (y lo que se movieron los trámites) baja en la misma proporción hasta lo que se pueda pagar.
 function ajustarGasto(Q) {
   const mas = gastoDeMas(Q), hay = Math.max(0, Q.caja.fondo + aportePais(Q) + mas);
   if (mas <= hay) return false;
-  for (const k of SPEND_KEYS) { const v0 = Q.politica0[k], v = Q.w.policy[k]; if (v > v0) Q.w.policy[k] = v0 + (v - v0) * (hay / mas); }
+  for (const k of [...SPEND_KEYS, 'regulation']) { const v0 = Q.politica0[k], v = Q.w.policy[k]; if (v > v0 || k === 'regulation') Q.w.policy[k] = v0 + (v - v0) * (hay / mas); }
   return true;
 }
-// El mismo país sin nada de lo que hizo quien juega: la misma semilla, el Presupuesto del comienzo, los mismos fenómenos y ningún dilema decidido.
+// El mismo país sin nada de lo que hizo quien juega: la misma semilla, la misma suerte cada trimestre (correr), el Presupuesto del comienzo, los mismos fenómenos y ningún dilema decidido.
 // Se guarda y solo avanza lo que falte. INV: sin tocar nada da exactamente la misma aprobación.
 export function sinDecidir(Q) {
   if (!Q.sombra) {
@@ -99,6 +109,17 @@ export function sinDecidir(Q) {
   }
   while (Q.sombra.w.t < Q.w.t) Q.sombra.avanzar();
   return Q.sombra.w.macro.approval;
+}
+// De dónde salen los puntos que las decisiones suman o quitan frente a ese mismo país: [{ k, texto, v, dilema }], de mayor a menor. INV: suman exactamente la diferencia.
+// `economia` es lo que falta para esa suma: lo que se movió dentro del motor (empleo, precios, crimen) por el Presupuesto o por lo hecho en el terreno.
+export function puntosDe(Q) {
+  const total = Q.w.macro.approval - sinDecidir(Q), S = Q.sombra, L = [];
+  for (const k of new Set([...Q.cuenta.keys(), ...S.cuenta.keys()])) {
+    const v = (Q.cuenta.get(k) ?? 0) - (S.cuenta.get(k) ?? 0), h = Q.huellas.find((x) => x.k === k);
+    if (h || CAUSAS[k]) L.push({ k, texto: h?.texto ?? CAUSAS[k], v, dilema: !!h });
+  }
+  L.push({ k: 'economia', texto: 'Empleo, precios, crimen y Presupuesto', v: total - suma(L.map((x) => x.v)) });
+  return L.sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
 }
 
 function crearToque({ w, oc, map, caja, fijas, region, k }) {
@@ -324,7 +345,7 @@ export function hacer(T, k, tile, destino = null) {
     b.tile = b.I.tile = destino; b.I.tubo.clear(); b.I.calle.clear(); cambio(b.I);
     T.barrios.set(destino.idx, b); T.fijas.casas.set(destino.idx, b); T.fijas.dentro.set(destino.idx, b.I); T.fijas.lotes.delete(destino.idx);
     T.humor -= 4;
-    for (const x of T.familias) if (x.barrio === b) { x.bono -= 12; contar(T, x, 'Los movieron de barrio. Dejaron atrás a los vecinos de siempre.', false); }
+    for (const x of T.familias) if (x.barrio === b) { x.bono -= 12; x.mio -= 12; contar(T, x, 'Los movieron de barrio. Dejaron atrás a los vecinos de siempre.', false); }
     texto = 'El barrio se muda al lote nuevo.'; di('Barrio nuevo', true, destino);
   } else if (k === 'demoler') {
     T.obras = T.obras.filter((o) => o !== q.o); T.fijas.obras.delete(tile.idx); texto = `Se quita la obra: ${OBRAS[q.o.tipo].nombre.toLowerCase()}.`; di('Lote libre');
@@ -463,14 +484,39 @@ export const porQueSeFue = (T, id, nombre) => (T.w.fireEvents.some((e) => e.id =
 
 // ------------------------------------------------------------ el trimestre
 
+const CAUSAS = { familias: 'Lo que pidieron las familias', barrios: 'La vida en los barrios', negocios: 'El trabajo en los negocios', casas: 'Las casas que reparaste o protegiste' };
+// Lo que el terreno y lo decidido le suman este trimestre a la aprobación: [[causa, x]]. INV: todo en 0 si no se ha tocado nada y no hay fenómenos ni dilemas.
+function aportes(Q) {
+  const R = [...Q.regiones.values()], F = R.flatMap((T) => T.familias), trabajan = suma(R.map((T) => peso(Q, T) * trabajo(T)));
+  return [
+    ['familias', VOTO * suma(F.map((f) => f.mio)) / F.length], ['barrios', AFECTO * (suma(R.map((T) => peso(Q, T) * mejora(T))) - trabajan)], ['negocios', AFECTO * trabajan],
+    ['casas', -PESAR * suma(R.map((T) => suma([...T.barrios.values()].map((b) => danadas(b.I).length))))],
+    ...Q.huellas.map((h) => [h.k, HUELLA * h.voto * OLVIDO ** (Q.w.t - h.t)]),
+  ];
+}
+// Los puntos que hoy pone cada causa. El motor guarda el 75 % de la aprobación anterior y a esa se le suma lo del terreno: cada aporte se desvanece al mismo paso.
+function anotar(Q, A) { for (const [k, x] of A) Q.cuenta.set(k, 0.75 * ((Q.cuenta.get(k) ?? 0) + x)); }
+// Corre el motor. Un gasto que se sube le llega a la gente de a poco, una cuarta parte más cada trimestre y completo al año; el fondo lo paga completo desde el primero.
+// Sin esto se ganaba sin jugar: quince trimestres quieto y los subsidios al máximo en el último. INV: un recorte se siente de una vez.
+// TRAMPA: no extenderlo al IVA ni al arancel. Lo que gusta de ellos es el cambio de los precios, no el nivel: repartirlo en un año lo vuelve mejor, no peor (IVA en cero un año antes: de −6 a +9 puntos).
+function correr(Q) {
+  const w = Q.w, pide = SPEND_KEYS.map((k) => [k, w.policy[k]]);
+  for (const [k, v] of pide) { const v0 = Q.politica0[k]; w.policy[k] = Q.llega[k] = v > v0 ? Math.min(v, Math.max(Q.llega[k] ?? v0, v0) + (v - v0) / 4) : v; }
+  // Los dos países (este y el de sinDecidir) sortean lo mismo cada trimestre. TRAMPA: con un solo hilo de azar bastaba que cambiara un negocio para que se corrieran todos los sorteos
+  // siguientes, y la comparación medía la suerte: a quien jugaba bien le decía que había restado 14 puntos.
+  if (Q.azar) w.rng = makeRng(w.seed * 7907 + 613 * w.t + 1);
+  step(w);
+  for (const [k, v] of pide) w.policy[k] = v;
+}
+
 export function trimestre(Q) {
   const w = Q.w, R = [...Q.regiones.values()], antes = R.map((T) => new Map([...T.barrios].map(([i, b]) => [i, vida(T, b).valor])));
   // Va ANTES de step: el motor decide las elecciones adentro, con la aprobación que calcula a partir de esta.
   const a0 = w.macro.approval, habia = new Set(w.firms.map((f) => f.id)), familias = R.flatMap((T) => T.familias), votaban = new Set(familias.filter(votaria)), pendiente = dilemaDe(Q), callado = pendiente ? cerrarDilema(Q, pendiente.nada) : null, ajuste = ajustarGasto(Q);
-  const terreno = AFECTO * suma(R.map((T) => peso(Q, T) * mejora(T))), casas = -PESAR * suma(R.map((T) => suma([...T.barrios.values()].map((b) => danadas(b.I).length)))), x = terreno + casas;
-  const gasto = gastoDeMas(Q);
+  const A = aportes(Q), casas = A.find(([k]) => k === 'casas')[1], x = suma(A.map(([, v]) => v)), terreno = x - casas;
+  const gasto = gastoDeMas(Q), tramites = costoTramites(Q);
   w.macro.approval += x;
-  step(w);
+  correr(Q); anotar(Q, A);
   Q.caja.fondo += APORTE - gasto;
   const flota = [], avisos = [], platas = [], s = Q.viene;
   Q.viene = Q.azar && sortear(Q.azar, w.t + 1);
@@ -484,7 +530,7 @@ export function trimestre(Q) {
   const partes = { ...w.macro.porque, terreno: 3 * terreno / 0.33, casas: 3 * casas / 0.33 }, orden = Object.entries(partes).filter(([, v]) => Math.abs(v) > 0.02).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
   Q.resumen = {
     t: w.t, aprobacion: [a0, w.macro.approval], suma: orden.filter(([, v]) => v > 0).slice(0, 3).map(([k]) => k), resta: orden.filter(([, v]) => v < 0).slice(0, 3).map(([k]) => k),
-    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, ajuste, callado, avisos,
+    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, tramites, ajuste, callado, avisos,
     ganas: familias.filter((f) => votaria(f) && !votaban.has(f)), pierdes: familias.filter((f) => !votaria(f) && votaban.has(f)),
     abren: w.firms.filter((f) => !habia.has(f.id)).length, cierran: [...habia].filter((id) => !w.firms.some((f) => f.id === id)).length,
   };
@@ -502,6 +548,8 @@ export function dilemaDe(Q) {
 function cerrarDilema(Q, salida) {
   const d = Q.dilema, T = Q.regiones.get(d.region), texto = salida.si();
   Q.dilema = null;
+  // La clave es la fecha: los dos países reciben el dilema el mismo trimestre y así la cuenta compara lo decidido con no haber decidido.
+  Q.huellas.push({ k: `d${d.t}`, t: Q.w.t, voto: salida.voto, texto: `«${d.titulo}»: ${salida.nombre ? salida.nombre[0].toLowerCase() + salida.nombre.slice(1) : 'sin decidir'}` });
   for (const f of empresas(T)) alDia(T, f);
   Q.w.log('social', `${T.region.name}: ${texto}`);
   revisarPedidos(T);
@@ -668,7 +716,7 @@ function crearFamilias(T) {
     return {
     ...g, id: `${T.region.id}${k}`, corto: k ? g.nombre : g.nombre.replace(/ \S+$/, ''), base: k ? 1500 : 1100, trabajo: k ? emp[0]?.id ?? null : null,
     quienes: g.quienes ?? `${g.cabeza} y su mamá ${g.mayor}, de ${g.edad} años.`, barrio, casa,
-    animo: 50, animo0: 50, bono: 0, golpe: 0, espera: 0, pedido: null, cumplidos: 0, historia: [],
+    animo: 50, animo0: 50, bono: 0, mio: 0, golpe: 0, espera: 0, pedido: null, cumplidos: 0, historia: [],
     };
   });
 }
@@ -701,6 +749,8 @@ const PEDIDO = {
   seguro: { texto: (f) => `Salud y pensión para ${f.cabeza}: el negocio donde trabaja no se las paga.`, listo: (T, f) => { const e = empresaDe(T, f); return !!e && (!esInformal(e) || !!puestoDe(T, f)?.mio.formal); }, gracias: (f) => `${f.cabeza} ya tiene salud y pensión.` },
   empleo: { texto: (f) => `Trabajo para ${f.cabeza}. Consigue más fácil si hay menos desempleo o si se capacita.`, listo: (T, f) => !!empresaDe(T, f), gracias: (f) => `${f.cabeza} volvió a tener salario.` },
 };
+// Los que solo se cumplen si alguien los atiende: los demás a veces se arreglan solos, y eso no suma a la aprobación.
+const DE_QUIEN_JUEGA = ['agua', 'colegio', 'hospital', 'policia', 'titulos', 'calles', 'parque'];
 export const textoPedido = (f) => (f.pedido ? PEDIDO[f.pedido.k].texto(f) : null);
 function elegirPedido(T, f) {
   const urge = f.hijo ? (T.w.policy.vat > 0.205 ? ['iva'] : []) : !empresaDe(T, f) ? ['empleo'] : empresaDe(T, f).lossStreak > 0 ? ['empresa'] : [];
@@ -715,6 +765,7 @@ function revisarPedidos(T) {
     const p = f.pedido;
     if (p && PEDIDO[p.k].listo(T, f)) {
       contar(T, f, PEDIDO[p.k].gracias(f)); f.bono = clamp(f.bono + 10, -30, 30); f.cumplidos++;
+      if (DE_QUIEN_JUEGA.includes(p.k)) f.mio = Math.min(f.mio + 10, 20);
       f.animo = clamp(f.animo + 6, 0, 100);
       f.pedido = elegirPedido(T, f);
     } else if (!p) f.pedido = elegirPedido(T, f);
@@ -739,7 +790,7 @@ function vivir(T, f, vivas) {
   }
   const p = f.pedido;
   if (p && T.w.t - p.desde === 6) { f.bono = clamp(f.bono - 8, -30, 30); contar(T, f, 'Siguen esperando lo que pidieron.', false); }
-  f.bono *= 0.97;
+  f.bono *= 0.97; f.mio *= 0.97;
   // Lo urgente (el IVA, el negocio en pérdidas, el desempleo) pasa adelante de lo demás.
   const n = elegirPedido(T, f);
   if (p && n && ['casa', 'iva', 'empresa', 'empleo'].includes(n.k) && n.k !== p.k) f.pedido = n;

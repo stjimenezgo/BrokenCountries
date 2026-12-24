@@ -605,16 +605,20 @@ function construirLeyes() {
   const law = (k) => {
     const l = lever(k);
     return `<div class="law" data-k="${k}"><div class="lab"><span>${l.label}</span><b></b></div>
-      <input type="range" min="${l.min}" max="${l.max}" step="${l.step}" aria-label="${l.label}"><div class="hint">${l.help}</div></div>`;
+      <input type="range" min="${l.min}" max="${l.max}" step="${l.step}" aria-label="${l.label}"><div class="hint">${l.help}</div>${k === 'regulation' ? '<div class="hint" data-f="tramites" hidden></div>' : ''}</div>`;
   };
   $('#laws-body').innerHTML = `
     ${law('minWage')}${law('regulation')}${law('monetization')}
     <div class="sect">Decretos sobre la deuda</div>
     <div class="laws-dec">${TOGGLES.map((t) => `<label class="tog"><input type="checkbox" data-tog="${t.key}"><span>${t.label}<small>${t.help}</small></span></label>`).join('')}</div>`;
-  H.laws = { leyes: $$('#laws-body .law[data-k]').map((el) => ({ el, k: el.dataset.k, b: el.querySelector('b'), slider: el.querySelector('input') })), togs: $$('#laws-body [data-tog]') };
+  H.laws = { leyes: $$('#laws-body .law[data-k]').map((el) => ({ el, k: el.dataset.k, b: el.querySelector('b'), slider: el.querySelector('input') })), togs: $$('#laws-body [data-tog]'), tramites: $('#laws-body [data-f="tramites"]') };
 }
 
+// Lo mismo que notaFondo, para los trámites.
+function notaTramites() { const t = terreno.tramites(); setText(H.laws.tramites, t); H.laws.tramites.toggleAttribute('hidden', !t); }
+
 function renderLaws() {
+  notaTramites();
   const w = G.w;
   for (const L of H.laws.leyes) {
     const v = w.policy[L.k];
@@ -1206,7 +1210,7 @@ function init() {
   bindControls($('#budget-body'), renderBudget);
   $('#laws-body').addEventListener('input', (e) => {
     const law = e.target.closest('.law[data-k]');
-    if (law) { setPolicy(G.w, { [law.dataset.k]: +e.target.value }); setText(law.querySelector('b'), fmtLever(lever(law.dataset.k), +e.target.value)); }
+    if (law) { setPolicy(G.w, { [law.dataset.k]: +e.target.value }); setText(law.querySelector('b'), fmtLever(lever(law.dataset.k), +e.target.value)); notaTramites(); }
   });
   $('#laws-body').addEventListener('change', (e) => { if (e.target.dataset.tog) setPolicy(G.w, { [e.target.dataset.tog]: e.target.checked }); });
   $('#debt-body').addEventListener('input', (e) => { if (e.target.id === 'haircut') setText($('#haircut-v'), pct(+e.target.value, 0)); });
