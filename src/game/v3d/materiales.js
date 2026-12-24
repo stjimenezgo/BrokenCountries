@@ -461,6 +461,7 @@ export function ciudad(ctx) {
     loteG: lote('caja', mats.loteGrava, 64, 'c-loteG', false),
     tal: lote('talud', mats.tierra, 256, 'c-talud', false),
     teja: lote('dosAguas', mats.teja, 1024, 'c-teja'),
+    cuatro: lote('cuatroAguas', mats.teja, 1024, 'c-cuatro'),
     zincA: lote('dosAguas', mats.zinc, 1024, 'c-zincA'),
     zincC: lote('caja', mats.zinc, 512, 'c-zincC'),
     diente: lote('diente', mats.zinc, 256, 'c-diente'),

@@ -7,15 +7,19 @@
 import * as THREE from 'three';
 import { LOTE, PALETA, PISO, clamp, facil, hash } from './comun.js';
 import { SECTORS } from '../../config.js';
-import { ciudad, registrar, olvidar, colorConBanderas, TANQUE } from './materiales.js';
+import { ciudad, registrar, olvidar, colorConBanderas } from './materiales.js';
+import { casaDe, zonaDe } from '../clima.js';
+import { CESPED_DE, SUELO, arbolDe, pintor, ponerCasa } from './casas.js';
 import { CHICAS, N, PASO, conectados, paseo, posDe, vecinos } from '../../toque/interior.js';
 
 const T0 = 0.013, MS = 700;
-const BLANCO = '#f2f4f5', ROJO = '#d8323f', AZUL = '#2f6fd0', AGUA = '#2aa9ea', PASTO = '#5f9e3f', GRIS = '#8c9096', ASFALTO = '#77746f', AMARILLO = '#ffc23d', MADERA = '#8a5a34', LADRILLO = '#c96f43';
+const BLANCO = '#f2f4f5', ROJO = '#d8323f', AZUL = '#2f6fd0', AGUA = '#2aa9ea', GRIS = '#8c9096', ASFALTO = '#77746f', AMARILLO = '#ffc23d', MADERA = '#8a5a34', LADRILLO = '#c96f43';
 const MUROS_RANCHO = ['#a9825a', '#9a7450', '#b08d68', '#7fa3b0', '#a88f6a'], PASTEL = PALETA.suelo.paredesPastel;
 
-const arbol = (p, L, x, z, h) => { p(L.met, x, T0, z, 0.007, h * 0.5, 0.007, '#6b4a2e'); p(L.copa, x, T0 + h * 0.35, z, h * 0.8, h, h * 0.8, '#4d8f3a'); };
-// Coordenadas desde el centro de la obra. Las de 2 × 2 lotes miden 0,22 de lado; las de uno, 0,11.
+// Techo de la escuela y del jardín infantil, y si las obras chicas van sobre una plataforma: según el clima de la zona. `L` → [lote, color].
+const CUBIERTA = { caribe: ['teja', '#cf7a4e'], antioquia: ['teja', PALETA.suelo.teja], andina: ['teja', '#6f3a30'], santanderes: ['teja', '#b0603f'], pacifico: ['zincA', '#2f7a5a'], llanos: ['zincA', '#b23a2e'], amazonia: ['teja', '#a78849'] };
+const EN_ALTO = new Set(['salud', 'escuela', 'policia', 'tienda', 'jardin', 'comedor']);
+// Coordenadas desde el centro de la obra. Las de 2 × 2 lotes miden 0,22 de lado; las de uno, 0,11. `z`: zona del clima (game/clima.js).
 const DIBUJO = {
   poste(p, L) { p(L.met, 0, T0, 0, 0.007, 0.13, 0.007, GRIS); p(L.met, 0.014, T0 + 0.13, 0, 0.034, 0.005, 0.007, GRIS); p(L.emi, 0.026, T0 + 0.123, 0, 0.018, 0.007, 0.013, '#ffe7a8'); },
   salud(p, L) {
@@ -23,9 +27,10 @@ const DIBUJO = {
     p(L.emi, 0, T0 + 1.5 * PISO + 0.006, -0.008, 0.044, 0.005, 0.014, ROJO); p(L.emi, 0, T0 + 1.5 * PISO + 0.006, -0.008, 0.014, 0.006, 0.044, ROJO);
     p(L.liso, 0, T0 + 0.035, 0.034, 0.05, 0.005, 0.02, ROJO);
   },
-  escuela(p, L) {
-    p(L.fach, 0, T0, -0.065, 0.2, 2 * PISO, 0.065, '#f4c95d'); p(L.teja, 0, T0 + 2 * PISO, -0.065, 0.075, 0.03, 0.21, PALETA.suelo.teja, Math.PI / 2);
-    p(L.fach, -0.072, T0, 0.025, 0.056, PISO, 0.11, '#f4c95d'); p(L.teja, -0.072, T0 + PISO, 0.025, 0.066, 0.022, 0.12, PALETA.suelo.teja);
+  escuela(p, L, z) {
+    const [lote, color] = CUBIERTA[z];
+    p(L.fach, 0, T0, -0.065, 0.2, 2 * PISO, 0.065, '#f4c95d'); p(L[lote], 0, T0 + 2 * PISO, -0.065, 0.075, 0.03, 0.21, color, Math.PI / 2);
+    p(L.fach, -0.072, T0, 0.025, 0.056, PISO, 0.11, '#f4c95d'); p(L[lote], -0.072, T0 + PISO, 0.025, 0.066, 0.022, 0.12, color);
     p(L.liso, 0.035, T0, 0.035, 0.13, 0.004, 0.12, '#3f8f6b'); p(L.liso, 0.035, T0 + 0.004, 0.035, 0.12, 0.001, 0.004, BLANCO);
     p(L.met, 0.09, T0, 0.09, 0.006, 0.12, 0.006, '#dfe5e8'); p(L.ban, 0.093, T0 + 0.08, 0.09, 0.055, 0.035, 0.055, AMARILLO);
   },
@@ -47,9 +52,10 @@ const DIBUJO = {
     for (const x of [-0.022, 0.022]) p(L.liso, x, T0, 0.0105, 0.032, 0.036, 0.003, BLANCO);
     p(L.liso, 0.012, T0 + 0.004, 0.036, 0.056, 0.02, 0.02, ROJO); p(L.met, 0.006, T0 + 0.026, 0.036, 0.044, 0.004, 0.008, BLANCO);
   },
-  parque(p, L) {
-    p(L.liso, 0, T0, 0, 0.102, 0.004, 0.102, PASTO); p(L.liso, 0, T0 + 0.004, 0, 0.102, 0.001, 0.018, '#d9c39a');
-    arbol(p, L, -0.03, -0.03, 0.075); arbol(p, L, 0.032, -0.028, 0.06); arbol(p, L, 0.03, 0.034, 0.068); p(L.met, -0.025, T0 + 0.004, 0.026, 0.034, 0.01, 0.011, MADERA);
+  parque(p, L, z) {
+    const arbol = (x, y, a) => arbolDe(z, p, L, x, T0, y, a, Math.abs(x * 13 + y * 7) % 1);
+    p(L.liso, 0, T0, 0, 0.102, 0.004, 0.102, CESPED_DE[z][0]); p(L.liso, 0, T0 + 0.004, 0, 0.102, 0.001, 0.018, '#d9c39a');
+    arbol(-0.03, -0.03, 0.085); arbol(0.032, -0.028, 0.07); arbol(0.03, 0.034, 0.078); p(L.met, -0.025, T0 + 0.004, 0.026, 0.034, 0.01, 0.011, MADERA);
   },
   tienda(p, L) {
     p(L.fach, 0, T0, -0.012, 0.086, 1.2 * PISO, 0.062, '#f0b27a'); p(L.liso, 0, T0 + 1.2 * PISO, -0.012, 0.092, 0.005, 0.068, '#c9743a');
@@ -70,8 +76,8 @@ Object.assign(DIBUJO, {   // las del patio de un negocio
     p(L.zincA, 0, T0 + 0.05, -0.012, 0.102, 0.02, 0.06, ROJO); p(L.liso, 0.012, T0 + 0.016, 0.016, 0.052, 0.004, 0.02, BLANCO); for (const z of [-0.002, 0.034]) p(L.liso, 0.012, T0, z, 0.052, 0.01, 0.008, MADERA);
     p(L.fach, -0.034, T0, -0.028, 0.026, PISO, 0.03, AZUL);
   },
-  jardin(p, L) {
-    p(L.liso, 0, T0, 0, 0.21, 0.004, 0.21, PASTO); p(L.fach, 0, T0, -0.06, 0.18, 1.2 * PISO, 0.076, '#f7b7c5'); p(L.teja, 0, T0 + 1.2 * PISO, -0.06, 0.086, 0.032, 0.19, '#7a5cc0', Math.PI / 2);
+  jardin(p, L, z) {
+    p(L.liso, 0, T0, 0, 0.21, 0.004, 0.21, CESPED_DE[z][0]); p(L.fach, 0, T0, -0.06, 0.18, 1.2 * PISO, 0.076, '#f7b7c5'); p(L.teja, 0, T0 + 1.2 * PISO, -0.06, 0.086, 0.032, 0.19, '#7a5cc0', Math.PI / 2);
     p(L.liso, -0.05, T0, 0.03, 0.02, 0.036, 0.02, AMARILLO); p(L.liso, -0.05, T0 + 0.006, 0.062, 0.018, 0.004, 0.056, ROJO, 0, 0.6);
     p(L.toro, 0.05, T0 + 0.006, 0.055, 0.07, 0.03, 0.07, AZUL); for (const [x, c] of [[0.075, ROJO], [0.088, AMARILLO]]) p(L.liso, x, T0 + 0.004, 0.012, 0.011, 0.011, 0.011, c);
   },
@@ -289,7 +295,7 @@ export function crearInterior3D(ctx) {
     const ranchos = I.casas.filter((k) => k.informal).length > I.casas.length / 2;
     p(L.tal, 0, -0.3, 0, LOTE * 1.1, 0.304, LOTE * 1.1, ranchos ? '#8a6f50' : '#8c867a');
     if (!I.casas.length) p(L.liso, 0, 0, 0, LOTE, 0.012, LOTE, '#7fa056');
-    else p(ranchos ? L.loteI : L.loteF, 0, 0, 0, LOTE, 0.012, LOTE, ranchos ? PALETA.suelo.loteInformal : PALETA.suelo.loteFormal);
+    else p(ranchos ? L.loteI : L.loteF, 0, 0, 0, LOTE, 0.012, LOTE, SUELO[zonaDe(T)][ranchos ? 0 : 1]);
     if (I.puestos) {
       planta(p, L, I, en);
       for (const u of I.puestos) { const [x, z] = en(u.c), g = kit.grupo(base(o, 1)); persona(g, L, u); registrar(R, g, T.idx); o.gente.push({ g, x: o.x + x, z: o.z + z + 0.032, f: hash(u.c, 91, I.id) * 6.3 }); }
@@ -298,32 +304,26 @@ export function crearInterior3D(ctx) {
       const g = kit.grupo(base(o, 1)), pasos = v.via.slice(1).map(([x, z], k) => Math.max(1e-4, Math.hypot(x - v.via[k][0], z - v.via[k][1])));
       persona(g, L, v.u); registrar(R, g, T.idx); o.andan.push({ ...v, g, pasos, largo: pasos.reduce((a, b) => a + b, 0), f: hash(T.i, T.j, 970 + v.u.c) });
     }
-    const muro = (c) => (paro ? colorConBanderas(c, { oscura: true }) : c);
     for (const c of I.calle) {
       const [x, z] = en(c);
       p(L.liso, x, 0.012, z, PASO, 0.004, PASO, ASFALTO);
       if (seMira(T)) for (const v of vecinos(c)) if (v > c && I.calle.has(v)) { const [a, b] = en(v), lado = a !== x; p(L.liso, (x + a) / 2, 0.016, (z + b) / 2, lado ? 0.045 : 0.006, 0.001, lado ? 0.006 : 0.045, AMARILLO); }
     }
     for (const casa of I.casas) {
-      const [x, z] = en(casa.c), c = casa.c, pisos = h(500, c) < 0.35 ? 2 : 1, y = T0 + pisos * PISO;
+      const [x, z] = en(casa.c), c = casa.c;
       if (casa.dano != null) {   // sin techo, un muro en pie y el resto en el suelo
         const muroC = casa.informal ? MUROS_RANCHO[Math.floor(h(600, c) * MUROS_RANCHO.length)] : PASTEL[Math.floor(h(600, c) * PASTEL.length)], techo = casa.informal ? PALETA.suelo.zinc : PALETA.suelo.teja;
         p(L.liso, x, T0, z, 0.094, 0.005, 0.094, '#6f6459'); p(L.lad, x, T0, z - 0.036, 0.084, PISO * 0.8, 0.01, muroC); p(L.lad, x - 0.036, T0, z, 0.01, PISO * 0.45, 0.07, muroC);
         p(L.liso, x + 0.012, T0 + 0.012, z + 0.012, 0.08, 0.005, 0.06, techo, 0.5, 0.35, 0.2);
         for (let n = 0; n < 4; n++) p(L.liso, x + (h(510 + n, c) - 0.5) * 0.08, T0, z + (h(520 + n, c) - 0.3) * 0.06, 0.018, 0.012, 0.014, n % 2 ? muroC : '#9a9086', h(530 + n, c) * 3);
-      } else if (casa.informal) {
-        p(L.lad, x, T0, z, 0.082, pisos * PISO, 0.082, muro(MUROS_RANCHO[Math.floor(h(600, c) * MUROS_RANCHO.length)]));
-        p(L.zincC, x, y + 0.006, z, 0.102, 0.005, 0.102, h(800, c) < 0.7 ? PALETA.suelo.zinc : '#8a5a3c', 0, (h(700, c) - 0.5) * 0.2, 0.08);
-        if (h(950, c) < 0.4) p(L.cilL, x + 0.02, y + 0.008, z - 0.015, 0.024, 0.026, 0.024, TANQUE);
-      } else {
-        const ry = h(400, c) < 0.5 ? Math.PI / 2 : 0;
-        p(L.fach, x, T0, z, 0.094, pisos * PISO, 0.078, muro(PASTEL[Math.floor(h(600, c) * PASTEL.length)]), ry);
-        p(L.teja, x, y, z, 0.102, 0.034, 0.09, h(700, c) < 0.75 ? PALETA.suelo.teja : '#9c4a2c', ry);
-      }
+      } else ponerCasa(pintor(g, x, T0, z, h(400, c) < 0.5 ? 1 : 0), L, casaDe(T, c, casa.informal), (n) => h(1300 + 100 * n, c), aLaVista(T), paro ? (q) => q.lote.color(q.id, q.color.copy(colorConBanderas(q.color, { oscura: true }))) : null);
     }
     for (const b of I.obras) {
       const a = CHICAS[b.tipo].ancho, [x, z] = en(b.c, a), q = (lote, px, py, pz, w, hh, d, color, ry, rx) => p(lote, x + px, py, z + pz, w, hh, d, color, ry, rx);
-      if (b.listaEn <= t) DIBUJO[b.tipo](q, L); else enObra(q, L, a);
+      if (b.listaEn > t) { enObra(q, L, a); continue; }
+      const zona = zonaDe(T), alza = EN_ALTO.has(b.tipo) && (zona === 'pacifico' || zona === 'amazonia') ? 0.014 : 0;   // donde llueve casi todos los días, sobre una plataforma
+      if (alza) { q(L.liso, 0, T0, 0, a * PASO * 0.86, alza, a * PASO * 0.86, '#4a4038'); q(L.liso, 0, T0 + alza - 0.003, 0, a * PASO * 0.98, 0.003, a * PASO * 0.98, '#b08a56'); }
+      DIBUJO[b.tipo]((lote, px, py, ...r) => q(lote, px, py + alza, ...r), L, zona);
     }
     if (seMira(T) && tubos) {
       const si = conectados(I, 'tubo');
