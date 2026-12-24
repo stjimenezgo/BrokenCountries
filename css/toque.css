@@ -77,23 +77,77 @@
 .tq-puntos, .tq-nov .tq-puntos { display: grid; gap: 0.2rem; margin: 0 0 0.7rem; padding: 0; list-style: none; font-size: 0.92rem; } .tq-puntos li { display: grid; grid-template-columns: 2.1rem 1fr; } .tq-puntos b { font-variant-numeric: tabular-nums; } .tq-puntos .su { color: var(--ok); } .tq-puntos .ba { color: var(--bad); }
 #help-toque, .en-toque #win-help .help > :not(#help-toque) { display: none; } .en-toque #help-toque { display: block; }   /* la ayuda es la del modo que se está jugando */
 
-@media (max-width: 760px) {
-  #toque-obras { display: none; }   /* en el celular se construye tocando el lote */
-  #toque-lado { left: 0; right: 0; top: auto; bottom: calc(var(--dock-h) + env(safe-area-inset-bottom)); width: auto; max-height: 50vh; border-radius: 1.1rem 1.1rem 0 0; background: #101826; }
-  .en-toque .g-ticker { display: none; }
-  .en-toque .g-toasts { top: auto; right: 0; }
-  .en-toque .g-zoom { left: auto; bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 19rem); }
-  .tq-cab { padding: 0.65rem 0.85rem; } .tq-tit { margin-bottom: 0.3rem; } .tq-cab h2 { font-size: 1.05rem; } .tq-cuentas { margin-top: 0.45rem; }
-  .tq-cuerpo { padding: 0.75rem 0.85rem; }
-  #toque-lado:not(.abierto) .tq-cuerpo, #toque-lado:not(.abierto) .tq-hoja span + span, #toque-lado.abierto .tq-hoja span:first-child { display: none; }
-  .tq-hoja { display: block; margin: 0.6rem 0.85rem 0; min-height: var(--tap); }
-  #toque-lado.abierto .tq-hoja { order: 1; margin: 0 0.85rem 0.5rem; }
-  #toque-lado.abierto .tq-pie { display: none; }
-  body:has(#toque-lado.abierto:not([hidden])) .g-zoom { display: none; }
-  .tq-pie { padding: 0.55rem 0.85rem 0.7rem; }
-  .en-dentro .g-zoom { display: none; }   /* taparía lotes; con dos dedos se acerca */
-  .tq-tira { display: flex; flex: none; gap: 0.4rem; overflow-x: auto; padding: 0.55rem 0.85rem 0; scrollbar-width: none; }
-  .tq-tira button { flex: none; flex-direction: column; gap: 0.1rem; min-width: 5.2rem; min-height: var(--tap); padding: 0.35rem 0.4rem; font-size: 0.78rem; line-height: 1.1; } .tq-tira svg { width: 1.3rem; height: 1.3rem; color: var(--oro); }
+/* Celular (angosto o acostado). Una línea arriba (fecha, aprobación, fondo, acciones) y una abajo (menú, novedades, pasar); lo demás se abre al tocarlo.
+   INV: sin nada abierto el mapa ocupa al menos tres cuartas partes de la pantalla, y ninguna letra baja de 13 px. */
+.tq-mini { display: none; }
+.tq-tit button svg { display: none; }
+@media (max-width: 760px), (max-height: 500px) {
+  .en-toque { --top-h: calc(3.3 * var(--u)); --pie-h: calc(4 * var(--u)); --menu-w: calc(4.4 * var(--u)); --zt: calc(var(--top-h) + env(safe-area-inset-top) + var(--gap)); }   /* TRAMPA: --zt se calcula en :root; cambiar --top-h aquí no lo mueve */
+  .en-toque :is(.g-ticker, #toque-obras) { display: none; }   /* en el celular se construye tocando el lote */
+  .en-toque .g-toasts { top: auto; right: 0; } .en-toque .g-alerts { left: auto; right: auto; }
+
+  .en-toque .g-top { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "clock toggle" "stats stats" "speed speed"; padding: calc(env(safe-area-inset-top) + 0.15 * var(--u)) calc(0.4 * var(--u)) calc(0.15 * var(--u)) calc(0.7 * var(--u)); border-radius: 0; }
+  .en-toque .g-top:not(.abierto) { row-gap: 0; }
+  .en-toque :is(.g-brand, .g-qbar), .en-toque .g-top:not(.abierto) :is(.g-stats, .g-speed) { display: none; }
+  .en-toque .g-clock { border: 0; padding: 0; }
+  .en-toque .g-date, .letra-grande .en-toque .g-date { font-size: var(--u); }
+  .en-toque .g-speed button { flex: 1; }
+  .en-toque .g-stats-toggle, .en-toque .g-top.abierto .g-stats-toggle { width: auto; padding: 0 calc(0.5 * var(--u)); background: none; border-color: transparent; box-shadow: none; color: var(--ink); font-size: calc(1.02 * var(--u)); }
+  .en-toque .g-stats-toggle > :not(.tq-mini, .sr) { display: none; }
+  .en-toque .tq-mini { display: flex; align-items: center; justify-content: space-between; gap: calc(0.35 * var(--u)); width: 100%; }
+  .tq-mini > span { display: flex; align-items: center; gap: 0.3em; } .tq-mini svg { width: 1.1em; height: 1.1em; color: var(--ink2); } .tq-mini .su, .tq-mini .su svg { color: var(--ok); } .tq-mini .ba, .tq-mini .ba svg { color: var(--bad); }
+  .tq-mini > .tq-pips { gap: 3px; } .tq-pips i { width: calc(0.5 * var(--u)); height: calc(0.95 * var(--u)); border-radius: 2px; background: var(--p4); } .tq-pips i.on { background: var(--oro); }
+  .g-top.abierto .tq-mini > svg { transform: rotate(180deg); }
+
+  /* TRAMPA: el contenedor del menú va de lado a lado aunque solo se vea el botón: medirZonaSegura cuenta como margen izquierdo todo panel angosto */
+  .en-toque .g-tools { background: none; border: 0; box-shadow: none; pointer-events: none; padding: 0 calc(0.4 * var(--u)) calc(env(safe-area-inset-bottom) + 0.4 * var(--u)); }
+  .en-toque .g-tools > * { pointer-events: auto; }
+  .en-toque .g-tools:not(.abierto) > :not(.g-more) { display: none; }
+  .en-toque .g-more { flex: 0 0 calc(var(--menu-w) - 0.4 * var(--u)); min-height: 0; height: calc(3.2 * var(--u)); padding: 0; gap: 0; line-height: 1.2; border: 1px solid var(--line2) !important; background: var(--p2) !important; }
+  .en-toque .g-tools:not(.abierto) .g-more { flex-direction: column; } .en-toque .g-tools:not(.abierto) .g-more .lb::after { content: "Menú"; }
+  .en-toque .g-tools.abierto { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); pointer-events: auto; z-index: 7; padding-top: calc(0.4 * var(--u)); background: #0a0f18; border: 1px solid var(--line2); border-radius: calc(1 * var(--u)) calc(1 * var(--u)) 0 0; box-shadow: var(--anillo), var(--sombra); }
+  .en-toque .g-tools.abierto .g-tools-mas { display: contents; }
+  .en-toque .g-tools.abierto > button:not(.g-more), .en-toque .g-tools-mas > * { flex-direction: column; min-height: calc(3.8 * var(--u)); padding: 0; background: var(--p2) !important; border: 1px solid var(--line) !important; font-size: calc(0.82 * var(--u)); font-stretch: 82%; }
+  .en-toque .g-tools.abierto .g-more { grid-column: 1 / -1; order: 1; flex-direction: row; gap: 0.4rem; height: var(--tap); }
+  .en-toque .g-tools:has(#adv-badge:not([hidden])):not(.abierto) .g-more::after { content: ""; position: absolute; top: 0.3rem; right: 0.45rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--bad); }
+
+  #toque-lado { left: 0; right: 0; top: auto; bottom: 0; width: auto; flex-flow: row wrap; align-items: center; gap: calc(0.4 * var(--u)); min-height: var(--pie-h); padding: calc(0.4 * var(--u)) calc(0.4 * var(--u)) calc(env(safe-area-inset-bottom) + 0.4 * var(--u)); border-radius: calc(1 * var(--u)) calc(1 * var(--u)) 0 0; background: #101826; }
+  .tq-cab, .tq-tira, .tq-pie p { flex: 0 0 100%; min-width: 0; margin: 0; }
+  .tq-cab { padding: 0 0.45rem; border: 0; } .tq-cab h2 { font-size: 1.1rem; } .tq-pie { display: contents; }
+  .tq-pie p { order: -1; padding: 0.1rem 0.45rem 0; font-size: 0.95rem; line-height: 1.35; } .tq-pie p.falta { display: none; }
+  .tq-hoja { display: flex; align-items: center; flex: 1 1 4rem; order: 1; min-width: 0; min-height: calc(3.2 * var(--u)); margin-left: var(--menu-w); padding: 0.2rem 0.6rem; font-size: 0.95rem; line-height: 1.15; } .tq-hoja.hay { border-color: var(--oro); color: var(--oro2); }
+  .tq-pie button { order: 3; flex: 0 0 min(6.9rem, 35vw); width: auto; min-height: calc(3.2 * var(--u)); padding: 0.2rem 0.6rem; font-size: 1rem; line-height: 1.15; }
+  #toque-lado:not(.abierto) :is(.tq-cuerpo, .tq-meta, .tq-cuentas, .tq-m, .tq-apoyo em, .tq-hoja span + span, .tq-tit button[data-t="pais"] span), #toque-lado.pais:not(.abierto) .tq-cab, #toque-lado:not(.pais) :is(.tq-meta, .tq-cuentas) { display: none; }
+  #toque-lado:not(.abierto) .tq-cab { display: flex; align-items: center; gap: 0.7rem; } #toque-lado:not(.abierto) .tq-tit { display: contents; }
+  #toque-lado:not(.abierto) .tq-tit h2 { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #toque-lado:not(.abierto) .tq-apoyo { display: flex; gap: 0.4rem; }
+  .tq-tit button { order: 1; min-width: var(--tap); min-height: var(--tap); font-size: 0.95rem; } #toque-lado:not(.abierto) .tq-tit button svg { display: block; }
+  .tq-partes em { white-space: nowrap; }
+  .tq-tira { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; }
+  .tq-tira button { flex: none; flex-direction: column; gap: 0.1rem; min-width: 5.4rem; min-height: var(--tap); padding: 0.35rem 0.4rem; font-size: 0.88rem; line-height: 1.1; } .tq-tira svg { width: 1.3rem; height: 1.3rem; color: var(--oro); }
   .tq-tira button.on { border-color: var(--oro); background: #4a3c1c; }
-  #toque-lado.abierto .tq-tira, .en-dentro .tq-acc { display: none; }
+  /* Letra del teléfono agrandada: la línea de abajo no puede partirse (Menú taparía a Pasar), así que ceden los adornos */
+  .letra-grande :is(.tq-mini > span > svg, .tq-pie button svg) { display: none; }
+  .letra-grande .tq-pips i { width: calc(0.35 * var(--u)); }
+  .letra-grande .en-toque .g-tools.abierto { grid-template-columns: repeat(auto-fit, minmax(calc(3.9 * var(--u)), 1fr)); }
+  .en-toque .g-zoom { left: auto; bottom: calc(var(--lado-h) + var(--gap)); } .en-toque .g-zoom button:not([data-zoom="fit"]), .en-dentro .g-zoom { display: none; }   /* con dos dedos se acerca; por dentro taparía lotes */
+
+  /* La hoja abierta: rueda entera, con «Cerrar» siempre abajo. Con algo tocado en el mapa sube menos, para que se siga viendo. */
+  #toque-lado.abierto { flex-flow: column nowrap; align-items: stretch; max-height: 58vh; max-height: 58dvh; overflow: auto; padding: 0.7rem 0.5rem 0; z-index: 7; }
+  #toque-lado.abierto.leer { max-height: 72vh; max-height: 72dvh; }
+  #toque-lado.abierto > * { flex: none; } #toque-lado.abierto .tq-cuerpo { padding: 0.3rem 0.45rem; overflow: visible; }
+  #toque-lado.abierto:has(.tq-hoja.hay) :is(.tq-meta, .tq-cuentas) { display: none; }   /* si hay algo por decidir, va de primero; las cuentas están en la barra de arriba */
+  #toque-lado.abierto .tq-pie { display: block; order: 2; position: sticky; z-index: 1; bottom: calc(3.2 * var(--u) + env(safe-area-inset-bottom)); margin: 0 -0.5rem; padding: 0; border: 0; background: var(--p3); } #toque-lado.abierto .tq-pie p { padding: 0.5rem 0.95rem; } #toque-lado.abierto :is(.tq-tira, .tq-pie button, .tq-hoja span:first-child) { display: none; }
+  #toque-lado.abierto .tq-hoja { position: sticky; z-index: 1; bottom: 0; order: 3; margin: 0 -0.5rem; min-height: calc(3.2 * var(--u) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); justify-content: center; border-radius: 0; border-width: 1px 0 0; background: var(--p3); color: var(--ink); }
+  body:has(#toque-lado.abierto:not([hidden])) .g-zoom { display: none; }
+  :is(.tq-cuentas, .tq-meta, .tq-h, .tq-riesgo, .tq-tit, .tq-nov) small { font-size: 0.88rem; } .tq-cuentas em { font-size: 0.9rem; }
+}
+/* Acostado: la hoja abierta va a la derecha y el mapa queda a la izquierda; el nombre de lo escogido va en el mismo renglón de los botones. */
+@media (max-height: 500px) {
+  #toque-lado.abierto, #toque-lado.abierto.leer { left: auto; top: calc(var(--top-h) + env(safe-area-inset-top)); width: min(24rem, 55vw); max-height: none; border-radius: 0; }
+  #toque-lado:not(.abierto) .tq-cab { flex: 1 1 14rem; order: 2; }
+  #toque-lado:not(.abierto) .tq-hoja { flex: 0 1 11rem; } #toque-lado.pais:not(.abierto) .tq-hoja { flex-basis: 20rem; } .tq-pie button { margin-left: auto; }
+  .en-toque :is(.g-alerts, .g-toasts) { width: min(24rem, 44vw); }   /* a la izquierda: no cruza el mapa ni queda bajo la hoja */
+  .tq-tira button { flex-direction: row; gap: 0.4rem; padding: 0 0.6rem; }
+  .en-toque .g-tools.abierto { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .en-toque .g-top.abierto .g-stats { grid-template-columns: repeat(9, minmax(0, 1fr)); }
 }
