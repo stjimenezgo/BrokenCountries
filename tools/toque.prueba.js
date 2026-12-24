@@ -475,6 +475,19 @@ prueba('mover los trámites cuesta cada trimestre, para cualquier lado; en cero 
   console.log(`        trámites en cero todo el gobierno: quedan en ${p.w.policy.regulation.toFixed(2)}, ${DIF(p).toFixed(1)} puntos`);
   return cuesta && ok && ajuste && p.w.policy.regulation > 0.2 && p.w.policy.regulation < 0.5;
 });
+prueba('bajar el IVA y mover el arancel salen del fondo; llegan de a poco y a última hora no compran la elección; subir el IVA no cuesta ni da plata', () => {
+  const f = (g = {}) => { const p = partida(1, {}); Object.assign(p.w.policy, g); p.pasar(); return p; }, base = f().T.caja.fondo;
+  const cuesta = [[{ vat: 0.18 }, R.IVA], [{ tariff: 0.09 }, R.ARANCEL], [{ tariff: 0.07 }, R.ARANCEL], [{ vat: 0.22 }, 0]].every(([g, c]) => { const p = f(g); return Math.abs(base - p.T.caja.fondo - c) < 1 && Math.abs(p.Q.resumen.impuestos - c) < 1e-6 && Math.abs(p.Q.resumen.gasto - c) < 1e-6; });
+  const q = partida(1); rico(q.T); Object.assign(q.w.policy, { vat: 0.15, tariff: 0.12 }); let poco = true;
+  for (let k = 1; k <= 5; k++) { q.pasar(); const n = Math.min(k, 4) / 100; poco &&= Math.abs(q.Q.llega.vat - (0.19 - n)) < 1e-9 && Math.abs(q.Q.llega.tariff - (0.08 + n)) < 1e-9 && q.w.policy.vat === 0.15 && q.w.policy.tariff === 0.12; }
+  Object.assign(q.w.policy, { vat: 0.21, tariff: 0.05 }); q.pasar(); const deUna = q.Q.llega.vat === 0.21 && q.Q.llega.tariff === 0.05;
+  return cuesta && poco && deUna && [1, 2, 3].every((seed) => [14, 15].every((desde) => {
+    const p = partida(seed, {}, 'pacifico', 977); let ajuste = false;
+    for (let k = 0; k < 16; k++) { if (k >= desde) Object.assign(p.w.policy, { vat: 0, tariff: 0.6 }); p.pasar(); ajuste ||= p.Q.resumen.ajuste; }
+    console.log(`        semilla ${seed}: IVA en cero y arancel al máximo en ${desde === 14 ? 'los dos últimos trimestres' : 'el último trimestre'}, ${DIF(p).toFixed(1)} puntos`);
+    return ajuste && p.T.caja.fondo >= -1e-6 && DIF(p) < 4.5;
+  }));
+});
 prueba('la misma suerte en los dos países: aunque aquí cierren otros negocios, el petróleo y las tasas del mundo son los mismos', () => [1, 2, 7].every((seed) => {
   const p = partida(seed, {}, 'pacifico', 977); for (const f of p.w.firms.slice(0, 20)) R.bajarCosto(f, -0.2); p.pasar(16); R.sinDecidir(p.Q);
   const m = p.w.macro, s = p.Q.sombra.w.macro; return p.w.firms.length !== p.Q.sombra.w.firms.length && m.commodityLog === s.commodityLog && m.rf === s.rf;
