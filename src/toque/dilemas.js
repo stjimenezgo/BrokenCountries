@@ -69,7 +69,7 @@ export const DILEMAS = {
       tile: f.barrio.tile, titulo: 'Los que venden en la calle', texto: `Los comerciantes de ${T.region.name} piden sacar a quienes venden sin pagar local. Entre ellos está ${f.nombre}.`,
       opciones: [
         { nombre: 'Darles un puesto fijo', costo: 100, hace: 'Quedan bajo techo y los comerciantes tranquilos.', si() { animo(f, 10); R.contar(T, f, 'Tiene un puesto fijo para vender.'); return `${f.corto} ya tiene un puesto fijo.`; } },
-        { nombre: 'Sacarlos de la calle', hace: `A las tiendas les va mejor. ${f.corto} pierde su sitio.`, si() { for (const x of R.empresas(T)) if (x.sector === 'servicios') R.bajarCosto(x, 0.02); animo(f, -14); T.humor -= 1; R.contar(T, f, 'La sacaron de la calle donde vendía.', false); return `Sacaron a ${f.corto} de su esquina. Las tiendas venden más.`; } },
+        { nombre: 'Sacarlos de la calle', hace: `A las tiendas les va mejor. ${f.corto} pierde su sitio.`, si() { for (const x of R.empresas(T)) if (x.sector === 'servicios') R.bajarCosto(x, 0.02); animo(f, -14); f.oficio = 'Vendía en la calle y ahora se rebusca'; T.humor -= 1; R.contar(T, f, 'La sacaron de la calle donde vendía.', false); return `Sacaron a ${f.corto} de su esquina. Las tiendas venden más.`; } },
         { nombre: 'Dejarlos donde están', hace: 'A las tiendas les va un poco peor.', si: dejar },
       ],
       nada: { hace: 'se quedan donde están.', si: dejar }, vale: () => true,

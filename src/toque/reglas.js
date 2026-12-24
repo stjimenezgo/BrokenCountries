@@ -387,7 +387,7 @@ export function plan(T, k, tile, c) {
   } else {
     if (!h) return { no: 'Ahí no hay una casa.' };
     if (k === 'reparar' && h.dano == null) return { no: 'Esta casa no está dañada.' };
-    if (k === 'techo' && h.dano != null) return { no: 'Está dañada: primero hay que repararla.' };
+    if (k === 'techo' && h.dano != null) return { no: 'Está dañada: primero hay que repararla, con «Reparar».' };
     if (k === 'techo' && !h.informal) return { no: 'Esta casa ya está arreglada.' };
     if (k === 'titulo' && h.titulo != null) return { no: 'Ya tiene título.' };
     costo = EN_CASA[k].costo;
@@ -576,7 +576,12 @@ function golpear(Q, { k, tile, nivel }) {
   }
   T.humor -= 12 * (s.casas + s.heridos) / total;
   for (const f of T.familias) if (f.casa.dano === w.t) { f.bono = clamp(f.bono - 8, -30, 30); contar(T, f, F.familia, false); }
-  w.log('social', `${T.region.name}: ${s.nombre.toLowerCase()}. ${textoSuceso(s)}`);
+  w.log('social', `${T.region.name}: ${s.nombre}. ${textoSuceso(s)}`);
+}
+// El barrio con más casas dañadas hoy en la zona golpeada, o null si ya se repararon todas (s.peor es el del momento del golpe).
+export function masDanado(Q) {
+  const B = [...Q.regiones.get(Q.suceso.region).barrios.values()].filter((b) => danadas(b.I).length);
+  return B.sort((a, b) => danadas(b.I).length - danadas(a.I).length)[0]?.tile ?? null;
 }
 export function textoSuceso(s) {
   const c = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
