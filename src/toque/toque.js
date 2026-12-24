@@ -108,16 +108,23 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     return `<section class="tq-nov avi"><h3>${ic('atencion', '')}Aviso: ${a.nombre.toLowerCase()}</h3><small>${a.T.region.name}, el próximo trimestre</small><p>${a.avisa}. Puede golpear ${cuenta(n, 'barrio', 'barrios')}. ${a.casas ? `Con lo que hay hoy se dañarían unas <b>${cuenta(a.casas, 'casa', 'casas')}</b>` : 'Con lo que hay hoy casi no habría daños'}. Ayudan ${a.frena}${a.muro ? ', que queda listo de una vez,' : ''} y los bomberos, que alcanzan a llegar si se construyen ya.</p><button data-t="region" data-v="${a.T.region.id}">Ver los barrios en riesgo</button></section>`;
   }
   function resumen(r, abierto) {
-    const [a, b] = r.aprobacion, d = Math.round(100 * b) - Math.round(100 * a), sin = R.sinDecidir(Q), di = (l, n) => enlista(l.filter((k) => k !== 'terreno' || porc(b) !== porc(sin)).map((k) => PORQUE[k][n]).filter(Boolean)), quienes = (l) => enlista(l.map((f) => f.nombre));
+    const [a, b] = r.aprobacion, d = Math.round(100 * b) - Math.round(100 * a), sin = R.sinDecidir(Q), pts = abierto && puntos(), di = (l, n) => enlista(l.filter((k) => k !== 'terreno' || porc(b) !== porc(sin)).map((k) => PORQUE[k][n]).filter(Boolean)), quienes = (l) => enlista(l.map((f) => f.nombre));
     const salen = [r.mant && `${plata(r.mant)} en mantener obras`, r.gasto && `${plata(r.gasto)} por el gasto que subiste`].filter(Boolean);
     const mueven = [r.abren && (r.abren === 1 ? 'abrió un negocio' : `abrieron ${r.abren} negocios`), r.cierran && (r.cierran === 1 ? `cerró o se fue un${r.abren ? 'o' : ' negocio'}` : `cerraron o se fueron ${r.cierran}${r.abren ? '' : ' negocios'}`)].filter(Boolean);
     return `<section class="tq-nov res"><button class="tq-plegar" data-t="resumen" aria-expanded="${abierto}">${ic('graficas', '')}<b>Qué cambió</b><span>Aprobación ${porc(a)} → <b class="${d > 0 ? 'su' : d < 0 ? 'ba' : ''}">${porc(b)}</b></span>${ic('abajo', '')}</button>${abierto ? `
-      <p>${d ? `${d > 0 ? 'Sube' : 'Baja'} ${cuenta(Math.abs(d), 'punto', 'puntos')}.` : 'Sigue igual.'}${di(r.suma, 0) ? ` A favor: ${di(r.suma, 0)}.` : ''}${di(r.resta, 1) ? ` En contra: ${di(r.resta, 1)}.` : ''} Sin tus decisiones estarías en <b>${porc(sin)}</b>.</p>
+      <p>${d ? `${d > 0 ? 'Sube' : 'Baja'} ${cuenta(Math.abs(d), 'punto', 'puntos')}.` : 'Sigue igual.'}${di(r.suma, 0) ? ` A favor: ${di(r.suma, 0)}.` : ''}${di(r.resta, 1) ? ` En contra: ${di(r.resta, 1)}.` : ''} Sin tus decisiones, con la misma suerte, estarías en <b>${porc(sin)}</b>.${pts.lista ? ' Lo que suma o quita cada cosa:' : ''}</p>${pts.lista}
       <ul>${r.callado ? `<li>No decidiste. ${r.callado}</li>` : ''}
         ${r.ganas.length ? `<li class="su">Ahora ${r.ganas.length > 1 || !r.ganas[0].hijo ? 'votarían' : 'votaría'} por ti: ${quienes(r.ganas)}.</li>` : ''}${r.pierdes.length ? `<li class="ba">Ya no ${r.pierdes.length > 1 || !r.pierdes[0].hijo ? 'votarían' : 'votaría'} por ti: ${quienes(r.pierdes)}.</li>` : ''}
         <li>Al fondo entraron ${plata(R.APORTE + r.entra)}${salen.length ? ` y salieron ${enlista(salen)}` : ''}.</li>${r.ajuste ? '<li class="ba">El fondo no alcanzó para todo el gasto que subiste: en el Presupuesto quedó en lo que se podía pagar.</li>' : ''}
         ${mueven.length ? `<li>En el país ${enlista(mueven)}.</li>` : ''}
         ${r.avisos.slice(0, 5).map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</section>`;
+  }
+
+  // Los puntos de cada cosa frente al mismo país sin decidir, en enteros. INV: suman la diferencia entre los dos porcentajes que se ven (el redondeo se reparte por resto mayor).
+  function puntos() {
+    const h = Math.round(100 * Q.w.macro.approval) - Math.round(100 * R.sinDecidir(Q)), L = R.puntosDe(Q).map((x) => ({ ...x, n: Math.floor(100 * x.v) })), resto = (x) => 100 * x.v - x.n;
+    for (const x of [...L].sort((a, b) => resto(b) - resto(a)).slice(0, h - L.reduce((s, y) => s + y.n, 0))) x.n++;
+    return { h, L, lista: L.some((x) => x.n) ? `<ul class="tq-puntos">${L.filter((x) => x.n).map((x) => `<li><b class="${x.n > 0 ? 'su' : 'ba'}">${signo(x.n)}</b><span>${x.texto}</span></li>`).join('')}</ul>` : '' };
   }
 
   // Lo que pasó este trimestre. En la ficha de algo que se tocó no sale: ahí se está haciendo otra cosa.
@@ -489,11 +496,12 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     // Para la ventana de elecciones: cómo cambió el país y qué votó cada familia.
     balance() {
       if (!Q) return '';
-      const F = [...Q.regiones.values()].flatMap((t) => t.familias), si = F.filter(R.votaria), no = F.filter((f) => !R.votaria(f)), con = Q.w.macro.approval, sin = R.sinDecidir(Q), h = Math.round(100 * con) - Math.round(100 * sin);
+      const F = [...Q.regiones.values()].flatMap((t) => t.familias), si = F.filter(R.votaria), no = F.filter((f) => !R.votaria(f)), con = Q.w.macro.approval, sin = R.sinDecidir(Q), { h, L, lista } = puntos(), nada = L.filter((x) => x.dilema && !x.n);
       const nombres = (l) => l.map((f) => f.nombre).join(', ');
       const barra = (que, x) => `<span>${que}</span><span class="tq-m" style="--c:${x >= R.META ? 'var(--ok)' : 'var(--bad)'}"><i style="width:${(100 * x).toFixed(0)}%"></i><u style="left:${100 * R.META}%"></u></span><b>${porc(x)}</b>`;
-      return `<div class="tq-balance">${barra('Con tus decisiones', con)}${barra('Sin ellas, el mismo país', sin)}</div>
-        <p>${h ? `Tus decisiones le ${h > 0 ? 'sumaron' : 'quitaron'} <b>${cuenta(Math.abs(h), 'punto', 'puntos')}</b> a tu aprobación.` : 'Tus decisiones dejaron la aprobación donde habría quedado sin ellas.'}${con >= R.META && sin < R.META ? ' Sin ellas habrías perdido.' : con < R.META && sin >= R.META ? ' Sin ellas habrías ganado.' : ''} El apoyo en el país pasó de <b>${num(Q.hist[0])}</b> a <b>${num(R.apoyoPais(Q))}</b>.</p>
+      return `<div class="tq-balance">${barra('Con tus decisiones', con)}${barra('Sin ellas, con la misma suerte', sin)}</div>
+        <p>${h ? `Tus decisiones le ${h > 0 ? 'sumaron' : 'quitaron'} <b>${cuenta(Math.abs(h), 'punto', 'puntos')}</b> a tu aprobación.` : 'Tus decisiones dejaron la aprobación donde habría quedado sin ellas.'}${con >= R.META && sin < R.META ? ' Sin ellas habrías perdido.' : con < R.META && sin >= R.META ? ' Sin ellas habrías ganado.' : ''} El apoyo en el país pasó de <b>${num(Q.hist[0])}</b> a <b>${num(R.apoyoPais(Q))}</b>.</p>${lista}
+        ${nada.length ? `<p>No llegaron a mover un punto: ${enlista(nada.map((x) => x.texto))}.</p>` : ''}
         <p>${si.length ? `Votaron por ti: ${nombres(si)}.` : 'Ninguna de las doce familias votó por ti.'}${si.length && no.length ? ` No votaron por ti: ${nombres(no)}.` : ''}</p>`;
     },
     paso() { E.salida = R.trimestre(Q); E.res = null; },
@@ -502,7 +510,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
       if (!Q) return '';
       pintar();
       const x = R.gastoDeMas(Q);
-      return `En el terreno, lo que subas un gasto sale de tu fondo: ${plata(R.PRECIO / 10)} cada trimestre por cada décima del PIB. ${x ? `Con lo que subiste salen ${plata(x)} por trimestre; en total, al fondo le ${R.aportePais(Q) < 0 ? 'salen' : 'entran'} ${plata(Math.abs(R.aportePais(Q)))}.` : 'Hoy no has subido ninguno.'}`;
+      return `En el terreno, lo que subas un gasto sale de tu fondo: ${plata(R.PRECIO / 10)} cada trimestre por cada décima del PIB. A la gente le llega de a poco, completo al año. ${x ? `Con lo que subiste salen ${plata(x)} por trimestre; en total, al fondo le ${R.aportePais(Q) < 0 ? 'salen' : 'entran'} ${plata(Math.abs(R.aportePais(Q)))}.` : 'Hoy no has subido ninguno.'}`;
     },
     // Después de sincronizar la vista: los letreros leen dónde quedó cada negocio.
     afuera() { if (E?.dentro) salir(); },   // el balance de elecciones se mira sobre el país

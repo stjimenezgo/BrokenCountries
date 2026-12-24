@@ -74,6 +74,7 @@
 .tq-linea { display: flex; align-items: center; gap: 0.5rem; width: 100%; margin-bottom: 0.5rem; padding: 0.45rem 0.7rem; text-align: left; font-size: 0.9rem; font-weight: 500; border-color: var(--oro); } .tq-linea svg { flex: none; width: 1.15rem; height: 1.15rem; color: var(--oro); } .tq-linea.avi { border-style: dashed; }
 .tq-pin.avi { --c: #ffb020; border-style: dashed; }
 .tq-balance { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 0.9rem; margin: 0.9rem 0 0.6rem; } .tq-balance b { font-size: 1.25rem; text-align: right; }
+.tq-puntos, .tq-nov .tq-puntos { display: grid; gap: 0.2rem; margin: 0 0 0.7rem; padding: 0; list-style: none; font-size: 0.92rem; } .tq-puntos li { display: grid; grid-template-columns: 2.1rem 1fr; } .tq-puntos b { font-variant-numeric: tabular-nums; } .tq-puntos .su { color: var(--ok); } .tq-puntos .ba { color: var(--bad); }
 #help-toque, .en-toque #win-help .help > :not(#help-toque) { display: none; } .en-toque #help-toque { display: block; }   /* la ayuda es la del modo que se está jugando */
 
 @media (max-width: 760px) {

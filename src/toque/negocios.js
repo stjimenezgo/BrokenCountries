@@ -41,7 +41,7 @@ export const EN_PUESTO = {
 // formal: lo que le cuesta afiliar a su gente. TRAMPA: no basta con bajar f.e; la empresa ya está cerca de su punto más barato y un cambio chico casi no le pesa.
 const RINDE = { equipo: 0.08, capaz: 0.05, formal: -0.03, dano: -0.14, paneles: 0.01, bodega: 0.02 };
 // Cuánto baja la informalidad de la empresa (f.e) al afiliar a todos: solo una parte, porque los impuestos que no paga siguen igual.
-export const AFILIAR = 0.2;
+export const AFILIAR = 0.1;
 // Condiciones de trabajo, de 0 a 100: 20 de base y estas partes. [nombre, puntos, de 0 a 1 en ese puesto]
 const PARTES = [
   ['Buen equipo', 14, (N, p) => +(p.equipo && p.dano == null)], ['Capacitación', 12, (N, p) => +p.capaz], ['Salud y pensión', 22, (N, p) => +p.formal],

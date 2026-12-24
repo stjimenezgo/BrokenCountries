@@ -456,6 +456,50 @@ prueba('la gente camina sin pasar por encima de casas ni obras, y prefiere la ca
   const I = barrio(p.T).I, h = I.casas[0]; R.hacer(p.T, 'calles', barrio(p.T).tile);
   return n > 50 && paseo(I, h.c, I.entrada).slice(1).every((c) => I.calle.has(c));
 });
+// ---- lo que pesa en la elección
+const APR = (p) => 100 * p.w.macro.approval, DIF = (p) => APR(p) - 100 * R.sinDecidir(p.Q);
+prueba('subir los subsidios al máximo en el último trimestre no compra la elección; sostenidos llegan completos al año, y un recorte se siente de una vez', () => [1, 2, 3].every((seed) => {
+  const f = (sube) => { const p = partida(seed, {}, 'pacifico', 977); rico(p.T); for (let k = 0; k < 16; k++) { sube(p.w.policy, k); p.pasar(); } return p; };
+  const fin = f((g, k) => { if (k === 15) g.transfers = 0.15; }), v0 = fin.Q.politica0.transfers, d = DIF(fin);
+  const q = partida(seed), llega = []; rico(q.T); q.w.policy.transfers = v0 + 0.04; for (let k = 0; k < 5; k++) { q.pasar(); llega.push(q.Q.llega.transfers); }
+  q.w.policy.transfers = v0 - 0.01; q.pasar();
+  const pide = q.w.policy.transfers === v0 - 0.01, poco = llega.every((x, k) => Math.abs(x - (v0 + 0.01 * Math.min(k + 1, 4))) < 1e-9);
+  console.log(`        semilla ${seed}: subsidios al máximo en el último trimestre, ${d.toFixed(1)} puntos`);
+  return d > 0 && d < 4.5 && poco && pide && q.Q.llega.transfers === v0 - 0.01;
+}));
+prueba('la misma suerte en los dos países: aunque aquí cierren otros negocios, el petróleo y las tasas del mundo son los mismos', () => [1, 2, 7].every((seed) => {
+  const p = partida(seed, {}, 'pacifico', 977); for (const f of p.w.firms.slice(0, 20)) R.bajarCosto(f, -0.2); p.pasar(16); R.sinDecidir(p.Q);
+  const m = p.w.macro, s = p.Q.sombra.w.macro; return p.w.firms.length !== p.Q.sombra.w.firms.length && m.commodityLog === s.commodityLog && m.rf === s.rf;
+}));
+prueba('los puntos de cada cosa suman exactamente la diferencia con no haber decidido; sin tocar nada son cero', () => {
+  const n = partida(2, {}, 'pacifico', 977), p = partida(2, {}, 'pacifico', 977); let ok = true, dilemas = 0; rico(p.T);
+  for (let k = 0; k < 16; k++) {
+    const d = R.dilemaDe(p.Q); if (d && R.decidir(p.Q, 0).ok) dilemas++;
+    if (k === 1) for (const b of p.T.barrios.values()) for (const c of ['agua', 'titulos', 'calles']) { p.T.caja.quedan = 9; R.hacer(p.T, c, b.tile); }
+    n.pasar(); p.pasar();
+    const L = R.puntosDe(p.Q); ok &&= Math.abs(100 * L.reduce((s, x) => s + x.v, 0) - DIF(p)) < 1e-9 && R.puntosDe(n.Q).every((x) => x.v === 0) && L.every((x) => x.texto && !/undefined/.test(x.texto));
+  }
+  const L = R.puntosDe(p.Q), de = (k) => L.find((x) => x.k === k).v;
+  return ok && dilemas > 1 && L.filter((x) => x.dilema).length >= dilemas && de('familias') > 0 && de('barrios') > 0;
+});
+prueba('cada salida de una decisión, y no decidir, dice cuánto pesa; la que más gusta deja más aprobación al año que la que menos', () => Object.keys(DILEMAS).every((k) => {
+  const p0 = conDilema(k), S = [...p0.Q.dilema.opciones, p0.Q.dilema.nada]; if (!S.every((o) => Number.isFinite(o.voto))) throw new Error(`${k}: falta voto`);
+  const V = p0.Q.dilema.opciones.map((o) => o.voto), a = V.indexOf(Math.max(...V)), b = V.indexOf(Math.min(...V));
+  const huella = (i) => { const p = conDilema(k), t = p.w.t; R.decidir(p.Q, i); p.pasar(4); return 100 * p.Q.cuenta.get(`d${p.Q.huellas[0].k.slice(1)}`); };
+  const x = huella(a), y = huella(b);
+  if (Math.abs(x - V[a]) > 0.1 || Math.abs(y - V[b]) > 0.1 || (V[a] === V[b] && k !== 'cooperacion')) throw new Error(`${k}: ${x.toFixed(2)} y ${y.toFixed(2)}, debía ser ${V[a]} y ${V[b]}`);
+  return true;
+}));
+prueba('cumplir lo que piden las familias sube la aprobación del país; lo que se arregla solo no suma', () => {
+  const p = partida(3), n = partida(3), F = (q) => [...q.Q.regiones.values()].flatMap((T) => T.familias.map((f) => [T, f])); rico(p.T);
+  for (let t = 0; t < 8; t++) {
+    for (const [T, f] of F(p)) { for (const c of ['tubo', 'calle', 'titulo']) R.hacerDentro(T, c, f.barrio.tile, f.casa.c); for (const o of ['escuela', 'salud', 'policia', 'parque']) if (!f.barrio.I.obras.some((x) => x.tipo === o)) dentro(T, o, f.barrio.tile); }
+    p.pasar(); n.pasar();
+  }
+  const hechos = F(p).filter(([, f]) => f.mio > 0).length, x = 100 * p.Q.cuenta.get('familias');
+  console.log(`        ${hechos} de 12 familias atendidas: ${x.toFixed(1)} puntos`);
+  return hechos >= 10 && x > 4 && x < 9.1 && F(n).every(([, f]) => f.mio === 0) && n.Q.cuenta.get('familias') === 0;
+});
 
 console.log(fallas ? `${fallas} fallas` : 'Todo en orden');
 process.exitCode = fallas ? 1 : 0;
