@@ -38,7 +38,7 @@ const TIPO_NOTICIA = { crisis: 'Crisis', social: 'Social', politica: 'Política'
 const NIVEL_ICONO = ['ok', 'atencion', 'alarma'];
 const NIVEL_TXT = ['Tranquilo', 'Atención', 'Alarma'];
 const RATING_ORDER = ['A-', 'BBB', 'BB+', 'BB-', 'B', 'CCC', 'CC', 'D'];   // igual que model.js: mayor índice, peor nota
-const movil = () => matchMedia('(max-width: 760px)').matches;
+const movil = () => matchMedia('(max-width: 760px), (max-height: 500px)').matches;   // INV: la misma condición de los @media de css/: angosto, o un teléfono acostado
 
 // INV (nodos estables): refresh, renderDemand, renderAlerts y renderRegion crean sus nodos una sola vez y después solo cambian
 // texto, clases y estilo. setText reutiliza el nodo de texto (así un MutationObserver no ve nodos reemplazados).
@@ -1036,10 +1036,10 @@ function closeWins() {
 function ventanaFondo(name) {
   const win = $(`#win-${name}`);
   if (name !== 'new') return win;
-  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  const hero = win.querySelector('.ti-hero').getBoundingClientRect(), panel = win.querySelector('.ti-panel').getBoundingClientRect();
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), cab = win.querySelector('.ti-hero');
+  const hero = cab.getBoundingClientRect(), panel = win.querySelector('.ti-panel').getBoundingClientRect();
   const rect = movil()
-    ? { left: 0, right: innerWidth, top: hero.top + 12.5 * rem, bottom: innerHeight }
+    ? { left: 0, right: innerWidth, top: hero.top + parseFloat(getComputedStyle(cab).paddingTop), bottom: innerHeight }
     : { left: 0, right: panel.right + rem, top: 0, bottom: innerHeight };
   return { hidden: false, getBoundingClientRect: () => rect };
 }
@@ -1257,8 +1257,8 @@ function init() {
   for (const b of $$('.g-zoom [data-zoom^="rot"]')) b.hidden = document.body.classList.contains('vista-2d');
 
   conectarVista();
-  // Letra grande del sistema: la raíz va en rem, así que su tamaño en px dice cuánto escala el usuario (15 px = 100 % en el celular).
-  const medirLetra = () => document.documentElement.classList.toggle('letra-grande', movil() && parseFloat(getComputedStyle(document.documentElement).fontSize) >= 19);
+  // Letra grande del sistema: la raíz va en rem, así que su tamaño en px dice cuánto escala el usuario (16 px = 100 % en el celular).
+  const medirLetra = () => document.documentElement.classList.toggle('letra-grande', movil() && parseFloat(getComputedStyle(document.documentElement).fontSize) >= 20);
   medirLetra();
   addEventListener('resize', () => { medirLetra(); medirZonaSegura(); });
   for (const [id, k, d] of [['#aj-calidad', 'bc-calidad', 'auto'], ['#aj-hora', 'bc-hora', 'ciclo']]) { const el = $(id); if (el) el.value = leer(k, d); }

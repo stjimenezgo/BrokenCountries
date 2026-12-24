@@ -84,4 +84,5 @@
 .v3d-ficha.corta .v3d-chips, .v3d-capa.compacta .v3d-chips { margin-top: 0.22rem; gap: 0.16rem; }
 .v3d-ficha.corta .v3d-chip, .v3d-capa.compacta .v3d-chip { padding: 0.1rem 0.2rem; }
 .v3d-ficha.corta .v3d-chip span, .v3d-capa.compacta .v3d-chip span { display: none; }
+.v3d-capa.compacta .v3d-nom { font-size: 0.86rem; }
 .v3d-capa.compacta .v3d-cifra { font-size: 0.86rem; padding: 0.1rem 0.4rem 0.12rem 0.3rem; }

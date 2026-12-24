@@ -305,7 +305,7 @@ export function crearEtiquetas(ctx) {
       if (cw !== w) { w = cw; }
       const dpr = window.devicePixelRatio || 1;
       if (dpr !== dprRed) { dprRed = dpr; sucio = true; for (const f of fichas.values()) f.px = f.py = NaN; for (const e of cifras.values()) e.px = e.py = NaN; }
-      const comp = W < 760;
+      const comp = W < 760 || H < 500;   // angosto, o un teléfono acostado
       if (comp !== compacta || W !== ultimoAncho || H !== ultimoAlto) {
         if (comp !== compacta) { compacta = comp; contenedor.classList.toggle('compacta', comp); }
         ultimoAncho = W; ultimoAlto = H; sucio = true;

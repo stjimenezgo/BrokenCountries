@@ -19,8 +19,9 @@ const PORQUE = {
 
 export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   const $ = (s) => document.querySelector(s);
-  const lado = $('#toque-lado'), barra = $('#toque-obras'), capa = $('#toque-capa');
-  const movil = () => matchMedia('(max-width: 760px)').matches;
+  const lado = $('#toque-lado'), barra = $('#toque-obras'), capa = $('#toque-capa'), mini = $('#tq-mini');
+  new ResizeObserver(() => document.body.style.setProperty('--lado-h', `${lado.offsetHeight}px`)).observe(lado);   // también al girar el teléfono, que no pasa por pintar()
+  const movil = () => matchMedia('(max-width: 760px), (max-height: 500px)').matches;   // la misma de game.js y de los @media de css/
   // Q: el país (null si el modo no está activo). T: la región que se mira (null = todo el país).
   // E.dentro: la baldosa que se mira por dentro (null = el mapa). E.f: su empresa, si es un negocio. E.lote: el lote tocado. E.mano: la herramienta escogida. E.sobre: el lote bajo el puntero.
   // E.res: si el resumen del trimestre está desplegado (null = según lo que haya que mirar).
@@ -55,7 +56,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     const tira = lado.querySelector('.tq-tira')?.scrollLeft ?? 0;
     lado.innerHTML = `
       <header class="tq-cab">
-        <div class="tq-tit"><h2>${b ? nombreBarrio(b) : N ? R.nombreDe(E.f) : E.dentro ? 'Lote por dentro' : T ? T.region.name : 'Todo el país'}</h2>${E.dentro ? '<button data-t="salir">Salir</button>' : T ? '<button data-t="pais">Ver todo el país</button>' : ''}</div>
+        <div class="tq-tit"><h2>${b ? nombreBarrio(b) : N ? R.nombreDe(E.f) : E.dentro ? 'Lote por dentro' : T ? T.region.name : 'Todo el país'}</h2>${E.dentro ? '<button data-t="salir">Salir</button>' : T ? `<button data-t="pais" aria-label="Ver todo el país"><span>Ver todo el país</span>${ic('cerrar', '')}</button>` : ''}</div>
         ${b || N ? `<div class="tq-apoyo"${N ? ' title="Condiciones de trabajo, en promedio"' : ''}><span>${N ? 'Condiciones' : 'Vida'}</span>${medidor(vb)}<b>${num(vb)}</b><em></em></div>` : E.dentro ? '' : `<div class="tq-apoyo" title="Promedio de la vida en los barrios y del ánimo de las familias"><span>Apoyo</span>${medidor(ap)}<b>${num(ap)}</b><em class="${d >= 0.5 ? 'su' : d <= -0.5 ? 'ba' : ''}">${signo(d)}</em></div>`}
         ${meta()}
         <div class="tq-cuentas">
@@ -64,10 +65,13 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
         </div>
       </header>
       ${E.dentro ? `<div class="tq-tira">${botones()}</div>` : ''}
-      <button class="tq-hoja" data-t="hoja"><span>${!E.dentro && R.dilemaDe(Q) ? `Por decidir: ${R.dilemaDe(Q).titulo.toLowerCase()}` : b ? 'Cómo va el barrio' : N ? 'Cómo va el negocio' : E.dentro ? 'Qué se puede construir' : T ? 'Las dos familias' : Q.suceso?.t === Q.w.t ? `Qué pasó: ${Q.suceso.nombre.toLowerCase()}` : R.avisoDe(Q) ? `Aviso: ${R.avisoDe(Q).nombre.toLowerCase()}` : Q.resumen ? 'Qué cambió y las regiones' : 'Las regiones'}</span><span>Cerrar</span></button>
+      <button class="tq-hoja${R.dilemaDe(Q) || R.avisoDe(Q) || Q.suceso?.t === Q.w.t ? ' hay' : ''}" data-t="hoja"><span>${!E.dentro && R.dilemaDe(Q) ? `Por decidir: ${R.dilemaDe(Q).titulo.toLowerCase()}` : b ? 'Cómo va el barrio' : N ? 'Cómo va el negocio' : E.dentro ? 'Qué se puede construir' : T ? 'Las dos familias' : Q.suceso?.t === Q.w.t ? `Qué pasó: ${Q.suceso.nombre.toLowerCase()}` : R.avisoDe(Q) ? `Aviso: ${R.avisoDe(Q).nombre.toLowerCase()}` : Q.resumen ? 'Qué cambió y las regiones' : 'Las regiones'}</span><span>Cerrar</span></button>
       <div class="tq-cuerpo">${novedades()}${E.dentro ? adentro() : E.tile ? ficha() : T ? familias() : regiones()}</div>
-      <footer class="tq-pie"><p role="status">${E.aviso ?? (R.dilemaDe(Q) ? `Falta decidir. Si pasas el trimestre, ${R.dilemaDe(Q).nada.hace}` : '')}</p><button class="primary" data-t="pasar">Pasar el trimestre${ic('flecha', '')}</button></footer>`;
+      <footer class="tq-pie"><p role="status"${E.aviso ? '' : ' class="falta"'}>${E.aviso ?? (R.dilemaDe(Q) ? `Falta decidir. Si pasas el trimestre, ${R.dilemaDe(Q).nada.hace}` : '')}</p><button class="primary" data-t="pasar">Pasar el trimestre${ic('flecha', '')}</button></footer>`;
     if (tira) lado.querySelector('.tq-tira')?.scrollTo(tira, 0);
+    // Celular: las cuentas van en la barra de arriba y la hoja cerrada es un renglón. `pais`: nada escogido. `leer`: no hay nada tocado en el mapa que convenga dejar a la vista.
+    mini.innerHTML = `<span class="${Q.w.macro.approval >= R.META ? 'su' : 'ba'}" title="Aprobación">${ic('aprobacion', '')}${porc(Q.w.macro.approval)}</span><span title="Fondo, miles de millones">${ic('banco', '')}${plata(Math.floor(Q.caja.fondo))}</span><span class="tq-pips" aria-label="Quedan ${Q.caja.quedan} de ${R.ACCIONES} acciones">${Array.from({ length: R.ACCIONES }, (_, k) => `<i class="${k < Q.caja.quedan ? 'on' : ''}"></i>`).join('')}</span>${ic('abajo', '')}`;
+    lado.classList.toggle('pais', !T && !E.dentro); lado.classList.toggle('leer', !E.tile && E.lote == null);
     barra.innerHTML = botones();
     document.body.classList.toggle('en-dentro', !!E.dentro);
     vista().servicios.etiquetas?.ocultar(T?.region.id ?? null);
@@ -454,7 +458,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     if (!Q || !b || (movil() && performance.now() - abierta < 400)) return;
     const k = b.dataset.t, v = b.dataset.v;
     if (k === 'pasar') pasar();
-    else if (k === 'hoja') { lado.classList.toggle('abierto'); E.tile = E.lote = null; pintar(); }
+    else if (k === 'hoja') { lado.classList.toggle('abierto'); E.tile = E.lote = null; pintar(); lado.scrollTop = 0; }
     else if (k === 'soltar') soltar();
     else if (k === 'region') verRegion(v);
     else if (k === 'pais') verRegion(null);
