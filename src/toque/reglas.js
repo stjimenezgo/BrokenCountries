@@ -22,6 +22,9 @@ export const PRECIO = 900;
 // Lo que le quita al fondo, cada trimestre, mover los trámites una décima (ley `regulation`, de 0 a 1), para cualquier lado: ponerlos pide más funcionarios y quitarlos, oficinas y sistemas que hagan lo mismo.
 // Sin esto, bajarlos a cero sumaba 13 puntos gratis y se ganaba sin tocar el mapa. Con este precio el fondo entero alcanza para unas dos décimas y media: con 150 todavía se ganaba solo con eso, y con 250 no servía ni un recorte pequeño.
 export const TRAMITES = 200;
+// Lo que le quita al fondo, cada trimestre, cada punto de IVA que se baja (lo que deja de entrar: 0,42 % del PIB por punto, a PRECIO) y cada punto que se mueve el arancel, para cualquier lado (bajarlo quita
+// recaudo; subirlo pide aduanas y control). Sin esto, el IVA en cero y el arancel al máximo en los dos últimos trimestres sumaban 15 puntos gratis. INV: subir el IVA no da plata al fondo, como recortar un gasto.
+export const IVA = 400, ARANCEL = 150;
 // Lo que suma a la aprobación nacional cada trimestre, por punto de mejora de vida que hizo quien juega. El motor guarda el 75 % de la aprobación
 // anterior: sostenida, una mejora de 10 puntos en todo el país termina sumando 3 × 10 × AFECTO.
 const AFECTO = 0.0016;
@@ -88,14 +91,15 @@ export const regionDe = (Q, tile) => Q.regiones.get(tile?.region) ?? null;
 const peso = (Q, T) => T.region.lf / suma(Q.w.regions.map((r) => r.lf));   // cada región pesa por su gente
 export const apoyoPais = (Q) => suma([...Q.regiones.values()].map((T) => peso(Q, T) * apoyo(T)));
 export const aportePais = (Q) => APORTE + suma([...Q.regiones.values()].map((T) => aporte(T).total)) - gastoDeMas(Q);
-// Lo que cuesta cada trimestre haber movido los trámites y haber subido el gasto. INV: se mira gasto por gasto; bajar otro no devuelve plata, o se ganaba recortando educación para dar subsidios.
+// Lo que cuesta cada trimestre haber movido los trámites o los impuestos y haber subido el gasto. INV: se mira gasto por gasto; bajar otro no devuelve plata, o se ganaba recortando educación para dar subsidios.
 export const costoTramites = (Q) => 10 * TRAMITES * Math.abs(Q.w.policy.regulation - Q.politica0.regulation);
-export const gastoDeMas = (Q) => costoTramites(Q) + 100 * PRECIO * suma(SPEND_KEYS.map((k) => Math.max(0, Q.w.policy[k] - Q.politica0[k])));
-// Si el fondo no alcanza para todo, cada gasto (y lo que se movieron los trámites) baja en la misma proporción hasta lo que se pueda pagar.
+export const costoImpuestos = (Q) => 100 * (IVA * Math.max(0, Q.politica0.vat - Q.w.policy.vat) + ARANCEL * Math.abs(Q.w.policy.tariff - Q.politica0.tariff));
+export const gastoDeMas = (Q) => costoTramites(Q) + costoImpuestos(Q) + 100 * PRECIO * suma(SPEND_KEYS.map((k) => Math.max(0, Q.w.policy[k] - Q.politica0[k])));
+// Si el fondo no alcanza para todo, cada cosa que cobra (gastos, trámites, IVA y arancel) vuelve en la misma proporción hacia donde estaba, hasta lo que se pueda pagar.
 function ajustarGasto(Q) {
   const mas = gastoDeMas(Q), hay = Math.max(0, Q.caja.fondo + aportePais(Q) + mas);
   if (mas <= hay) return false;
-  for (const k of [...SPEND_KEYS, 'regulation']) { const v0 = Q.politica0[k], v = Q.w.policy[k]; if (v > v0 || k === 'regulation') Q.w.policy[k] = v0 + (v - v0) * (hay / mas); }
+  for (const k of [...SPEND_KEYS, 'regulation', 'tariff', 'vat']) { const v0 = Q.politica0[k], v = Q.w.policy[k]; if (k === 'vat' ? v < v0 : v > v0 || !SPEND_KEYS.includes(k)) Q.w.policy[k] = v0 + (v - v0) * (hay / mas); }
   return true;
 }
 // El mismo país sin nada de lo que hizo quien juega: la misma semilla, la misma suerte cada trimestre (correr), el Presupuesto del comienzo, los mismos fenómenos y ningún dilema decidido.
@@ -496,12 +500,18 @@ function aportes(Q) {
 }
 // Los puntos que hoy pone cada causa. El motor guarda el 75 % de la aprobación anterior y a esa se le suma lo del terreno: cada aporte se desvanece al mismo paso.
 function anotar(Q, A) { for (const [k, x] of A) Q.cuenta.set(k, 0.75 * ((Q.cuenta.get(k) ?? 0) + x)); }
-// Corre el motor. Un gasto que se sube le llega a la gente de a poco, una cuarta parte más cada trimestre y completo al año; el fondo lo paga completo desde el primero.
-// Sin esto se ganaba sin jugar: quince trimestres quieto y los subsidios al máximo en el último. INV: un recorte se siente de una vez.
-// TRAMPA: no extenderlo al IVA ni al arancel. Lo que gusta de ellos es el cambio de los precios, no el nivel: repartirlo en un año lo vuelve mejor, no peor (IVA en cero un año antes: de −6 a +9 puntos).
+// Lo que gusta y cobra en el Presupuesto: subir un gasto (1), subir el arancel (1), bajar el IVA (-1). Le llega a la gente de a poco, una cuarta parte más cada trimestre y completo al año; el fondo lo paga
+// completo desde el primero. Sin esto se ganaba sin jugar: quince trimestres quieto y en el último todo el fondo en subsidios (+10 puntos) o en IVA y arancel (+9).
+// INV: lo contrario (recortar, subir el IVA, bajar el arancel) se siente de una vez. TRAMPA: para el IVA y el arancel esto solo sirve junto con su costo (IVA, ARANCEL). Lo que gusta de ellos es el cambio de los
+// precios, no el nivel: gratis, repartirlo en un año lo vuelve mejor (IVA en cero un año antes: de −6 a +9 puntos).
+const DE_A_POCO = { ...Object.fromEntries(SPEND_KEYS.map((k) => [k, 1])), tariff: 1, vat: -1 };
+// Corre el motor con lo que ya llegó y le devuelve a w.policy lo que pidió quien juega.
 function correr(Q) {
-  const w = Q.w, pide = SPEND_KEYS.map((k) => [k, w.policy[k]]);
-  for (const [k, v] of pide) { const v0 = Q.politica0[k]; w.policy[k] = Q.llega[k] = v > v0 ? Math.min(v, Math.max(Q.llega[k] ?? v0, v0) + (v - v0) / 4) : v; }
+  const w = Q.w, pide = Object.keys(DE_A_POCO).map((k) => [k, w.policy[k]]);
+  for (const [k, v] of pide) {
+    const d = DE_A_POCO[k], v0 = Q.politica0[k], falta = d * (v - v0);
+    w.policy[k] = Q.llega[k] = falta > 0 ? d * Math.min(d * v, Math.max(d * (Q.llega[k] ?? v0), d * v0) + falta / 4) : v;
+  }
   // Los dos países (este y el de sinDecidir) sortean lo mismo cada trimestre. TRAMPA: con un solo hilo de azar bastaba que cambiara un negocio para que se corrieran todos los sorteos
   // siguientes, y la comparación medía la suerte: a quien jugaba bien le decía que había restado 14 puntos.
   if (Q.azar) w.rng = makeRng(w.seed * 7907 + 613 * w.t + 1);
@@ -514,7 +524,7 @@ export function trimestre(Q) {
   // Va ANTES de step: el motor decide las elecciones adentro, con la aprobación que calcula a partir de esta.
   const a0 = w.macro.approval, habia = new Set(w.firms.map((f) => f.id)), familias = R.flatMap((T) => T.familias), votaban = new Set(familias.filter(votaria)), pendiente = dilemaDe(Q), callado = pendiente ? cerrarDilema(Q, pendiente.nada) : null, ajuste = ajustarGasto(Q);
   const A = aportes(Q), casas = A.find(([k]) => k === 'casas')[1], x = suma(A.map(([, v]) => v)), terreno = x - casas;
-  const gasto = gastoDeMas(Q), tramites = costoTramites(Q);
+  const gasto = gastoDeMas(Q), tramites = costoTramites(Q), impuestos = costoImpuestos(Q);
   w.macro.approval += x;
   correr(Q); anotar(Q, A);
   Q.caja.fondo += APORTE - gasto;
@@ -530,7 +540,7 @@ export function trimestre(Q) {
   const partes = { ...w.macro.porque, terreno: 3 * terreno / 0.33, casas: 3 * casas / 0.33 }, orden = Object.entries(partes).filter(([, v]) => Math.abs(v) > 0.02).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
   Q.resumen = {
     t: w.t, aprobacion: [a0, w.macro.approval], suma: orden.filter(([, v]) => v > 0).slice(0, 3).map(([k]) => k), resta: orden.filter(([, v]) => v < 0).slice(0, 3).map(([k]) => k),
-    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, tramites, ajuste, callado, avisos,
+    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, tramites, impuestos, ajuste, callado, avisos,
     ganas: familias.filter((f) => votaria(f) && !votaban.has(f)), pierdes: familias.filter((f) => !votaria(f) && votaban.has(f)),
     abren: w.firms.filter((f) => !habia.has(f.id)).length, cierran: [...habia].filter((id) => !w.firms.some((f) => f.id === id)).length,
   };
