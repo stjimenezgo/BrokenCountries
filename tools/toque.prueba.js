@@ -467,6 +467,14 @@ prueba('subir los subsidios al máximo en el último trimestre no compra la elec
   console.log(`        semilla ${seed}: subsidios al máximo en el último trimestre, ${d.toFixed(1)} puntos`);
   return d > 0 && d < 4.5 && poco && pide && q.Q.llega.transfers === v0 - 0.01;
 }));
+prueba('mover los trámites cuesta cada trimestre, para cualquier lado; en cero no se sostienen, el fondo nunca queda debiendo y el resumen lo dice', () => {
+  const f = (v) => { const p = partida(); if (v != null) p.w.policy.regulation = v; p.pasar(); return p; }, base = f().T.caja.fondo;
+  const cuesta = [0.4, 0.6].every((v) => { const p = f(v); return Math.abs(base - p.T.caja.fondo - R.TRAMITES) < 1 && Math.abs(p.Q.resumen.tramites - R.TRAMITES) < 1e-6 && p.Q.resumen.gasto === p.Q.resumen.tramites; });
+  const p = partida(1, {}, 'pacifico', 977); let ok = true, ajuste = false;
+  for (let k = 0; k < 16; k++) { p.w.policy.regulation = 0; p.pasar(); ajuste ||= p.Q.resumen.ajuste; ok &&= p.T.caja.fondo >= -1e-6; }
+  console.log(`        trámites en cero todo el gobierno: quedan en ${p.w.policy.regulation.toFixed(2)}, ${DIF(p).toFixed(1)} puntos`);
+  return cuesta && ok && ajuste && p.w.policy.regulation > 0.2 && p.w.policy.regulation < 0.5;
+});
 prueba('la misma suerte en los dos países: aunque aquí cierren otros negocios, el petróleo y las tasas del mundo son los mismos', () => [1, 2, 7].every((seed) => {
   const p = partida(seed, {}, 'pacifico', 977); for (const f of p.w.firms.slice(0, 20)) R.bajarCosto(f, -0.2); p.pasar(16); R.sinDecidir(p.Q);
   const m = p.w.macro, s = p.Q.sombra.w.macro; return p.w.firms.length !== p.Q.sombra.w.firms.length && m.commodityLog === s.commodityLog && m.rf === s.rf;

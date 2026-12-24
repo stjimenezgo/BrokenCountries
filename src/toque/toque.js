@@ -109,13 +109,13 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   }
   function resumen(r, abierto) {
     const [a, b] = r.aprobacion, d = Math.round(100 * b) - Math.round(100 * a), sin = R.sinDecidir(Q), pts = abierto && puntos(), di = (l, n) => enlista(l.filter((k) => k !== 'terreno' || porc(b) !== porc(sin)).map((k) => PORQUE[k][n]).filter(Boolean)), quienes = (l) => enlista(l.map((f) => f.nombre));
-    const salen = [r.mant && `${plata(r.mant)} en mantener obras`, r.gasto && `${plata(r.gasto)} por el gasto que subiste`].filter(Boolean);
+    const salen = [r.mant && `${plata(r.mant)} en mantener obras`, r.gasto > r.tramites && `${plata(r.gasto - r.tramites)} por el gasto que subiste`, r.tramites && `${plata(r.tramites)} por cambiar los trámites`].filter(Boolean);
     const mueven = [r.abren && (r.abren === 1 ? 'abrió un negocio' : `abrieron ${r.abren} negocios`), r.cierran && (r.cierran === 1 ? `cerró o se fue un${r.abren ? 'o' : ' negocio'}` : `cerraron o se fueron ${r.cierran}${r.abren ? '' : ' negocios'}`)].filter(Boolean);
     return `<section class="tq-nov res"><button class="tq-plegar" data-t="resumen" aria-expanded="${abierto}">${ic('graficas', '')}<b>Qué cambió</b><span>Aprobación ${porc(a)} → <b class="${d > 0 ? 'su' : d < 0 ? 'ba' : ''}">${porc(b)}</b></span>${ic('abajo', '')}</button>${abierto ? `
       <p>${d ? `${d > 0 ? 'Sube' : 'Baja'} ${cuenta(Math.abs(d), 'punto', 'puntos')}.` : 'Sigue igual.'}${di(r.suma, 0) ? ` A favor: ${di(r.suma, 0)}.` : ''}${di(r.resta, 1) ? ` En contra: ${di(r.resta, 1)}.` : ''} Sin tus decisiones, con la misma suerte, estarías en <b>${porc(sin)}</b>.${pts.lista ? ' Lo que suma o quita cada cosa:' : ''}</p>${pts.lista}
       <ul>${r.callado ? `<li>No decidiste. ${r.callado}</li>` : ''}
         ${r.ganas.length ? `<li class="su">Ahora ${r.ganas.length > 1 || !r.ganas[0].hijo ? 'votarían' : 'votaría'} por ti: ${quienes(r.ganas)}.</li>` : ''}${r.pierdes.length ? `<li class="ba">Ya no ${r.pierdes.length > 1 || !r.pierdes[0].hijo ? 'votarían' : 'votaría'} por ti: ${quienes(r.pierdes)}.</li>` : ''}
-        <li>Al fondo entraron ${plata(R.APORTE + r.entra)}${salen.length ? ` y salieron ${enlista(salen)}` : ''}.</li>${r.ajuste ? '<li class="ba">El fondo no alcanzó para todo el gasto que subiste: en el Presupuesto quedó en lo que se podía pagar.</li>' : ''}
+        <li>Al fondo entraron ${plata(R.APORTE + r.entra)}${salen.length ? ` y salieron ${enlista(salen)}` : ''}.</li>${r.ajuste ? '<li class="ba">El fondo no alcanzó para todo lo que subiste en el Presupuesto o cambiaste en los trámites: quedó en lo que se podía pagar.</li>' : ''}
         ${mueven.length ? `<li>En el país ${enlista(mueven)}.</li>` : ''}
         ${r.avisos.slice(0, 5).map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</section>`;
   }
@@ -509,8 +509,15 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     gasto() {
       if (!Q) return '';
       pintar();
-      const x = R.gastoDeMas(Q);
+      const x = R.gastoDeMas(Q) - R.costoTramites(Q);
       return `En el terreno, lo que subas un gasto sale de tu fondo: ${plata(R.PRECIO / 10)} cada trimestre por cada décima del PIB. A la gente le llega de a poco, completo al año. ${x ? `Con lo que subiste salen ${plata(x)} por trimestre; en total, al fondo le ${R.aportePais(Q) < 0 ? 'salen' : 'entran'} ${plata(Math.abs(R.aportePais(Q)))}.` : 'Hoy no has subido ninguno.'}`;
+    },
+    // Lo mismo para los trámites, en la ventana de Leyes.
+    tramites() {
+      if (!Q) return '';
+      pintar();
+      const x = R.costoTramites(Q);
+      return `En el terreno, el aparato administrativo lo paga tu fondo: poner trámites pide más funcionarios, y quitarlos, oficinas y sistemas que hagan lo mismo. Son ${plata(R.TRAMITES)} cada trimestre por cada décima que los muevas. ${x ? `Con este cambio salen ${plata(x)} por trimestre.` : 'Hoy no los has movido.'}`;
     },
     // Después de sincronizar la vista: los letreros leen dónde quedó cada negocio.
     afuera() { if (E?.dentro) salir(); },   // el balance de elecciones se mira sobre el país
