@@ -65,11 +65,13 @@ export class Ocupacion {
           vecinoNacen.push(v);
         }
       } else {
-        s.dying = now;
+        s.dying = now; s.cerro = w.t;
         mueren.push(s);
       }
     }
-    for (const [id, s] of this.slots) if (s.dying && now - s.dying > this.durMuerte) { this.slots.delete(id); borrados.push(id); }
+    // INV: en el terreno el lote queda libre al trimestre siguiente aunque la animación no haya terminado. Si dependiera del reloj, quien juega de afán
+    // tendría los negocios nuevos en otras baldosas que el país «sin tus decisiones» (sinDecidir), y la comparación no daría 0.
+    for (const [id, s] of this.slots) if (s.dying && (now - s.dying > this.durMuerte || (this.fijas && w.t > s.cerro))) { this.slots.delete(id); borrados.push(id); }
     used.clear();
     for (const s of this.slots.values()) used.add(s.tile.idx);
     this.apartar(used);

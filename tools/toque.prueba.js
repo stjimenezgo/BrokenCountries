@@ -391,6 +391,11 @@ prueba('«sin tus decisiones» es el mismo país: si no se toca nada da la misma
   g.pasar(8);
   return ok && R.sinDecidir(g.Q) === p.w.macro.approval && g.w.macro.approval > p.w.macro.approval;
 }));
+prueba('«sin tus decisiones» no depende del ritmo: pasando un trimestre cada medio segundo, antes de que termine de caer el negocio que cerró, da la misma aprobación', () => [5862, 19540].every((fenomenos) => {
+  const p = partida(1, {}, 'pacifico', fenomenos); let ok = true;
+  for (let k = 1; k <= 8; k++) { R.trimestre(p.Q); p.oc.sync(p.w, k * 500); ok &&= R.sinDecidir(p.Q) === p.w.macro.approval; }
+  return ok;
+}));
 prueba('lo que se sube un gasto en el Presupuesto sale del fondo cada trimestre; bajarlo no da plata', () => {
   const f = (d) => { const p = partida(); p.w.policy.transfers += d; p.pasar(); return [p.T.caja.fondo, p.Q.resumen.gasto]; };
   const [n] = f(0), [s, x] = f(0.001), [b, y] = f(-0.01);
@@ -611,6 +616,16 @@ prueba('los avisos de coca y minería ilegal dicen lo que pasó con las baldosas
   }
   console.log(`        avisos ${n.join(', ')}; ${mal} falsos y ${dobles} trimestres con dos textos en la misma baldosa`);
   return mal === 0 && dobles === 0 && n.every((x) => x > 5);
+});
+prueba('si lo ilegal avanza sobre una baldosa de donde se sacó hace poco, la ficha ya no dice que puede volver', () => {
+  let avanzan = 0, mal = 0;
+  for (let s = 1; s <= 30; s++) {
+    const p = partida(1, {}, 'llanos'), T = p.T, L = [...T.campo.values()], monte = L.filter((c) => c.uso === 'monte');
+    for (const c of monte) c.vuelve = { uso: 'minailegal', hasta: 99 };
+    T.region.coca = 1.5; p.w.t++; C.pasarCampo(T, s);
+    for (const c of monte) if (c.uso === 'coca') { avanzan++; if (c.vuelve) mal++; }
+  }
+  return avanzan > 20 && mal === 0;
 });
 prueba('con las fronteras prendidas, los colegios del mapa mejoran la educación tanto como sin ellas', () => {
   const sube = (fronteras) => { const f = (pone) => { const p = partida(3, {}, 'pacifico', false, fronteras); rico(p.T); if (pone) for (const b of p.T.barrios.values()) dentro(p.T, 'escuela', b.tile); p.pasar(16); return p.T.region.hc; }; return f(true) - f(false); };
