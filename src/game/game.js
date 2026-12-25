@@ -1327,10 +1327,11 @@ async function cambiarCalidad(nivel) {
     return;
   }
   if (!es3D) return;
-  const camara = iso.estadoCamara, modo = iso.modo;
+  const camara = iso.estadoCamara, modo = iso.modo, vieja = iso;
   iso.dispose();
   iso = await crearVista($('#iso'), prueba, { calidad: nivel === 'auto' ? undefined : nivel });
   conectarVista();
+  iso.oc.continuar(vieja.oc);
   iso.sync(G.w);
   paintOverlay();
   iso.selected = G.selected;

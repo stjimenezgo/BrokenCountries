@@ -807,6 +807,8 @@ export function crearEdificios(ctx) {
   }
   function aRuina(r, tipo, c) {
     // Deja el lote y un montón de escombros (quiebra); el incendio conserva el edificio carbonizado sin techo.
+    // Otro negocio ya abrió en esta baldosa: los escombros quedarían encima del suyo hasta el trimestre siguiente.
+    for (const o of regs.values()) if (o !== r && o.idx === r.idx && o.estado !== 'ruina') { quitarReg(r); return; }
     r.tipoRuina = tipo; r.tRuina = c.w?.t ?? 0;
     if (tipo === 'quiebra') {
       r.gen = (r.gen ?? 0) + 1;                        // cancela el relleno que siga en la cola

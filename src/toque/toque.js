@@ -6,7 +6,7 @@ import { MEDIO } from '../game/map.js';
 import { CASAS, CLIMA, casaDe } from '../game/clima.js';
 import { FAMILIAS, RIOS, USOS, nombreDeUso, sierraDe, textoDeUso } from '../game/campo.js';
 import { LINEAS } from '../game/transporte.js';
-import { producto } from './campo.js';
+import { producto, puedeVolver } from './campo.js';
 import { CHICAS, celdas, conRed, porQueNo } from './interior.js';
 import { EN_PUESTO, OFICIOS, condiciones } from './negocios.js';
 
@@ -183,7 +183,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   function delCampo({ tile, c }) {
     const t = Q.w.t, f = USOS[c.uso].familia, falta = c.obra && c.obra.listaEn - t, y = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0]);
     const tiene = [c.asistido && 'asistencia técnica', c.vacuna >= t && 'el hato vacunado', c.agua && 'el agua limpia', c.regalias >= t && 'las regalías ya cobradas', c.guarda && 'guardabosques'].filter(Boolean);
-    return `${cabFicha(EN_EL_CAMPO[f][0], nombreDeUso(c), FAMILIAS[f])}<p class="tq-e">${textoDeUso(c)}${tiene.length ? ` Tiene ${y(tiene)}.` : ''}${c.vuelve ? ` <b class="ba">Aquí se sacó ${c.vuelve.uso === 'coca' ? 'la coca' : 'una mina ilegal'} hace poco: pueden volver.</b>` : ''}</p>
+    return `${cabFicha(EN_EL_CAMPO[f][0], nombreDeUso(c), FAMILIAS[f])}<p class="tq-e">${textoDeUso(c)}${tiene.length ? ` Tiene ${y(tiene)}.` : ''}${puedeVolver(T, c) ? ` <b class="ba">Aquí se sacó ${c.vuelve.uso === 'coca' ? 'la coca' : 'una mina ilegal'} hace poco: pueden volver.</b>` : ''}</p>
       ${c.obra ? `<p class="tq-pide"><b>En marcha:</b> en ${falta === 1 ? 'un trimestre' : `${falta} trimestres`} ${c.obra.k === 'legalizar' ? 'será una mina con permiso' : `habrá aquí ${producto(c.obra.a)}`}.</p>` : acciones({ tipo: 'campo', tile, c })}`;
   }
 
@@ -373,8 +373,9 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   // Lo llama el ciclo de dibujo: clava letreros y textos a su baldosa.
   function cuadro(now) {
     if (!Q) return;
-    // Al rehacerse la vista (otra calidad, imagen perdida) los negocios se reparten otra vez en las baldosas: el que se miraba puede quedar en otra.
+    // Con otra calidad el mapa es otro objeto y se sale del negocio que se miraba; con la imagen perdida es el mismo, y la vista nueva no sabe qué se miraba por dentro.
     if (E.f && R.baldosaDe(T, E.f) !== E.dentro) salir();
+    if (E.dentro && vista().servicios.interior?.mirando === false) vista().entrar(E.dentro, negocio());
     const poner = (el, { tile, c, ancho }, alto, sube = 0) => {
       const p = vista().puntoDe(tile, alto, c, ancho);
       el.hidden = !p;
@@ -403,7 +404,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   }
   function entrar(tile, c = null) {
     if (E.dentro) R.salir(T, E.dentro);
-    mirar(tile);
+    T = R.regionDe(Q, tile) ?? T;   // TRAMPA: con mirar() los letreros se rehacen mientras E.dentro es todavía el lote anterior, que ya no tiene interior. Los rehace refrescar().
     if (!R.entrar(T, tile)) return;
     Object.assign(E, { dentro: tile, f: R.queHay(T, tile).f ?? null, lote: c, mano: null, sobre: null, tile: null, poner: null, mudar: null, encima: null, aviso: null });
     lado.classList.remove('abierto');
@@ -578,7 +579,8 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     // Después de sincronizar la vista: los letreros leen dónde quedó cada negocio.
     afuera() { if (E?.dentro) salir(); },   // el balance de elecciones se mira sobre el país
     alPasar() {
-      const f = E.f, fue = f && !negocio() && R.porQueSeFue(T, f.id, R.nombreDe(f));
+      const f = E.f, nuevo = E.dentro && !f && R.queHay(T, E.dentro)?.f;   // nuevo: abrió en el lote vacío que se estaba mirando
+      const fue = nuevo ? `${R.nombreDe(nuevo)} abrió en el lote que estabas mirando.` : f && !negocio() && R.porQueSeFue(T, f.id, R.nombreDe(f));
       if (fue) salir();
       E.aviso = fue || null; letreros(); pintar(); flotar(E.salida.flota);
       return !!(R.dilemaDe(Q) || R.avisoDe(Q) || Q.suceso?.t === Q.w.t);   // hay algo que atender: game.js detiene el avance

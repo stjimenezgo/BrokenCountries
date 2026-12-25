@@ -222,7 +222,7 @@ export class Vista3D {
     this._aplicarEstado();
     if (estado) this.estadoCamara = estado;
     this._perdido = false;
-    if (w) { const { fijas } = this.oc; this.oc = new Ocupacion(this.map, { durCamion: 4500, durMuerte: 1400 }); this.oc.fijas = fijas; this.sync(w, performance.now()); }
+    if (w) { const { oc } = this; this.oc = new Ocupacion(this.map, { durCamion: 4500, durMuerte: 1400 }); this.oc.continuar(oc); this.sync(w, performance.now()); }
   }
 
   // ------------------------------------------------------------ tamaño
