@@ -366,7 +366,7 @@ export function hacer(T, k, tile, destino = null) {
   } else if (k === 'credito') {
     bajarCosto(f, 0.07); f.lossStreak = 0; f.piHat = Math.max(f.piHat, 0.03 * f.sales);
     T.creditos.push({ id: f.id, nombre: nombreDe(f), cuota: 44, quedan: 4 });
-    renovar(negocioDe(T, f), T.w.t);
+    renovar(negocioDe(T, f));
     texto = `${nombreDe(f)} recibe el crédito y compra equipos.`; di('Produce más barato');
   } else if (k === 'tramites') {
     bajarCosto(f, 0.03); f.sinTramites = true; texto = `${nombreDe(f)} gasta menos en papeles.`; di('Menos papeles');
@@ -520,7 +520,7 @@ function enPuesto(T, N, k, p) {
 function alDia(T, f) {
   const N = T.negocios.get(f.id);
   if (!N) return;
-  const r = rendimiento(N, T.w.t) / N.base;
+  const r = rendimiento(N, T.w.t);
   if (r !== N.rinde) { bajarCosto(f, r / N.rinde - 1); N.rinde = r; }
   f.e = Math.min(f.e, tope(N));
   cuadrar(N, f);

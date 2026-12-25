@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import * as R from '../src/toque/reglas.js';
 import { CHICAS, conRed, crearInterior, porQueNo, paseo } from '../src/toque/interior.js';
 import { FENOMENOS } from '../src/toque/fenomenos.js';
-import { AFILIAR, OFICIOS, condiciones, crearNegocio, puestosDe } from '../src/toque/negocios.js';
+import { AFILIAR, OFICIOS, condiciones, crearNegocio, puestosDe, rendimiento } from '../src/toque/negocios.js';
 import { DILEMAS } from '../src/toque/dilemas.js';
 import { step } from '../src/model.js';
 import { buildMap } from '../src/game/map.js';
@@ -407,9 +407,24 @@ prueba('cambiar la calidad gráfica a mitad de partida deja cada negocio en su b
   }
   return ok;
 }) && ['game.js', 'v3d/vista3d.js'].every((f) => readFileSync(new URL(`../src/game/${f}`, import.meta.url), 'utf8').includes('oc.continuar(')));
+prueba('al cambiar la calidad gráfica la vista nueva sigue con el mismo mapa: las reglas y la pantalla comparan baldosas por objeto', () => {
+  const lee = (f) => readFileSync(new URL(`../src/game/${f}`, import.meta.url), 'utf8');
+  return lee('game.js').includes('map: vieja.map') && lee('v3d/vista3d.js').includes('opciones.map ?? buildMap()');
+});
 prueba('mirar un lote vacío por dentro mientras pasa el trimestre no cambia la partida', () => [9121, 28666].every((fenomenos) => {
   const p = partida(1, {}, 'pacifico', fenomenos); let ok = true;
   for (let k = 0; k < 9; k++) { const l = R.lotesLibres(p.T)[0]; R.entrar(p.T, l); p.sync(); p.pasar(); R.salir(p.T, l); p.sync(); ok &&= R.sinDecidir(p.Q) === p.w.macro.approval; }
+  return ok;
+}));
+prueba('un negocio rinde según lo que hizo quien juega, lo dañado y las obras listas, no según lo que ya traía', () => empresas(partida().T).slice(0, 12).every((f) => {
+  const crea = (margen) => crearNegocio(f, null, { tipo: 'Tienda', apellidos: ['Mosquera'], margen }), n = crea(0).puestos.length, rinde = (hace) => { const N = crea(0); hace(N); return rendimiento(N, 5) - 1; }, es = (x, y) => Math.abs(x - y) < 1e-12;
+  const uno = (k) => rinde((N) => { N.puestos[0].mio[k] = true; }), obra = (tipo, listaEn) => rinde((N) => N.obras.push({ tipo, listaEn }));
+  return rendimiento(crea(0), 5) === 1 && rendimiento(crea(0.3), 5) === 1 && es(uno('equipo'), 0.08 / n) && es(uno('capaz'), 0.05 / n) && es(uno('formal'), -0.03 / n) && es(rinde((N) => { N.puestos[0].dano = 4; }), -0.14 / n)
+    && es(obra('paneles', 5), 0.01) && es(obra('bodega', 5), 0.02) && obra('bodega', 6) === 0;
+}));
+prueba('entrar a mirar los negocios por dentro no cambia la partida, aunque un fenómeno los dañe', () => [290, 495].every((fenomenos) => {
+  const p = partida(1, {}, 'pacifico', fenomenos); let ok = true;
+  for (let k = 0; k < 7; k++) { for (const T of p.Q.regiones.values()) for (const f of empresas(T)) R.entrar(T, R.baldosaDe(T, f)); p.pasar(); ok &&= R.sinDecidir(p.Q) === p.w.macro.approval; }
   return ok;
 }));
 prueba('lo que se sube un gasto en el Presupuesto sale del fondo cada trimestre; bajarlo no da plata', () => {

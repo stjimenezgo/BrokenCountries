@@ -95,11 +95,11 @@ const SOMBRA_CADA_MS = { alto: 0, medio: 50, celular: 50 };
 const SOMBRA_DERIVA_H = 0.008;
 
 export class Vista3D {
-  // opciones: { calidad, hora ('ciclo'|número), marco ('abierto'|'maqueta'), modulos (lista blanca), congelar (ms), prueba, zona }
+  // opciones: { calidad, hora ('ciclo'|número), marco ('abierto'|'maqueta'), modulos (lista blanca), congelar (ms), prueba, zona, map }
   constructor(canvas, opciones = {}) {
     this.canvas = canvas;
     this.opciones = opciones;
-    this.map = buildMap();
+    this.map = opciones.map ?? buildMap();   // INV: al cambiar la calidad se recibe el de la vista anterior: el terreno guarda baldosas y las compara por objeto
     this.w = null;
     this.onSelect = null; this.onHover = null;
     this.CAL = elegirCalidad({ forzada: opciones.calidad });
@@ -396,14 +396,17 @@ export class Vista3D {
   get hora() { return this._hora; }
   set hora(h) { this._hora = h === 'ciclo' ? 'ciclo' : Number(h); }
   enfocar(tipo) { this.servicios.camara?.vista(tipo); }
+  // Mirando por dentro va la pose de afuera: la cámara nueva no sabe desde dónde se entró, y al salir se quedaba encima del lote. A la baldosa vuelve a entrar toque.js (cuadro).
   get estadoCamara() {
     const c = this.servicios.camara;
-    return c ? { x: c.objetivo.x, z: c.objetivo.z, dist: c.distancia, az: c.az, autoFit: c.autoFit } : null;
+    if (!c) return null;
+    const { x, y, z, dist, az } = c.afuera ?? { x: c.objetivo.x, y: c.objetivo.y, z: c.objetivo.z, dist: c.distancia, az: c.az };
+    return { x, y, z, dist, az, autoFit: c.autoFit };
   }
   set estadoCamara(e) {
     const c = this.servicios.camara;
     if (!c || !e) return;
-    c.volarA({ x: e.x, z: e.z, dist: e.dist, az: e.az, ms: 0 });
+    c.volarA({ x: e.x, y: e.y, z: e.z, dist: e.dist, az: e.az, ms: 0 });
     if ('autoFit' in c) c.autoFit = !!e.autoFit;
   }
 
