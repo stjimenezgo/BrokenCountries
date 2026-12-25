@@ -13,6 +13,7 @@ import { TIPOS, tipoDe } from '../game/tipos.js';
 import { CLIMA } from '../game/clima.js';
 import { Ocupacion } from '../game/ocupacion.js';
 import { sembrar } from '../game/campo.js';
+import { HITOS } from '../game/hitos.js';
 import { EN_CAMPO, accionesDelCampo, aporteDelCampo, hacerEnCampo, limpio, motivoDelCampo, pasarCampo, puntosDelCampo } from './campo.js';
 import { sortearDilema } from './dilemas.js';
 import { FENOMENOS, deRegion, sortear } from './fenomenos.js';
@@ -38,8 +39,9 @@ const VOTO = 0.0015;
 // Lo que se decide en un dilema trae su huella en puntos de aprobación (`voto`, en dilemas.js). Se borra 10 % cada trimestre; con el 75 % que guarda el motor, HUELLA hace que llegue a `voto` en un año.
 const OLVIDO = 0.9, HUELLA = 0.01 / 1.77;
 // Lo que quita a la aprobación nacional, cada trimestre, una casa dañada que sigue sin reparar.
-const RURAL = 0.0003, PUEBLO = 0.25;   // por cada punto del campo (toque/campo.js: asistir una finca vale 1): lo que suma a la aprobación nacional cada trimestre y al apoyo de la región
 const PESAR = 0.0003, SOLOS = 6;   // SOLOS: trimestres que tarda una familia (o un negocio) en reparar sin ayuda
+const RURAL = 0.0003, PUEBLO = 0.25;   // por cada punto del campo (toque/campo.js: asistir una finca vale 1): lo que suma a la aprobación nacional cada trimestre y al apoyo de la región
+const HITO = 4, USO = { parque: 0.6, colegio: 0.5 };   // edificios propios: hasta dónde sirven, en baldosas (con 3, algunos no alcanzaban ningún barrio), y cuánto valen frente a una obra hecha para eso
 // El clima. Cada grado que la región se aleja de TEMPLADO suma GRADO puntos a lo que más se necesita ahí: con calor, el agua y la sombra de un parque; con frío, una casa arreglada.
 // Cada punto de humedad sobre HUMEDO le suma PUDRE a la probabilidad de que una casa sin arreglar se dañe en el trimestre: 2 % en el Pacífico, 0 en Antioquia.
 // Medido en 12 partidas (6 mundos), contra lo mismo sin clima: no hacer nada, −4 puntos; jugar solo negocios, o llevar agua sin atender las casas, −2; reparándolas o arreglándolas, de 0 a +1.
@@ -56,6 +58,14 @@ export const OBRAS = {
   hospital:  { nombre: 'Hospital', lista: 'Queda listo el hospital.', icono: 'salud', costo: 600, mant: 30, tarda: 2, radio: 3.2, hace: 'Atiende a los barrios cercanos: menos enfermos y mejor vida.' },
   via:       { nombre: 'Vía', lista: 'Queda lista la vía.', icono: 'via', costo: 260, mant: 5, tarda: 1, radio: 2.3, hace: 'A los negocios cercanos les cuesta menos producir y vender.' },
   acueducto: { nombre: 'Acueducto', lista: 'Queda listo el acueducto.', icono: 'globo', costo: 450, mant: 12, tarda: 2, radio: 2.9, hace: 'Trae el agua hasta los barrios cercanos: ahí la tubería sale a la quinta parte.' },
+  estacion:  { nombre: 'Estación', lista: 'Queda lista la estación: la línea ya para ahí.', icono: 'bus', costo: 300, mant: 14, tarda: 1, radio: 2.9, hace: 'Suma una parada al transporte público: los barrios cercanos llegan antes al trabajo y al estudio. Con dos en la región sirve el doble.' },
+};
+// Lo que se puede hacer en un edificio propio de la ciudad, según lo que da (game/hitos.js). Una sola vez cada uno.
+const EN_HITO = {
+  abrir:    { da: 'parque', nombre: 'Abrirlo a los barrios', icono: 'ok', costo: 140, hace: 'Entrada libre y programas toda la semana: los barrios cercanos lo usan como parque.' },
+  ensenar:  { da: 'colegio', nombre: 'Abrirlo a los barrios', icono: 'educacion', costo: 180, hace: 'Cursos y tareas por la tarde: a los barrios cercanos les sirve como media escuela.' },
+  ampliar:  { da: 'negocios', nombre: 'Ampliarlo', icono: 'contenedor', costo: 220, hace: 'Los negocios de toda la región venden por fuera y les cuesta menos producir.' },
+  resguardo: { da: 'selva', nombre: 'Apoyar al resguardo', icono: 'politica', costo: 90, hace: 'Su guardia cuida la selva: a tres baldosas no entran la coca ni la minería ilegal.' },
 };
 
 // Nombres de negocios: tipo del sector + nombre propio de la región (comercio, industria y tecnología usan `calle`; agro y minería, `campo`).
@@ -80,7 +90,7 @@ export function nombreDe(f) {
 // `fenomenos`: la semilla de los fenómenos naturales (la pantalla manda una distinta en cada partida); true = la del mundo, false = sin fenómenos.
 // `oc`: función que devuelve la Ocupacion viva (en pantalla es la de la vista, que se rehace al cambiar de calidad).
 export function crearPais({ w, oc, map, fenomenos = true }) {
-  const caja = { quedan: ACCIONES, fondo: FONDO0 }, fijas = { obras: new Map(), casas: new Map(), lotes: new Set(), dentro: new Map(), campo: new Map() };
+  const caja = { quedan: ACCIONES, fondo: FONDO0 }, fijas = { obras: new Map(), casas: new Map(), lotes: new Set(), dentro: new Map(), campo: new Map(), hitos: new Map(HITOS.map((h) => { const tile = map.at(h.i, h.j); return [tile.idx, { ...h, tile, abierto: false }]; })) };
   const Q = { w, oc, map, caja, fijas, regiones: new Map(), hist: [] };
   for (const [idx, { tile, uso }] of sembrar(map)) fijas.campo.set(idx, { tile, uso, uso0: uso, asistido: false, vacuna: -1, agua: false, regalias: -1, guarda: false, nueva: 0, vuelve: null, obra: null });
   for (const [k, region] of w.regions.entries()) Q.regiones.set(region.id, crearToque({ w, oc, map, caja, fijas, region, k }));
@@ -138,7 +148,7 @@ function crearToque({ w, oc, map, caja, fijas, region, k }) {
   const T = {
     w, oc, map, region, caja, fijas, rng: makeRng(w.seed * 6007 + 29 + 101 * k), humor: 0,
     barrios: new Map(), obras: [], chicas: [], topes: new Map(), creditos: [], vias: new Map(), familias: [], hist: [], negocios: new Map(),
-    campo: new Map([...fijas.campo].filter(([, c]) => c.tile.region === region.id)),
+    campo: new Map([...fijas.campo].filter(([, c]) => c.tile.region === region.id)), hitos: [...fijas.hitos.values()].filter((x) => x.tile.region === region.id),
   };
   for (const h of oc().houses.filter((x) => x.region === region.id).slice(0, BARRIOS)) nuevoBarrio(T, h.tile, h.informal);
   T.agua0 = conAgua(T);
@@ -169,18 +179,21 @@ export const tieneAgua = (b, h) => conRed(b.I, 'tubo').has(h);
 const SERVICIO = { colegio: { escuela: 1 }, hospital: { salud: 0.5 }, policia: { policia: 1, poste: 0.5 }, parque: { parque: 1, cancha: 1 }, comercio: { tienda: 1, mercado: 1 }, muro: { muro: 1 }, rescate: { bomberos: 1 } };
 export function servicio(T, tile, h, k, cuales = T.chicas) {
   if (k === 'hospital' && cerca(T, tile, 'hospital')) return 1;
+  if (k === 'transporte') return cerca(T, tile, 'estacion') ? (lista(T).filter((o) => o.tipo === 'estacion').length > 1 ? 1 : 0.5) : 0;
   const p = posDe(tile, h?.c ?? null);
   let m = 0;
+  for (const x of T.hitos) if (x.abierto && x.da === k && dist(x.tile, tile) <= HITO) m = USO[k];
   for (const o of cuales) { const v = SERVICIO[k][o.tipo] ?? 0; if (v > m && o.listaEn <= T.w.t && dist(o.pos, p) <= CHICAS[o.tipo].radio) m = v; }
   return m;
 }
 export const empresas = (T) => T.w.firms.filter((f) => f.region === T.region.idx);
 export const baldosaDe = (T, f) => T.oc().slots.get(f.id)?.tile ?? null;
 
-// Qué hay en una baldosa: { tipo: 'empresa', f } | { tipo: 'barrio', b } | { tipo: 'obra', o } | { tipo: 'campo', c } | { tipo: 'sierra' } | { tipo: 'rio' } | { tipo: 'lote' }.
+// Qué hay en una baldosa: { tipo: 'empresa', f } | { tipo: 'barrio', b } | { tipo: 'obra', o } | { tipo: 'campo', c } | { tipo: 'hito', x } | { tipo: 'sierra' } | { tipo: 'rio' } | { tipo: 'lote' }.
 export function queHay(T, tile) {
   if (tile?.region !== T.region.id) return null;
   if (tile.sierra || tile.rio) return { tipo: tile.rio ? 'rio' : 'sierra', tile };
+  if (tile.hito) return { tipo: 'hito', tile, x: T.fijas.hitos.get(tile.idx) };
   const c = T.campo.get(tile.idx);
   if (c) return { tipo: 'campo', tile, c };
   const o = T.obras.find((x) => x.tile.idx === tile.idx);
@@ -204,7 +217,7 @@ export function lotesLibres(T) {
 
 // A quién alcanza una obra si se pone en esa baldosa.
 export function alcance(T, tipo, tile) {
-  const R = OBRAS[tipo].radio;
+  const R = OBRAS[tipo]?.radio ?? (tipo === 'ampliar' ? Infinity : HITO);   // un puerto le sirve a toda su región
   return {
     barrios: [...T.barrios.values()].filter((b) => dist(b.tile, tile) <= R),
     negocios: empresas(T).filter((f) => { const t = baldosaDe(T, f); return t && dist(t, tile) <= R; }),
@@ -225,7 +238,7 @@ const PARTES = [
   ['Agua limpia', 14, (T, b, h) => +tieneAgua(b, h), porCalor], ['Casas arregladas', 10, (T, b, h) => +!h.informal, porFrio], ['Títulos de propiedad', 6, (T, b, h) => +(h.titulo != null)], ['Calle hasta la casa', 6, (T, b, h) => +conRed(b.I, 'calle').has(h)],
   ['Escuela cerca', 9, (T, b, h, O) => servicio(T, b.tile, h, 'colegio', O)], ['Médico cerca', 9, (T, b, h, O) => servicio(T, b.tile, h, 'hospital', O)], ['Seguridad', 7, (T, b, h, O) => servicio(T, b.tile, h, 'policia', O)],
   ['Parque o cancha', 6, (T, b, h, O) => servicio(T, b.tile, h, 'parque', O), porCalor], ['Tienda cerca', 4, (T, b, h, O) => servicio(T, b.tile, h, 'comercio', O)],
-  ['Casas en pie', 14, (T, b, h) => +(h.dano == null)],
+  ['Casas en pie', 14, (T, b, h) => +(h.dano == null)], ['Transporte público cerca', 6, (T, b) => servicio(T, b.tile, null, 'transporte')],
 ];
 // Sin `h`, el promedio de las casas del barrio.
 function partesDe(T, b, h = null) {
@@ -281,7 +294,7 @@ export const ACCION = {
   reconstruir: { nombre: 'Reparar todas las casas', icono: 'mazo', costo: 12, hace: 'Un contratista repara las que quedaron dañadas.' },
   levantar: { nombre: 'Reparar todos los puestos', icono: 'mazo', costo: 12, hace: 'Un contratista repara los que quedaron dañados.' },
   demoler: { nombre: 'Quitar la obra', icono: 'cerrar', costo: 20, hace: 'Deja de costar cada trimestre y el lote queda libre.' },
-  ...EN_CAMPO,
+  ...EN_CAMPO, ...EN_HITO,
 };
 export function accionesDe(T, q) {
   if (!q) return [];
@@ -289,6 +302,7 @@ export function accionesDe(T, q) {
   if (q.tipo === 'barrio') return [...(q.b && danadas(q.b.I).length ? ['reconstruir'] : []), 'agua', 'titulos', 'calles', 'reubicar'];
   if (q.tipo === 'obra') return ['demoler'];
   if (q.tipo === 'campo') return accionesDelCampo(q.c);
+  if (q.tipo === 'hito') return Object.keys(EN_HITO).filter((k) => EN_HITO[k].da === q.x.da);
   if (q.tipo !== 'lote') return [];
   return q.I && !vacio(q.I) ? [] : Object.keys(OBRAS);
 }
@@ -300,6 +314,7 @@ export const danadas = (I) => (I.puestos ?? I.casas).filter((x) => x.dano != nul
 export function motivo(T, k, q) {
   const { b, f } = q ?? {}, no = EN_CAMPO[k] && motivoDelCampo(T, k, q.c);
   if (no) return no;
+  if (EN_HITO[k] && q.x.abierto) return 'Ya se hizo.';
   if (k === 'agua' && parte(b, 'tubo') === 1) return 'Todas las casas ya tienen agua.';
   if (k === 'titulos' && b.I.casas.every((h) => h.titulo != null)) return 'Ya tienen títulos.';
   if (k === 'calles' && parte(b, 'calle') === 1) return 'La calle ya llega a todas las casas.';
@@ -339,6 +354,12 @@ export function hacer(T, k, tile, destino = null) {
     di('En obra');
   } else if (EN_CAMPO[k]) {
     const x = hacerEnCampo(T, k, q.c); T.humor += x.humor; texto = x.texto; di(x.flota, x.bueno);
+  } else if (EN_HITO[k]) {
+    const x = q.x, A = alcance(T, k, tile);
+    x.abierto = true;
+    if (x.da === 'negocios') { for (const n of A.negocios) bajarCosto(n, 0.02); texto = `${x.nombre}: ${A.negocios.length} negocios de la región venden por fuera.`; di('Más ventas'); }
+    else if (x.da === 'selva') { T.humor += 1; texto = `${x.nombre}: la guardia del resguardo cuida la selva de alrededor.`; di('Selva cuidada'); }
+    else { texto = `${x.nombre} abre todos los días: les sirve a ${A.barrios.length === 1 ? 'un barrio' : `${A.barrios.length} barrios`}.`; di('Abierto'); }
   } else if (k === 'credito') {
     bajarCosto(f, 0.07); f.lossStreak = 0; f.piHat = Math.max(f.piHat, 0.03 * f.sales);
     T.creditos.push({ id: f.id, nombre: nombreDe(f), cuota: 44, quedan: 4 });

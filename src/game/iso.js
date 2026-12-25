@@ -198,6 +198,7 @@ export class IsoView {
       const s = byTile.get(t.idx);
       if (s) this.drawBuilding(t, s, now, strike);
       else if (houseAt.has(t.idx)) this.drawHouse(t, houseAt.get(t.idx));
+      else if (t.hito) this.drawHito(t);
       else { const c = this.oc.campo.get(t.idx); if (c && c.uso !== 'monte') this.drawField(t, c.uso); }
     }
     for (const e of this.effects) this.drawEffect(e, now);
@@ -302,6 +303,13 @@ export class IsoView {
       if (hs.informal) this.box(p.x + ox, p.y + oy, 6, 3, 5, '#9aa3a8', '#b8a98f', '#9c8f78');
       else this.box(p.x + ox, p.y + oy, 7, 3.5, 7, '#c8553d', '#efe6d8', '#d8cdb8');
     }
+  }
+
+  // Un edificio propio de la ciudad (hitos.js): una plaza clara con su torre.
+  drawHito(t) {
+    const p = this.toScreen(t.i, t.j, t.h);
+    this.diamond(p.x, p.y, TW / 2 - 4, TH / 2 - 2); this.ctx.fillStyle = '#e3dac4'; this.ctx.fill();
+    this.box(p.x - 4, p.y, 12, 6, 12, '#b98a3c', '#f2c230', '#d9a22b'); this.box(p.x + 10, p.y + 2, 5, 2.5, 26, '#b98a3c', '#f2c230', '#d9a22b');
   }
 
   // Una baldosa del campo (game/campo.js): color del cultivo con sus surcos, o una seña de lo que se cría o se saca.

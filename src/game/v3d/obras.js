@@ -1,10 +1,11 @@
-// Obras puestas por quien juega «en el terreno» (src/toque/): tres tipos, con su etapa en construcción, y el resaltado de baldosas.
+// Obras puestas por quien juega «en el terreno» (src/toque/): cuatro tipos, con su etapa en construcción, y el resaltado de baldosas.
 // INV: el contenido sale de cambios.oc.fijas.obras (idx → { tipo, tile, listaEn }); sin fijas (las demás partidas) no dibuja nada.
 // INV: usa los lotes de ciudad(ctx) y registra sus piezas: el clic sobre una obra da su baldosa sin código aparte.
 import * as THREE from 'three';
 import { MEDIO, LOTE, PALETA, PISO, clamp, facil, hash } from './comun.js';
 import { ciudad, registrar, olvidar } from './materiales.js';
 import { PASO, posDe } from '../../toque/interior.js';
+import { LINEAS } from '../transporte.js';
 
 const T0 = 0.014, MS = 900;
 const BLANCO = '#f2f4f5', ROJO = '#d8323f', AZUL = '#2f6fd0', AGUA = '#3aa7d8', PASTO = '#5f9e3f', GRIS = '#8c9096', ASFALTO = '#3d4249', AMARILLO = '#ffc23d', LADRILLO = '#c96f43';
@@ -29,6 +30,12 @@ const DIBUJO = {
     for (const [x, z] of [[-0.09, -0.09], [0.09, -0.09], [-0.09, 0.09], [0.09, 0.09]]) p(L.met, -0.2 + x, T0, -0.2 + z, 0.02, 0.28, 0.02, GRIS);
     p(L.cilL, -0.2, T0 + 0.28, -0.2, 0.32, 0.17, 0.32, '#5fb4dc'); p(L.conoM, -0.2, T0 + 0.45, -0.2, 0.34, 0.07, 0.34, BLANCO);
     for (const [x, z, d] of [[0.2, -0.2, 0.36], [-0.2, 0.22, 0.34], [0.2, 0.22, 0.34]]) { p(L.cilL, x, T0, z, d, 0.05, d, '#cfd6d9'); p(L.cilL, x, T0 + 0.05, z, d * 0.88, 0.004, d * 0.88, AGUA); p(L.met, x, T0 + 0.055, z, d * 0.9, 0.012, 0.02, GRIS); }
+  },
+  // La línea de la región para en la esquina de esta baldosa (transporte.js): color es el de esa línea.
+  estacion(p, L, color) {
+    p(L.liso, 0, T0, 0, LOTE, 0.006, LOTE, '#d8d6cf'); p(L.vid, 0, T0, -0.05, 0.62, 0.13, 0.34, '#a9cfe0'); p(L.zincA, 0, T0 + 0.13, -0.05, 0.44, 0.09, 0.72, color, Math.PI / 2); p(L.liso, 0, T0 + 0.1, 0.122, 0.62, 0.03, 0.012, color);
+    p(L.met, 0.33, T0, 0.3, 0.02, 0.34, 0.02, GRIS); p(L.emi, 0.33, T0 + 0.34, 0.3, 0.1, 0.1, 0.03, color); for (const x of [-0.3, -0.12, 0.06]) p(L.liso, x, T0 + 0.006, 0.3, 0.1, 0.02, 0.03, '#8c6a4a');
+    for (const [x, z] of [[-0.38, -0.36], [0.38, -0.36], [-0.38, 0.36]]) p(L.copa, x, T0, z, 0.1, 0.13, 0.1, PASTO); for (let n = 0; n < 7; n++) p(L.liso, -0.25 + n * 0.08, T0 + 0.006, 0.2 + 0.05 * (n % 3), 0.012, 0.028, 0.012, ['#e7b63c', '#2f9c95', '#dd6f4a', '#3f78b8'][n % 4]);
   },
 };
 function enConstruccion(p, L) {
@@ -58,7 +65,7 @@ export function crearObras(ctx) {
     const p = (lote, x, y, z, w, h, d, color, ry = 0) => o.g.pieza(lote, x, y, z, w, h, d, color, ry);
     p(L.tal, 0, -0.3, 0, LOTE * 1.1, 0.304, LOTE * 1.1, '#8c867a');
     p(lista ? L.loteF : L.loteG, 0, 0, 0, LOTE, 0.012, LOTE, lista ? PALETA.suelo.loteFormal : '#b8a88a');
-    (lista ? DIBUJO[obra.tipo] : enConstruccion)(p, L);
+    (lista ? DIBUJO[obra.tipo] : enConstruccion)(p, L, LINEAS[t.region].color);
     registrar(R, o.g, idx);
     o.g.ponerBase(base(o, 0));
     obras.set(idx, o);

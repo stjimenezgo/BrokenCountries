@@ -65,7 +65,7 @@ export const producto = (uso) => PRODUCTO[uso];
 // ------------------------------------------------------------ lo que pasa solo
 
 const AVANZA = 0.01, VUELVE = 0.2, TOPE = 1.15;   // por trimestre: que una baldosa ilegal tome otra de monte y que vuelva lo que se sacó a la fuerza; TOPE: hasta cuánto crece frente al comienzo
-const cuidada = (T, t) => { for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (T.campo.get(T.map.at(t.i + i, t.j + j)?.idx)?.guarda) return true; return false; };
+const cuidada = (T, t) => { for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (T.campo.get(T.map.at(t.i + i, t.j + j)?.idx)?.guarda) return true; return T.hitos.some((x) => x.abierto && x.da === 'selva' && Math.hypot(x.tile.i - t.i, x.tile.j - t.j) <= 3); };
 
 // `semilla`: la de los fenómenos, o null si no hay: entonces solo se terminan las obras. Devuelve { flota, avisos }.
 export function pasarCampo(T, semilla) {

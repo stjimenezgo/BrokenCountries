@@ -432,7 +432,7 @@ diffuseColor.rgb = sueloVia(vXZ, vE.y * 0.85, vRegs, mix(uAsfT, uAsfC, vCalle));
   function ubicarPuerto(region) {
     const cap = map.capitals[region];
     let mejor = null, md = Infinity;
-    for (const t of map.tiles) if (t.region === region && !t.sierra && !t.rio) for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    for (const t of map.tiles) if (t.region === region && t.hito?.id === 'puerto') for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const q = map.at(t.i + di, t.j + dj) ?? baldosaExt(map, t.i + di, t.j + dj);
       if (!q.water) continue;
       const d = Math.hypot(t.i - cap.i, t.j - cap.j);

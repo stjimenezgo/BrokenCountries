@@ -4,6 +4,7 @@ import * as R from './reglas.js';
 import { MEDIO } from '../game/map.js';
 import { CASAS, CLIMA, casaDe } from '../game/clima.js';
 import { FAMILIAS, RIOS, USOS, nombreDeUso, sierraDe, textoDeUso } from '../game/campo.js';
+import { LINEAS } from '../game/transporte.js';
 import { producto } from './campo.js';
 import { CHICAS, celdas, conRed, porQueNo } from './interior.js';
 import { EN_PUESTO, OFICIOS, condiciones } from './negocios.js';
@@ -53,7 +54,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   const loteBajo = (x, y) => vista().loteEn(E.dentro, x, y, !!CHICAS[E.mano] && !CHICAS[E.mano].red);
   const herramientas = () => (E.f ? BARRA_NEGOCIO.filter((k) => k !== 'arreglar' || R.danadas(I()).length) : BARRA.filter((k) => (k === 'reparar' ? barrio() && R.danadas(barrio().I).length : barrio()) || (!CHICAS[k]?.red && !R.EN_CASA[k] && k !== 'poste' && k !== 'muro')));
   const precioDentro = (k) => (CHICAS[k] ? R.costoDe(T, k, E.dentro) : MANO[k].costo);
-  const alcanza = (tipo, tile) => { const a = R.alcance(R.regionDe(Q, tile), tipo, tile); return `${cuenta(a.barrios.length, 'barrio', 'barrios')} y ${cuenta(a.negocios.length, 'negocio', 'negocios')}`; };
+  const alcanza = (tipo, tile) => { const a = R.alcance(R.regionDe(Q, tile), tipo, tile), b = cuenta(a.barrios.length, 'barrio', 'barrios'); return tipo === 'estacion' ? b : `${b} y ${cuenta(a.negocios.length, 'negocio', 'negocios')}`; };
   const estadoNegocio = (f) => (f.lossStreak ? `Pierde plata hace ${cuenta(f.lossStreak, 'trimestre', 'trimestres')}` : R.margen(f) < 0 ? 'Perdió plata este trimestre' : R.enApuros(f) ? 'Gana muy poco' : R.margen(f) > 0.12 ? 'Le va bien' : 'Gana lo justo');
 
   // ------------------------------------------------------------ columna: el país, una región con sus familias o lo que se tocó
@@ -206,6 +207,10 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     if (!q) return `${cabFicha('empresas', 'Negocio cerrado', 'Ya no hay nadie aquí.')}`;
     if (q.tipo === 'campo') return delCampo(q);
     if (q.tipo === 'rio' || q.tipo === 'sierra') { const [n, x] = q.tipo === 'rio' ? RIOS[q.tile.rio] : sierraDe(q.tile); return `${cabFicha('region', n, 'Aquí no se construye')}<p class="tq-e">${x}</p>`; }
+    if (q.tipo === 'hito') {
+      const { x } = q, k = R.accionesDe(T, q)[0];
+      return `${cabFicha('politica', x.nombre, T.region.name)}<p class="tq-e">${x.texto}${{ selva: '', negocios: ` Le sirve a ${cuenta(R.alcance(T, k, q.tile).negocios.length, 'negocio', 'negocios')}.` }[x.da] ?? ` Cerca hay ${cuenta(R.alcance(T, k, q.tile).barrios.length, 'barrio', 'barrios')}.`}${x.abierto ? ` <b class="su">${{ negocios: 'Ya se amplió.', selva: 'Su guardia cuida la selva.' }[x.da] ?? 'Está abierto a los barrios.'}</b>` : ''}</p>${x.abierto ? '' : acciones(q)}`;
+    }
     const lista = acciones(q);
     if (q.tipo === 'empresa') {
       // A un negocio se entra al tocarlo: aquí solo se llega si se instaló en el lote que se estaba mirando.
@@ -213,7 +218,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     }
     if (q.tipo === 'obra') {
       const o = q.o, O = R.OBRAS[o.tipo], falta = o.listaEn - T.w.t;
-      return `${cabFicha(O.icono, O.nombre, falta > 0 ? `En obra: ${falta === 1 ? 'falta un trimestre' : `faltan ${falta} trimestres`}` : 'Funcionando')}<p class="tq-e">${O.hace} Alcanza ${alcanza(o.tipo, q.tile)}. Cuesta ${plata(O.mant)} cada trimestre.</p>${lista}`;
+      return `${cabFicha(O.icono, O.nombre, falta > 0 ? `En obra: ${falta === 1 ? 'falta un trimestre' : `faltan ${falta} trimestres`}` : 'Funcionando')}<p class="tq-e">${o.tipo === 'estacion' ? `${LINEAS[T.region.id].nombre}. ` : ''}${O.hace} Alcanza ${alcanza(o.tipo, q.tile)}. Cuesta ${plata(O.mant)} cada trimestre.</p>${lista}`;
     }
     if (E.poner) {
       const O = R.OBRAS[E.poner];
@@ -348,9 +353,11 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     const p = E.f && R.puestoDe(T, f);
     if (p) tocarDentro(p.c); else if (E.dentro === f.barrio.tile) tocarDentro(f.casa.c); else entrar(f.barrio.tile, f.casa.c);
   }
-  function volar(tile) {
+  // `lejos`: desde más arriba que eso, se acerca. TRAMPA: con autoFit puesto, abrir o cerrar la hoja del celular (zona segura) devuelve la cámara al país entero.
+  function volar(tile, lejos = Infinity) {
     const cam = vista().servicios.camara;
-    cam.volarA({ x: tile.i - MEDIO, z: tile.j - MEDIO, dist: cam.distancia, ms: 600 });
+    cam.autoFit = false;
+    cam.volarA({ x: tile.i - MEDIO, z: tile.j - MEDIO, dist: Math.min(cam.distancia, lejos), ms: 600 });
   }
   function flotar(lista) {
     lista.forEach((f, k) => { const el = document.createElement('span'); el.className = `tq-flota ${f.bueno ? 'su' : 'ba'}`; el.textContent = f.texto; el.hidden = true; capa.append(el); flotas.push({ el, tile: f.tile, c: f.c ?? null, t0: performance.now() + Math.min(k, 12) * 120 }); });
@@ -431,7 +438,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
       return true;
     }
     if (E.poner) {
-      if (q?.tipo !== 'lote') { E.aviso = `${['campo', 'sierra', 'rio'].includes(q?.tipo) ? 'Las obras van en la ciudad' : 'Ahí ya hay algo'}. Escoge un lote verde.`; pintar(); return true; }
+      if (q?.tipo !== 'lote') { E.aviso = `${['campo', 'sierra', 'rio'].includes(q?.tipo) ? 'Las obras van en los lotes de la ciudad' : 'Ahí ya hay algo'}. Escoge un lote verde.`; pintar(); return true; }
       if (!movil()) { ejecutar(E.poner, tile); return true; }   // en el celular no hay puntero encima: primero se ve el alcance y luego se confirma
     }
     if (!E.poner && (q?.tipo === 'barrio' || q?.tipo === 'empresa' || (q?.I && q.I.obras.length))) { entrar(tile); return true; }
@@ -483,6 +490,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     if (q.tipo === 'barrio') return `<b>${nombreBarrio(q.b)}</b><br>Vida ${num(R.vida(T, q.b).valor)} de 100 · agua en ${conRed(q.b.I, 'tubo').size} de ${q.b.I.casas.length} casas<br><span class="muted">Clic para entrar</span>`;
     if (q.tipo === 'obra') return `<b>${R.OBRAS[q.o.tipo].nombre}</b><br>${q.o.listaEn > T.w.t ? 'En obra' : `Alcanza ${alcanza(q.o.tipo, tile)}`}`;
     if (q.tipo === 'campo') return `<b>${nombreDeUso(q.c)}</b><br>${q.c.obra ? 'En marcha' : FAMILIAS[USOS[q.c.uso].familia]}<br><span class="muted">Clic para ver qué hacer</span>`;
+    if (q.tipo === 'hito') return `<b>${q.x.nombre}</b><br><span class="muted">Clic para ver qué hacer</span>`;
     if (q.tipo === 'rio' || q.tipo === 'sierra') return `<b>${(q.tipo === 'rio' ? RIOS[tile.rio] : sierraDe(tile))[0]}</b>`;
     return '<b>Lote libre</b><br><span class="muted">Clic para construir</span>';
   }
@@ -499,7 +507,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     else if (k === 'pais') verRegion(null);
     else if (k === 'ir') { const f = T.familias.find((x) => x.barrio.tile.idx === +v && x.id === b.dataset.f); entrar(f.barrio.tile, f.casa.c); }
     else if (k === 'trabajo') { const f = T.familias.find((x) => x.id === b.dataset.f), t = R.baldosaDe(T, R.empresaDe(T, f)); R.entrar(T, t); entrar(t, R.puestoDe(T, f)?.c); }
-    else if (k === 'campo') { const L = [...T.campo.values()].filter((c) => USOS[c.uso].familia === v), t = L[(L.findIndex((c) => c.tile === E.tile) + 1) % L.length].tile; E.tile = t; E.aviso = null; pintar(); volar(t); }
+    else if (k === 'campo') { const L = [...T.campo.values()].filter((c) => USOS[c.uso].familia === v), t = L[(L.findIndex((c) => c.tile === E.tile) + 1) % L.length].tile; E.tile = t; E.aviso = null; pintar(); volar(t, movil() ? 18 : 13); }
     else if (k === 'afuera') salir();
     else if (k === 'resumen') { E.res = b.getAttribute('aria-expanded') !== 'true'; pintar(); }
     else if (k === 'ver') { const d = R.dilemaDe(Q); T = Q.regiones.get(d.region); E.tile = E.poner = E.mudar = E.encima = null; if (movil()) lado.classList.remove('abierto'); letreros(); pintar(); vista().enfocar(`region:${d.region}`); }

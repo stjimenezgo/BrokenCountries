@@ -1,6 +1,7 @@
 // Mapa de baldosas de una Colombia estilizada. Cada letra es una región del modelo y la misma letra en MAYÚSCULA es su cordillera;
 // '~' es mar, '.' es tierra extranjera sin jugar y 'v' es el país vecino estable.
 // De oeste a este: costa del Pacífico, cordillera Occidental, valle del Cauca, Central, valle del Magdalena, Oriental y Llanos.
+import { HITOS } from './hitos.js';
 const MASK = [
   '~~~~~~~~~~~~~~~~~~~~~~~~~~~ccc~~~~~~',
   '~~~~~~~~~~~~~~~~~~~~~~~~cccccc~~~~~~',
@@ -90,7 +91,7 @@ const SIEMBRA = [
   '  .x. .       k                   gg',
   '  .       kk kr                 rgg.',
   '  x      zzz k             q    r.g.',
-  '  .          r            qrgP      ',
+  '             r            qrgP      ',
   '  .X         g k         Pq    rg.  ',
   '  x.         r kg      P    qg.g.   ',
   '  .x         h kP  gg.x..g.x...g    ',
@@ -100,7 +101,7 @@ const SIEMBRA = [
   '        ux ..x..gX    X......       ',
   '          ..x.....x.X    X...       ',
   '           ....x....x..X            ',
-  '              ....x.....X...        ',
+  '              ....x.. ..X...        ',
   '                  ...x......        ',
   '                     .......        ',
   '                        ....        ',
@@ -113,13 +114,13 @@ export function buildMap() {
   const rows = MASK.length, cols = MASK[0].length;
   const tiles = [];
   const at = (i, j) => (i >= 0 && j >= 0 && i < cols && j < rows ? tiles[j * cols + i] : null);
-  // INV: byRegion (ciudad) y campo se reparten las baldosas donde se construye. La cordillera y el río son de su región (t.region: color, borde y selección) y no están en ninguna.
+  // INV: byRegion (ciudad) y campo se reparten las baldosas donde se construye. La cordillera, el río y los edificios propios (hitos.js) son de su región (t.region: color, borde y selección) y no están en ninguna.
   const byRegion = {}, campo = [];
   for (let j = 0; j < rows; j++) {
     for (let i = 0; i < cols; i++) {
       const ch = MASK[j][i];
       const region = CODE_TO_REGION[ch.toLowerCase()] ?? null;
-      const t = { i, j, ch, region, water: ch === '~', foreign: ch === '.', h: 0, idx: tiles.length, sierra: !!region && ch !== ch.toLowerCase(), rio: null, siembra: SIEMBRA[j][i] };
+      const t = { i, j, ch, region, water: ch === '~', foreign: ch === '.', h: 0, idx: tiles.length, sierra: !!region && ch !== ch.toLowerCase(), rio: null, hito: null, siembra: SIEMBRA[j][i] };
       // Alturas de la vista 2D: la cordillera arriba, los Andes a media altura.
       if (t.sierra) t.h = 2;
       else if (region === 'andina' || region === 'santanderes' || region === 'antioquia') t.h = 1;
@@ -127,7 +128,8 @@ export function buildMap() {
     }
   }
   for (const r of CAUCES) for (const [i, j] of baldosasDe(r)) { const t = at(i, j); t.rio = r.id; t.h = 0; }
-  for (const t of tiles) if (t.region && !t.sierra && !t.rio) (SIEMBRA[t.j][t.i] === ' ' ? (byRegion[t.region] ||= []) : campo).push(t);
+  for (const h of HITOS) at(h.i, h.j).hito = h;
+  for (const t of tiles) if (t.region && !t.sierra && !t.rio && !t.hito) (SIEMBRA[t.j][t.i] === ' ' ? (byRegion[t.region] ||= []) : campo).push(t);
   // Orden de ocupación: primero las baldosas cercanas a la capital (las ciudades crecen desde el centro).
   for (const [reg, list] of Object.entries(byRegion)) {
     const [cj, ci] = CAPITALS[reg];

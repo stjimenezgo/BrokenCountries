@@ -23,6 +23,8 @@ import { crearEdificios } from './edificios.js';
 import { crearViviendas } from './viviendas.js';
 import { crearObras } from './obras.js';
 import { crearCampo } from './campo.js';
+import { crearHitos } from './hitos.js';
+import { crearTransporte } from './transporte.js';
 import { crearInterior3D } from './interior.js';
 import { posDe } from '../../toque/interior.js';
 import { crearEventos } from './eventos.js';
@@ -51,6 +53,8 @@ export const CONTRATO = {
   viviendas: { fn: ['aplicar', 'actualizar'] },
   obras: { fn: ['aplicar', 'actualizar', 'resaltar'] },
   campo: { fn: ['aplicar', 'actualizar'] },
+  hitos: { fn: ['aplicar', 'actualizar'] },
+  transporte: { fn: ['aplicar', 'actualizar'] },
   interior: { fn: ['aplicar', 'actualizar', 'mirar'] },
   vegetacion: { fn: ['aplicar', 'actualizar', 'despejar'] },
   vias: { fn: ['aplicar', 'actualizar', 'ruta'], props: ['puertos'] },
@@ -77,7 +81,7 @@ export function comprobarContrato(nombre, api) {
 // Orden de creación (relieve y materiales siempre van primero). luz y camara son esenciales aun con lista blanca.
 const ORDEN = [
   ['luz', crearLuz], ['terreno', crearTerreno], ['marco', crearMarco], ['agua', crearAgua], ['vegetacion', crearVegetacion],
-  ['vias', crearVias], ['humo', crearHumo], ['edificios', crearEdificios], ['viviendas', crearViviendas], ['obras', crearObras], ['campo', crearCampo], ['interior', crearInterior3D], ['eventos', crearEventos],
+  ['vias', crearVias], ['humo', crearHumo], ['edificios', crearEdificios], ['viviendas', crearViviendas], ['obras', crearObras], ['campo', crearCampo], ['hitos', crearHitos], ['transporte', crearTransporte], ['interior', crearInterior3D], ['eventos', crearEventos],
   ['sociales', crearSociales], ['capas', crearCapas], ['etiquetas', crearEtiquetas], ['seleccion', crearSeleccion], ['camara', crearCamara],
 ];
 const ESENCIALES = new Set(['luz', 'camara']);
@@ -267,6 +271,7 @@ export class Vista3D {
   sync(w, now = performance.now()) {
     const t0 = performance.now();
     const cambios = this.oc.sync(w, now);
+    for (const t of this.map.tiles) if (t.hito) cambios.ocupadas.add(t.idx);   // los edificios propios también llevan calles alrededor y no llevan árboles encima
     this.w = w; this._tSync = now; this._syncs++; this._postSync = 0;
     for (const m of this.modulos) { try { m.api.aplicar?.(cambios); } catch (e) { this._avisar(`${m.nombre}.aplicar`, e); } }
     this._esquivarCarpas(cambios);
