@@ -147,6 +147,7 @@ function exportGame() {
   const w = ui.w;
   const data = {
     version: 1,
+    fronteras: !!w.fr,
     ideology: $('#ideology').value || null,
     seed: w.seed,
     quarters: w.t,
@@ -390,7 +391,7 @@ function renderFronteras() {
   if (!ui.w.fr) return;
   const h = ui.w.hist, L = labelsOf(h), de = (f) => h.map((r) => f(r.fr)), b = h[0].fr, libre = { scales: { x: { ticks: { maxTicksLimit: 10 } }, y: {} } };
   feed(lineChart('ch-tension', BORDERS.map((v, i) => ({ label: v.name, borderColor: PALETTE[i] })), { scales: { x: { ticks: { maxTicksLimit: 10 } }, y: pctAxis({ min: 0, max: 1 }) } }), L, BORDERS.map((v) => de((x) => x.tension[v.id])));
-  feed(lineChart('ch-armados', [{ label: 'Grupos armados', borderColor: PALETTE[2] }, { label: 'Refugiados al otro lado', borderColor: PALETTE[6] }, { label: 'Cocaína', borderColor: PALETTE[4] }, { label: 'Contrabando', borderColor: PALETTE[1] }], libre),
+  feed(lineChart('ch-armados', [{ label: 'Grupos armados', borderColor: PALETTE[2] }, { label: 'Combatientes al otro lado', borderColor: PALETTE[6] }, { label: 'Cocaína', borderColor: PALETTE[4] }, { label: 'Contrabando', borderColor: PALETTE[1] }], libre),
     L, [de((x) => 100 * x.armados), de((x) => (100 * x.armados * x.refugio) / b.refugio), de((x) => 100 * x.cocaina), de((x) => (100 * x.contrabando) / b.contrabando)]);
   feed(lineChart('ch-migra', [{ label: 'Desplazadas por la violencia', borderColor: PALETTE[2] }, { label: 'Extranjeros que entran', borderColor: PALETTE[0] }, { label: 'Se van, con educación superior', borderColor: PALETTE[6] }, { label: 'Se van, sin educación superior', borderColor: PALETTE[7] }], libre),
     L, [de((x) => x.desplazados / 1e3), de((x) => x.entran / 1e3), de((x) => x.salenSuperior / 1e3), de((x) => x.salenResto / 1e3)]);

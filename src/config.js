@@ -46,7 +46,7 @@ export const NEIGHBOR = {
 // exodo = probabilidad trimestral de un éxodo, alcance = parte de la presencia armada de la región que llega a esa frontera, llegan = a dónde van los migrantes.
 export const BORDERS = [
   { id: 'venezuela', name: 'Venezuela', T0: 0.45, refugio0: 0.30, coca0: 0.15, contra0: 0.30, entran0: 0.0030, viven0: 0.0536, exodo: 0.0044,
-    alcance: { caribe: 0.30, santanderes: 0.80, llanos: 0.45 }, llegan: { caribe: 0.227, antioquia: 0.169, andina: 0.289, santanderes: 0.159, pacifico: 0.095, llanos: 0.061 } },
+    alcance: { caribe: 0.30, santanderes: 0.80, llanos: 0.45 }, llegan: { caribe: 0.227, antioquia: 0.169, andina: 0.289, santanderes: 0.158, pacifico: 0.095, llanos: 0.062 } },
   { id: 'ecuador',   name: 'Ecuador',   T0: 0.30, refugio0: 0.15, coca0: 0.15, contra0: 0.15, entran0: 0.0002, viven0: 0.0010, exodo: 0.0015,
     alcance: { pacifico: 0.50, llanos: 0.15 }, llegan: { pacifico: 0.5, andina: 0.3, llanos: 0.2 } },
   { id: 'peru',      name: 'Perú',      T0: 0.15, refugio0: 0.10, coca0: 0.01, contra0: 0.03, entran0: 0.0001, viven0: 0.0005, exodo: 0.0005,

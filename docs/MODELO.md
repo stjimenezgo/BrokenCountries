@@ -61,7 +61,7 @@ $$I_{r,t+1} = I_{r,t} + \alpha_I\left(I_{r,0}\sqrt{G^I/\bar G^I} - I_{r,t}\right
 
 Lo mismo vale para $H_r$ con educación ($\alpha_H = 0.012$, es decir, décadas), para $S_r$ con policía y justicia ($\alpha_S = 0.08$), para $M_r$ con salud ($\alpha_M = 0.04$) y para la capacidad de bomberos $F_r$ ($\alpha_F = 0.1$, con $F_{r,0}=1$). **La educación paga después de que el gobierno que la financió ya se fue.** Con las fronteras prendidas (sección 19), $H_r$ sale de los años de estudio de la gente de la región.
 
-**Prioridad regional.** El jugador puede darle a una región un peso $f_r$ (1 por defecto). El gasto en infraestructura, policía, salud y bomberos se reparte con
+**Prioridad regional.** El jugador puede darle a una región un peso $f_r$ (1 por defecto). El gasto en infraestructura, educación, policía, salud y bomberos se reparte con
 
 $$a_r = \frac{f_r}{\sum_s n_s f_s},\qquad G^{X}_r = a_r\, G^{X},$$
 
@@ -199,6 +199,8 @@ donde $c^n_i$ es su costo en el vecino (costo laboral 1,30, renta 25%, sin refor
 $$h_i = 0.10\cdot\text{logit}^{-1}\!\left(\frac{(1-\mu_k)V^n_i/V^d_i - 1 - 0.15}{0.05}\right)$$
 
 Desde el vecino siguen vendiéndole a Colombia **pagando arancel**: el arancel también retiene inversión (el *tariff-jumping*), aunque encarezca todo lo demás.
+
+**Productividad.** La de cada empresa cambia cada trimestre en $\Delta\ln A_i = 0.004\,(H_r - 0.85) + 0.002\,(I_r - 0.8) + 0.006\,\epsilon$.
 
 ## 7. Hogares, empleo y demanda
 
@@ -509,7 +511,9 @@ Notación: $v$ es un país vecino (Venezuela, Ecuador, Perú, Brasil, Panamá), 
 
 La situación del vecino es un vaivén persistente más, rara vez, un éxodo:
 
-$$s_{v,t} = 0.92\,s_{v,t-1} + 0.04\,\epsilon_t,\qquad X_{v,t} = X_{v,t-1} + 0.15\,(g_{v,t} - X_{v,t-1}),\qquad g_{v,t} = 0.90\,g_{v,t-1} + 2.2\cdot\mathbb 1[\text{éxodo}]$$
+$$s_{v,t} = 0.92\,s_{v,t-1} + 0.04\,\epsilon_t,\qquad X_{v,t} = X_{v,t-1} + 0.15\,(g_{v,t} - X_{v,t-1})$$
+
+$$g_{v,t} = 0.90\,g_{v,t-1} + 2.2\cdot\mathbb 1[\text{éxodo}]$$
 
 El éxodo sube en unos dos años, llega a 1 y se apaga en unos seis. $\nu_v = s_v + X_v$ es «qué tan mal está el vecino».
 
@@ -535,7 +539,7 @@ El paso formal se cierra con probabilidad trimestral $0.0088\,(T_v/0.45)^4$ y se
 
 $$A^*_r = \left(\frac{\text{rentas}_r}{\text{rentas}_{r,0}}\right)^{0.5}\left(\frac{u_r}{u_{r,0}}\right)^{0.3} e^{-0.06\,(E_r - E_{r,0})}\;\tilde S_r^{-0.6},\qquad A_{r,t+1} = A_{r,t} + 0.10\,(A^*_r - A_{r,t})$$
 
-Las rentas de cada región suman su parte de la coca (1,5 % del PIB en el país), un cobro sobre el contrabando que pasa por sus fronteras (0,17 %) y otras (extorsión y oro, 0,5 %). $E_r$ son los años de estudio.
+Las rentas de cada región suman su parte de la coca (1,5 % del PIB en el país), un cobro sobre el contrabando que pasa por sus fronteras (0,11 %: 0,17 % sobre todo el contrabando, por el 65 % que entra por tierra) y otras (extorsión y oro, 0,5 %). $E_r$ son los años de estudio.
 
 ### 19.4 Coca, cocaína y rutas
 
@@ -543,25 +547,29 @@ El área sembrada responde a lo atractiva que es cada región y se va de donde a
 
 $$C^*_r = \kappa_r\,V^{0.4 - 1},\qquad C_{r,t+1} = C_{r,t} + 0.15\,(C^*_r - C_{r,t})$$
 
-Si toda la presión sube 10 %, el área baja 4 %; si sube en una sola región, cae allí y crece en las demás. Lo que llega al mercado sale de una contienda en razón entre los armados y el Estado (la forma de M4.21, con $q_0 = 0.52$ y $x_r = A_r/\tilde S_r$):
+Si toda la presión sube 10 %, el área baja 4 %; si sube en una sola región, cae allí y crece en las demás. Lo que llega al mercado sale de una contienda en razón entre los armados y el Estado (la forma de M4.21, en `docs/motores/M4-territorio.md`, con $q_0 = 0.52$ y $x_r = A_r/\tilde S_r$):
 
 $$Q_r = C_r\,\frac{x_r}{1 - q_0 + q_0\,x_r}$$
 
-La cocaína se reparte entre siete salidas (cinco fronteras y dos costas) con pesos $m_h e^{1.5(T_v - T^0_v)}\,\tilde S^{-1}$: cerrar una ruta desvía parte hacia las otras. En las dos costas cuenta $S_r/S_{r,0}$, sin corregir por refugio.
+La cocaína se reparte entre siete salidas (cinco fronteras y dos costas) con pesos $m_h e^{1.5(T_v - T^0_v)}\,\tilde S^{-1}$: cerrar una ruta desvía parte hacia las otras. $m_h$ es la parte del año base: la de cada frontera, 0,36 en el Pacífico y 0,24 en el Caribe. En las dos costas cuenta $S_r/S_{r,0}$, sin corregir por refugio.
 
 ### 19.5 Contrabando
 
 La cuña es lo que se ahorra quien no paga arancel ni IVA, $\tau = (1+t_m)(1+\tau_v) - 1$. En cada frontera
 
-$$\hat K_v = \exp\!\Big(3\,(\tau - \tau_0) - 0.3\ln\tfrac{G^E}{G^E_0} - 0.3\ln\tilde S_v + 0.5\,\nu_v + 0.5\cdot\mathbb 1[\text{cerrada}]\Big),\qquad k = \min\!\Big(0.6,\ 0.10\Big[m_{mar}\hat K_{mar} + \sum_v m_v\hat K_v\Big]\Big)$$
+$$\hat K_v = \exp\!\Big(3\,(\tau - \tau_0) - 0.3\ln\tfrac{G^E}{G^E_0} - 0.3\ln\tilde S_v + 0.5\,\nu_v + 0.5\cdot\mathbb 1[\text{cerrada}]\Big)$$
 
-$k$ es la parte de las importaciones que entra de contrabando. Deja en la aduana solo la fracción $\frac{1-k}{1-k_0}$ del arancel y del IVA a importados, y abarata el importado medio en $(k-k_0)\frac{\tau}{1+\tau}$, así que también le quita mercado a la empresa local.
+$$k = \min\!\Big(0.6,\ 0.10\Big[m_{mar}\hat K_{mar} + \sum_v m_v\hat K_v\Big]\Big)$$
+
+$\tilde S_v$ es la media geométrica de $\tilde S_r$ en las regiones de esa frontera, con peso por la presencia armada que la alcanza. Por mar entra $m_{mar}$ = 0,35, que solo responde a la cuña y a la fiscalización. Si $k$ llega al tope, todos los $\hat K_v$ bajan en la misma proporción.
+
+$k$ es la parte de las importaciones que entra de contrabando. Deja en la aduana solo la fracción $\frac{1-k}{1-k_0}$ del arancel y del IVA a importados (cobrados sobre el precio legal), y abarata el importado medio en $(k-k_0)\frac{\tau}{1+\tau}$, así que también le quita mercado a la empresa local.
 
 ### 19.6 Violencia y desplazamiento
 
 $$V_r = A_r^{0.7}\left(\frac{K_r}{K_{r,0}}\right)^{0.3},\qquad D_r = D_{r,0}\,V_r^{0.63}$$
 
-$K_r$ es el crimen de la sección 3.1, cuya meta ahora se multiplica por $A_r^{0.25}$. Duplicar la violencia multiplica el desplazamiento por 1,55 (M4.19). El 35 % de los desplazados sale de la región: 5 % de ellos cruza una frontera y el resto se reparte entre las demás regiones con peso $\text{población}_s/V_s$. Los que están en transición (dos años en promedio) suman a la pobreza 0,37 puntos por punto de población.
+$K_r$ es el crimen de la sección 3.1, cuya meta ahora se multiplica por $A_r^{0.25}$. Duplicar la violencia multiplica el desplazamiento por 1,55 (M4.19). El 35 % de los desplazados sale de la región: 5 % de ellos cruza una frontera y el resto se reparte entre las demás regiones con peso $\text{población}_s/V_s$ y lleva su educación: entre ellos, la parte con educación superior es 0,35 de la de su región. Los que están en transición (dos años en promedio) suman a la pobreza 0,37 puntos por punto de población.
 
 ### 19.7 Migración desde y hacia otros países
 
@@ -569,7 +577,7 @@ $K_r$ es el crimen de la sección 3.1, cuya meta ahora se multiplica por $A_r^{0
 
 $$I_v = I_{v,0}\,e^{1.9\,\nu_v}\,(1 - 0.25\cdot\mathbb 1[\text{cerrada}]),\qquad B_v = I_{v,0}\,\frac{M_v}{M_{v,0}}\,e^{-\nu_v}$$
 
-Se reparten donde ya viven sus compatriotas, corregido por el desempleo de cada región.
+Se reparten donde ya viven sus compatriotas, corregido por el desempleo de cada región: con más desempleo llegan menos. Cuando son más los que vuelven, salen en proporción a la gente que hay y más de donde hay más desempleo.
 
 **Salen nacionales**, por separado los que tienen educación superior ($s$) y los que no ($n$):
 
@@ -587,7 +595,7 @@ Cada región lleva dos grupos de personas, con educación superior $H^s_r$ y sin
 
 $$\Delta H^s_r = \mu\,(\bar e_{r}\tfrac{c_r}{c_{r,0}}N_r - H^s_r) + 0.18\,\text{llegan}_r + \text{desplazados netos}^s_r - \tfrac14\,(X^s_r - X^s_0)\,H^s_r$$
 
-y lo mismo para $H^n_r$. El último término es la **fuga de capital humano**. La escolaridad media y el capital humano (que reemplaza la convergencia de $H_r$ de la sección 3) son
+y lo mismo para $H^n_r$. $\text{llegan}_r$ es el neto trimestral de extranjeros, entradas menos retornos; si es negativo, sale con la composición de la región en vez del 0,18. El último término es la **fuga de capital humano**. La escolaridad media y el capital humano (que reemplaza la convergencia de $H_r$ de la sección 3) son
 
 $$E_r = 16\,e_r + h_r\,(1 - e_r),\quad e_r = \frac{H^s_r}{N_r},\qquad H_r = H_{r,0}\;q_r\;e^{\,0.10\,(E_r - E_{r,0})}$$
 
@@ -600,10 +608,10 @@ con $q_r$ la calidad, que se acerca a $(G^H_r/\bar G^H)^{0.33}$ al mismo ritmo $
 | Población | La fuerza laboral de la región se multiplica por $N_r$ y el tamaño de sus mercados por $N_r^{0.75}$ |
 | Capital humano | Costos, salario de mercado y productividad de las empresas (secciones 3, 4 y 6) |
 | Contrabando | Recaudo de arancel e IVA, y precio con el que compite la empresa local |
-| Remesas y narcotráfico | Ingreso de los hogares; más dólares aprecian el tipo de cambio ($-4\,\Delta$ de esos dólares en % del PIB) |
+| Remesas y narcotráfico | Ingreso de los hogares; del dinero del narcotráfico se queda en el país la mitad, 0,75 % del PIB (supuesto). Más dólares aprecian el tipo de cambio ($-4\,\Delta$ de esos dólares en % del PIB) |
 | Gasto | Atender migrantes (0,07 del PIB por habitante al año) y desplazados en transición (0,10) |
 | Pobreza y crimen | Desplazados en transición y grupos armados |
-| Aprobación | $-0.10\,(D/D_0 - 1) - 0.2\,(\bar T - \bar T_0)$ se suma a $x_t$ (sección 12) |
+| Aprobación | $-0.10\,(D/D_0 - 1) - 0.2\,(\bar T - \bar T_0)$ se suma a $x_t$ (sección 12). $\bar T$ pondera cada frontera por su contrabando del año base |
 
 ### 19.10 De dónde sale cada número
 
@@ -612,27 +620,27 @@ con $q_r$ la calidad, que se acerca a $(G^H_r/\bar G^H)^{0.33}$ al mismo ritmo $
 | Coca por región ($\omega_r$) | Pacífico 46,5 %, Orinoquía-Amazonía 21,7 %, Santanderes 18,7 %, Antioquia y Eje 6,6 %, Caribe 6,5 % | [SIMCI 2024](https://www.datos.gov.co/resource/acs4-3wgp.json), sumado por región |
 | Desplazados al año ($D_{r,0}$) | 287.800 en el país; Pacífico 42,5 %, Caribe 20,8 %, Santanderes 14,5 % | [Registro Único de Víctimas](https://www.datos.gov.co/resource/krnc-8azs.json), expulsión, promedio 2021-2025 |
 | Cobertura en secundaria ($c_{r,0}$) | De 65 % (Pacífico) a 83 % (Andina) | [Ministerio de Educación 2024](https://www.datos.gov.co/resource/ji8i-4anb.json), cobertura neta |
-| Dónde viven los venezolanos | Andina 28,9 %, Caribe 22,7 %, Antioquia y Eje 16,9 %, Santanderes 15,9 %, Pacífico 9,5 %, Orinoquía-Amazonía 6,1 % | [Migración Colombia, diciembre de 2024](https://nexusmigracion.cancilleria.gov.co/sites/default/files/documentos/2026-03/Salud_migrantes_venezolanos_Dic%20%282024%29_Migracion_Colombia.pdf), sumado por región |
+| Dónde viven los venezolanos | Andina 28,9 %, Caribe 22,7 %, Antioquia y Eje 16,9 %, Santanderes 15,8 %, Pacífico 9,5 %, Orinoquía-Amazonía 6,2 % | [Migración Colombia, diciembre de 2024](https://nexusmigracion.cancilleria.gov.co/sites/default/files/documentos/2026-03/Salud_migrantes_venezolanos_Dic%20%282024%29_Migracion_Colombia.pdf), sumado por región |
 | Venezolanos en el país ($M_{v,0}$) | 2,84 millones | Migración Colombia, enero de 2026 |
 | Escolaridad media | 8,7 años; por región, despejada de $H_{r,0}$ con el retorno de 0,10 | Penn World Table (2023); el reparto es una identidad del modelo, no un dato |
 | Adultos con educación superior | 27 % | OCDE, *Education at a Glance* (28-29 %); el reparto por región es supuesto |
-| Retorno de un año de estudio | 0,10 | Estimaciones para Colombia, de 0,10 a 0,113 |
+| Retorno de un año de estudio | 0,10 | Supuesto |
 | Violencia → escuela | −0,35 en logit | Escogido para dar cerca de −9 % de años al duplicar la violencia; Rodríguez y Sánchez miden −8,8 % por el conflicto |
 | Subsidios → escuela | 0,37 en logit | Familias en Acción: de 5 a 10 puntos más de asistencia entre los 12 y los 17 años |
 | Emigrantes con educación superior | 42 % del flujo | [OCDE, *Connecting with Emigrants*](https://www.oecd.org/content/dam/oecd/en/publications/reports/2015/11/connecting-with-emigrants_g1g583ec/9789264239845-en.pdf): pasaron de 25,1 % de 697 mil a 32,2 % de 1.179 mil entre 2000 y 2010. En 2010 vivía fuera el 3,9 % de los colombianos y el 11,7 % de los que tienen educación superior |
-| Emigrantes al año | 0,46 % de la población (unos 244 mil) | Punto medio entre 2025 (136 mil netos) y el promedio de 2022-2025 (unos 350 mil) |
+| Emigrantes al año | 0,46 % de la población (unos 244 mil) | Supuesto: punto medio entre el saldo de salidas menos entradas de colombianos en 2025 (136 mil) y el promedio de 2022-2025 (unos 350 mil), de [Migración Colombia, abril de 2026](https://portal.migracioncolombia.gov.co/fileadmin/user_upload/20260415-comportamiento-de-los-flujos-migratorios-internacionales-de-ciudadanos-colombianos.pdf). La entidad advierte que ese saldo no mide la emigración definitiva |
 | Educación superior responde más a la brecha | Signo | [Grogger y Hanson (2011)](https://www.nber.org/papers/w13821); el tamaño es supuesto |
 | Cuña → contrabando | 3 % por punto | [Fisman y Wei (2004)](https://www.nber.org/papers/w8551) |
-| Contrabando del año base | 10 % de las importaciones | DIAN, 2018-2022 |
-| Narcotráfico | 1,5 % del PIB | Dentro de lo estimado: 0,28-1,88 % en 2018 ([Montenegro, Llano e Ibáñez](https://ideas.repec.org/p/col/000089/017669.html)) y 2,0 % en 2021 |
-| Violencia → desplazamiento | 0,63 | M4.19 |
-| Costo del desplazamiento | 0,37 | Ibáñez y Vélez (2008): pérdida de bienestar de 37 % |
-| Población → tamaño del mercado | 0,75 | Escogido para dar cerca de −0,1 puntos de empleo por punto de migrantes (Peñaloza-Pacheco) |
+| Contrabando del año base | 10 % de las importaciones | [DIAN, 2018-2022](https://www.dian.gov.co/dian/cifras/Informesespeciales/04-Panorama-del-Contrabando-en-Colombia.pdf). Cerca del 90 % es subfacturación en la aduana y el resto entra sin declarar; el modelo no las separa y reparte el total entre fronteras y puertos (supuesto) |
+| Narcotráfico | 1,5 % del PIB | Dentro de lo estimado: 0,28-1,88 % en 2018 ([Montenegro, Llano e Ibáñez](https://ideas.repec.org/p/col/000089/017669.html)) |
+| Violencia → desplazamiento | 0,63 | M4.19, en `docs/motores/M4-territorio.md` |
+| Costo del desplazamiento | 0,37 | Ibáñez y Vélez (2008): cada hogar pierde el 37 % del valor presente de su consumo de toda la vida. Usarlo como puntos de pobreza por punto de población es supuesto |
+| Población → tamaño del mercado | 0,75 | Escogido para dar cerca de −0,1 puntos de empleo por punto de migrantes. Peñaloza-Pacheco (2022) mide ese efecto en los trabajadores poco calificados; aquí se aplica a todo el empleo |
 | Cierre de frontera | 0,0088 por trimestre con Venezuela | Dos cierres en 57 años |
 | Migrantes con educación superior al llegar | 18 % | DANE, Pulso de la Migración 2021 (17,9 %) |
 | Remesas | 2,87 % del PIB | Banco de la República, 2025 |
 
-**Son supuestos, sin una fuente que los mida:** los niveles de tensión, de refugio y de alcance de cada frontera; las partes de la cocaína y del contrabando que pasan por cada una; todos los pesos de las ecuaciones de tensión, refugio y grupos armados; los del área de coca; los de violencia, desempleo y red en la emigración; cuántos migrantes entran en el año base y cuánto los multiplica un éxodo; qué parte de los desplazados sale de su región o del país, y el costo de atenderlos. Están en `BORDERS`, `TERRITORY`, `P.fronteras` y `P.escuela` de `src/config.js`. El refugio de combatientes describe un hecho de la frontera y no dice nada sobre la voluntad de ningún gobierno vecino.
+**Son supuestos, sin una fuente que los mida:** los niveles de tensión, de refugio y de alcance de cada frontera; las partes de la cocaína y del contrabando que pasan por cada una; todos los pesos de las ecuaciones de tensión, refugio y grupos armados; los del área de coca; los de violencia, desempleo y red en la emigración; cuántos migrantes entran en el año base y cuánto los multiplica un éxodo; qué parte de los desplazados sale de su región o del país, y el costo de atenderlos. También es supuesto todo número de esta sección que no tenga su fuente en la tabla. Están en `BORDERS`, `TERRITORY`, `P.fronteras` y `P.escuela` de `src/config.js`. El refugio de combatientes describe un hecho de la frontera y no dice nada sobre la voluntad de ningún gobierno vecino.
 
 ### 19.11 Qué produce
 
@@ -641,21 +649,21 @@ con $q_r$ la calidad, que se acerca a $(G^H_r/\bar G^H)^{0.33}$ al mismo ritmo $
 | Sin tocar palancas | PIB | Desempleo | Pobreza | Aprobación | Impago | Estallido |
 |---|---|---|---|---|---|---|
 | Trimestre 16, sin el bloque | 1.737 | 10,9 % | 34,8 % | 41,4 % | 1 % | 2,5 % |
-| Trimestre 16, con el bloque | 1.736 | 11,0 % | 34,9 % | 41,0 % | 1 % | 3,5 % |
+| Trimestre 16, con el bloque | 1.736 | 10,9 % | 34,9 % | 41,0 % | 1 % | 3,5 % |
 | Trimestre 40, sin el bloque | 1.947 | 13,1 % | 39,2 % | 28,3 % | 34 % | 48 % |
-| Trimestre 40, con el bloque | 1.920 | 13,6 % | 40,3 % | 25,4 % | 42 % | 60 % |
+| Trimestre 40, con el bloque | 1.917 | 13,6 % | 40,1 % | 25,3 % | 41 % | 60 % |
 
 En el primer gobierno casi no se nota. A diez años el país que no hace nada queda peor: cuando la economía se daña, crecen los grupos armados, el desplazamiento y la fuga, y eso la daña más.
 
 | Con el bloque, trimestre 16 | Armados | Refugio | Cocaína | Contrabando | Desplazados | Se van con superior | Años de estudio |
 |---|---|---|---|---|---|---|---|
-| Sin tocar | 103 | 12,8 % | 104 | 10,5 % | 294 mil | 112 mil | 8,68 |
-| Seguridad 2 → 3 % | 94 | 15,2 % | 89 | 10,3 % | 272 mil | 102 mil | 8,69 |
-| Seguridad 2 → 1 % | 119 | 9,6 % | 133 | 10,9 % | 332 mil | 131 mil | 8,66 |
-| Educación 4,5 → 6,5 % | 101 | 12,7 % | 102 | 10,5 % | 290 mil | 122 mil | 8,76 |
-| Arancel 8 → 25 % | 98 | 13,8 % | 100 | 19,8 % | 277 mil | 82 mil | 8,71 |
+| Sin tocar | 103 | 13,1 % | 104 | 10,5 % | 294 mil | 112 mil | 8,68 |
+| Seguridad 2 → 3 % | 94 | 15,6 % | 89 | 10,3 % | 272 mil | 102 mil | 8,69 |
+| Seguridad 2 → 1 % | 119 | 9,7 % | 133 | 10,9 % | 332 mil | 131 mil | 8,66 |
+| Educación 4,5 → 6,5 % | 101 | 12,9 % | 102 | 10,5 % | 290 mil | 122 mil | 8,75 |
+| Arancel 8 → 25 % | 98 | 14,2 % | 100 | 19,8 % | 277 mil | 82 mil | 8,71 |
 
-1. **Más seguridad reduce los grupos armados y manda a más de ellos al otro lado:** la fracción refugiada sube de 12,8 % a 15,2 %.
+1. **Más seguridad reduce los grupos armados y manda a más de ellos al otro lado:** la fracción refugiada sube de 13,1 % a 15,6 %.
 2. **Un arancel alto casi duplica el contrabando.**
 3. **La educación tarda:** subir el gasto 44 % suma menos de una décima de año de estudio en un gobierno.
 

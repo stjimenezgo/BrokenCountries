@@ -2,8 +2,8 @@
 // «Quieto» = el módulo solo, con la economía congelada en el año base y sin choques: ahí se ve cada ecuación sin el ruido del resto.
 import assert from 'node:assert/strict';
 import { createWorld, step } from '../../src/model.js';
-import { pasoFronteras, efectoContrabando } from '../../src/fronteras.js';
-import { P, BORDERS, TERRITORY } from '../../src/config.js';
+import { pasoFronteras, efectoContrabando, aprobacionFronteras, filaFronteras } from '../../src/fronteras.js';
+import { P, SECTORS, BORDERS, TERRITORY } from '../../src/config.js';
 
 const F = P.fronteras, sum = (a) => a.reduce((x, y) => x + y, 0);
 const reg = (w, id) => w.regions.find((r) => r.id === id), pais = (w, id) => w.fr.paises.find((v) => v.id === id);
@@ -67,6 +67,8 @@ function desplaza() {
   assert.ok(Math.abs(r.desplaza / TERRITORY.pacifico.desplaza - (r.violencia ** 0.63)) < 1e-9);
   assert.ok(Math.abs(r.violencia - 2) < 0.02 && r.desplaza / TERRITORY.pacifico.desplaza > 1.5, 'duplicar la violencia multiplica el desplazamiento por 1,55');
   assert.ok(r.N < 1 && reg(w, 'andina').N > 1, 'salen del Pacífico y llegan a otras regiones');
+  const t = pasos(quieto((x) => { x.fr.transicion = 0.05; }), 1).fr.transicion;
+  assert.ok(Math.abs(t - 0.05 * (1 - 1 / F.desplazados.trimestres)) < 1e-9, 'los desplazados salen de la transición en unos dos años');
 }
 
 // Personas: lo que cambia la población es lo que entra menos lo que sale del país. Moverse entre regiones no crea ni borra a nadie.
@@ -112,6 +114,82 @@ function estable() {
   for (const v of w.fr.paises) assert.ok(Math.abs(v.T - BORDERS.find((b) => b.id === v.id).T0) < 0.03, `${v.id}: la tensión quedó en ${v.T.toFixed(2)}`);
 }
 
+// Signo de cada término: [cambio, qué se lee, hacia dónde se mueve (1 = sube, -1 = baja), lo que pasa en los dos mundos]. Un signo al revés en src/fronteras.js pone roja su fila.
+const SIGNOS = {
+  'más cocaína en la ruta → tensión': [(w) => { pais(w, 'ecuador').narco = 2; }, (w) => pais(w, 'ecuador').T, 1],
+  'más contrabando → tensión': [(w) => { pais(w, 'ecuador').contrabando = 2; }, (w) => pais(w, 'ecuador').T, 1],
+  'más migrantes → tensión': [(w) => { pais(w, 'ecuador').entran *= 3; }, (w) => pais(w, 'ecuador').T, 1],
+  'roce diplomático → tensión': [(w) => { pais(w, 'ecuador').dip = 1; }, (w) => pais(w, 'ecuador').T, 1],
+  'crisis del vecino → refugio': [(w) => { pais(w, 'venezuela').s = 1; }, (w) => reg(w, 'santanderes').refugio, 1],
+  'desempleo → coca': [(w) => { reg(w, 'pacifico').u *= 1.5; }, (w) => reg(w, 'pacifico').coca, 1],
+  'grupos armados → cosecha que llega al mercado': [(w) => { reg(w, 'pacifico').armados = 2; }, (w) => reg(w, 'pacifico').cocaina / reg(w, 'pacifico').coca, 1],
+  'seguridad en la frontera → la cocaína sale por otra ruta': [(w) => { reg(w, 'santanderes').sec *= 1.5; }, (w) => pais(w, 'venezuela').narco / w.fr.cocaina, -1],
+  'seguridad en las costas → la cocaína sale por tierra': [(w) => { for (const k of ['pacifico', 'caribe']) reg(w, k).sec *= 1.5; }, (w) => pais(w, 'brasil').narco / w.fr.cocaina, 1],
+  'seguridad en la frontera → contrabando': [(w) => { reg(w, 'santanderes').sec *= 1.5; }, (w) => pais(w, 'venezuela').contrabando, -1],
+  'crisis del vecino → contrabando': [(w) => { pais(w, 'venezuela').s = 1; }, (w) => pais(w, 'venezuela').contrabando, 1],
+  'rentas → grupos armados': [(w) => { reg(w, 'pacifico').coca = 3; }, (w) => reg(w, 'pacifico').armados, 1],
+  'desempleo → grupos armados': [(w) => { reg(w, 'pacifico').u *= 1.5; }, (w) => reg(w, 'pacifico').armados, 1],
+  'años de estudio → grupos armados': [(w) => { reg(w, 'pacifico').escolaridad += 2; }, (w) => reg(w, 'pacifico').armados, -1],
+  'seguridad → grupos armados': [(w) => { reg(w, 'pacifico').sec *= 1.3; }, (w) => reg(w, 'pacifico').armados, -1],
+  'los desplazados van a donde hay menos violencia': [(w) => { reg(w, 'antioquia').crime *= 0.2; }, (w) => reg(w, 'andina').N, -1, (w) => { reg(w, 'pacifico').crime *= 20; }],
+  'crisis del vecino → se devuelven menos': [(w) => { pais(w, 'venezuela').s = 1; }, (w) => pais(w, 'venezuela').vuelven, -1],
+  'desempleo en el Caribe → los que se devuelven salen más de ahí y menos de las otras': [(w) => { reg(w, 'caribe').u += 0.1; }, (w) => reg(w, 'andina').N, 1, (w) => { pais(w, 'venezuela').viven *= 3; }],
+  'desempleo en el Caribe → los que llegan van a las otras': [(w) => { reg(w, 'caribe').u += 0.1; }, (w) => reg(w, 'andina').N, 1, (w) => { pais(w, 'venezuela').s = 1; }],
+  'mejor ingreso aquí → se van menos': [(w) => { reg(w, 'andina').income *= 1.5; }, (w) => reg(w, 'andina').sale.superior, -1],
+  'desempleo → se van más': [(w) => { reg(w, 'andina').u += 0.1; }, (w) => reg(w, 'andina').sale.superior, 1],
+  'los que ya viven afuera → se van más': [(w) => { w.fr.afuera.superior = 2; }, (w) => reg(w, 'andina').sale.superior, 1],
+  'los que ya viven afuera → más dólares': [(w) => { w.fr.afuera.superior = 2; }, (w) => w.fr.dolares, 1],
+  'pobreza → cobertura escolar': [(w) => { w.macro.poverty += 0.1; }, (w) => reg(w, 'andina').cobertura, -1],
+  'subsidios → cobertura escolar': [(w) => { w.exec.transfers *= 1.5; }, (w) => reg(w, 'andina').cobertura, 1],
+  'los que llegan traen más años de estudio que los del campo': [(w) => { pais(w, 'venezuela').s = 1; }, (w) => reg(w, 'caribe').anios, 1],
+  'dólar caro → las remesas rinden más': [(w) => { w.macro.fxReal = 1.2; }, (w) => w.fr.remesas, 1],
+  'dólar caro → el narcotráfico deja más': [(w) => { w.macro.fxReal = 1.2; }, (w) => w.fr.narcoIngreso, 1],
+  'desplazados → costo fiscal': [(w) => { w.fr.transicion = 0.05; }, (w) => w.fr.costo, 1],
+  'desplazados → aprobación': [(w) => { reg(w, 'pacifico').crime *= 4; }, (w) => aprobacionFronteras(w), -1],
+  'más combatientes donde más cruzan → parte refugiada del país': [(w) => { reg(w, 'santanderes').armados = 3; }, (w) => filaFronteras(w).refugio, 1],
+};
+function signo([cambio, lee, va, enLosDos = () => {}]) {
+  const [a, b] = [() => {}, cambio].map((f) => lee(pasos(quieto((w) => { enLosDos(w); f(w); }), 1)));
+  assert.ok(va * (b - a) > 1e-7, `quedó en ${b} y sin el cambio en ${a}`);
+}
+
+// Con todos los sorteos en 0,005 ningún vecino entra en éxodo y solo se cierra la frontera más tensa: la probabilidad crece con la cuarta potencia de la tensión.
+function cierres() {
+  const con = (azar, cambio) => pasos(quieto((x) => { x.fr.rng = { next: () => azar, normal: () => 0 }; cambio?.(x); }), 1);
+  assert.deepEqual(con(0.005).fr.paises.filter((v) => v.cerrada).map((v) => v.id), ['venezuela']);
+  const cerrar = (T) => (x) => { Object.assign(pais(x, 'venezuela'), { cerrada: true, T }); };
+  assert.ok(pais(con(0.07, cerrar(0.45)), 'venezuela').cerrada && !pais(con(0.07, cerrar(0.1)), 'venezuela').cerrada, 'se reabre antes con menos tensión');
+  const w = con(1, cerrar(0.45)), libre = con(1), v = pais(w, 'venezuela');
+  assert.ok(Math.abs(v.contrabando / pais(libre, 'venezuela').contrabando - Math.exp(F.contrabando.cierre)) < 1e-9, 'el cierre sube las trochas');
+  assert.ok(Math.abs(v.entran / pais(libre, 'venezuela').entran - 0.75) < 1e-9, 'y baja las entradas');
+  assert.ok(Math.abs(reg(w, 'santanderes').cierre - 0.8) < 1e-9 && reg(w, 'andina').cierre === 0, 'y llega a las regiones de esa frontera');
+}
+
+// Moverse dentro del país no cambia cuántas personas tienen educación superior: solo las cambian el relevo (aquí apagado) y las que emigran.
+function educacionConserva() {
+  conParametro(P, 'hcSpeed', 0, () => conParametro(F.desplazados, 'cruzan', 0, () => {
+    const w = quieto((x) => { reg(x, 'pacifico').crime *= 4; }), con = () => sum(w.regions.map((r) => r.pop * r.conSup)), estudio = () => sum(w.regions.map((r) => r.pop * r.sinSup * r.anios));
+    const antes = [con(), estudio()], previo = w.regions.map((r) => [r.conSup, r.sinSup, r.anios]);
+    pasoFronteras(w);
+    const emigran = (k, i) => sum(w.regions.map((r, j) => (r.pop * (r.sale[k] - w.fr.tasa0[k]) * previo[j][i] * (i ? previo[j][2] : 1)) / 4));
+    assert.ok(Math.abs(con() - antes[0] + emigran('superior', 0)) < 1e-12, `con educación superior: ${con() - antes[0]}`);
+    assert.ok(Math.abs(estudio() - antes[1] + emigran('resto', 1)) < 1e-12, `años de estudio de los demás: ${estudio() - antes[1]}`);
+  }));
+}
+
+function topeContrabando() {
+  const w = quieto((x) => { x.policy.tariff = 0.6; x.policy.vat = 0.3; }), entra = () => F.contrabando.k0 * sum(w.fr.paises.map((v, i) => BORDERS[i].contra0 * v.contrabando));
+  pasos(w, 1);
+  assert.ok(Math.abs(w.fr.contrabando - F.contrabando.max) < 1e-12);
+  assert.ok(entra() < w.fr.contrabando, `por tierra pasa ${entra().toFixed(2)} de las importaciones y en total ${w.fr.contrabando}`);
+}
+
+// Una región casi vacía de un país al que los extranjeros dejan de llegar: el retorno no puede sacar a más gente de la que hay.
+function retorno() {
+  const w = quieto((x) => { for (const r of x.regions) { r.conSup *= 0.003; r.sinSup *= 0.003; r.N *= 0.003; } pais(x, 'venezuela').viven *= 2; });
+  for (let i = 0; i < 60; i++) { pasoFronteras(w); assert.ok(w.regions.every((r) => r.conSup > 0 && r.sinSup > 0), `trimestre ${i + 1}: población negativa`); }
+}
+
 const huella = (w) => w.fr.paises.map((v) => [v.s, v.dip, v.g].join()).join('|');
 function mismosChoques() {
   const a = createWorld({ seed: 11, fronteras: true }), b = createWorld({ seed: 11, fronteras: true, policy: { security: 0.04, tariff: 0.3 } });
@@ -122,18 +200,22 @@ function mismosChoques() {
 // Cada enganche de model.js: dos mundos gemelos, uno con un valor del módulo cambiado, y qué debe moverse un trimestre después.
 const gemelos = (cambio) => [() => {}, cambio].map((f) => { const w = createWorld({ seed: 4, fronteras: true }); f(w); return step(w); });
 const porImportado = (w, k) => (w.hist.at(-1)[k] * w.hist.at(-1).gdp) / sum(Object.values(w.sectors).map((x) => x.importBill));
+const servicios = (w) => sum(w.firms.filter((f) => SECTORS[f.sector].kind === 'local' && w.regions[f.region].id === 'andina').map((f) => f.q));
 const ENGANCHES = {
   'población → fuerza laboral': [(w) => { for (const r of w.regions) { r.N = 1.1; r.conSup *= 1.1; r.sinSup *= 1.1; } }, (a, b) => Math.abs(b.regions[0].lf / a.regions[0].lf - 1.1) < 1e-9],
-  'población → mercado nacional': [(w) => { w.fr.pob = 1.1; }, (a, b) => b.sectors.manufactura.importQ > a.sectors.manufactura.importQ * 1.05],
-  'población → servicios de la región': [(w) => { reg(w, 'andina').N = 1.1; }, (a, b) => b.hist.at(-1).gdp > a.hist.at(-1).gdp * 1.005],
+  'población → mercado nacional': [(w) => { w.fr.pob = 1.1; }, (a, b) => Math.abs(b.sectors.manufactura.importQ / a.sectors.manufactura.importQ - 1.1 ** F.mercado) < 1e-6],
+  'población → servicios de la región': [(w) => { reg(w, 'andina').N = 1.1; }, (a, b) => Math.abs(servicios(b) / servicios(a) - 1.1 ** F.mercado) < 1e-6],
   'cierre → servicios de la región': [(w) => { for (const r of w.regions) r.cierre = 1; }, (a, b) => b.hist.at(-1).gdp < a.hist.at(-1).gdp * 0.99],
   // Por peso importado: con más contrabando entra más mercancía, y el recaudo total cae menos que la parte que no paga.
   'contrabando → aduana (arancel)': [(w) => { w.fr.contrabando = 0.4; }, (a, b) => Math.abs(porImportado(b, 'tariff') / porImportado(a, 'tariff') - 0.6 / 0.9) < 1e-9],
+  // El arancel se cobra sobre el precio legal: la rebaja del contrabando ya está en la parte que no paga.
+  'contrabando → no toca el precio legal sobre el que se cobra': [(w) => { w.fr.contrabando = 0.4; }, (a, b) => Math.abs((b.sectors.manufactura.importBill / b.sectors.manufactura.importQ) / (a.sectors.manufactura.importBill / a.sectors.manufactura.importQ) - 1) < 1e-9],
   'contrabando → aduana (IVA)': [(w) => { w.fr.contrabando = 0.4; }, (a, b) => b.hist.at(-1).vat < a.hist.at(-1).vat],
   'contrabando → precio del importado': [(w) => { w.fr.contrabando = 0.4; }, (a, b) => b.sectors.manufactura.price < a.sectors.manufactura.price * 0.99],
   'costo fiscal → gasto': [(w) => { w.fr.costo = 0.01; }, (a, b) => Math.abs(b.hist.at(-1).spending - a.hist.at(-1).spending - 0.01) < 0.001],
   'dólares → tipo de cambio': [(w) => { w.fr.dolares += 0.01; }, (a, b) => Math.abs(Math.log(b.macro.fx / a.macro.fx) + 0.04) < 1e-9],
   'remesas → ingreso de los hogares': [(w) => { w.fr.remesas = 0.02; }, (a, b) => b.regions[2].income > a.regions[2].income * 1.01],
+  'narcotráfico → ingreso de los hogares': [(w) => { w.fr.narcoIngreso = 0.02; }, (a, b) => b.regions[4].income > a.regions[4].income * 1.01],
   'grupos armados → crimen': [(w) => { for (const r of w.regions) r.armados = 2; }, (a, b) => b.macro.crimeIdx > a.macro.crimeIdx * 1.04],
   'desplazados → pobreza': [(w) => { w.fr.transicion = 0.05; }, (a, b) => b.macro.poverty > a.macro.poverty + 0.015],
   'desplazados y tensión → aprobación': [(w) => { for (const v of w.fr.paises) v.T = 0.9; }, (a, b) => b.macro.porque.fronteras < a.macro.porque.fronteras - 0.05],
@@ -174,7 +256,15 @@ export const pruebas = [
     for (let i = 0; i < 24; i++) { pasoFronteras(w); pico = Math.max(pico, pais(w, 'venezuela').entran / BORDERS[0].entran0); }
     assert.ok(pico > 5 && pico < 9, `pico ${pico.toFixed(1)}`);
     assert.ok(w.fr.pob > 1 && w.fr.costo > 0);
+    // Sin refugiados ni contrabando de por medio, la llegada de migrantes tensa la frontera por sí sola.
+    assert.ok(pais(w, 'venezuela').T > BORDERS[0].T0);
   }],
+  ...Object.entries(SIGNOS).map(([n, caso]) => [`signo: ${n}`, () => signo(caso)]),
+  ['cierre: qué frontera se cierra, cuándo se reabre y a quién afecta', cierres],
+  ['contrabando: el tope vale también para lo que pasa por cada frontera', topeContrabando],
+  ['retorno: una región casi vacía no queda con población negativa', retorno],
+  ['desplazamiento: cada quien lleva su educación', educacionConserva],
+  ['tipo de cambio: los dólares de un trimestre son los previos del siguiente', () => { const w = quieto((x) => { x.fr.afuera.superior = 2; }); pasos(w, 1); const antes = w.fr.dolares; pasos(w, 1); assert.equal(w.fr.dolaresPrev, antes); }],
   ['personas: la población cambia solo por lo que entra y sale del país', conserva],
   ['capital humano: quién se va, según la causa, y qué deja la fuga', fuga],
   ['escuela: la respuesta de largo plazo al gasto es la del motor sin el módulo, y la violencia baja la cobertura', escuela],

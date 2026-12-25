@@ -376,7 +376,7 @@ function construirRegion(box) {
     <div class="rg-mezcla" aria-hidden="true">${SECTOR_KEYS.map((k) => `<i data-sec="${k}" style="background:${SECTORS[k].color}"></i>`).join('')}</div>
     <div class="chips">${SECTOR_KEYS.map((k) => `<span data-sec="${k}"><i style="background:${SECTORS[k].color}"></i>${SECTOR_CORTO(k)} <b></b></span>`).join('')}</div>
     <div class="sect">Prioridad de inversión</div>
-    <div class="law"><div class="lab"><span>Infraestructura, policía, salud y bomberos</span><b id="focus-v"></b></div>
+    <div class="law"><div class="lab"><span>Infraestructura, educación, policía, salud y bomberos</span><b id="focus-v"></b></div>
       <input type="range" id="focus" min="0.25" max="3" step="0.25" value="1">
       <div class="hint">El total del gasto no cambia: lo que pongas aquí se lo quitas a las demás regiones.</div></div>`);
   const f = (n) => box.querySelector(`[data-f="${n}"]`);
@@ -977,7 +977,7 @@ function checkElection() {
 function exportGame() {
   const w = G.w;
   const data = {
-    version: 1, source: 'juego', ideology: G.ideology || null, preset: G.preset, seed: w.seed, quarters: w.t,
+    version: 1, source: 'juego', fronteras: !!w.fr, ideology: G.ideology || null, preset: G.preset, seed: w.seed, quarters: w.t,
     outcome: w.outcome, finalPolicy: w.policy, policyPath: w.policyHist,
     history: w.hist.map(({ t, gdp, growth, u, informality, poverty, inflation, debtGDP, spread, rating, status, deficit, approval, relocatedTotal, crime, strike }) =>
       ({ t, gdp, growth, u, informality, poverty, inflation, debtGDP, spread, rating, status, deficit, approval, relocatedTotal, crime, strike })),

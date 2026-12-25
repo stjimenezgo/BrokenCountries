@@ -378,7 +378,7 @@ function clearMarkets(w) {
       list.forEach((f, i) => setOutput(w, f, res.P, res.q[i], g));
       rel.forEach((f, i) => { f.q = res.q[list.length + S.nForeign + i]; f.price = res.P; });
       let impQ = 0, impBill = 0;
-      for (let j = list.length; j < costs.length; j++) { impQ += res.q[j]; impBill += res.q[j] * costs[j]; }
+      for (let j = list.length; j < costs.length; j++) { impQ += res.q[j]; impBill += res.q[j] * (j < list.length + S.nForeign ? costs[j] / contra : costs[j]); }  // el arancel se cobra sobre el precio legal, sin la rebaja del contrabando
       sec.importQ = impQ;
       sec.importBill = impBill;
       sec.price = res.P;

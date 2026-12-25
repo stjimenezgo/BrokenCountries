@@ -141,7 +141,10 @@ function contrabando(w) {
     v.contrabando = Math.exp(comun - K.seguridad * vigilancia(b, reg) + K.vecino * (v.s + v.exodo) + (v.cerrada ? K.cierre : 0));
     tot += b.contra0 * v.contrabando;
   });
-  w.fr.contrabando = Math.min(K.max, K.k0 * tot);
+  // El tope también baja lo que pasa por cada frontera: la tensión y las rentas no pueden responder a más mercancía de la que entra.
+  const cabe = Math.min(1, K.max / (K.k0 * tot));
+  for (const v of paises) v.contrabando *= cabe;
+  w.fr.contrabando = K.k0 * tot * cabe;
 }
 
 // F3. Grupos armados: crecen con sus rentas y con el desempleo; bajan con la escolaridad y con la seguridad que de verdad los alcanza.
@@ -161,6 +164,9 @@ function armados(w) {
   }
 }
 
+// Entre los desplazados hay menos gente con educación superior que en su región.
+const supDesplazados = (r) => (r.conSup / r.N) * F.desplazados.superior;
+
 // F6 y F7. Violencia y desplazamiento. Devuelve lo que cada región pierde y recibe frente al año base (fracción de su población base).
 function desplazamiento(w) {
   const D = F.desplazados, f = w.fr;
@@ -172,11 +178,14 @@ function desplazamiento(w) {
     return ((r.desplaza - base) / 4) * D.lejos * r.N;
   });
   f.transicion += sum(w.regions.map((r) => (r.pop * r.N * (r.desplaza - TERRITORY[r.id].desplaza)) / 4)) - f.transicion / D.trimestres;
-  // Gravedad: los que se quedan en el país van a donde hay más gente y menos violencia.
-  const entra = w.regions.map(() => 0);
+  // Gravedad: los que se quedan en el país van a donde hay más gente y menos violencia. Llevan su educación: sup = los que tienen superior, anios = años de estudio que suman los demás.
+  const entra = w.regions.map(() => ({ n: 0, sup: 0, anios: 0 }));
   w.regions.forEach((r, i) => {
-    const peso = w.regions.map((s, j) => (j === i ? 0 : (s.pop * s.N) / s.violencia)), tot = sum(peso);
-    w.regions.forEach((s, j) => { entra[j] += (sale[i] * (1 - D.cruzan) * r.pop * peso[j]) / tot / s.pop; });
+    const peso = w.regions.map((s, j) => (j === i ? 0 : (s.pop * s.N) / s.violencia)), tot = sum(peso), sup = supDesplazados(r);
+    w.regions.forEach((s, j) => {
+      const x = (sale[i] * (1 - D.cruzan) * r.pop * peso[j]) / tot / s.pop;
+      entra[j].n += x; entra[j].sup += x * sup; entra[j].anios += x * (1 - sup) * r.anios;
+    });
   });
   return { sale, entra };
 }
@@ -192,9 +201,12 @@ function migracion(w, mov) {
     v.vuelven = b.entran0 * (v.viven / b.viven0) * Math.exp(-G.vuelven * u);
     const neto = (v.entran - v.vuelven) / 4;
     v.viven += neto;
-    const peso = w.regions.map((r) => (b.llegan[r.id] ?? 0) * Math.exp(-G.u * (r.u - uNat))), tot = sum(peso);
+    // Llegan más a donde hay menos desempleo. Si son más los que vuelven a su país, al revés, y en proporción a la gente que queda (r.N): con un reparto fijo una región podía quedar con población negativa.
+    const peso = w.regions.map((r) => (b.llegan[r.id] ?? 0) * (neto < 0 ? r.N * Math.exp(G.u * (r.u - uNat)) : Math.exp(-G.u * (r.u - uNat)))), tot = sum(peso);
     w.regions.forEach((r, j) => { mov.llega[j] += (neto * peso[j]) / tot / r.pop; });
   });
+  // En un país casi vacío no pueden volver más de los que quedan.
+  mov.llega = mov.llega.map((x, j) => Math.max(x, -0.2 * w.regions[j].N));
   const total = { superior: 0, resto: 0 };
   for (const r of w.regions) {
     // Brecha con el exterior: lo que gana aquí un trabajador, en dólares y frente al año base.
@@ -213,18 +225,20 @@ function migracion(w, mov) {
 
 // F9. Escuela. La cobertura fija los años de estudio de los que entran a trabajar; el acervo cambia por relevo de generaciones y por quién llega y quién se va.
 function escuela(w, mov) {
-  const f = w.fr, mu = P.hcSpeed, D = F.desplazados, G = F.entran;
+  const f = w.fr, mu = P.hcSpeed, G = F.entran;
   w.regions.forEach((r, i) => {
     const t = TERRITORY[r.id], g = Math.max(0.05, r.gEdu);
     r.cobertura = sigmoid(logit(t.cobertura) + E.gasto * Math.log(g) - E.violencia * (Math.min(4, r.violencia) - 1)
       - E.pobreza * (w.macro.poverty - P.poverty0) + E.transferencias * (w.exec.transfers / DEFAULT_POLICY.transfers - 1));
     const avance = r.cobertura / t.cobertura, supNuevos = Math.min(0.9, t.superior * avance);
-    const parteSup = (r.conSup / r.N) * D.superior, llega = mov.llega[i], movido = mov.entra[i] - mov.sale[i];  // entre los desplazados hay menos gente con educación superior
-    r.anios += (mu * (1 - supNuevos) * r.N * (r.anios0 * avance - r.anios) + Math.max(0, llega) * (1 - G.superior) * (G.anios - r.anios)) / r.sinSup;
-    const dSup = mu * (supNuevos * r.N - r.conSup) + llega * G.superior + movido * parteSup - ((r.sale.superior - f.tasa0.superior) / 4) * r.conSup;
-    const dRes = mu * ((1 - supNuevos) * r.N - r.sinSup) + llega * (1 - G.superior) + movido * (1 - parteSup) - ((r.sale.resto - f.tasa0.resto) / 4) * r.sinSup;
+    const llega = mov.llega[i], supLlega = llega > 0 ? G.superior : r.conSup / r.N, entra = mov.entra[i], sale = mov.sale[i], supSale = supDesplazados(r);
+    const dAnios = mu * (1 - supNuevos) * r.N * (r.anios0 * avance - r.anios) + Math.max(0, llega) * (1 - G.superior) * (G.anios - r.anios)
+      + entra.anios - (entra.n - entra.sup) * r.anios;
+    const dSup = mu * (supNuevos * r.N - r.conSup) + llega * supLlega + entra.sup - sale * supSale - ((r.sale.superior - f.tasa0.superior) / 4) * r.conSup;
+    const dRes = mu * ((1 - supNuevos) * r.N - r.sinSup) + llega * (1 - supLlega) + entra.n - entra.sup - sale * (1 - supSale) - ((r.sale.resto - f.tasa0.resto) / 4) * r.sinSup;
     r.conSup += dSup;
     r.sinSup += dRes;
+    r.anios += dAnios / r.sinSup;  // entre los que quedan: promediar sobre los de antes creaba o borraba años de estudio
     r.N = r.conSup + r.sinSup;
     const e = r.conSup / r.N;
     r.escolaridad = E.aniosSuperior * e + r.anios * (1 - e);
@@ -266,7 +280,7 @@ export function filaFronteras(w) {
   const f = w.fr, H = F.habitantes, media = (g) => sum(w.regions.map((r) => r.pop * r.N * g(r))) / f.pob, armada = (g) => sum(w.regions.map((r) => TERRITORY[r.id].armados * g(r)));
   return {
     tension: Object.fromEntries(f.paises.map((v) => [v.id, v.T])), cerradas: f.paises.filter((v) => v.cerrada).map((v) => v.id),
-    armados: armada((r) => r.armados), refugio: armada((r) => r.refugio), cocaina: f.cocaina, contrabando: f.contrabando,
+    armados: armada((r) => r.armados), refugio: armada((r) => r.armados * r.refugio) / armada((r) => r.armados), cocaina: f.cocaina, contrabando: f.contrabando,
     desplazados: H * sum(w.regions.map((r) => r.pop * r.N * r.desplaza)),
     entran: H * sum(f.paises.map((v) => v.entran)), vuelven: H * sum(f.paises.map((v) => v.vuelven)), salenSuperior: H * f.salen.superior, salenResto: H * f.salen.resto,
     escolaridad: media((r) => r.escolaridad), superior: media((r) => r.conSup / r.N), cobertura: media((r) => r.cobertura),
