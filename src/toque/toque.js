@@ -121,6 +121,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
       <ul>${r.callado ? `<li>No decidiste. ${r.callado}</li>` : ''}
         ${r.ganas.length ? `<li class="su">Ahora ${r.ganas.length > 1 || !r.ganas[0].hijo ? 'votarían' : 'votaría'} por ti: ${quienes(r.ganas)}.</li>` : ''}${r.pierdes.length ? `<li class="ba">Ya no ${r.pierdes.length > 1 || !r.pierdes[0].hijo ? 'votarían' : 'votaría'} por ti: ${quienes(r.pierdes)}.</li>` : ''}
         <li>Al fondo entraron ${plata(R.APORTE + r.entra)}${salen.length ? ` y salieron ${enlista(salen)}` : ''}.</li>${r.ajuste ? '<li class="ba">El fondo no alcanzó para todo lo que cambiaste en el Presupuesto o en los trámites: quedó en lo que se podía pagar.</li>' : ''}
+        ${r.humedad.length ? `<li class="ba">La humedad dañó casas sin arreglar: ${enlista(r.humedad.map(([donde, n]) => `${n} en ${donde}`))}.</li>` : ''}
         ${mueven.length ? `<li>En el país ${enlista(mueven)}.</li>` : ''}
         ${r.avisos.slice(0, 5).map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</section>`;
   }
@@ -149,9 +150,19 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     <p class="tq-guia">Toca una región, o cualquier negocio, barrio o lote del mapa. Mejorar los barrios y los negocios sube tu aprobación en el país.</p>`;
   }
 
+  // Lo que el clima cambia en esta región: qué mejora más la vida y cuántas casas daña la humedad.
+  function pesaElClima() {
+    const calor = R.porCalor(T), frio = R.porFrio(T), n = R.porHumedad(T);
+    const L = [
+      calor && `Por el calor, el agua limpia y la sombra de un parque mejoran más la vida: <b class="su">+${calor}</b> cada una.`, frio && `Por el frío, una casa arreglada mejora más la vida: <b class="su">+${frio}</b>.`,
+      n && `La humedad daña ${n >= 1.5 ? `unas <b class="ba">${Math.round(n)} casas sin arreglar</b> cada trimestre` : `una casa sin arreglar cada ${n > 0.67 ? 'trimestre' : `${Math.round(1 / n)} trimestres`}`}. Una casa arreglada la aguanta.`,
+    ].filter(Boolean);
+    return L.length ? `<h3>Lo que pesa el clima</h3><ul class="tq-pesa">${L.map((x) => `<li>${x}</li>`).join('')}</ul>` : '';
+  }
+
   function familias() {
     const C = CLIMA[T.region.id];
-    return `<p class="tq-e" title="Promedio del año en ${C.de}"><b>${C.temp} °C y ${C.hum} % de humedad.</b> ${C.texto}</p><h3>Dos familias</h3>${T.familias.map((f) => {
+    return `<p class="tq-e" title="Promedio del año en ${C.de}"><b>${C.temp} °C y ${C.hum} % de humedad.</b> ${C.texto}</p>${pesaElClima()}<h3>Dos familias</h3>${T.familias.map((f) => {
       const p = R.textoPedido(f);
       return `<button class="tq-fam" data-t="ir" data-v="${f.barrio.tile.idx}" data-f="${f.id}">
         <span class="tq-f1"><b>${f.nombre}</b><em class="${R.votaria(f) ? 'su' : 'ba'}">${R.votaria(f) ? 'Votaría por ti' : 'No votaría por ti'}</em></span>
@@ -220,13 +231,13 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
       if (N) return delNegocio(N);
       if (!b) return '<p class="tq-e">Aquí no vive nadie. Lo que construyas sirve a los barrios cercanos. Escoge una obra y luego el lote.</p>';
       const n = I().casas.length, F = familiasEn(b);
-      return `<p class="tq-e">Viven ${n} familias${b.informal ? `, ${cuenta(I().casas.filter((h) => h.informal).length, 'casa', 'casas')} por arreglar` : ''}. Escoge una herramienta y toca el lote, o toca una casa.</p>${partes(R.vida(T, b))}
+      return `<p class="tq-e">Viven ${n} familias${b.informal ? `, ${cuenta(I().casas.filter((h) => h.informal).length, 'casa', 'casas')} por arreglar` : ''}.${R.porHumedad(T, [b]) ? ' La humedad va dañando las que están sin arreglar.' : ''} Escoge una herramienta y toca el lote, o toca una casa.</p>${partes(R.vida(T, b))}
         <h4>Encargarlo para todo el barrio (gasta una acción)</h4>${acciones({ tipo: 'barrio', tile: E.dentro, b })}${riesgos([b], 'se dañarían')}${F.map(historia).join('')}`;
     }
     if (q?.puesto) return delPuesto(N, q.puesto);
     if (q?.casa) {
       const h = q.casa, v = R.vida(T, b, h), f = T.familias.find((x) => x.casa === h), p = f && R.textoPedido(f);
-      return `${cabFicha('corazon', h.nombre, `${CASAS[casaDe(E.dentro, h.c, h.informal)]}${h.dano != null ? ', dañada' : h.informal ? ', por arreglar' : ''}`)}
+      return `${cabFicha('corazon', h.nombre, `${CASAS[casaDe(E.dentro, h.c, h.informal)]}${h.dano != null ? (h.humedad === h.dano ? ', dañada por la humedad' : ', dañada') : h.informal ? ', por arreglar' : ''}`)}
         ${f ? `<p class="tq-e">${f.quienes} ${R.oficioDe(T, f)}. Ganan ${pesos(R.ingreso(T, f))} al mes. <b class="${R.votaria(f) ? 'su' : 'ba'}">${R.votaria(f) ? 'Votaría por ti.' : 'No votaría por ti.'}</b></p>${p ? `<p class="tq-pide"><b>Pide:</b> ${p}</p>` : ''}` : ''}
         <div class="tq-apoyo"><span>Vida</span>${medidor(v.valor)}<b>${num(v.valor)}</b></div>${partes(v, true)}${lasDe([...(h.dano != null ? ['reparar'] : []), 'tubo', 'calle', 'techo', 'titulo'])}${f && R.empresaDe(T, f) ? `<button class="tq-si" data-t="trabajo" data-f="${f.id}">Ir al negocio donde trabaja ${f.cabeza}</button>` : ''}${f ? historia(f) : ''}`;
     }

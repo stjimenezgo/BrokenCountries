@@ -183,10 +183,10 @@ prueba('por dentro se gasta plata y no acciones; trazar uno mismo cuesta menos q
   const g = f0 - p.T.caja.fondo;
   return conRed(b.I, 'tubo').size === b.I.casas.length && conRed(b.I, 'calle').size === b.I.casas.length && g > 60 && g < 180 && p.T.caja.quedan === R.ACCIONES && Math.abs(p.w.settlement * p.w.hist.at(-1).gdp * 250 - g) < 1e-6;
 });
-prueba('el agua llega casa por casa: la vida del barrio sube según cuántas la tienen', () => {
+prueba('el agua llega casa por casa: la vida del barrio sube según cuántas la tienen (en el Pacífico vale 18: 14 y 4 por el calor)', () => {
   const p = partida(), b = barrio(p.T), v0 = R.vida(p.T, b).valor; R.hacerDentro(p.T, 'tubo', b.tile, b.I.casas[0].c);
   const n = conRed(b.I, 'tubo').size, t = b.I.casas.length;
-  return n >= 1 && n < t && Math.abs(R.vida(p.T, b).valor - v0 - 14 * n / t) < 1e-9;
+  return n >= 1 && n < t && Math.abs(R.vida(p.T, b).valor - v0 - 18 * n / t) < 1e-9;
 });
 prueba('una obra pequeña no cabe encima de una casa, de una calle, de la entrada ni fuera del borde', () => {
   const I = crearInterior(barrio(partida().T).tile, false), calle = [...I.calle].find((c) => c !== I.entrada);
@@ -252,6 +252,32 @@ prueba('una casa dañada baja la vida; repararla la devuelve, y sin ayuda la fam
   const todas = R.hacer(p.T, 'reconstruir', b.tile).ok && R.vida(p.T, b).valor === v && !R.accionesDe(p.T, R.queHay(p.T, b.tile)).includes('reconstruir');
   const x = barrio(p.T, 1); x.I.casas[0].dano = 0; p.pasar(5); const cinco = R.danadas(x.I).length; p.pasar();
   return Math.abs(v - mal - 14) < 1e-9 && precio === 12 * b.I.casas.length && uno && todas && cinco === 1 && !R.danadas(x.I).length;
+});
+prueba('la humedad daña solo casas sin arreglar: más en el Pacífico, ninguna en Antioquia, y tantas como dice la ficha', () => {
+  const n = {}, dice = {};
+  for (const s of [1, 2, 3, 4, 5]) {
+    const p = partida(s, {}, 'pacifico', 131 * s); p.Q.viene = null; p.Q.azar.sin = -1e9;   // sin fenómenos: solo la humedad
+    for (let k = 0; k < 16; k++) {
+      for (const [r, T] of p.Q.regiones) dice[r] = (dice[r] ?? 0) + R.porHumedad(T);
+      p.pasar();
+      const nuevas = casas(p).filter(({ h }) => h.dano === p.w.t);
+      if (nuevas.some(({ h }) => !h.informal || h.humedad !== h.dano) || nuevas.length !== p.Q.resumen.humedad.reduce((x, [, y]) => x + y, 0)) return false;
+      for (const { T } of nuevas) n[T.region.id] = (n[T.region.id] ?? 0) + 1;
+    }
+  }
+  const t = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+  console.log(`        casas dañadas por la humedad en cinco partidas: ${JSON.stringify(n)}; la ficha decía ${Math.round(t(dice))} y fueron ${t(n)}`);
+  return !n.antioquia && n.pacifico > n.caribe && n.caribe > n.santanderes && Math.abs(t(n) - t(dice)) < 0.15 * t(dice);
+});
+prueba('arreglar un barrio lo libra de la humedad y no cambia la suerte de las demás casas', () => {
+  const con = (arregla) => { const p = partida(3, {}, 'pacifico', 393), b = barrio(p.T); p.T.caja.fondo = 1e5; if (arregla) for (const h of b.I.casas) R.hacerDentro(p.T, 'techo', b.tile, h.c); const D = [new Set(), new Set()];
+    for (let k = 0; k < 16; k++) { p.pasar(); for (const x of casas(p)) if (x.h.humedad === p.w.t) D[+(x.b === b)].add(`${p.w.t}/${x.b.tile.idx}/${x.h.c}`); } return D; };
+  const [otras0, aqui0] = con(false), [otras1, aqui1] = con(true);
+  return aqui0.size > 0 && !aqui1.size && [...otras0].join() === [...otras1].join();
+});
+prueba('con calor valen más el agua y el parque; con frío, la casa arreglada; en clima templado, lo de siempre', () => {
+  const p = partida(), de = (r) => { const T = p.Q.regiones.get(r), v = R.vida(T, barrio(T)).partes; return ['Agua limpia', 'Casas arregladas', 'Parque o cancha', 'Escuela cerca'].map((n) => v.find((x) => x[0] === n)[1]).join(); };
+  return de('caribe') === '21,10,13,9' && de('andina') === '14,18,6,9' && de('antioquia') === '14,10,6,9' && de('pacifico') === '18,10,10,9';
 });
 prueba('la familia con la casa dañada pide ayuda primero y la agradece', () => {
   const p = partida(), f = p.T.familias[0]; f.casa.dano = p.w.t; p.pasar();
