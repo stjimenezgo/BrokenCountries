@@ -396,6 +396,22 @@ prueba('«sin tus decisiones» no depende del ritmo: pasando un trimestre cada m
   for (let k = 1; k <= 8; k++) { R.trimestre(p.Q); p.oc.sync(p.w, k * 500); ok &&= R.sinDecidir(p.Q) === p.w.macro.approval; }
   return ok;
 }));
+prueba('cambiar la calidad gráfica a mitad de partida deja cada negocio en su baldosa y no mueve la comparación con «sin tus decisiones»', () => [9121, 13030, 19545].every((fenomenos) => {
+  const w = R.mundo({ seed: 1, fronteras: true }), map = buildMap(), sitios = (o) => JSON.stringify([...o.slots, ...o.vecinoSlots].filter(([, s]) => !s.dying).map(([id, s]) => [id, s.tile.idx]).sort((a, b) => a[0] - b[0]));
+  let oc = new Ocupacion(map), now = 0, ok = true; oc.sync(w, now);
+  const Q = R.crearPais({ w, oc: () => oc, map, fenomenos }); oc.fijas = Q.fijas;
+  for (let k = 1; k <= 6; k++) {
+    R.trimestre(Q); oc.sync(w, (now += 12000));
+    if (k === 3) { const vieja = oc; oc = new Ocupacion(buildMap()); oc.continuar(vieja); oc.sync(w, (now += 10)); ok &&= oc.fijas === Q.fijas && sitios(oc) === sitios(vieja); }
+    ok &&= R.sinDecidir(Q) === w.macro.approval;
+  }
+  return ok;
+}) && ['game.js', 'v3d/vista3d.js'].every((f) => readFileSync(new URL(`../src/game/${f}`, import.meta.url), 'utf8').includes('oc.continuar(')));
+prueba('mirar un lote vacío por dentro mientras pasa el trimestre no cambia la partida', () => [9121, 28666].every((fenomenos) => {
+  const p = partida(1, {}, 'pacifico', fenomenos); let ok = true;
+  for (let k = 0; k < 9; k++) { const l = R.lotesLibres(p.T)[0]; R.entrar(p.T, l); p.sync(); p.pasar(); R.salir(p.T, l); p.sync(); ok &&= R.sinDecidir(p.Q) === p.w.macro.approval; }
+  return ok;
+}));
 prueba('lo que se sube un gasto en el Presupuesto sale del fondo cada trimestre; bajarlo no da plata', () => {
   const f = (d) => { const p = partida(); p.w.policy.transfers += d; p.pasar(); return [p.T.caja.fondo, p.Q.resumen.gasto]; };
   const [n] = f(0), [s, x] = f(0.001), [b, y] = f(-0.01);
@@ -626,6 +642,16 @@ prueba('si lo ilegal avanza sobre una baldosa de donde se sacó hace poco, la fi
     for (const c of monte) if (c.uso === 'coca') { avanzan++; if (c.vuelve) mal++; }
   }
   return avanzan > 20 && mal === 0;
+});
+prueba('la ficha dice que lo ilegal puede volver solo donde de verdad puede: no con una finca en marcha, ni con guardabosques ahí o al lado, ni al vencer el plazo', () => {
+  const p = partida(1, {}, 'llanos'), T = p.T, alLado = (c) => [...T.campo.values()].filter((x) => x !== c && Math.max(Math.abs(x.tile.i - c.tile.i), Math.abs(x.tile.j - c.tile.j)) === 1);
+  const saca = () => { const c = [...T.campo.values()].find((x) => x.uso === 'coca' && alLado(x).length && [x, ...alLado(x)].every((y) => !y.guarda)); hacerC(p, T, 'erradicar', c); return c; };
+  const S = p.Q.regiones.get('santanderes'), a = [...S.campo.values()].find((x) => x.uso === 'coca'); hacerC(p, S, 'erradicar', a);   // en la selva de Llanos no se abren fincas
+  const a1 = C.puedeVolver(S, a); hacerC(p, S, 'finca', a); const a2 = !a.obra || C.puedeVolver(S, a);
+  const b = saca(), b1 = C.puedeVolver(T, b); hacerC(p, T, 'guardar', b); const b2 = C.puedeVolver(T, b);
+  const c = saca(), c1 = C.puedeVolver(T, c); alLado(c)[0].guarda = true; const c2 = C.puedeVolver(T, c);
+  const d = saca(), t = p.w.t; p.w.t = t + 3; const d1 = C.puedeVolver(T, d); p.w.t = t + 4; const d2 = C.puedeVolver(T, d);
+  return a1 && b1 && c1 && d1 && !a2 && !b2 && !c2 && !d2 && readFileSync(new URL('../src/toque/toque.js', import.meta.url), 'utf8').includes('${puedeVolver(T, c) ?');
 });
 prueba('con las fronteras prendidas, los colegios del mapa mejoran la educación tanto como sin ellas', () => {
   const sube = (fronteras) => { const f = (pone) => { const p = partida(3, {}, 'pacifico', false, fronteras); rico(p.T); if (pone) for (const b of p.T.barrios.values()) dentro(p.T, 'escuela', b.tile); p.pasar(16); return p.T.region.hc; }; return f(true) - f(false); };

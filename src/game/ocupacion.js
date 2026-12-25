@@ -5,6 +5,7 @@
 // INV: no escribe en w ni llama al motor; solo lee. Los slots guardan una referencia (solo lectura) a la empresa.
 import { hash } from './map.js';
 import { sembrar } from './campo.js';
+import { vacio } from '../toque/interior.js';
 
 // Slot  = { tile, born, sector, size, informal, region (id), firm (ref, solo lectura), dying? }
 // House = { tile, region, informal, unemployed }
@@ -23,13 +24,30 @@ export class Ocupacion {
     // Baldosas apartadas por «en el terreno» (src/toque/reglas.js): { obras: Map idx → obra, casas: Map idx → { tile, informal }, lotes: Set idx, dentro: Map idx → interior, campo: Map idx → baldosa del campo }.
     // INV: null en las demás partidas, y entonces nada de este archivo cambia.
     this.fijas = null;
+    this.previa = null;           // { w, sitios: Map id → idx }: dónde estaba cada negocio en la Ocupacion que se continúa
     this.usos = sembrar(map);
   }
 
   // Qué hay en el campo: idx → { tile, uso, … }. En el terreno cambia con lo que se hace; en las demás partidas es siempre el mismo.
   get campo() { return this.fijas?.campo ?? this.usos; }
 
-  apartar(used) { if (this.fijas) for (const m of [this.fijas.obras, this.fijas.casas, this.fijas.lotes, this.fijas.dentro]) for (const idx of m.keys()) used.add(idx); }
+  // De `dentro` solo cuenta lo construido: un lote vacío que se está mirando sigue libre, o mirar cambiaría dónde caen los negocios.
+  apartar(used) {
+    if (!this.fijas) return;
+    for (const m of [this.fijas.obras, this.fijas.casas, this.fijas.lotes]) for (const idx of m.keys()) used.add(idx);
+    for (const [idx, I] of this.fijas.dentro) if (!vacio(I)) used.add(idx);
+  }
+
+  // Sigue la partida de otra Ocupacion: la vista se rehace al cambiar la calidad o al recuperar el contexto gráfico. INV: cada negocio se queda en su baldosa.
+  // Repartidos de nuevo, 4 de cada 10 cambiaban de sitio y en el terreno la comparación con sinDecidir dejaba de dar 0.
+  continuar(otra) {
+    this.fijas = otra.fijas;
+    this.previa = { w: otra.w, sitios: new Map([...otra.slots, ...otra.vecinoSlots].map(([id, s]) => [id, s.tile.idx])) };
+  }
+  sitioPrevio(region, used, id) {
+    const t = this.previa?.w === this.w && this.map.tiles[this.previa.sitios.get(id)];
+    return t && t.region === region && !used.has(t.idx) ? t : null;
+  }
 
   // Compara el mundo con lo que ya estaba puesto y devuelve qué cambió.
   // `now` es el reloj de animación en ms; `born` y `dying` se miden con él.
@@ -82,7 +100,7 @@ export class Ocupacion {
       const size = Math.max(0.35, Math.min(2.2, Math.sqrt(f.sales / typ)));
       let s = this.slots.get(f.id);
       if (!s) {
-        const tile = this.freeTile(regionId(f), used, f.sector, f.id);
+        const tile = this.sitioPrevio(regionId(f), used, f.id) ?? this.freeTile(regionId(f), used, f.sector, f.id);
         if (!tile) continue;
         used.add(tile.idx);
         s = { tile, born: reset ? now - 5000 : now, sector: f.sector, region: regionId(f), firm: f };
@@ -97,7 +115,7 @@ export class Ocupacion {
     for (const [id, s] of this.vecinoSlots) if (!relocated.has(id)) { this.vecinoSlots.delete(id); vecinoSeVan.push({ id, slot: s }); }
     for (const f of w.relocated) {
       if (this.vecinoSlots.has(f.id)) continue;
-      const tile = this.freeTile('vecino', this.vecinoUsed(), f.sector, f.id);
+      const tile = this.sitioPrevio('vecino', this.vecinoUsed(), f.id) ?? this.freeTile('vecino', this.vecinoUsed(), f.sector, f.id);
       if (tile) {
         const v = { tile, born: now - 5000, sector: f.sector, size: 1, informal: false, region: 'vecino', firm: f };
         this.vecinoSlots.set(f.id, v);

@@ -70,6 +70,9 @@ const NIVEL = { coca: 'coca', minailegal: 'armados' };
 const AVANZA = 0.01, VUELVE = 0.2, TOPE = 1.15;   // por trimestre: que una baldosa ilegal tome otra de monte y que vuelva lo que se sacó a la fuerza; TOPE: hasta cuánto crece frente al comienzo
 const cuidada = (T, t) => { for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (T.campo.get(T.map.at(t.i + i, t.j + j)?.idx)?.guarda) return true; return T.hitos.some((x) => x.abierto && x.da === 'selva' && Math.hypot(x.tile.i - t.i, x.tile.j - t.j) <= 3); };
 
+// ¿Lo que se sacó a la fuerza de esta baldosa puede volver el trimestre que viene? Lo dice la ficha. INV: las mismas condiciones con las que pasarCampo lo devuelve.
+export const puedeVolver = (T, c) => !!c.vuelve && T.w.t < c.vuelve.hasta && !c.obra && !cuidada(T, c.tile);
+
 // `semilla`: la de los fenómenos, o null si no hay: entonces solo se terminan las obras. Devuelve { flota, avisos }.
 export function pasarCampo(T, semilla) {
   const t = T.w.t, L = [...T.campo.values()], flota = [], avisos = [], listas = { legalizar: 0, sustituir: 0, finca: 0 }, volvio = { coca: 0, minailegal: 0 }, avanza = { coca: 0, minailegal: 0 }, cede = { coca: 0, minailegal: 0 };

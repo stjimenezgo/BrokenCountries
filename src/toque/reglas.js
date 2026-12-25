@@ -413,7 +413,7 @@ export function hacer(T, k, tile, destino = null) {
 
 // Lo que hay por dentro de una baldosa (barrio, lote o negocio al que ya se entró), o null.
 export const interiorDe = (T, tile) => T.fijas.dentro.get(tile.idx) ?? queHay(T, tile)?.N ?? null;
-// Al mirar un lote por dentro se aparta mientras se está ahí; si se sale sin construir, vuelve a quedar para cualquiera.
+// Un lote por dentro se aparta cuando se construye algo; mientras solo se mira, un negocio nuevo puede tomarlo (toque.js alPasar lo dice y sale).
 export function entrar(T, tile) {
   const q = queHay(T, tile);
   if (q?.tipo === 'empresa') return negocioDe(T, q.f);
