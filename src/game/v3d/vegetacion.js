@@ -653,6 +653,7 @@ export function crearVegetacion(ctx) {
     const nuevo = new Set();
     for (const idx of c.ocupadas) { const q = map.tiles[idx]; if (q) nuevo.add(CLAVE(q.i, q.j)); }
     for (const s of c.oc.slots.values()) if (s.sector === 'agro') nuevo.add(CLAVE(s.tile.i, s.tile.j));   // la parcela agro no entra en ocupadas
+    for (const q of c.oc.campo.values()) if (q.uso !== 'monte') nuevo.add(CLAVE(q.tile.i, q.tile.j));
     // Baldosas que quedaron libres tras una quiebra, incendio o mudanza guardan escombros o ruina: sin árboles 2 trimestres.
     for (const k of bloqueada) if (!nuevo.has(k) && !c.reset && !ruinas.has(k)) ruinas.set(k, t);
     for (const k of nuevo) ruinas.delete(k);

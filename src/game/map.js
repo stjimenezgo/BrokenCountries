@@ -68,21 +68,58 @@ export function hash(a, b = 0, c = 0) {
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
 
-// Cuántas baldosas por región son ciudad: las más cercanas a la capital. Las demás son campo (map.campo; qué hay en cada una, en campo.js).
-// INV: caben las empresas y los barrios de la partida más llena (tools/toque.prueba.js lo mide). Si falta espacio, ocupacion.js deja empresas sin sitio.
-const CIUDAD = { caribe: 62, antioquia: 52, andina: 78, santanderes: 34, pacifico: 48, llanos: 34, vecino: Infinity };
+// El campo: qué hay en cada baldosa construible que no es ciudad (letras de USOS, en campo.js; '.' es monte). En blanco: ciudad, cordillera, río, mar o tierra de fuera.
+// INV: a cada región le quedan de ciudad las baldosas que piden las empresas y los barrios de la partida más llena (tools/toque.prueba.js lo mide): si faltan, ocupacion.js deja empresas sin sitio.
+const SIEMBRA = [
+  '                           SSy      ',
+  '                         bby.y      ',
+  '                         bqCC       ',
+  '                         qqC        ',
+  '                         g          ',
+  '           gm                       ',
+  '          gg                        ',
+  '        bbg             u xx        ',
+  '     ..                   x.        ',
+  '    .X                    PP        ',
+  '    .X                    g.        ',
+  '   ..                  i  .g        ',
+  '   x. X               yu  gP   r    ',
+  '   .X O                  E       g  ',
+  '   .. .                  t       g. ',
+  '   x. X      k           f          ',
+  '  .x. .       k                   gg',
+  '  .       kk kr                 rgg.',
+  '  x      zzz k             q    r.g.',
+  '  .          r            qrgP      ',
+  '  .X         g k         Pq    rg.  ',
+  '  x.         r kg      P    qg.g.   ',
+  '  .x         h kP  gg.x..g.x...g    ',
+  '  x.        th   Pg.x.....x....     ',
+  '   .x        t gPx.X....x......     ',
+  '   x.q     .xgX    X.x.g.....       ',
+  '        ux ..x..gX    X......       ',
+  '          ..x.....x.X    X...       ',
+  '           ....x....x..X            ',
+  '              ....x.....X...        ',
+  '                  ...x......        ',
+  '                     .......        ',
+  '                        ....        ',
+  '                         ...        ',
+  '                         ..         ',
+  '                                    ',
+];
 
 export function buildMap() {
   const rows = MASK.length, cols = MASK[0].length;
   const tiles = [];
   const at = (i, j) => (i >= 0 && j >= 0 && i < cols && j < rows ? tiles[j * cols + i] : null);
-  // INV: byRegion y campo traen solo baldosas donde se construye. La cordillera y el río son de su región (t.region: color, borde y selección) y no están en ninguna.
+  // INV: byRegion (ciudad) y campo se reparten las baldosas donde se construye. La cordillera y el río son de su región (t.region: color, borde y selección) y no están en ninguna.
   const byRegion = {}, campo = [];
   for (let j = 0; j < rows; j++) {
     for (let i = 0; i < cols; i++) {
       const ch = MASK[j][i];
       const region = CODE_TO_REGION[ch.toLowerCase()] ?? null;
-      const t = { i, j, ch, region, water: ch === '~', foreign: ch === '.', h: 0, idx: tiles.length, sierra: !!region && ch !== ch.toLowerCase(), rio: null };
+      const t = { i, j, ch, region, water: ch === '~', foreign: ch === '.', h: 0, idx: tiles.length, sierra: !!region && ch !== ch.toLowerCase(), rio: null, siembra: SIEMBRA[j][i] };
       // Alturas de la vista 2D: la cordillera arriba, los Andes a media altura.
       if (t.sierra) t.h = 2;
       else if (region === 'andina' || region === 'santanderes' || region === 'antioquia') t.h = 1;
@@ -90,13 +127,12 @@ export function buildMap() {
     }
   }
   for (const r of CAUCES) for (const [i, j] of baldosasDe(r)) { const t = at(i, j); t.rio = r.id; t.h = 0; }
-  for (const t of tiles) if (t.region && !t.sierra && !t.rio) (byRegion[t.region] ||= []).push(t);
+  for (const t of tiles) if (t.region && !t.sierra && !t.rio) (SIEMBRA[t.j][t.i] === ' ' ? (byRegion[t.region] ||= []) : campo).push(t);
   // Orden de ocupación: primero las baldosas cercanas a la capital (las ciudades crecen desde el centro).
   for (const [reg, list] of Object.entries(byRegion)) {
     const [cj, ci] = CAPITALS[reg];
     for (const t of list) t.dist = Math.hypot(t.i - ci, t.j - cj) + 1.5 * hash(t.i, t.j, 7);
     list.sort((a, b) => a.dist - b.dist);
-    campo.push(...list.splice(CIUDAD[reg]));
   }
   const capitals = {};
   for (const [reg, [cj, ci]] of Object.entries(CAPITALS)) capitals[reg] = at(ci, cj);

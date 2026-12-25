@@ -371,7 +371,7 @@ export function crearMateriales(ctx) {
   mats.emisivo = emisivo;
 
   // Material del campo de cultivo: surcos nítidos; el color de la parcela viaja en el atributo de vértice «color» y
-  // la dirección (0 = a lo largo de x, 1 = a lo largo de z) y el tipo (+2 = invernadero) en aSurco.
+  // la dirección (0 = a lo largo de x, 1 = a lo largo de z) y el tipo (+2 = invernadero, 4 = sin surcos, +5 = surcos sobre agua) en aSurco.
   mats.campo = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   mats.campo.onBeforeCompile = (sh) => {
     sh.uniforms.uDesat = uDesat;
@@ -385,12 +385,13 @@ float cdfB(float x, float lo, float hi){ float f = floor(x); return f * (hi - lo
 float cobB(float x, float w, float lo, float hi){ w = max(w, 1e-3); return (cdfB(x + 0.5 * w, lo, hi) - cdfB(x - 0.5 * w, lo, hi)) / w; }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
 {
-  float inv = step(1.5, vSurco);
-  float dirz = vSurco - 2.0 * inv;
+  float agua = step(4.5, vSurco), liso = step(3.5, vSurco) - agua, inv = step(1.5, vSurco) - agua - liso;
+  float dirz = vSurco - 2.0 * inv - 4.0 * liso - 5.0 * agua;
   float c = mix(vWPc.x, vWPc.z, dirz) / mix(0.042, 0.06, inv);
   float cw = fwidth(c);
   float fila = cobB(c, cw, 0.2, 0.8);
-  vec3 suelo = pow(vec3(0.30, 0.21, 0.13), vec3(2.2));
+  fila = max(fila, liso);
+  vec3 suelo = pow(mix(vec3(0.30, 0.21, 0.13), vec3(0.36, 0.52, 0.56), agua), vec3(2.2));
   vec3 cultivo = diffuseColor.rgb;
   vec3 techo = mix(cultivo, vec3(0.78, 0.82, 0.8), 0.7);
   diffuseColor.rgb = mix(suelo, mix(cultivo, techo, inv), fila);

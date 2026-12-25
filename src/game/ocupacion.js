@@ -4,6 +4,7 @@
 //      herramientas/ps5/ocupacion.mjs lo comprueba contra una copia fija del código viejo.
 // INV: no escribe en w ni llama al motor; solo lee. Los slots guardan una referencia (solo lectura) a la empresa.
 import { hash } from './map.js';
+import { sembrar } from './campo.js';
 
 // Slot  = { tile, born, sector, size, informal, region (id), firm (ref, solo lectura), dying? }
 // House = { tile, region, informal, unemployed }
@@ -19,10 +20,14 @@ export class Ocupacion {
     this.effects = [];            // solo para iso.js; la 3D usa cambios.arden y cambios.mudanzas
     this.seenFires = new Set();
     this.w = null;
-    // Baldosas apartadas por «en el terreno» (src/toque/reglas.js): { obras: Map idx → obra, casas: Map idx → { tile, informal }, lotes: Set idx, dentro: Map idx → interior }.
+    // Baldosas apartadas por «en el terreno» (src/toque/reglas.js): { obras: Map idx → obra, casas: Map idx → { tile, informal }, lotes: Set idx, dentro: Map idx → interior, campo: Map idx → baldosa del campo }.
     // INV: null en las demás partidas, y entonces nada de este archivo cambia.
     this.fijas = null;
+    this.usos = sembrar(map);
   }
+
+  // Qué hay en el campo: idx → { tile, uso, … }. En el terreno cambia con lo que se hace; en las demás partidas es siempre el mismo.
+  get campo() { return this.fijas?.campo ?? this.usos; }
 
   apartar(used) { if (this.fijas) for (const m of [this.fijas.obras, this.fijas.casas, this.fijas.lotes, this.fijas.dentro]) for (const idx of m.keys()) used.add(idx); }
 

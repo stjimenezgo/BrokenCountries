@@ -22,6 +22,7 @@ import { crearHumo } from './humo.js';
 import { crearEdificios } from './edificios.js';
 import { crearViviendas } from './viviendas.js';
 import { crearObras } from './obras.js';
+import { crearCampo } from './campo.js';
 import { crearInterior3D } from './interior.js';
 import { posDe } from '../../toque/interior.js';
 import { crearEventos } from './eventos.js';
@@ -49,6 +50,7 @@ export const CONTRATO = {
   edificios: { fn: ['aplicar', 'actualizar', 'anclaDe', 'baldosaDeInstancia', 'ocultar'], props: ['pickables'] },
   viviendas: { fn: ['aplicar', 'actualizar'] },
   obras: { fn: ['aplicar', 'actualizar', 'resaltar'] },
+  campo: { fn: ['aplicar', 'actualizar'] },
   interior: { fn: ['aplicar', 'actualizar', 'mirar'] },
   vegetacion: { fn: ['aplicar', 'actualizar', 'despejar'] },
   vias: { fn: ['aplicar', 'actualizar', 'ruta'], props: ['puertos'] },
@@ -75,7 +77,7 @@ export function comprobarContrato(nombre, api) {
 // Orden de creación (relieve y materiales siempre van primero). luz y camara son esenciales aun con lista blanca.
 const ORDEN = [
   ['luz', crearLuz], ['terreno', crearTerreno], ['marco', crearMarco], ['agua', crearAgua], ['vegetacion', crearVegetacion],
-  ['vias', crearVias], ['humo', crearHumo], ['edificios', crearEdificios], ['viviendas', crearViviendas], ['obras', crearObras], ['interior', crearInterior3D], ['eventos', crearEventos],
+  ['vias', crearVias], ['humo', crearHumo], ['edificios', crearEdificios], ['viviendas', crearViviendas], ['obras', crearObras], ['campo', crearCampo], ['interior', crearInterior3D], ['eventos', crearEventos],
   ['sociales', crearSociales], ['capas', crearCapas], ['etiquetas', crearEtiquetas], ['seleccion', crearSeleccion], ['camara', crearCamara],
 ];
 const ESENCIALES = new Set(['luz', 'camara']);

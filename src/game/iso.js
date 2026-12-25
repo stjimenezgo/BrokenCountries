@@ -11,6 +11,12 @@ const LAND = {
   pacifico: '#4e9b5c', llanos: '#c4c56c', vecino: '#cdb894',
 };
 const AMAZON = '#3f8a4f';
+// Por uso del campo (game/campo.js): color del suelo y seña: nada = surcos, 'hato' = animales, [oscuro, claro] = instalaciones.
+const CAMPO = {
+  cafe: ['#4f7a34'], banano: ['#6fa53c'], cana: ['#a6cc58'], papa: ['#7a8a48'], flores: ['#e39ab4'], arroz: ['#a9d06a'], palma: ['#5f8f35'], cacao: ['#7a6236'], pina: ['#c9b04a'], maiz: ['#d3c152'], coca: ['#8fd02f'],
+  ganado: ['#a8bd5a', 'hato'], leche: ['#74b04e', 'hato'], cabras: ['#cbb27a', 'hato'],
+  petroleo: ['#c2a678', ['#d9a22b', '#e8e8e4']], carbon: ['#4a4642', ['#232325', '#6b6b6e']], oro: ['#b98a56', ['#8a5a2c', '#e0b04a']], esmeraldas: ['#8f9a5a', ['#5a4a3c', '#1fb56a']], sal: ['#efe6e2', ['#d98fa6', '#ffffff']], minailegal: ['#a8783f', ['#2f6fd0', '#b5452e']],
+};
 
 // Paleta de capas (bajo = bueno → alto = malo).
 function ramp(x) {
@@ -192,6 +198,7 @@ export class IsoView {
       const s = byTile.get(t.idx);
       if (s) this.drawBuilding(t, s, now, strike);
       else if (houseAt.has(t.idx)) this.drawHouse(t, houseAt.get(t.idx));
+      else { const c = this.oc.campo.get(t.idx); if (c && c.uso !== 'monte') this.drawField(t, c.uso); }
     }
     for (const e of this.effects) this.drawEffect(e, now);
     this.oc.effects = this.oc.effects.filter((e) => now - e.t0 < e.dur);
@@ -295,6 +302,17 @@ export class IsoView {
       if (hs.informal) this.box(p.x + ox, p.y + oy, 6, 3, 5, '#9aa3a8', '#b8a98f', '#9c8f78');
       else this.box(p.x + ox, p.y + oy, 7, 3.5, 7, '#c8553d', '#efe6d8', '#d8cdb8');
     }
+  }
+
+  // Una baldosa del campo (game/campo.js): color del cultivo con sus surcos, o una seña de lo que se cría o se saca.
+  drawField(t, uso) {
+    const ctx = this.ctx, p = this.toScreen(t.i, t.j, t.h), [col, sena] = CAMPO[uso];
+    this.diamond(p.x, p.y, TW / 2 - 3, TH / 2 - 1.5); ctx.fillStyle = col; ctx.fill();
+    if (!sena) {
+      ctx.strokeStyle = 'rgba(40,60,20,0.4)'; ctx.lineWidth = 1;
+      for (let k = -3; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(p.x + k * 6 - 10, p.y + k * 3); ctx.lineTo(p.x + k * 6 + 10, p.y + k * 3); ctx.stroke(); }
+    } else if (sena === 'hato') { ctx.fillStyle = uso === 'cabras' ? '#6b4a2e' : '#ffffff'; for (const [x, y] of [[-12, -1], [-3, 4], [5, -4], [12, 1], [0, -1]]) ctx.fillRect(p.x + x, p.y + y, 4, 2.4); }
+    else { this.box(p.x - 6, p.y, 6, 3, 8, sena[0], sena[1], sena[0]); this.box(p.x + 9, p.y + 1, 4, 2, 4, sena[1], sena[0], sena[1]); }
   }
 
   drawBuilding(t, s, now, strike) {
