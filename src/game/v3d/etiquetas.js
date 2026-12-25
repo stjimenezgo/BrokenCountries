@@ -13,6 +13,7 @@
 // INV: con una capa activa las cifras se colocan PRIMERO (van pegadas a su columna, desplazamiento ≤ 1,5 alto de rótulo) y las fichas ceden.
 import * as THREE from 'three';
 import { aMundo, clamp } from './comun.js';
+import { NEIGHBOR } from '../../config.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 // Íconos de 16×16 (relleno currentColor). Propios y en el módulo: no dependen del sprite de la interfaz.
@@ -126,7 +127,7 @@ export function crearEtiquetas(ctx) {
       chips = chipsDe(r, reg, f.id);
     } else {
       const k = w.relocated.length;
-      nombre = 'País vecino estable'; cortoN = 'Vecino'; u = null;
+      nombre = cortoN = NEIGHBOR.name; u = null;
       sub = k ? `<b>${k}</b> ${k === 1 ? 'empresa que se fue' : 'empresas que se fueron'}` : 'sin empresas que se fueron';
     }
     const ucTexto = u == null ? '' : ` ${Math.round(u * 100)} %`;

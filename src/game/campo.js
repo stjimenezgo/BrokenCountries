@@ -54,12 +54,16 @@ export const RIOS = {
   atrato: ['Río Atrato', 'Por aquí se mueven la gente, la comida y la madera del Chocó.'],
   meta: ['Río Meta', 'Sale de la cordillera y cruza los Llanos hasta el Orinoco.'],
   guaviare: ['Río Guaviare', 'Parte la sabana y la selva.'],
+  orinoco: ['Río Orinoco', 'La frontera con Venezuela en los Llanos. Recibe al Meta y al Guaviare.'],
   caqueta: ['Río Caquetá', 'Corre por la selva hasta el Amazonas.'],
+  putumayo: ['Río Putumayo', 'La frontera con Ecuador y Perú en la selva. También llega al Amazonas.'],
 };
+// Hasta qué columna llega la cordillera Occidental en cada tramo de filas [última fila, columna]. INV: va con la MASK de map.js.
+const OCCIDENTAL = [[22, 14], [25, 13], [29, 12], [31, 11], [32, 10], [99, 9]];
 export function sierraDe(t) {
-  if (t.region === 'caribe') return t.i < 25 ? ['Sierra Nevada de Santa Marta', 'La montaña más alta del país, a la orilla del mar.'] : ['Serranía del Perijá', 'La frontera, en el filo.'];
-  if (t.i <= 9) return ['Cordillera Occidental', 'Separa el valle del Cauca de la selva del Pacífico.'];
-  if (t.j > 22 && t.i <= 16) return ['Macizo Colombiano', 'Aquí se abren las cordilleras. Nacen el Magdalena, el Cauca y el Caquetá.'];
-  if (t.i <= 14) return ['Cordillera Central', 'Volcanes nevados y laderas de café.'];
+  if (t.region === 'caribe') return t.i < 29 ? ['Sierra Nevada de Santa Marta', 'La montaña más alta del país, a la orilla del mar.'] : ['Serranía del Perijá', 'La frontera, en el filo.'];
+  if (t.i <= OCCIDENTAL.find(([f]) => t.j <= f)[1]) return ['Cordillera Occidental', 'Separa el valle del Cauca de la selva del Pacífico.'];
+  if (t.j > 30 && t.i <= 17) return ['Macizo Colombiano', 'Aquí se abren las cordilleras. Nacen el Magdalena, el Cauca y el Caquetá.'];
+  if (t.i <= 18) return ['Cordillera Central', 'Volcanes nevados y laderas de café.'];
   return ['Cordillera Oriental', 'De un lado, el altiplano; del otro, los Llanos.'];
 }

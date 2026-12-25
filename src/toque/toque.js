@@ -2,6 +2,7 @@
 // INV: solo con la vista 3D (usa vista.resaltar y vista.puntoDe). El país se sigue gobernando con las ventanas de siempre.
 import * as R from './reglas.js';
 import { BORDERS } from '../config.js';
+import { vendeRegion } from '../comercio.js';
 import { MEDIO } from '../game/map.js';
 import { CASAS, CLIMA, casaDe } from '../game/clima.js';
 import { FAMILIAS, RIOS, USOS, nombreDeUso, sierraDe, textoDeUso } from '../game/campo.js';
@@ -180,6 +181,12 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     return `<h3>Grupos armados${V.length ? ' y fronteras' : ''}</h3><ul class="tq-pesa"><li>Fuerza de los grupos armados: <b class="${n > 100 ? 'ba' : n < 100 ? 'su' : ''}">${n}</b> (al comenzar, 100).</li><li>Cada año la violencia desplaza a <b>${num(1e4 * r.desplaza)}</b> de cada 10.000 personas.</li><li>La gente estudia en promedio <b>${num(r.escolaridad, 1)} años</b>.</li>
       ${V.map((v) => `<li>Frontera con ${v.name}: tensión de <b>${num(100 * v.T)}</b> sobre 100 (al comenzar, ${num(100 * v.T0)})${v.cerrada ? ', <b class="ba">cerrada</b>' : ''}.</li>`).join('')}</ul>`;
   }
+  // Lo que la región vende a otros países, lo mismo que el panel de región.
+  function ventas() {
+    if (!Q.w.com) return '';
+    const v = vendeRegion(Q.w, T.region), n = (x) => `<b class="${x > 1.02 ? 'su' : x < 0.98 ? 'ba' : ''}">${Math.round(100 * x)}</b>`;
+    return `<h3>Lo que vende a otros países</h3><ul class="tq-pesa"><li>En total: ${n(v.va)} (al comenzar, 100).</li>${v.productos.map((p) => `<li>${p.name}: ${n(p.va)}.</li>`).join('')}</ul>`;
+  }
   function delCampo({ tile, c }) {
     const t = Q.w.t, f = USOS[c.uso].familia, falta = c.obra && c.obra.listaEn - t, y = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0]);
     const tiene = [c.asistido && 'asistencia técnica', c.vacuna >= t && 'el hato vacunado', c.agua && 'el agua limpia', c.regalias >= t && 'las regalías ya cobradas', c.guarda && 'guardabosques'].filter(Boolean);
@@ -199,7 +206,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
         ${f.historia[0] ? `<small class="${f.historia[0].bueno ? 'su' : 'ba'}">${fecha(f.historia[0].t)}: ${f.historia[0].texto}</small>` : ''}
       </button>`;
     }).join('')}
-    ${campo()}${frontera()}${riesgos([...T.barrios.values()], 'se dañarían')}
+    ${campo()}${frontera()}${ventas()}${riesgos([...T.barrios.values()], 'se dañarían')}
     <p class="tq-guia">Toca un barrio para entrar y construir lote por lote, o un negocio para entrar y mejorarlo puesto por puesto. El campo y los edificios de la ciudad también se tocan. ${R.lotesLibres(T).length ? '' : 'Aquí no quedan lotes libres: para construir hay que comprar un predio.'}</p>`;
   }
 

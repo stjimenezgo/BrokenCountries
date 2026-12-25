@@ -98,7 +98,7 @@ export function crearCamara(ctx) {
   };
   const aspecto = () => (ctx.tam.ancho || 1) / (ctx.tam.alto || 1);
   const vertical = () => aspecto() < 0.8;
-  const rumbo = () => (vertical() ? 10 * RAD : 45 * RAD);   // en vertical, casi derecho: el país es más alto que ancho
+  const rumbo = () => 10 * RAD;   // casi derecho, con el norte arriba: así se reconoce el país (a 45° Colombia no se parece a su mapa)
   const suelo = (x, z) => Math.max(0, relieve.alturaEn(x, z));
 
   // Zona segura en px (con el panel de región como inset derecho si se pide) y su centro.

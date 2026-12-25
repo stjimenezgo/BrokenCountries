@@ -1,12 +1,14 @@
 // Controlador del juego: une el motor (model.js) con la vista del mapa (3D o clásica) y la interfaz de consola.
 import { createWorld, step, setPolicy, actions } from '../model.js';
-import { DEFAULT_POLICY, LEVERS, TOGGLES, SECTORS, SECTOR_KEYS, LENDER_TYPES, REGIONS, P } from '../config.js';
+import { DEFAULT_POLICY, LEVERS, TOGGLES, SECTORS, SECTOR_KEYS, LENDER_TYPES, REGIONS, BORDERS, NEIGHBOR, P } from '../config.js';
 import { STRATEGIES } from '../experiments.js';
 import { crearVista } from './vista.js';
 import { leerPrueba } from './escenas.js';
 import { advise } from './advisors.js';
 import { crearControl, formulario, leerFormulario } from '../mesa/mesa.js';
 import { crearTerreno } from '../toque/toque.js';
+import { filasPais, pintarComercio } from './comercio.js';
+import { alternarAcuerdo, vendeRegion } from '../comercio.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -66,7 +68,7 @@ function newGame({ seed = 1, preset = 'statu_quo', ideology = '', mundo = null }
   const S = STRATEGIES.find((s) => s.id === preset) ?? STRATEGIES[0];
   if (!mundo) mesa.terminar();
   terreno.terminar();
-  G.w = mundo ?? createWorld({ seed, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} }, fronteras: true });
+  G.w = mundo ?? createWorld({ seed, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} }, fronteras: true, comercio: true });
   G.base = { ...G.w.policy };
   G.ideology = ideology;
   G.preset = preset;
@@ -248,6 +250,7 @@ function refresh() {
   if (!$('#win-debt').hidden) renderDebt();
   if (!$('#win-charts').hidden) renderChart();
   if (!$('#win-laws').hidden) renderLaws();
+  if (!$('#win-trade').hidden) renderTrade();
   if (!$('#win-advisors').hidden) renderAdvisors();
   renderAdviceBadge();
 }
@@ -358,7 +361,7 @@ function refsCabeza(box) {
   return { h2: box.querySelector('h2'), sub: box.querySelector('.sub'), pk: box.querySelector('.rg-peek .k'), pb: box.querySelector('.rg-peek b') };
 }
 
-// El panel se construye al CAMBIAR de región (o al pasar a «vecino») y después solo se actualizan textos, clases y estilos.
+// El panel se construye al CAMBIAR de región (o al pasar a un país vecino) y después solo se actualizan textos, clases y estilos.
 function construirRegion(box) {
   box.innerHTML = CABEZA_REGION(`
     <div class="rg-cifras">
@@ -375,6 +378,7 @@ function construirRegion(box) {
     <div class="sect">Empresas por sector</div>
     <div class="rg-mezcla" aria-hidden="true">${SECTOR_KEYS.map((k) => `<i data-sec="${k}" style="background:${SECTORS[k].color}"></i>`).join('')}</div>
     <div class="chips">${SECTOR_KEYS.map((k) => `<span data-sec="${k}"><i style="background:${SECTORS[k].color}"></i>${SECTOR_CORTO(k)} <b></b></span>`).join('')}</div>
+    ${G.w.com ? '<div class="sect">Lo que vende a otros países <span>(base = 100)</span></div><div class="chips" data-f="vende"></div>' : ''}
     <div class="sect">Prioridad de inversión</div>
     <div class="law"><div class="lab"><span>Infraestructura, educación, policía, salud y bomberos</span><b id="focus-v"></b></div>
       <input type="range" id="focus" min="0.25" max="3" step="0.25" value="1">
@@ -382,7 +386,7 @@ function construirRegion(box) {
   const f = (n) => box.querySelector(`[data-f="${n}"]`);
   H.reg = {
     id: G.selected, vecino: false, ...refsCabeza(box),
-    f: { u: f('u'), inf: f('inf'), crimen: f('crimen'), rcap: f('rcap'), d: f('d'), epi: f('epi'), armados: f('armados'), desplaza: f('desplaza'), escolar: f('escolar') },
+    f: { u: f('u'), inf: f('inf'), crimen: f('crimen'), rcap: f('rcap'), d: f('d'), epi: f('epi'), armados: f('armados'), desplaza: f('desplaza'), escolar: f('escolar'), vende: f('vende') },
     med: Object.fromEntries(MEDIDORES.map(([k]) => { const m = box.querySelector(`.med[data-m="${k}"]`); return [k, { el: m, b: m.querySelector('b'), i: m.querySelector('.meter i') }]; })),
     mix: Object.fromEntries(SECTOR_KEYS.map((k) => [k, box.querySelector(`.rg-mezcla i[data-sec="${k}"]`)])),
     chip: Object.fromEntries(SECTOR_KEYS.map((k) => [k, box.querySelector(`.chips span[data-sec="${k}"] b`)])),
@@ -390,35 +394,40 @@ function construirRegion(box) {
   };
   H.reg.focus.addEventListener('input', (e) => {
     const v = +e.target.value, id = G.selected;
-    if (!id || id === 'vecino') return;
+    if (!id || !REGIONS.some((r) => r.id === id)) return;
     G.w.policy.focus = { ...G.w.policy.focus, [id]: v };
     setText(H.reg.focusV, `${num(v, 2)}×`);
   });
 }
 
+// Un país con frontera. Ecuador es además la región 'vecino' del mapa: allá se mudan las empresas.
+const PAIS = (id) => (id === 'vecino' ? NEIGHBOR.id : BORDERS.some((b) => b.id === id) ? id : null);
 function construirVecino(box) {
   const fila = (k, f) => `<div class="kvr"><span class="k">${k}</span><b ${f ? `data-f="${f}"` : ''}></b></div>`;
+  const id = PAIS(G.selected), muda = id === NEIGHBOR.id, F = filasPais(G.w, id, { num, pct }), lista = (L, k) => `<div class="rg-lista">${L.map(([n], i) => fila(n, k + i)).join('')}</div>`;
   box.innerHTML = CABEZA_REGION(`
+    <p class="rg-nota hint">${F.limite}</p><div class="sect">Frontera</div>${lista(F.frontera, 'fr')}<div class="sect">Comercio</div>${lista(F.comercio, 'co')}${muda ? `
+    <div class="sect">Empresas que se mudan allá</div>
     <div class="rg-lista">${fila('Renta de empresas', '')}${fila('Prima de riesgo', '')}${fila('Costo laboral / salario', '')}${fila('Empresas que se mudaron', 'n')}</div>
     <div class="sect">Por sector</div>
     <div class="chips">${SECTOR_KEYS.map((k) => `<span data-sec="${k}" hidden><i style="background:${SECTORS[k].color}"></i>${SECTOR_CORTO(k)} <b></b></span>`).join('')}<span data-sec="ninguna">Ninguna todavía</span></div>
-    <p class="rg-nota hint">Desde allá siguen vendiéndote, pero pagan impuestos y empleo afuera. Se van cuando el valor de producir allá (menos lo que pierden al mudarse) supera al de quedarse.</p>`);
-  const b = box.querySelectorAll('.rg-lista b');
-  b[0].textContent = '25\u00a0% (no cambia)'; b[1].textContent = '+2 pp sobre la tasa mundial'; b[2].textContent = '1,30 (aquí 1,44)';
+    <p class="rg-nota hint">Desde allá siguen vendiéndote, pero pagan impuestos y empleo afuera. Se van cuando el valor de producir allá (menos lo que pierden al mudarse) supera al de quedarse.</p>` : ''}`);
+  const f = (n) => box.querySelector(`[data-f="${n}"]`), b = [...box.querySelectorAll('.rg-lista b:not([data-f])')];
+  if (muda) { b[0].textContent = '25\u00a0% (no cambia)'; b[1].textContent = '+2 pp sobre la tasa mundial'; b[2].textContent = '1,30 (aquí 1,44)'; }
   H.reg = {
-    id: 'vecino', vecino: true, ...refsCabeza(box), n: b[3],
+    id: G.selected, vecino: true, ...refsCabeza(box), n: f('n'), fr: F.frontera.map((_, i) => f(`fr${i}`)), co: F.comercio.map((_, i) => f(`co${i}`)),
     chip: Object.fromEntries(SECTOR_KEYS.map((k) => [k, box.querySelector(`.chips span[data-sec="${k}"]`)])), ninguna: box.querySelector('.chips span[data-sec="ninguna"]'),
   };
-  setText(H.reg.h2, 'País vecino estable');
-  setText(H.reg.sub, 'No lo gobiernas. Compite contigo por las empresas.');
-  setText(H.reg.pk, 'Se mudaron');
+  setText(H.reg.h2, BORDERS.find((x) => x.id === id).name);
+  setText(H.reg.sub, muda ? 'País vecino. Compite contigo por las empresas.' : 'País vecino. No lo gobiernas.');
+  setText(H.reg.pk, 'Tensión');
 }
 
 function renderRegion() {
   if (mesa.activa) { mesa.verRegion(G.selected); return; }
   const box = $('#g-region'), w = G.w;
   const r = w.regions.find((x) => x.id === G.selected);
-  const vecino = !r && G.selected === 'vecino';
+  const vecino = !r && !!PAIS(G.selected);
   if (!r && !vecino) {
     if (!box.hidden) { box.hidden = true; box.classList.remove('abierto'); H.reg = null; medirZonaSegura(); setTimeout(medirZonaSegura, 450); }
     return;
@@ -433,10 +442,12 @@ function renderRegion() {
   if (vecino) {
     const por = {};
     for (const f of w.relocated) por[f.sector] = (por[f.sector] || 0) + 1;
-    setText(R.n, String(w.relocated.length));
-    setText(R.pb, String(w.relocated.length));
-    for (const k of SECTOR_KEYS) { R.chip[k].toggleAttribute('hidden', !por[k]); if (por[k]) setText(R.chip[k].querySelector('b'), String(por[k])); }
-    R.ninguna.toggleAttribute('hidden', w.relocated.length > 0);
+    const F = filasPais(w, PAIS(G.selected), { num, pct });
+    for (const [L, E] of [[F.frontera, R.fr], [F.comercio, R.co]]) L.forEach(([, v, mal], i) => { setText(E[i], v); E[i].classList.toggle('mal', !!mal); });
+    setText(R.pb, F.frontera[1][1]);
+    if (R.n) setText(R.n, String(w.relocated.length));
+    if (R.n) for (const k of SECTOR_KEYS) { R.chip[k].toggleAttribute('hidden', !por[k]); if (por[k]) setText(R.chip[k].querySelector('b'), String(por[k])); }
+    R.ninguna?.toggleAttribute('hidden', w.relocated.length > 0);
   } else {
     const bySector = Object.fromEntries(SECTOR_KEYS.map((k) => [k, 0]));
     for (const f of w.firms) if (f.region === r.idx) bySector[f.sector]++;
@@ -447,6 +458,7 @@ function renderRegion() {
     setText(R.f.u, pct(r.u)); setText(R.f.inf, pct(r.informality, 0)); setText(R.f.crimen, String(Math.round((r.crime / r.crimeBase) * 100)));
     setText(R.f.rcap, pct(r.rcap)); setText(R.f.d, String(Math.round(r.d * 100)));
     if (w.fr) { setText(R.f.armados, String(Math.round(r.armados * 100))); setText(R.f.desplaza, `${num(r.desplaza * 100, r.desplaza < 0.001 ? 2 : 1)}\u00a0%`); setText(R.f.escolar, num(r.escolaridad, 1)); }
+    if (w.com) { const t = vendeRegion(w, r).productos.map((x) => `<span>${x.name} <b class="${x.va < 0.95 ? 'mal' : ''}">${Math.round(x.va * 100)}</b></span>`).join(''); if (R.f.vende._t !== t) R.f.vende.innerHTML = R.f.vende._t = t; }
     R.f.epi.toggleAttribute('hidden', !(r.sick > 0.01));
     for (const [k, , max] of MEDIDORES) {
       const m = R.med[k], v = r[k], ratio = Math.max(0, Math.min(1, v / max));
@@ -602,6 +614,8 @@ function bindControls(root, rerender) {
 }
 
 // ------------------------------------------------------------ leyes
+
+const renderTrade = () => pintarComercio(G.w, $('#trade-body'), { num, pct });
 
 function construirLeyes() {
   const law = (k) => {
@@ -1004,10 +1018,11 @@ function openWin(name) {
   for (const x of $$('.win')) if (x.id !== `win-${name}`) x.hidden = true;
   const win = $(`#win-${name}`);
   // Las ventanas donde se decide paran el tiempo; closeWins lo reanuda a la misma velocidad.
-  if (['budget', 'laws', 'debt'].includes(name) && G.speed > 0) { G.pausaVentana = G.speed; setSpeed(0); }
+  if (['budget', 'laws', 'debt', 'trade'].includes(name) && G.speed > 0) { G.pausaVentana = G.speed; setSpeed(0); }
   if (name === 'budget') renderBudget();
   if (name === 'laws') renderLaws();
   if (name === 'debt') renderDebt();
+  if (name === 'trade') renderTrade();
   if (name === 'news') renderNews();
   if (name === 'advisors') renderAdvisors();
   win.hidden = false;
@@ -1215,6 +1230,10 @@ function init() {
     if (law) { setPolicy(G.w, { [law.dataset.k]: +e.target.value }); setText(law.querySelector('b'), fmtLever(lever(law.dataset.k), +e.target.value)); notaTramites(); }
   });
   $('#laws-body').addEventListener('change', (e) => { if (e.target.dataset.tog) setPolicy(G.w, { [e.target.dataset.tog]: e.target.checked }); });
+  $('#trade-body').addEventListener('click', (e) => {
+    const id = e.target.closest('[data-acuerdo]')?.dataset.acuerdo;
+    if (id) { setPolicy(G.w, { acuerdos: alternarAcuerdo(G.w, id) }); renderTrade(); }
+  });
   $('#debt-body').addEventListener('input', (e) => { if (e.target.id === 'haircut') setText($('#haircut-v'), pct(+e.target.value, 0)); });
   $('#mesa-form').innerHTML = formulario(REGIONS);
   $('#mesa-form').addEventListener('input', () => { $('#mesa-falta').hidden = true; });
@@ -1235,8 +1254,8 @@ function init() {
     if (e.key === 'Escape') { closeWins(); return; }
     if (document.body.classList.contains('en-titulo')) return;   // en el título no hay mapa ni ventanas que abrir
     if (e.code === 'Space') { e.preventDefault(); setSpeed(G.speed ? 0 : G.resume); }
-    const k = { a: 'advisors', b: 'budget', l: 'laws', d: 'debt', g: 'charts', p: 'news' }[e.key.toLowerCase()];
-    if (mesa.activa && ['advisors', 'budget', 'laws', 'debt'].includes(k)) return;
+    const k = { a: 'advisors', b: 'budget', l: 'laws', d: 'debt', c: 'trade', g: 'charts', p: 'news' }[e.key.toLowerCase()];
+    if (mesa.activa && ['advisors', 'budget', 'laws', 'debt', 'trade'].includes(k)) return;
     if (k) openWin(k);
     if (e.key === '+' || e.key === '=') iso.zoomBy(1.25);
     if (e.key === '-') iso.zoomBy(0.8);
@@ -1285,15 +1304,15 @@ function init() {
 // Clics y puntero de la vista (se vuelven a conectar al cambiar de nivel de calidad en vivo).
 function conectarVista() {
   if (iso.oc) iso.oc.fijas = terreno.fijas;   // la vista nueva trae otra Ocupacion
-  iso.onSelect = (id, tile, sx, sy) => { if (terreno.activa && terreno.tocar(id, tile, sx, sy)) { id = null; $('#g-tip').hidden = true; } G.selected = iso.selected = id; renderRegion(); medirZonaSegura(); };
+  iso.onSelect = (id, tile, sx, sy) => { if (terreno.activa && terreno.tocar(id, tile, sx, sy)) { id = null; $('#g-tip').hidden = true; } else if (!mesa.activa) id ??= tile?.pais ?? null; G.selected = iso.selected = id; renderRegion(); medirZonaSegura(); };
   iso.onHover = (t, x, y) => {
     const tip = $('#g-tip');
-    const r = t && G.w.regions.find((q) => q.id === t.region), toque = terreno.activa ? terreno.encima(t, x, y) : null;
-    if (!t || (!r && t.region !== 'vecino')) { tip.hidden = true; return; }
+    const r = t && G.w.regions.find((q) => q.id === t.region), v = t && !r && G.w.fr?.paises.find((q) => q.id === t.pais), toque = terreno.activa ? terreno.encima(t, x, y) : null;
+    if (!t || (!r && !v)) { tip.hidden = true; return; }
     tip.hidden = false;
     tip.innerHTML = toque ?? (r
       ? `<b>${r.name}</b><br>Desempleo ${pct(r.u)} · informalidad ${pct(r.informality, 0)}<br>Crimen ${Math.round((r.crime / r.crimeBase) * 100)} · salud ${num(r.health, 2)}<br><span class="muted">Clic para ver y priorizar inversión</span>`
-      : `<b>País vecino estable</b><br>${G.w.relocated.length} empresas se mudaron aquí`);
+      : `<b>${v.name}</b><br>Tensión ${Math.round(100 * v.T)} de 100${v.cerrada ? ' · frontera cerrada' : ''}${t.region ? `<br>${G.w.relocated.length} empresas se mudaron aquí` : ''}<br><span class="muted">Clic para ver la frontera y el comercio</span>`);
     tip.style.left = `${Math.min(x + 14, $('#g-stage').clientWidth - 250)}px`;
     tip.style.top = `${y + 14}px`;
   };

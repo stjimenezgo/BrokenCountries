@@ -32,7 +32,8 @@ export const SECTORS = {
 };
 
 export const NEIGHBOR = {
-  name: 'País vecino estable',
+  id: 'ecuador',
+  name: 'Ecuador',    // el país de al lado adonde se mudan las empresas: estable y con renta de 25 %
   corpTax: 0.25,      // renta empresarial estable
   riskPremium: 0.02,  // prima sobre la tasa mundial (anual)
   laborCost: 1.30,    // costo laboral total / salario (Colombia formal ≈ 1.44)
@@ -67,6 +68,91 @@ export const TERRITORY = {
   pacifico:    { coca: 0.465, armados: 0.35, desplaza: 0.0165, superior: 0.20, anios: 7.2,  cobertura: 0.652 },
   llanos:      { coca: 0.217, armados: 0.20, desplaza: 0.0129, superior: 0.15, anios: 5.8,  cobertura: 0.676 },
 };
+
+// Comercio exterior (src/comercio.js, docs/MODELO.md sección 20). Solo entra con createWorld({ comercio: true }).
+// INV: las listas de PRODUCTOS y de P.comercio.importa van en este orden de socios.
+// recargo: lo que un socio cobra encima de lo pactado (base: hoy; alto: si lo sube). tierra: lo que se le vende pasa por la frontera y un cierre lo frena.
+export const SOCIOS = [
+  { id: 'eeuu', name: 'Estados Unidos', recargo: { base: 0.125, alto: 0.25, sube: 0.02, baja: 0.10, por: 'coca', razon: 'reclama por la cocaína que sale' } },
+  { id: 'ue', name: 'Unión Europea y vecinos' },
+  { id: 'ecuador', name: 'Ecuador', tierra: true, recargo: { base: 0, alto: 0.30, sube: 0.02, baja: 0.25, por: 'tension', razon: 'reclama por la seguridad en la frontera' } },
+  { id: 'peru', name: 'Perú' }, { id: 'venezuela', name: 'Venezuela', tierra: true }, { id: 'brasil', name: 'Brasil y Mercosur' }, { id: 'panama', name: 'Panamá' }, { id: 'mexico', name: 'México' },
+  { id: 'chile', name: 'Chile' }, { id: 'china', name: 'China' }, { id: 'cac', name: 'Centroamérica y Caribe' }, { id: 'resto', name: 'Otros países' },
+];
+// aviso: trimestres entre la denuncia y el día en que deja de regir. tarda: trimestres para firmarlo y aprobarlo. recargo: true = no baja el arancel, quita el recargo.
+export const ACUERDOS = [
+  { id: 'eeuu', name: 'el TLC con Estados Unidos', corto: 'TLC con Estados Unidos', nota: 'Rige desde 2012.', socios: ['eeuu'], vigente: true, aviso: 2, tarda: 15 },
+  { id: 'reciproco', name: 'el acuerdo recíproco con Estados Unidos', corto: 'Acuerdo recíproco con Estados Unidos', nota: 'Marco anunciado en diciembre de 2026, sin firmar. Quita el recargo del 12,5 %; el del acero y el aluminio sigue.', socios: ['eeuu'], vigente: false, aviso: 2, tarda: 4, recargo: true },
+  { id: 'ue', name: 'el acuerdo con la Unión Europea', corto: 'Unión Europea, Reino Unido y Suiza', nota: 'Rigen desde 2013, 2022 y 2011. El banano sigue pagando 75 euros por tonelada.', socios: ['ue'], vigente: true, aviso: 2, tarda: 15 },
+  { id: 'can', name: 'la Comunidad Andina', corto: 'Comunidad Andina', nota: 'Con Ecuador, Perú y Bolivia. Todo entra sin arancel.', socios: ['ecuador', 'peru'], vigente: true, aviso: 20, tarda: 15 },
+  { id: 'alianza', name: 'la Alianza del Pacífico', corto: 'Alianza del Pacífico', nota: 'Con México, Chile y Perú, desde 2016.', socios: ['mexico', 'chile', 'peru'], vigente: true, aviso: 2, tarda: 13 },
+  { id: 'mercosur', name: 'el acuerdo con Mercosur', corto: 'Acuerdo con Mercosur', nota: 'Con Brasil, Argentina, Uruguay y Paraguay, desde 2017.', socios: ['brasil'], vigente: true, aviso: 5, tarda: 6 },
+  { id: 'cac', name: 'los acuerdos con Centroamérica y el Caribe', corto: 'Centroamérica y el Caribe', nota: 'Con Guatemala, El Salvador, Honduras, Costa Rica y Caricom. Rebaja parcial.', socios: ['cac'], vigente: true, aviso: 2, tarda: 14 },
+  { id: 'venezuela', name: 'el acuerdo con Venezuela', corto: 'Acuerdo con Venezuela', nota: 'De alcance parcial, desde 2012.', socios: ['venezuela'], vigente: true, aviso: 2, tarda: 8 },
+  { id: 'panama', name: 'el TLC con Panamá', corto: 'TLC con Panamá', nota: 'Firmado en 2013 y nunca tramitado en el Congreso.', socios: ['panama'], vigente: false, aviso: 2, tarda: 11 },
+  { id: 'china', name: 'un acuerdo con China', corto: 'Acuerdo con China', nota: 'No hay acuerdo ni negociación.', socios: ['china'], vigente: false, aviso: 2, tarda: 15 },
+];
+// Lo que se exporta sin minas, petróleo ni oro. x: parte del PIB. us: recargo medio que paga hoy en Estados Unidos y qué parte paga el general de 12,5 %.
+// Por socio: parte de las ventas, arancel sin acuerdo y arancel con acuerdo.
+const producto = (id, name, sector, x, regiones, us, parte, sin, con) => ({ id, name, sector, x, regiones, us, destinos: Object.fromEntries(SOCIOS.flatMap((s, i) => (parte[i] > 0 ? [[s.id, { parte: parte[i], sin: sin[i], con: con[i] }]] : []))) });
+export const PRODUCTOS = [
+  producto('cafe', 'Café', 'agro', 0.0141, { andina: 0.34, antioquia: 0.31, pacifico: 0.22, santanderes: 0.09, caribe: 0.04 }, [0, 0],
+    [0.397, 0.29, 0.009, 0.002, 0, 0.005, 0, 0.018, 0.007, 0.026, 0.005, 0.241],
+    [0, 0, 0.152, 0.101, 0.108, 0.105, 0.115, 0.224, 0.06, 0.121, 0.1, 0],
+    [0, 0, 0, 0, 0.002, 0, 0.115, 0.008, 0, 0.121, 0.05, 0]),
+  producto('flores', 'Flores', 'agro', 0.0053, { andina: 0.82, antioquia: 0.18 }, [0.125, 1],
+    [0.785, 0.109, 0.003, 0, 0, 0.002, 0.003, 0, 0.006, 0.002, 0.002, 0.088],
+    [0.061, 0.041, 0.199, 0.06, 0.099, 0.099, 0.054, 0.199, 0.06, 0.105, 0.038, 0.053],
+    [0, 0, 0, 0, 0.064, 0, 0.054, 0, 0, 0.105, 0.019, 0.053]),
+  producto('banano', 'Banano', 'agro', 0.0034, { antioquia: 0.61, caribe: 0.39 }, [0, 0],
+    [0.213, 0.766, 0, 0, 0, 0.001, 0, 0, 0, 0, 0.001, 0.019],
+    [0.001, 0.17, 0.25, 0.06, 0.106, 0.1, 0.116, 0.2, 0.06, 0.128, 0.151, 0.067],
+    [0, 0.11, 0, 0, 0, 0, 0.116, 0.144, 0, 0.128, 0.075, 0.067]),
+  producto('azucar', 'Azúcar', 'agro', 0.001, { pacifico: 0.96, antioquia: 0.02, llanos: 0.02 }, [0.002, 0.02],
+    [0.298, 0.187, 0.088, 0.113, 0.001, 0, 0.002, 0.001, 0.101, 0, 0.131, 0.078],
+    [0.002, 0.181, 0.155, 0, 0.39, 0.16, 0.328, 0.005, 0.06, 0.287, 0.146, 0.126],
+    [0.001, 0, 0, 0, 0, 0.111, 0.328, 0.004, 0.04, 0.287, 0.073, 0.126]),
+  producto('palma', 'Aceite de palma', 'agro', 0.0018, { llanos: 0.47, caribe: 0.27, santanderes: 0.23, pacifico: 0.03 }, [0.125, 1],
+    [0.022, 0.284, 0.033, 0, 0.029, 0.117, 0.008, 0.223, 0.004, 0.001, 0.135, 0.144],
+    [0, 0.072, 0.188, 0.046, 0.4, 0.1, 0.088, 0.033, 0.06, 0.118, 0.069, 0.077],
+    [0, 0, 0, 0, 0.075, 0, 0.088, 0, 0, 0.118, 0.034, 0.077]),
+  producto('frutas', 'Aguacate y otras frutas', 'agro', 0.0014, { antioquia: 0.55, andina: 0.25, pacifico: 0.09, santanderes: 0.08, caribe: 0.03 }, [0.002, 0.01],
+    [0.367, 0.548, 0.002, 0, 0, 0.002, 0.003, 0, 0.001, 0.015, 0.02, 0.042],
+    [0.005, 0.114, 0.248, 0.061, 0.149, 0.1, 0.116, 0.184, 0.06, 0.128, 0.151, 0.067],
+    [0, 0, 0, 0, 0.001, 0, 0.116, 0, 0, 0.128, 0.075, 0.067]),
+  producto('carne', 'Carne y ganado', 'agro', 0.0008, { caribe: 0.59, santanderes: 0.35, andina: 0.06 }, [0.125, 1],
+    [0.001, 0, 0.041, 0, 0.029, 0, 0.001, 0.002, 0.026, 0.253, 0.026, 0.621],
+    [0.045, 0.154, 0.141, 0.06, 0.064, 0.064, 0.189, 0.133, 0.06, 0.132, 0.175, 0.158],
+    [0, 0, 0, 0, 0.004, 0, 0.189, 0.072, 0.004, 0.132, 0.087, 0.158]),
+  producto('procesados', 'Alimentos procesados', 'agro', 0.0038, { antioquia: 0.34, andina: 0.28, pacifico: 0.2, caribe: 0.09, santanderes: 0.09 }, [0.064, 0.51],
+    [0.313, 0.108, 0.089, 0.048, 0.137, 0.013, 0.035, 0.031, 0.028, 0.006, 0.117, 0.075],
+    [0.054, 0.113, 0.209, 0.033, 0.184, 0.152, 0.17, 0.078, 0.06, 0.184, 0.12, 0.109],
+    [0.003, 0, 0, 0, 0.009, 0.028, 0.17, 0.002, 0, 0.184, 0.06, 0.109]),
+  producto('otros_agro', 'Pescado, lácteos y otros', 'agro', 0.0011, { andina: 0.39, antioquia: 0.29, caribe: 0.15, pacifico: 0.13, santanderes: 0.04 }, [0.107, 0.85],
+    [0.475, 0.069, 0.066, 0.028, 0.095, 0.019, 0.012, 0.002, 0.031, 0.002, 0.092, 0.109],
+    [0.031, 0.167, 0.186, 0.015, 0.139, 0.104, 0.184, 0.139, 0.06, 0.106, 0.178, 0.491],
+    [0.001, 0, 0, 0, 0.027, 0.001, 0.184, 0.029, 0, 0.106, 0.089, 0.491]),
+  producto('confecciones', 'Textiles y confecciones', 'manufactura', 0.0016, { antioquia: 0.43, andina: 0.32, pacifico: 0.12, caribe: 0.11, santanderes: 0.02 }, [0.125, 1],
+    [0.299, 0.05, 0.17, 0.078, 0.037, 0.033, 0.023, 0.111, 0.029, 0.011, 0.123, 0.036],
+    [0.122, 0.091, 0.212, 0.1, 0.317, 0.316, 0.066, 0.186, 0.06, 0.069, 0.114, 0.083],
+    [0.001, 0, 0, 0, 0.036, 0.004, 0.066, 0, 0.001, 0.069, 0.057, 0.083]),
+  producto('quimicos', 'Plásticos y químicos', 'manufactura', 0.0066, { caribe: 0.62, andina: 0.14, antioquia: 0.13, pacifico: 0.09, santanderes: 0.02 }, [0.079, 0.63],
+    [0.134, 0.027, 0.099, 0.067, 0.079, 0.309, 0.017, 0.083, 0.035, 0.002, 0.132, 0.016],
+    [0.043, 0.046, 0.027, 0.019, 0.127, 0.124, 0.011, 0.033, 0.06, 0.063, 0.019, 0.014],
+    [0.001, 0, 0, 0, 0.025, 0.003, 0.011, 0, 0.001, 0.063, 0.01, 0.014]),
+  producto('farma', 'Medicinas y cosméticos', 'manufactura', 0.0034, { andina: 0.5, pacifico: 0.33, antioquia: 0.11, caribe: 0.06 }, [0.115, 0.92],
+    [0.051, 0.015, 0.198, 0.171, 0.093, 0.049, 0.057, 0.102, 0.065, 0, 0.179, 0.02],
+    [0.005, 0.046, 0.132, 0.059, 0.147, 0.147, 0.011, 0.079, 0.06, 0.063, 0.019, 0.014],
+    [0.002, 0, 0, 0, 0.011, 0.01, 0.011, 0, 0.005, 0.063, 0.01, 0.014]),
+  producto('vehiculos', 'Vehículos y autopartes', 'manufactura', 0.0011, { antioquia: 0.53, andina: 0.31, pacifico: 0.09, caribe: 0.07 }, [0.158, 0.66],
+    [0.119, 0.006, 0.274, 0.038, 0.032, 0.148, 0.008, 0.24, 0.081, 0.001, 0.036, 0.017],
+    [0.041, 0.051, 0.161, 0.026, 0.18, 0.277, 0.037, 0.211, 0.059, 0.089, 0.049, 0.025],
+    [0, 0, 0, 0, 0.002, 0, 0.037, 0, 0, 0.089, 0.024, 0.025]),
+  producto('otras_manuf', 'Metal, eléctricos, papel y muebles', 'manufactura', 0.0101, { andina: 0.31, caribe: 0.29, antioquia: 0.23, pacifico: 0.14, santanderes: 0.03 }, [0.305, 0.24],
+    [0.376, 0.022, 0.101, 0.06, 0.058, 0.056, 0.028, 0.077, 0.024, 0.004, 0.159, 0.035],
+    [0.023, 0.018, 0.122, 0.02, 0.143, 0.142, 0.045, 0.067, 0.059, 0.056, 0.048, 0.009],
+    [0, 0, 0, 0, 0.01, 0.005, 0.045, 0, 0.002, 0.056, 0.024, 0.009]),
+];
 
 // Tipos de prestamistas. gamma = aversión al riesgo, rec = recuperación esperada si hay default,
 // wmax = máximo del capital que ponen en este país, W = capital (fracción del PIB anual),
@@ -160,6 +246,28 @@ export const P = {
     mercado: 0.75, remesas: 0.0287, cambio: 4, costoMigrante: 0.07, costoDesplazado: 0.10,
     aprobacion: { desplazados: 0.10, tension: 0.2 }, habitantes: 53e6,
   },
+  // Comercio exterior (src/comercio.js). Fuentes y supuestos en docs/MODELO.md, sección 20.
+  comercio: {
+    // Por origen de lo que se importa: parte, arancel que paga hoy y el que pagaría sin acuerdo.
+    importa: {
+      agro: { origen: [0.473, 0.093, 0.05, 0.04, 0.001, 0.145, 0, 0.041, 0.05, 0.021, 0.004, 0.082],
+        paga: [0.001, 0.017, 0, 0.001, 0.007, 0.016, 0.029, 0.009, 0.002, 0.146, 0.058, 0.036],
+        sin: [0.174, 0.169, 0.164, 0.151, 0.181, 0.169, 0.142, 0.153, 0.153, 0.15, 0.142, 0.087] },
+      manufactura: { origen: [0.155, 0.184, 0.007, 0.015, 0.002, 0.076, 0, 0.055, 0.008, 0.317, 0.009, 0.172],
+        paga: [0.008, 0.011, 0.001, 0.002, 0.007, 0.007, 0.043, 0.007, 0.002, 0.07, 0.016, 0.07],
+        sin: [0.045, 0.061, 0.1, 0.059, 0.058, 0.138, 0.062, 0.152, 0.047, 0.071, 0.044, 0.101] },
+      tecnologia: { origen: [0.039, 0.032, 0, 0, 0, 0.002, 0, 0.084, 0, 0.667, 0, 0.176],
+        paga: [0, 0.001, 0, 0.004, 0, 0.001, 0.069, 0, 0, 0.006, 0, 0.001],
+        sin: [0, 0.001, 0, 0.004, 0, 0.002, 0.076, 0.086, 0, 0.006, 0, 0.002] },
+    },
+    nuevo: 0.1,          // lo que queda del arancel al firmar con quien hoy no tiene acuerdo
+    compite: { agro: 0.40, manufactura: 0.29, tecnologia: 0.12 },   // bienes de consumo: compiten con lo de aquí; el resto son insumos y maquinaria
+    insumos: { agro: 0.12, manufactura: 0.25, tecnologia: 0.15, servicios: 0.05, mineria: 0.10 }, traspaso: 0.15,
+    sigmaVende: 3, sigmaTrae: 4.4, cambioReal: 1, speed: 0.15, tope: 0.6,
+    // INV: van juntos. demanda: lo que responden las importaciones en los mercados de este motor. cambio: lo que se mueve el dólar para cuadrarlas. Medidos con tools/comercio.js: con un cambio de 1 o más, exportar más bajaría la producción.
+    demanda: 8, cambio: 0.5,
+    motivo: 2, deUna: 0.4, plazo: 20, cierre: { vende: 0.3, trae: 0.10 },
+  },
   escuela: { retorno: 0.10, aniosSuperior: 16, calidad: 0.33, gasto: 0.8, violencia: 0.35, pobreza: 1.5, transferencias: 0.37 },
   // política
   electionEvery: 16,
@@ -173,7 +281,7 @@ export const LEVERS = [
   { key: 'vat', group: 'Impuestos', label: 'IVA', min: 0, max: 0.3, step: 0.01, unit: 'pct', help: 'Encarece el consumo y baja el precio que recibe el productor.' },
   { key: 'payrollTax', group: 'Impuestos', label: 'Parafiscales a la nómina', min: 0, max: 0.3, step: 0.01, unit: 'pct', help: 'Sobre el salario formal. Encarece contratar formalmente.' },
   { key: 'royalty', group: 'Impuestos', label: 'Regalías mineras', min: 0, max: 0.3, step: 0.01, unit: 'pct', help: 'Sobre las ventas de minería e hidrocarburos.' },
-  { key: 'tariff', group: 'Comercio y competencia', label: 'Arancel promedio', min: 0, max: 0.6, step: 0.01, unit: 'pct', help: 'Protege a las empresas locales de las importaciones.' },
+  { key: 'tariff', group: 'Comercio y competencia', label: 'Arancel promedio', min: 0, max: 0.6, step: 0.01, unit: 'pct', help: 'Protege a las empresas locales de las importaciones. En el juego lo pagan solo los países sin acuerdo comercial, y encarece los insumos.' },
   { key: 'regulation', group: 'Comercio y competencia', label: 'Trámites y regulación', min: 0, max: 1, step: 0.05, unit: 'idx', help: 'Sube el costo de entrar a un mercado y el costo de operar.' },
   { key: 'competition', group: 'Comercio y competencia', label: 'Autoridad de competencia', min: 0, max: 0.003, step: 0.0001, unit: 'pib', help: 'Frena el cabildeo de los incumbentes por más barreras.' },
   { key: 'minWage', group: 'Trabajo', label: 'Salario mínimo / salario de mercado', min: 0.6, max: 1.3, step: 0.01, unit: 'x', help: 'Si supera el salario de mercado de una región, empuja a la informalidad.' },

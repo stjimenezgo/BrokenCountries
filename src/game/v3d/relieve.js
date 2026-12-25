@@ -51,13 +51,13 @@ export const RIOS = CAUCES.map((r) => {
 
 // Cumbres con nieve de la cordillera [columna, fila, cuánto suben sobre la cresta, radio]: Sierra Nevada, Cocuy, Ruiz, Huila y los volcanes del sur.
 // Por aquí la cordillera baja y deja pasar la carretera [columna, fila]: La Línea, entre el valle del Cauca y el del Magdalena.
-const PASOS = [[12.5, 19]];
-const NEVADOS = [[21.6, 5.4, 0.95, 1.5], [25.4, 10.2, 0.6, 1.4], [12.2, 16.6, 0.75, 1.1], [12.0, 22.6, 0.6, 1.1], [11.0, 24.9, 0.45, 1.0]];
+const PASOS = [[17.5, 24.5]];
+const NEVADOS = [[26.4, 5.2, 0.95, 1.5], [31.4, 18.4, 0.6, 1.4], [18.5, 22.4, 0.75, 1.1], [16.5, 29.4, 0.6, 1.1], [9.0, 34.3, 0.45, 1.0]];
 // Macizos de FUERA del país (sin lotes): los Andes que siguen al noreste y al sur, y un macizo bajo al este. Varias crestas.
 const MACIZOS = [
-  { u: 34.2, v: 7.4, r: 2.6, amp: 1.2, sem: 71, satelites: [[2.6, -1.6, 0.62, 1.5], [5.0, -2.6, 0.5, 1.3], [-1.4, 1.6, 0.4, 1.2]] },
-  { u: 9.0, v: 36.0, r: 2.6, amp: 1.2, sem: 83, satelites: [[1.4, 2.8, 0.6, 1.6], [2.2, 6.0, 0.5, 1.7], [-1.0, -2.0, 0.4, 1.3]] },
-  { u: 44.0, v: 24.0, r: 3.0, amp: 0.6, sem: 97, satelites: [[1.0, 3.0, 0.5, 2.0], [-1.2, -3.2, 0.4, 1.8]] },
+  { u: 36.4, v: 11.0, r: 2.6, amp: 1.2, sem: 71, satelites: [[2.6, -1.6, 0.62, 1.5], [5.0, -2.6, 0.5, 1.3], [-1.4, 1.6, 0.4, 1.2]] },
+  { u: 9.6, v: 45.0, r: 2.6, amp: 1.2, sem: 83, satelites: [[1.4, 2.8, 0.6, 1.6], [2.2, 6.0, 0.5, 1.7], [-1.0, -2.0, 0.4, 1.3]] },
+  { u: 50.0, v: 26.0, r: 3.0, amp: 0.6, sem: 97, satelites: [[1.0, 3.0, 0.5, 2.0], [-1.2, -3.2, 0.4, 1.8]] },
 ];
 
 export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
@@ -77,12 +77,12 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   const tk = (i, j) => (j - j0) * DW + (i - i0);
 
   // ---- clase de cada baldosa del dominio: 'mar' | 'fuera' | id de región.
-  // Más allá del 0..N: al norte y al occidente siempre mar; al oriente y al sur, la tierra de fuera continúa donde el borde es tierra.
+  // Más allá del 0..N: al norte siempre mar; a los otros lados, la tierra de fuera continúa donde el borde es tierra (al occidente, Centroamérica).
   const tipo = (i, j) => {
     const t = map.at(i, j);
     if (t) return t.water ? 'mar' : (t.region ?? 'fuera');
-    if (i < 0 || j < 0) return 'mar';
-    const b = map.at(Math.min(i, N - 1), Math.min(j, N - 1));
+    if (j < 0) return 'mar';
+    const b = map.at(clamp(i, 0, N - 1), Math.min(j, N - 1));
     return b.water ? 'mar' : 'fuera';
   };
   const K = new Array(DW * DH);

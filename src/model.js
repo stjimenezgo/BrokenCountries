@@ -6,6 +6,7 @@ import { solveCournot } from './cournot.js';
 import * as Debt from './debt.js';
 import { parametrosDelMundo, anclasDelMundo, regionAnclada, subsistenciaPara } from './anclas.js';
 import { iniciarFronteras, pasoFronteras, ingresoFronteras, efectoContrabando, aprobacionFronteras, filaFronteras } from './fronteras.js';
+import { iniciarComercio, pasoComercio, arancelMudada, costosDeAntes, filaComercio } from './comercio.js';
 
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const sigmoid = (x) => 1 / (1 + Math.exp(-x));
@@ -45,7 +46,7 @@ export function firmCost(w, f) {
     + P.crime.theft * r.crime;
   f.base = base;
   f.mw = mw;
-  return base * unit;
+  return base * unit * (w.com ? w.com.insumos[f.sector] : 1);
 }
 
 // Costo de uso del capital (Hall–Jorgenson): el impuesto de renta encarece invertir,
@@ -88,7 +89,7 @@ function relocationProb(w, f) {
   const g = growthFactor(w);
   const Vd = (f.piHat * (1 - pol.corpTax * (1 - f.e))) / (r.rcap / 4 + 0.02);
   const cn = neighborCost(w, f) * m.fxReal;
-  const Pn = (f.price * (1 - NEIGHBOR.transport)) / (1 + pol.tariff);
+  const Pn = (f.price * (1 - NEIGHBOR.transport)) / (1 + (w.com ? arancelMudada(w, f.sector) : pol.tariff));
   const pin = (Pn - cn) * f.q - w.sectors[f.sector].fixed * g;
   const Vn = (pin * (1 - NEIGHBOR.corpTax)) / ((m.rf + NEIGHBOR.riskPremium) / 4 + 0.02);
   const VnNet = Vn * (1 - S.mobility);
@@ -104,7 +105,8 @@ function relocationProb(w, f) {
 // INV: sin ninguno de los dos, w.par trae los valores de config.js, w.ancla es null y el mundo es el de siempre.
 // INV: ni las anclas ni los parámetros consumen sorteos de w.rng.
 // `fronteras: true` prende las fronteras, los grupos armados, la migración y la escolaridad (src/fronteras.js). Sin ella w.fr es null y nada cambia.
-export function createWorld({ seed = 1, policy = {}, anclas, parametros, fronteras = false } = {}) {
+// `comercio: true` prende los socios, los acuerdos y los recargos (src/comercio.js). Sin ella w.com es null y nada cambia.
+export function createWorld({ seed = 1, policy = {}, anclas, parametros, fronteras = false, comercio = false } = {}) {
   const rng = makeRng(seed);
   const par = parametrosDelMundo(parametros), a = anclasDelMundo(anclas);
   const infA = a?.inflacion ?? P.inflTargetA, piT = infA / 4;
@@ -127,7 +129,7 @@ export function createWorld({ seed = 1, policy = {}, anclas, parametros, fronter
     calib: { laborScale: [], logA0: {}, otherRev: 0, formal0: 0.5, K0: {}, display: 1 },
     flow: { entries: 0, exits: 0, relocations: 0, fires: 0 }, totals: { entries: 0, exits: 0, relocations: 0, fires: 0 },
     hist: [], events: [], outcome: { default: null, lostElection: null, estallido: null },
-    policyHist: [], lenders: [], debt: null, fr: null,
+    policyHist: [], lenders: [], debt: null, fr: null, com: null,
   };
   w.log = (kind, text) => {
     w.events.push({ t: w.t, kind, text });
@@ -218,6 +220,7 @@ export function createWorld({ seed = 1, policy = {}, anclas, parametros, fronter
   for (const f of w.firms) f.piHat = f.profit;
   Debt.initDebt(w);
   if (fronteras) iniciarFronteras(w);
+  if (comercio) { iniciarComercio(w); fl = accounting(w); }
   record(w, fl, true);
   Object.assign(w.policy, policy);
   w.policyHist.push(snapshot(w.policy));
@@ -274,6 +277,7 @@ export function step(w) {
   w.t += 1;
   exogenous(w);
   prepare(w);
+  if (w.com) pasoComercio(w);
   clearMarkets(w);
   const fl = accounting(w);
   government(w, fl);
@@ -363,19 +367,24 @@ function clearMarkets(w) {
   // Con fronteras, el tamaño del mercado sigue a la población y el importado compite con contrabando. Sin ellas los tres factores son 1.
   const F = P.fronteras, pobNat = w.fr ? w.fr.pob ** F.mercado : 1, contra = w.fr ? efectoContrabando(w).costo : 1;
   const pobReg = (r) => (w.fr ? r.N ** F.mercado * (1 - F.cierre.servicios * r.cierre) : 1);
+  // Lo que pagan de más los hogares porque un arancel subió: la diferencia entre este precio y el que saldría con los aranceles del año base.
+  const pagaDeMas = (k, A, B, costs, res, n, nF) => { if (w.com) w.com.sobrecosto += P.consShare * vatF * res.Q * (res.P - solveCournot(A, B, costosDeAntes(w, k, costs, n, nF)).P); };
+  if (w.com) w.com.sobrecosto = 0;
   w.markets = {};
   for (const k of SECTOR_KEYS) {
     const S = SECTORS[k], sec = w.sectors[k], list = bySector[k];
     sec.n = list.length;
     if (S.kind === 'tradable') {
       const rel = w.relocated.filter((f) => f.sector === k);
-      const cF = w.calib.K0[k] * m.fxReal * (1 + pol.tariff) * contra;
-      const relC = rel.map((f) => (neighborCost(w, f) * m.fxReal * (1 + pol.tariff)) / (1 - NEIGHBOR.transport));
+      // Con comercio, el importado paga según de dónde viene y lo nacional vende afuera más o menos que en el año base (h = 1).
+      const cF = w.calib.K0[k] * m.fxReal * (w.com ? w.com.precio[k] : 1 + pol.tariff) * contra, h = w.com?.empresa[k];
+      const relC = rel.map((f) => (neighborCost(w, f) * m.fxReal * (1 + (w.com ? arancelMudada(w, k) : pol.tariff))) / (1 - NEIGHBOR.transport));
       const costs = list.map((f) => f.c).concat(new Array(S.nForeign).fill(cF), relC);
       const M = sec.M * g * dNat * pobNat;
       const A = P.demandA / vatF, B = (P.demandA - 1) / M / vatF;
       const res = solveCournot(A, B, costs);
-      list.forEach((f, i) => setOutput(w, f, res.P, res.q[i], g));
+      pagaDeMas(k, A, B, costs, res, list.length, S.nForeign);
+      list.forEach((f, i) => setOutput(w, f, res.P, h ? res.q[i] * h[f.region] : res.q[i], g));
       rel.forEach((f, i) => { f.q = res.q[list.length + S.nForeign + i]; f.price = res.P; });
       let impQ = 0, impBill = 0;
       for (let j = list.length; j < costs.length; j++) { impQ += res.q[j]; impBill += res.q[j] * (j < list.length + S.nForeign ? costs[j] / contra : costs[j]); }  // el arancel se cobra sobre el precio legal, sin la rebaja del contrabando
@@ -384,7 +393,7 @@ function clearMarkets(w) {
       sec.price = res.P;
       sec.importShare = res.Q > 0 ? impQ / res.Q : 0;
       sec.hhi = res.Q > 0 ? sum(res.q.map((q) => (q / res.Q) ** 2)) * 10000 : 10000;
-      w.markets[k] = { A, B, costs };
+      w.markets[k] = { A, B, costs, h };
     } else if (S.kind === 'local') {
       let hhiW = 0, Qtot = 0, pq = 0;
       for (const r of w.regions) {
@@ -393,6 +402,7 @@ function clearMarkets(w) {
         const A = P.demandA / vatF, B = (P.demandA - 1) / M / vatF;
         const costs = loc.map((f) => f.c);
         const res = solveCournot(A, B, costs);
+        pagaDeMas(k, A, B, costs, res, loc.length, 0);
         loc.forEach((f, i) => setOutput(w, f, res.P, res.q[i], g));
         if (res.Q > 0) {
           hhiW += sum(res.q.map((q) => (q / res.Q) ** 2)) * 10000 * res.Q;
@@ -446,7 +456,7 @@ function accounting(w) {
   for (const k of SECTOR_KEYS) {
     const sec = w.sectors[k];
     if (SECTORS[k].kind !== 'tradable') continue;
-    fl.tariff += (pol.tariff / (1 + pol.tariff)) * sec.importBill * aduana;
+    fl.tariff += (w.com ? w.com.recauda[k] : pol.tariff / (1 + pol.tariff)) * sec.importBill * aduana;
     fl.vat += pol.vat * sec.price * sec.importQ * P.consShare * aduana;
   }
   fl.govVA = govShare(ex) * m.gdpTrendReal;
@@ -529,7 +539,8 @@ function updateMacro(w, fl) {
   const m = w.macro, rng = w.rng, d = w.debt;
   const piT = P.inflTargetA / 4;
   const dNat = nationalDemand(w);
-  m.inflQ = clamp(piT + 0.4 * (m.inflQ - piT) + 1.0 * m.monetQ + 0.25 * m.lastDep + 0.08 * (dNat - 1) + 0.002 * rng.normal(), -0.005, 0.6);
+  m.inflQ = clamp(piT + 0.4 * (m.inflQ - piT) + 1.0 * m.monetQ + 0.25 * m.lastDep + 0.08 * (dNat - 1) + 0.002 * rng.normal()
+    + (w.com ? P.comercio.traspaso * Math.log(w.com.caro / w.com.caroPrev) : 0), -0.005, 0.6);
   m.cpi *= 1 + m.inflQ;
   m.inflHist.push(m.inflQ);
   if (m.inflHist.length > 4) m.inflHist.shift();
@@ -538,7 +549,8 @@ function updateMacro(w, fl) {
   const dep = (m.inflQ - P.worldInflQ) + 0.6 * (s - m.prevSpread)
     - 0.25 * (Math.log(m.commodity) - Math.log(m.prevCommodity))
     + 0.4 * m.monetQ + m.fxShockNext - 0.05 * Math.log(m.fxReal) + 0.012 * rng.normal()
-    - (w.fr ? P.fronteras.cambio * (w.fr.dolares - w.fr.dolaresPrev) : 0);
+    - (w.fr ? P.fronteras.cambio * (w.fr.dolares - w.fr.dolaresPrev) : 0)
+    - (w.com ? P.comercio.cambio * (w.com.dolares - w.com.dolaresPrev) : 0);
   m.fxShockNext = 0;
   m.prevSpread = s;
   m.fx *= Math.exp(dep);
@@ -556,7 +568,7 @@ function updateMacro(w, fl) {
 
 function updateRegions(w, fl, calibrating = false) {
   const m = w.macro, ex = w.exec, g = growthFactor(w), a = focusWeights(w), rng = w.rng;
-  const income = (r, i) => (fl.wages[i] + fl.pubWages[i]) * m.realWage + fl.transfers[i] + fl.profitsHH[i] + (w.fr ? ingresoFronteras(w, r) * m.gdpTrendReal : 0);
+  const income = (r, i) => (fl.wages[i] + fl.pubWages[i]) * m.realWage + fl.transfers[i] + fl.profitsHH[i] + (w.fr ? ingresoFronteras(w, r) * m.gdpTrendReal : 0) - (w.com ? w.com.sobrecosto * r.pop : 0);
   const natRatio = sum(w.regions.map(income)) / sum(w.regions.map((r) => r.yTrend));
   w.regions.forEach((r, i) => {
     // Quien no consigue empleo en una empresa o en el Estado: una parte se rebusca
@@ -683,7 +695,7 @@ function entry(w) {
         mk = w.markets[S.kind === 'local' ? `${k}:${ri}` : k];
         if (!mk) continue;
         const res = solveCournot(mk.A, mk.B, mk.costs.concat([f.c]));
-        pi = (res.P - f.c) * res.q[res.q.length - 1] - sec.fixed * g;
+        pi = (res.P - f.c) * res.q[res.q.length - 1] * (mk.h ? mk.h[ri] : 1) - sec.fixed * g;
       }
       const V = (pi * (1 - pol.corpTax * (1 - f.e))) / (w.regions[ri].rcap / 4 + 0.02);
       if (V > F) {
@@ -819,6 +831,7 @@ function record(w, fl, initial = false) {
     sick: sum(w.regions.map((r) => r.sick * r.pop)),
   };
   if (w.fr) row.fr = filaFronteras(w);
+  if (w.com) row.com = filaComercio(w);
   if (prev && prev.rating !== row.rating && row.rating !== 'D') {
     const order = ['A-', 'BBB', 'BB+', 'BB-', 'B', 'CCC', 'CC', 'D'];
     const down = order.indexOf(row.rating) > order.indexOf(prev.rating);
