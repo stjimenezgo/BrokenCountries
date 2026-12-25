@@ -40,6 +40,34 @@ export const NEIGHBOR = {
   transport: 0.04,    // costo de exportar de vuelta a Colombia
 };
 
+// Los cinco países con frontera terrestre (src/fronteras.js, docs/MODELO.md sección 19). Solo entran con createWorld({ fronteras: true }).
+// T0 = tensión del año base (0-1), refugio0 = fracción de los combatientes a su alcance que está al otro lado, coca0 y contra0 = parte de la
+// cocaína y del contrabando que sale o entra por ahí, entran0 = migrantes al año y viven0 = los que ya viven aquí (fracciones de la población),
+// exodo = probabilidad trimestral de un éxodo, alcance = parte de la presencia armada de la región que llega a esa frontera, llegan = a dónde van los migrantes.
+export const BORDERS = [
+  { id: 'venezuela', name: 'Venezuela', T0: 0.45, refugio0: 0.30, coca0: 0.15, contra0: 0.30, entran0: 0.0030, viven0: 0.0536, exodo: 0.0044,
+    alcance: { caribe: 0.30, santanderes: 0.80, llanos: 0.45 }, llegan: { caribe: 0.227, antioquia: 0.169, andina: 0.289, santanderes: 0.159, pacifico: 0.095, llanos: 0.061 } },
+  { id: 'ecuador',   name: 'Ecuador',   T0: 0.30, refugio0: 0.15, coca0: 0.15, contra0: 0.15, entran0: 0.0002, viven0: 0.0010, exodo: 0.0015,
+    alcance: { pacifico: 0.50, llanos: 0.15 }, llegan: { pacifico: 0.5, andina: 0.3, llanos: 0.2 } },
+  { id: 'peru',      name: 'Perú',      T0: 0.15, refugio0: 0.10, coca0: 0.01, contra0: 0.03, entran0: 0.0001, viven0: 0.0005, exodo: 0.0005,
+    alcance: { llanos: 0.15 }, llegan: { andina: 0.5, llanos: 0.3, pacifico: 0.2 } },
+  { id: 'brasil',    name: 'Brasil',    T0: 0.10, refugio0: 0.10, coca0: 0.05, contra0: 0.02, entran0: 0.0001, viven0: 0.0003, exodo: 0.0005,
+    alcance: { llanos: 0.15 }, llegan: { llanos: 0.7, andina: 0.3 } },
+  { id: 'panama',    name: 'Panamá',    T0: 0.25, refugio0: 0.10, coca0: 0.04, contra0: 0.15, entran0: 0.0001, viven0: 0.0003, exodo: 0.0005,
+    alcance: { pacifico: 0.10, antioquia: 0.25 }, llegan: { antioquia: 0.5, caribe: 0.3, andina: 0.2 } },
+];
+
+// Lo que src/fronteras.js necesita de cada región en el año base: coca = parte del área sembrada del país, armados = parte de la presencia armada,
+// desplaza = desplazados al año (fracción de su población), superior = adultos con educación superior, anios = escolaridad media, cobertura = cobertura neta en secundaria.
+export const TERRITORY = {
+  caribe:      { coca: 0.065, armados: 0.15, desplaza: 0.0051, superior: 0.21, anios: 7.2,  cobertura: 0.745 },
+  antioquia:   { coca: 0.066, armados: 0.13, desplaza: 0.0028, superior: 0.27, anios: 9.6,  cobertura: 0.768 },
+  andina:      { coca: 0.0003, armados: 0.02, desplaza: 0.0005, superior: 0.36, anios: 10.1, cobertura: 0.826 },
+  santanderes: { coca: 0.187, armados: 0.15, desplaza: 0.0112, superior: 0.26, anios: 8.5,  cobertura: 0.783 },
+  pacifico:    { coca: 0.465, armados: 0.35, desplaza: 0.0165, superior: 0.20, anios: 7.2,  cobertura: 0.652 },
+  llanos:      { coca: 0.217, armados: 0.20, desplaza: 0.0129, superior: 0.15, anios: 5.8,  cobertura: 0.676 },
+};
+
 // Tipos de prestamistas. gamma = aversión al riesgo, rec = recuperación esperada si hay default,
 // wmax = máximo del capital que ponen en este país, W = capital (fracción del PIB anual),
 // mandate = cuánto pueden mantener según la calificación.
@@ -113,6 +141,26 @@ export const P = {
   domPremium: 0.01,      // prima de la deuda nueva en pesos sobre la tasa mundial más el spread (anual)
   gA: 1,                 // escala de la deriva de productividad (frontierGrowth, growthHc, growthInfra); 1 = los valores de arriba
   bridge: { quarters: 2, max: 0.04, regen: 0.125 },  // línea de crédito flexible del multilateral (puente antes del default)
+  // Fronteras, grupos armados y migración (src/fronteras.js). Cada número con su fuente, o marcado como supuesto, en docs/MODELO.md, sección 19.
+  fronteras: {
+    situacion: { rho: 0.92, sigma: 0.04 }, diplomacia: { rho: 0.85, sigma: 0.25 },
+    exodo: { empuje: 2.2, apaga: 0.90, sube: 0.15 },
+    refugio: { presion: 1.5, tension: 1.5, vecino: 0.5 },
+    tension: { refugio: 0.8, narco: 0.4, contrabando: 0.3, migracion: 0.3, speed: 0.25 },
+    cierre: { p0: 0.0088, T: 0.45, exp: 4, abre: 0.06, trochas: 0.25, servicios: 0.06 },
+    armados: { rentas: 0.5, u: 0.3, escuela: 0.06, seguridad: 0.6, speed: 0.10 },
+    rentas: { narco: 0.015, contrabando: 0.0017, otras: 0.005 },          // fracciones del PIB
+    coca: { q0: 0.52, u: 0.3, area: 0.4, speed: 0.15, tension: 1.5, seguridad: 1.0, pacifico: 0.6, enCasa: 0.5 },
+    contrabando: { k0: 0.10, max: 0.6, cuna: 3.0, dian: 0.3, seguridad: 0.3, vecino: 0.5, cierre: 0.5 },
+    violencia: { armados: 0.7, crimen: 0.25 },
+    desplazados: { elast: 0.63, lejos: 0.35, cruzan: 0.05, pobreza: 0.37, trimestres: 8, superior: 0.35 },
+    entran: { vecino: 1.9, vuelven: 1.0, u: 4, superior: 0.18, anios: 8 },
+    salen: { x0: 0.0046, superior0: 0.42, afuera0: 0.055,
+      superior: { brecha: 1.5, violencia: 0.3, u: 3, red: 0.4 }, resto: { brecha: 0.7, violencia: 0.6, u: 4, red: 0.5 } },
+    mercado: 0.75, remesas: 0.0287, cambio: 4, costoMigrante: 0.07, costoDesplazado: 0.10,
+    aprobacion: { desplazados: 0.10, tension: 0.2 }, habitantes: 53e6,
+  },
+  escuela: { retorno: 0.10, aniosSuperior: 16, calidad: 0.33, gasto: 0.8, violencia: 0.35, pobreza: 1.5, transferencias: 0.37 },
   // política
   electionEvery: 16,
   poverty0: 0.33,        // pobreza monetaria del año base
