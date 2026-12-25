@@ -37,7 +37,9 @@ export const APELLIDOS = {
 };
 
 const col = (c) => c % N, fila = (c) => Math.floor(c / N);
-export const vecinos = (c) => [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([a, b]) => [col(c) + a, fila(c) + b]).filter(([x, y]) => x >= 0 && y >= 0 && x < N && y < N).map(([x, y]) => y * N + x);
+// INV: el orden (arriba, derecha, abajo, izquierda) decide los empates de los caminos. TRAMPA: las listas son compartidas: quien pida una no la cambia.
+const VECINOS = Array.from({ length: N * N }, (_, c) => [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([a, b]) => [col(c) + a, fila(c) + b]).filter(([x, y]) => x >= 0 && y >= 0 && x < N && y < N).map(([x, y]) => y * N + x));
+export const vecinos = (c) => VECINOS[c];
 // Centro de un lote (o de una obra de `ancho` lotes que empieza en él), en baldosas del mapa. c = null: el centro de la baldosa.
 export const posDe = (tile, c, ancho = 1) => (c == null ? { i: tile.i, j: tile.j } : { i: tile.i + (col(c) + ancho / 2 - N / 2) * PASO, j: tile.j + (fila(c) + ancho / 2 - N / 2) * PASO });
 export const celdas = (c, ancho = 1) => (col(c) + ancho > N || fila(c) + ancho > N ? null : Array.from({ length: ancho * ancho }, (_, k) => c + (k % ancho) + N * Math.floor(k / ancho)));
@@ -80,33 +82,43 @@ export function conRed(I, k) {
 }
 export const cambio = (I) => { I.cache = null; };
 
+// Los lotes por donde la red puede crecer desde lo que ya está conectado (o desde la entrada), del más barato al más caro. costo: tramos por poner hasta ese lote; de: por dónde se llegó (-1: ahí empezaba).
+// INV: entrar a un lote cuesta lo mismo venga de donde venga (0 si ya es de la red, 1 si no). Por eso el primero que llega es el más barato y basta con dos filas, la de este costo y la del siguiente:
+// sale el mismo orden, con los mismos empates, que ordenar todo el frente en cada paso. Con costos que dependan de por dónde se entra dejaría de valer.
+function crecer(I, k, si = conectados(I, k)) {
+  const red = I[k], orden = [], costo = new Int8Array(N * N).fill(-1), de = new Int8Array(N * N).fill(-1);
+  let ya = si.size ? [...si] : cabe(I, k, I.entrada) ? [I.entrada] : [], n = si.size ? 0 : 1;
+  for (const x of ya) costo[x] = n;
+  for (; ya.length; n++) {
+    const luego = [];
+    for (const x of ya) {
+      orden.push(x);
+      for (const v of VECINOS[x]) if (costo[v] < 0 && cabe(I, k, v)) { const sale = red.has(v); costo[v] = sale ? n : n + 1; de[v] = x; (sale ? ya : luego).push(v); }
+    }
+    ya = luego;
+  }
+  return { orden, costo, de };
+}
+// Desde dónde le llega la red a una casa: el primer lote, en ese orden, que es el suyo o queda a su lado.
+const junto = (L, c) => L.orden.find((x) => x === c || VECINOS[c].includes(x));
+// Lo que falta poner para llegar a x, desde lo más cercano a la red.
+function tramos(I, k, L, x) { const r = []; for (let y = x; y >= 0; y = L.de[y]) if (!I[k].has(y)) r.push(y); return r.reverse(); }
 // Lotes que faltan para llevar la red hasta c por el camino más corto (los tramos sueltos que ya estén no cuentan). [] si ya llega; null si no hay paso.
 export function camino(I, k, c) {
   const si = conectados(I, k), casa = I.que.get(c)?.casa;
   if (casa ? llega(si, c) : si.has(c)) return [];
   if (!casa && !cabe(I, k, c)) return null;
-  const fin = (x) => (casa ? x === c || vecinos(c).includes(x) : x === c);
-  const costo = new Map(), de = new Map();
-  let frente = si.size ? [...si] : cabe(I, k, I.entrada) ? [I.entrada] : [];
-  for (const x of frente) costo.set(x, si.has(x) || I[k].has(x) ? 0 : 1);
-  while (frente.length) {
-    frente.sort((a, b) => costo.get(a) - costo.get(b));
-    const x = frente.shift();
-    if (fin(x)) { const r = []; for (let y = x; y != null; y = de.get(y)) if (!I[k].has(y)) r.push(y); return r.reverse(); }
-    for (const v of vecinos(x)) {
-      if (!cabe(I, k, v)) continue;
-      const n = costo.get(x) + (I[k].has(v) ? 0 : 1);
-      if (n < (costo.get(v) ?? Infinity)) { costo.set(v, n); de.set(v, x); if (!frente.includes(v)) frente.push(v); }
-    }
-  }
-  return null;
+  const L = crecer(I, k, si), x = casa ? junto(L, c) : L.costo[c] >= 0 ? c : null;
+  return x == null ? null : tramos(I, k, L, x);
 }
-// Lleva la red a todas las casas que se pueda, siempre a la que quede más cerca. Devuelve cuántos lotes trazó.
+// Lleva la red a todas las casas que se pueda, siempre a la que quede más cerca (si empatan, a la primera de I.casas). Devuelve cuántos lotes trazó.
 export function completar(I, k) {
   let n = 0;
   for (;;) {
-    const r = I.casas.filter((h) => !conRed(I, k).has(h)).map((h) => camino(I, k, h.c)).filter(Boolean).sort((a, b) => a.length - b.length)[0];
-    if (!r) return n;
+    const L = crecer(I, k); let x = null;
+    for (const h of I.casas) if (!conRed(I, k).has(h)) { const y = junto(L, h.c); if (y != null && (x == null || L.costo[y] < L.costo[x])) x = y; }
+    if (x == null) return n;
+    const r = tramos(I, k, L, x);
     for (const c of r) I[k].add(c);
     n += r.length; cambio(I);
   }

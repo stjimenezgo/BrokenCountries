@@ -13,10 +13,16 @@ import { materialPaisaje, ConstructorGeo } from './vegetacion.js';
 const RUTAS = [['caribe', 'antioquia'], ['caribe', 'santanderes'], ['antioquia', 'andina'], ['santanderes', 'andina'], ['andina', 'llanos'],
   ['antioquia', 'pacifico'], ['andina', 'pacifico'], ['pacifico', 'vecino'], ['llanos', 'vecino']];
 const TRANSABLES = ['agro', 'manufactura', 'mineria', 'tecnologia'];
+const LADOS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const HW_TRONCAL = 0.046, HW_CALLE = 0.040, DY_VIA = 0.007, PUENTE = 0.035, UMBRAL_PAV = 0.6;
 const COLOR_CARRO = ['#c62828', '#1565c0', '#eeeeee', '#263238', '#f9a825', '#2e7d32', '#6d4c41', '#90a4ae', '#8e24aa', '#e0e0e0'];
-const BOX = new THREE.BoxGeometry(1, 1, 1);
-const caja = (w, h, d) => BOX.clone().scale(w, h, d);
+const BOX = new THREE.BoxGeometry(1, 1, 1).toNonIndexed().attributes.position;
+// Lo único que ConstructorGeo.agregar lee de una geometría: posiciones sueltas, sin índice. Clonar y escalar un BoxGeometry entero por caja costaba más que armar la pieza.
+const caja = (w, h, d) => {
+  const p = new THREE.BufferAttribute(new Float32Array(BOX.array), 3);
+  for (let k = 0; k < p.array.length; k += 3) { p.array[k] *= w; p.array[k + 1] *= h; p.array[k + 2] *= d; }
+  return { index: null, attributes: { position: p } };
+};
 
 // Suelo de la vía en GLSL, compartido por la calzada y por la luz de los faroles para que ambas den EXACTAMENTE el mismo color
 // (misma rejilla de grano en coordenadas de mundo): la luz del farol es el suelo iluminado, no un disco aparte encima.
@@ -98,7 +104,7 @@ export function crearVias(ctx) {
       if (d > dist[u]) continue;
       if (esMeta(u)) { const r = []; for (let k = u; k >= 0; k = prev[k]) r.push(k); return r.reverse(); }
       const ua = nodoA(u), ub = nodoB(u);
-      for (const [da, db] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      for (const [da, db] of LADOS) {
         const va = ua + da, vb = ub + db;
         if (va < 0 || vb < 0 || va >= N1 || vb >= N1) continue;
         const v = nodo(va, vb), info = infoDe(u, v);
@@ -641,7 +647,10 @@ diffuseColor.rgb = sueloVia(vXZ, vE.y * 0.85, vRegs, mix(uAsfT, uAsfC, vCalle));
   }
 
   // ---------------------------------------------------------------- ciclo
-  let primera = true, ultimoW = null;
+  let primera = true, ultimoW = null, cuadros = 0;
+  // Calentamiento: la primera llamada en frío cuesta ~2 ms (JIT); así la primera mudanza real ya entra en el tope de 2 ms.
+  // Va en el cuadro 30, no al crear: durante la carga son ms que espera el jugador, y un temporizador puede vencer antes del primer cuadro.
+  const calentar = () => { const cs = Object.values(map.capitals ?? {}).filter(Boolean); if (cs.length > 1) { ruta(cs[0], cs[cs.length - 1]); ruta(cs[cs.length - 1], cs[0]); } };
   const api = {
     aplicar(c) {
       if (c.w) {
@@ -657,6 +666,7 @@ diffuseColor.rgb = sueloVia(vXZ, vE.y * 0.85, vRegs, mix(uAsfT, uAsfC, vCalle));
       primera = false;
     },
     actualizar(cuadro) {
+      if (++cuadros === 30) calentar();
       const { dt, t, w } = cuadro;
       objHuelga = w?.macro?.strike > 0 ? 0.4 : 1;
       if (w) for (const r of w.regions) { const k = cod(r.id), obj = r.infra >= UMBRAL_PAV ? 1 : 0, cur = uPav.value[k]; uPav.value[k] = dt > 0 ? cur + clamp(obj - cur, -dt / 3, dt / 3) : obj; }
@@ -713,8 +723,6 @@ diffuseColor.rgb = sueloVia(vXZ, vE.y * 0.85, vRegs, mix(uAsfT, uAsfC, vCalle));
       for (const m of mats) m.dispose();
     },
   };
-  // Calentamiento: la primera llamada en frío cuesta ~2 ms (JIT); así la primera mudanza real ya entra en el tope de 2 ms.
-  try { const cs = Object.values(map.capitals ?? {}).filter(Boolean); if (cs.length > 1) { ruta(cs[0], cs[cs.length - 1]); ruta(cs[cs.length - 1], cs[0]); } } catch { /* sin capitales: nada que calentar */ }
   ctx.servicios.vias = api;
   return api;
 }

@@ -200,8 +200,8 @@ export function crearCampo(ctx) {
     P.forEach((p, n) => {
       for (let j = 0; j <= NP; j++) for (let i = 0; i <= NP; i++) {
         const o = n * V + j * (NP + 1) + i, x = p.cx + (i / NP - 0.5) * p.w, z = p.cz + (j / NP - 0.5) * p.w;
-        pos.set([x, relieve.alturaEn(x, z) + 0.006, z], o * 3); col.set([p.color.r, p.color.g, p.color.b], o * 3); sur[o] = p.modo;
-        if (i < NP && j < NP) idx.set([o, o + NP + 1, o + 1, o + 1, o + NP + 1, o + NP + 2], (n * NP * NP + j * NP + i) * 6);
+        pos[o * 3] = x; pos[o * 3 + 1] = relieve.alturaEn(x, z) + 0.006; pos[o * 3 + 2] = z; col[o * 3] = p.color.r; col[o * 3 + 1] = p.color.g; col[o * 3 + 2] = p.color.b; sur[o] = p.modo;
+        if (i < NP && j < NP) { const q = (n * NP * NP + j * NP + i) * 6; idx[q] = o; idx[q + 1] = idx[q + 4] = o + NP + 1; idx[q + 2] = idx[q + 3] = o + 1; idx[q + 5] = o + NP + 2; }
       }
     });
     const g = new THREE.BufferGeometry();

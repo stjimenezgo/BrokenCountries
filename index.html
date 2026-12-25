@@ -1,10 +1,28 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" style="background: #05080d">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Broken Countries</title>
   <meta name="description" content="Gobierna un país latino sobre un mapa vivo: presupuesto, impuestos, policía, bomberos, salud, huelgas y deuda, sobre un modelo económico por agentes.">
+  <!-- Arranque. La foto del mapa se pide antes que los estilos y se ve mientras la vista 3D se arma (src/game/espera.js). Solo en el celular derecho.
+       INV: las condiciones son las de leerPrueba y preferenciaVista; los cortes (alto / ancho × 100) son los de herramientas/arranque/foto.mjs. -->
+  <script>
+    (() => {
+      const q = new URLSearchParams(location.search), r = (100 * innerHeight) / innerWidth, A = window.__arranque = {};
+      let calidad = null;
+      try { calidad = localStorage.getItem('bc-calidad'); } catch { /* sin almacenamiento */ }
+      if (['escena', 'semilla', 'trimestres'].some((k) => q.has(k))) return;
+      const clasica = q.has('2d') || calidad === '2d';
+      A.portada = clasica || !q.has('toque');
+      addEventListener('click', window.__anotar = (e) => { window.__boton = e.target.closest('button'); });   // game.js lo cumple al llegar
+      if (clasica || r < 125 || innerWidth > 760) return;
+      const corte = [150, 162, 175, 189, 204, 220, 238].find((c) => c >= r - 1) ?? 238;
+      A.foto = Object.assign(new Image(), { id: 'foto', alt: '', fetchPriority: 'high' });
+      A.foto.dataset.corte = corte;
+      A.foto.src = `recursos/arranque/${A.portada ? 'portada' : 'pais'}-${corte}.webp`;
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="recursos/favicon.svg">
   <link rel="preload" href="recursos/fuentes/saira-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/game.css">
@@ -13,7 +31,70 @@
   <link rel="stylesheet" href="css/toque.css">
   <!-- INV: el importmap va ANTES de cualquier <script type="module">. three va vendorizado (sin CDN ni descargas). -->
   <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- precarga:inicio (la escribe herramientas/arranque/precarga.mjs) -->
+  <link rel="modulepreload" href="src/game/game.js">
+  <link rel="modulepreload" href="src/model.js">
+  <link rel="modulepreload" href="src/config.js">
+  <link rel="modulepreload" href="src/experiments.js">
+  <link rel="modulepreload" href="src/game/vista.js">
+  <link rel="modulepreload" href="src/game/espera.js">
+  <link rel="modulepreload" href="src/game/escenas.js">
+  <link rel="modulepreload" href="src/game/advisors.js">
+  <link rel="modulepreload" href="src/mesa/mesa.js">
+  <link rel="modulepreload" href="src/toque/toque.js">
+  <link rel="modulepreload" href="src/rng.js">
+  <link rel="modulepreload" href="src/cournot.js">
+  <link rel="modulepreload" href="src/debt.js">
+  <link rel="modulepreload" href="src/anclas.js">
+  <link rel="modulepreload" href="src/fronteras.js">
+  <link rel="modulepreload" href="src/game/map.js">
+  <link rel="modulepreload" href="src/game/ocupacion.js">
+  <link rel="modulepreload" href="src/mesa/reglas.js">
+  <link rel="modulepreload" href="src/toque/reglas.js">
+  <link rel="modulepreload" href="src/game/clima.js">
+  <link rel="modulepreload" href="src/game/campo.js">
+  <link rel="modulepreload" href="src/game/transporte.js">
+  <link rel="modulepreload" href="src/toque/campo.js">
+  <link rel="modulepreload" href="src/toque/interior.js">
+  <link rel="modulepreload" href="src/toque/negocios.js">
+  <link rel="modulepreload" href="src/game/hitos.js">
+  <link rel="modulepreload" href="src/game/tipos.js">
+  <link rel="modulepreload" href="src/toque/dilemas.js">
+  <link rel="modulepreload" href="src/toque/fenomenos.js">
+  <template id="precarga-3d">
+    <link rel="modulepreload" href="src/game/v3d/vista3d.js">
+    <link rel="modulepreload" href="vendor/three/build/three.module.js">
+    <link rel="modulepreload" href="src/game/v3d/calidad.js">
+    <link rel="modulepreload" href="src/game/v3d/comun.js">
+    <link rel="modulepreload" href="src/game/v3d/kit.js">
+    <link rel="modulepreload" href="src/game/v3d/relieve.js">
+    <link rel="modulepreload" href="src/game/v3d/materiales.js">
+    <link rel="modulepreload" href="src/game/v3d/luz.js">
+    <link rel="modulepreload" href="src/game/v3d/terreno.js">
+    <link rel="modulepreload" href="src/game/v3d/marco.js">
+    <link rel="modulepreload" href="src/game/v3d/agua.js">
+    <link rel="modulepreload" href="src/game/v3d/vegetacion.js">
+    <link rel="modulepreload" href="src/game/v3d/vias.js">
+    <link rel="modulepreload" href="src/game/v3d/humo.js">
+    <link rel="modulepreload" href="src/game/v3d/edificios.js">
+    <link rel="modulepreload" href="src/game/v3d/viviendas.js">
+    <link rel="modulepreload" href="src/game/v3d/obras.js">
+    <link rel="modulepreload" href="src/game/v3d/campo.js">
+    <link rel="modulepreload" href="src/game/v3d/hitos.js">
+    <link rel="modulepreload" href="src/game/v3d/transporte.js">
+    <link rel="modulepreload" href="src/game/v3d/interior.js">
+    <link rel="modulepreload" href="src/game/v3d/eventos.js">
+    <link rel="modulepreload" href="src/game/v3d/sociales.js">
+    <link rel="modulepreload" href="src/game/v3d/capas.js">
+    <link rel="modulepreload" href="src/game/v3d/etiquetas.js">
+    <link rel="modulepreload" href="src/game/v3d/seleccion.js">
+    <link rel="modulepreload" href="src/game/v3d/camara.js">
+    <link rel="modulepreload" href="vendor/three/build/three.core.js">
+    <link rel="modulepreload" href="src/game/v3d/casas.js">
+    <link rel="modulepreload" href="src/game/v3d/formas.js">
+    <link rel="modulepreload" href="vendor/three/examples/jsm/utils/BufferGeometryUtils.js">
+  </template>
+  <!-- precarga:fin -->
 </head>
 <!-- INV (game.js los lee): ids #g-date #g-stats #adv-badge #g-stage #iso #g-tip #g-alerts #g-toasts #g-demand #g-layers #g-legend #g-region
      #g-ticker #win-* #*-body #chart-note #chart-picks #g-chart #new-seed #new-go #new-ideology #new-preset #end-title #end-body #focus
@@ -21,6 +102,7 @@
      clases .win .chrome .g-speed .g-tools .g-zoom. Las 9 cifras (.stat[data-k]) viven aquí y game.js solo cambia su texto y clases.
      La escena (#iso) ocupa todo el visor: .g-stage es fixed e inset 0 y el HUD flota encima. -->
 <body>
+  <script>if (__arranque.portada) document.body.className = 'arranque en-titulo'; else if (__arranque.portada === false) document.body.className = 'en-toque en-pausa';</script>
   <header class="g-top">
     <div class="g-brand" title="Broken Countries">
       <svg class="marca" aria-hidden="true"><use href="recursos/iconos.svg#i-marca"/></svg>
@@ -115,6 +197,7 @@
 
   <main class="g-stage" id="g-stage">
     <canvas id="iso"></canvas>
+    <script>if (__arranque.foto) document.currentScript.replaceWith(__arranque.foto);</script>
     <div id="toque-capa" aria-hidden="true"></div>
     <div class="g-tip" id="g-tip" hidden></div>
 
@@ -339,6 +422,8 @@
     </nav>
   </div>
 
+  <script>if (__arranque.portada) document.getElementById('win-new').hidden = false;</script>
+
   <!-- Ajustes. INV: #aj-calidad y #aj-hora son la fuente de verdad (game.js lee .value y escucha 'change'); los radios los reflejan. -->
   <div class="win chrome" id="win-ajustes" hidden>
     <header><span class="w-ic"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-ajustes"/></svg></span><h2>Ajustes</h2><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
@@ -398,6 +483,11 @@
   <nav class="chrome" id="toque-obras" aria-label="Construir" hidden></nav>
   <aside class="chrome" id="toque-lado" aria-label="En el terreno" hidden></aside>
 
+  <!-- Los archivos de la vista 3D, después del primer cuadro y de la foto -->
+  <script>
+    { const pedir = () => { requestAnimationFrame(() => setTimeout(() => document.head.append(document.getElementById('precarga-3d').content))); }, f = __arranque.foto;
+      if (f && !f.complete) f.onload = f.onerror = pedir; else pedir(); }
+  </script>
   <script type="module" src="src/game/game.js"></script>
 </body>
 </html>
