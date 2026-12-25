@@ -17,10 +17,10 @@ const rebaja = (com, s) => Math.max(0, ...acuerdosCon(s).map((a) => (a.recargo ?
 const sigue = (com, s) => 1 - Math.max(0, ...acuerdosCon(s).map((a) => (a.recargo ? com.acuerdos[a.id].f : 0)));
 
 // Lo que paga aquí lo que viene de un socio y lo que paga allá un producto nuestro, con el recargo del momento.
-// La palanca mueve el arancel general en proporción. Lo pactado no se mueve con ella: es un compromiso. Quien no tiene acuerdo paga hoy `paga`; si firma, queda la parte K.nuevo.
+// La palanca mueve el arancel general en proporción. Lo pactado no se mueve con ella: es un compromiso, y un tope (si el general queda por debajo, se paga el general). Quien no tiene acuerdo paga hoy `paga`; si firma, queda la parte K.nuevo.
 export function arancelAqui(w, k, s) {
-  const o = I[k][s.id], f = rebaja(w.com, s), sin = conAcuerdo(s) ? o.sin : o.paga;
-  return ((w.policy.tariff / T0) * sin) * (1 - f) + (conAcuerdo(s) ? o.paga : K.nuevo * o.paga) * f;
+  const o = I[k][s.id], f = rebaja(w.com, s), general = (w.policy.tariff / T0) * (conAcuerdo(s) ? o.sin : o.paga);
+  return general * (1 - f) + Math.min(general, conAcuerdo(s) ? o.paga : K.nuevo * o.paga) * f;
 }
 // El recargo de un socio sobre un producto. En Estados Unidos p.us = [medio de hoy, parte que paga el general]: lo demás del medio es el del acero y el aluminio, que no se negocia aquí.
 function extra(com, p, s) {

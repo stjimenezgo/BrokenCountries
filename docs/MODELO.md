@@ -687,7 +687,7 @@ El arancel que cobra Colombia al sector $k$ que viene de $s$, y el que paga afue
 
 $$t_{ks} = \frac{\tau}{\tau_0}\,t^{sin}_{ks}\,(1-\phi_s) + t^{con}_{ks}\,\phi_s \qquad\qquad t^{*}_{ps} = t^{*sin}_{ps}\,(1-\phi_s) + t^{*con}_{ps}\,\phi_s + \rho_{ps}$$
 
-La palanca «Arancel» $\tau$ mueve solo el arancel general, el de quien no tiene acuerdo. Lo pactado no se mueve con ella. Por eso subir la palanca de 8 % a 16 % sube el arancel que de verdad se cobra de 2,7 % a 4,6 %.
+La palanca «Arancel» $\tau$ mueve solo el arancel general, el de quien no tiene acuerdo. Lo pactado no se mueve con ella; si el general queda por debajo de lo pactado, se paga el general. Por eso subir la palanca de 8 % a 16 % sube el arancel que de verdad se cobra de 2,7 % a 4,6 %.
 
 El recargo $\rho$ es lo que un socio cobra por encima de lo pactado. Estados Unidos cobra hoy 12,5 % a unos productos y no a otros. Puede subirlo a 25 %, con probabilidad $0{,}02\,c^2$ por trimestre, donde $c$ es la cocaína que sale (sección 19.4, base = 1). Ecuador puede poner uno de 30 %, con probabilidad $0{,}02\,(T/T_0)^2$, donde $T$ es la tensión en la frontera. Con el motivo alto también tardan más en levantarlo.
 

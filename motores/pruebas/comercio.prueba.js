@@ -29,6 +29,12 @@ function datos() {
   for (const a of ACUERDOS) for (const id of a.socios) assert.ok(socio(id), `${a.id}: ${id} no es un socio`);
 }
 
+// Con el arancel general por debajo de lo pactado, quien tiene acuerdo paga el general: nunca más que quien no lo tiene.
+function generalBajo() {
+  const w = quieto({ tariff: 0 });
+  for (const k of Object.keys(K.importa)) for (const s of SOCIOS) cerca(arancelAqui(w, k, s), 0, `${k} de ${s.id} con arancel general en cero`);
+}
+
 function anioBase() {
   const w = pasos(quieto(), 30);
   for (const p of PRODUCTOS) cerca(exporta(w.com, p), 1, p.id);
@@ -141,6 +147,7 @@ function mismoAzar() {
 export const pruebas = [
   ['comercio, datos: las partes suman uno y todo apunta a un socio o una región que existe', datos],
   ['comercio, año base: sin decidir nada, nada se mueve', anioBase],
+  ['comercio: con el arancel general en cero nadie paga, tampoco quien tiene acuerdo', generalBajo],
   ['comercio: sin decidir nada ni recargos nuevos, la economía es la misma que sin el módulo', sinDecidirIgual],
   ['comercio: denunciar el TLC con Estados Unidos', denunciar],
   ['comercio: una denuncia se puede retirar mientras corre el aviso', retirar],
