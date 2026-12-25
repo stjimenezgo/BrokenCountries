@@ -17,7 +17,7 @@
 import * as THREE from 'three';
 import { MEDIO, lerp, clamp, suave, facil, aMundo } from './comun.js';
 
-const RAD = Math.PI / 180, D_MIN = 3.5, CAJA = 14, ELEV_GENERAL = 47 * RAD, ELEV_VERTICAL = 58 * RAD;   // general ~47°: así lo jugable llena ≥ 80 % del ancho y ≥ 90 % del alto; en vertical sube a 58° para llenar más alto
+const RAD = Math.PI / 180, D_MIN = 3.5, CAJA = 14, ELEV_GENERAL = 47 * RAD, ELEV_VERTICAL = 64 * RAD;   // general ~47°: así lo jugable llena ≥ 80 % del ancho y ≥ 90 % del alto; en vertical sube a 64° para llenar más alto
 const ELEV_PANO = 17 * RAD, FOV_PANO = 52, ELEV_FONDO = 17 * RAD, FOV_FONDO = 56;   // panorama: ver el cabecero del archivo
 const ELEV_DENTRO = 52 * RAD, D_MIN_DENTRO = 1.3;                                    // por dentro de una baldosa: más desde arriba y más cerca
 const ELEV_FONDO_CORTO = 36 * RAD;                                                  // fondo con la zona libre baja (celular con la ventana de título): el horizonte no cabe y el país quedaba tras el panel
@@ -97,7 +97,7 @@ export function crearCamara(ctx) {
   };
   const aspecto = () => (ctx.tam.ancho || 1) / (ctx.tam.alto || 1);
   const vertical = () => aspecto() < 0.8;
-  const rumbo = () => (vertical() ? 20 * RAD : 45 * RAD);
+  const rumbo = () => (vertical() ? 10 * RAD : 45 * RAD);   // en vertical, casi derecho: el país es más alto que ancho
   const suelo = (x, z) => Math.max(0, relieve.alturaEn(x, z));
 
   // Zona segura en px (con el panel de región como inset derecho si se pide) y su centro.
@@ -158,13 +158,14 @@ export function crearCamara(ctx) {
   // la zona (no depende de dónde esté centrada) y recentra el objetivo hasta que la caja caiga en el centro de la zona.
   // TRAMPA: probar «cabe» con la caja centrada en pantalla falla siempre si la zona está a un lado (ventana de fin de partida).
   // elevDeD: cabeceo con el que se prueba (ELEV_GENERAL en el encuadre general; el ligado al zoom en lo demás).
-  function encajar(pts, az, elevDeD, conPanel = false, fov = null) {
+  // alto: puntos con los que se centra de arriba abajo, si no son los mismos que mandan en el ancho.
+  function encajar(pts, az, elevDeD, conPanel = false, fov = null, alto = pts) {
     leerFovBase();
     ponerFov(fov ?? fovBase);                  // TRAMPA: el encuadre se prueba con su propio FOV, no con el del panorama que la cámara tenga puesto
     const zn = zonaNdc(conPanel), zc = centroEncuadre(zn), zw = zn.x1 - zn.x0, zh = zn.y1 - zn.y0;
     const t = pts.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / pts.length);
     const th = Math.tan((cam.fov / 2) * RAD);
-    const caja = () => {
+    const caja = (pts) => {
       let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
       for (const p of pts) { v.copy(p).project(cam); if (v.z > 1) return null; x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
       return [x0, x1, y0, y1];
@@ -172,9 +173,9 @@ export function crearCamara(ctx) {
     const recentrar = (d) => {
       for (let it = 0; it < 4; it++) {
         ponerPose(t, d, az, elevDeD(d));
-        const c = caja(); if (!c) return;
+        const c = caja(pts), h = caja(alto); if (!c || !h) return;
         derecha.setFromMatrixColumn(cam.matrixWorld, 0); arriba.setFromMatrixColumn(cam.matrixWorld, 1);
-        t.addScaledVector(derecha, ((c[0] + c[1]) / 2 - zc[0]) * th * d * aspecto()).addScaledVector(arriba, ((c[2] + c[3]) / 2 - zc[1]) * th * d);
+        t.addScaledVector(derecha, ((c[0] + c[1]) / 2 - zc[0]) * th * d * aspecto()).addScaledVector(arriba, ((h[2] + h[3]) / 2 - zc[1]) * th * d);
       }
     };
     // Tres pasadas: buscar la distancia y recentrar. La perspectiva hace que la caja cambie al recentrar, y una sola pasada
@@ -185,7 +186,7 @@ export function crearCamara(ctx) {
       for (let it = 0; it < 26; it++) {
         const m = (lo + hi) / 2;
         ponerPose(t, m, az, elevDeD(m));
-        const c = caja();
+        const c = caja(pts);
         if (c && c[1] - c[0] <= zw && c[3] - c[2] <= zh) hi = m; else lo = m;
       }
       d = hi;
@@ -203,6 +204,7 @@ export function crearCamara(ctx) {
     const x = t.i - MEDIO + dx, z = t.j - MEDIO + dz;
     return new THREE.Vector3(x, suelo(x, z) + 0.15, z);
   });
+  const puntosNacionales = () => map.tiles.filter((t) => t.region && t.region !== 'vecino').flatMap(esquinas);
   function puntosGenerales() {
     if (vertical()) {
       // En vertical, el NÚCLEO de las regiones nacionales: las baldosas a ≤ RADIO_NUCLEO de su capital (donde están los edificios).
@@ -214,18 +216,12 @@ export function crearCamara(ctx) {
         const c = map.capitals[t.region];
         if (c && Math.hypot(t.i - c.i, t.j - c.j) <= RADIO_NUCLEO) pts.push(...esquinas(t));
       }
-      if (pts.length) return pts;
-      for (const t of map.tiles) if (t.region && t.region !== 'vecino') pts.push(...esquinas(t));
-      return pts;
+      return pts.length ? pts : puntosNacionales();
     }
     return ctx.servicios.marco?.puntosEncuadre?.length ? ctx.servicios.marco.puntosEncuadre : [new THREE.Vector3(-13, 0, -13), new THREE.Vector3(13, 0, 13)];
   }
   // Fondo (título y elecciones): solo las regiones nacionales, para que el país llene la franja y el vecino y la selva queden de marco.
-  function puntosFondo() {
-    const pts = [];
-    for (const t of map.tiles) if (t.region && t.region !== 'vecino') pts.push(...esquinas(t));
-    return pts.length ? pts : puntosGenerales();
-  }
+  const puntosFondo = () => { const pts = puntosNacionales(); return pts.length ? pts : puntosGenerales(); };
   const puntosDeRegion = (id) => (map.byRegion[id] ?? []).flatMap(esquinas);
 
   const estadoActual = () => ({ x: api.objetivo.x, y: api.objetivo.y, z: api.objetivo.z, dist: api.distancia, az: api.az });
@@ -238,7 +234,7 @@ export function crearCamara(ctx) {
   api.fit = function fit({ animar = false } = {}) {
     dentro = afuera = null;
     const az = rumbo();
-    const { t, d } = encajar(puntosGenerales(), az, () => (vertical() ? ELEV_VERTICAL : ELEV_GENERAL));
+    const { t, d } = encajar(puntosGenerales(), az, () => (vertical() ? ELEV_VERTICAL : ELEV_GENERAL), false, null, vertical() ? puntosNacionales() : undefined);
     api.dAjuste = d;
     if (_modo === 'fondo') { pose(); irAFondo(animar); return; }
     const fin = { x: t.x, y: t.y, z: t.z, dist: d, az };

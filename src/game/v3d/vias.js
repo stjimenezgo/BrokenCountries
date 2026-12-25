@@ -391,7 +391,7 @@ diffuseColor.rgb = sueloVia(vXZ, vE.y * 0.85, vRegs, mix(uAsfT, uAsfC, vCalle));
   function refrescarFaroles() {
     for (const f of faroles) {
       const infra = f.rc ? infraReg[f.rc] : 0.8;
-      const ver = f.rank < clamp(infra, 0, 1);
+      const ver = f.rank < Math.min(CAL.nivel === 'celular' ? 0.5 : 1, clamp(infra, 0, 1));
       if (ver && f.id < 0) {
         _q.setFromEuler(_e.set(0, f.ang, 0)); _m.compose(_p.set(f.x, f.y, f.z), _q, _s); f.id = lFarol.poner(_m, '#ffffff');
         f.pozo = lPozo.poner(matrizPozo(f), _cPozo.setRGB(f.rcs[0] / 8, f.rcs[1] / 8, f.local ? 1 : 0));

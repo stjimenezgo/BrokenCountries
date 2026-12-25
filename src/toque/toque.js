@@ -192,7 +192,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
       </button>`;
     }).join('')}
     ${campo()}${riesgos([...T.barrios.values()], 'se dañarían')}
-    <p class="tq-guia">Toca un barrio para entrar y construir lote por lote, o un negocio para entrar y mejorarlo puesto por puesto. ${R.lotesLibres(T).length ? '' : 'Aquí no quedan lotes libres: para construir hay que comprar un predio.'}</p>`;
+    <p class="tq-guia">Toca un barrio para entrar y construir lote por lote, o un negocio para entrar y mejorarlo puesto por puesto. El campo y los edificios de la ciudad también se tocan. ${R.lotesLibres(T).length ? '' : 'Aquí no quedan lotes libres: para construir hay que comprar un predio.'}</p>`;
   }
 
   const cabFicha = (icono, titulo, sub) => `<div class="tq-fh"><span class="rg-ic">${ic(icono, '')}</span><div><h3>${titulo}</h3><small>${sub}</small></div><button class="x" data-t="soltar" aria-label="Volver">${ic('cerrar', '')}</button></div>`;

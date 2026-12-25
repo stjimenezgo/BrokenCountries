@@ -450,6 +450,8 @@ export function ciudad(ctx) {
   const mk = (g) => { geos.push(g); return g; };
   const prisma = mk(geoPrisma(10)), bandera = mk(geoBandera());
   const lote = (forma, mat, cap, nombre, sombra = true) => kit.lote(forma, mat, cap, { nombre, sombra, recibe: true });
+  // En el celular miden pocos píxeles y son más de mil: con la mitad de caras, de cerca se queda bajo el tope de calidad.js.
+  const pocas = ctx.CAL.nivel === 'celular', cil = pocas ? 'cil6' : 'cil12', aro = pocas ? mk(new THREE.TorusGeometry(0.4, 0.1, 4, 12).translate(0, 0.5, 0)) : 'toro';
   const L = {
     fach: lote('caja', mats.fachada, 2048, 'c-fachada'),
     lad: lote('caja', mats.ladrillo, 1024, 'c-ladrillo'),
@@ -466,10 +468,10 @@ export function ciudad(ctx) {
     zincA: lote('dosAguas', mats.zinc, 1024, 'c-zincA'),
     zincC: lote('caja', mats.zinc, 512, 'c-zincC'),
     diente: lote('diente', mats.zinc, 256, 'c-diente'),
-    cilL: lote('cil12', mats.liso, 512, 'c-cilL'),
-    cilM: lote('cil12', mats.metal, 512, 'c-cilM'),
-    conoM: lote('cono12', mats.metal, 128, 'c-conoM'),
-    toro: lote('toro', mats.metal, 64, 'c-toro'),
+    cilL: lote(cil, mats.liso, 512, 'c-cilL'),
+    cilM: lote(cil, mats.metal, 512, 'c-cilM'),
+    conoM: lote(pocas ? 'cono6' : 'cono12', mats.metal, 128, 'c-conoM'),
+    toro: lote(aro, mats.metal, 64, 'c-toro'),
     copa: lote('ico0', mats.liso, 1024, 'c-copa'),
     emi: lote('caja', mats.emisivo, 128, 'c-emisivo', false),
     ban: lote(bandera, mats.banderaOnda, 128, 'c-bandera', false),
