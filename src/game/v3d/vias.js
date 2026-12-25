@@ -7,13 +7,13 @@
 // INV: sin rayas ni líneas amarillas: la troncal es una cinta oscura con bordillo claro; la destapada, tierra con huellas.
 import * as THREE from 'three';
 import { SECTORS } from '../../config.js';
-import { hash, REGION_CODIGO, PALETA, clamp, lerp, suave, baldosaExt } from './comun.js';
+import { MITAD, MEDIO, hash, REGION_CODIGO, PALETA, clamp, lerp, suave, baldosaExt } from './comun.js';
 import { materialPaisaje, ConstructorGeo } from './vegetacion.js';
 
 const RUTAS = [['caribe', 'antioquia'], ['caribe', 'santanderes'], ['antioquia', 'andina'], ['santanderes', 'andina'], ['andina', 'llanos'],
   ['antioquia', 'pacifico'], ['andina', 'pacifico'], ['pacifico', 'vecino'], ['llanos', 'vecino']];
 const TRANSABLES = ['agro', 'manufactura', 'mineria', 'tecnologia'];
-const HW_TRONCAL = 0.046, HW_CALLE = 0.040, DY_VIA = 0.007, UMBRAL_PAV = 0.6;
+const HW_TRONCAL = 0.046, HW_CALLE = 0.040, DY_VIA = 0.007, PUENTE = 0.035, UMBRAL_PAV = 0.6;
 const COLOR_CARRO = ['#c62828', '#1565c0', '#eeeeee', '#263238', '#f9a825', '#2e7d32', '#6d4c41', '#90a4ae', '#8e24aa', '#e0e0e0'];
 const BOX = new THREE.BoxGeometry(1, 1, 1);
 const caja = (w, h, d) => BOX.clone().scale(w, h, d);
@@ -69,8 +69,9 @@ export function crearVias(ctx) {
   const nodoA = (n) => n % N1, nodoB = (n) => (n / N1) | 0;
   const clave = (n1, n2) => (n1 < n2 ? n1 * 4096 + n2 : n2 * 4096 + n1);
   const cod = (id) => REGION_CODIGO[id] ?? 0;
+  const suelo = (x, z) => Math.max(relieve.alturaEn(x, z), PUENTE);   // sobre un río la vía va en puente
   const Hn = new Float32Array(NN);
-  for (let b = 0; b < N1; b++) for (let a = 0; a < N1; a++) Hn[nodo(a, b)] = relieve.alturaEn(a - 13, b - 13);
+  for (let b = 0; b < N1; b++) for (let a = 0; a < N1; a++) Hn[nodo(a, b)] = relieve.alturaEn(a - MITAD, b - MITAD);
   const geos = [], mats = [], lotes = [];
 
   // ---------------------------------------------------------------- red de esquinas
@@ -80,7 +81,9 @@ export function crearVias(ctx) {
     const ts = b === b2 ? [[Math.min(a, a2), b - 1], [Math.min(a, a2), b]] : [[a - 1, Math.min(b, b2)], [a, Math.min(b, b2)]];
     const reg = ts.map(([i, j]) => map.at(i, j)).filter((t) => t && t.region);
     if (!reg.length) return null;
-    return { extranjero: reg.length < 2, rc: [cod(reg[0].region), reg[1] ? cod(reg[1].region) : 0] };
+    // `cuesta`: lo que se sube y se baja en medio de la arista (la cresta de una cordillera no se ve en las esquinas), más el puente si cruza un río.
+    const m = relieve.alturaEn((a + a2) / 2 - MITAD, (b + b2) / 2 - MITAD), cruza = reg.length > 1 && reg[0].rio && reg[1].rio;
+    return { cuesta: 6 * (Math.abs(Hn[n1] - m) + Math.abs(Hn[n2] - m)) + (cruza ? 1.5 : 0), extranjero: reg.length < 2, rc: [cod(reg[0].region), reg[1] ? cod(reg[1].region) : 0] };
   }
   const infoCache = new Map();
   const infoDe = (n1, n2) => { const k = clave(n1, n2); if (!infoCache.has(k)) infoCache.set(k, infoArista(n1, n2)); return infoCache.get(k); };
@@ -100,8 +103,8 @@ export function crearVias(ctx) {
         if (va < 0 || vb < 0 || va >= N1 || vb >= N1) continue;
         const v = nodo(va, vb), info = infoDe(u, v);
         if (!info) continue;
-        const k = clave(u, v), dh = Math.abs(Hn[v] - Hn[u]);
-        let c = (1 + 6 * dh) * (info.extranjero ? 1.6 : 1) * (troncalesUsadas.has(k) ? (preferirTroncal ? 0.45 : 0.55) : 1);
+        const k = clave(u, v);
+        let c = (1 + info.cuesta) * (info.extranjero ? 1.6 : 1) * (troncalesUsadas.has(k) ? (preferirTroncal ? 0.45 : 0.55) : 1);
         c += d;
         if (c < dist[v]) { dist[v] = c; prev[v] = u; cola.push(c, v); }
       }
@@ -159,9 +162,9 @@ export function crearVias(ctx) {
         aristas.set(key, { n1: a, n2: b, a: nodoA(a), b: nodoB(a), a2: nodoA(b), b2: nodoB(b), rc: infoDe(a, b).rc });
       }
     }
-    const pts = pulir(ns.map((n) => [nodoA(n) - 13, nodoB(n) - 13]));
+    const pts = pulir(ns.map((n) => [nodoA(n) - MITAD, nodoB(n) - MITAD]));
     const x = Float32Array.from(pts, (p) => p[0]), z = Float32Array.from(pts, (p) => p[1]), y = new Float32Array(pts.length), acum = new Float32Array(pts.length);
-    for (let k = 0; k < pts.length; k++) { y[k] = relieve.alturaEn(x[k], z[k]) + DY_VIA + 0.004; if (k) acum[k] = acum[k - 1] + Math.hypot(x[k] - x[k - 1], z[k] - z[k - 1]); }
+    for (let k = 0; k < pts.length; k++) { y[k] = suelo(x[k], z[k]) + DY_VIA + 0.004; if (k) acum[k] = acum[k - 1] + Math.hypot(x[k] - x[k - 1], z[k] - z[k - 1]); }
     troncales.push({ a: A, b: B, x, z, y, acum, largo: acum[pts.length - 1], rc: [cod(A), cod(B)], vA: 0, vB: 0 });
   }
   const troncalKeys = new Set(aristas.keys());
@@ -204,25 +207,25 @@ diffuseColor.rgb = sueloVia(vXZ, vLat, vRegs, uAsfalto);`);
   function geoCalzada(lista, hw) {
     const P = [], Nn = [], R = [], L = [], I = [], nodos = new Map(), tmp = new THREE.Vector3(), SEG = 10;
     for (const e of lista) {
-      const ax = e.a - 13, az = e.b - 13, dx = e.a2 - e.a, dz = e.b2 - e.b, lx = -dz, lz = dx, base = P.length / 3;
+      const ax = e.a - MITAD, az = e.b - MITAD, dx = e.a2 - e.a, dz = e.b2 - e.b, lx = -dz, lz = dx, base = P.length / 3;
       for (let s = 0; s <= SEG; s++) {
         const px = ax + dx * s / SEG, pz = az + dz * s / SEG;
         relieve.normalEn(px, pz, tmp);
         for (const lado of [-1, 1]) {
           const x = px + lx * lado * hw, z = pz + lz * lado * hw;
-          P.push(x, relieve.alturaEn(x, z) + DY_VIA, z); Nn.push(tmp.x, tmp.y, tmp.z); R.push(e.rc[0], e.rc[1]); L.push(lado);
+          P.push(x, suelo(x, z) + DY_VIA, z); Nn.push(tmp.x, tmp.y, tmp.z); R.push(e.rc[0], e.rc[1]); L.push(lado);
         }
         if (s < SEG) { const q = base + s * 2; I.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); }
       }
-      for (const [a, b] of [[e.a, e.b], [e.a2, e.b2]]) if (!nodos.has(nodo(a, b))) nodos.set(nodo(a, b), { x: a - 13, z: b - 13, rc: e.rc });
+      for (const [a, b] of [[e.a, e.b], [e.a2, e.b2]]) if (!nodos.has(nodo(a, b))) nodos.set(nodo(a, b), { x: a - MITAD, z: b - MITAD, rc: e.rc });
     }
     for (const nd of nodos.values()) {
       const c = P.length / 3;
       relieve.normalEn(nd.x, nd.z, tmp);
-      P.push(nd.x, relieve.alturaEn(nd.x, nd.z) + DY_VIA, nd.z); Nn.push(tmp.x, tmp.y, tmp.z); R.push(nd.rc[0], nd.rc[1]); L.push(0);
+      P.push(nd.x, suelo(nd.x, nd.z) + DY_VIA, nd.z); Nn.push(tmp.x, tmp.y, tmp.z); R.push(nd.rc[0], nd.rc[1]); L.push(0);
       for (let k = 0; k < 12; k++) {
         const a = (k / 12) * 6.2832, x = nd.x + Math.cos(a) * hw, z = nd.z + Math.sin(a) * hw;
-        P.push(x, relieve.alturaEn(x, z) + DY_VIA, z); Nn.push(tmp.x, tmp.y, tmp.z); R.push(nd.rc[0], nd.rc[1]); L.push(1);
+        P.push(x, suelo(x, z) + DY_VIA, z); Nn.push(tmp.x, tmp.y, tmp.z); R.push(nd.rc[0], nd.rc[1]); L.push(1);
       }
       for (let k = 0; k < 12; k++) I.push(c, c + 1 + ((k + 1) % 12), c + 1 + k);
     }
@@ -364,7 +367,7 @@ diffuseColor.rgb = sueloVia(vXZ, vE.y * 0.85, vRegs, mix(uAsfT, uAsfC, vCalle));
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1);
   const infraReg = new Float32Array(8).fill(0.8);
   function candidatosFarol(e, hw, local) {
-    const ax = e.a - 13, az = e.b - 13, dx = e.a2 - e.a, dz = e.b2 - e.b, lx = -dz, lz = dx, out = [];
+    const ax = e.a - MITAD, az = e.b - MITAD, dx = e.a2 - e.a, dz = e.b2 - e.b, lx = -dz, lz = dx, out = [];
     [1 / 6, 1 / 2, 5 / 6].forEach((t, k) => {
       const lado = ((e.a + e.b + k) & 1) ? 1 : -1, off = hw + 0.004;
       const x = ax + dx * t + lx * lado * off, z = az + dz * t + lz * lado * off;
@@ -388,7 +391,7 @@ diffuseColor.rgb = sueloVia(vXZ, vE.y * 0.85, vRegs, mix(uAsfT, uAsfC, vCalle));
   function refrescarFaroles() {
     for (const f of faroles) {
       const infra = f.rc ? infraReg[f.rc] : 0.8;
-      const ver = f.rank < clamp(infra, 0, 1);
+      const ver = f.rank < Math.min(CAL.nivel === 'celular' ? 0.5 : 1, clamp(infra, 0, 1));
       if (ver && f.id < 0) {
         _q.setFromEuler(_e.set(0, f.ang, 0)); _m.compose(_p.set(f.x, f.y, f.z), _q, _s); f.id = lFarol.poner(_m, '#ffffff');
         f.pozo = lPozo.poner(matrizPozo(f), _cPozo.setRGB(f.rcs[0] / 8, f.rcs[1] / 8, f.local ? 1 : 0));
@@ -429,14 +432,14 @@ diffuseColor.rgb = sueloVia(vXZ, vE.y * 0.85, vRegs, mix(uAsfT, uAsfC, vCalle));
   function ubicarPuerto(region) {
     const cap = map.capitals[region];
     let mejor = null, md = Infinity;
-    for (const t of map.byRegion[region] ?? []) for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    for (const t of map.tiles) if (t.region === region && t.hito?.id === 'puerto') for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const q = map.at(t.i + di, t.j + dj) ?? baldosaExt(map, t.i + di, t.j + dj);
       if (!q.water) continue;
       const d = Math.hypot(t.i - cap.i, t.j - cap.j);
       if (d < md) { md = d; mejor = { t, dx: di, dz: dj }; }
     }
     if (!mejor) return null;
-    const cx = mejor.t.i - 12.5, cz = mejor.t.j - 12.5;
+    const cx = mejor.t.i - MEDIO, cz = mejor.t.j - MEDIO;
     let s = 0.5;
     for (let k = 0; k < 110; k++) { const x = cx + mejor.dx * k * 0.02, z = cz + mejor.dz * k * 0.02; if (relieve.alturaEn(x, z) < -0.004) { s = k * 0.02; break; } }
     const x = cx + mejor.dx * s, z = cz + mejor.dz * s;
@@ -583,11 +586,11 @@ diffuseColor.rgb = sueloVia(vXZ, vE.y * 0.85, vRegs, mix(uAsfT, uAsfC, vCalle));
   // ---------------------------------------------------------------- ruta() para la mudanza: Dijkstra por los bordes + esquinas redondeadas
   function ruta(desde, hacia) {
     const metas = new Set(esquinasDe(hacia));
-    const inicios = esquinasDe(desde).map((n) => [n, Math.hypot(nodoA(n) - 13 - (desde.i - 12.5), nodoB(n) - 13 - (desde.j - 12.5)) * 0.5]);
+    const inicios = esquinasDe(desde).map((n) => [n, Math.hypot(nodoA(n) - MITAD - (desde.i - MEDIO), nodoB(n) - MITAD - (desde.j - MEDIO)) * 0.5]);
     const ns = dijkstra(inicios, (n) => metas.has(n), true) ?? [];
-    const pts = [[desde.i - 12.5, desde.j - 12.5], ...ns.map((n) => [nodoA(n) - 13, nodoB(n) - 13]), [hacia.i - 12.5, hacia.j - 12.5]];
+    const pts = [[desde.i - MEDIO, desde.j - MEDIO], ...ns.map((n) => [nodoA(n) - MITAD, nodoB(n) - MITAD]), [hacia.i - MEDIO, hacia.j - MEDIO]];
     const fino = pulir(pts, 0.06, 0.12);
-    const v3 = fino.map(([x, z]) => new THREE.Vector3(x, relieve.alturaEn(x, z) + DY_VIA + 0.013, z));
+    const v3 = fino.map(([x, z]) => new THREE.Vector3(x, suelo(x, z) + DY_VIA + 0.013, z));
     const curva = new THREE.CatmullRomCurve3(v3, false, 'centripetal');
     curva.arcLengthDivisions = 80;   // 200 por defecto: de sobra para una mudanza y el doble de caro
     return { curva, largo: curva.getLength() };
@@ -597,12 +600,12 @@ diffuseColor.rgb = sueloVia(vXZ, vE.y * 0.85, vRegs, mix(uAsfT, uAsfC, vCalle));
   const porNodo = new Map();
   for (const e of aristas.values()) for (const n of [e.n1, e.n2]) { if (!porNodo.has(n)) porNodo.set(n, []); porNodo.get(n).push(e); }
   function bloqueaArbol(x, z, margen = 0) {
-    const a = Math.floor(x + 13), b = Math.floor(z + 13), lim = HW_TRONCAL + 0.012 + margen;
+    const a = Math.floor(x + MITAD), b = Math.floor(z + MITAD), lim = HW_TRONCAL + 0.012 + margen;
     for (let da = 0; da <= 1; da++) for (let db = 0; db <= 1; db++) {
       const es = porNodo.get(nodo(a + da, b + db));
       if (!es) continue;
       for (const e of es) {
-        const x0 = e.a - 13, z0 = e.b - 13, x1 = e.a2 - 13, z1 = e.b2 - 13;
+        const x0 = e.a - MITAD, z0 = e.b - MITAD, x1 = e.a2 - MITAD, z1 = e.b2 - MITAD;
         const cx = clamp(x, Math.min(x0, x1), Math.max(x0, x1)), cz = clamp(z, Math.min(z0, z1), Math.max(z0, z1));
         if (Math.hypot(x - cx, z - cz) < lim) return true;
       }

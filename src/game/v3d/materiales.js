@@ -11,7 +11,7 @@
 //      voltear la ventana encendida/apagada de algunas celdas: puntos blancos y negros tipo dither en las torres de noche.
 // TRAMPA: customProgramCacheKey único por material: sin él three comparte el programa por el texto de onBeforeCompile.
 import * as THREE from 'three';
-import { PALETA, REGION_CODIGO, clamp } from './comun.js';
+import { MITAD, N, PALETA, REGION_CODIGO, clamp } from './comun.js';
 
 // ---------------------------------------------------------------- GLSL compartido
 const VARY = 'varying vec3 vWP; varying vec3 vLoc; varying vec3 vSz; varying vec3 vNO; varying vec3 vNW; varying vec3 vAxX; varying vec3 vFlg; varying float vBaseH; flat varying float vSeed;';
@@ -27,7 +27,7 @@ float cobB(float x, float w, float lo, float hi){ w = max(w, 1e-3); return (cdfB
 float lejos2(vec2 w){ return smoothstep(0.3, 0.8, max(w.x, w.y)); }
 // Código de región (1..7, 0 = mar o fuera) de la baldosa bajo wp, leído de la textura de regiones.
 int codRegion(vec3 wp){
-  ivec2 t = clamp(ivec2(floor(wp.x + 13.0), floor(wp.z + 13.0)), ivec2(0), ivec2(25));
+  ivec2 t = clamp(ivec2(floor(wp.x + ${MITAD}.0), floor(wp.z + ${MITAD}.0)), ivec2(0), ivec2(${N - 1}));
   return int(texelFetch(uRegiones, t, 0).r * 255.0 + 0.5);
 }
 // Fracción de ventanas encendidas de la región bajo wp (U.uLuces[código de región]).
@@ -371,7 +371,7 @@ export function crearMateriales(ctx) {
   mats.emisivo = emisivo;
 
   // Material del campo de cultivo: surcos nítidos; el color de la parcela viaja en el atributo de vértice «color» y
-  // la dirección (0 = a lo largo de x, 1 = a lo largo de z) y el tipo (+2 = invernadero) en aSurco.
+  // la dirección (0 = a lo largo de x, 1 = a lo largo de z) y el tipo (+2 = invernadero, 4 = sin surcos, +5 = surcos sobre agua) en aSurco.
   mats.campo = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   mats.campo.onBeforeCompile = (sh) => {
     sh.uniforms.uDesat = uDesat;
@@ -385,12 +385,13 @@ float cdfB(float x, float lo, float hi){ float f = floor(x); return f * (hi - lo
 float cobB(float x, float w, float lo, float hi){ w = max(w, 1e-3); return (cdfB(x + 0.5 * w, lo, hi) - cdfB(x - 0.5 * w, lo, hi)) / w; }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
 {
-  float inv = step(1.5, vSurco);
-  float dirz = vSurco - 2.0 * inv;
+  float agua = step(4.5, vSurco), liso = step(3.5, vSurco) - agua, inv = step(1.5, vSurco) - agua - liso;
+  float dirz = vSurco - 2.0 * inv - 4.0 * liso - 5.0 * agua;
   float c = mix(vWPc.x, vWPc.z, dirz) / mix(0.042, 0.06, inv);
   float cw = fwidth(c);
   float fila = cobB(c, cw, 0.2, 0.8);
-  vec3 suelo = pow(vec3(0.30, 0.21, 0.13), vec3(2.2));
+  fila = max(fila, liso);
+  vec3 suelo = pow(mix(vec3(0.30, 0.21, 0.13), vec3(0.36, 0.52, 0.56), agua), vec3(2.2));
   vec3 cultivo = diffuseColor.rgb;
   vec3 techo = mix(cultivo, vec3(0.78, 0.82, 0.8), 0.7);
   diffuseColor.rgb = mix(suelo, mix(cultivo, techo, inv), fila);
@@ -449,6 +450,8 @@ export function ciudad(ctx) {
   const mk = (g) => { geos.push(g); return g; };
   const prisma = mk(geoPrisma(10)), bandera = mk(geoBandera());
   const lote = (forma, mat, cap, nombre, sombra = true) => kit.lote(forma, mat, cap, { nombre, sombra, recibe: true });
+  // En el celular miden pocos píxeles y son más de mil: con la mitad de caras, de cerca se queda bajo el tope de calidad.js.
+  const pocas = ctx.CAL.nivel === 'celular', cil = pocas ? 'cil6' : 'cil12', aro = pocas ? mk(new THREE.TorusGeometry(0.4, 0.1, 4, 12).translate(0, 0.5, 0)) : 'toro';
   const L = {
     fach: lote('caja', mats.fachada, 2048, 'c-fachada'),
     lad: lote('caja', mats.ladrillo, 1024, 'c-ladrillo'),
@@ -465,10 +468,10 @@ export function ciudad(ctx) {
     zincA: lote('dosAguas', mats.zinc, 1024, 'c-zincA'),
     zincC: lote('caja', mats.zinc, 512, 'c-zincC'),
     diente: lote('diente', mats.zinc, 256, 'c-diente'),
-    cilL: lote('cil12', mats.liso, 512, 'c-cilL'),
-    cilM: lote('cil12', mats.metal, 512, 'c-cilM'),
-    conoM: lote('cono12', mats.metal, 128, 'c-conoM'),
-    toro: lote('toro', mats.metal, 64, 'c-toro'),
+    cilL: lote(cil, mats.liso, 512, 'c-cilL'),
+    cilM: lote(cil, mats.metal, 512, 'c-cilM'),
+    conoM: lote(pocas ? 'cono6' : 'cono12', mats.metal, 128, 'c-conoM'),
+    toro: lote(aro, mats.metal, 64, 'c-toro'),
     copa: lote('ico0', mats.liso, 1024, 'c-copa'),
     emi: lote('caja', mats.emisivo, 128, 'c-emisivo', false),
     ban: lote(bandera, mats.banderaOnda, 128, 'c-bandera', false),

@@ -16,7 +16,7 @@
 // INV: el complejo gira en pasos de 90° (r.rot) por hash, siempre con el frente (+z) hacia la cámara de inicio; las posiciones de chimenea y bandera se giran al guardarlas.
 import * as THREE from 'three';
 import { SECTORS } from '../../config.js';
-import { PALETA, PISO, LOTE, clamp, lerp, facil, hash } from './comun.js';
+import { MEDIO, PALETA, PISO, LOTE, clamp, lerp, facil, hash } from './comun.js';
 import { ciudad, registrar, olvidar, colorConBanderas, animarCiudad, encolar } from './materiales.js';
 import { casaDe, zonaDe } from '../clima.js';
 import { tipoDe } from '../tipos.js';
@@ -781,7 +781,7 @@ export function crearEdificios(ctx) {
     const t = slot.tile;
     for (const o of [...regs.values()]) if (o.tile.idx === t.idx && o.estado === 'ruina') quitarReg(o);
     const r = {
-      id, key, slot, tile: t, idx: t.idx, x: t.i - 12.5, z: t.j - 12.5, sector: slot.sector, informal: !!slot.informal, size: slot.size ?? 1,
+      id, key, slot, tile: t, idx: t.idx, x: t.i - MEDIO, z: t.j - MEDIO, sector: slot.sector, informal: !!slot.informal, size: slot.size ?? 1,
       region: slot.region, vecino, estado: 'naciendo', nace: reveal ? c.now + retrasoReveal(t, slot.region) : slot.born,
     };
     if (c.now - r.nace >= 1100) r.estado = 'estable';

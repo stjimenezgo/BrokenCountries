@@ -9,7 +9,7 @@
 // INV: toda cadena de animación (sale → alta de la variante) se calcula desde el t1 del evento, no desde el reloj del
 //      cuadro: con ?congelar el reloj no avanza y un `nace = now` dejaría la casa en escala 0 para siempre.
 import * as THREE from 'three';
-import { LOTE, clamp, lerp, facil, hash } from './comun.js';
+import { MEDIO, LOTE, clamp, lerp, facil, hash } from './comun.js';
 import { ciudad, registrar, olvidar, colorConBanderas, animarCiudad, encolar } from './materiales.js';
 import { casaDe, zonaDe } from '../clima.js';
 import { SUELO, pintor, ponerCasa } from './casas.js';
@@ -104,7 +104,7 @@ export function crearViviendas(ctx) {
   // `ya` = aparece hecha (primer sync de una prueba); `reveal` = ola desde la capital (partida nueva); si no, sube 600 ms.
   function alta(h, now, { reveal = false, ya = false, dur = 600 } = {}) {
     const t = h.tile;
-    const r = { h, idx: t.idx, x: t.i - 12.5, z: t.j - 12.5, estado: ya ? 'estable' : 'entra', nace: reveal ? now + retraso(t, h.region) : now, durEntra: reveal ? 700 : dur };
+    const r = { h, idx: t.idx, x: t.i - MEDIO, z: t.j - MEDIO, estado: ya ? 'estable' : 'entra', nace: reveal ? now + retraso(t, h.region) : now, durEntra: reveal ? 700 : dur };
     tiles.set(t.idx, r);
     r.lote = null; r.casas = []; r.muros = [];
     encolar(R, r, (ahora) => levantar(r, ahora));   // TRAMPA: levantar() de ~300 baldosas en un solo sync costaba 6-12 ms; la cola reparte 3 ms por cuadro

@@ -2,36 +2,34 @@
 // INV: ejes x = este (+i), z = sur (+j), y = arriba; y = 0 es el nivel del mar; 1 baldosa = 1 u.
 // INV: ningún módulo calcula alturas por su cuenta: solo ctx.relieve.alturaEn / alturaLote.
 import * as THREE from 'three';
-import { hash } from '../map.js';
+import { hash, N, MITAD, MEDIO, FILA_AMAZONIA, enAmazonia } from '../map.js';
 
-export { hash };
+export { hash, N, MITAD, MEDIO, FILA_AMAZONIA, enAmazonia };   // N = baldosas por lado del mapa; MITAD y MEDIO pasan de baldosa a mundo
 
-export const N = 26;            // baldosas por lado del mapa de map.js
-export const MITAD = 13;
 export const PISO = 0.045;      // alto de un piso de edificio
 export const LOTE = 0.88;       // lado del lote; la calle mide CALLE entre lotes
 export const CALLE = 0.12;
 export const LAMINA = 0.08;     // grosor de una lámina de relieve
 
 // ------------------------------------------------------------ conversiones
-// Baldosa (i, j) → centro del mundo. La baldosa i ocupa x ∈ [i − 13, i − 12].
-export const aMundo = (i, j) => ({ x: i - 12.5, z: j - 12.5 });
-export const aBaldosa = (x, z) => ({ i: Math.floor(x + 13), j: Math.floor(z + 13) });
+// Baldosa (i, j) → centro del mundo. La baldosa i ocupa x ∈ [i − MITAD, i − MITAD + 1].
+export const aMundo = (i, j) => ({ x: i - MEDIO, z: j - MEDIO });
+export const aBaldosa = (x, z) => ({ i: Math.floor(x + MITAD), j: Math.floor(z + MITAD) });
 
 // ------------------------------------------------------------ códigos (textura de regiones)
 export const REGION_CODIGO = { caribe: 1, antioquia: 2, andina: 3, santanderes: 4, pacifico: 5, llanos: 6, vecino: 7 };
 export const CODIGO_REGION = Object.fromEntries(Object.entries(REGION_CODIGO).map(([k, v]) => [v, k]));
-// 0 = mar. «fuera» = tierra de fuera ('.'); «amazonia» = llanos con j > 16 (igual que iso.js).
+// 0 = mar. «fuera» = tierra de fuera ('.'); «amazonia» = el sur de los llanos (enAmazonia, map.js).
 export const BIOMA_CODIGO = { caribe: 1, antioquia: 2, andina: 3, santanderes: 4, pacifico: 5, llanos: 6, vecino: 7, fuera: 8, amazonia: 9 };
 
 export function biomaDe(t) {
   if (t.water) return null;
   if (t.foreign) return 'fuera';
-  if (t.region === 'llanos' && t.j > 16) return 'amazonia';
+  if (enAmazonia(t)) return 'amazonia';
   return t.region;
 }
 
-// Baldosa también fuera del 0..26 (el modo abierto extiende el mundo): mar donde el borde es mar,
+// Baldosa también fuera del 0..N (el modo abierto extiende el mundo): mar donde el borde es mar,
 // tierra de fuera donde es tierra. Devuelve la baldosa real si existe, o un objeto del mismo estilo con
 // `fuera: true` e `idx: -1`. TRAMPA: las baldosas extendidas no están en map.tiles ni en byRegion.
 export function baldosaExt(map, i, j) {
@@ -42,9 +40,9 @@ export function baldosaExt(map, i, j) {
   return { i, j, ch: agua ? '~' : '.', region: null, water: agua, foreign: !agua, h: 0, idx: -1, fuera: true };
 }
 
-// Textura 26×26 RGBA8 con NearestFilter y sin voltear: el texel (i, j) es la baldosa (i, j).
+// Textura N×N RGBA8 con NearestFilter y sin voltear: el texel (i, j) es la baldosa (i, j).
 // R = REGION_CODIGO (0 = mar o tierra de fuera) · G = BIOMA_CODIGO · B = 255 en la baldosa de capital.
-// TRAMPA: en el shader hay que leer con texelFetch o con uv = (i + 0.5) / 26 y Nearest; los canales
+// TRAMPA: en el shader hay que leer con texelFetch o con uv = (i + 0.5) / N y Nearest; los canales
 // llegan normalizados (código / 255).
 export function texturaRegiones(map) {
   const data = new Uint8Array(N * N * 4);
