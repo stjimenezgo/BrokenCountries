@@ -92,7 +92,7 @@ export function pasarCampo(T, semilla) {
         const D = [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([i, j]) => T.campo.get(T.map.at(c.tile.i + i, c.tile.j + j)?.idx)).filter((x) => x?.uso === 'monte' && !x.obra && !cuidada(T, x.tile));
         if (!D.length) continue;
         const d = D[Math.floor(suerte(c, 613) * D.length)];
-        d.uso = uso; hay++; avanza[uso]++; flota.push({ tile: d.tile, texto: uso === 'coca' ? 'Más coca' : 'Otra mina ilegal', bueno: false });
+        d.uso = uso; d.vuelve = null; hay++; avanza[uso]++; flota.push({ tile: d.tile, texto: uso === 'coca' ? 'Más coca' : 'Otra mina ilegal', bueno: false });
       }
     }
   }
