@@ -1,6 +1,7 @@
 // Pantallas de «en el terreno»: el país se toca baldosa por baldosa. Las reglas están en reglas.js; aquí se pinta y se pide.
 // INV: solo con la vista 3D (usa vista.resaltar y vista.puntoDe). El país se sigue gobernando con las ventanas de siempre.
 import * as R from './reglas.js';
+import { CASAS, CLIMA, casaDe } from '../game/clima.js';
 import { CHICAS, celdas, conRed, porQueNo } from './interior.js';
 import { EN_PUESTO, OFICIOS, condiciones } from './negocios.js';
 
@@ -143,13 +144,14 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   function regiones() {
     return `<h3>Regiones</h3>${[...Q.regiones.values()].map((t) => {
       const ap = R.apoyo(t), d = ap - t.hist[0].apoyo;
-      return `<button class="tq-reg" data-t="region" data-v="${t.region.id}"><b>${t.region.name}</b><span class="tq-apoyo">${medidor(ap)}<b>${num(ap)}</b><em class="${d >= 0.5 ? 'su' : d <= -0.5 ? 'ba' : ''}">${signo(d)}</em></span><small>${t.familias.map((f) => `${f.corto}: <span class="${R.votaria(f) ? 'su' : 'ba'}">${R.votaria(f) ? 'sí votaría' : 'no votaría'}</span>`).join(' · ')}</small></button>`;
+      return `<button class="tq-reg" data-t="region" data-v="${t.region.id}"><b>${t.region.name}<span class="tq-clima">${CLIMA[t.region.id].temp} °C, humedad ${CLIMA[t.region.id].hum} %</span></b><span class="tq-apoyo">${medidor(ap)}<b>${num(ap)}</b><em class="${d >= 0.5 ? 'su' : d <= -0.5 ? 'ba' : ''}">${signo(d)}</em></span><small>${t.familias.map((f) => `${f.corto}: <span class="${R.votaria(f) ? 'su' : 'ba'}">${R.votaria(f) ? 'sí votaría' : 'no votaría'}</span>`).join(' · ')}</small></button>`;
     }).join('')}
     <p class="tq-guia">Toca una región, o cualquier negocio, barrio o lote del mapa. Mejorar los barrios y los negocios sube tu aprobación en el país.</p>`;
   }
 
   function familias() {
-    return `<h3>Dos familias</h3>${T.familias.map((f) => {
+    const C = CLIMA[T.region.id];
+    return `<p class="tq-e" title="Promedio del año en ${C.de}"><b>${C.temp} °C y ${C.hum} % de humedad.</b> ${C.texto}</p><h3>Dos familias</h3>${T.familias.map((f) => {
       const p = R.textoPedido(f);
       return `<button class="tq-fam" data-t="ir" data-v="${f.barrio.tile.idx}" data-f="${f.id}">
         <span class="tq-f1"><b>${f.nombre}</b><em class="${R.votaria(f) ? 'su' : 'ba'}">${R.votaria(f) ? 'Votaría por ti' : 'No votaría por ti'}</em></span>
@@ -218,13 +220,13 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
       if (N) return delNegocio(N);
       if (!b) return '<p class="tq-e">Aquí no vive nadie. Lo que construyas sirve a los barrios cercanos. Escoge una obra y luego el lote.</p>';
       const n = I().casas.length, F = familiasEn(b);
-      return `<p class="tq-e">Viven ${n} familias${b.informal ? `, ${cuenta(I().casas.filter((h) => h.informal).length, 'casa', 'casas')} de madera y zinc` : ''}. Escoge una herramienta y toca el lote, o toca una casa.</p>${partes(R.vida(T, b))}
+      return `<p class="tq-e">Viven ${n} familias${b.informal ? `, ${cuenta(I().casas.filter((h) => h.informal).length, 'casa', 'casas')} por arreglar` : ''}. Escoge una herramienta y toca el lote, o toca una casa.</p>${partes(R.vida(T, b))}
         <h4>Encargarlo para todo el barrio (gasta una acción)</h4>${acciones({ tipo: 'barrio', tile: E.dentro, b })}${riesgos([b], 'se dañarían')}${F.map(historia).join('')}`;
     }
     if (q?.puesto) return delPuesto(N, q.puesto);
     if (q?.casa) {
       const h = q.casa, v = R.vida(T, b, h), f = T.familias.find((x) => x.casa === h), p = f && R.textoPedido(f);
-      return `${cabFicha('corazon', h.nombre, `${h.informal ? 'Casa de madera y zinc' : 'Casa de material'}${h.dano != null ? ', dañada' : ''}`)}
+      return `${cabFicha('corazon', h.nombre, `${CASAS[casaDe(E.dentro, h.c, h.informal)]}${h.dano != null ? ', dañada' : h.informal ? ', por arreglar' : ''}`)}
         ${f ? `<p class="tq-e">${f.quienes} ${R.oficioDe(T, f)}. Ganan ${pesos(R.ingreso(T, f))} al mes. <b class="${R.votaria(f) ? 'su' : 'ba'}">${R.votaria(f) ? 'Votaría por ti.' : 'No votaría por ti.'}</b></p>${p ? `<p class="tq-pide"><b>Pide:</b> ${p}</p>` : ''}` : ''}
         <div class="tq-apoyo"><span>Vida</span>${medidor(v.valor)}<b>${num(v.valor)}</b></div>${partes(v, true)}${lasDe([...(h.dano != null ? ['reparar'] : []), 'tubo', 'calle', 'techo', 'titulo'])}${f && R.empresaDe(T, f) ? `<button class="tq-si" data-t="trabajo" data-f="${f.id}">Ir al negocio donde trabaja ${f.cabeza}</button>` : ''}${f ? historia(f) : ''}`;
     }

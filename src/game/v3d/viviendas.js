@@ -1,5 +1,5 @@
-// Viviendas (A3): una baldosa de vivienda = un lote de borde a borde con 6-8 casas formales (teja, pastel) o 9-12 ranchos
-// informales (ladrillo a la vista, zinc, tanques negros, varillas en espera), según CAL.casas.
+// Viviendas (A3): una baldosa de vivienda = un lote de borde a borde con 6-8 casas formales o 9-12 ranchos informales, según CAL.casas.
+// Qué casa va en cada región lo dice su clima (game/clima.js) y la dibuja casas.js.
 // INV: el contenido sale de cambios.viviendas (Ocupacion.placeHouses): se compara por tile.idx; la que sale se hunde
 //      400 ms y la que entra sube 600 ms; al cambiar la informalidad se hunde 300 y sube 500 (como los edificios).
 // INV: las casas de familias en paro (house.unemployed) quedan a oscuras de noche (bandera B de color; ver materiales.js).
@@ -9,13 +9,12 @@
 // INV: toda cadena de animación (sale → alta de la variante) se calcula desde el t1 del evento, no desde el reloj del
 //      cuadro: con ?congelar el reloj no avanza y un `nace = now` dejaría la casa en escala 0 para siempre.
 import * as THREE from 'three';
-import { PALETA, PISO, LOTE, clamp, lerp, facil, hash } from './comun.js';
-import { ciudad, registrar, olvidar, colorConBanderas, animarCiudad, encolar, TANQUE, TAPA } from './materiales.js';
+import { LOTE, clamp, lerp, facil, hash } from './comun.js';
+import { ciudad, registrar, olvidar, colorConBanderas, animarCiudad, encolar } from './materiales.js';
+import { casaDe, zonaDe } from '../clima.js';
+import { SUELO, pintor, ponerCasa } from './casas.js';
 
 const TOP = 0.012;
-const BAHIA = 0.06;
-const PASTEL = PALETA.suelo.paredesPastel, TEJA = PALETA.suelo.teja;
-const PINTURA_INF = ['#b8693d', '#c27a48', '#b8693d', '#c27a48', '#b8693d', '#9a948a', '#7fb2c7', '#e0a36b'];
 
 const _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _m = new THREE.Matrix4();
 function pz(g, lote, x, y, z, w, h, d, color, ry = 0, rx = 0, rz = 0) {
@@ -74,7 +73,7 @@ export function crearViviendas(ctx) {
     const p = pose(r, now);
     r.lote = kit.grupo(baseDe(r.x, r.y0, r.z, p.kl));
     r.casas = []; r.muros = [];
-    pz(r.lote, inf ? L.loteI : L.loteF, 0, 0, 0, LOTE, TOP, LOTE, inf ? PALETA.suelo.loteInformal : PALETA.suelo.loteFormal);
+    pz(r.lote, inf ? L.loteI : L.loteF, 0, 0, 0, LOTE, TOP, LOTE, SUELO[zonaDe(t)][inf ? 0 : 1]);
     const caida = caidaLote(r.x, r.z, r.y0);
     if (caida > 0.012) pz(r.lote, L.tal, 0, -(caida + 0.04), 0, LOTE * 1.1, caida + 0.04 + 0.004, LOTE * 1.1, inf ? '#8a6f50' : '#8c867a');
     const [mn, mx] = CAL.casas;
@@ -88,29 +87,8 @@ export function crearViviendas(ctx) {
       // La casa es su propio Grupo con origen en su centro: sus piezas van en coordenadas locales (0, TOP, 0).
       const casa = { g: kit.grupo(baseU(r.x + x, r.y0, r.z + z, 1)), x, z, ret: hash(t.i, t.j, 1000 + c) };
       r.casas.push(casa);
-      const g = casa.g;
-      const muro = (lote, y, w, hh, d, color, ry) => { const q = pz(g, lote, 0, y, 0, w, hh, d, color, ry); r.muros.push({ p: q, base: q.color.clone() }); return q; };
-      const ry = !inf && hash(t.i, t.j, 400 + c) < 0.5 ? Math.PI / 2 : 0;
-      if (inf) {
-        // Rancho: bloque de ladrillo de 1-3 pisos, techo de zinc inclinado, a veces tanque negro y varillas en espera.
-        const pisos = hash(t.i, t.j, 500 + c) < 0.18 ? 3 : hash(t.i, t.j, 500 + c) < 0.5 ? 2 : 1;
-        const col = new THREE.Color(PINTURA_INF[Math.floor(hash(t.i, t.j, 600 + c) * PINTURA_INF.length)]);
-        muro(L.lad, TOP, 2 * BAHIA, pisos * PISO, 2 * BAHIA, col, 0);
-        const inc = (hash(t.i, t.j, 700 + c) - 0.5) * 0.16;
-        pz(g, L.zincC, 0, TOP + pisos * PISO + 0.008, 0, 0.15, 0.007, 0.15, hash(t.i, t.j, 800 + c) < 0.7 ? PALETA.suelo.zinc : '#8a5a3c', 0, inc, 0.07);
-        if (pisos < 3 && hash(t.i, t.j, 900 + c) < 0.5) for (const [ox, oz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) pz(g, L.met, ox * 0.052, TOP + pisos * PISO, oz * 0.052, 0.006, 0.04, 0.006, '#5b4a3c');
-        else if (hash(t.i, t.j, 950 + c) < 0.45) {
-          pz(g, L.cilL, 0.03, TOP + pisos * PISO + 0.004, -0.02, 0.034, 0.04, 0.034, TANQUE);
-          pz(g, L.cilL, 0.03, TOP + pisos * PISO + 0.044, -0.02, 0.037, 0.005, 0.037, TAPA);
-        }
-      } else {
-        // Casa formal: pastel de 1-2 pisos con techo a dos aguas de teja.
-        const pisos = hash(t.i, t.j, 500 + c) < 0.4 ? 2 : 1;
-        const w = 3 * BAHIA, d = (hash(t.i, t.j, 550 + c) < 0.5 ? 2 : 3) * BAHIA;
-        const col = PASTEL[Math.floor(hash(t.i, t.j, 600 + c) * PASTEL.length)];
-        muro(L.fach, TOP, w, pisos * PISO, d, col, ry);
-        pz(g, L.teja, 0, TOP + pisos * PISO, 0, w + 0.012, 0.05, d + 0.014, hash(t.i, t.j, 700 + c) < 0.75 ? TEJA : '#9c4a2c', ry);
-      }
+      // La misma casa que se ve por dentro del barrio, a la escala de estas celdas, que son más grandes.
+      ponerCasa(pintor(casa.g, 0, TOP, 0, hash(t.i, t.j, 400 + c) < 0.5 ? 1 : 0, inf ? 1.45 : 1.75, 1.25), L, casaDe(t, c, inf), (n) => hash(t.i, t.j, 1300 + 100 * n + c), false, (p) => r.muros.push({ p, base: p.color.clone() }));
     }
     r.oscura = false;
     if (h.unemployed) oscurecer(r, true);

@@ -9,6 +9,7 @@ import { createWorld, firmCost, step } from '../model.js';
 import { DEFAULT_POLICY, P, SECTORS, SPEND_KEYS } from '../config.js';
 import { makeRng } from '../rng.js';
 import { hash } from '../game/map.js';
+import { TIPOS, tipoDe } from '../game/tipos.js';
 import { Ocupacion } from '../game/ocupacion.js';
 import { sortearDilema } from './dilemas.js';
 import { FENOMENOS, deRegion, sortear } from './fenomenos.js';
@@ -47,12 +48,7 @@ export const OBRAS = {
 };
 
 // Nombres de negocios: tipo del sector + nombre propio de la región (comercio, industria y tecnología usan `calle`; agro y minería, `campo`).
-// INV: cada tipo tiene su equipo y sus oficios en negocios.js (OFICIOS) y su dibujo en v3d/interior.js (EQUIPO).
-export const TIPOS = {
-  servicios: ['Tienda', 'Restaurante', 'Ferretería', 'Panadería', 'Hotel', 'Droguería', 'Taller', 'Almacén', 'Peluquería', 'Papelería'],
-  agro: ['Finca', 'Hacienda', 'Granja'], mineria: ['Mina', 'Cantera'], manufactura: ['Fábrica', 'Confecciones', 'Alimentos'], tecnologia: ['Software', 'Datos', 'Laboratorio'],
-};
-export const tipoDe = (f) => { const t = TIPOS[f.sector]; return t[Math.floor(hash(f.id, 5, 3) * t.length)]; };
+export { TIPOS, tipoDe };
 const PROPIOS = {
   caribe: { calle: ['La Brisa', 'El Malecón', 'La Cumbia', 'Los Almendros', 'El Totumo', 'La Ciénaga', 'Mar de Leva', 'La Muralla', 'El Porro', 'Palma Real'], campo: ['La Trinitaria', 'El Trupillo', 'Los Mangos', 'La Sabana', 'El Dividivi'] },
   antioquia: { calle: ['La Montaña', 'El Silletero', 'Los Paisas', 'La Candelaria', 'El Cafetal', 'La Ladera', 'Los Guayacanes', 'El Tranvía', 'La Quinta', 'El Zurriago'], campo: ['La Esmeralda', 'El Guadual', 'La Arabia', 'Buenavista', 'El Ocaso'] },
@@ -378,7 +374,7 @@ export const alcanzaCasa = (o, h) => dist(posDe(o.tile, o.c, CHICAS[o.tipo].anch
 export function salir(T, tile) { const I = T.fijas.dentro.get(tile.idx); if (I && vacio(I)) T.fijas.dentro.delete(tile.idx); }
 
 export const EN_CASA = {
-  techo: { nombre: 'Arreglar la casa', icono: 'mazo', costo: 6, hace: 'Muros de ladrillo y techo de teja, ya.' },
+  techo: { nombre: 'Arreglar la casa', icono: 'mazo', costo: 6, hace: 'Muros firmes y techo bueno para el clima de la región, ya.' },
   reparar: { nombre: 'Reparar la casa', icono: 'mazo', costo: 8, hace: 'La deja como estaba antes del fenómeno.' },
   titulo: { nombre: 'Dar el título', icono: 'politica', costo: 4, hace: 'Con título y agua, la familia la arregla sola en dos trimestres.' },
 };
@@ -442,7 +438,7 @@ export function hacerDentro(T, k, tile, c) {
     if (q) { quitarObra(I, q.obra); T.chicas = T.chicas.filter((o) => o !== q.obra); texto = `Se quita: ${CHICAS[q.obra.tipo].nombre.toLowerCase()}.`; }
     else { const red = I.calle.has(c) ? 'calle' : 'tubo'; I[red].delete(c); cambio(I); texto = red === 'calle' ? 'Se quita un tramo de calle.' : 'Se quita un tramo de tubería.'; }
   } else if (EN_PUESTO[k]) { texto = enPuesto(T, I, k, q.puesto); flota.push({ tile, c, texto: { equipo: 'Equipo nuevo', capaz: 'Capacitación', formal: 'Con salud y pensión', arreglar: 'En pie' }[k], bueno: true });
-  } else if (k === 'techo') { q.casa.informal = false; q.casa.mia = true; b.informal = I.casas.some((h) => h.informal); texto = `${q.casa.nombre}: la casa queda con muros de ladrillo y techo de teja.`; }
+  } else if (k === 'techo') { q.casa.informal = false; q.casa.mia = true; b.informal = I.casas.some((h) => h.informal); texto = `${q.casa.nombre}: la casa queda con muros firmes y un techo bueno para el clima.`; }
   else if (k === 'reparar') { q.casa.dano = null; texto = `${q.casa.nombre}: la casa vuelve a estar en pie.`; }
   else { q.casa.titulo = T.w.t; texto = `${q.casa.nombre}: la casa ya es de ellos, con papeles.`; }
   if (b) { const d = Math.round(10 * (vida(T, b).valor - antes)) / 10; if (d) flota.push({ tile, c, texto: `${d > 0 ? '+' : '−'}${String(Math.abs(d)).replace('.', ',')} vida`, bueno: d > 0 }); }

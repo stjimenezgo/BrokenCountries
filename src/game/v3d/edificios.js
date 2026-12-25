@@ -13,14 +13,16 @@
 //      complejo de origen (id) y como complejo del vecino ('v' + id). Con la misma clave, la mudanza borraba el del vecino.
 // INV: el relleno del lote (parqueos, jardines, árboles) va en r.deco, un Grupo aparte que sigue la escala del lote; se crea
 //      en tandas desde la cola de ciudad(ctx) para que el sync con reset no pase de ~4 ms.
-// INV: el complejo gira en pasos de 90° (r.rot) por hash; las posiciones de chimenea y bandera se giran al guardarlas.
+// INV: el complejo gira en pasos de 90° (r.rot) por hash, siempre con el frente (+z) hacia la cámara de inicio; las posiciones de chimenea y bandera se giran al guardarlas.
 import * as THREE from 'three';
 import { SECTORS } from '../../config.js';
 import { PALETA, PISO, LOTE, clamp, lerp, facil, hash } from './comun.js';
-import { ciudad, registrar, olvidar, colorConBanderas, animarCiudad, encolar, TANQUE, TAPA } from './materiales.js';
+import { ciudad, registrar, olvidar, colorConBanderas, animarCiudad, encolar } from './materiales.js';
+import { casaDe, zonaDe } from '../clima.js';
+import { tipoDe } from '../tipos.js';
+import { CESPED_DE, SUELO, arbolDe, pintor, ponerCasa } from './casas.js';
+import { ACABADO, BAHIA, COMERCIO, TOP, azotea, cantera, casaDeCampo, cuadraInformal, datos, laboratorio, marco4, tanque } from './formas.js';
 
-const TOP = 0.012;                       // grosor del lote: los edificios se apoyan en y = TOP
-const BAHIA = 0.06;
 const GRIS = new THREE.Color('#7a7a78');
 // El techo de nave de la paleta (#5b4a42) sale casi negro bajo el sol: se aclara un 28 % para que se lea la sierra.
 // Igual con el castillete minero: la paleta lo da casi negro y la silueta se pierde contra la sombra.
@@ -62,56 +64,27 @@ const baseDe = (x, y, z, sxz, sy, out = new THREE.Matrix4(), rot = 0) =>
 // Alturas de cada sector, en pisos enteros cuando llevan ventanas.
 const pisosTorre = (s) => clamp(Math.round((0.45 + 0.55 * s) / PISO), 14, 37);
 
-// Marco de 4 cajas finas (pretil, cornisa, banda): `add` es k.f o k.r. Deja el centro libre: la azotea se ve.
-function marco4(add, lote, x, y, z, w, d, t, h, color) {
-  add(lote, x, y, z + d / 2 - t / 2, w, h, t, color); add(lote, x, y, z - d / 2 + t / 2, w, h, t, color);
-  add(lote, x + w / 2 - t / 2, y, z, t, h, d - 2 * t, color); add(lote, x - w / 2 + t / 2, y, z, t, h, d - 2 * t, color);
-}
-
 // ---------------------------------------------------------------- constructores por sector
 // Cada uno recibe `k` (k.f = pieza del edificio, k.r = pieza del techo, que cae en la quiebra, k.fg() = grupo del edificio)
 // y devuelve { alto, ancho, chim, bandera, rueda, balancin }. Coordenadas locales: origen en el centro del lote.
-// k.L = lotes compartidos, k.t = baldosa, k.s = tamaño s, k.region.
+// k.L = lotes compartidos, k.t = baldosa, k.s = tamaño s, k.region, k.zona (clima; 'vecino' en el país vecino), k.tipo (tipos.js; null en el vecino).
+// k.casa(tipo, x, y, z, esc) pone una casa de casas.js. Los negocios formales con forma propia por oficio están en formas.js.
 // VARIEDAD: k.v (0..1) elige la silueta, k.fr (0..2) el tono de la franja (k.tono), k.techo (0..3) el equipo de la azotea.
 // El giro en pasos de 90° (k.rot) lo aplica la base del Grupo: los constructores no lo ven. Todo sale de hash(baldosa):
 // la misma baldosa da siempre el mismo edificio.
 // INV: cada silueta conserva la forma-firma del sector y su acento (tonos del mismo acento): un complejo nunca se lee
 //      como otra empresa (regla 5).
 
-// Tanque de azotea: gris acero con tapa clara (el negro puro se leía como un hueco o un ojo sobre el techo).
-function tanque(k, x, y, z, a = 0.034, h = 0.044) {
-  k.r(k.L.cilL, x, y, z, a, h, a, TANQUE);
-  k.r(k.L.cilL, x, y + h, z, a * 1.06, 0.005, a * 1.06, TAPA);
-}
-
-// Equipo de azotea: 0 equipos y tanques, 1 antena y aires, 2 paneles solares, 3 tanque elevado. `y` = cota del techo.
-function azotea(k, x, y, z, w, d, sel) {
-  const { L } = k;
-  if (sel === 0) {
-    k.r(L.met, x - w * 0.2, y + 0.008, z - d * 0.15, 0.06, 0.034, 0.045, '#bdb7ad');
-    k.r(L.met, x + w * 0.25, y + 0.008, z - d * 0.28, 0.035, 0.02, 0.03, '#d5d8dc');
-    for (let i = 0; i < 2; i++) tanque(k, x + w * 0.18 + i * 0.045, y + 0.008, z + d * 0.2);
-  } else if (sel === 1) {
-    k.r(L.cilM, x + w * 0.25, y + 0.008, z - d * 0.2, 0.008, 0.11, 0.008, '#c9ced2');
-    k.r(L.met, x + w * 0.25, y + 0.07, z - d * 0.2, 0.05, 0.006, 0.006, '#c9ced2');
-    for (let i = 0; i < 2; i++) k.r(L.met, x - w * 0.2 + i * 0.06, y + 0.008, z + d * 0.1, 0.05, 0.026, 0.04, '#cfd3d6');
-  } else if (sel === 2) {
-    for (let i = 0; i < 3; i++) k.r(L.liso, x - w * 0.22 + i * 0.05, y + 0.012, z, 0.042, 0.005, 0.07, '#27496b', 0, -0.45);
-  } else {
-    for (const [ox, oz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) k.r(L.met, x + ox * 0.016, y + 0.008, z + oz * 0.016, 0.005, 0.034, 0.005, '#6b7177');
-    k.r(L.cilL, x, y + 0.042, z, 0.05, 0.04, 0.05, '#9fb0bd');
-    k.r(L.cilL, x, y + 0.082, z, 0.054, 0.006, 0.054, TAPA);
-  }
-}
-
 function servicios(k) {
   const { t, L } = k, e = Math.min(k.s, 1.6), ac = k.tono;
+  const Z = ACABADO[k.zona];
+  if (k.informal && Z && k.v < 0.42) return cuadraInformal(k, (i) => casaDe(t, 900 + i, true), TOLDOS);
   if (k.informal) {
-    // Mercado de toldos: local de ladrillo con zinc al fondo y dos filas de puestos con toldos de colores.
-    const n = clamp(Math.round(4 + 2.2 * e), 4, 8);
-    k.f(L.lad, 0, TOP, -0.28, 0.30, 2 * PISO, 0.12, colorConBanderas('#b8693d'));
-    k.r(L.zincC, 0, TOP + 2 * PISO + 0.008, -0.28, 0.34, 0.008, 0.17, PALETA.suelo.zinc, 0, 0, 0.07);
-    k.r(L.liso, 0, TOP + 2 * PISO + 0.012, -0.29, 0.1, 0.03, 0.05, '#ffb300');
+    // Mercado de toldos: local de la región al fondo y dos filas de puestos con toldos de colores.
+    const n = clamp(Math.round(4 + 2.2 * e), 4, 8), palma = Z?.pabellon === 'palma';
+    k.f(L.lad, 0, TOP, -0.28, 0.30, 2 * PISO, 0.12, colorConBanderas({ caribe: '#d8c08c', andina: '#a3a099', santanderes: '#c08a55', pacifico: '#4f9a94', llanos: '#c9a46a', amazonia: '#a9825a' }[k.zona] ?? '#b8693d'));
+    if (palma) k.r(L.cuatro, 0, TOP + 2 * PISO - 0.004, -0.28, 0.4, 0.09, 0.2, '#b2934f'); else k.r(L.zincC, 0, TOP + 2 * PISO + 0.008, -0.28, 0.34, 0.008, 0.17, PALETA.suelo.zinc, 0, 0, 0.07);
+    if (palma) k.f(L.liso, 0, TOP + PISO, -0.215, 0.12, 0.03, 0.006, '#ffb300'); else k.r(L.liso, 0, TOP + 2 * PISO + 0.012, -0.29, 0.1, 0.03, 0.05, '#ffb300');
     for (let i = 0; i < n; i++) {
       const fila = i % 2, col = i >> 1;
       const x = -0.30 + col * 0.2 + (hash(t.i, t.j, 60 + i) - 0.5) * 0.03, z = fila ? 0.17 : -0.02;
@@ -124,8 +97,10 @@ function servicios(k) {
     }
     return { alto: 2 * PISO + 0.03, ancho: 0.8, bandera: { x: 0.12, y: TOP + 2 * PISO + 0.01, z: -0.28 } };
   }
-  const pisos = clamp(Math.round((0.10 + 0.10 * e) / PISO), 2, 6);
-  const col = REVOQUES[Math.floor(hash(t.i, t.j, 3) * 3)];
+  if (Z && COMERCIO[k.tipo]) return COMERCIO[k.tipo](k);
+  // De aquí para abajo, el Almacén (y todo el comercio del vecino): cuatro siluetas grandes.
+  const pisos = clamp(Math.round((0.10 + 0.10 * e) / PISO), 2, 6), muros = Z?.muros ?? REVOQUES;
+  const col = muros[Math.floor(hash(t.i, t.j, 3) * muros.length)];
   const bloque = (x, z, w, d, n, c = col) => {
     k.f(L.fach, x, TOP, z, w, PISO, d, colorConBanderas(c, { vitrina: true }));
     if (n > 1) k.f(L.fach, x, TOP + PISO, z, w, (n - 1) * PISO, d, c);
@@ -225,7 +200,7 @@ function manufactura(k) {
     k.f(L.fach, x, TOP, z, 3 * BAHIA, PISO, 3 * BAHIA, colorConBanderas('#e9e2d6', { vitrina: true }));
     k.r(L.liso, x, TOP + PISO - 0.004, z, 0.194, 0.012, 0.194, '#8f8a82');
   };
-  const v = k.v;
+  const v = { Fábrica: 0, Confecciones: 0.5, Alimentos: 1 }[k.tipo] ?? k.v, nave = ACABADO[k.zona]?.nave ?? null;
   if (v < 0.4) {
     // Nave de dientes de sierra con faja de vidrio cenital, chimenea, oficina con muelle, tanques y contenedores.
     const nb = s < 0.9 ? 4 : 5, w = nb * 0.12, d = 3 * 0.12;
@@ -233,7 +208,7 @@ function manufactura(k) {
     k.f(L.fach, cx, TOP, cz, w, h, d, wall);
     for (let i = 0; i < nb; i++) {
       const x = cx - w / 2 + 0.12 * (i + 0.5);
-      k.r(L.diente, x, yt, cz, 0.12, 0.05, d - 0.004, NAVE);
+      k.r(L.diente, x, yt, cz, 0.12, 0.05, d - 0.004, nave ?? NAVE);
       k.r(L.vid, x - 0.06 - 0.002, yt + 0.004, cz, 0.006, 0.04, d * 0.9, PALETA.sector.vidrioCenital);
     }
     const chx = cx - w / 2 + 0.06, chz = cz - d / 2 - 0.05;
@@ -250,14 +225,19 @@ function manufactura(k) {
     return { alto: Math.max(yt + 0.05, TOP + ch), ancho: w, chim, bandera: { x: cx + 0.1, y: yt + 0.05, z: cz + 0.05 } };
   }
   if (v < 0.7) {
-    // Hangar: nave de cubierta a dos aguas con lucernario de cumbrera, portón, tres silos y chimenea corta.
+    // Hangar: nave de cubierta a dos aguas con lucernario de cumbrera, portón, tres carretes de hilo (silos en el vecino) y chimenea corta.
     const w = 0.48, d = 0.36, h = 2 * PISO, cx = -0.05, cz = -0.14, yt = TOP + h;
     k.f(L.fach, cx, TOP, cz, w, h, d, wall);
-    k.r(L.zincA, cx, yt - 0.002, cz, w + 0.03, 0.08, d + 0.03, '#9aa0a6');
+    k.r(L.zincA, cx, yt - 0.002, cz, w + 0.03, 0.08, d + 0.03, nave ?? '#9aa0a6');
     k.r(L.liso, cx, yt + 0.078, cz, 0.04, 0.016, d * 0.7, '#6b7177');
     k.f(L.liso, cx + 0.07, TOP, cz + d / 2 + 0.003, 0.15, 0.07, 0.006, '#3a3f44');
     for (let i = 0; i < 3; i++) {
       const sx = cx + w / 2 + 0.12, sz = cz - 0.12 + i * 0.12, hs = 0.2 + 0.03 * i;
+      if (k.tipo) {
+        for (const y of [0, 0.12]) k.f(L.cilL, sx, TOP + y, sz, 0.108, 0.014, 0.108, '#e8dcc0');
+        k.f(L.cilL, sx, TOP + 0.014, sz, 0.084, 0.106, 0.084, ['#d8323f', '#2f9c95', '#7a5cc0'][(i + k.fr) % 3]); k.f(L.cilL, sx, TOP + 0.134, sz, 0.03, 0.016, 0.03, '#c9ab7a');
+        continue;
+      }
       k.f(L.cilM, sx, TOP, sz, 0.095, hs, 0.095, '#d8dbe0');
       k.f(L.conoM, sx, TOP + hs, sz, 0.097, 0.025, 0.097, '#c4c8ce');
     }
@@ -314,8 +294,10 @@ function tecnologia(k) {
     k.f(L.fach, 0.27, TOP, 0.2, 2 * BAHIA, PISO, 2 * BAHIA, colorConBanderas('#dfe3e8', { vitrina: true }));
     return { alto: TOP + 3 * PISO + 0.07, ancho: 0.24 };
   }
+  if (k.tipo === 'Datos') return datos(k);
   const pisos = pisosTorre(s), H = pisos * PISO, v = k.v;
   const tint = new THREE.Color(k.tono).lerp(new THREE.Color('#14304a'), [0.4, 0.5, 0.6][Math.floor(hash(t.i, t.j, 3) * 3)]);
+  if (k.tipo === 'Laboratorio') return laboratorio(k, tint);
   const prisma = s <= 1.1 && v < 0.3, campus = s <= 1.1 && v >= 0.65;
   const gemelas = s > 1.1 && v >= 0.4 && v < 0.7, escalonada = s > 1.1 && v >= 0.7;
   const yb = TOP + 2 * PISO + 0.01, Ht = H - 2 * PISO;
@@ -397,11 +379,8 @@ function agro(k) {
 // Granero (o casa de finca informal) con silos: lo comparten el agro del país y el del vecino.
 function granero(k, bx, yB, bz, qx, qz, s, inf) {
   const { L } = k;
-  if (inf) {
-    k.f(L.lad, bx, yB, bz, 2 * BAHIA, PISO, 2 * BAHIA, colorConBanderas('#b8693d'));
-    k.r(L.zincC, bx, yB + PISO + 0.004, bz, 0.15, 0.007, 0.15, PALETA.suelo.zinc, 0, 0, 0.08);
-    return { alto: yB + PISO + 0.03, ancho: 0.2 };
-  }
+  if (inf) { k.casa(casaDe(k.t, 900, true), bx, yB, bz, 1.6); return { alto: yB + PISO + 0.03, ancho: 0.2 }; }
+  if (k.tipo && k.tipo !== 'Granja') return casaDeCampo(k, bx, yB, bz, qx);
   const sc = 0.85 + 0.25 * Math.min(s, 1.6);
   k.f(L.liso, bx, yB, bz, 0.16 * sc, 0.11 * sc, 0.12 * sc, GRANEROS[k.fr]);
   k.r(L.zincA, bx, yB + 0.11 * sc - 0.002, bz, 0.18 * sc, 0.06 * sc, 0.135 * sc, '#5b5d62');
@@ -431,6 +410,7 @@ function agroVecino(k) {
 function mineria(k) {
   const { t, L } = k, s = k.s, e = Math.min(s, 1.6);
   const petroleo = k.region === 'llanos' || k.region === 'vecino';
+  if (k.tipo === 'Cantera' && !k.informal) return cantera(k);
   const v = k.v;
   if (k.informal) {
     // Mina artesanal: montón de escombro, armazón de madera, toldo de zinc y barriles.
@@ -507,7 +487,7 @@ function escombros(k, hash0) {
 // (parqueo con carros y rayas, jardinera con árboles, plaza con fuente, patio de carga), árboles sueltos y seto al borde.
 // INV: todo sale de hash(baldosa): el mismo lote da siempre el mismo relleno. Nada cruza el bordillo (|x|, |z| ≤ 0,41).
 const CEL = 0.11, NC = 8;
-const ASFALTO = '#4b4e53', RAYA = '#e9e5d8', CESPED = ['#5b9440', '#68a04a', '#4f8a3c'];
+const ASFALTO = '#4b4e53', RAYA = '#e9e5d8';
 const COPAS = ['#3f7a3f', '#4c8a45', '#356b3a', '#5a9a4c'];
 const CARROS = ['#c9d1d9', '#2b3a55', '#b3412f', '#e8e4d9', '#46565f', '#d9a83a', '#3d6b4f', '#1f2326'];
 // Mezcla de rellenos por sector (probabilidades acumuladas en este orden). El vecino y tecnología son más verdes.
@@ -529,12 +509,13 @@ function ocupar(occ, x, z, w, d, m = 0.006) {
 }
 
 function decorar(r, R, dens) {
-  const { L } = R, t = r.tile, g = r.deco, occ = r.occ;
+  const { L } = R, t = r.tile, g = r.deco, occ = r.occ, CESPED = CESPED_DE[r.zona];
   const d = (lote, x, y, z, w, h, dd, c, ry = 0, rx = 0, rz = 0) => pz(g, lote, x, y, z, w, h, dd, c, ry, rx, rz);
   const H = (n) => hash(t.i, t.j, 2000 + n);
   const libre = (i, j) => i >= 0 && j >= 0 && i < NC && j < NC && !occ[j * NC + i];
   const elige = (h, tabla) => { let a = 0; for (const [n, p] of tabla) { a += p; if (h < a) return n; } return null; };
   const arbol = (x, z, s, h) => {
+    if (!r.vecino) return arbolDe(r.zona, d, L, x, TOP, z, 0.115 * s, (h * 7.3) % 1);
     d(L.liso, x, TOP, z, 0.012 * s, 0.05 * s, 0.012 * s, '#6b4f35');
     d(L.copa, x, TOP + 0.034 * s, z, 0.1 * s, 0.085 * s, 0.1 * s, COPAS[Math.floor(h * 4) % 4], h * 6);
     if (s > 1) d(L.copa, x + 0.012, TOP + 0.07 * s, z - 0.008, 0.066 * s, 0.056 * s, 0.066 * s, COPAS[(Math.floor(h * 4) + 1) % 4], h * 3);
@@ -694,8 +675,8 @@ export function crearEdificios(ctx) {
   function levantar(r, now) {
     const t = r.tile, agroSolo = esCampo(r);
     r.y0 = agroSolo ? relieve.alturaEn(r.x, r.z) : relieve.alturaLote(t);
-    r.rot = r.sector === 'agro' ? 0 : Math.floor(hash(t.i, t.j, 904) * 4);
-    r.fr = Math.floor(hash(t.i, t.j, 902) * 3);
+    r.rot = r.sector === 'agro' ? 0 : Math.floor(hash(t.i, t.j, 904) * (r.vecino ? 4 : 2));   // 0 o 1: el frente queda hacia la cámara de siempre (sureste)
+    r.fr = Math.floor(hash(t.i, t.j, 902) * 3); r.zona = r.vecino ? 'vecino' : zonaDe(t);
     r.gx = hash(t.i, t.j, 905) < 0.5 ? -1 : 1; r.gz = hash(t.i, t.j, 906) < 0.5 ? -1 : 1;
     const p = pose(r, now);
     r.lote = agroSolo ? null : kit.grupo(baseDe(r.x, r.y0, r.z, 1, p.kl));
@@ -712,7 +693,11 @@ export function crearEdificios(ctx) {
     const k = {
       t, L, s: r.size, informal: r.informal, region: r.region, acento, tono: new THREE.Color(acento).offsetHSL(0, dS, dL),
       v: hash(t.i, t.j, 901), fr: r.fr, techo: Math.floor(hash(t.i, t.j, 903) * 4), gx: r.gx, gz: r.gz,
-      x: r.x, z: r.z, y0: r.y0, relieve,
+      x: r.x, z: r.z, y0: r.y0, relieve, zona: r.zona, tipo: r.vecino ? null : tipoDe({ id: r.id, sector: r.sector }),
+      casa: (tipo, x, y, z, esc) => {
+        rastro(x, TOP + 1, z, 0.11 * esc, 1, 0.11 * esc);
+        ponerCasa(pintor(r.ed, x, y, z, 0, esc, 1 + (esc - 1) * 0.45), L, tipo, (n) => hash(t.i, t.j, 3300 + 100 * n + Math.round(x * 50)), true);
+      },
       f: (lote, x, y, z, w, h, d, ...a) => { rastro(x, y, z, w, h, d); return pz(r.ed, lote, x, y, z, w, h, d, ...a); },
       fg: () => r.ed,
       r: (lote, x, y, z, w, h, d, ...a) => {
@@ -724,7 +709,7 @@ export function crearEdificios(ctx) {
     const sobreTierra = r.vecino && r.sector === 'agro';       // lote de tierra con surcos, no urbanizado
     if (r.lote) {
       const tipo = r.sector === 'mineria' ? 'loteG' : (r.informal || sobreTierra) ? 'loteI' : 'loteF';
-      pz(r.lote, L[tipo], 0, 0, 0, LOTE, TOP, LOTE, r.sector === 'mineria' ? PALETA.suelo.grava : sobreTierra ? '#8d6c48' : r.informal ? PALETA.suelo.loteInformal : PALETA.suelo.loteFormal);
+      pz(r.lote, L[tipo], 0, 0, 0, LOTE, TOP, LOTE, r.sector === 'mineria' ? PALETA.suelo.grava : sobreTierra ? '#8d6c48'  : (SUELO[r.zona] ?? [PALETA.suelo.loteInformal, PALETA.suelo.loteFormal])[r.informal ? 0 : 1]);
       const caida = caidaLote(r.x, r.z, r.y0);
       if (caida > 0.012) pz(r.lote, L.tal, 0, -(caida + 0.04), 0, LOTE * 1.1, caida + 0.04 + 0.004, LOTE * 1.1, r.informal ? '#8a6f50' : '#8c867a');
     }

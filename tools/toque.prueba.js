@@ -7,6 +7,7 @@ import { AFILIAR, OFICIOS, condiciones, crearNegocio, puestosDe } from '../src/t
 import { DILEMAS } from '../src/toque/dilemas.js';
 import { step } from '../src/model.js';
 import { buildMap } from '../src/game/map.js';
+import { CASAS, CLIMA, casaDe, zonaDe } from '../src/game/clima.js';
 import { Ocupacion } from '../src/game/ocupacion.js';
 
 // Los fenómenos van apagados salvo en sus pruebas: aquí se mide lo demás.
@@ -446,6 +447,14 @@ prueba('el resumen dice lo que cambió: aprobación, votos, plata y negocios cua
 prueba('cada tipo de negocio tiene sus oficios y su dibujo, y cada causa de la aprobación, su frase', () => {
   const lee = (f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8'), dibujo = lee('game/v3d/interior.js'), frases = lee('toque/toque.js').split('const PORQUE = {')[1].split('};')[0], p = partida(); p.pasar();
   return Object.values(R.TIPOS).flat().every((t) => OFICIOS[t]?.length === 6 && new RegExp(`^  ${t}\\(p, L, b`, 'm').test(dibujo)) && [...Object.keys(p.w.macro.porque), 'terreno', 'casas'].every((k) => new RegExp(`\\b${k}: \\[`).test(frases));
+});
+prueba('cada región dice su clima y tiene sus propias casas, y cada casa y cada comercio tiene su dibujo', () => {
+  const lee = (f) => readFileSync(new URL(`../src/game/v3d/${f}`, import.meta.url), 'utf8'), casas = lee('casas.js'), formas = lee('formas.js'), p = partida(), zonas = Object.keys(CLIMA), tiles = buildMap().tiles.filter((t) => p.Q.regiones.has(t.region));
+  const usados = new Set(tiles.flatMap((t) => [true, false].flatMap((inf) => Array.from({ length: 8 }, (_, c) => casaDe(t, c * 7, inf)))));
+  return [...p.Q.regiones.keys()].every((r) => CLIMA[r].temp > 0 && CLIMA[r].hum > 0 && CLIMA[r].texto) && new Set(tiles.map(zonaDe)).size === zonas.length
+    && Object.keys(CASAS).every((c) => usados.has(c) && new RegExp(`^  ${c}\\(p, m, L, h, cerca\\) \\{`, 'm').test(casas)) && usados.size === Object.keys(CASAS).length
+    && zonas.every((z) => zonas.every((o) => o === z || CLIMA[z].buenas.join() !== CLIMA[o].buenas.join()) && new RegExp(`^  ${z}: \\{ muros`, 'm').test(formas))
+    && R.TIPOS.servicios.every((t) => t === 'Almacén' || new RegExp(`^  ${t}\\(k\\) \\{`, 'm').test(formas));
 });
 prueba('la gente camina sin pasar por encima de casas ni obras, y prefiere la calle', () => {
   const p = partida(); rico(p.T); let n = 0;
