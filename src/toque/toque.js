@@ -33,7 +33,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   // Q: el país (null si el modo no está activo). T: la región que se mira (null = todo el país).
   // E.dentro: la baldosa que se mira por dentro (null = el mapa). E.f: su empresa, si es un negocio. E.lote: el lote tocado. E.mano: la herramienta escogida. E.sobre: el lote bajo el puntero.
   // E.res: si el resumen del trimestre está desplegado (null = según lo que haya que mirar).
-  let Q = null, T = null, E = null, abierta = 0;
+  let Q = null, T = null, E = null, abierta = 0, camara = null;
   const pines = new Map(), flotas = [];
 
   // ------------------------------------------------------------ ayudas de texto
@@ -373,9 +373,11 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   // Lo llama el ciclo de dibujo: clava letreros y textos a su baldosa.
   function cuadro(now) {
     if (!Q) return;
-    // Con otra calidad el mapa es otro objeto y se sale del negocio que se miraba; con la imagen perdida es el mismo, y la vista nueva no sabe qué se miraba por dentro.
     if (E.f && R.baldosaDe(T, E.f) !== E.dentro) salir();
-    if (E.dentro && vista().servicios.interior?.mirando === false) vista().entrar(E.dentro, negocio());
+    // Una vista recién hecha (otra calidad, imagen perdida) no sabe qué se miraba por dentro ni qué estaba marcado. Se conoce por la cámara, que es otra.
+    // TRAMPA: interior.mirando no sirve para saberlo: cualquier pintar() lo prende sin mover la cámara, y se quedaba viendo el país con el panel por dentro.
+    const cam = vista().servicios.camara;
+    if (cam !== camara) { camara = cam; if (E.dentro) vista().entrar(E.dentro, negocio()); pintar(); }
     const poner = (el, { tile, c, ancho }, alto, sube = 0) => {
       const p = vista().puntoDe(tile, alto, c, ancho);
       el.hidden = !p;

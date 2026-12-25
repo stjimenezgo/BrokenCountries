@@ -59,6 +59,7 @@ export function crearCamara(ctx) {
     get panelRegion() { return _panel; },
     set panelRegion(r) { _panel = memoria.panel = r ?? null; if (pendiente) pendiente.revisar = true; },
     get modo() { return _modo; },
+    get afuera() { return afuera; },
     set modo(m) {
       if (m === _modo) return;
       _modo = memoria.modo = m;
@@ -305,9 +306,9 @@ export function crearCamara(ctx) {
   // ------------------------------------------------------------ vuelos
   // Un vuelo interpola objetivo, distancia y rumbo con easeInOutCubic. Con ancla ({P, s0, s1}) el objetivo no se interpola: se
   // deriva para que el punto P del suelo vaya de la posición de pantalla s0 a s1 (así nada se desplaza de lado al girar).
-  api.volarA = function volarA({ x, z, dist, az, ms = 1200 }) {
+  api.volarA = function volarA({ x, y, z, dist, az, ms = 1200 }) {
     const P = new THREE.Vector3(x, suelo(x, z) + 0.1, z);
-    if (ms <= 0 || reducido()) { vuelo = null; aplicar({ x, y: P.y, z, dist, az: az ?? api.az }); return; }
+    if (ms <= 0 || reducido()) { vuelo = null; aplicar({ x, y: y ?? P.y, z, dist, az: az ?? api.az }); return; }
     const zc = zonaPx(), [sx, sy] = aPantalla(P.x, P.y, P.z);
     vel.x = vel.z = velAz = 0; zoomAnc = null;
     vuelo = { a: estadoActual(), b: { x, y: P.y, z, dist, az: az ?? api.az }, t: 0, ms, anc: { P, s0: [sx, sy], s1: [zc.cx, zc.cy] } };

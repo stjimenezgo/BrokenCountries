@@ -1,5 +1,5 @@
 // Un negocio por dentro: 8 × 8 lotes con sus puestos de trabajo (una persona y su equipo) y obras pequeñas propias. Reglas puras: ni plata ni motor.
-// INV: la planta es de la empresa y no de la baldosa (T.negocios: id → N): al cambiar de calidad la vista reparte otra vez las baldosas.
+// INV: la planta es de la empresa y no de la baldosa (T.negocios: id → N).
 // INV: tiene la misma forma que el interior de un barrio (entrada, casas, obras, tubo, calle, que): seleccionar, dibujar y poner obras es el mismo código.
 // INV: los puestos van bajo techo (filas 0 a 4) y las obras en el patio (de N.patio en adelante).
 // INV: crearla, y pasar trimestres con ella creada, no cambia ninguna cifra. Solo cuenta lo que hizo quien juega (p.mio y las obras) y lo que dañó un fenómeno.
@@ -49,7 +49,7 @@ const PARTES = [
 ];
 const suma = (a) => a.reduce((s, x) => s + x, 0);
 const hay = (N, tipo, t) => +N.obras.some((o) => o.tipo === tipo && o.listaEn <= t);
-const cuantos = (N, k) => N.puestos.filter((p) => p[k]).length;
+const cuantos = (N, k) => N.puestos.filter((p) => p.mio[k]).length;
 
 export const puestosDe = (id) => 5 + Math.floor(hash(id, 7, 21) * 4);   // 5 a 8, fijo por empresa
 
@@ -66,7 +66,6 @@ export function crearNegocio(f, tile, { tipo, apellidos, margen, cabeza = null }
     N.puestos.push(p); N.que.set(c, { puesto: p });
   });
   cuadrar(N, f);
-  N.base = rendimiento(N, 0);
   return N;
 }
 
@@ -94,10 +93,11 @@ export function cuadrar(N, f) {
   for (const p of [...L].reverse()) if (p.formal && van() < meta) p.formal = false;
 }
 
-// Cuánto rinde la planta (1 = todo viejo y sin nada). Las reglas llevan a f.A la proporción contra N.base.
+// Cuánto rinde la planta frente a como venía (1 = igual). Las reglas lo llevan a f.A.
+// INV: no cuenta el equipo ni la capacitación que ya traía. Eso cambia con el día en que se crea la planta, y en el país de sinDecidir se crea otro día: contándolo, el mismo daño pesaba distinto y mirar movía la comparación.
 export function rendimiento(N, t) {
-  const n = N.puestos.length, d = N.puestos.filter((p) => p.dano != null).length, a = N.puestos.filter((p) => p.mio.formal).length;
-  return 1 + (RINDE.equipo * cuantos(N, 'equipo') + RINDE.capaz * cuantos(N, 'capaz') + RINDE.formal * a + RINDE.dano * d) / n + suma(N.obras.map((o) => (o.listaEn <= t ? RINDE[o.tipo] ?? 0 : 0)));
+  const d = N.puestos.filter((p) => p.dano != null).length;
+  return 1 + (RINDE.equipo * cuantos(N, 'equipo') + RINDE.capaz * cuantos(N, 'capaz') + RINDE.formal * cuantos(N, 'formal') + RINDE.dano * d) / N.puestos.length + suma(N.obras.map((o) => (o.listaEn <= t ? RINDE[o.tipo] ?? 0 : 0)));
 }
 
 // Condiciones de un puesto, o el promedio de todos, y de dónde salen. La misma forma que vida() en los barrios.
@@ -111,9 +111,8 @@ export function logro(N, t) {
   return (14 * de('equipo') + 12 * de('capaz') + 22 * de('formal') - 12 * d) / N.puestos.length + 12 * hay(N, 'comedor', t) + 8 * hay(N, 'jardin', t);
 }
 
-// Lo que compra un crédito: renueva la mitad de los equipos viejos. INV: el efecto en los costos ya lo da el crédito, por eso N.base se corre.
-export function renovar(N, t) {
-  const viejos = N.puestos.filter((p) => !p.equipo), antes = rendimiento(N, t);
+// Lo que compra un crédito: renueva la mitad de los equipos viejos. INV: el efecto en los costos ya lo da el crédito, por eso no se anotan en p.mio.
+export function renovar(N) {
+  const viejos = N.puestos.filter((p) => !p.equipo);
   for (const p of viejos.slice(0, Math.ceil(viejos.length / 2))) p.equipo = true;
-  N.base *= rendimiento(N, t) / antes;
 }
