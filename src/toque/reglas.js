@@ -10,6 +10,7 @@ import { DEFAULT_POLICY, P, SECTORS, SPEND_KEYS } from '../config.js';
 import { makeRng } from '../rng.js';
 import { hash } from '../game/map.js';
 import { TIPOS, tipoDe } from '../game/tipos.js';
+import { CLIMA } from '../game/clima.js';
 import { Ocupacion } from '../game/ocupacion.js';
 import { sortearDilema } from './dilemas.js';
 import { FENOMENOS, deRegion, sortear } from './fenomenos.js';
@@ -36,6 +37,10 @@ const VOTO = 0.0015;
 const OLVIDO = 0.9, HUELLA = 0.01 / 1.77;
 // Lo que quita a la aprobación nacional, cada trimestre, una casa dañada que sigue sin reparar.
 const PESAR = 0.0003, SOLOS = 6;   // SOLOS: trimestres que tarda una familia (o un negocio) en reparar sin ayuda
+// El clima. Cada grado que la región se aleja de TEMPLADO suma GRADO puntos a lo que más se necesita ahí: con calor, el agua y la sombra de un parque; con frío, una casa arreglada.
+// Cada punto de humedad sobre HUMEDO le suma PUDRE a la probabilidad de que una casa sin arreglar se dañe en el trimestre: 2 % en el Pacífico, 0 en Antioquia.
+// Medido en 12 partidas (6 mundos), contra lo mismo sin clima: no hacer nada, −4 puntos; jugar solo negocios, o llevar agua sin atender las casas, −2; reparándolas o arreglándolas, de 0 a +1.
+const TEMPLADO = 22, GRADO = 1, HUMEDO = 75, PUDRE = 0.0015;
 const TRABAJO = 0.5;   // puntos de apoyo por cada punto que mejoran las condiciones de todos los puestos de la región
 const suma = (a) => a.reduce((s, x) => s + x, 0);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -198,17 +203,23 @@ export function alcance(T, tipo, tile) {
 
 // ------------------------------------------------------------ cómo va cada cosa
 
-// Lo que hace buena la vida en una casa: [nombre, puntos, de 0 a 1 en esa casa].
+// Lo que el clima de la región le suma a algo (puntos de vida) y la probabilidad de que la humedad dañe una casa sin arreglar en un trimestre.
+export const porCalor = (T) => GRADO * Math.max(0, CLIMA[T.region.id].temp - TEMPLADO), porFrio = (T) => GRADO * Math.max(0, TEMPLADO - CLIMA[T.region.id].temp);
+const pudre = (T) => PUDRE * Math.max(0, CLIMA[T.region.id].hum - HUMEDO);
+// Cuántas casas sin arreglar dañaría la humedad el próximo trimestre, en promedio.
+export const porHumedad = (T, B = [...T.barrios.values()]) => pudre(T) * suma(B.map((b) => b.I.casas.filter((h) => h.informal && h.dano == null).length));
+
+// Lo que hace buena la vida en una casa: [nombre, puntos, de 0 a 1 en esa casa, lo que le suma el clima].
 const PARTES = [
-  ['Agua limpia', 14, (T, b, h) => +tieneAgua(b, h)], ['Casas arregladas', 10, (T, b, h) => +!h.informal], ['Títulos de propiedad', 6, (T, b, h) => +(h.titulo != null)], ['Calle hasta la casa', 6, (T, b, h) => +conRed(b.I, 'calle').has(h)],
+  ['Agua limpia', 14, (T, b, h) => +tieneAgua(b, h), porCalor], ['Casas arregladas', 10, (T, b, h) => +!h.informal, porFrio], ['Títulos de propiedad', 6, (T, b, h) => +(h.titulo != null)], ['Calle hasta la casa', 6, (T, b, h) => +conRed(b.I, 'calle').has(h)],
   ['Escuela cerca', 9, (T, b, h, O) => servicio(T, b.tile, h, 'colegio', O)], ['Médico cerca', 9, (T, b, h, O) => servicio(T, b.tile, h, 'hospital', O)], ['Seguridad', 7, (T, b, h, O) => servicio(T, b.tile, h, 'policia', O)],
-  ['Parque o cancha', 6, (T, b, h, O) => servicio(T, b.tile, h, 'parque', O)], ['Tienda cerca', 4, (T, b, h, O) => servicio(T, b.tile, h, 'comercio', O)],
+  ['Parque o cancha', 6, (T, b, h, O) => servicio(T, b.tile, h, 'parque', O), porCalor], ['Tienda cerca', 4, (T, b, h, O) => servicio(T, b.tile, h, 'comercio', O)],
   ['Casas en pie', 14, (T, b, h) => +(h.dano == null)],
 ];
 // Sin `h`, el promedio de las casas del barrio.
 function partesDe(T, b, h = null) {
   const O = T.chicas.filter((o) => dist(o.tile, b.tile) < 3), C = h ? [h] : b.I.casas;
-  return PARTES.map(([n, x, f]) => [n, x, suma(C.map((c) => f(T, b, c, O))) / C.length]);
+  return PARTES.map(([n, x, f, clima]) => [n, x + (clima?.(T) ?? 0), suma(C.map((c) => f(T, b, c, O))) / C.length]);
 }
 const puntos = (T, b) => suma(partesDe(T, b).map(([, n, p]) => n * p));
 // Vida de un barrio (o de una casa), de 0 a 100, y de dónde sale (la ficha muestra las partes).
@@ -374,8 +385,8 @@ export const alcanzaCasa = (o, h) => dist(posDe(o.tile, o.c, CHICAS[o.tipo].anch
 export function salir(T, tile) { const I = T.fijas.dentro.get(tile.idx); if (I && vacio(I)) T.fijas.dentro.delete(tile.idx); }
 
 export const EN_CASA = {
-  techo: { nombre: 'Arreglar la casa', icono: 'mazo', costo: 6, hace: 'Muros firmes y techo bueno para el clima de la región, ya.' },
-  reparar: { nombre: 'Reparar la casa', icono: 'mazo', costo: 8, hace: 'La deja como estaba antes del fenómeno.' },
+  techo: { nombre: 'Arreglar la casa', icono: 'mazo', costo: 6, hace: 'Muros firmes y techo bueno para el clima, ya. La humedad deja de dañarla.' },
+  reparar: { nombre: 'Reparar la casa', icono: 'mazo', costo: 8, hace: 'La deja como estaba antes del daño.' },
   titulo: { nombre: 'Dar el título', icono: 'politica', costo: 4, hace: 'Con título y agua, la familia la arregla sola en dos trimestres.' },
 };
 // Qué pasaría: { no } con el motivo, o { costo, lotes }. La pantalla lo usa para mostrar el trazo y el precio antes del clic.
@@ -526,6 +537,7 @@ export function trimestre(Q) {
   Q.caja.fondo += APORTE - gasto;
   const flota = [], avisos = [], platas = [], s = Q.viene;
   Q.viene = Q.azar && sortear(Q.azar, w.t + 1);
+  const humedad = Q.azar ? humedecer(Q) : [];   // antes que golpear: después, una casa que el muro salvó (s.salvadas) podría salir dañada ese mismo trimestre
   if (s) golpear(Q, s);
   R.forEach((T, k) => { const s = pasarRegion(T, antes[k]); flota.push(...s.flota); avisos.push(...s.avisos.map((a) => `${T.region.name}: ${a}`)); platas.push(s.plata); });
   // En la zona golpeada el mapa ya dice cuántas casas se dañaron: un texto más por barrio se monta encima.
@@ -536,7 +548,7 @@ export function trimestre(Q) {
   const partes = { ...w.macro.porque, terreno: 3 * terreno / 0.33, casas: 3 * casas / 0.33 }, orden = Object.entries(partes).filter(([, v]) => Math.abs(v) > 0.02).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
   Q.resumen = {
     t: w.t, aprobacion: [a0, w.macro.approval], suma: orden.filter(([, v]) => v > 0).slice(0, 3).map(([k]) => k), resta: orden.filter(([, v]) => v < 0).slice(0, 3).map(([k]) => k),
-    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, tramites, impuestos, ajuste, callado, avisos,
+    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, tramites, impuestos, ajuste, callado, humedad, avisos,
     ganas: familias.filter((f) => votaria(f) && !votaban.has(f)), pierdes: familias.filter((f) => !votaria(f) && votaban.has(f)),
     abren: w.firms.filter((f) => !habia.has(f.id)).length, cierran: [...habia].filter((id) => !w.firms.some((f) => f.id === id)).length,
   };
@@ -629,8 +641,20 @@ function golpear(Q, { k, tile, nivel }) {
     alDia(T, f);
   }
   T.humor -= 12 * (s.casas + s.heridos) / total;
-  for (const f of T.familias) if (f.casa.dano === w.t) { f.bono = clamp(f.bono - 8, -30, 30); contar(T, f, F.familia, false); }
+  for (const f of T.familias) if (f.casa.dano === w.t && f.casa.humedad !== w.t) { f.bono = clamp(f.bono - 8, -30, 30); contar(T, f, F.familia, false); }
   w.log('social', `${T.region.name}: ${s.nombre}. ${textoSuceso(s)}`);
+}
+// Lo que la humedad dañó este trimestre: [[región, casas]]. INV: como en golpear, la suerte de cada casa sale de hash: arreglar una no cambia la de las demás y los dos países (sinDecidir) reciben lo mismo.
+// h.humedad guarda cuándo: la ficha dice la causa mientras coincida con h.dano.
+function humedecer(Q) {
+  const w = Q.w, L = [];
+  for (const T of Q.regiones.values()) {
+    const p = pudre(T); let n = 0;
+    for (const b of T.barrios.values()) for (const h of b.I.casas) if (h.informal && h.dano == null && hash(Q.azar.semilla * 613 + w.t, b.tile.idx, 200 + h.c) < p) { h.dano = h.humedad = w.t; n++; }
+    for (const f of T.familias) if (f.casa.humedad === w.t) contar(T, f, 'La humedad les dañó la casa.', false);
+    if (n) L.push([T.region.name, n]);
+  }
+  return L;
 }
 // El barrio con más casas dañadas hoy en la zona golpeada, o null si ya se repararon todas (s.peor es el del momento del golpe).
 export function masDanado(Q) {

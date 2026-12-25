@@ -1,5 +1,5 @@
-// El clima de cada región y las casas que salen de él. Lo leen la vista 3D (casas.js, viviendas.js, interior.js, edificios.js) y las fichas de «en el terreno».
-// INV: es dibujo y texto: ninguna regla ni el motor leen esto. La misma casa da siempre el mismo tipo (sale de hash).
+// El clima de cada región y las casas que salen de él. Lo leen la vista 3D (casas.js, viviendas.js, interior.js, edificios.js), las fichas de «en el terreno» y sus reglas (toque/reglas.js).
+// INV: el motor no lee esto. TRAMPA: `temp` y `hum` mueven el juego (cuánto vale cada cosa y cuántas casas se dañan). La misma casa da siempre el mismo tipo (sale de hash).
 // temp (°C) y hum (% de humedad relativa): promedio del año, redondeado, de las estaciones del IDEAM en las ciudades de `de`.
 import { hash } from './map.js';
 
