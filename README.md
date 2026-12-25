@@ -10,6 +10,7 @@ Debajo corre un **modelo por agentes**:
 - Empresas que compiten (Cournot), se informalizan, entran, salen, cabildean por barreras y se mudan al país vecino.
 - Seis regiones con infraestructura, capital humano, seguridad, salud, empleo, migración y demanda, más crimen, incendios y epidemias.
 - Un gobierno (tú) con 16 palancas de impuestos, gasto, comercio, trabajo y deuda, y una prioridad de inversión por región.
+- Cinco países vecinos con frontera por tierra y límites en el mar, y diez acuerdos comerciales que se pueden denunciar o negociar: cada producto paga un arancel distinto en cada destino.
 - Huelgas que nacen del malestar (salario real, inflación, recortes, impuestos nuevos) y que se pueden negociar.
 - Prestamistas heterogéneos (pensiones, fondos globales, hedge funds y fondos buitre) que deciden a qué spread financiar al país. Cuando los conservadores se llenan, aparecen otros que valoran el riesgo distinto.
 

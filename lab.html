@@ -80,6 +80,7 @@
         <button data-tab="scp">Estructura · Conducta · Desempeño</button>
         <button data-tab="debt">Deuda y prestamistas</button>
         <button data-tab="fronteras">Fronteras y escuela</button>
+        <button data-tab="comercio">Comercio exterior</button>
         <button data-tab="laffer">Curva de Laffer</button>
         <button data-tab="mc">Tasa de países quebrados</button>
         <button data-tab="doc">Modelo matemático</button>
@@ -127,6 +128,18 @@
           <div class="card"><h3>Grupos armados, cocaína y contrabando (año base = 100)</h3><canvas id="ch-armados"></canvas></div>
           <div class="card"><h3>Personas al año: desplazadas, que entran y que se van (miles)</h3><canvas id="ch-migra"></canvas></div>
           <div class="card"><h3>Años de estudio y cobertura en secundaria</h3><canvas id="ch-escuela"></canvas></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-comercio" hidden>
+        <p class="lead">Acuerdos comerciales, aranceles por país y recargos contra lo que se exporta. Las ecuaciones están en «Modelo matemático», sección 20. La partida de una persona en el juego siempre corre con esto.</p>
+        <label class="inline"><input id="con-comercio" type="checkbox"> Prenderlo (empieza la partida de nuevo)</label>
+        <div id="co-cuerpo" hidden>
+          <div class="card"><h3>Acuerdos: marcados, los que el gobierno quiere tener</h3><div id="co-acuerdos"></div></div>
+          <div class="grid2">
+            <div class="card"><h3>Exportaciones sin minas ni petróleo (año base = 100)</h3><canvas id="ch-exporta"></canvas></div>
+            <div class="card"><h3>Arancel medio que se cobra y recargos contra lo nuestro</h3><canvas id="ch-arancel"></canvas></div>
+          </div>
         </div>
       </section>
 

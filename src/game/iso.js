@@ -1,7 +1,8 @@
 // Vista isométrica del país: dibuja el mapa, las empresas como edificios y los eventos
 // (incendios, huelgas, epidemias, empresas que se van al vecino) sobre un <canvas>.
 import { buildMap, hash, enAmazonia } from './map.js';
-import { SECTORS } from '../config.js';
+import { SECTORS, NEIGHBOR } from '../config.js';
+import { MARITIMOS, NOMBRES, dentro, lineasDeTierra } from './limites.js';
 import { Ocupacion } from './ocupacion.js';
 
 const TW = 64, TH = 32, HU = 9;
@@ -37,6 +38,7 @@ export class IsoView {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.map = buildMap();
+    this.limites = [...lineasDeTierra(this.map), ...MARITIMOS.map((m) => m.linea.filter((q) => dentro(this.map, q)))];
     this.cam = { x: 0, y: 0, z: 1 };
     this.overlay = null;          // { key, values: {regionId: 0..1}, label }
     this.selected = null;
@@ -140,7 +142,7 @@ export class IsoView {
       }
       if (e.type === 'pointerup' && drag && !drag.moved) {
         const t = this.pick(e.clientX - r.left, e.clientY - r.top);
-        this.onSelect?.(t?.region ?? null);
+        this.onSelect?.(t?.region ?? t?.pais ?? null);
       }
       if (!pts.size) drag = null;
     };
@@ -201,6 +203,7 @@ export class IsoView {
       else if (t.hito) this.drawHito(t);
       else { const c = this.oc.campo.get(t.idx); if (c && c.uso !== 'monte') this.drawField(t, c.uso); }
     }
+    this.drawLimites();
     for (const e of this.effects) this.drawEffect(e, now);
     this.oc.effects = this.oc.effects.filter((e) => now - e.t0 < e.dur);
     if (w) this.drawRegionMarks(w, now);
@@ -271,7 +274,7 @@ export class IsoView {
                   [0, 1, [p.x + TW / 2, p.y], [p.x, p.y + TH / 2]], [-1, 0, [p.x, p.y + TH / 2], [p.x - TW / 2, p.y]]];
       for (const [di, dj, a, b] of nb) {
         const n = this.map.at(t.i + di, t.j + dj);
-        if (n && n.region && n.region !== t.region) {
+        if (n && (n.region ? n.region !== t.region : n.foreign)) {
           ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
         }
       }
@@ -464,11 +467,26 @@ export class IsoView {
     }
   }
 
+  // Los vecinos (limites.js): la línea entre dos países, los límites en el mar y el nombre de cada uno, derecho.
+  drawLimites() {
+    const ctx = this.ctx, en = ([x, y]) => this.toScreen(x - 0.5, y - 0.5);
+    ctx.save();
+    ctx.setLineDash([8, 6]); ctx.lineWidth = 2; ctx.strokeStyle = this.dark ? 'rgba(255,240,210,0.55)' : 'rgba(90,60,40,0.6)';
+    for (const L of this.limites) { ctx.beginPath(); for (const q of L.map(en)) ctx.lineTo(q.x, q.y); ctx.stroke(); }
+    ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.setLineDash([]);
+    for (const n of NOMBRES) if (dentro(this.map, n.en)) {
+      const q = en(n.en);
+      ctx.font = `700 ${n.alto * TH * 0.8}px system-ui, sans-serif`; ctx.strokeStyle = 'rgba(20,26,34,0.5)'; ctx.fillStyle = n.mar ? '#dff2fb' : '#fff2d8';
+      ctx.strokeText(n.texto, q.x, q.y); ctx.fillText(n.texto, q.x, q.y);
+    }
+    ctx.restore();
+  }
+
   // Etiquetas en coordenadas de pantalla para que se lean a cualquier zoom.
   drawLabels(w) {
     const ctx = this.ctx;
     const items = w.regions.map((r) => ({ id: r.id, name: r.name.split(' (')[0], sub: `${Math.round(r.u * 100)}% desempleo · ${r.firms} empresas` }));
-    items.push({ id: 'vecino', name: 'País vecino estable', sub: `renta 25% · ${w.relocated.length} empresas que se fueron` });
+    items.push({ id: 'vecino', name: NEIGHBOR.name, sub: `renta 25% · ${w.relocated.length} empresas que se fueron` });
     ctx.textAlign = 'center';
     const compact = this.cam.z < 0.75; // con el mapa lejos solo cabe el nombre
     for (const it of items) {

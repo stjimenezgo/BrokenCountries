@@ -207,8 +207,8 @@ prueba('las tiendas pagan arriendo por casa atendida, sin contar dos veces la mi
   return una >= 0.25 * b.I.casas.length && una === dos;
 });
 prueba('con el acueducto cerca la tubería cuesta la quinta parte', () => {
-  const p = partida(); rico(p.T); const L = R.lotesLibres(p.T).sort((a, b) => R.alcance(p.T, 'acueducto', b).barrios.length - R.alcance(p.T, 'acueducto', a).barrios.length)[0], b = R.alcance(p.T, 'acueducto', L).barrios[0];
-  const c = b.I.casas[0].c, a = R.plan(p.T, 'tubo', b.tile, c).costo; R.hacer(p.T, 'acueducto', L); p.pasar(2);
+  const p = partida(); rico(p.T); const L = R.lotesLibres(p.T).sort((a, b) => R.alcance(p.T, 'acueducto', b).barrios.length - R.alcance(p.T, 'acueducto', a).barrios.length)[0];
+  const [b, c] = R.alcance(p.T, 'acueducto', L).barrios.flatMap((x) => x.I.casas.map((y) => [x, y.c])).find(([x, y]) => R.plan(p.T, 'tubo', x.tile, y).costo > 0), a = R.plan(p.T, 'tubo', b.tile, c).costo; R.hacer(p.T, 'acueducto', L); p.pasar(2);
   return Math.abs(R.plan(p.T, 'tubo', b.tile, c).costo - a / 5) < 1e-9;
 });
 prueba('un lote con obras pequeñas ya no recibe una obra grande; vacío, sí', () => {

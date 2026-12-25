@@ -534,6 +534,21 @@ td.neg { color: var(--bad); } td.pos { color: var(--ok); }
 #laws-body .tog > span { font-size: 0.88rem; font-weight: 600; }
 #laws-body .tog small { margin-top: 0.15rem; font-weight: 400; font-size: 0.8rem; }
 
+/* comercio exterior */
+.cx-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
+.cx-cifras > div { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.65rem 0.8rem; border-radius: var(--r-s); background: var(--p1); border: 1px solid var(--line); }
+.cx-cifras .k, .cx-cifras small { font-size: 0.8rem; color: var(--ink3); } .cx-cifras b { font-size: 1.35rem; font-stretch: 94%; }
+#g-region .chips b.mal, #trade-body .baja { color: var(--bad); } #trade-body .sube { color: var(--ok); } .kvr b.mal { color: var(--bad); }
+.cx-acs { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 0.6rem; margin: 0.5rem 0 1rem; }
+.cx-ac { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.7rem 0.8rem; border-radius: var(--r-s); background: var(--p1); border: 1px solid var(--line); }
+.cx-t { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; } .cx-e { font-size: 0.8rem; color: var(--ink3); text-align: right; }
+.cx-e.ok { color: var(--ok); } .cx-e.med { color: var(--warn); } .cx-e.mal { color: var(--bad); }
+.cx-ac p { margin: 0; font-size: 0.84rem; color: var(--ink2); flex: 1; } .cx-b { display: flex; align-items: center; gap: 0.6rem; } .cx-b button { flex: none; } .cx-b small { color: var(--ink3); font-size: 0.8rem; line-height: 1.3; }
+.cx-tabla { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.6rem; } .cx-tabla td { padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cx-tabla td:first-child { width: 12rem; } .cx-tabla td:first-child b { display: block; } .cx-tabla td:first-child b + b { font-size: 0.84rem; color: var(--ink3); }
+.cx-ds { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.cx-d { display: inline-flex; align-items: baseline; gap: 0.4rem; padding: 0.2rem 0.5rem; border-radius: 0.4rem; background: var(--p2); font-size: 0.82rem; color: var(--ink2); } .cx-d em { font-style: normal; color: var(--ink3); } .cx-d b { color: var(--ink); } .cx-m { font-style: normal; font-size: 0.8rem; }
+
 /* deuda */
 .lend-bar { display: flex; gap: 2px; height: 1.1rem; border-radius: 0.3rem; overflow: hidden; margin: 0.5rem 0 0.7rem; background: var(--p2); }
 .lend-bar i { display: block; height: 100%; transition: width 0.5s var(--ease); }
@@ -971,6 +986,7 @@ button.grande:hover svg { transform: translateX(0.25rem); }
   .g-region:not(.abierto) .x { display: none; }
   .g-region .x { width: var(--tap); height: var(--tap); }
   .rg-cifras b { font-size: 1.05rem; }
+  .cx-tabla, .cx-tabla tbody, .cx-tabla tr { display: block; } .cx-tabla td { display: block; border: 0; padding: 0.3rem 0; } .cx-tabla td:first-child { width: auto; } .cx-tabla td:first-child b { display: inline; margin-right: 0.5rem; } .cx-tabla tr { border-bottom: 1px solid var(--line); padding: 0.3rem 0; }
   .law input[type=range] { height: var(--tap); }
   /* con la región elegida el teletipo se esconde (quedaría encima del asa) */
   body:has(#g-region:not([hidden])) .g-ticker { display: none; }
