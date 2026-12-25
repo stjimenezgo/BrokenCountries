@@ -18,12 +18,17 @@ const PEND_SIERRA = 0.3;                        // dentro de la cordillera, dond
 const TECHO_MESETA = 0.86;                      // cota de las mesetas urbanas si la pendiente permite subir hasta ahí
 const TOPE_CELDAS_ALTO = 246;                   // 2·246² + anillo ≈ 121 mil triángulos: tope de terreno en alto (hay holgura en el presupuesto de calidad.js)
 const RC = 4;                                   // celdas por baldosa del campo macro
+const DI = [1, -1, 0, 0], DJ = [0, 0, 1, -1];   // las 4 vecinas de una baldosa. TRAMPA: el orden cuenta (se suman en él)
 
+// Las cuatro esquinas son hash() de map.js con la cuenta de la celda hecha una sola vez (pasar a la vecina es sumar su factor). INV: da lo mismo que llamar a hash cuatro veces:
+// si cambia hash, cambia aquí.
+const revuelto = (h) => { h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 function vnoise(x, y, s = 0) {
   const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-  const a = hash(xi, yi, 90 + s), b = hash(xi + 1, yi, 90 + s), c = hash(xi, yi + 1, 90 + s), d = hash(xi + 1, yi + 1, 90 + s);
-  return lerp(lerp(a, b, u), lerp(c, d, u), v);
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), q = (xi * 374761393 + yi * 668265263 + (90 + s) * 2147483647) | 0;
+  const a = revuelto(q), b = revuelto((q + 374761393) | 0), c = revuelto((q + 668265263) | 0), d = revuelto((q + 374761393 + 668265263) | 0);
+  const ab = a + (b - a) * u;
+  return ab + (c + (d - c) * u - ab) * v;
 }
 function ridged(x, y) {
   let f = 0, amp = 0.6, fr = 1;
@@ -48,6 +53,12 @@ export const RIOS = CAUCES.map((r) => {
   const us = puntos.map((q) => q[0]), vs = puntos.map((q) => q[1]);
   return { id: r.id, ancho: r.ancho, puntos, cum, largo: cum[cum.length - 1], caja: [Math.min(...us) - 3, Math.max(...us) + 3, Math.min(...vs) - 3, Math.max(...vs) + 3] };
 });
+// Los tramos de todos los ríos en fila, en el orden de RIOS y planos (se miran cientos de miles de veces): extremo, vector, largo², largo, recorrido al empezar,
+// ancho en sus dos puntas (crece con el recorrido) y número de río.
+const TR = 10, TRAMOS = Float64Array.from(RIOS.flatMap((r, n) => r.puntos.slice(1).flatMap(([bx, by], k) => {
+  const [ax, ay] = r.puntos[k], dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy, ancho = (s) => r.ancho * (0.25 + 0.75 * Math.pow(s / r.largo, 0.9));
+  return [ax, ay, dx, dy, L2, Math.sqrt(L2), r.cum[k], ancho(r.cum[k]), ancho(r.cum[k + 1]), n];
+})));
 
 // Cumbres con nieve de la cordillera [columna, fila, cuánto suben sobre la cresta, radio]: Sierra Nevada, Cocuy, Ruiz, Huila y los volcanes del sur.
 // Por aquí la cordillera baja y deja pasar la carretera [columna, fila]: La Línea, entre el valle del Cauca y el del Magdalena.
@@ -60,6 +71,8 @@ const MACIZOS = [
   { u: 50.0, v: 26.0, r: 3.0, amp: 0.6, sem: 97, satelites: [[1.0, 3.0, 0.5, 2.0], [-1.2, -3.2, 0.4, 1.8]] },
 ];
 
+// TRAMPA: lo que recorre toda la rejilla va en una función por fila, no en un bucle suelto. crearRelieve corre una sola vez: el motor solo acelera un bucle suelto compilando
+// la función que lo contiene, y esta es tan grande que el código rápido llegaba cuando el bucle ya había terminado. Una función corta que se llama por fila sí alcanza.
 export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   const abierto = marco !== 'maqueta';
   const dominio = abierto ? { i0: -12, j0: -12, i1: N + 12, j1: N + 12 } : { i0: 0, j0: 0, i1: N, j1: N };
@@ -112,8 +125,8 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     for (let k = 0; k < d.length; k++) if (d[k] === 0) cola.push(k);
     for (let q = 0; q < cola.length; q++) {
       const k = cola[q], i = k % DW, j = (k / DW) | 0;
-      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const ii = i + di, jj = j + dj;
+      for (let n = 0; n < 4; n++) {
+        const ii = i + DI[n], jj = j + DJ[n];
         if (ii < 0 || jj < 0 || ii >= DW || jj >= DH) continue;
         const kk = jj * DW + ii;
         if (d[kk] > d[k] + 1) { d[kk] = d[k] + 1; cola.push(kk); }
@@ -128,27 +141,30 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     T[k] = c === 'mar' ? Math.max(-0.62, -0.1 - 0.15 * (dT[k] - 1)) : 0.05;      // en tierra solo la orilla: la cota de tierra la da el campo macro
   }
   // El fondo del mar baja en rampa continua: se promedia entre baldosas de mar (3 pasadas) para que no haya escalones por baldosa.
-  for (let pasada = 0; pasada < 3; pasada++) {
+  const alisaFondo = () => {
     const copia = T.slice();
     for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) {
       const k = tk(i, j);
       if (K[k] !== 'mar') continue;
       let sum = copia[k] * 2, w = 2;
-      for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const ii = i + a, jj = j + b;
+      for (let n = 0; n < 4; n++) {
+        const ii = i + DI[n], jj = j + DJ[n];
         if (ii < i0 || jj < j0 || ii >= i1 || jj >= j1 || K[tk(ii, jj)] !== 'mar') continue;
         sum += copia[tk(ii, jj)]; w++;
       }
       T[k] = sum / w;
     }
-  }
-  const get = (arr, i, j) => arr[clamp(j - j0, 0, DH - 1) * DW + clamp(i - i0, 0, DW - 1)];
+  };
+  for (let pasada = 0; pasada < 3; pasada++) alisaFondo();
   // Mezcla bilineal con remate: llano en el centro de la baldosa y talud entre baldosas (k = mitad del ancho del talud).
   const muestra = (arr, u, v, k) => {
     const x = u - 0.5, y = v - 0.5, bi = Math.floor(x), bj = Math.floor(y);
     const tx = suave(0.5 - k, 0.5 + k, x - bi), ty = suave(0.5 - k, 0.5 + k, y - bj);
-    return lerp(lerp(get(arr, bi, bj), get(arr, bi + 1, bj), tx), lerp(get(arr, bi, bj + 1), get(arr, bi + 1, bj + 1), tx), ty);
+    const a = clamp(bi - i0, 0, DW - 1), b = clamp(bi + 1 - i0, 0, DW - 1), f = clamp(bj - j0, 0, DH - 1) * DW, g = clamp(bj + 1 - j0, 0, DH - 1) * DW;
+    return lerp(lerp(arr[f + a], arr[f + b], tx), lerp(arr[g + a], arr[g + b], tx), ty);
   };
+
+  const LIBRE = 1e-9;                                          // holgura de los descartes de macizos y ríos: tapa de sobra el redondeo
 
   // ---- la cordillera del núcleo y los macizos de fuera
   // Cuánto se mete (u, v) dentro de la cordillera: 0 en el borde de la baldosa y fuera, hasta 1 adentro. Distancia exacta a la baldosa sin cordillera más cercana.
@@ -173,7 +189,10 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     return Math.max(0.12, alto) * (1 - Math.exp(-3 * d)) * suave(0, 0.18, d);
   };
   // Un macizo: cumbre principal y satélites [du, dv, fracción de amplitud, fracción de radio]; la cresta es ruido en cresta (varias aristas), no un cono.
+  // `hasta2`: cuadrado de la distancia a la que ya terminaron la cumbre y todos sus satélites (2,4 radios cada uno); casi toda la tierra de fuera queda más lejos.
+  const macizos = MACIZOS.map((m) => ({ ...m, hasta2: Math.max(2.4 * m.r, ...m.satelites.map(([du, dv, , fr]) => Math.hypot(du, dv) + 2.4 * m.r * fr * 0.62)) ** 2 + LIBRE }));
   const macizo = (m, u, v) => {
+    if ((u - m.u) ** 2 + (v - m.v) ** 2 > m.hasta2) return 0;
     const pico = (cu, cv, amp, r, sem) => {
       const d = Math.hypot(u - cu, v - cv) / r;
       if (d > 2.4) return 0;
@@ -187,20 +206,60 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   };
   const celdaEn = (u) => 1 / cuentaTile(Math.floor(u));      // tamaño de celda de la rejilla en esa baldosa
   // Distancia al cauce más cercano. Ancho = f(distancia recorrida desde la fuente): nace angosto y se ensancha hacia la desembocadura.
-  const distRio = (u, v) => {
-    let best = { d: 9, w: 0, s: 0 };
-    const cmin = Math.max(celdaEn(u), celdaEn(v));
-    const lejos = suave(N, N + 8, Math.max(u, v)), mean = (0.18 + 0.35 * lejos) * (vnoise(u * 0.55, v * 0.55, 5) - 0.5) + 0.05 * Math.sin(u * 5.3 + v * 3.1);
-    for (const r of RIOS) if (u > r.caja[0] && u < r.caja[1] && v > r.caja[2] && v < r.caja[3]) for (let k = 0; k < r.puntos.length - 1; k++) {
-      const [ax, ay] = r.puntos[k], [bx, by] = r.puntos[k + 1];
-      const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
-      const t = clamp(((u - ax) * dx + (v - ay) * dy) / L2);
-      const s = r.cum[k] + t * Math.sqrt(L2), fr = s / r.largo;
-      const w = Math.max(r.ancho * (0.25 + 0.75 * Math.pow(fr, 0.9)), 0.6 * cmin);
-      const d = Math.hypot(u - ax - dx * t, v - ay - dy * t) + mean;
-      if (d - w < best.d - best.w) best = { d, w, s };
+  // El cauce que gana es el de menor (distancia − ancho); en un empate, el primero de TRAMOS. Medir todos los tramos en cada vértice era la mitad de crearRelieve.
+  // INV: los dos descartes (por baldosa y por punto) solo quitan tramos que no pueden ganar: el ancho de un tramo queda entre el de sus dos puntas y nunca bajo 0,6 celdas.
+  const distTramo = (p, u, v) => {
+    const x = u - TRAMOS[p], y = v - TRAMOS[p + 1], dx = TRAMOS[p + 2], dy = TRAMOS[p + 3], t = clamp((x * dx + y * dy) / TRAMOS[p + 4]), a = x - dx * t, b = y - dy * t;
+    return Math.sqrt(a * a + b * b);
+  };
+  const cota = new Float64Array(TRAMOS.length / TR), todos = Array.from(cota, (_, k) => k * TR), porBloque = [], porBaldosa = [];
+  // De `lista` (posiciones en TRAMOS), los que pueden ganar en algún punto del cuadrado de centro (x, y) y medio lado m, en el mismo orden. El ancho mínimo está entre piso0 y piso1.
+  const quedan = (lista, x, y, m, piso0, piso1) => {
+    const l = [], R = m * Math.SQRT2;
+    let tope = Infinity;
+    for (let k = 0; k < lista.length; k++) {
+      const p = lista[k], c = RIOS[TRAMOS[p + 9]].caja;
+      if (x + m <= c[0] || x - m >= c[1] || y + m <= c[2] || y - m >= c[3]) continue;
+      const d = distTramo(p, x, y);
+      cota[l.length] = d - R - Math.max(TRAMOS[p + 8], piso1);
+      l.push(p);
+      if (x - m > c[0] && x + m < c[1] && y - m > c[2] && y + m < c[3]) tope = Math.min(tope, d + R - Math.max(TRAMOS[p + 7], piso0));   // solo pone tope el río que cuenta en todo el cuadrado
     }
-    return best;
+    return l.filter((p, k) => cota[k] <= tope + LIBRE);
+  };
+  // Los de la baldosa (i, j) salen de los de su bloque de 4×4. `piso` es el ancho mínimo en esa baldosa.
+  const tramosDe = (i, j, piso) => {
+    const kk = (j - j0) * (DW + 1) + (i - i0);                 // +1: el último vértice de la rejilla cae en i1, ya fuera del dominio
+    if (porBaldosa[kk]) return porBaldosa[kk];
+    const bi = (i - i0) >> 2, bj = (j - j0) >> 2, bk = bj * (DW + 1) + bi;
+    const bloque = (porBloque[bk] ??= quedan(todos, i0 + 4 * bi + 2, j0 + 4 * bj + 2, 2, 0, 0.6));
+    return (porBaldosa[kk] = quedan(bloque, i + 0.5, j + 0.5, 0.5, piso, piso));
+  };
+  const _rio = { u: NaN, v: NaN, d: 9, w: 0, s: 0 };           // TRAMPA: es siempre el mismo objeto; el vértice que pregunta dos veces (fueraEn y tallarCauce) no se vuelve a medir
+  const distRio = (u, v) => {
+    if (_rio.u === u && _rio.v === v) return _rio;
+    _rio.u = u; _rio.v = v; _rio.d = 9; _rio.w = 0; _rio.s = 0;
+    const piso = 0.6 * Math.max(celdaEn(u), celdaEn(v)), l = tramosDe(Math.floor(u), Math.floor(v), piso);
+    let tope = Infinity;
+    for (let k = 0; k < l.length; k++) {
+      const p = l[k], c = RIOS[TRAMOS[p + 9]].caja;
+      cota[k] = Infinity;
+      if (!(u > c[0] && u < c[1] && v > c[2] && v < c[3])) continue;
+      const d = distTramo(p, u, v);
+      cota[k] = d - Math.max(TRAMOS[p + 8], piso);
+      tope = Math.min(tope, d - Math.max(TRAMOS[p + 7], piso));
+    }
+    if (tope === Infinity) return _rio;
+    const lejos = suave(N, N + 8, Math.max(u, v)), mean = (0.18 + 0.35 * lejos) * (vnoise(u * 0.55, v * 0.55, 5) - 0.5) + 0.05 * Math.sin(u * 5.3 + v * 3.1);
+    for (let k = 0; k < l.length; k++) if (cota[k] <= tope + LIBRE) {
+      const p = l[k], r = RIOS[TRAMOS[p + 9]], ax = TRAMOS[p], ay = TRAMOS[p + 1], dx = TRAMOS[p + 2], dy = TRAMOS[p + 3];
+      const t = clamp(((u - ax) * dx + (v - ay) * dy) / TRAMOS[p + 4]);
+      const s = TRAMOS[p + 6] + t * TRAMOS[p + 5], fr = s / r.largo;
+      const w = Math.max(r.ancho * (0.25 + 0.75 * Math.pow(fr, 0.9)), piso);
+      const d = Math.hypot(u - ax - dx * t, v - ay - dy * t) + mean;
+      if (d - w < _rio.d - _rio.w) { _rio.d = d; _rio.w = w; _rio.s = s; }
+    }
+    return _rio;
   };
 
   // ---- campo macro del núcleo, en una rejilla fina uniforme (RC celdas por baldosa).
@@ -215,7 +274,9 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     bfs(d);
     return d;
   })();
-  for (let b = 0; b < CH; b++) for (let a = 0; a < CW; a++) {
+  // Columnas y filas de celdas del 0..N: fuera de ahí no hay regiones y `valida` es 0.
+  const A0 = -i0 * RC, A1 = A0 + N * RC, B0 = -j0 * RC, B1 = B0 + N * RC;
+  const filaDeTechos = (b) => { for (let a = A0; a < A1; a++) {
     const u = cu(a), v = cv(b), i = Math.floor(u), j = Math.floor(v), k = tk(i, j), c = K[k];
     if (c === 'mar' || c === 'fuera') continue;
     const q = b * CW + a;
@@ -235,70 +296,94 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     else techo = distMont[k] >= 5 ? 0.06 : 0.42;             // llanos: planos lejos de la cordillera y piedemonte cerca
     if (costa) techo = Math.min(techo, 0.06);
     techoC[q] = techo;
-  }
+  } };
+  for (let b = B0; b < B1; b++) filaDeTechos(b);
   {
     // Dentro de la cordillera no hay lotes: ahí el suelo puede subir más rápido y la meseta de un lado queda más alta que el valle del otro.
     const F = techoC, paso = new Float32Array(CW * CH);
-    for (let b = 0; b < CH; b++) for (let a = 0; a < CW; a++) paso[b * CW + a] = (esSierra(Math.floor(cu(a)), Math.floor(cv(b))) ? PEND_SIERRA : PEND) / RC;
+    for (let b = B0; b < B1; b++) for (let a = A0; a < A1; a++) paso[b * CW + a] = (esSierra(Math.floor(cu(a)), Math.floor(cv(b))) ? PEND_SIERRA : PEND) / RC;
     const rel = (q, nb) => { if (valida[nb] && F[nb] + paso[q] < F[q]) F[q] = F[nb] + paso[q]; };
-    for (let ronda = 0; ronda < 2; ronda++) {
-      for (let b = 0; b < CH; b++) for (let a = 0; a < CW; a++) {
+    const ida = (b) => {
+      for (let a = A0; a < A1; a++) {
         const q = b * CW + a; if (!valida[q]) continue;
         if (a > 0) rel(q, q - 1);
         if (b > 0) { rel(q, q - CW); if (a > 0) rel(q, q - CW - 1); if (a < CW - 1) rel(q, q - CW + 1); }
       }
-      for (let b = CH - 1; b >= 0; b--) for (let a = CW - 1; a >= 0; a--) {
+    };
+    const vuelta = (b) => {
+      for (let a = A1 - 1; a >= A0; a--) {
         const q = b * CW + a; if (!valida[q]) continue;
         if (a < CW - 1) rel(q, q + 1);
         if (b < CH - 1) { rel(q, q + CW); if (a < CW - 1) rel(q, q + CW + 1); if (a > 0) rel(q, q + CW - 1); }
       }
-    }
+    };
+    for (let ronda = 0; ronda < 2; ronda++) { for (let b = B0; b < B1; b++) ida(b); for (let b = B1 - 1; b >= B0; b--) vuelta(b); }
   }
-  // Suavizado: promedio de caja separable (radio r celdas) solo sobre celdas válidas, 3 pasadas.
-  const caja = (F, r) => {
-    const Tm = new Float32Array(F.length);
-    for (let b = 0; b < CH; b++) for (let a = 0; a < CW; a++) {
-      const q = b * CW + a; if (!valida[q]) continue;
+  // Suavizado: promedio de caja separable (radio r celdas) solo sobre las celdas de `vale`, que están todas en las columnas a0..a1 y las filas b0..b1. 3 pasadas.
+  // La suma es corrida (entra una celda, sale otra). INV: da lo mismo, bit a bit, que sumar la ventana entera: son float32 de 0 o ≥ ~0,001 y ≤ ~1, y esa suma es exacta en doble precisión.
+  const caja = (F, r, vale, a0, a1, b0, b1) => {
+    const Tm = new Float32Array(F.length), S = new Float64Array(CW), C = new Int32Array(CW);
+    const aLoAncho = (b) => {
+      const f = b * CW;
       let s = 0, n = 0;
-      for (let d = -r; d <= r; d++) { const aa = a + d; if (aa < 0 || aa >= CW || !valida[b * CW + aa]) continue; s += F[b * CW + aa]; n++; }
-      Tm[q] = s / n;
-    }
-    for (let b = 0; b < CH; b++) for (let a = 0; a < CW; a++) {
-      const q = b * CW + a; if (!valida[q]) continue;
-      let s = 0, n = 0;
-      for (let d = -r; d <= r; d++) { const bb = b + d; if (bb < 0 || bb >= CH || !valida[bb * CW + a]) continue; s += Tm[bb * CW + a]; n++; }
-      F[q] = s / n;
-    }
+      for (let a = a0 - r; a < a1; a++) {
+        const e = a + r, x = a - r - 1;
+        if (e < a1 && vale[f + e]) { s += F[f + e]; n++; }
+        if (x >= a0 && vale[f + x]) { s -= F[f + x]; n--; }
+        if (a >= a0 && vale[f + a]) Tm[f + a] = s / n;
+      }
+    };
+    const aLoAlto = (b) => {
+      const e = b + r, x = b - r - 1;
+      if (e < b1) for (let a = a0, q = e * CW + a0; a < a1; a++, q++) if (vale[q]) { S[a] += Tm[q]; C[a]++; }
+      if (x >= b0) for (let a = a0, q = x * CW + a0; a < a1; a++, q++) if (vale[q]) { S[a] -= Tm[q]; C[a]--; }
+      if (b >= b0) for (let a = a0, q = b * CW + a0; a < a1; a++, q++) if (vale[q]) F[q] = S[a] / C[a];
+    };
+    for (let b = b0; b < b1; b++) aLoAncho(b);
+    for (let b = b0 - r; b < b1; b++) aLoAlto(b);
   };
-  for (let p = 0; p < 3; p++) caja(techoC, 3);
+  for (let p = 0; p < 3; p++) caja(techoC, 3, valida, A0, A1, B0, B1);
   // Relleno hacia fuera (celdas no válidas) con el promedio de las vecinas ya rellenas, y distancia (u) al núcleo por chamfer.
   const macroF = techoC, distN = new Float32Array(CW * CH);
-  {
-    const lleno = valida.slice();
+  (() => {
+    const lleno = valida.slice();                              // 0 = vacía, 1 = llena, 2 = se llena en la vuelta que viene
     for (let q = 0; q < macroF.length; q++) if (!valida[q]) macroF[q] = 0;
+    // Cada vuelta mira solo el borde: las vacías que tocan una llena en la vuelta anterior. INV: en la misma vuelta no se leen entre ellas (siguen en 2 hasta que termina).
+    let borde = [];
+    const vecinas = (q) => { const a = q % CW; if (a < CW - 1) apunta(q + 1); if (a > 0) apunta(q - 1); if (q < CW * (CH - 1)) apunta(q + CW); if (q >= CW) apunta(q - CW); };
+    const apunta = (q) => { if (!lleno[q]) { lleno[q] = 2; borde.push(q); } };
+    for (let q = 0; q < lleno.length; q++) if (valida[q]) vecinas(q);
     for (let it = 0; it < 6 * RC; it++) {
-      const sig = lleno.slice(), val = macroF.slice();
-      for (let b = 0; b < CH; b++) for (let a = 0; a < CW; a++) {
-        const q = b * CW + a; if (lleno[q]) continue;
+      for (const q of borde) {
+        const a = q % CW;
         let s = 0, n = 0;
-        for (const [da, db] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const aa = a + da, bb = b + db; if (aa < 0 || bb < 0 || aa >= CW || bb >= CH) continue; const qq = bb * CW + aa; if (lleno[qq]) { s += macroF[qq]; n++; } }
-        if (n) { val[q] = s / n; sig[q] = 1; }
+        if (a < CW - 1 && lleno[q + 1] === 1) { s += macroF[q + 1]; n++; }
+        if (a > 0 && lleno[q - 1] === 1) { s += macroF[q - 1]; n++; }
+        if (q < CW * (CH - 1) && lleno[q + CW] === 1) { s += macroF[q + CW]; n++; }
+        if (q >= CW && lleno[q - CW] === 1) { s += macroF[q - CW]; n++; }
+        macroF[q] = s / n;
       }
-      macroF.set(val); lleno.set(sig);
+      const ya = borde; borde = [];
+      for (const q of ya) lleno[q] = 1;
+      for (const q of ya) vecinas(q);
     }
+  })();
+  {
     const w1 = 1 / RC, w2 = Math.SQRT2 / RC;
     for (let q = 0; q < distN.length; q++) distN[q] = valida[q] ? 0 : 99;
     const rel = (q, nb, w) => { if (distN[nb] + w < distN[q]) distN[q] = distN[nb] + w; };
-    for (let b = 0; b < CH; b++) for (let a = 0; a < CW; a++) {
+    const ida = (b) => { for (let a = 0; a < CW; a++) {
       const q = b * CW + a;
       if (a > 0) rel(q, q - 1, w1);
       if (b > 0) { rel(q, q - CW, w1); if (a > 0) rel(q, q - CW - 1, w2); if (a < CW - 1) rel(q, q - CW + 1, w2); }
-    }
-    for (let b = CH - 1; b >= 0; b--) for (let a = CW - 1; a >= 0; a--) {
+    } };
+    const vuelta = (b) => { for (let a = CW - 1; a >= 0; a--) {
       const q = b * CW + a;
       if (a < CW - 1) rel(q, q + 1, w1);
       if (b < CH - 1) { rel(q, q + CW, w1); if (a < CW - 1) rel(q, q + CW + 1, w2); if (a > 0) rel(q, q + CW - 1, w2); }
-    }
+    } };
+    for (let b = 0; b < CH; b++) ida(b);
+    for (let b = CH - 1; b >= 0; b--) vuelta(b);
   }
   const muestraC = (F, u, v) => {
     const x = clamp((u - i0) * RC - 0.5, 0, CW - 1.001), y = clamp((v - j0) * RC - 0.5, 0, CH - 1.001), a = Math.floor(x), b = Math.floor(y), fx = x - a, fy = y - b, q = b * CW + a;
@@ -307,13 +392,10 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   const macro = (u, v) => muestraC(macroF, u, v);
   // Máscara de tierra suavizada (promedio de caja, 2 pasadas): redondea las esquinas de la costa en diagonal (dientes de sierra de 1 baldosa).
   // Solo AGREGA tierra en las esquinas cóncavas (se combina con el máximo con la máscara seca): la huella de un lote costero nunca se moja.
-  const tierraC = new Float32Array(CW * CH);
-  for (let b = 0; b < CH; b++) for (let a = 0; a < CW; a++) tierraC[b * CW + a] = K[tk(Math.floor(cu(a)), Math.floor(cv(b)))] === 'mar' ? 0 : 1;
-  for (let pasada = 0; pasada < 2; pasada++) {
-    const Tm = new Float32Array(tierraC.length);
-    for (let b = 0; b < CH; b++) for (let a = 0; a < CW; a++) { let s = 0, n = 0; for (let d = -2; d <= 2; d++) { const aa = a + d; if (aa >= 0 && aa < CW) { s += tierraC[b * CW + aa]; n++; } } Tm[b * CW + a] = s / n; }
-    for (let b = 0; b < CH; b++) for (let a = 0; a < CW; a++) { let s = 0, n = 0; for (let d = -2; d <= 2; d++) { const bb = b + d; if (bb >= 0 && bb < CH) { s += Tm[bb * CW + a]; n++; } } tierraC[b * CW + a] = s / n; }
-  }
+  const tierraC = new Float32Array(CW * CH), todas = new Uint8Array(CW * CH).fill(1);
+  const filaDeTierra = (b) => { const f = ((b / RC) | 0) * DW; for (let a = 0; a < CW; a++) tierraC[b * CW + a] = Tierra[f + ((a / RC) | 0)]; };
+  for (let b = 0; b < CH; b++) filaDeTierra(b);
+  for (let pasada = 0; pasada < 2; pasada++) caja(tierraC, 2, todas, 0, CW, 0, CH);
   const distNucleo = (u, v) => muestraC(distN, u, v);
 
   // Amplitud del detalle por clase de baldosa (lomas muy bajas: la pendiente del detalle suma a la del macro).
@@ -332,7 +414,7 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     let h = 0.07 + (0.2 * (fbm(u * 0.17, v * 0.17, 51) - 0.42) + 0.12 * (ridged(u * 0.42, v * 0.42) - 0.32)) * (0.45 + 0.55 * lejos);
     h += 0.035 * (vnoise(u * 1.3, v * 1.3, 53) - 0.5) * lejos;
     const mz = suave(0.8, 2.6, dn);
-    if (mz > 0) { let m = 0; for (const z of MACIZOS) m += macizo(z, u, v); h += m * mz; }
+    if (mz > 0) { let m = 0; for (const z of macizos) m += macizo(z, u, v); h += m * mz; }
     const dr = distRio(u, v);
     h -= 0.15 * Math.exp(-((dr.d / (0.9 + 0.7 * dr.w * 4)) ** 2)) * suave(0.4, 2.5, dn) * (1 - suave(0.35, 0.8, h - 0.1));   // cañada del cauce (no en las cumbres)
     return Math.max(h, 0.04);
@@ -365,8 +447,22 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     const c = d < -1 ? loc : d < 0 ? lerp(loc, 0.5, d + 1) : d < 2 ? lerp(0.5, 1, d / 2) : 1;
     return Math.max(c, loc);
   };
+  // Baldosas en las que algún punto puede quedar a menos de ro + 3w del cauce (ver tallarCauce): en las demás no se mide nada.
+  // INV: `alcance` no se queda corto: ro + 3w ≤ 4w + 1,27c y el vaivén de distRio (mean) no pasa de 0,315. `c` llega a 1 en el borde oriental y en el sur; más adentro es la celda.
+  const conCauce = new Uint8Array((DW + 1) * (DH + 1));
+  (() => {
+    const alcance = (ancho, c) => 4 * Math.max(ancho, 0.6 * c) + 1.27 * c + 0.316;
+    for (let p = 0; p < TRAMOS.length; p += TR) {
+      const x0 = Math.min(TRAMOS[p], TRAMOS[p] + TRAMOS[p + 2]), x1 = Math.max(TRAMOS[p], TRAMOS[p] + TRAMOS[p + 2]), y0 = Math.min(TRAMOS[p + 1], TRAMOS[p + 1] + TRAMOS[p + 3]), y1 = Math.max(TRAMOS[p + 1], TRAMOS[p + 1] + TRAMOS[p + 3]);
+      const fuera = alcance(TRAMOS[p + 8], 1), cerca = alcance(TRAMOS[p + 8], 1 / S);
+      for (let j = Math.max(j0, Math.floor(y0 - fuera)); j <= Math.min(j1, y1 + fuera); j++) for (let i = Math.max(i0, Math.floor(x0 - fuera)); i <= Math.min(i1, x1 + fuera); i++) {
+        const al = i >= 0 && j >= 0 && i < N - 1 && j < N - 1 ? cerca : fuera;
+        if (i + 1 >= x0 - al && i <= x1 + al && j + 1 >= y0 - al && j <= y1 + al) conCauce[(j - j0) * (DW + 1) + (i - i0)] = 1;
+      }
+    }
+  })();
   const tallarCauce = (h, u, v) => {
-    if (h <= -0.05) return h;
+    if (h <= -0.05 || !conCauce[(Math.floor(v) - j0) * (DW + 1) + (Math.floor(u) - i0)]) return h;
     const dr = distRio(u, v), c = celdaSuave(u, v), nace = suave(0, 1.6, dr.s);
     const rf = Math.max(dr.w * 0.4, 0.72 * c), ro = rf + Math.max(dr.w * 0.6, 0.55 * c);   // lecho pleno >= 0,72 celda: la traza queda bajo el agua entre vértices
     if (dr.d >= ro + dr.w * 3) return h;
@@ -382,8 +478,8 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   const tallarRio = (h, u, v) => Math.max(tallarCauce(h, u, v), h - 0.11 - 0.5 * suave(-1, 2, Math.max(u - N, v - N, -u, -v)));
 
   // ---- rejilla rectilínea (mismas coordenadas en x y en z): S celdas por baldosa dentro del 0..N, 2 y 1 fuera.
-  const us = [];
-  for (let i = i0; i < i1; i++) { const n = cuentaTile(i); for (let k = 0; k < n; k++) us.push(i + k / n); }
+  const us = [], inicio = [];                                  // inicio[i − i0] = primer vértice de la baldosa i
+  for (let i = i0; i < i1; i++) { const n = cuentaTile(i); inicio.push(us.length); for (let k = 0; k < n; k++) us.push(i + k / n); }
   us.push(i1);
   const G = us.length;                                        // vértices por lado
   const U = Float64Array.from(us);                             // búsqueda en doble precisión
@@ -396,26 +492,33 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     const a = Math.floor(u), b = Math.floor(v), ea = Number.isInteger(u), eb = Number.isInteger(v);
     return esTierraNucleo(a, b) || (ea && esTierraNucleo(a - 1, b)) || (eb && esTierraNucleo(a, b - 1)) || (ea && eb && esTierraNucleo(a - 1, b - 1));
   };
-  for (let gj = 0; gj < G; gj++) for (let gi = 0; gi < G; gi++) {
+  const filaDeVertices = (gj) => { for (let gi = 0; gi < G; gi++) {
     let h0 = campoBase(us[gi], us[gj]);
     if (h0 < 0.035 && pisoOrilla(us[gi], us[gj])) h0 = 0.035;
     Hs[gj * G + gi] = h0; H[gj * G + gi] = tallarRio(h0, us[gi], us[gj]);
-  }
+  } };
+  for (let gj = 0; gj < G; gj++) filaDeVertices(gj);
   // Diagonal por celda: 1 = a–d, 0 = b–c (la que menos rompe las crestas). El terreno usa la misma.
   const diag = new Uint8Array((G - 1) * (G - 1));
-  for (let gj = 0; gj < G - 1; gj++) for (let gi = 0; gi < G - 1; gi++) {
+  const filaDeDiagonales = (gj) => { for (let gi = 0; gi < G - 1; gi++) {
     const a = H[gj * G + gi], b = H[gj * G + gi + 1], c = H[(gj + 1) * G + gi], d = H[(gj + 1) * G + gi + 1];
     diag[gj * (G - 1) + gi] = Math.abs(a - d) < Math.abs(b - c) ? 1 : 0;
-  }
-  const celda = (p) => {
-    const u = clamp(p, U[0], U[G - 1] - 1e-6);
-    let lo = 0, hi = G - 1;
-    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (U[m] <= u) lo = m; else hi = m; }
-    return [lo, (u - U[lo]) / (U[lo + 1] - U[lo]), U[lo + 1] - U[lo]];
+  } };
+  for (let gj = 0; gj < G - 1; gj++) filaDeDiagonales(gj);
+  // Celda que contiene a u (ya recortado por dentro): la última con U[lo] <= u. Sale de la baldosa y se corrige si el redondeo cayó en la vecina.
+  // Sin objetos ni búsqueda binaria: pasa por aquí cada alturaEn de todos los módulos.
+  const dentro = (p) => clamp(p, U[0], U[G - 1] - 1e-6);
+  const celda = (u) => {
+    const i = Math.floor(u);
+    let lo = inicio[i - i0] + Math.floor((u - i) * cuentaTile(i));
+    while (U[lo] > u) lo--;
+    while (U[lo + 1] <= u) lo++;
+    return lo;
   };
   // Altura y gradiente (dy/dx, dy/dz) por el plano del triángulo. Fuera de la rejilla se repite el borde (el anillo es plano).
   const evaluar = (x, z, out) => {
-    const [gi, fx, dx] = celda(x + MITAD), [gj, fz, dz] = celda(z + MITAD);
+    const u = dentro(x + MITAD), v = dentro(z + MITAD), gi = celda(u), gj = celda(v);
+    const dx = U[gi + 1] - U[gi], dz = U[gj + 1] - U[gj], fx = (u - U[gi]) / dx, fz = (v - U[gj]) / dz;
     const k = gj * G + gi;
     const Ha = H[k], Hb = H[k + 1], Hc = H[k + G], Hd = H[k + G + 1];
     let h, sx, sz;
@@ -452,38 +555,45 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     const t = ha / (ha - hb);
     dCosta[a] = Math.min(dCosta[a], t * la); dCosta[b] = Math.min(dCosta[b], (1 - t) * la);
   };
-  for (let gj = 0; gj < G; gj++) for (let gi = 0; gi < G; gi++) {
+  const filaDeCruces = (gj) => { for (let gi = 0; gi < G; gi++) {
     const k = gj * G + gi;
     if (gi < G - 1) cruzar(k, k + 1, U[gi + 1] - U[gi]);
     if (gj < G - 1) cruzar(k, k + G, U[gj + 1] - U[gj]);
-  }
-  for (let pasada = 0; pasada < 2; pasada++) {
-    for (let gj = 0; gj < G; gj++) for (let gi = 0; gi < G; gi++) {
+  } };
+  for (let gj = 0; gj < G; gj++) filaDeCruces(gj);
+  // Diagonal de cada celda de una fila de alto dz. Los altos distintos son pocos: se calculan una vez y no en cada vértice.
+  const anchos = U.slice(1).map((u, k) => u - U[k]), hechas = new Map();
+  const diagonales = (dz) => { let f = hechas.get(dz); if (!f) hechas.set(dz, f = anchos.map((dx) => Math.hypot(dz, dx))); return f; };
+  const ida = (gj) => {
+    for (let gi = 0, f = gj > 0 ? diagonales(anchos[gj - 1]) : null; gi < G; gi++) {
       const k = gj * G + gi; let d = dCosta[k];
       if (gi > 0) d = Math.min(d, dCosta[k - 1] + (U[gi] - U[gi - 1]));
       if (gj > 0) {
         const dz = U[gj] - U[gj - 1];
         d = Math.min(d, dCosta[k - G] + dz);
-        if (gi > 0) d = Math.min(d, dCosta[k - G - 1] + Math.hypot(dz, U[gi] - U[gi - 1]));
-        if (gi < G - 1) d = Math.min(d, dCosta[k - G + 1] + Math.hypot(dz, U[gi + 1] - U[gi]));
+        if (gi > 0) d = Math.min(d, dCosta[k - G - 1] + f[gi - 1]);
+        if (gi < G - 1) d = Math.min(d, dCosta[k - G + 1] + f[gi]);
       }
       dCosta[k] = d;
     }
-    for (let gj = G - 1; gj >= 0; gj--) for (let gi = G - 1; gi >= 0; gi--) {
+  };
+  const vuelta = (gj) => {
+    for (let gi = G - 1, f = gj < G - 1 ? diagonales(anchos[gj]) : null; gi >= 0; gi--) {
       const k = gj * G + gi; let d = dCosta[k];
       if (gi < G - 1) d = Math.min(d, dCosta[k + 1] + (U[gi + 1] - U[gi]));
       if (gj < G - 1) {
         const dz = U[gj + 1] - U[gj];
         d = Math.min(d, dCosta[k + G] + dz);
-        if (gi < G - 1) d = Math.min(d, dCosta[k + G + 1] + Math.hypot(dz, U[gi + 1] - U[gi]));
-        if (gi > 0) d = Math.min(d, dCosta[k + G - 1] + Math.hypot(dz, U[gi] - U[gi - 1]));
+        if (gi < G - 1) d = Math.min(d, dCosta[k + G + 1] + f[gi]);
+        if (gi > 0) d = Math.min(d, dCosta[k + G - 1] + f[gi - 1]);
       }
       dCosta[k] = d;
     }
-  }
-  for (let k = 0; k < dCosta.length; k++) if (Hs[k] <= 0) dCosta[k] = -dCosta[k];
+  };
+  for (let pasada = 0; pasada < 2; pasada++) { for (let gj = 0; gj < G; gj++) ida(gj); for (let gj = G - 1; gj >= 0; gj--) vuelta(gj); }
+  (() => { for (let k = 0; k < dCosta.length; k++) if (Hs[k] <= 0) dCosta[k] = -dCosta[k]; })();
   const distanciaCosta = (x, z) => {
-    const [gi, fx] = celda(x + MITAD), [gj, fz] = celda(z + MITAD), k = gj * G + gi;
+    const u = dentro(x + MITAD), v = dentro(z + MITAD), gi = celda(u), gj = celda(v), fx = (u - U[gi]) / (U[gi + 1] - U[gi]), fz = (v - U[gj]) / (U[gj + 1] - U[gj]), k = gj * G + gi;
     return lerp(lerp(dCosta[k], dCosta[k + 1], fx), lerp(dCosta[k + G], dCosta[k + G + 1], fx), fz);
   };
 

@@ -1,19 +1,104 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" style="background: #05080d">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Broken Countries</title>
   <meta name="description" content="Gobierna un país latino sobre un mapa vivo: presupuesto, impuestos, policía, bomberos, salud, huelgas y deuda, sobre un modelo económico por agentes.">
+  <!-- Arranque. La foto del mapa se pide antes que los estilos y se ve mientras la vista 3D se arma (src/game/espera.js). Solo en el celular derecho.
+       INV: las condiciones son las de leerPrueba y preferenciaVista; los cortes (alto / ancho × 100) son los de herramientas/arranque/foto.mjs. -->
+  <script>
+    (() => {
+      const q = new URLSearchParams(location.search), r = (100 * innerHeight) / innerWidth, A = window.__arranque = {};
+      let calidad = null;
+      try { calidad = localStorage.getItem('bc-calidad'); } catch { /* sin almacenamiento */ }
+      if (['escena', 'semilla', 'trimestres'].some((k) => q.has(k))) return;
+      const clasica = q.has('2d') || calidad === '2d';
+      A.portada = clasica || !q.has('toque');
+      window.__botones = [];   // lo que se toque antes de que llegue el programa: game.js lo cumple en orden
+      addEventListener('click', window.__anotar = (e) => { const b = e.target.closest('button'); if (b) __botones.push(b); });
+      if (clasica || r < 125 || innerWidth > 450) return;   // más ancha, la foto se estiraría y se vería borrosa
+      const corte = [150, 162, 175, 189, 204, 220, 238].find((c) => c >= r - 5) ?? 238;
+      A.foto = Object.assign(new Image(), { id: 'foto', className: A.portada ? 'portada' : '', alt: '', fetchPriority: 'high' });
+      A.foto.dataset.corte = corte;
+      A.foto.src = `recursos/arranque/${A.portada ? 'portada' : 'pais'}-${corte}.webp`;
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="recursos/favicon.svg">
   <link rel="preload" href="recursos/fuentes/saira-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/game.css">
-  <link rel="stylesheet" href="css/v3d.css">
-  <link rel="stylesheet" href="css/mesa.css">
-  <link rel="stylesheet" href="css/toque.css">
-  <!-- INV: el importmap va ANTES de cualquier <script type="module">. three va vendorizado (sin CDN ni descargas). -->
-  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/game.css?v=2">
+  <link rel="stylesheet" href="css/v3d.css?v=2">
+  <link rel="stylesheet" href="css/mesa.css?v=2">
+  <link rel="stylesheet" href="css/toque.css?v=2">
+  <!-- precarga:inicio (la escribe herramientas/arranque/precarga.mjs). INV: el importmap va ANTES de cualquier módulo o modulepreload -->
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/","./src/game/game.js":"./src/game/game.js?v=2","./src/model.js":"./src/model.js?v=2","./src/config.js":"./src/config.js?v=2","./src/experiments.js":"./src/experiments.js?v=2","./src/game/vista.js":"./src/game/vista.js?v=2","./src/game/espera.js":"./src/game/espera.js?v=2","./src/game/escenas.js":"./src/game/escenas.js?v=2","./src/game/advisors.js":"./src/game/advisors.js?v=2","./src/mesa/mesa.js":"./src/mesa/mesa.js?v=2","./src/toque/toque.js":"./src/toque/toque.js?v=2","./src/game/comercio.js":"./src/game/comercio.js?v=2","./src/comercio.js":"./src/comercio.js?v=2","./src/rng.js":"./src/rng.js?v=2","./src/cournot.js":"./src/cournot.js?v=2","./src/debt.js":"./src/debt.js?v=2","./src/anclas.js":"./src/anclas.js?v=2","./src/fronteras.js":"./src/fronteras.js?v=2","./src/game/map.js":"./src/game/map.js?v=2","./src/game/ocupacion.js":"./src/game/ocupacion.js?v=2","./src/mesa/reglas.js":"./src/mesa/reglas.js?v=2","./src/toque/reglas.js":"./src/toque/reglas.js?v=2","./src/game/clima.js":"./src/game/clima.js?v=2","./src/game/campo.js":"./src/game/campo.js?v=2","./src/game/transporte.js":"./src/game/transporte.js?v=2","./src/toque/campo.js":"./src/toque/campo.js?v=2","./src/toque/interior.js":"./src/toque/interior.js?v=2","./src/toque/negocios.js":"./src/toque/negocios.js?v=2","./src/game/limites.js":"./src/game/limites.js?v=2","./src/game/hitos.js":"./src/game/hitos.js?v=2","./src/game/tipos.js":"./src/game/tipos.js?v=2","./src/toque/dilemas.js":"./src/toque/dilemas.js?v=2","./src/toque/fenomenos.js":"./src/toque/fenomenos.js?v=2","./src/game/v3d/vista3d.js":"./src/game/v3d/vista3d.js?v=2","./src/game/v3d/calidad.js":"./src/game/v3d/calidad.js?v=2","./src/game/v3d/comun.js":"./src/game/v3d/comun.js?v=2","./src/game/v3d/kit.js":"./src/game/v3d/kit.js?v=2","./src/game/v3d/relieve.js":"./src/game/v3d/relieve.js?v=2","./src/game/v3d/materiales.js":"./src/game/v3d/materiales.js?v=2","./src/game/v3d/luz.js":"./src/game/v3d/luz.js?v=2","./src/game/v3d/terreno.js":"./src/game/v3d/terreno.js?v=2","./src/game/v3d/marco.js":"./src/game/v3d/marco.js?v=2","./src/game/v3d/agua.js":"./src/game/v3d/agua.js?v=2","./src/game/v3d/vegetacion.js":"./src/game/v3d/vegetacion.js?v=2","./src/game/v3d/vias.js":"./src/game/v3d/vias.js?v=2","./src/game/v3d/humo.js":"./src/game/v3d/humo.js?v=2","./src/game/v3d/edificios.js":"./src/game/v3d/edificios.js?v=2","./src/game/v3d/viviendas.js":"./src/game/v3d/viviendas.js?v=2","./src/game/v3d/obras.js":"./src/game/v3d/obras.js?v=2","./src/game/v3d/campo.js":"./src/game/v3d/campo.js?v=2","./src/game/v3d/hitos.js":"./src/game/v3d/hitos.js?v=2","./src/game/v3d/transporte.js":"./src/game/v3d/transporte.js?v=2","./src/game/v3d/limites.js":"./src/game/v3d/limites.js?v=2","./src/game/v3d/interior.js":"./src/game/v3d/interior.js?v=2","./src/game/v3d/eventos.js":"./src/game/v3d/eventos.js?v=2","./src/game/v3d/sociales.js":"./src/game/v3d/sociales.js?v=2","./src/game/v3d/capas.js":"./src/game/v3d/capas.js?v=2","./src/game/v3d/etiquetas.js":"./src/game/v3d/etiquetas.js?v=2","./src/game/v3d/seleccion.js":"./src/game/v3d/seleccion.js?v=2","./src/game/v3d/camara.js":"./src/game/v3d/camara.js?v=2","./src/game/v3d/casas.js":"./src/game/v3d/casas.js?v=2","./src/game/v3d/formas.js":"./src/game/v3d/formas.js?v=2","./src/game/iso.js":"./src/game/iso.js?v=2"}}</script>
+  <link rel="modulepreload" href="src/game/game.js?v=2">
+  <link rel="modulepreload" href="src/model.js?v=2">
+  <link rel="modulepreload" href="src/config.js?v=2">
+  <link rel="modulepreload" href="src/experiments.js?v=2">
+  <link rel="modulepreload" href="src/game/vista.js?v=2">
+  <link rel="modulepreload" href="src/game/espera.js?v=2">
+  <link rel="modulepreload" href="src/game/escenas.js?v=2">
+  <link rel="modulepreload" href="src/game/advisors.js?v=2">
+  <link rel="modulepreload" href="src/mesa/mesa.js?v=2">
+  <link rel="modulepreload" href="src/toque/toque.js?v=2">
+  <link rel="modulepreload" href="src/game/comercio.js?v=2">
+  <link rel="modulepreload" href="src/comercio.js?v=2">
+  <link rel="modulepreload" href="src/rng.js?v=2">
+  <link rel="modulepreload" href="src/cournot.js?v=2">
+  <link rel="modulepreload" href="src/debt.js?v=2">
+  <link rel="modulepreload" href="src/anclas.js?v=2">
+  <link rel="modulepreload" href="src/fronteras.js?v=2">
+  <link rel="modulepreload" href="src/game/map.js?v=2">
+  <link rel="modulepreload" href="src/game/ocupacion.js?v=2">
+  <link rel="modulepreload" href="src/mesa/reglas.js?v=2">
+  <link rel="modulepreload" href="src/toque/reglas.js?v=2">
+  <link rel="modulepreload" href="src/game/clima.js?v=2">
+  <link rel="modulepreload" href="src/game/campo.js?v=2">
+  <link rel="modulepreload" href="src/game/transporte.js?v=2">
+  <link rel="modulepreload" href="src/toque/campo.js?v=2">
+  <link rel="modulepreload" href="src/toque/interior.js?v=2">
+  <link rel="modulepreload" href="src/toque/negocios.js?v=2">
+  <link rel="modulepreload" href="src/game/limites.js?v=2">
+  <link rel="modulepreload" href="src/game/hitos.js?v=2">
+  <link rel="modulepreload" href="src/game/tipos.js?v=2">
+  <link rel="modulepreload" href="src/toque/dilemas.js?v=2">
+  <link rel="modulepreload" href="src/toque/fenomenos.js?v=2">
+  <template id="precarga-3d">
+    <link rel="modulepreload" href="src/game/v3d/vista3d.js?v=2">
+    <link rel="modulepreload" href="vendor/three/build/three.module.js">
+    <link rel="modulepreload" href="src/game/v3d/calidad.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/comun.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/kit.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/relieve.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/materiales.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/luz.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/terreno.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/marco.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/agua.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/vegetacion.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/vias.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/humo.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/edificios.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/viviendas.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/obras.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/campo.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/hitos.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/transporte.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/limites.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/interior.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/eventos.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/sociales.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/capas.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/etiquetas.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/seleccion.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/camara.js?v=2">
+    <link rel="modulepreload" href="vendor/three/build/three.core.js">
+    <link rel="modulepreload" href="src/game/v3d/casas.js?v=2">
+    <link rel="modulepreload" href="src/game/v3d/formas.js?v=2">
+    <link rel="modulepreload" href="vendor/three/examples/jsm/utils/BufferGeometryUtils.js">
+  </template>
+  <!-- precarga:fin -->
 </head>
 <!-- INV (game.js los lee): ids #g-date #g-stats #adv-badge #g-stage #iso #g-tip #g-alerts #g-toasts #g-demand #g-layers #g-legend #g-region
      #g-ticker #win-* #*-body #chart-note #chart-picks #g-chart #new-seed #new-go #new-ideology #new-preset #end-title #end-body #focus
@@ -21,6 +106,7 @@
      clases .win .chrome .g-speed .g-tools .g-zoom. Las 9 cifras (.stat[data-k]) viven aquí y game.js solo cambia su texto y clases.
      La escena (#iso) ocupa todo el visor: .g-stage es fixed e inset 0 y el HUD flota encima. -->
 <body>
+  <script>if (__arranque.portada) document.body.className = 'arranque en-titulo'; else if (__arranque.portada === false) document.body.className = 'en-toque en-pausa';</script>
   <header class="g-top">
     <div class="g-brand" title="Broken Countries">
       <svg class="marca" aria-hidden="true"><use href="recursos/iconos.svg#i-marca"/></svg>
@@ -116,6 +202,7 @@
 
   <main class="g-stage" id="g-stage">
     <canvas id="iso"></canvas>
+    <script>if (__arranque.foto) document.currentScript.replaceWith(__arranque.foto);</script>
     <div id="toque-capa" aria-hidden="true"></div>
     <div class="g-tip" id="g-tip" hidden></div>
 
@@ -347,6 +434,8 @@
     </nav>
   </div>
 
+  <script>if (__arranque.portada) document.getElementById('win-new').hidden = false;</script>
+
   <!-- Ajustes. INV: #aj-calidad y #aj-hora son la fuente de verdad (game.js lee .value y escucha 'change'); los radios los reflejan. -->
   <div class="win chrome" id="win-ajustes" hidden>
     <header><span class="w-ic"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-ajustes"/></svg></span><h2>Ajustes</h2><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
@@ -406,6 +495,11 @@
   <nav class="chrome" id="toque-obras" aria-label="Construir" hidden></nav>
   <aside class="chrome" id="toque-lado" aria-label="En el terreno" hidden></aside>
 
-  <script type="module" src="src/game/game.js"></script>
+  <!-- Después del primer cuadro y de la foto: la del país, por si se empieza a jugar enseguida, y los archivos de la vista 3D -->
+  <script>
+    { const pedir = () => { if (f && __arranque.portada) new Image().src = f.getAttribute('src').replace('portada', 'pais'); requestAnimationFrame(() => setTimeout(() => document.head.append(document.getElementById('precarga-3d').content))); }, f = __arranque.foto;
+      if (f && !f.complete) f.onload = f.onerror = pedir; else pedir(); }
+  </script>
+  <script type="module">import './src/game/game.js';</script>   <!-- así, y no con src, para que pase por el importmap -->
 </body>
 </html>

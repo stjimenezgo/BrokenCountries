@@ -155,6 +155,14 @@ export function crearCamara(ctx) {
   // ------------------------------------------------------------ encuadre
   const cabe = (pts, zn) => { for (const p of pts) { v.copy(p).project(cam); if (v.z > 1 || v.x < zn.x0 || v.x > zn.x1 || v.y < zn.y0 || v.y > zn.y1) return false; } return true; };
 
+  // Los puntos que pueden mandar en una caja proyectada. Sobran los repetidos (las baldosas vecinas comparten esquinas) y los de suelo parejo que tienen
+  // otro a cada lado en su misma fila: están en la recta entre los dos. INV: la caja sale igual que con todos; encajar la mide unas cien veces por encuadre.
+  function extremos(pts) {
+    const filas = new Map();
+    for (const p of pts) { const k = `${p.x},${p.y}`, f = filas.get(k); if (!f) filas.set(k, [p, p]); else if (p.z < f[0].z) f[0] = p; else if (p.z > f[1].z) f[1] = p; }
+    return [...new Set([...filas.values()].flat())];
+  }
+
   // Encaja los puntos en la zona segura: busca la distancia mínima a la que la caja proyectada cabe en el ancho y el alto de
   // la zona (no depende de dónde esté centrada) y recentra el objetivo hasta que la caja caiga en el centro de la zona.
   // TRAMPA: probar «cabe» con la caja centrada en pantalla falla siempre si la zona está a un lado (ventana de fin de partida).
@@ -165,6 +173,8 @@ export function crearCamara(ctx) {
     ponerFov(fov ?? fovBase);                  // TRAMPA: el encuadre se prueba con su propio FOV, no con el del panorama que la cámara tenga puesto
     const zn = zonaNdc(conPanel), zc = centroEncuadre(zn), zw = zn.x1 - zn.x0, zh = zn.y1 - zn.y0;
     const t = pts.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / pts.length);
+    const igual = alto === pts;
+    pts = extremos(pts); alto = igual ? pts : extremos(alto);
     const th = Math.tan((cam.fov / 2) * RAD);
     const caja = (pts) => {
       let x0 = 9, x1 = -9, y0 = 9, y1 = -9;

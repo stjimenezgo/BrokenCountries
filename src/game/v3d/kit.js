@@ -6,6 +6,7 @@
 // TRAMPA: al llenarse, el lote crece ×2 reemplazando la malla (lote.malla cambia). No guardes la malla:
 //         pide lote.malla cada vez (los `pickables` de edificios se arman con un getter).
 import * as THREE from 'three';
+import { colorDe } from './comun.js';
 
 // Normales planas (facetado) para las formas de pocas caras.
 function facetar(g) {
@@ -69,7 +70,7 @@ const CONSTRUCTORES = {
 export const FORMAS = Object.keys(CONSTRUCTORES);
 
 const _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3();
-const aColor = (c, out) => (c?.isColor ? c : out.set(c ?? 0xffffff));
+const aColor = (c, out) => (c?.isColor ? c : typeof c === 'string' ? out.copy(colorDe(c)) : out.set(c ?? 0xffffff));   // leer el texto y pasarlo a lineal, una vez por color y no por pieza
 
 class Lote {
   constructor(kit, geo, material, capacidad, { sombra = true, recibe = true, nombre = '', padre = null, culling = false } = {}) {
@@ -88,7 +89,8 @@ class Lote {
   }
 
   _crearMalla(cap) {
-    const m = new THREE.InstancedMesh(this.geo, this.material, cap);
+    const m = new THREE.InstancedMesh(this.geo, this.material, 0);
+    m.instanceMatrix = new THREE.InstancedBufferAttribute(new Float32Array(cap * 16), 16);   // con `cap` en el constructor, three escribe la identidad en cada puesto vacío; poner() escribe la suya
     m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3).fill(1), 3);
     m.count = this.usados;
     m.castShadow = this.opts.sombra && !this.material.isMeshBasicMaterial;
@@ -196,7 +198,7 @@ class Grupo {
   }
   // Pieza en coordenadas locales del grupo: (x, y, z) base, (w, h, d) tamaño, giros propios rx/ry/rz.
   pieza(lote, x, y, z, w, h, d, color, ry = 0, rx = 0, rz = 0) {
-    _e.set(rx, ry, rz); _q.setFromEuler(_e);
+    if (rx || ry || rz) _q.setFromEuler(_e.set(rx, ry, rz)); else _q.identity();
     const local = new THREE.Matrix4().compose(_v.set(x, y, z), _q, _s.set(w, h, d));
     const c = new THREE.Color(); c.copy(aColor(color, c));   // TRAMPA: aColor devuelve el mismo THREE.Color si ya lo es; antes se descartaba y quedaba blanco
     const id = lote.poner(this._m.multiplyMatrices(this.base, local), c);

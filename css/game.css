@@ -134,6 +134,16 @@ h3 svg.ic { color: var(--oro); width: 1.2em; height: 1.2em; }
 .g-stage { position: fixed; inset: 0; overflow: hidden; }
 #iso { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 #iso:active { cursor: grabbing; }
+/* Foto de arranque (o el último cuadro, al cambiar la calidad): tapa el lienzo hasta que la vista 3D dibuja. INV: el ancho manda, y el punto fijo es donde la
+   cámara centra el país: 60 % del alto en el juego y 13 % en la portada (centroEncuadre y centroFondo de camara.js). */
+#foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; pointer-events: none; transition: opacity 0.25s linear; }
+#foto.portada { object-position: 50% 13%; }
+@media (min-width: 451px) { .ti-panel:has(#paq-radios:empty) { visibility: hidden; } }   /* sin foto (computador): el panel sale completo cuando llega el programa; a medias, saltaba */
+body:not(.en-toque) img#foto:not(.portada) { translate: 0 7px; }   /* la foto es la del terreno; con las barras de la partida normal el país queda ese poco más abajo */
+#foto.fuera { opacity: 0; }
+@media (min-aspect-ratio: 4/5) { img#foto { display: none; } }   /* se giró el celular: la foto vertical quedaría estirada */
+.marca-toque { position: absolute; left: -1.1rem; top: -1.1rem; width: 2.2rem; height: 2.2rem; border: 2px solid var(--oro); border-radius: 50%; pointer-events: none; animation: marca-toque 0.9s ease-in-out infinite alternate; }
+@keyframes marca-toque { from { scale: 0.6; } }
 body.vista-2d #iso { inset: auto; left: var(--zl); top: var(--zt); width: calc(100% - var(--zl) - var(--zr)); height: calc(100% - var(--zt) - var(--zb)); }   /* TRAMPA: un canvas no se estira con inset; hay que darle ancho y alto */
 
 /* ---------------------------------------------------------------- barra superior */
@@ -638,7 +648,8 @@ td.neg { color: var(--bad); } td.pos { color: var(--ok); }
 /* ---------------------------------------------------------------- pantalla de título (Nueva partida) */
 /* el HUD se oculta; la escena (canvas) queda viva detrás y orbita a la derecha */
 .en-titulo .g-top, .en-titulo .g-tools, .en-titulo .g-ticker, .en-titulo .g-scrim, .en-titulo .v3d-capa { display: none !important; }
-.en-titulo .g-stage > :not(#iso):not(.v3d-capa) { display: none !important; }
+body.arranque :is(.win.titulo, .win.titulo *) { animation: none; }   /* al abrir la página la portada ya está puesta */
+.en-titulo .g-stage > :not(#iso):not(#foto):not(.v3d-capa) { display: none !important; }
 .win.titulo {
   inset: 0; left: 0; top: 0; translate: none; width: auto; max-height: none; z-index: 21;
   display: grid; grid-template-columns: minmax(28rem, 38rem) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;

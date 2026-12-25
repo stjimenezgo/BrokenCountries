@@ -222,6 +222,21 @@ export function crearLuz(ctx) {
     get hora() { return hora; },
     horaDe: (nowMs) => horaDeCiclo(nowMs),
     estado: () => ({ hora, noche: U.uNoche.value, llaveI: sol.intensity, hemiI: hemi.intensity, expo: renderer.toneMappingExposure, envI: scene.environmentIntensity, dir: dir.toArray(), elevSol: Math.asin(dirSol.y) / RAD }),
+    // Pide los programas del mapa de reflejos sin esperarlos y devuelve una textura con su misma forma y nada en la tarjeta: puesta en
+    // scene.environment, los materiales se compilan con la clave que tendrán cuando ponerHora haga el de verdad.
+    // TRAMPA: lo que empieza por _ es privado de PMREMGenerator (three 0.187, copiado en vendor/). Si al subir three cambia, esto lanza o la clave
+    //         no coincide: la imagen queda igual y vuelve la espera del primer cuadro. Se nota en que info().programas crece al dibujar.
+    pedirEntorno(destino) {
+      const mats = new Set();
+      pmrem._setSize(tamEnv());
+      pmrem._getSourceTarget(true);
+      const falso = pmrem._allocateTarget();
+      pmrem._renderCube = (a, b, m) => mats.add(m);   // tapa la del prototipo: _applyPMREM crea sus materiales y no dibuja
+      try { pmrem._applyPMREM(falso); } finally { delete pmrem._renderCube; }
+      renderer.setRenderTarget(destino);
+      try { renderer.compile(escenaEnv, ctx.camara); for (const m of mats) pmrem._compileMaterial(m); } finally { renderer.setRenderTarget(null); }
+      return falso.texture;
+    },
     ponerHora(h) {
       hora = ((h % 24) + 24) % 24;
       if (hora === horaPuesta) return;

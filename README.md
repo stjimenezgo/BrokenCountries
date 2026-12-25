@@ -52,7 +52,8 @@ node tools/headless.js laffer vat   # barrido de Laffer para el IVA
 | `src/cournot.js` | Equilibrio de Cournot con costos heterogéneos |
 | `src/experiments.js` | Paquetes de política, Monte Carlo y curva de Laffer emergente |
 | `index.html`, `src/game/`, `css/game.css`, `css/v3d.css` | El juego: vista 3D (`v3d/`), vista isométrica de respaldo si no hay WebGL 2 o con `?2d` (`iso.js`), mapa de baldosas (`map.js`) y ventanas tipo SimCity (`game.js`) |
-| `vendor/three/`, `recursos/` | three.js 0.187 (MIT), la fuente Saira (OFL) y los íconos del juego |
+| `vendor/three/`, `recursos/` | three.js 0.187 (MIT), la fuente Saira (OFL), los íconos del juego y las fotos del mapa que se ven al abrir en el celular |
+| `herramientas/arranque/` | Vuelve a tomar esas fotos (`foto.mjs`) y a escribir la lista de archivos que se piden al abrir (`precarga.mjs`). Se corren cuando cambia el mapa o los módulos; `motores/pruebas/arranque.prueba.js` avisa |
 | `herramientas/ps5/` | Bancos de prueba de la vista 3D y cotejo de que la ocupación del mapa no cambió |
 | `lab.html`, `src/ui.js`, `css/styles.css` | Interfaz del laboratorio |
 | `docs/MODELO.md` | Las ecuaciones, la calibración y los resultados preliminares |

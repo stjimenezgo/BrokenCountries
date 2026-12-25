@@ -1,3 +1,5 @@
 0.187.0
 Copiado del paquete npm three@0.187.0 (MIT). Solo build/three.module.js, build/three.core.js, LICENSE y el add-on examples/jsm/utils/BufferGeometryUtils.js.
 Si se necesita otro add-on, copiarlo de la misma version y anotarlo aqui.
+Los dos de build/ van comprimidos (420 KB de descarga bajan a 200; el codigo es el mismo) con: esbuild@0.25 <archivo> --minify --format=esm --legal-comments=inline
+Originales, primeros 16 de sha256: three.core.js 613e370f76638fde, three.module.js 104f561458997220. Al subir de version, copiar y volver a comprimir.

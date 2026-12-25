@@ -47,33 +47,37 @@ export function crearTerreno(ctx) {
     nor[g * 3] = -ex / l; nor[g * 3 + 1] = 1 / l; nor[g * 3 + 2] = -ez / l;
     aCosta[g] = dCosta[g];
     // Cavidad: el promedio de los vecinos a ±2 celdas contra el vértice, por unidad de distancia. Valle = más oscuro (hasta 15 %).
-    const ic = [Math.max(0, gi - 2), Math.min(G - 1, gi + 2)], jc = [Math.max(0, gj - 2), Math.min(G - 1, gj + 2)];
-    let prom = 0, dist = 0;
-    for (const a of ic) { prom += H[gj * G + a]; dist += Math.abs(xs[a] - xs[gi]); }
-    for (const b of jc) { prom += H[b * G + gi]; dist += Math.abs(xs[b] - xs[gj]); }
+    const a0 = Math.max(0, gi - 2), a1 = Math.min(G - 1, gi + 2), b0 = Math.max(0, gj - 2), b1 = Math.min(G - 1, gj + 2);
+    const prom = H[gj * G + a0] + H[gj * G + a1] + H[b0 * G + gi] + H[b1 * G + gi], dist = Math.abs(xs[a0] - xs[gi]) + Math.abs(xs[a1] - xs[gi]) + Math.abs(xs[b0] - xs[gj]) + Math.abs(xs[b1] - xs[gj]);
     const curv = (prom / 4 - H[g]) / Math.max(0.05, dist / 4);
     aCav[g] = H[g] < -0.02 ? 1 : clamp(1 - 0.45 * curv, 0.85, 1.03);
   }
-  const celdas = [];
+  let idx = new Uint32Array((G - 1) * (G - 1) * 6), q = 0;
   for (let gj = 0; gj < G - 1; gj++) for (let gi = 0; gi < G - 1; gi++) {
     if (!abierto) {
       const cx = (xs[gi] + xs[gi + 1]) / 2 + MITAD, cz = (xs[gj] + xs[gj + 1]) / 2 + MITAD;
       if (!relieve.enBloque(Math.floor(cx), Math.floor(cz))) continue;
     }
-    celdas.push(gj * (G - 1) + gi);
+    const a = gj * G + gi, b = a + 1, cc = a + G, d = cc + 1;
+    if (diag[gj * (G - 1) + gi]) { idx[q] = a; idx[q + 1] = cc; idx[q + 2] = d; idx[q + 3] = a; idx[q + 4] = d; idx[q + 5] = b; }
+    else { idx[q] = a; idx[q + 1] = cc; idx[q + 2] = b; idx[q + 3] = b; idx[q + 4] = cc; idx[q + 5] = d; }
+    q += 6;
   }
-  const idx = new Uint32Array(celdas.length * 6);
-  celdas.forEach((c, q) => {
-    const gj = (c / (G - 1)) | 0, gi = c % (G - 1), a = gj * G + gi, b = a + 1, cc = a + G, d = cc + 1;
-    if (diag[c]) idx.set([a, cc, d, a, d, b], q * 6); else idx.set([a, cc, b, b, cc, d], q * 6);
-  });
+  if (q < idx.length) idx = idx.slice(0, q);                      // en la maqueta solo van las celdas del bloque
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
   geo.setAttribute('aCosta', new THREE.BufferAttribute(aCosta, 1));
   geo.setAttribute('aCav', new THREE.BufferAttribute(aCav, 1));
   geo.setIndex(new THREE.BufferAttribute(idx, 1));
-  geo.computeBoundingSphere();
+  // La misma cuenta de computeBoundingSphere (centro de la caja y el vértice más lejano) sin pasar cada vértice por Vector3: tomaba un tercio de este módulo.
+  {
+    let y0 = Infinity, y1 = -Infinity, r2 = 0;
+    for (let g = 1; g < pos.length; g += 3) { if (pos[g] < y0) y0 = pos[g]; if (pos[g] > y1) y1 = pos[g]; }
+    const cx = (pos[0] + pos[nv * 3 - 3]) * 0.5, cy = (y0 + y1) * 0.5, cz = (pos[2] + pos[nv * 3 - 1]) * 0.5;
+    for (let g = 0; g < pos.length; g += 3) { const a = cx - pos[g], b = cy - pos[g + 1], c = cz - pos[g + 2], d2 = a * a + b * b + c * c; if (d2 > r2) r2 = d2; }
+    geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), Math.sqrt(r2));
+  }
 
   // ---- anillo (abierto): prolonga a lo plano el borde del dominio hasta el horizonte; mismas alturas y clases en la costura
   let geoAnillo = null;

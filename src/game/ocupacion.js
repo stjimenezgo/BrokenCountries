@@ -42,6 +42,7 @@ export class Ocupacion {
   // Repartidos de nuevo, 4 de cada 10 cambiaban de sitio y en el terreno la comparación con sinDecidir dejaba de dar 0.
   continuar(otra) {
     this.fijas = otra.fijas;
+    this.w = null;   // el próximo sync reparte desde cero con esos sitios, aunque esta ya hubiera repartido el mismo país
     this.previa = { w: otra.w, sitios: new Map([...otra.slots, ...otra.vecinoSlots].map(([id, s]) => [id, s.tile.idx])) };
   }
   sitioPrevio(region, used, id) {

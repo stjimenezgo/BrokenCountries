@@ -11,7 +11,7 @@ import { elegirCalidad, gpuNombre, Gobernador } from './calidad.js';
 import { MEDIO, clamp, texturaRegiones, REGION_CODIGO } from './comun.js';
 import { crearKit } from './kit.js';
 import { crearRelieve } from './relieve.js';
-import { crearMateriales } from './materiales.js';
+import { crearMateriales, vaciarCola } from './materiales.js';
 import { crearLuz } from './luz.js';
 import { crearTerreno } from './terreno.js';
 import { crearMarco } from './marco.js';
@@ -96,9 +96,29 @@ const SOMBRA_CADA_MS = { alto: 0, medio: 50, celular: 50 };
 // Deriva de hora (h) que fuerza reajustar la cámara de sombra: 0,008 h = 0,12° de sol, menos de 1 px de sombra a la escala de la escena.
 const SOMBRA_DERIVA_H = 0.008;
 
+// ------------------------------------------------------------ trabajo por partes
+// Armar la vista, la primera sincronización y la puesta a punto son generadores: cada `yield` es un sitio donde se puede soltar el hilo.
+// `agotar` los corre de un tirón (constructor, sync, _recuperar); `porPartes`, cediendo cada TRAMO_MS para que la pantalla siga viva.
+const TRAMO_MS = 8, TOPE_PROGRAMAS_MS = 12000, MALLAS_POR_TANDA = 24;
+// TRAMPA: scheduler.yield no sirve: se cuela por delante de los temporizadores y de la red, que se quedaban segundos sin turno.
+const ceder = () => new Promise((f) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); f(); }; c.port2.postMessage(0); });
+const pausa = (ms) => new Promise((f) => setTimeout(f, ms));
+function agotar(pasos) { let p; do p = pasos.next(); while (!p.done); return p.value; }
+// Devuelve false si `sigue` dejó de cumplirse: lo que faltaba queda sin hacer.
+async function porPartes(pasos, sigue = () => true) {
+  for (let t = performance.now(); !pasos.next().done;) {
+    if (performance.now() - t < TRAMO_MS) continue;
+    await ceder();
+    if (!sigue()) return false;
+    t = performance.now();
+  }
+  return true;
+}
+
 export class Vista3D {
   // opciones: { calidad, hora ('ciclo'|número), marco ('abierto'|'maqueta'), modulos (lista blanca), congelar (ms), prueba, zona, map }
-  constructor(canvas, opciones = {}) {
+  // `armarDespues`: solo lo usa Vista3D.crear. Sin él, al volver de `new` la vista está completa.
+  constructor(canvas, opciones = {}, armarDespues = false) {
     this.canvas = canvas;
     this.opciones = opciones;
     this.map = opciones.map ?? buildMap();   // INV: al cambiar la calidad se recibe el de la vista anterior: el terreno guarda baldosas y las compara por objeto
@@ -112,6 +132,7 @@ export class Vista3D {
     this._tSync = null; this._t0 = null; this._ultimoDraw = null; this._syncs = 0; this._postSync = 0;
     this._fps = 0; this._fpsT = 0; this._fpsN = 0; this._msSync = 0;
     this._sombraHora = NaN; this._sombraPendiente = true; this._sombraT = -Infinity; this._cuadroSombra = null; this._cuadroActual = null;
+    this._pasosSync = null; this._turno = 0; this._preparando = false; this._porCalentar = false;
     this._perdido = false; this._avisados = new Set(); this.contrato = { ok: true, faltan: [] };
     this.oc = new Ocupacion(this.map, { durCamion: 4500, durMuerte: 1400 });
     this.tam = { ancho: 0, alto: 0 };
@@ -126,13 +147,28 @@ export class Vista3D {
     r.info.autoReset = false;                   // se reinicia al empezar cada draw: info() suma sombra y color
     this.scene = new THREE.Scene();
     this.camara = new THREE.PerspectiveCamera(26, 1, 0.3, 600);
+    this._fuera = new THREE.WebGLRenderTarget(1, 1);   // destino que no es el lienzo: con él puesto se piden los programas de la sombra y del mapa de reflejos
     this._capa = document.createElement('div');
     this._capa.className = 'v3d-capa';
     this._capa.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none;';
     canvas.parentElement.insertBefore(this._capa, canvas.nextSibling);
 
-    this._construir();
-    this._alPerder = (e) => { e.preventDefault(); this._perdido = true; this._estadoPerdido = this.estadoCamara; };
+    if (armarDespues) return;
+    agotar(this._construir());
+    this._conectar();
+  }
+
+  // Igual que `new Vista3D`, sin congelar la pantalla mientras se arma.
+  static async crear(canvas, opciones = {}) {
+    const v = new Vista3D(canvas, opciones, true);
+    try { await porPartes(v._construir()); v._conectar(); } catch (e) { v.dispose(); throw e; }
+    return v;
+  }
+
+  _conectar() {
+    const { canvas, opciones } = this;
+    this._perdido = this.renderer.getContext().isContextLost();   // armando por partes se pudo perder antes de escuchar el evento
+    this._alPerder = (e) => { e.preventDefault(); this._perdido = true; };
     this._alRecuperar = () => this._recuperar();
     this._alSalir = () => this._alMover(null);
     canvas.addEventListener('webglcontextlost', this._alPerder);
@@ -155,7 +191,7 @@ export class Vista3D {
   get servicios() { return this.ctx.servicios; }
 
   // ------------------------------------------------------------ construcción de módulos
-  _construir() {
+  *_construir() {
     const { scene, renderer, camara, CAL, map } = this;
     const ctx = this.ctx = {
       renderer, scene, camara, CAL, map, relieve: null, mats: null, kit: null,
@@ -169,6 +205,7 @@ export class Vista3D {
     };
     for (const [n, g] of Object.entries(ctx.grupos)) { g.name = n; scene.add(g); }
     this.modulos = [];
+    this._pedidas = new WeakSet(); this._prof = new Map(); this._entorno = undefined;
     const lista = this.opciones.modulos ? new Set(this.opciones.modulos) : null;
     const crear = (nombre, f) => {
       try {
@@ -184,14 +221,20 @@ export class Vista3D {
       }
     };
     ctx.kit = crearKit(ctx);
+    yield;
     ctx.relieve = crear('relieve', () => crearRelieve(map, CAL, { marco: this.marcoModo }));
+    yield;
     ctx.servicios.relieve = ctx.relieve;
     ctx.mats = crear('materiales', () => crearMateriales(ctx));
     for (const [nombre, f] of ORDEN) {
       if (lista && !lista.has(nombre) && !ESENCIALES.has(nombre)) continue;
       const api = crear(nombre, () => f(ctx));
       if (api) this.modulos.push({ nombre, api });
+      yield;
+      // INV: el número de luces va en la clave de cada programa. Las puntuales las crea humo: antes de él solo se piden programas si el nivel no lleva ninguna.
+      if (ctx.servicios.humo || !CAL.lucesPuntuales) yield* this._pedirProgramas();
     }
+    yield* this._pedirProgramas();
     // Cableado de entrada: clic y puntero salen de la cámara; la ficha, de las etiquetas.
     const S = ctx.servicios;
     S.camara?.alTocar((sx, sy) => this._alTocar(sx, sy));
@@ -204,6 +247,7 @@ export class Vista3D {
     this.modulos = [];
     try { this.ctx.kit?.dispose(); this.ctx.mats?.dispose?.(); } catch (e) { console.error('dispose de kit o materiales:', e); }
     this.ctx.U.uRegiones.value.dispose();
+    for (const m of this._prof.values()) m.dispose();
     for (const g of Object.values(this.ctx.grupos)) this.scene.remove(g);
     this.scene.clear();
     for (const f of [...this._capa.children]) f.remove();
@@ -216,15 +260,112 @@ export class Vista3D {
   }
 
   _recuperar() {
-    const estado = this._estadoPerdido, w = this.w;
+    const estado = this.estadoCamara, w = this.w;   // la cámara de ahora: mientras no había imagen se pudo mover (el relevo, un acercamiento)
+    this._turno++; this._preparando = false; this._pasosSync = null;   // lo que estuviera a medias en preparar() es de los módulos que se botan
     this._demoler();
-    this._construir();
+    agotar(this._construir());
     this._sombraHora = NaN; this._sombraPendiente = true; this._sombraT = -Infinity;   // luz nueva: sin mapa ni cámara de sombra
     this._medir(true);
     this._aplicarEstado();
     if (estado) this.estadoCamara = estado;
     this._perdido = false;
     if (w) { const { oc } = this; this.oc = new Ocupacion(this.map, { durCamion: 4500, durMuerte: 1400 }); this.oc.continuar(oc); this.sync(w, performance.now()); }
+  }
+
+  // ------------------------------------------------------------ programas gráficos
+  // Le pide a la tarjeta los programas de las mallas que aún no los tienen, SIN esperarlos: se compilan mientras se arma el resto. Pedidos por
+  // three en el primer cuadro se compilan uno por uno con la pantalla congelada (30 programas: 4,5 a 6,8 s en el computador).
+  // INV: la clave del programa lleva luces, sombra, niebla, mapa de reflejos y destino: se piden con lo mismo que habrá en el primer cuadro, o se compila dos veces.
+  // `todas`: también las mallas invisibles (interior, selección, eventos), que no hacen falta para el primer cuadro.
+  *_pedirProgramas(todas = false) {
+    const { scene, camara, renderer: r } = this, nuevas = [];
+    const ver = (o) => { if ((o.isMesh || o.isLine) && !this._pedidas.has(o)) { this._pedidas.add(o); nuevas.push(o); } };
+    if (todas) scene.traverse(ver); else scene.traverseVisible(ver);
+    const humo = scene.getObjectByName('humo');   // nace invisible y se enciende en el 2.º o 3.er cuadro, con las primeras chimeneas
+    if (humo) ver(humo);
+    if (this._entorno === undefined && nuevas.length) {
+      this._entorno = this._sinFalla('luz.pedirEntorno', () => this.servicios.luz.pedirEntorno(this._fuera)) ?? null;
+      yield;
+    }
+    const compilar = (o) => r.compile({ traverse: (f) => f(o), traverseVisible() {} }, camara, scene);   // las luces salen de `scene`
+    for (const o of nuevas) {
+      const { environment, fog } = scene;
+      scene.environment = environment ?? this._entorno;
+      this._sinFalla('compilar', () => compilar(o));
+      if (o.castShadow) {
+        // Sombra: three usa un material propio, privado, y sin niebla. El programa lo comparte cualquier MeshDepthMaterial con la misma clave.
+        const lado = o.material.shadowSide ?? { [THREE.FrontSide]: THREE.BackSide, [THREE.BackSide]: THREE.FrontSide }[o.material.side] ?? THREE.DoubleSide;
+        if (!this._prof.has(lado)) this._prof.set(lado, new THREE.MeshDepthMaterial({ side: lado }));
+        scene.fog = null; r.setRenderTarget(this._fuera);
+        this._sinFalla('compilar sombra', () => compilar(Object.create(o, { material: { value: o.customDepthMaterial ?? this._prof.get(lado) } })));
+        r.setRenderTarget(null); scene.fog = fog;
+      }
+      scene.environment = environment;
+      yield;
+    }
+  }
+  _sinFalla(donde, f) { try { return f(); } catch (e) { this._avisar(donde, e); } }
+
+  // Espera los programas pedidos sin bloquear y después les hace la primera consulta (errores y uniformes), que three deja para el primer uso.
+  // INV: primero todos listos y luego la consulta: es una llamada síncrona y espera a que la tarjeta acabe TODO lo pedido, no solo ese programa.
+  // Si pasa el tope vuelve sin ellos: three los espera bloqueando, como siempre. Sin p.program, su material se botó mientras tanto.
+  async _calentar(sigue) {
+    const t0 = performance.now(), programas = [...this.renderer.info.programs];
+    for (const p of programas) while (p.program && !p.isReady()) { if (performance.now() - t0 > TOPE_PROGRAMAS_MS) return; await pausa(8); if (!sigue()) return; }
+    await porPartes((function* () { for (const p of programas) { if (p.program) p.getUniforms(); yield; } })(), sigue);
+  }
+
+  // Ensayo del primer cuadro por tandas y en un destino de 1×1: sube geometría, instancias y texturas y estrena los programas, que juntos en el
+  // primer draw() son un tirón. El lienzo no se toca (al cambiar de calidad todavía muestra el último cuadro).
+  // INV: con isXRRenderTarget y el espacio de color del lienzo three usa los MISMOS programas que en el lienzo; con un destino corriente compilaría otros.
+  *_ensayar() {
+    const { scene, camara, renderer: r } = this, mallas = [], destino = new THREE.WebGLRenderTarget(1, 1, { colorSpace: r.outputColorSpace, internalFormat: 'RGBA8', samples: 4 });
+    destino.isXRRenderTarget = true;
+    scene.traverseVisible((o) => { if (o.isMesh || o.isLine) mallas.push(o); });
+    const esferas = new Set(mallas.filter((m) => m.boundingSphere));   // TRAMPA: three guarda la esfera del primer dibujo y con ella ordena; hecha aquí, antes del primer actualizar(), cambiaba el orden y algún píxel
+    for (let k = 0; k < mallas.length; k += MALLAS_POR_TANDA) {
+      const fuera = mallas.filter((m, n) => n < k || n >= k + MALLAS_POR_TANDA), capas = fuera.map((m) => m.layers.mask);
+      for (const m of fuera) m.layers.mask = 0;
+      r.setRenderTarget(destino);
+      try { r.render(scene, camara); } finally { r.setRenderTarget(null); fuera.forEach((m, n) => { m.layers.mask = capas[n]; }); }
+      for (const m of mallas) if (m.isInstancedMesh && !esferas.has(m)) m.boundingSphere = null;
+      yield;
+    }
+    destino.dispose();
+  }
+
+  // Deja todo listo para que el primer draw() no compile nada: sincroniza con w, hace el mapa de reflejos y espera los programas.
+  // INV: con w siempre sincroniza (el mismo objeto pudo cambiar por dentro). Si ya se llamó sync(w) y nada cambió, va sin w: el segundo sync borra lo que
+  // acaba de pasar (un incendio, un cierre) y la imagen cambia.
+  // INV: mientras corre, draw() no dibuja. Se puede llamar sync, dispose o perder el contexto a mitad de camino.
+  async preparar(w = null, now = performance.now()) {
+    const turno = ++this._turno, sigue = () => turno === this._turno && !this._perdido, { luz } = this.servicios;
+    this._preparando = true;
+    try {
+      if (w) { this._acabarSync(); this._pasosSync = this._sincronizar(w, now); }
+      if (this._pasosSync && !await porPartes(this._pasosSync, sigue)) return;
+      this._pasosSync = null;
+      if (!await porPartes(vaciarCola(this.ctx, now), sigue) || !await porPartes(this._pedirProgramas(), sigue)) return;
+      await this._calentar(sigue);
+      if (!sigue()) return;
+      luz.ponerHora(typeof this._hora === 'number' ? this._hora : luz.horaDe(0));   // draw() arranca el reloj en 0: la misma hora, y no la repite
+      await ceder();
+      if (!sigue() || !await porPartes(this._ensayar(), sigue)) return;
+      const gl = this.renderer.getContext(), cerca = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);   // la tarjeta va atrás del hilo: sin esperarla, el primer cuadro sale tarde
+      gl.flush();
+      for (let n = 0; cerca && n < 200 && sigue() && gl.getSyncParameter(cerca, gl.SYNC_STATUS) === gl.UNSIGNALED; n++) await pausa(8);   // null: contexto recién perdido
+      gl.deleteSync(cerca);
+      this._porCalentar = true;
+    } catch (e) {
+      this._avisar('preparar', e);   // lo que falte lo hace three en el primer draw(), como sin preparar
+    } finally { if (turno === this._turno) this._preparando = false; }
+  }
+
+  // Lo que se verá por primera vez jugando (interior, selección, eventos) se pide después del primer cuadro, sin prisa.
+  async _calentarResto() {
+    const turno = this._turno, sigue = () => turno === this._turno && !this._perdido;
+    await pausa(400);
+    if (sigue() && await porPartes(this._pedirProgramas(true), sigue)) await this._calentar(sigue);
   }
 
   // ------------------------------------------------------------ tamaño
@@ -255,6 +396,7 @@ export class Vista3D {
     const tile = this.servicios.seleccion?.baldosaEn(sx, sy) ?? null;
     this.onSelect?.(tile?.region ?? null, tile, sx, sy);     // agua o fuera del mapa → null, igual que iso.js
   }
+  tocarEn(sx, sy) { this._alTocar(sx, sy); }   // cumple el toque que recibió la vista en espera
   _alMover(sx, sy) {
     const S = this.servicios;
     if (sx == null) { this._ponerHover(null); this.onHover?.(null); return; }
@@ -271,11 +413,17 @@ export class Vista3D {
 
   // ------------------------------------------------------------ API de IsoView
   sync(w, now = performance.now()) {
+    this._acabarSync();
+    return agotar(this._sincronizar(w, now));
+  }
+  // Si preparar() iba a la mitad de su sincronización, la termina de un tirón: los cambios se aplican en orden y completos.
+  _acabarSync() { if (this._pasosSync) agotar(this._pasosSync); this._pasosSync = null; }
+  *_sincronizar(w, now) {
     const t0 = performance.now();
     const cambios = this.oc.sync(w, now);
     for (const t of this.map.tiles) if (t.hito) cambios.ocupadas.add(t.idx);   // los edificios propios también llevan calles alrededor y no llevan árboles encima
     this.w = w; this._tSync = now; this._syncs++; this._postSync = 0;
-    for (const m of this.modulos) { try { m.api.aplicar?.(cambios); } catch (e) { this._avisar(`${m.nombre}.aplicar`, e); } }
+    for (const m of this.modulos) { try { m.api.aplicar?.(cambios); } catch (e) { this._avisar(`${m.nombre}.aplicar`, e); } yield; }
     this._esquivarCarpas(cambios);
     this.servicios.marco?.ponerPlaca?.({ calificacion: w.hist.at(-1)?.rating ?? null, estado: w.debt?.status ?? 'normal' });
     this._msSync = performance.now() - t0;
@@ -296,7 +444,7 @@ export class Vista3D {
   _avisar(donde, e) { if (!this._avisados.has(donde)) { this._avisados.add(donde); console.error(`${donde}:`, e); } }
 
   draw(now) {
-    if (this._perdido || !this.tam.ancho) return;
+    if (this._perdido || this._preparando || !this.tam.ancho) return;
     const S = this.servicios, U = this.ctx.U, cam = S.camara;
     const dtReal = this._ultimoDraw == null ? 1 / 60 : clamp((now - this._ultimoDraw) / 1000, 0, 0.1);
     this._ultimoDraw = now;
@@ -345,6 +493,7 @@ export class Vista3D {
     try { S.etiquetas?.colocar(cuadro); } catch (e) { this._avisar('etiquetas.colocar', e); }
     if (this._syncs && this._postSync < 2) this._postSync++;
     this._gob?.medir(dtReal * 1000);
+    if (this._porCalentar) { this._porCalentar = false; this._calentarResto(); }
   }
 
   // Para «en el terreno»: baldosas resaltadas y el punto de pantalla (px del lienzo) a `alto` u sobre el lote, o null si queda detrás.
@@ -423,12 +572,13 @@ export class Vista3D {
   }
 
   dispose() {
+    this._turno++;
     this._ro?.disconnect();
     this.canvas.removeEventListener('webglcontextlost', this._alPerder);
     this.canvas.removeEventListener('webglcontextrestored', this._alRecuperar);
     this.canvas.removeEventListener('pointerleave', this._alSalir);
     if (this.ctx) this._demoler();
-    this.renderer?.dispose();
+    this._fuera?.dispose(); this.renderer?.dispose();
     this._capa?.remove();
     if (window.__v3d?.vista === this) delete window.__v3d;
   }

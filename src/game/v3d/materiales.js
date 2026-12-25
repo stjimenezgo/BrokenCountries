@@ -9,7 +9,7 @@
 //      G = nave industrial, B = ventanas a oscuras); el vértice las lee y las resta. Solo valen en fachada/ladrillo/vidrio.
 // TRAMPA: vSeed es `flat`. Interpolado, llegaba a cada píxel con un error de ~1e-7 que h21 (muy sensible) amplificaba hasta
 //      voltear la ventana encendida/apagada de algunas celdas: puntos blancos y negros tipo dither en las torres de noche.
-// TRAMPA: customProgramCacheKey único por material: sin él three comparte el programa por el texto de onBeforeCompile.
+// TRAMPA: customProgramCacheKey único por material: sin él three comparte el programa por el texto de onBeforeCompile. «metal» lleva la de «liso» a propósito: mismo bloque y mismos defines, solo cambian uniformes.
 import * as THREE from 'three';
 import { MITAD, N, PALETA, REGION_CODIGO, clamp } from './comun.js';
 
@@ -285,7 +285,7 @@ diffuseColor.rgb = base * mix(1.0, aoPie, step(abs(vNO.y), 0.5));
 // Cola común: desaturación con capa activa (60 %). La oclusión de contacto va en cada bloque que la usa.
 const COLA = 'float lumC = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(lumC), uDesat); diffuseColor.rgb *= luzSeleccion(vWP);';
 
-function parchar(mat, ctx, nombre, bloque, uDesat, S, { prisma = false, simple = false, uniforms = {} } = {}) {
+function parchar(mat, ctx, nombre, bloque, uDesat, S, { prisma = false, simple = false, clave = nombre, uniforms = {} } = {}) {
   const U = ctx.U;
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uNoche = U.uNoche; sh.uniforms.uDesat = uDesat;
@@ -332,7 +332,7 @@ if (fJit > 0.0) {
 }`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += fEmis;');
   };
-  mat.customProgramCacheKey = () => `bc3-${nombre}`;
+  mat.customProgramCacheKey = () => `bc3-${clave}`;
   return mat;
 }
 
@@ -347,7 +347,7 @@ export function crearMateriales(ctx) {
   const P = (nombre, o, bloque, extra) => { mats[nombre] = parchar(est(o), ctx, nombre, bloque, uDesat, mats._uSel, extra); return mats[nombre]; };
   const simple = !(ctx.CAL?.fachadaCompleta ?? true);
   P('liso', { roughness: 0.85 }, BLOQUES.liso);
-  P('metal', { roughness: 0.5, metalness: 0.3 }, BLOQUES.liso);   // metalness baja: sin mapa de entorno un metal puro sale negro
+  P('metal', { roughness: 0.5, metalness: 0.3 }, BLOQUES.liso, { clave: 'liso' });   // metalness baja: sin mapa de entorno un metal puro sale negro
   P('fachada', { roughness: 0.88 }, BLOQUES.fachada, { simple });
   P('vidrio', { roughness: 0.14, metalness: 0.55 }, BLOQUES.vidrio);
   P('vidrioPrisma', { roughness: 0.14, metalness: 0.55 }, BLOQUES.vidrio, { prisma: true });
@@ -493,6 +493,9 @@ function trabajar(R, ms) {
   }
   if (R.colaIdx >= R.cola.length) { R.cola.length = 0; R.colaIdx = 0; }
 }
+
+// Termina de una vez lo encolado: lo usa preparar() (vista3d.js), porque el primer cuadro reemplaza una foto donde las ciudades ya están completas.
+export function* vaciarCola(ctx, ahora) { const R = ciudad(ctx); R.ahora = ahora; while (R.cola.length) { trabajar(R, 4); yield; } }
 
 // Registra las piezas de un Grupo para el picking: idx de baldosa por (lote, id). Con idx < 0 no se registra.
 export function registrar(R, grupo, idx) {

@@ -153,7 +153,7 @@ export class ConstructorGeo {
 const ICO = new THREE.IcosahedronGeometry(1, 0), ICO1 = new THREE.IcosahedronGeometry(1, 1), OCTA = new THREE.OctahedronGeometry(1, 0);
 const tronco = (rt, rb, h, n) => new THREE.CylinderGeometry(rt, rb, h, n, 1, true).translate(0, h / 2, 0);
 const cono = (r, h, n) => new THREE.ConeGeometry(r, h, n, 1, true).translate(0, h / 2, 0);
-const G = (f) => f(new ConstructorGeo()).geometria();
+const G = (f) => () => f(new ConstructorGeo()).geometria();   // se arma al pedirla (geoDe): cada especie tiene hasta tres geometrías y una calidad usa una
 // Raíces tabulares: un triángulo por raíz, del fuste (arriba) al suelo (abajo). El pie del tronco deja de ser un cilindro clavado.
 const raices = (g, n, r, h, color, s = 0) => {
   for (let k = 0; k < n; k++) {
@@ -359,17 +359,20 @@ export function crearVegetacion(ctx) {
   const E = construirEspecies();
   const lotes = {};                 // especie → Lote
   const porBaldosa = new Map();     // clave de baldosa → { i, j, idx, arboles[] }
-  const todos = [];
+  const todos = [], especies = new Set();
   let bloqueada = new Set();        // claves con suelo ocupado (empresas, viviendas, agro, ruinas)
   const ruinas = new Map();         // clave → trimestre en que quedó libre tras empresa o vivienda
   let generado = false, tUltimo = -1, nivelLotes = null;
+  let sembrada = 0;                 // CAL.vegetacion con que se sembró: los de rank mayor no se guardan (en el celular son dos de cada tres)
   let corte = 1;                    // rank máximo visible: CAL.vegetacion o menos si el tope de triángulos lo pide
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _n = new THREE.Vector3(), _ey = new THREE.Vector3(0, 1, 0);
-  const col = new THREE.Color(), hsl = {};
+  const col = new THREE.Color(), hslDe = new Map();
   let desat = 0;
 
   // ---- bioma de cualquier baldosa del dominio (las de fuera siguen al bioma de la región más cercana)
-  const regionales = map.tiles.filter((t) => t.region);
+  const regionales = [];                                    // las baldosas de región, por fila y de occidente a oriente
+  let ultima = null;                                        // la más cercana de la baldosa anterior: casi siempre vuelve a ganar, y con esa cota de entrada se descartan casi todas las filas
+  for (const t of map.tiles) if (t.region) (regionales[t.j] ??= []).push(t);
   const cacheBioma = new Map();
   function biomaEn(i, j) {
     const k = CLAVE(i, j);
@@ -380,7 +383,18 @@ export function crearVegetacion(ctx) {
     else if (t ? t.water : baldosaExt(map, i, j).water) r = { bio: null, d: 99 };
     else {
       let md = Infinity;
-      for (const q of regionales) { const d = (q.i - i) ** 2 + (q.j - j) ** 2 + 1.5 * hash(i * 7 + q.i, j * 5 + q.j, 3); if (d < md) md = d; }
+      // El ruido solo suma: una fila o una baldosa que ya va más lejos que la mejor no puede ganar. El mínimo es el mismo sin recorrerlas todas.
+      const mide = (q) => {
+        const d2 = (q.i - i) ** 2 + (q.j - j) ** 2;
+        if (d2 >= md) return;
+        const d = d2 + 1.5 * hash(i * 7 + q.i, j * 5 + q.j, 3);
+        if (d < md) { md = d; ultima = q; }
+      };
+      if (ultima) mide(ultima);
+      for (const l of regionales) if (l) {
+        const dj = l[0].j - j, di = Math.max(l[0].i - i, i - l[l.length - 1].i, 0);
+        if (di * di + dj * dj < md) l.forEach(mide);
+      }
       // INV: igual que terreno.js: la tierra de fuera a la altura de la Amazonía es amazónica (húmeda); el resto, sabana seca como los Llanos.
       r = { bio: j > FILA_AMAZONIA ? 'amazonia' : 'llanos', d: Math.sqrt(md), fuera: true };
     }
@@ -389,17 +403,31 @@ export function crearVegetacion(ctx) {
   }
 
   // ---- distancia a los cauces (u, v en baldosas) para no plantar sobre el agua
+  // Los tramos van en casillas de media baldosa: recorrerlos todos por cada árbol tomaba 0,7 s de la carga en el computador y unos 3 en el celular.
+  // INV: la casilla solo descarta tramos que el punto no alcanza (caja del tramo + distancia límite); decide la misma cuenta de antes, y dos casillas con la misma clave solo suman candidatos.
   const rios = relieve.rios ?? [];
-  function cercaDeRio(x, z, margen) {
-    const u = x + MITAD, v = z + MITAD;
+  let tramos = null, margenTramos = NaN;
+  const casilla = (a, b) => b * 4096 + a;
+  function indexarTramos(margen) {
+    tramos = new Map(); margenTramos = margen;
     for (const r of rios) {
-      const pts = r.puntos;
+      const pts = r.puntos, lim = r.ancho * 1.15 + margen, h = lim + 1e-6;
       for (let k = 0; k < pts.length - 1; k++) {
-        const [ax, ay] = pts[k], [bx, by] = pts[k + 1];
-        const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1;
-        const t = clamp(((u - ax) * dx + (v - ay) * dy) / L2);
-        if (Math.hypot(u - ax - dx * t, v - ay - dy * t) < r.ancho * 1.15 + margen) return true;
+        const [ax, ay] = pts[k], [bx, by] = pts[k + 1], dx = bx - ax, dy = by - ay, s = { ax, ay, dx, dy, L2: dx * dx + dy * dy || 1, lim };
+        const a1 = Math.floor((Math.max(ax, bx) + h) * 2), b1 = Math.floor((Math.max(ay, by) + h) * 2);
+        for (let b = Math.floor((Math.min(ay, by) - h) * 2); b <= b1; b++) for (let a = Math.floor((Math.min(ax, bx) - h) * 2); a <= a1; a++) {
+          const c = casilla(a, b), l = tramos.get(c);
+          if (l) l.push(s); else tramos.set(c, [s]);
+        }
       }
+    }
+  }
+  function cercaDeRio(x, z, margen) {
+    if (margen !== margenTramos) indexarTramos(margen);
+    const u = x + MITAD, v = z + MITAD, l = tramos.get(casilla(Math.floor(u * 2), Math.floor(v * 2)));
+    if (l) for (const { ax, ay, dx, dy, L2, lim } of l) {
+      const t = clamp(((u - ax) * dx + (v - ay) * dy) / L2);
+      if (Math.hypot(u - ax - dx * t, v - ay - dy * t) < lim) return true;
     }
     return false;
   }
@@ -407,7 +435,8 @@ export function crearVegetacion(ctx) {
   const colorDeArbol = (e, i, j, k, fuera, bio, forzado) => {
     const paleta = e.paleta;
     const base = forzado ?? (bio === 'vecino' && !e.fija && paleta.length > 2 ? PALETA_VECINO[Math.floor(hash(i, j, 810 + k) * 3)] : paleta[Math.floor(hash(i, j, 800 + k) * paleta.length)]);
-    col.set(base); col.getHSL(hsl);
+    let hsl = hslDe.get(base);
+    if (!hsl) hslDe.set(base, hsl = col.set(base).getHSL({}));
     let h = hsl.h + (hash(i, j, 820 + k) - 0.5) * 0.03, s = hsl.s, l = hsl.l * (0.86 + 0.28 * hash(i, j, 830 + k));
     if (fuera && !forzado) { s *= 0.75; l *= 0.93; }    // tierra de fuera: apagada, pero verde (con −35 % salían grumos grises sobre el terreno)
     return new THREE.Color().setHSL(h, clamp(s), clamp(l));
@@ -419,21 +448,26 @@ export function crearVegetacion(ctx) {
     const vias = ctx.servicios.vias;
     // (si, sj) = baldosa de la semilla (solo siembra los hash); la baldosa de la instancia sale de su posición.
     // o = { esc, alto, ry, rank } pisa los valores por defecto (los racimos dan a cada miembro su tamaño y su rank).
+    sembrada = CAL.vegetacion;
+    const rangoDe = (si, sj, k, peso, rank = hash(si * 3 + k, sj * 5, 930)) => rank * peso;
+    // Uno que esta calidad no muestra se deja sin calcular. INV: el primero de cada baldosa y de cada especie sí pasa por valido() y por nuevo(), aunque no se guarde:
+    // el orden de porBaldosa y de `especies` es el orden de las instancias y de los lotes, y tiene que ser el mismo en todas las calidades.
+    const sobra = (rank, esp, x, z) => rank >= sembrada && especies.has(esp) && porBaldosa.has(CLAVE(Math.floor(x + MITAD), Math.floor(z + MITAD)));
     const nuevo = (esp, x, y, z, si, sj, k, fuera, peso, bio, o = {}) => {
-      const e = E[esp], i = Math.floor(x + MITAD), j = Math.floor(z + MITAD);
+      const e = E[esp], i = Math.floor(x + MITAD), j = Math.floor(z + MITAD), rank = rangoDe(si, sj, k, peso, o.rank), clave = CLAVE(i, j);
+      let b = porBaldosa.get(clave);
+      if (!b) { b = { i, j, idx: map.at(i, j)?.idx ?? -1, arboles: [] }; porBaldosa.set(clave, b); }
+      especies.add(esp);
+      if (rank >= sembrada) return;
       const a = {
         esp, x, y, z, i, j, k, ry: o.ry ?? hash(si, sj, 900 + k) * 6.2832, radio: e.radio,
         esc: o.esc ?? (esp === 'ceiba' ? 1.0 + 0.3 * hash(si, sj, 910 + k) : 0.8 + 0.45 * hash(si, sj, 910 + k)) * (e.k ?? 1),
         alto: o.alto ?? 0.9 + 0.22 * hash(si, sj, 920 + k), asp: o.asp ?? 1, col: colorDeArbol(e, si, sj, k, fuera, bio, o.color),
-        rank: (o.rank ?? hash(si * 3 + k, sj * 5, 930)) * peso, id: -1, lote: null,
+        rank, id: -1, lote: null,
       };
-      const clave = CLAVE(i, j);
-      let b = porBaldosa.get(clave);
-      if (!b) { b = { i, j, idx: map.at(i, j)?.idx ?? -1, arboles: [] }; porBaldosa.set(clave, b); }
       b.arboles.push(a); todos.push(a);
     };
-    const valido = (x, z, esp) => {
-      const y = relieve.alturaEn(x, z);
+    const valido = (x, z, esp, y = relieve.alturaEn(x, z)) => {
       if (y < 0.025 || y > 1.32) return null;
       if (relieve.normalEn(x, z, _n).y < (map.at(Math.floor(x + MITAD), Math.floor(z + MITAD))?.sierra ? 0.5 : 0.74)) return null;   // en la cordillera el bosque sube por la ladera
       if (cercaDeRio(x, z, 0.07)) return null;
@@ -448,6 +482,7 @@ export function crearVegetacion(ctx) {
     function sembrarSeco(i, j, bio, fuera, d, peso) {
       const S = SECO[bio], f = fuera ? lerp(0.55, 0.3, suave(1, 9, d)) : 1, o0 = i - MITAD, p0 = j - MITAD;
       const planta = (esp, x, z, k, rk, o) => {
+        if (sobra(rk * peso, esp, x, z)) return false;
         const y = valido(x, z, esp);
         if (y == null) return false;
         nuevo(esp, x, y, z, i, j, k, !!fuera, peso, bio, { rank: rk, ...o });
@@ -456,7 +491,8 @@ export function crearVegetacion(ctx) {
       const h = (s) => hash(i, j, s);
       for (let c = 0; c < 3; c++) {
         const cx = o0 + 0.1 + 0.8 * h(1000 + c), cz = p0 + 0.1 + 0.8 * h(1010 + c), base = 100 + c * 30;
-        if (h(1020 + c) >= (S.semillas / 3) * f * (0.12 + 1.5 * mancha(cx, cz))) continue;
+        const tope = (S.semillas / 3) * f, suerte = h(1020 + c);
+        if (suerte >= tope * 1.63 || suerte >= tope * (0.12 + 1.5 * mancha(cx, cz))) continue;   // 1.63: ni con la mancha llena (≤ 1); así no se calcula el ruido, que es lo caro
         const rc = h(1030 + c), rk = () => rc * 0.85 + 0.15 * h(base + 29);   // los miembros comparten rank: el recorte quita racimos enteros
         const nAc = 2 + Math.floor(h(1040 + c) * 2.6);
         for (let q = 0; q < nAc; q++) {
@@ -502,13 +538,16 @@ export function crearVegetacion(ctx) {
       for (const [esp, m, base] of [['helecho', S.hel, 1400], ['arbusto', S.arb, 1500]]) {
         for (let q = 0, n = cuenta(m, base); q < n; q++) {
           const x = o0 + 0.04 + 0.92 * h(base + 1 + q * 5), z = p0 + 0.04 + 0.92 * h(base + 2 + q * 5);
-          if (h(base + 3 + q * 5) > 0.4 + 0.6 * mancha(x, z)) continue;
+          const suerte = h(base + 3 + q * 5);
+          if (sobra(h(base + 6 + q) * peso, esp, x, z) || (suerte > 0.4 && suerte > 0.4 + 0.6 * mancha(x, z))) continue;
           const y = valido(x, z, esp);
           if (y == null) continue;
           nuevo(esp, x, y, z, i, j, base + q, !!fuera, peso, bio, { esc: 0.8 + 0.7 * h(base + 4 + q * 5), alto: 0.8 + 0.5 * h(base + 5 + q * 5), rank: h(base + 6 + q) });
         }
       }
     }
+    const salen = {};                                      // bioma → si ya salieron todas las especies que puede dar la rejilla de abajo
+    const yaSalieron = (bio) => (salen[bio] ||= [...BIOMA[bio].mez.map(([e]) => e), ...(MONTANA.has(bio) ? ['frailejon', 'matorral', 'cera'] : bio === 'caribe' ? ['cocotero'] : [])].every((e) => especies.has(e)));
     for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) {
       const { bio, d, fuera } = biomaEn(i, j);
       if (!bio) continue;
@@ -536,7 +575,10 @@ export function crearVegetacion(ctx) {
         const m0 = !!relieve.meseta(t);
         for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = map.at(i + a, j + b); if (q && q.region && !!relieve.meseta(q) !== m0) borde = true; }
       }
+      const vistas = yaSalieron(bio);
       for (let k = 0; k < n; k++) {
+        const rank = rangoDe(i, j, k, peso);
+        if (rank >= sembrada && vistas && porBaldosa.has(CLAVE(i, j))) continue;   // sobra() sin saber todavía la especie ni el punto (ux y uz no se salen de la baldosa)
         const c = (k * paso + Math.floor(hash(i, j, 402) * g * g)) % (g * g);
         const ux = clamp(((c % g) + 0.5 + (hash(i, j, 600 + k) - 0.5) * 0.9) / g, 0.03, 0.97);
         const uz = clamp(((Math.floor(c / g)) + 0.5 + (hash(i, j, 620 + k) - 0.5) * 0.9) / g, 0.03, 0.97);
@@ -553,7 +595,8 @@ export function crearVegetacion(ctx) {
           if (dc > 0.05 && dc < 0.75 && hash(i, j, 652 + k) < 0.7) esp = 'cocotero';
         }
         if (P.seco && esp !== 'cocotero') continue;
-        const y = valido(x, z, esp);
+        if (sobra(rank, esp, x, z)) continue;
+        const y = valido(x, z, esp, y0);
         if (y == null) continue;
         nuevo(esp, x, y, z, i, j, k, !!fuera, peso, bio);
       }
@@ -587,13 +630,19 @@ export function crearVegetacion(ctx) {
 
   // Lotes por especie, dimensionados al total generado (los lotes del kit crecen ×2 y reemplazan la malla: aquí no hace falta).
   // INV: la geometría depende de CAL.nivel; si el nivel cambia en vivo se rehacen los lotes (alCambiarCalidad).
-  const geoDe = (esp) => (nivelLotes === 'celular' && E[esp].baja) || (nivelLotes === 'medio' && E[esp].media) || E[esp].geo;
+  const geos = new Map();           // receta → geometría ya armada
+  const geoDe = (esp) => {
+    const receta = (nivelLotes === 'celular' && E[esp].baja) || (nivelLotes === 'medio' && E[esp].media) || E[esp].geo;
+    let g = geos.get(receta);
+    if (!g) geos.set(receta, g = receta());
+    return g;
+  };
   function armarLotes() {
     for (const l of Object.values(lotes)) l.dispose();
     for (const k of Object.keys(lotes)) delete lotes[k];
     nivelLotes = CAL.nivel;
-    const cuenta = {};
-    for (const a of todos) { cuenta[a.esp] = (cuenta[a.esp] ?? 0) + 1; a.id = -1; }
+    const cuenta = Object.fromEntries([...especies].map((esp) => [esp, 0]));
+    for (const a of todos) { cuenta[a.esp]++; a.id = -1; }
     for (const [esp, n] of Object.entries(cuenta)) {
       const e = E[esp];
       lotes[esp] = kit.lote(geoDe(esp), e.doble ? matD : matS, n, { padre: ctx.grupos.suelo, sombra: e.sombra && CAL.sombra.vegetacion, nombre: `veg-${esp}` });
@@ -637,7 +686,8 @@ export function crearVegetacion(ctx) {
     const cand = [];
     for (const [clave, b] of porBaldosa) {
       if (bloqueada.has(clave)) continue;
-      for (const a of b.arboles) if (a.rank < CAL.vegetacion && !solapa(a)) cand.push(a);
+      const { i, j } = b, junto = bloqueada.has(CLAVE(i - 1, j - 1)) || bloqueada.has(CLAVE(i, j - 1)) || bloqueada.has(CLAVE(i + 1, j - 1)) || bloqueada.has(CLAVE(i - 1, j)) || bloqueada.has(CLAVE(i + 1, j)) || bloqueada.has(CLAVE(i - 1, j + 1)) || bloqueada.has(CLAVE(i, j + 1)) || bloqueada.has(CLAVE(i + 1, j + 1));
+      for (const a of b.arboles) if (a.rank < CAL.vegetacion && !(junto && solapa(a))) cand.push(a);   // sin vecinas ocupadas no hay solape que buscar
     }
     cand.sort((p, q) => p.rank - q.rank);
     corte = CAL.vegetacion;
@@ -686,7 +736,8 @@ export function crearVegetacion(ctx) {
     },
     // El gobernador baja la vegetación y la sombra de los árboles en vivo.
     alCambiarCalidad() {
-      if (generado && CAL.nivel !== nivelLotes) armarLotes();
+      if (generado && CAL.vegetacion > sembrada) { porBaldosa.clear(); todos.length = 0; generar(); }   // se sembró con el gobernador ya abajo (contexto recuperado) y ahora sube
+      else if (generado && CAL.nivel !== nivelLotes) armarLotes();
       for (const [esp, l] of Object.entries(lotes)) { l.opts.sombra = E[esp].sombra && CAL.sombra.vegetacion; l.malla.castShadow = l.opts.sombra; }
       if (generado) refrescarTodo();
     },
@@ -704,7 +755,7 @@ export function crearVegetacion(ctx) {
     },
     dispose() {
       for (const l of Object.values(lotes)) l.dispose();
-      for (const e of Object.values(E)) { e.geo.dispose(); e.baja?.dispose(); e.media?.dispose(); }
+      for (const g of geos.values()) g.dispose();
       matS.dispose(); matD.dispose();
       porBaldosa.clear(); todos.length = 0;
     },
