@@ -56,7 +56,7 @@ export async function montar({ modulos = null, titulo = 'Banco de pruebas', porD
     prueba: true, zona: P.zona, gobernador: q.get('gobernador') === '1',
   });
   const S = STRATEGIES.find((s) => s.id === P.paquete) ?? STRATEGIES[0];
-  let w = createWorld({ seed: P.semilla, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} } });
+  let w = createWorld({ seed: P.semilla, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} }, fronteras: true });
   vista.sync(w, performance.now());
   // Igual que avanzar(T) de game.js: el último sync cae en «ahora» y los anteriores en el pasado (12 s por trimestre).
   const avanzar = (T = 1) => {
@@ -128,7 +128,7 @@ export async function montar({ modulos = null, titulo = 'Banco de pruebas', porD
     // Mundo nuevo (otra semilla o paquete): sync con reset, como «Nueva partida».
     nuevoMundo({ semilla = 1, paquete = 'statu_quo', trimestres = 0 } = {}) {
       const S2 = STRATEGIES.find((s) => s.id === paquete) ?? STRATEGIES[0];
-      w = createWorld({ seed: semilla, policy: { ...DEFAULT_POLICY, ...S2.policy, focus: {} } });
+      w = createWorld({ seed: semilla, policy: { ...DEFAULT_POLICY, ...S2.policy, focus: {} }, fronteras: true });
       vista.sync(w, performance.now());
       avanzar(trimestres);
       return w;

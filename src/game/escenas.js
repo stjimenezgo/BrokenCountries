@@ -19,7 +19,7 @@ export const ESCENAS = {
   nacimientos: { trimestres: 7, vista: 'evento', congelar: 500 },
   epidemia: { trimestres: 7, vista: 'region:llanos', congelar: 2000 },
   crimen: { trimestres: 12, vista: 'region:llanos', congelar: 2000 },
-  huelga: { trimestres: 30, vista: 'region:andina', congelar: 3000 },
+  huelga: { trimestres: 26, vista: 'region:andina', congelar: 3000 },
   holdouts: { trimestres: 34, vista: 'general' },
   eleccion: { trimestres: 16, vista: 'fondo', ventana: 'end' },
   clasica: { trimestres: 12, vista: 'general' }, // usa la vista 2D de siempre (vista.js la elige sola)

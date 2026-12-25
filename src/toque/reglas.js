@@ -98,6 +98,8 @@ export function crearPais({ w, oc, map, fenomenos = true }) {
   Q.dilema = Q.resumen = null; Q.politica0 = { ...w.policy };
   Q.llega = {}; Q.huellas = []; Q.cuenta = new Map();   // el gasto que ya le llega a la gente (correr), lo decidido en los dilemas y los puntos de aprobación por causa (anotar)
   const semilla = fenomenos === true ? w.seed : fenomenos;
+  // El mundo de este modo siempre es el de la semilla 1: sin esto, la crisis de un vecino caería el mismo trimestre en todas las partidas. sinDecidir pasa la misma semilla.
+  if (w.fr && semilla) w.fr.rng = makeRng(semilla * 6151 + 31);
   Q.azar = semilla ? { semilla, rng: makeRng(semilla * 7919 + 13), sitios: [...fijas.casas.values()].map((b) => b.tile), sin: 0 } : null;
   // El fenómeno del trimestre que viene se sortea desde ahora, para poder avisarlo. INV: el sorteo no mira nada de lo que se construye.
   Q.viene = Q.azar && sortear(Q.azar, w.t + 1);
@@ -124,7 +126,7 @@ function ajustarGasto(Q) {
 // Se guarda y solo avanza lo que falte. INV: sin tocar nada da exactamente la misma aprobación.
 export function sinDecidir(Q) {
   if (!Q.sombra) {
-    const w = createWorld({ seed: Q.w.seed, policy: { ...Q.politica0 } }), oc = new Ocupacion(Q.map); let now = 0;
+    const w = createWorld({ seed: Q.w.seed, policy: { ...Q.politica0 }, fronteras: !!Q.w.fr }), oc = new Ocupacion(Q.map); let now = 0;
     oc.sync(w, now);
     const S = Q.sombra = crearPais({ w, oc: () => oc, map: Q.map, fenomenos: Q.azar?.semilla ?? false });
     oc.fijas = S.fijas; S.avanzar = () => { trimestre(S); oc.sync(w, (now += 12000)); };
@@ -140,14 +142,14 @@ export function puntosDe(Q) {
     const v = (Q.cuenta.get(k) ?? 0) - (S.cuenta.get(k) ?? 0), h = Q.huellas.find((x) => x.k === k);
     if (h || CAUSAS[k]) L.push({ k, texto: h?.texto ?? CAUSAS[k], v, dilema: !!h });
   }
-  L.push({ k: 'economia', texto: 'Empleo, precios, crimen y Presupuesto', v: total - suma(L.map((x) => x.v)) });
+  L.push({ k: 'economia', texto: 'Empleo, precios, crimen, fronteras y Presupuesto', v: total - suma(L.map((x) => x.v)) });
   return L.sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
 }
 
 function crearToque({ w, oc, map, caja, fijas, region, k }) {
   const T = {
     w, oc, map, region, caja, fijas, rng: makeRng(w.seed * 6007 + 29 + 101 * k), humor: 0,
-    barrios: new Map(), obras: [], chicas: [], topes: new Map(), creditos: [], vias: new Map(), familias: [], hist: [], negocios: new Map(),
+    barrios: new Map(), obras: [], chicas: [], topes: new Map(), creditos: [], vias: new Map(), familias: [], hist: [], negocios: new Map(), nivel: { coca: 1, minailegal: 1 },
     campo: new Map([...fijas.campo].filter(([, c]) => c.tile.region === region.id)), hitos: [...fijas.hitos.values()].filter((x) => x.tile.region === region.id),
   };
   for (const h of oc().houses.filter((x) => x.region === region.id).slice(0, BARRIOS)) nuevoBarrio(T, h.tile, h.informal);
@@ -157,7 +159,8 @@ function crearToque({ w, oc, map, caja, fijas, region, k }) {
   T.hist.push(foto(T));
   return T;
 }
-export function mundo({ seed = 1, policy = {} } = {}) { return createWorld({ seed, policy: { ...DEFAULT_POLICY, focus: {}, ...policy } }); }
+// El mismo mundo que arma newGame en game.js, para las pruebas y las medidas: si allá cambia una opción de createWorld, aquí también.
+export function mundo({ seed = 1, policy = {}, fronteras = true } = {}) { return createWorld({ seed, policy: { ...DEFAULT_POLICY, focus: {}, ...policy }, fronteras }); }
 
 function nuevoBarrio(T, tile, informal) {
   // `partes0` es de dónde partió el barrio: lo que suba de ahí es obra de quien juega.
@@ -587,7 +590,9 @@ export function trimestre(Q) {
   const partes = { ...w.macro.porque, terreno: 3 * terreno / 0.33, casas: 3 * casas / 0.33 }, orden = Object.entries(partes).filter(([, v]) => Math.abs(v) > 0.02).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
   Q.resumen = {
     t: w.t, aprobacion: [a0, w.macro.approval], suma: orden.filter(([, v]) => v > 0).slice(0, 3).map(([k]) => k), resta: orden.filter(([, v]) => v < 0).slice(0, 3).map(([k]) => k),
-    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, tramites, impuestos, ajuste, callado, humedad, avisos,
+    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, tramites, impuestos, ajuste, callado, humedad,
+    // Lo que llega de afuera (una frontera que se cierra, la crisis de un vecino) va primero: como aviso suelto casi nunca sale, porque `social` tiene prioridad y solo caben dos.
+    avisos: [...(w.fr ? w.events.filter((e) => e.t === w.t && e.kind === 'externo').map((e) => e.text) : []), ...avisos],
     ganas: familias.filter((f) => votaria(f) && !votaban.has(f)), pierdes: familias.filter((f) => !votaria(f) && votaban.has(f)),
     abren: w.firms.filter((f) => !habia.has(f.id)).length, cierran: [...habia].filter((id) => !w.firms.some((f) => f.id === id)).length,
   };
@@ -761,7 +766,9 @@ function efectosDeObras(T, r) {
   const deBarrios = (k) => suma(B.map((b) => suma(b.I.casas.map((h) => servicio(T, b.tile, h, k))) / b.I.casas.length)) / B.length;
   const conVia = E.filter((f) => { const t = baldosaDe(T, f); return t && cerca(T, t, 'via'); });
   r.health += P.healthSpeed * (0.35 * deBarrios('hospital') + 0.15 * agua);
-  r.hc += P.hcSpeed * 0.2 * deBarrios('colegio');
+  // TRAMPA: con fronteras, escuela() (src/fronteras.js) vuelve a calcular r.hc cada trimestre y borraría lo sumado; lo que se acumula ahí es r.calidad, a la misma velocidad.
+  if (T.w.fr) r.calidad += (P.hcSpeed * 0.2 * deBarrios('colegio')) / r.hc0;
+  else r.hc += P.hcSpeed * 0.2 * deBarrios('colegio');
   r.sec += P.secSpeed * 0.2 * deBarrios('policia');
   if (E.length) r.infra += P.infraSpeed * 0.2 * (conVia.length / E.length);
   for (const f of conVia) if (!T.vias.has(f.id)) { T.vias.set(f.id, true); bajarCosto(f, 0.04); }

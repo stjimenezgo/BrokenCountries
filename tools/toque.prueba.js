@@ -10,9 +10,9 @@ import { buildMap } from '../src/game/map.js';
 import { CASAS, CLIMA, casaDe, zonaDe } from '../src/game/clima.js';
 import { Ocupacion } from '../src/game/ocupacion.js';
 
-// Los fenómenos van apagados salvo en sus pruebas: aquí se mide lo demás.
-function partida(seed = 1, policy = {}, region = 'pacifico', fenomenos = false) {
-  const w = R.mundo({ seed, policy }), map = buildMap(), oc = new Ocupacion(map);
+// Los fenómenos van apagados salvo en sus pruebas: aquí se mide lo demás. Las fronteras van prendidas, como en el juego.
+function partida(seed = 1, policy = {}, region = 'pacifico', fenomenos = false, fronteras = true) {
+  const w = R.mundo({ seed, policy, fronteras }), map = buildMap(), oc = new Ocupacion(map);
   let now = 0;
   oc.sync(w, now);
   const Q = R.crearPais({ w, oc: () => oc, map, fenomenos }), T = Q.regiones.get(region);
@@ -578,12 +578,57 @@ prueba('el campo se toca: la mina, el cultivo y el monte tienen acciones; la sie
 prueba('sin tocar nada el campo vale cero y no cambia sin fenómenos; con fenómenos lo ilegal crece hasta su tope y es igual en los dos países', () => {
   const n = partida(2), p = partida(2, {}, 'pacifico', 977), usos = (Q) => [...Q.fijas.campo.values()].map((c) => c.uso).join(), ini = usos(n.Q), ilegal = (Q) => [...Q.fijas.campo.values()].filter(C.esIlegal).length, i0 = ilegal(n.Q);
   n.pasar(16); p.pasar(16); R.sinDecidir(p.Q);
-  // INV: el tope es por región y por uso. En 16 trimestres casi ninguna llega: se mira en 60.
-  const l = partida(2, {}, 'pacifico', 977), cuantas = (T) => { const N = {}; for (const c of T.campo.values()) if (C.esIlegal(c)) N[c.uso] = (N[c.uso] ?? 0) + 1; return N; }, antes = new Map([...l.Q.regiones].map(([k, T]) => [k, cuantas(T)])); l.pasar(60);
+  // INV: el tope es por región y por uso. En 16 trimestres casi ninguna llega: se mira en 60. Sin fronteras: con ellas el tope se mueve con la región (prueba siguiente).
+  const l = partida(2, {}, 'pacifico', 977, false), cuantas = (T) => { const N = {}; for (const c of T.campo.values()) if (C.esIlegal(c)) N[c.uso] = (N[c.uso] ?? 0) + 1; return N; }, antes = new Map([...l.Q.regiones].map(([k, T]) => [k, cuantas(T)])); l.pasar(60);
   const pasadas = [...l.Q.regiones].flatMap(([k, T]) => Object.entries(cuantas(T)).filter(([u, x]) => x > Math.ceil((antes.get(k)[u] ?? 0) * 1.15)).map(([u, x]) => `${k} ${u} ${x}`));
   if (pasadas.length) throw new Error(`pasó el tope: ${pasadas}`);
   console.log(`        baldosas de coca y minería ilegal: ${i0} al empezar, ${ilegal(p.Q)} al final sin hacer nada`);
   return usos(n.Q) === ini && [...n.Q.regiones.values()].every((T) => C.puntosDelCampo(T) === 0 && C.aporteDelCampo(T) === 0) && ilegal(p.Q) > i0 && ilegal(p.Q) <= i0 * 1.3 && usos(p.Q) === usos(p.Q.sombra) && R.puntosDe(p.Q).every((x) => x.v === 0);
+});
+prueba('la coca y la minería ilegal del mapa siguen a la región: con la mitad de coca queda cerca de la mitad de baldosas, y un nivel quieto no las sigue moviendo', () => {
+  const corre = (coca, armados, veces) => { let n = 0, n0 = 0; for (let s = 1; s <= 30; s++) { const p = partida(1, {}, 'llanos'), T = p.T; n0 += [...T.campo.values()].filter(C.esIlegal).length; Object.assign(T.region, { coca, armados });
+    for (let k = 0; k < veces; k++) { p.w.t++; C.pasarCampo(T, s); } n += [...T.campo.values()].filter(C.esIlegal).length; } return n / n0; };
+  const [una, ocho, sube, quieta] = [corre(0.5, 0.5, 1), corre(0.5, 0.5, 8), corre(1.3, 1.3, 1), corre(1, 1, 1)];
+  console.log(`        baldosas ilegales frente al comienzo: ${una.toFixed(2)} con la mitad, ${ocho.toFixed(2)} ocho trimestres después, ${sube.toFixed(2)} con 1,3 y ${quieta.toFixed(2)} sin cambio`);
+  return una > 0.42 && una < 0.58 && ocho > 0.42 && ocho < 0.65 && sube > 1.25 && sube < 1.42 && quieta > 0.98 && quieta < 1.04;
+});
+prueba('cada uso ilegal sigue a su índice: la coca a la coca, la minería a los grupos armados; si el índice sube y se devuelve, las baldosas también', () => {
+  const cuantas = (T, u) => [...T.campo.values()].filter((c) => c.uso === u).length;
+  const corre = (uso, ...niveles) => { let n = 0, n0 = 0; for (let s = 1; s <= 30; s++) { const p = partida(1, {}, 'llanos'), T = p.T; n0 += cuantas(T, uso); for (const [coca, armados] of niveles) { Object.assign(T.region, { coca, armados }); p.w.t++; C.pasarCampo(T, s); } n += cuantas(T, uso); } return n / n0; };
+  const [cc, ca, mc, ma, vuelve] = [corre('coca', [0.5, 1]), corre('coca', [1, 0.5]), corre('minailegal', [0.5, 1]), corre('minailegal', [1, 0.5]), corre('coca', [1.3, 1.3], [1, 1])];
+  return cc < 0.65 && ca > 0.9 && mc > 0.9 && ma < 0.65 && vuelve < 1.15;
+});
+prueba('los avisos de coca y minería ilegal dicen lo que pasó con las baldosas, también cuando volvió lo que se sacó a la fuerza', () => {
+  const cuantas = (T, u) => [...T.campo.values()].filter((c) => c.uso === u).length, DICE = [[/^La coca avanzó/, 'coca', 1], [/^La coca retrocedió/, 'coca', -1], [/^Se abrió otra mina/, 'minailegal', 1], [/^La minería ilegal retrocedió/, 'minailegal', -1]], n = [0, 0, 0, 0];
+  let mal = 0, dobles = 0;
+  for (let s = 1; s <= 150; s++) {
+    const p = partida(1, {}, 'llanos'), T = p.T;
+    for (const c of [...T.campo.values()].filter(C.esIlegal)) if (c.tile.idx % 2) { c.vuelve = { uso: c.uso, hasta: 99 }; c.uso = 'monte'; }
+    Object.assign(T.region, { coca: 0.7 + 0.1 * (s % 7), armados: 0.7 + 0.1 * (s % 5) }); p.w.t++;
+    const antes = DICE.map(([, u]) => cuantas(T, u)), { flota, avisos } = C.pasarCampo(T, s);
+    DICE.forEach(([re, u, signo], k) => { if (avisos.some((a) => re.test(a))) { n[k]++; if (Math.sign(cuantas(T, u) - antes[k]) !== signo) mal++; } });
+    if (new Set(flota.map((f) => f.tile)).size !== flota.length) dobles++;
+  }
+  console.log(`        avisos ${n.join(', ')}; ${mal} falsos y ${dobles} trimestres con dos textos en la misma baldosa`);
+  return mal === 0 && dobles === 0 && n.every((x) => x > 5);
+});
+prueba('con las fronteras prendidas, los colegios del mapa mejoran la educación tanto como sin ellas', () => {
+  const sube = (fronteras) => { const f = (pone) => { const p = partida(3, {}, 'pacifico', false, fronteras); rico(p.T); if (pone) for (const b of p.T.barrios.values()) dentro(p.T, 'escuela', b.tile); p.pasar(16); return p.T.region.hc; }; return f(true) - f(false); };
+  const sin = sube(false), con = sube(true);
+  console.log(`        capital humano que suman a 16 trimestres: ${sin.toFixed(4)} sin fronteras, ${con.toFixed(4)} con ellas`);
+  return sin > 0.005 && Math.abs(con / sin - 1) < 0.25;
+});
+prueba('el país de estas pruebas es el que arma el juego: con las fronteras prendidas', () => {
+  const texto = readFileSync(new URL('../src/game/game.js', import.meta.url), 'utf8'), juego = texto.match(/G\.w = mundo \?\? createWorld\((.*)\);/)[1], p = partida(1, {}, 'pacifico', 977); p.pasar(); R.sinDecidir(p.Q);
+  return /fronteras: true/.test(juego) && /function empezarTerreno\(seed = 1\) \{\s+newGame\(\{ seed \}\);/.test(texto) && !!R.mundo().fr && !!p.Q.sombra.w.fr;
+});
+prueba('la suerte de las fronteras cambia en cada partida, y el país «sin tus decisiones» vive la misma', () => {
+  const huella = (w) => w.fr.paises.map((v) => [v.s, v.dip, v.g].join()).join('|'), F = [977, 1954].map((s) => { const p = partida(1, {}, 'pacifico', s); p.pasar(6); R.sinDecidir(p.Q); return [huella(p.w), huella(p.Q.sombra.w)]; });
+  return F[0][0] !== F[1][0] && F.every(([a, b]) => a === b);
+});
+prueba('«Qué cambió» trae el cierre de una frontera, antes que lo de las regiones', () => {
+  const p = partida(1, {}, 'llanos', 977); p.pasar(); const v = p.w.fr.paises[0]; v.cerrada = false; v.T = 0.9; p.w.fr.rng = { next: () => 0.01, normal: () => 0 }; p.pasar();
+  return v.cerrada && p.Q.resumen.avisos.slice(0, 2).some((x) => x.startsWith('Se cierra la frontera con Venezuela'));
 });
 prueba('cada acción del campo cobra lo que dice, hace lo que dice y no se repite', () => Object.entries(C.EN_CAMPO).every(([k, A]) => {
   const p = partida(3), dueña = [...p.Q.regiones.values()].map((T) => [T, [...T.campo.values()].find((c) => C.accionesDelCampo(c).includes(k))]).find(([, c]) => c);
