@@ -501,7 +501,7 @@ La interfaz se parece a SimCity a propósito: presupuesto con partidas, leyes, b
 
 ## 19. Fronteras, grupos armados, migración y escolaridad
 
-Este bloque vive en `src/fronteras.js` y se prende con `createWorld({ fronteras: true })`. El juego de una persona siempre corre con él. En el laboratorio se prende en la pestaña «Fronteras y escuela»; la curva de Laffer, la tasa de países quebrados y la mesa de varias personas corren sin él. Apagado, el modelo da lo mismo que antes, al último decimal (`tools/regresion.js`).
+Este bloque vive en `src/fronteras.js` y se prende con `createWorld({ fronteras: true })`. La partida de una persona siempre corre con él. En el laboratorio se prende en la pestaña «Fronteras y escuela»; la curva de Laffer, la tasa de países quebrados, «En el terreno» y la mesa de varias personas corren sin él. Apagado, el modelo da lo mismo que antes, al último decimal (`tools/regresion.js`).
 
 **Todo va en desviaciones.** En el año base cada índice vale 1 y ningún efecto mueve el resto del modelo. El azar es propio y siempre se sortea lo mismo, así que dos políticas con la misma semilla viven los mismos choques en la frontera.
 
