@@ -41,6 +41,9 @@ const PESAR = 0.0003, SOLOS = 6;   // SOLOS: trimestres que tarda una familia (o
 // Cada punto de humedad sobre HUMEDO le suma PUDRE a la probabilidad de que una casa sin arreglar se dañe en el trimestre: 2 % en el Pacífico, 0 en Antioquia.
 // Medido en 12 partidas (6 mundos), contra lo mismo sin clima: no hacer nada, −4 puntos; jugar solo negocios, o llevar agua sin atender las casas, −2; reparándolas o arreglándolas, de 0 a +1.
 const TEMPLADO = 22, GRADO = 1, HUMEDO = 75, PUDRE = 0.0015;
+// Barrios por región, como mucho. TRAMPA: con más, cada acción mejora una parte menor de la región y hay más casas que se dañan: con 26, no hacer nada bajaba de 35 a 30 %
+// y jugar solo barrios, de 46 a 40 %. Con los 41 que caben en la Andina, además, no quedaba allí un lote libre.
+const BARRIOS = 20;
 const TRABAJO = 0.5;   // puntos de apoyo por cada punto que mejoran las condiciones de todos los puestos de la región
 const suma = (a) => a.reduce((s, x) => s + x, 0);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -132,7 +135,7 @@ function crearToque({ w, oc, map, caja, fijas, region, k }) {
     w, oc, map, region, caja, fijas, rng: makeRng(w.seed * 6007 + 29 + 101 * k), humor: 0,
     barrios: new Map(), obras: [], chicas: [], topes: new Map(), creditos: [], vias: new Map(), familias: [], hist: [], negocios: new Map(),
   };
-  for (const h of oc().houses) if (h.region === region.id) nuevoBarrio(T, h.tile, h.informal);
+  for (const h of oc().houses.filter((x) => x.region === region.id).slice(0, BARRIOS)) nuevoBarrio(T, h.tile, h.informal);
   T.agua0 = conAgua(T);
   T.familias = crearFamilias(T);
   for (const f of T.familias) { f.animo = f.animo0 = metaAnimo(T, f); f.pedido = elegirPedido(T, f); }

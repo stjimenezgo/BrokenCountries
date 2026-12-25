@@ -22,6 +22,8 @@ function partida(seed = 1, policy = {}, region = 'pacifico', fenomenos = false) 
 }
 const rico = (T) => { T.caja.fondo = 1e5; T.caja.quedan = 99; };
 const barrio = (T, n = 0) => [...T.barrios.values()][n];
+// Los barrios a los que les falta agua: algunos nacen con ella.
+const secos = (T) => [...T.barrios.values()].filter((b) => !R.motivo({ ...T, caja: { quedan: 9, fondo: 1e5 } }, 'agua', { tile: b.tile, b }));
 const empresas = (T) => T.w.firms.filter((f) => f.region === T.region.idx && R.baldosaDe(T, f));
 // Pone una obra pequeña en el primer lote donde quepa.
 const dentro = (T, k, tile) => { const I = R.entrar(T, tile); for (let c = 0; c < 64; c++) if (!porQueNo(I, k, c)) return R.hacerDentro(T, k, tile, c); return { ok: false }; };
@@ -39,7 +41,7 @@ prueba('las mismas acciones con la misma semilla dan la misma partida', () => {
 });
 prueba('cinco acciones por trimestre; la sexta no se puede y al pasar el trimestre vuelven', () => {
   const p = partida(); p.T.caja.fondo = 1e5;
-  const r = [0, 1, 2, 3, 4, 5].map((i) => R.hacer(p.T, 'agua', barrio(p.T, i).tile).ok);
+  const r = secos(p.T).slice(0, 6).map((b) => R.hacer(p.T, 'agua', b.tile).ok);
   p.pasar();
   return r.join() === 'true,true,true,true,true,false' && p.T.caja.quedan === 5;
 });
@@ -131,7 +133,7 @@ prueba('las seis regiones: dos familias con barrio y pedido, nombres sin huecos 
 })));
 prueba('una sola caja: lo que se gasta en una región falta en otra', () => {
   const p = partida(), c = p.Q.regiones.get('caribe'); p.T.caja.fondo = 1e5;
-  for (let i = 0; i < 5; i++) R.hacer(p.T, 'agua', barrio(p.T, i).tile);
+  for (const b of secos(p.T).slice(0, 5)) R.hacer(p.T, 'agua', b.tile);
   return !R.hacer(c, 'via', R.lotesLibres(c)[0]).ok && c.caja.fondo === 1e5 - 550;
 });
 prueba('sin lotes libres se compra un predio: queda apartado, se puede construir y ninguna empresa lo toma', () => ['antioquia', 'andina', 'santanderes'].every((id) => {

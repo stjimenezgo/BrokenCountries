@@ -15,7 +15,7 @@
 //      país no «baila» al girar aunque la zona segura no esté centrada en el lienzo.
 // Extensiones al contrato que Vista3D usa si existen: autoFit (bool), panelRegion (rect|null), traerRegion(id).
 import * as THREE from 'three';
-import { lerp, clamp, suave, facil, aMundo } from './comun.js';
+import { MEDIO, lerp, clamp, suave, facil, aMundo } from './comun.js';
 
 const RAD = Math.PI / 180, D_MIN = 3.5, CAJA = 14, ELEV_GENERAL = 47 * RAD, ELEV_VERTICAL = 58 * RAD;   // general ~47°: así lo jugable llena ≥ 80 % del ancho y ≥ 90 % del alto; en vertical sube a 58° para llenar más alto
 const ELEV_PANO = 17 * RAD, FOV_PANO = 52, ELEV_FONDO = 17 * RAD, FOV_FONDO = 56;   // panorama: ver el cabecero del archivo
@@ -200,7 +200,7 @@ export function crearCamara(ctx) {
   }
 
   const esquinas = (t) => [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]].map(([dx, dz]) => {
-    const x = t.i - 12.5 + dx, z = t.j - 12.5 + dz;
+    const x = t.i - MEDIO + dx, z = t.j - MEDIO + dz;
     return new THREE.Vector3(x, suelo(x, z) + 0.15, z);
   });
   function puntosGenerales() {
@@ -258,7 +258,7 @@ export function crearCamara(ctx) {
       dentro = tile;
       const giro = Math.PI / 2, desfase = vertical() ? 0 : giro / 2, az = Math.round((api.az - desfase) / giro) * giro + desfase;
       const y = relieve.alturaLote(tile), p = [];
-      for (const a of [-0.45, 0.45]) for (const b of [-0.45, 0.45]) for (const h of [0, 0.1]) p.push(new THREE.Vector3(tile.i - 12.5 + a, y + h, tile.j - 12.5 + b));
+      for (const a of [-0.45, 0.45]) for (const b of [-0.45, 0.45]) for (const h of [0, 0.1]) p.push(new THREE.Vector3(tile.i - MEDIO + a, y + h, tile.j - MEDIO + b));
       const { t, d } = encajar(p, az, () => ELEV_DENTRO);
       fin = { x: t.x, y: t.y, z: t.z, dist: d, az };
       pose();   // encajar() deja la cámara en una pose de prueba

@@ -5,7 +5,7 @@
 // INV: la tubería va enterrada: solo se ve en la baldosa que se mira por dentro y con esa herramienta en la mano (mirar), y en gris el tramo que no llega a la entrada.
 // INV: una baldosa se rehace entera cuando cambia su firma; comparte lotes y selección con edificios.js a través de ciudad(ctx).
 import * as THREE from 'three';
-import { LOTE, PALETA, PISO, clamp, facil, hash } from './comun.js';
+import { MEDIO, LOTE, PALETA, PISO, clamp, facil, hash } from './comun.js';
 import { SECTORS } from '../../config.js';
 import { ciudad, registrar, olvidar, colorConBanderas } from './materiales.js';
 import { casaDe, zonaDe } from '../clima.js';
@@ -288,7 +288,7 @@ export function crearInterior3D(ctx) {
   const firmaDe = (I, t, paro) => [I.tile.idx, seMira(I.tile), aLaVista(I.tile), seMira(I.tile) && tubos && [...I.tubo].join(), paro, I.casas.map((h) => `${+h.informal}${+(h.dano != null)}`).join(''), [...I.calle].join(), I.obras.map((o) => `${o.tipo}${o.c}${o.listaEn <= t}`).join(), I.puestos?.map((u) => `${+u.equipo}${+u.capaz}${+u.formal}${+(u.dano != null)}${u.nombre}`).join()].join('|');
 
   function levantar(I, t, paro, firma, nace) {
-    const T = I.tile, o = { firma, x: T.i - 12.5, z: T.j - 12.5, y: relieve.alturaLote(T), nace, gente: [], andan: [] };
+    const T = I.tile, o = { firma, x: T.i - MEDIO, z: T.j - MEDIO, y: relieve.alturaLote(T), nace, gente: [], andan: [] };
     const g = o.g = kit.grupo(base(o, 1)), h = (n, k) => hash(T.i, T.j, n + k);
     const p = (lote, x, y, z, w, hh, d, color, ry = 0, rx = 0, rz = 0) => g.pieza(lote, x, y, z, w, hh, d, color, ry, rx, rz);
     const en = (c, ancho = 1) => { const q = posDe(T, c, ancho); return [q.i - T.i, q.j - T.j]; };
@@ -363,7 +363,7 @@ export function crearInterior3D(ctx) {
       ctx.servicios.edificios?.ocultar(I ? tile.idx : null);
       ctx.servicios.vegetacion?.despejar(tile);   // un árbol de la baldosa de al lado tapaba el patio
       rejilla.visible = !!tile;
-      if (tile) rejilla.position.set(tile.i - 12.5, relieve.alturaLote(tile) + 0.0185, tile.j - 12.5);
+      if (tile) rejilla.position.set(tile.i - MEDIO, relieve.alturaLote(tile) + 0.0185, tile.j - MEDIO);
       if (ultimo) api.aplicar({ ...ultimo, reset: false });
     },
     get mirando() { return mirada != null; },

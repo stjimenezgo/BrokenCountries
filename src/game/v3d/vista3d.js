@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { buildMap } from '../map.js';
 import { Ocupacion } from '../ocupacion.js';
 import { elegirCalidad, gpuNombre, Gobernador } from './calidad.js';
-import { clamp, texturaRegiones, REGION_CODIGO } from './comun.js';
+import { MEDIO, clamp, texturaRegiones, REGION_CODIGO } from './comun.js';
 import { crearKit } from './kit.js';
 import { crearRelieve } from './relieve.js';
 import { crearMateriales } from './materiales.js';
@@ -341,7 +341,7 @@ export class Vista3D {
   // Para «en el terreno»: baldosas resaltadas y el punto de pantalla (px del lienzo) a `alto` u sobre el lote, o null si queda detrás.
   resaltar(lista) { this.servicios.obras?.resaltar(lista); }
   puntoDe(tile, alto = 0, c = null, ancho = 1) {
-    const p = posDe(tile, c, ancho), [x, y, ok] = this.servicios.camara.aPantalla(p.i - 12.5, this.ctx.relieve.alturaLote(tile) + alto, p.j - 12.5);
+    const p = posDe(tile, c, ancho), [x, y, ok] = this.servicios.camara.aPantalla(p.i - MEDIO, this.ctx.relieve.alturaLote(tile) + alto, p.j - MEDIO);
     return ok ? { x, y } : null;
   }
 

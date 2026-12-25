@@ -1,6 +1,6 @@
 // Vista isométrica del país: dibuja el mapa, las empresas como edificios y los eventos
 // (incendios, huelgas, epidemias, empresas que se van al vecino) sobre un <canvas>.
-import { buildMap, hash } from './map.js';
+import { buildMap, hash, enAmazonia } from './map.js';
 import { SECTORS } from '../config.js';
 import { Ocupacion } from './ocupacion.js';
 
@@ -209,9 +209,9 @@ export class IsoView {
   }
 
   tileColor(t) {
-    if (t.water) return this.dark ? '#1d4e78' : '#4f93c9';
+    if (t.water || t.rio) return this.dark ? '#1d4e78' : '#4f93c9';
     if (t.foreign) return this.dark ? '#77735f' : '#d8d0b6';
-    if (t.region === 'llanos' && t.j > 16) return AMAZON;
+    if (enAmazonia(t)) return AMAZON;
     return LAND[t.region];
   }
 

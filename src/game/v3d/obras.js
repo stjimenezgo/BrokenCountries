@@ -2,7 +2,7 @@
 // INV: el contenido sale de cambios.oc.fijas.obras (idx → { tipo, tile, listaEn }); sin fijas (las demás partidas) no dibuja nada.
 // INV: usa los lotes de ciudad(ctx) y registra sus piezas: el clic sobre una obra da su baldosa sin código aparte.
 import * as THREE from 'three';
-import { LOTE, PALETA, PISO, clamp, facil, hash } from './comun.js';
+import { MEDIO, LOTE, PALETA, PISO, clamp, facil, hash } from './comun.js';
 import { ciudad, registrar, olvidar } from './materiales.js';
 import { PASO, posDe } from '../../toque/interior.js';
 
@@ -53,7 +53,7 @@ export function crearObras(ctx) {
   const base = (o, k) => _m.compose(_v.set(o.x, o.y, o.z), _q.identity(), _s.set(1, Math.max(0.001, k), 1));
   const soltar = (o) => { olvidar(R, o.g); o.g.quitar(); };
   function levantar(idx, obra, lista, now) {
-    const t = obra.tile, o = { lista, x: t.i - 12.5, z: t.j - 12.5, y: relieve.alturaLote(t), nace: now };
+    const t = obra.tile, o = { lista, x: t.i - MEDIO, z: t.j - MEDIO, y: relieve.alturaLote(t), nace: now };
     o.g = kit.grupo(base(o, 1));
     const p = (lote, x, y, z, w, h, d, color, ry = 0) => o.g.pieza(lote, x, y, z, w, h, d, color, ry);
     p(L.tal, 0, -0.3, 0, LOTE * 1.1, 0.304, LOTE * 1.1, '#8c867a');
@@ -80,7 +80,7 @@ export function crearObras(ctx) {
       marcas.count = Math.min(MAX, lista.length);
       for (let k = 0; k < marcas.count; k++) {
         const { tile: t, color, c = null, ancho = 1 } = lista[k], p = posDe(t, c, ancho), e = c == null ? 1 : (PASO * ancho - 0.006) / 0.94;
-        marcas.setMatrixAt(k, _m.makeScale(e, 1, e).setPosition(p.i - 12.5, relieve.alturaLote(t) + (c == null ? 0.03 : 0.021), p.j - 12.5));
+        marcas.setMatrixAt(k, _m.makeScale(e, 1, e).setPosition(p.i - MEDIO, relieve.alturaLote(t) + (c == null ? 0.03 : 0.021), p.j - MEDIO));
         marcas.setColorAt(k, _c.set(color));
       }
       marcas.instanceMatrix.needsUpdate = true;

@@ -7,16 +7,16 @@
 // INV: el cielo usa los uniformes que publica luz.js (U.uCielo*): no calcula colores por su cuenta.
 // INV: nada de desenfoque; las sombras las recibe el piso de pizarra con el mismo mapa del sol.
 import * as THREE from 'three';
-import { PALETA, N } from './comun.js';
+import { MITAD, MEDIO, PALETA, N } from './comun.js';
 import { CIELO_VS, CIELO_FS } from './luz.js';
 
 const BASE_Y = -1.25, ZOCALO_H = 0.9, ALERO = 0.22;
 const PLACA_W = 2560, PLACA_H = 320;   // relación 8:1 (la geometría de la placa usa la misma)
 const LADOS = [ // di, dj, normal, punto k-ésimo de S+1 sobre el lado (x, z); orientados en sentido antihorario visto desde arriba
-  [0, 1, [0, 0, 1], (i, j, k, S) => [i - 13 + k / S, j - 12]],
-  [1, 0, [1, 0, 0], (i, j, k, S) => [i - 12, j - 12 - k / S]],
-  [0, -1, [0, 0, -1], (i, j, k, S) => [i - 12 - k / S, j - 13]],
-  [-1, 0, [-1, 0, 0], (i, j, k, S) => [i - 13, j - 13 + k / S]],
+  [0, 1, [0, 0, 1], (i, j, k, S) => [i - MITAD + k / S, j - MITAD + 1]],
+  [1, 0, [1, 0, 0], (i, j, k, S) => [i - MITAD + 1, j - MITAD + 1 - k / S]],
+  [0, -1, [0, 0, -1], (i, j, k, S) => [i - MITAD + 1 - k / S, j - MITAD]],
+  [-1, 0, [-1, 0, 0], (i, j, k, S) => [i - MITAD, j - MITAD + k / S]],
 ];
 
 export function crearMarco(ctx) {
@@ -36,7 +36,7 @@ export function crearMarco(ctx) {
   const baldosas = abierto ? map.tiles.filter((t) => t.region).map((t) => [t.i, t.j]) : bloque;
   for (const [i, j] of baldosas) {
     for (const [dx, dz] of esquinas) {
-      const x = i - 12.5 + dx, z = j - 12.5 + dz;
+      const x = i - MEDIO + dx, z = j - MEDIO + dz;
       puntosEncuadre.push(new THREE.Vector3(x, Math.max(0, relieve.alturaEn(x, z)) + 0.15, z));
     }
   }
@@ -154,7 +154,7 @@ float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }`)
     const laton = dom(new THREE.MeshStandardMaterial({ color: PALETA.marco.laton, metalness: 1, roughness: 0.3 }));
     const instancias = (mat, alto, y, crece) => {
       const im = new THREE.InstancedMesh(caja, mat, bloque.length), mx = new THREE.Matrix4();
-      bloque.forEach(([i, j], k) => { mx.makeScale(1 + crece, alto, 1 + crece).setPosition(i - 12.5, y, j - 12.5); im.setMatrixAt(k, mx); });
+      bloque.forEach(([i, j], k) => { mx.makeScale(1 + crece, alto, 1 + crece).setPosition(i - MEDIO, y, j - MEDIO); im.setMatrixAt(k, mx); });
       im.castShadow = im.receiveShadow = true; im.frustumCulled = false;
       grupo.add(im);
     };
@@ -176,7 +176,7 @@ float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }`)
       // TRAMPA: con metalness alto el color de la textura casi no entra (solo refleja el entorno) y el texto salía apagado; el emisivo lo hace legible aunque la cara esté a la sombra.
       matPlaca = dom(new THREE.MeshStandardMaterial({ map: texPlaca, emissiveMap: texPlaca, emissive: 0xffffff, emissiveIntensity: 0.55, metalness: 0.35, roughness: 0.5 }));
       placa = new THREE.Mesh(dom(new THREE.PlaneGeometry(w, h)), matPlaca);
-      placa.position.set((mejor.ini + mejor.fin + 1) / 2 - 13, BASE_Y - 0.04 - ZOCALO_H / 2, mejor.lin + 1 - 13 + ALERO + 0.006);
+      placa.position.set((mejor.ini + mejor.fin + 1) / 2 - MITAD, BASE_Y - 0.04 - ZOCALO_H / 2, mejor.lin + 1 - MITAD + ALERO + 0.006);
       placa.name = 'placa';
       grupo.add(placa);
       pintarPlaca(null, 'normal');

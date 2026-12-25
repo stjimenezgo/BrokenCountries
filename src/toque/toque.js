@@ -1,6 +1,7 @@
 // Pantallas de «en el terreno»: el país se toca baldosa por baldosa. Las reglas están en reglas.js; aquí se pinta y se pide.
 // INV: solo con la vista 3D (usa vista.resaltar y vista.puntoDe). El país se sigue gobernando con las ventanas de siempre.
 import * as R from './reglas.js';
+import { MEDIO } from '../game/map.js';
 import { CASAS, CLIMA, casaDe } from '../game/clima.js';
 import { CHICAS, celdas, conRed, porQueNo } from './interior.js';
 import { EN_PUESTO, OFICIOS, condiciones } from './negocios.js';
@@ -330,7 +331,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   }
   function volar(tile) {
     const cam = vista().servicios.camara;
-    cam.volarA({ x: tile.i - 12.5, z: tile.j - 12.5, dist: cam.distancia, ms: 600 });
+    cam.volarA({ x: tile.i - MEDIO, z: tile.j - MEDIO, dist: cam.distancia, ms: 600 });
   }
   function flotar(lista) {
     lista.forEach((f, k) => { const el = document.createElement('span'); el.className = `tq-flota ${f.bueno ? 'su' : 'ba'}`; el.textContent = f.texto; el.hidden = true; capa.append(el); flotas.push({ el, tile: f.tile, c: f.c ?? null, t0: performance.now() + Math.min(k, 12) * 120 }); });

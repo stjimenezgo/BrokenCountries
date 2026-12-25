@@ -7,7 +7,7 @@
 //         decide qué partes se tiñen con el color de la instancia (copas) y cuáles no (troncos, luces).
 // TRAMPA: los lotes del kit crecen ×2 al llenarse y reemplazan la malla; aquí se dimensionan una vez para que no crezcan.
 import * as THREE from 'three';
-import { hash, baldosaExt, biomaDe, clamp, lerp, suave } from './comun.js';
+import { MITAD, MEDIO, FILA_AMAZONIA, hash, baldosaExt, biomaDe, clamp, lerp, suave } from './comun.js';
 
 const CLAVE = (i, j) => (j + 40) * 128 + (i + 40);
 
@@ -381,8 +381,8 @@ export function crearVegetacion(ctx) {
     else {
       let md = Infinity;
       for (const q of regionales) { const d = (q.i - i) ** 2 + (q.j - j) ** 2 + 1.5 * hash(i * 7 + q.i, j * 5 + q.j, 3); if (d < md) md = d; }
-      // INV: igual que terreno.js: la tierra de fuera con j > 16 es amazónica (húmeda); el resto, sabana seca como los Llanos.
-      r = { bio: j > 16 ? 'amazonia' : 'llanos', d: Math.sqrt(md), fuera: true };
+      // INV: igual que terreno.js: la tierra de fuera a la altura de la Amazonía es amazónica (húmeda); el resto, sabana seca como los Llanos.
+      r = { bio: j > FILA_AMAZONIA ? 'amazonia' : 'llanos', d: Math.sqrt(md), fuera: true };
     }
     cacheBioma.set(k, r);
     return r;
@@ -391,7 +391,7 @@ export function crearVegetacion(ctx) {
   // ---- distancia a los cauces (u, v en baldosas) para no plantar sobre el agua
   const rios = relieve.rios ?? [];
   function cercaDeRio(x, z, margen) {
-    const u = x + 13, v = z + 13;
+    const u = x + MITAD, v = z + MITAD;
     for (const r of rios) {
       const pts = r.puntos;
       for (let k = 0; k < pts.length - 1; k++) {
@@ -420,7 +420,7 @@ export function crearVegetacion(ctx) {
     // (si, sj) = baldosa de la semilla (solo siembra los hash); la baldosa de la instancia sale de su posición.
     // o = { esc, alto, ry, rank } pisa los valores por defecto (los racimos dan a cada miembro su tamaño y su rank).
     const nuevo = (esp, x, y, z, si, sj, k, fuera, peso, bio, o = {}) => {
-      const e = E[esp], i = Math.floor(x + 13), j = Math.floor(z + 13);
+      const e = E[esp], i = Math.floor(x + MITAD), j = Math.floor(z + MITAD);
       const a = {
         esp, x, y, z, i, j, k, ry: o.ry ?? hash(si, sj, 900 + k) * 6.2832, radio: e.radio,
         esc: o.esc ?? (esp === 'ceiba' ? 1.0 + 0.3 * hash(si, sj, 910 + k) : 0.8 + 0.45 * hash(si, sj, 910 + k)) * (e.k ?? 1),
@@ -435,7 +435,7 @@ export function crearVegetacion(ctx) {
     const valido = (x, z, esp) => {
       const y = relieve.alturaEn(x, z);
       if (y < 0.025 || y > 1.32) return null;
-      if (relieve.normalEn(x, z, _n).y < 0.74) return null;
+      if (relieve.normalEn(x, z, _n).y < (map.at(Math.floor(x + MITAD), Math.floor(z + MITAD))?.sierra ? 0.5 : 0.74)) return null;   // en la cordillera el bosque sube por la ladera
       if (cercaDeRio(x, z, 0.07)) return null;
       if (vias?.bloqueaArbol?.(x, z, E[esp].radio * 0.35)) return null;
       return y;
@@ -446,7 +446,7 @@ export function crearVegetacion(ctx) {
     const campo = (x, z) => 0.62 * ruido(x * 0.23, z * 0.23, 31) + 0.38 * ruido(x * 0.61 + 17, z * 0.61 - 9, 32);
     const mancha = (x, z) => suave(0.34, 0.62, campo(x, z));
     function sembrarSeco(i, j, bio, fuera, d, peso) {
-      const S = SECO[bio], f = fuera ? lerp(0.55, 0.3, suave(1, 9, d)) : 1, o0 = i - 13, p0 = j - 13;
+      const S = SECO[bio], f = fuera ? lerp(0.55, 0.3, suave(1, 9, d)) : 1, o0 = i - MITAD, p0 = j - MITAD;
       const planta = (esp, x, z, k, rk, o) => {
         const y = valido(x, z, esp);
         if (y == null) return false;
@@ -497,7 +497,7 @@ export function crearVegetacion(ctx) {
     function sembrarSuelo(i, j, bio, fuera, d, peso) {
       const S = SUELO[bio];
       if (!S) return;
-      const o0 = i - 13, p0 = j - 13, h = (q) => hash(i, j, q), f = fuera ? lerp(0.85, 0.5, suave(1, 9, d)) : 1;
+      const o0 = i - MITAD, p0 = j - MITAD, h = (q) => hash(i, j, q), f = fuera ? lerp(0.85, 0.5, suave(1, 9, d)) : 1;
       const cuenta = (m, q) => Math.floor(m * f) + (h(q) < (m * f) % 1 ? 1 : 0);
       for (const [esp, m, base] of [['helecho', S.hel, 1400], ['arbusto', S.arb, 1500]]) {
         for (let q = 0, n = cuenta(m, base); q < n; q++) {
@@ -519,7 +519,7 @@ export function crearVegetacion(ctx) {
         sembrarSeco(i, j, bio, fuera, d, fuera ? 1 + 0.5 * suave(2, 9, d) : 1);
         if (bio !== 'caribe') continue;   // Caribe sigue abajo solo para los cocoteros de la costa
       }
-      const cx = i - 12.5, cz = j - 12.5, yc = relieve.alturaEn(cx, cz);
+      const cx = i - MEDIO, cz = j - MEDIO, yc = relieve.alturaEn(cx, cz);
       const t = map.at(i, j);
       const esParamo = MONTANA.has(bio) && yc > 0.9;
       let dens = esParamo ? 6 : P.d;
@@ -540,7 +540,7 @@ export function crearVegetacion(ctx) {
         const c = (k * paso + Math.floor(hash(i, j, 402) * g * g)) % (g * g);
         const ux = clamp(((c % g) + 0.5 + (hash(i, j, 600 + k) - 0.5) * 0.9) / g, 0.03, 0.97);
         const uz = clamp(((Math.floor(c / g)) + 0.5 + (hash(i, j, 620 + k) - 0.5) * 0.9) / g, 0.03, 0.97);
-        const x = i - 13 + ux, z = j - 13 + uz;
+        const x = i - MITAD + ux, z = j - MITAD + uz;
         // Especie: mezcla del bioma y reglas por lugar.
         let esp = null, r = hash(i, j, 640 + k), acum = 0;
         for (const [e, p] of P.mez) { acum += p; if (r < acum) { esp = e; break; } }
@@ -572,8 +572,8 @@ export function crearVegetacion(ctx) {
           for (const lado of [-1, 1]) {
             if (hash(ri * 100 + s * 10 + q, lado, 660) > 0.62) continue;
             const off = r.ancho * 1.15 + 0.14 + 0.3 * hash(ri + q, s, 661 + lado);
-            const x = u + nx * off * lado - 13 + (hash(q, s, 662) - 0.5) * 0.12, z = v + nz * off * lado - 13 + (hash(s, q, 663) - 0.5) * 0.12;
-            const i = Math.floor(x + 13), j = Math.floor(z + 13);
+            const x = u + nx * off * lado - MITAD + (hash(q, s, 662) - 0.5) * 0.12, z = v + nz * off * lado - MITAD + (hash(s, q, 663) - 0.5) * 0.12;
+            const i = Math.floor(x + MITAD), j = Math.floor(z + MITAD);
             const y = valido(x, z, 'moriche');
             if (y == null) continue;
             nuevo('moriche', x, y, z, i, j, 40 + ri * 7 + q * 2 + (lado > 0 ? 1 : 0), !!fuera, fuera ? 1 + 0.5 * suave(2, 9, d) : 1, bio);
@@ -611,7 +611,7 @@ export function crearVegetacion(ctx) {
       if (!di && !dj) continue;
       const ni = a.i + di, nj = a.j + dj;
       if (!bloqueada.has(CLAVE(ni, nj))) continue;
-      if (Math.abs(a.x - (ni - 12.5)) < 0.44 + m && Math.abs(a.z - (nj - 12.5)) < 0.44 + m) return true;
+      if (Math.abs(a.x - (ni - MEDIO)) < 0.44 + m && Math.abs(a.z - (nj - MEDIO)) < 0.44 + m) return true;
     }
     return false;
   };

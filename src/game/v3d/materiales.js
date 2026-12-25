@@ -11,7 +11,7 @@
 //      voltear la ventana encendida/apagada de algunas celdas: puntos blancos y negros tipo dither en las torres de noche.
 // TRAMPA: customProgramCacheKey único por material: sin él three comparte el programa por el texto de onBeforeCompile.
 import * as THREE from 'three';
-import { PALETA, REGION_CODIGO, clamp } from './comun.js';
+import { MITAD, N, PALETA, REGION_CODIGO, clamp } from './comun.js';
 
 // ---------------------------------------------------------------- GLSL compartido
 const VARY = 'varying vec3 vWP; varying vec3 vLoc; varying vec3 vSz; varying vec3 vNO; varying vec3 vNW; varying vec3 vAxX; varying vec3 vFlg; varying float vBaseH; flat varying float vSeed;';
@@ -27,7 +27,7 @@ float cobB(float x, float w, float lo, float hi){ w = max(w, 1e-3); return (cdfB
 float lejos2(vec2 w){ return smoothstep(0.3, 0.8, max(w.x, w.y)); }
 // Código de región (1..7, 0 = mar o fuera) de la baldosa bajo wp, leído de la textura de regiones.
 int codRegion(vec3 wp){
-  ivec2 t = clamp(ivec2(floor(wp.x + 13.0), floor(wp.z + 13.0)), ivec2(0), ivec2(25));
+  ivec2 t = clamp(ivec2(floor(wp.x + ${MITAD}.0), floor(wp.z + ${MITAD}.0)), ivec2(0), ivec2(${N - 1}));
   return int(texelFetch(uRegiones, t, 0).r * 255.0 + 0.5);
 }
 // Fracción de ventanas encendidas de la región bajo wp (U.uLuces[código de región]).
