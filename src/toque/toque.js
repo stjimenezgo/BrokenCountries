@@ -1,6 +1,7 @@
 // Pantallas de «en el terreno»: el país se toca baldosa por baldosa. Las reglas están en reglas.js; aquí se pinta y se pide.
 // INV: solo con la vista 3D (usa vista.resaltar y vista.puntoDe). El país se sigue gobernando con las ventanas de siempre.
 import * as R from './reglas.js';
+import { BORDERS } from '../config.js';
 import { MEDIO } from '../game/map.js';
 import { CASAS, CLIMA, casaDe } from '../game/clima.js';
 import { FAMILIAS, RIOS, USOS, nombreDeUso, sierraDe, textoDeUso } from '../game/campo.js';
@@ -21,7 +22,7 @@ const EN_EL_CAMPO = { agro: ['agro', 'de cultivos'], ganado: ['tienda', 'de gana
 const PORQUE = {
   empleo: ['el empleo', 'el desempleo'], pobreza: ['menos pobreza', 'la pobreza'], precios: ['los precios estables', 'la inflación'], crecimiento: ['una economía que crece', 'una economía que crece poco'],
   subsidios: ['los subsidios', 'el recorte de subsidios'], gasto: ['el gasto en educación, vías y policía', 'el recorte en educación, vías o policía'], salud: ['el gasto en salud', 'el recorte en salud'], crimen: ['menos crimen', 'el crimen'],
-  paro: ['', 'el paro'], impuestos: ['', 'los impuestos nuevos'], recorte: ['', 'el recorte de emergencia'], deuda: ['', 'no haber pagado la deuda'], terreno: ['lo que hiciste en el mapa', 'el malestar en las regiones'], casas: ['', 'las casas dañadas sin reparar'],
+  paro: ['', 'el paro'], impuestos: ['', 'los impuestos nuevos'], recorte: ['', 'el recorte de emergencia'], deuda: ['', 'no haber pagado la deuda'], fronteras: ['fronteras más tranquilas y menos desplazados', 'la tensión en las fronteras y los desplazados'], terreno: ['lo que hiciste en el mapa', 'el malestar en las regiones'], casas: ['', 'las casas dañadas sin reparar'],
 };
 
 export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
@@ -172,6 +173,13 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     for (const c of T.campo.values()) { const f = USOS[c.uso].familia; n[f] = (n[f] ?? 0) + 1; }
     return `<h3>El campo</h3><div class="tq-campo">${Object.keys(EN_EL_CAMPO).filter((f) => n[f]).map((f) => `<button data-t="campo" data-v="${f}">${ic(EN_EL_CAMPO[f][0])}<b>${n[f]}</b> ${EN_EL_CAMPO[f][1]}</button>`).join('')}</div>`;
   }
+  // Los países con frontera en esta región, lo mismo que el panel de región del juego de una persona. La Andina no tiene ninguna.
+  function frontera() {
+    if (!Q.w.fr) return '';
+    const r = T.region, V = BORDERS.map((b, i) => ({ ...Q.w.fr.paises[i], T0: b.T0, toca: b.alcance[r.id] })).filter((v) => v.toca), n = Math.round(100 * r.armados);
+    return `<h3>Grupos armados${V.length ? ' y fronteras' : ''}</h3><ul class="tq-pesa"><li>Grupos armados: <b class="${n > 100 ? 'ba' : n < 100 ? 'su' : ''}">${n}</b> (al comenzar eran 100).</li><li>Cada año la violencia desplaza al <b>${num(100 * r.desplaza, 1)} %</b> de la gente.</li><li>La gente estudia en promedio <b>${num(r.escolaridad, 1)} años</b>.</li>
+      ${V.map((v) => `<li>Frontera con ${v.name}: tensión de <b>${num(100 * v.T)}</b> sobre 100 (al comenzar, ${num(100 * v.T0)})${v.cerrada ? ', <b class="ba">cerrada</b>' : ''}.</li>`).join('')}</ul>`;
+  }
   function delCampo({ tile, c }) {
     const t = Q.w.t, f = USOS[c.uso].familia, falta = c.obra && c.obra.listaEn - t, y = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0]);
     const tiene = [c.asistido && 'asistencia técnica', c.vacuna >= t && 'el hato vacunado', c.agua && 'el agua limpia', c.regalias >= t && 'las regalías ya cobradas', c.guarda && 'guardabosques'].filter(Boolean);
@@ -191,7 +199,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
         ${f.historia[0] ? `<small class="${f.historia[0].bueno ? 'su' : 'ba'}">${fecha(f.historia[0].t)}: ${f.historia[0].texto}</small>` : ''}
       </button>`;
     }).join('')}
-    ${campo()}${riesgos([...T.barrios.values()], 'se dañarían')}
+    ${campo()}${frontera()}${riesgos([...T.barrios.values()], 'se dañarían')}
     <p class="tq-guia">Toca un barrio para entrar y construir lote por lote, o un negocio para entrar y mejorarlo puesto por puesto. El campo y los edificios de la ciudad también se tocan. ${R.lotesLibres(T).length ? '' : 'Aquí no quedan lotes libres: para construir hay que comprar un predio.'}</p>`;
   }
 

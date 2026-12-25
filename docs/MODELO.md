@@ -501,7 +501,7 @@ La interfaz se parece a SimCity a propósito: presupuesto con partidas, leyes, b
 
 ## 19. Fronteras, grupos armados, migración y escolaridad
 
-Este bloque vive en `src/fronteras.js` y se prende con `createWorld({ fronteras: true })`. La partida de una persona siempre corre con él. En el laboratorio se prende en la pestaña «Fronteras y escuela»; la curva de Laffer, la tasa de países quebrados, «En el terreno» y la mesa de varias personas corren sin él. Apagado, el modelo da lo mismo que antes, al último decimal (`tools/regresion.js`).
+Este bloque vive en `src/fronteras.js` y se prende con `createWorld({ fronteras: true })`. La partida de una persona y «En el terreno» siempre corren con él. En el laboratorio se prende en la pestaña «Fronteras y escuela»; la curva de Laffer, la tasa de países quebrados y la mesa de varias personas corren sin él. Apagado, el modelo da lo mismo que antes, al último decimal (`tools/regresion.js`).
 
 **Todo va en desviaciones.** En el año base cada índice vale 1 y ningún efecto mueve el resto del modelo. El azar es propio y siempre se sortea lo mismo, así que dos políticas con la misma semilla viven los mismos choques en la frontera.
 
@@ -612,6 +612,8 @@ con $q_r$ la calidad, que se acerca a $(G^H_r/\bar G^H)^{0.33}$ al mismo ritmo $
 | Gasto | Atender migrantes (0,07 del PIB por habitante al año) y desplazados en transición (0,10) |
 | Pobreza y crimen | Desplazados en transición y grupos armados |
 | Aprobación | $-0.10\,(D/D_0 - 1) - 0.2\,(\bar T - \bar T_0)$ se suma a $x_t$ (sección 12). $\bar T$ pondera cada frontera por su contrabando del año base |
+
+**En «En el terreno»** el mapa sigue a la región: las baldosas de coca siguen a $C_r$ y las de minería ilegal a $A_r$. Si el índice baja 5 % en un trimestre, cada baldosa de ese uso se va con probabilidad de 5 %; si sube, avanza sobre el monte vecino en la misma proporción, hasta 1,15 veces las del comienzo por el índice. En sentido contrario, sustituir la coca o sacar la minería ilegal del mapa sube la seguridad de la región, y con eso bajan los grupos armados y la coca. Los colegios que se construyen en el mapa suman a la calidad $q_r$.
 
 ### 19.10 De dónde sale cada número
 

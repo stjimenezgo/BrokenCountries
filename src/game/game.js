@@ -62,11 +62,11 @@ const H = { stats: {}, demand: {}, alerts: new Map(), reg: null, adv: new Map(),
 // ------------------------------------------------------------ partida
 
 // `mundo`: el de la mesa, que ya viene creado con sus reglas (mesa.js). Sin él, partida de una persona.
-function newGame({ seed = 1, preset = 'statu_quo', ideology = '', mundo = null, fronteras = true } = {}) {
+function newGame({ seed = 1, preset = 'statu_quo', ideology = '', mundo = null } = {}) {
   const S = STRATEGIES.find((s) => s.id === preset) ?? STRATEGIES[0];
   if (!mundo) mesa.terminar();
   terreno.terminar();
-  G.w = mundo ?? createWorld({ seed, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} }, fronteras });
+  G.w = mundo ?? createWorld({ seed, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} }, fronteras: true });
   G.base = { ...G.w.policy };
   G.ideology = ideology;
   G.preset = preset;
@@ -1119,8 +1119,7 @@ const terreno = crearTerreno({
 });
 
 function empezarTerreno(seed = 1) {
-  // Sin las fronteras: el país «sin tus decisiones» de toque/reglas.js corre sin ellas, y con las dos distintas no hacer nada ya cambiaría la aprobación.
-  newGame({ seed, fronteras: false });
+  newGame({ seed });
   closeWins();
   setSpeed(0);
   terreno.empezar();
