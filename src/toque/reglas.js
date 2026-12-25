@@ -126,7 +126,7 @@ function ajustarGasto(Q) {
 // Se guarda y solo avanza lo que falte. INV: sin tocar nada da exactamente la misma aprobación.
 export function sinDecidir(Q) {
   if (!Q.sombra) {
-    const w = createWorld({ seed: Q.w.seed, policy: { ...Q.politica0 }, fronteras: !!Q.w.fr }), oc = new Ocupacion(Q.map); let now = 0;
+    const w = createWorld({ seed: Q.w.seed, policy: { ...Q.politica0 }, fronteras: !!Q.w.fr, comercio: !!Q.w.com }), oc = new Ocupacion(Q.map); let now = 0;
     oc.sync(w, now);
     const S = Q.sombra = crearPais({ w, oc: () => oc, map: Q.map, fenomenos: Q.azar?.semilla ?? false });
     oc.fijas = S.fijas; S.avanzar = () => { trimestre(S); oc.sync(w, (now += 12000)); };
@@ -160,7 +160,7 @@ function crearToque({ w, oc, map, caja, fijas, region, k }) {
   return T;
 }
 // El mismo mundo que arma newGame en game.js, para las pruebas y las medidas: si allá cambia una opción de createWorld, aquí también.
-export function mundo({ seed = 1, policy = {}, fronteras = true } = {}) { return createWorld({ seed, policy: { ...DEFAULT_POLICY, focus: {}, ...policy }, fronteras }); }
+export function mundo({ seed = 1, policy = {}, fronteras = true, comercio = true } = {}) { return createWorld({ seed, policy: { ...DEFAULT_POLICY, focus: {}, ...policy }, fronteras, comercio }); }
 
 function nuevoBarrio(T, tile, informal) {
   // `partes0` es de dónde partió el barrio: lo que suba de ahí es obra de quien juega.

@@ -8,7 +8,7 @@ import { ciudad } from './materiales.js';
 import { LINEAS } from '../transporte.js';
 
 const N1 = MITAD * 2 + 1, ALTO_METRO = 0.17, PARA = 1.6;   // PARA: segundos quieto en cada parada
-const LANCHAS = { meta: 2, magdalena: 3, atrato: 2, guaviare: 1, caqueta: 1 };
+const LANCHAS = { meta: 2, magdalena: 3, atrato: 2, guaviare: 1, caqueta: 1, orinoco: 1, putumayo: 1 };
 const GRIS = '#b9bcc0', BLANCO = '#f4f6f7', VIDRIO = '#2b3a48';
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _u = new THREE.Vector3(), _e = new THREE.Euler();
 

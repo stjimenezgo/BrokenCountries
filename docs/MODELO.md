@@ -19,7 +19,7 @@ Un país estilizado parecido a Colombia, con seis regiones, cinco sectores y un 
 9. **Dinámica industrial.** Empresas que se informalizan, salen, se mudan al vecino o entran, e incumbentes que cabildean por barreras.
 10. **Política.** Aprobación, pobreza, elecciones y estallido social.
 
-El juego agrega un bloque más, entre las regiones y la dinámica industrial: fronteras, grupos armados, narcotráfico, contrabando, desplazamiento, migración y escolaridad (sección 19).
+El juego agrega dos bloques más. Entre las regiones y la dinámica industrial: fronteras, grupos armados, narcotráfico, contrabando, desplazamiento, migración y escolaridad (sección 19). Antes de los mercados: comercio exterior, acuerdos y recargos (sección 20).
 
 El juego no tiene una solución analítica cerrada. Las regularidades (la curva de Laffer, la "tasa de países quebrados") **emergen** de agentes que siguen reglas simples.
 
@@ -668,6 +668,108 @@ En el primer gobierno casi no se nota. A diez años el país que no hace nada qu
 1. **Más seguridad reduce los grupos armados y manda a más de ellos al otro lado:** la fracción refugiada sube de 13,1 % a 15,6 %.
 2. **Un arancel alto casi duplica el contrabando.**
 3. **La educación tarda:** subir el gasto 44 % suma menos de una décima de año de estudio en un gobierno.
+
+## 20. Comercio exterior y acuerdos comerciales
+
+Este bloque vive en `src/comercio.js` y se prende con `createWorld({ comercio: true })`. La partida de una persona y «En el terreno» siempre corren con él. La mesa de cinco agentes, los experimentos y el laboratorio parten sin él; en el laboratorio se prende en la pestaña «Comercio exterior». Apagado, el modelo de las secciones 1 a 18 da los mismos números de siempre. Usa su propio azar: con la misma semilla, dos gobiernos distintos enfrentan los mismos sorteos.
+
+El año base ya trae su comercio dentro. Por eso todo va en desviaciones: cada índice empieza en 1 y solo se mueve si cambia un arancel, un acuerdo, un recargo, el tipo de cambio real o una frontera.
+
+### 20.1 Socios, acuerdos y recargos
+
+Hay doce socios: Estados Unidos, la Unión Europea (con Reino Unido, Suiza y Noruega), Ecuador, Perú, Venezuela, Brasil y Mercosur, Panamá, México, Chile, China, Centroamérica y Caribe, y el resto. Cada acuerdo $a$ tiene un grado de vigencia $\phi_a \in [0,1]$ y para cada socio $s$ manda el mejor: $\phi_s = \max_a \phi_a$.
+
+- **Denunciar** un acuerdo no tiene efecto enseguida: rige durante el plazo de aviso (dos trimestres en la mayoría, cinco en Mercosur, veinte en la Comunidad Andina) y después cae a $\phi = 0$ de una vez. Mientras corre el aviso se puede retirar la denuncia.
+- **Negociar** uno nuevo tarda entre 4 y 15 trimestres. Al entrar en vigor $\phi = 0{,}4$ y sube por partes iguales hasta 1 en 20 trimestres.
+- **El acuerdo recíproco con Estados Unidos** no toca aranceles: quita el recargo general.
+
+El arancel que cobra Colombia al sector $k$ que viene de $s$, y el que paga afuera el producto $p$:
+
+$$t_{ks} = \frac{\tau}{\tau_0}\,t^{sin}_{ks}\,(1-\phi_s) + t^{con}_{ks}\,\phi_s \qquad\qquad t^{*}_{ps} = t^{*sin}_{ps}\,(1-\phi_s) + t^{*con}_{ps}\,\phi_s + \rho_{ps}$$
+
+La palanca «Arancel» $\tau$ mueve solo el arancel general, el de quien no tiene acuerdo. Lo pactado no se mueve con ella; si el general queda por debajo de lo pactado, se paga el general. Por eso subir la palanca de 8 % a 16 % sube el arancel que de verdad se cobra de 2,7 % a 4,6 %.
+
+El recargo $\rho$ es lo que un socio cobra por encima de lo pactado. Estados Unidos cobra hoy 12,5 % a unos productos y no a otros. Puede subirlo a 25 %, con probabilidad $0{,}02\,c^2$ por trimestre, donde $c$ es la cocaína que sale (sección 19.4, base = 1). Ecuador puede poner uno de 30 %, con probabilidad $0{,}02\,(T/T_0)^2$, donde $T$ es la tensión en la frontera. Con el motivo alto también tardan más en levantarlo.
+
+### 20.2 Lo que se vende
+
+La venta de cada producto a cada socio va hacia su meta a una velocidad de 15 % por trimestre:
+
+$$X^{*}_{ps} = \left(\frac{1+t^{*}_{ps}}{1+t^{*0}_{ps}}\right)^{-3} e_r \,(1 - 0{,}3\,\mathbb{1}[\text{frontera cerrada}])$$
+
+donde $e_r$ es el tipo de cambio real. El cierre solo cuenta con Ecuador y Venezuela, adonde se vende por tierra. Las ventas de una empresa se multiplican por
+
+$$h_{kr} = 1 + \theta_k \Big(\sum_{p \in k} \omega_{pr} \sum_s \lambda_{ps} X_{ps} - 1\Big)$$
+
+con $\theta_k$ la parte de las ventas del sector que se exporta, $\omega_{pr}$ el peso del producto $p$ en lo que exporta la región $r$ y $\lambda_{ps}$ la parte que compra el socio $s$. Así un recargo a las flores le pega a la región Andina y uno al banano, a Antioquia y al Caribe.
+
+### 20.3 Lo que se compra
+
+Quien importa cambia de proveedor cuando a uno le sube el arancel más que a otro. El costo de lo importado por el sector $k$ es un índice con elasticidad de sustitución 4,4 entre orígenes:
+
+$$P_k = \Big(\sum_s m_{ks} \Big(\frac{1+t_{ks}}{1+t^0_{ks}}\Big)^{1-4{,}4}\Big)^{1/(1-4{,}4)}$$
+
+No todo lo importado compite con lo que se hace aquí. Los bienes de consumo sí: 40 % en agro, 29 % en manufactura y 12 % en tecnología. El resto son insumos y maquinaria.
+
+- La parte que compite encarece al importador en los mercados de Cournot (sección 5) y protege a la empresa nacional.
+- La otra parte encarece los costos de todas las empresas: 0,25 por cada punto en manufactura, 0,15 en tecnología, 0,12 en agro, 0,10 en minería y 0,05 en servicios.
+
+Lo que los hogares pagan de más por ese precio sale de su ingreso, y 15 % del alza de los insumos pasa a la inflación.
+
+### 20.4 Recaudo y tipo de cambio
+
+Con acuerdos, Colombia cobra en promedio 2,7 % y no el 8 % de la palanca. El recaudo de aduana del año base baja en esa proporción y la diferencia pasa a «otros ingresos», para que el recaudo total siga siendo el mismo.
+
+Vender más afuera trae dólares y aprecia el peso; comprar menos, también:
+
+$$\Delta \ln e = \dots - 0{,}5\,\Delta(X - M)$$
+
+con las importaciones respondiendo con elasticidad 8 a su precio. **Esos dos números van juntos y salen de medir este motor**, donde lo importado responde mucho más que en los datos (1,5 en el estudio del DNP): con un ajuste cambiario mayor, exportar más bajaría la producción.
+
+### 20.5 De dónde sale cada número
+
+| Dato | Valor | Fuente |
+|---|---|---|
+| Exportaciones no mineras por producto, socio y región | 14 productos, 5,6 % del PIB | Cálculo propio con los [microdatos de exportaciones del DANE, 2025](https://microdatos.dane.gov.co/index.php/catalog/859). Café, banano, azúcar y palma se reparten por región según dónde se cultivan ([Evaluaciones Agropecuarias, UPRA, 2024](https://www.datos.gov.co/resource/uejq-wxrr.json)) |
+| Importaciones por sector y origen, y arancel pagado | 2,8 % en promedio; 76 % entra sin pagar | Cálculo propio con los [microdatos de importaciones del DANE, 2025](https://microdatos.dane.gov.co/index.php/catalog/856). La OMC da la misma cifra de recaudo: [0,4 % del PIB en 2024](https://www.wto.org/english/tratop_e/tpr_e/s472_e.pdf) |
+| Parte de lo importado que es consumo | 40, 29 y 12 % | Los mismos microdatos cruzados con la [clasificación por uso del DANE](https://www.dane.gov.co/files/sen/nomenclatura/tablasCorrelativas/correlativa-TOTPARTv79-nov2026.xlsx) |
+| Arancel afuera con y sin acuerdo | Por producto y socio | [WITS / UNCTAD TRAINS](https://wits.worldbank.org/) y, donde no hay detalle, los promedios por grupo de la [OMC](https://www.wto.org/english/res_e/statis_e/daily_update_e/tariff_profiles/CO_e.pdf). Banano en Europa: [75 euros por tonelada](https://agriculture.ec.europa.eu/farming/crops/bananas-other-plantain_sv) |
+| Recargo de Estados Unidos | 12,5 % desde el 24 de julio de 2026; café, banano y aguacate, exentos | [USTR](https://ricardo-dashboard.s3.eu-west-1.amazonaws.com/reports/forced-labour-section-301-final-action/economies/S301-FL_Colombia.pdf). Acero y aluminio pagan otro, de hasta 50 % ([Analdex](https://analdex.org/wp-content/uploads/2026/12/261216-Analisis-Nuevo-Acuerdo-Estados-Unidos.pdf)) |
+| Acuerdo recíproco | Marco anunciado el 16 de diciembre de 2026, sin firmar | [Mincomercio](https://www.mincit.gov.co/prensa/noticias/comercio/acuerdo-arancel-cero-colombia-y-estados-unidos) |
+| Recargo de Ecuador | 30 % en febrero de 2026, hasta 100 % en mayo, eliminado en junio | [Expreso](https://www.expreso.ec/economia-y-negocios/tasa-seguridad-productos-colombia-termina-cuatro-meses-vigencia-283970.html) |
+| Plazos de denuncia | Comunidad Andina, 5 años; Mercosur, 1 año y 60 días; Estados Unidos y Europa, 6 meses | [Decisión 563, art. 135](https://acuerdoscomerciales.gob.pe/en_vigencia/Comunidad_Andina/Documentos/DEC563.pdf); [ACE 72, art. 44](https://www.gov.br/siscomex/pt-br/arquivos-e-imagens/2020/01/ACE-72.pdf); textos de los tratados |
+| Estado de cada acuerdo | Diciembre de 2026 | [Gaceta del Congreso 1105 de 2026](https://www.redjurista.com/Compilaciones2018/gacetasCongreso/2026/gc_1105_2026.pdf) |
+| Ventas ante el arancel | −3 | Entre −2, el total del producto ([Boehm y otros, 2023](https://doi.org/10.1257/aer.20210225)), y −5, el reparto entre países ([Fontagné y otros, 2022](http://www.cepii.fr/PDF_PUB/wp/2019/wp2019-17.pdf)) |
+| Sustitución entre orígenes | 4,4 | [Feenstra y otros](https://www.frbsf.org/Feenstra.pdf) |
+| Ventas ante el tipo de cambio real | 1 | [Misas y otros, 2001, Banco de la República](https://publicaciones.banrepcultural.org/index.php/banrep/article/download/10615/11012/21550) |
+
+**Son supuestos, sin una fuente que los mida:** la probabilidad de cada recargo y que dependa de la cocaína o de la tensión; que Ecuador vuelva con 30 %; la rebaja de Centroamérica y el Caribe, tomada como la mitad del arancel general; el plazo de denuncia de los demás acuerdos; los trimestres de negociación (se apoyan en lo que tardaron los que ya existen); la caída de 30 % de las ventas con la frontera cerrada, que se parece a la de Ecuador entre enero y agosto de 2026 (−31 %, con recargo incluido); el peso de los insumos en los costos; y el paso de 15 % a la inflación.
+
+**Lo que no está:** servicios, turismo, cuotas, reglas de origen, inversión extranjera, y las minas y el petróleo, que siguen su propio precio internacional.
+
+### 20.6 Los límites en el mapa
+
+Los cinco vecinos con frontera terrestre van con su nombre y su línea: Venezuela (2.219 km), Brasil (1.645), Perú (1.626), Ecuador (586) y Panamá (266). En el mar, las líneas siguen los tratados con Ecuador (1975), Panamá (1976), Costa Rica (1984 en el Pacífico), República Dominicana y Haití (1978), Honduras (1986) y Jamaica (1993), y el fallo de la Corte Internacional de Justicia sobre Nicaragua (2012). Con Venezuela no hay límite acordado y el de Costa Rica en el Caribe no está ratificado: esos dos van a puntos en la vista 3D. San Andrés está más cerca del continente que en la realidad para que quepa en el tablero, y las líneas se corrieron con él. Son un esquema, no una carta náutica.
+
+### 20.7 Qué produce
+
+`node tools/comercio.js 240`: cada fila compara 240 semillas con y sin la decisión. Diferencia media en los dos años que terminan en el trimestre indicado.
+
+| Decisión | PIB, trim. 16 | Aprobación | Exportaciones | PIB, trim. 24 | Aprobación | Exportaciones |
+|---|---|---|---|---|---|---|
+| Salir del TLC con Estados Unidos | −0,1 % | 0,0 | −2,0 % | −0,6 % | −0,6 | −2,5 % |
+| Firmar el acuerdo recíproco | 0,0 % | +0,3 | +4,4 % | −0,1 % | −0,1 | +5,5 % |
+| Salir del acuerdo con Europa | −0,3 % | −0,5 | −1,7 % | −0,4 % | −0,7 | −1,8 % |
+| Salir de la Alianza del Pacífico | −0,3 % | −0,5 | −1,3 % | −0,6 % | −0,9 | −1,7 % |
+| Salir de Mercosur | −0,2 % | −0,3 | −1,5 % | −0,6 % | −0,8 | −1,8 % |
+| Salir de todos | −0,6 % | −1,4 | −7,8 % | −0,7 % | −1,2 | −9,8 % |
+| Arancel 8 → 16 % | −1,7 % | −4,3 | −0,4 % | −2,4 % | −4,9 | −0,7 % |
+
+El error estándar es de 0,2 a 0,4 puntos en PIB y de 0,2 a 0,7 en aprobación: las filas del TLC y del acuerdo recíproco no se distinguen de cero en PIB.
+
+1. **Un acuerdo pesa poco en el total del país y mucho en algunos productos.** Es también lo que encuentran los estudios: antes del TLC con Estados Unidos, Martín y Ramírez (2005) calcularon +0,3 % de PIB y +1,95 % de exportaciones ([resumen en Toro y otros](https://publicaciones.banrepcultural.org/index.php/banrep/article/download/9929/10328/20185)).
+2. **Sin este bloque, subir el arancel sale gratis:** el PIB sube 6 % al duplicarlo, porque la sección 5 lo trata solo como protección. Con él, el alza encarece insumos y baja la producción.
+3. **El TLC no protege del recargo:** las flores pagan hoy más en Estados Unidos (12,5 %) que lo que pagarían sin tratado ni recargo (6,1 %).
 
 ## Referencias de los mecanismos
 

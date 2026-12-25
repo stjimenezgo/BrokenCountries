@@ -1,7 +1,7 @@
 /* La mesa: varias personas en una sola Colombia (src/mesa/mesa.js). Usa los tokens de game.css. INV: sin desenfoque; nada por debajo de 0,8 rem. */
 .en-mesa { --lado-w: 29rem; }
 .en-mesa .g-stats, .en-mesa .g-speed, .en-mesa .g-stats-toggle, .en-mesa .g-demand, .en-mesa .g-alerts, .en-mesa #g-region { display: none !important; }
-.en-mesa .g-tools :is([data-win="advisors"], [data-win="budget"], [data-win="laws"], [data-win="debt"]) { display: none; }
+.en-mesa .g-tools :is([data-win="advisors"], [data-win="budget"], [data-win="laws"], [data-win="debt"], [data-win="trade"]) { display: none; }
 .en-titulo :is(#mesa-lado, #mesa-panel) { display: none !important; }
 .en-mesa .g-qbar { display: none; }
 .en-mesa .g-toasts { right: calc(var(--lado-w) + var(--gap) * 2); bottom: auto; top: calc(var(--zt) + 0.7rem); }

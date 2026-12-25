@@ -1,6 +1,6 @@
 // Interfaz del laboratorio: palancas, tablero de regiones, gráficas y experimentos.
 import { createWorld, step, setPolicy, actions } from './model.js';
-import { DEFAULT_POLICY, LEVERS, TOGGLES, SECTORS, SECTOR_KEYS, LENDER_TYPES, BORDERS } from './config.js';
+import { DEFAULT_POLICY, LEVERS, TOGGLES, SECTORS, SECTOR_KEYS, LENDER_TYPES, BORDERS, NEIGHBOR, ACUERDOS, SOCIOS } from './config.js';
 import { STRATEGIES, monteCarlo, lafferScan } from './experiments.js';
 import * as Debt from './debt.js';
 
@@ -81,7 +81,7 @@ function syncLevers() {
 
 function applyPreset(id) {
   const s = STRATEGIES.find((x) => x.id === id);
-  ui.policy = { ...DEFAULT_POLICY, ...s.policy, pledge: ui.policy.pledge, cac: ui.policy.cac, autopilot: ui.policy.autopilot };
+  ui.policy = { ...DEFAULT_POLICY, ...s.policy, pledge: ui.policy.pledge, cac: ui.policy.cac, autopilot: ui.policy.autopilot, acuerdos: ui.policy.acuerdos };
   if (ui.w) setPolicy(ui.w, ui.policy);
   $('#preset-desc').textContent = s.desc + (ui.w && ui.w.t > 0 ? ' (Cambiar de política a mitad de partida cuenta como reforma.)' : '');
   syncLevers();
@@ -92,7 +92,7 @@ function applyPreset(id) {
 function newGame() {
   stop();
   const seed = Number($('#seed').value) || 1;
-  ui.w = createWorld({ seed, policy: ui.policy, fronteras: $('#con-fronteras').checked });
+  ui.w = createWorld({ seed, policy: ui.policy, fronteras: $('#con-fronteras').checked, comercio: $('#con-comercio').checked });
   render();
 }
 
@@ -129,6 +129,9 @@ function bindControls() {
   ideo.addEventListener('change', () => { try { localStorage.setItem('bc-ideology', ideo.value); } catch { /* sin almacenamiento */ } });
   $$('#tabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
   $('#con-fronteras').addEventListener('change', newGame);
+  $('#con-comercio').addEventListener('change', newGame);
+  $('#co-acuerdos').innerHTML = ACUERDOS.map((a) => `<label class="toggle"><input type="checkbox" value="${a.id}" ${a.vigente ? 'checked' : ''}><span>${a.corto}<small>${a.nota}</small></span></label>`).join('');
+  $('#co-acuerdos').addEventListener('change', (e) => { ui.policy.acuerdos = { ...ui.policy.acuerdos, [e.target.value]: e.target.checked }; setPolicy(ui.w, { acuerdos: ui.policy.acuerdos }); });
   $('#btn-laffer').addEventListener('click', runLaffer);
   $('#btn-mc').addEventListener('click', runMC);
   $('#btn-ablate').addEventListener('click', runAblation);
@@ -148,6 +151,7 @@ function exportGame() {
   const data = {
     version: 1,
     fronteras: !!w.fr,
+    comercio: !!w.com,
     ideology: $('#ideology').value || null,
     seed: w.seed,
     quarters: w.t,
@@ -184,6 +188,7 @@ function render() {
   if (ui.tab === 'scp') renderSCP();
   if (ui.tab === 'debt') renderDebt();
   if (ui.tab === 'fronteras') renderFronteras();
+  if (ui.tab === 'comercio') renderComercio();
 }
 
 function renderBanner() {
@@ -269,7 +274,7 @@ function renderMap() {
     </div>`;
   });
   tiles.push(`<div class="tile" style="grid-area:vecino">
-    <div class="name">${'País vecino estable'} · renta 25%, sin reformas</div>
+    <div class="name">${NEIGHBOR.name} · renta 25%, sin reformas</div>
     <div class="stats"><span>Empresas que se fueron <b>${w.relocated.length}</b></span><span>Te venden desde allá con arancel</span></div>
     <div class="dots">${dots(w.relocated, true)}</div>
   </div>`);
@@ -397,6 +402,15 @@ function renderFronteras() {
     L, [de((x) => x.desplazados / 1e3), de((x) => x.entran / 1e3), de((x) => x.salenSuperior / 1e3), de((x) => x.salenResto / 1e3)]);
   feed(lineChart('ch-escuela', [{ label: 'Años de estudio', borderColor: PALETTE[0], yAxisID: 'y' }, { label: 'Cobertura en secundaria', borderColor: PALETTE[4], yAxisID: 'y1' }],
     { scales: { x: { ticks: { maxTicksLimit: 10 } }, y: { position: 'left' }, y1: pctAxis({ position: 'right', grid: { drawOnChartArea: false } }) } }), L, [de((x) => x.escolaridad), de((x) => x.cobertura)]);
+}
+
+function renderComercio() {
+  $('#co-cuerpo').hidden = !ui.w.com;
+  if (!ui.w.com) return;
+  const h = ui.w.hist, L = labelsOf(h), de = (f) => h.map((r) => f(r.com)), con = SOCIOS.filter((s) => s.recargo);
+  feed(lineChart('ch-exporta', [{ label: 'Exportaciones', borderColor: PALETTE[0] }], { scales: { x: { ticks: { maxTicksLimit: 10 } }, y: {} } }), L, [de((x) => 100 * x.exporta)]);
+  feed(lineChart('ch-arancel', [{ label: 'Arancel medio', borderColor: PALETTE[0] }, ...con.map((s, i) => ({ label: `Recargo de ${s.name}`, borderColor: PALETTE[2 + i] }))], { scales: { x: { ticks: { maxTicksLimit: 10 } }, y: pctAxis({ min: 0 }) } }),
+    L, [de((x) => x.arancel), ...con.map((s) => de((x) => x.recargo[s.id]))]);
 }
 
 function renderDebt() {

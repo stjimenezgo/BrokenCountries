@@ -101,6 +101,7 @@
     <button data-win="budget" title="Presupuesto (B)"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-presupuesto"/></svg><span class="lb">Presupuesto</span><kbd>B</kbd></button>
     <button data-win="laws" title="Leyes (L)"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-leyes"/></svg><span class="lb">Leyes</span><kbd>L</kbd></button>
     <button data-win="debt" title="Deuda y bonos (D)"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-deuda"/></svg><span class="lb">Deuda</span><kbd>D</kbd></button>
+    <button data-win="trade" title="Comercio exterior (C)"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-globo"/></svg><span class="lb">Comercio</span><kbd>C</kbd></button>
     <!-- en el celular este grupo se abre con «Más»; en el computador es display:contents -->
     <div class="g-tools-mas" id="g-tools-mas">
       <button data-win="charts" title="Gráficas (G)"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-graficas"/></svg><span class="lb">Gráficas</span><kbd>G</kbd></button>
@@ -177,6 +178,11 @@
     <div class="win-body" id="debt-body"></div>
   </div>
 
+  <div class="win chrome wide" id="win-trade" hidden>
+    <header><span class="w-ic"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-globo"/></svg></span><h2>Comercio exterior</h2><span class="win-note"><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-pausa"/></svg>El juego se pausa mientras decides</span><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
+    <div class="win-body" id="trade-body"></div>
+  </div>
+
   <div class="win chrome wide" id="win-charts" hidden>
     <header><span class="w-ic"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-graficas"/></svg></span><h2>Gráficas</h2><kbd>Esc</kbd><button class="x" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="recursos/iconos.svg#i-cerrar"/></svg></button></header>
     <div class="win-body"><p id="chart-note" class="chart-note" hidden></p><div id="chart-picks" class="chart-picks"></div><div class="chart-box"><canvas id="g-chart"></canvas><p class="chart-vacia" hidden>No se pudo cargar la librería de gráficas (hace falta conexión a internet la primera vez).</p></div></div>
@@ -227,7 +233,7 @@
               <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-graficas"/></svg><span><b>Qué cambió</b> dice por qué subió o bajó tu aprobación, en cuánto estaría sin tus decisiones y cuántos puntos dio o quitó cada una.</span></li>
               <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-pausa"/></svg><span>El tiempo no corre hasta que tú pases el trimestre.</span></li>
             </ul>
-            <p class="help-keys" aria-label="Atajos del teclado"><span><kbd>Esc</kbd> soltar o salir</span><span><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> zoom y encuadre</span><span><kbd>Q</kbd><kbd>E</kbd> girar</span><span><kbd>B</kbd><kbd>L</kbd><kbd>D</kbd><kbd>G</kbd> ventanas</span></p>
+            <p class="help-keys" aria-label="Atajos del teclado"><span><kbd>Esc</kbd> soltar o salir</span><span><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> zoom y encuadre</span><span><kbd>Q</kbd><kbd>E</kbd> girar</span><span><kbd>B</kbd><kbd>L</kbd><kbd>D</kbd><kbd>C</kbd><kbd>G</kbd> ventanas</span></p>
           </section>
         </div>
       </div>
@@ -240,12 +246,14 @@
             <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-leyes"/></svg><span><b>Leyes:</b> salario mínimo, trámites, emisión de dinero y cláusulas de la deuda.</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-asesores"/></svg><span><b>Asesores:</b> cada uno vigila una señal temprana (déficit, colchón del mercado, malestar, crimen…). Cuando se pone amarilla o roja te avisan, y con «Ver en gráfica» ves la serie con su línea de alerta. En alarma roja el juego se pausa.</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-deuda"/></svg><span><b>Deuda:</b> quién te presta, a qué spread y qué hacer si dejas de pagar.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-globo"/></svg><span><b>Comercio:</b> los acuerdos con otros países. Puedes denunciarlos o negociar nuevos, y ver qué arancel paga cada producto en cada destino. Estados Unidos sube su recargo más seguido si sale más cocaína; Ecuador, si se tensa la frontera.</span></li>
           </ul>
         </section>
         <section>
           <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-region"/></svg>El mapa</h3>
           <ul>
             <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-region"/></svg><span><b>Clic en una región:</b> ves sus datos y puedes darle <b>prioridad de inversión</b> (el total no cambia: se lo quitas a las demás).</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-globo"/></svg><span><b>Clic en un país vecino:</b> cómo está la frontera y qué se comercia con él. Las líneas a trazos son los límites, también en el mar.</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-capas"/></svg><span><b>Capas:</b> colorean el mapa por desempleo, informalidad, crimen, salud, etc.</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-encuadrar"/></svg><span><b>Mover y acercar:</b> arrastra para mover; zoom con la rueda, pellizcando con dos dedos, con los botones + y − o con las teclas + − y 0.</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-rotar-der"/></svg><span><b>Girar:</b> botón derecho del ratón, teclas Q y E, o dos dedos (solo en la vista 3D).</span></li>
@@ -267,7 +275,7 @@
             <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-elecciones"/></svg><span>Cada 4 años hay elecciones: necesitas <b>40 %</b> de aprobación.</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-banco"/></svg><span>Si los mercados se cierran, el multilateral te presta de emergencia hasta 2 trimestres; si en ese tiempo no corriges, el país deja de pagar.</span></li>
           </ul>
-          <p class="help-keys" aria-label="Atajos del teclado"><span><kbd>Espacio</kbd> pausa</span><span><kbd>A</kbd><kbd>B</kbd><kbd>L</kbd><kbd>D</kbd><kbd>G</kbd><kbd>P</kbd> ventanas</span><span><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> zoom y encuadre</span><span><kbd>Q</kbd><kbd>E</kbd> girar</span><span><kbd>Esc</kbd> cerrar</span></p>
+          <p class="help-keys" aria-label="Atajos del teclado"><span><kbd>Espacio</kbd> pausa</span><span><kbd>A</kbd><kbd>B</kbd><kbd>L</kbd><kbd>D</kbd><kbd>C</kbd><kbd>G</kbd><kbd>P</kbd> ventanas</span><span><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> zoom y encuadre</span><span><kbd>Q</kbd><kbd>E</kbd> girar</span><span><kbd>Esc</kbd> cerrar</span></p>
         </section>
       </div>
       <p class="muted">Las ecuaciones están en el <a href="lab.html" target="_blank" rel="opener">laboratorio</a>, pestaña «Modelo matemático».</p>
@@ -375,7 +383,7 @@
       <section class="aj-sec aj-teclas">
         <h3><svg class="ic" aria-hidden="true"><use href="recursos/iconos.svg#i-teclado"/></svg>Atajos del teclado</h3>
         <div class="atajos">
-          <span><kbd>Espacio</kbd>Pausa o sigue</span><span><kbd>A</kbd><kbd>B</kbd><kbd>L</kbd><kbd>D</kbd><kbd>G</kbd><kbd>P</kbd>Abre una ventana</span>
+          <span><kbd>Espacio</kbd>Pausa o sigue</span><span><kbd>A</kbd><kbd>B</kbd><kbd>L</kbd><kbd>D</kbd><kbd>C</kbd><kbd>G</kbd><kbd>P</kbd>Abre una ventana</span>
           <span><kbd>+</kbd><kbd>−</kbd>Acerca y aleja</span><span><kbd>0</kbd>Ver todo el país</span>
           <span><kbd>Q</kbd><kbd>E</kbd>Gira el mapa</span><span><kbd>Esc</kbd>Cierra la ventana</span>
         </div>

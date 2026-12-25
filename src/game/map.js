@@ -1,65 +1,79 @@
-// Mapa de baldosas de una Colombia estilizada. Cada letra es una región del modelo y la misma letra en MAYÚSCULA es su cordillera;
-// '~' es mar, '.' es tierra extranjera sin jugar y 'v' es el país vecino estable.
+// Mapa de baldosas de Colombia. Cada letra es una región del modelo y la misma letra en MAYÚSCULA es su cordillera; '~' es mar, 1 a 4 son los vecinos donde no se juega (PAISES)
+// y 'v' es Ecuador: allá se dibujan las empresas que se mudan (la región 'vecino').
+// La forma sale del contorno real (Natural Earth) con una proyección propia: la zona andina, donde está casi toda la gente, va más ancha de lo que es, y los Llanos y la selva, más angostos.
 // De oeste a este: costa del Pacífico, cordillera Occidental, valle del Cauca, Central, valle del Magdalena, Oriental y Llanos.
 import { HITOS } from './hitos.js';
 const MASK = [
-  '~~~~~~~~~~~~~~~~~~~~~~~~~~~ccc~~~~~~',
-  '~~~~~~~~~~~~~~~~~~~~~~~~cccccc~~~~~~',
-  '~~~~~~~~~~~~~~~~~~~~~cccccccc.~~~~~~',
-  '~~~~~~~~~~~~~~cccccccccccccc..~~~~~~',
-  '~~~~~~~~~~~~cccccccccCCcccc....~~~~~',
-  '~~~~~~~~~~~cccccccccCCCccC..........',
-  '~~~~~~~~~~cccccccccccCcccC..........',
-  '~~~~~~~~aaaaaacccccccssssSss........',
-  '~~~~~pp~aaaaaaaccccssssssSss........',
-  '~~~~ppp~aaaaaaaaccssssssSSss........',
-  '~~~~ppaAaaaaaaaassssssssSSss........',
-  '~~~pppaAaaaaaaaassssssssSSlll.......',
-  '~~~pppaAaaaaaaaassssssssSSllllll....',
-  '~~~pppaAaaaaaaaabbbbbbbbbbBlllllll..',
-  '~~~pppaAaaaaaaaabbbbbbbbbbBllllllll.',
-  '~~~pppaAaaaaAbbbbBbbbbbbbbBlllllllll',
-  '~~pppppPaaaAABbbbBbbbbbbbbBlllllllll',
-  '~~pppppPaaaaAbbbbBbbbbbbbbblllllllll',
-  '~~ppppppppppPbbbbbbbbbbbbbBlllllllll',
-  '~~pppppPppppPbbbBbbbbbbbbBlllllllll.',
-  '~~pppppPppppPbbbBbbbbbbBBlllllllll..',
-  '~~pppppPppppPbbbbBbbbBBllllllllll...',
-  '~~pppppPpppPPbbbbBBlllllllllllll....',
-  '~~pppppPppPPbbbBBllllllllllllll.....',
-  '~~~ppppPppPBBbBllllllllllllllll.....',
-  '~~~ppppppPPllllllllllllllllll.......',
-  '~~~vvvvvppPllllllllllllllllll.......',
-  '~~vvvvvvvvlllllllllllllllllll.......',
-  '~~vvvvvvvvvlllllllllllllllll........',
-  '~~vvvvvvvvv...llllllllllllll........',
-  '~~~vvvvvvv........llllllllll........',
-  '~~~~.................lllllll........',
-  '~~~~....................llll........',
-  '~~~~.....................lll........',
-  '~~~~.....................ll.........',
-  '~~~~................................',
+  '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+  '~~~c~~~~~~~~~~~~~~~~~~~~~~~~~~~~ccc~~~~~~~~~',
+  '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~cccc1~~~~~~~~~',
+  '~~c~~~~~~~~~~~~~~~~~~~~~cc~~ccccc1~~111~~~~~',
+  '~~~~~~~~~~~~~~~~~~~~cc~cccCCcccc1~~111111~~~',
+  '~~~~~~~~~~~~~~~~~~cccccccCCCccC11~11111111~~',
+  '~~~~~~~~~~~~~~~~~cccccccccCcccC11~~111111111',
+  '~~~~~~~~~~~~~~~~~ccccccccccccC111~~111111111',
+  '~~~44444~~~~~~~ccccccccccccccC111~~111111111',
+  '44444~444~~~~~cccccccccccccssS11111111111111',
+  '444~~~~444~~aacccccccccccccssSS1111111111111',
+  '444~~~~444p~aaccccccccccccccssS1111111111111',
+  '~44~~~4444p~aaaccccaaaccccccssS1111111111111',
+  '~44~~~~444ppaaccaaaaaacccccsssS1111111111111',
+  '~~~~~~~~ppppaaaaaaaaaaaccssssssS111111111111',
+  '~~~~~~~~pppppaAaaaaaaaaccsssssSS111111111111',
+  '~~~~~~~~~pppaaAaaaaaaaaasssssssSllll11111111',
+  '~~~~~~~~~pppaaAaaaaaaaassssssssSllll11111111',
+  '~~~~~~~~~ppppaAaaaaaaaassssssssSlllll1111111',
+  '~~~~~~~~~ppppPpaaaaaaabsssssbbbBllllllll1111',
+  '~~~~~~~~~pppppPaaaAabbbbbbbbbbBBllllllll1111',
+  '~~~~~~~~~pppppPaaaAabbbbbbbbbbBlllllllll1111',
+  '~~~~~~~~~pppppPaaaAbbbbbbbbbbBBlllllllll1111',
+  '~~~~~~~~~~pppPpaaaAbbbbbbbbbBBllllllllll1111',
+  '~~~~~~~~~~pppPppaAbbbbbbbbbbBlllllllllll1111',
+  '~~~~~~~~~~pppPppaBbbbbbbbbbBBlllllllllll1111',
+  '~~~~~~~~~~ppPppppBbbbbbbbbbBllllllllllll1111',
+  '~~~~~~~~~~ppPppppBbbbbbbbBBlllllllllllll1111',
+  '~~~~~~~~~~ppPpppBbbbbbbbbBllllllllllllll1111',
+  '~~~~~~~~~pppPpppBbbbbbbBBlllllllllllllll1111',
+  '~~~~~~~~~ppPppppBbbbbbBBllllllllllllllll1111',
+  '~~~~~~~ppppPpppPbbbbBlllllllllllllllllll1111',
+  '~~~~~~ppppPppPbbbbBBllllllllllllllllllll1111',
+  '~~~~~ppppPppPbbbBBlllllllllllllllllll3333111',
+  '~~~~~pppPPpPllllllllllllllllllllllll33333111',
+  '~~~vvvvvvppllllllllllllllllllllllllll3333333',
+  '~~~vvvvvvvvvvvvvllllllllllllllllllll33333333',
+  '~~vvvvvvvvvvvvvvvv22222llllllllllllll3333333',
+  '~~vvvvvvvvvvvvvv222222222llllllllllll3333333',
+  '~~vvvvvvvvvvvv22222222222222lllllllll3333333',
+  '~~~vvvvv22222222222222222222222llllll3333333',
+  '~~2vvv222222222222222222222222222llll3333333',
+  '~22vv22222222222222222222222222222lll3333333',
+  '~~222222222222222222222222222233333333333333',
 ];
 // Lado del tablero (cuadrado) en baldosas y sus mitades. INV: única fuente del tamaño: la vista 3D (comun.js) y toque.js lo toman de aquí.
 export const N = MASK.length, MITAD = N / 2, MEDIO = MITAD - 0.5;
 
 export const CODE_TO_REGION = { c: 'caribe', a: 'antioquia', b: 'andina', s: 'santanderes', p: 'pacifico', l: 'llanos', v: 'vecino' };
 
+// Los vecinos por tierra. INV: las claves son los id de BORDERS (config.js): de ahí salen la tensión y los flujos de cada frontera.
+export const PAISES = { 1: 'venezuela', 2: 'peru', 3: 'brasil', 4: 'panama', v: 'ecuador' };
+
 // Capitales [fila, columna] (donde se agrupan los servicios y aparecen las protestas).
-const CAPITALS = { caribe: [4, 18], antioquia: [12, 12], andina: [16, 21], santanderes: [9, 20], pacifico: [20, 10], llanos: [15, 29], vecino: [28, 6] };
+const CAPITALS = { caribe: [5, 22], antioquia: [18, 19], andina: [24, 24], santanderes: [14, 27], pacifico: [28, 14], llanos: [26, 31], vecino: [37, 7] };
 
 // Ríos: `camino` son baldosas [columna, fila] de la fuente a la boca, en tramos rectos; `sigue` son puntos sueltos fuera del tablero. Los usa v3d/relieve.js.
 // INV: por donde pasa un río no se construye (t.rio) y el cauce no se sale de su baldosa: no moja el lote de al lado.
 export const CAUCES = [
-  { id: 'magdalena', ancho: 0.24, camino: [[14, 23], [14, 18], [16, 18], [16, 6], [17, 6], [17, 3]], sigue: [[17.6, 2.4], [17.8, 0], [17.8, -6]] },
-  { id: 'cauca', ancho: 0.18, camino: [[8, 22], [8, 13], [9, 13], [9, 10], [11, 10], [11, 8], [13, 8], [13, 7], [16, 7]], sigue: [] },
-  { id: 'atrato', ancho: 0.17, camino: [[5, 17], [5, 11], [6, 11], [6, 9]], sigue: [[7.4, 9.4], [7.6, 8.4]] },
-  { id: 'meta', ancho: 0.2, camino: [[27, 17], [30, 17], [30, 16], [33, 16], [33, 15], [35, 15]], sigue: [[38, 15.2], [43, 15.6], [49, 15.4]] },
-  { id: 'guaviare', ancho: 0.2, camino: [[24, 21], [27, 21], [27, 20], [30, 20], [30, 19], [34, 19]], sigue: [[36.5, 19.2], [42, 18.6], [49, 18.9]] },
-  { id: 'caqueta', ancho: 0.22, camino: [[15, 25], [18, 25], [18, 26], [21, 26], [21, 27], [24, 27], [24, 28], [27, 28]], sigue: [[29.5, 28.8], [34, 30.2], [41, 30.8], [49, 32]] },
+  { id: 'magdalena', ancho: 0.24, camino: [[15, 33], [15, 32], [17, 32], [17, 31], [18, 31], [18, 29], [19, 29], [19, 27], [20, 27], [20, 24], [21, 24], [21, 20], [23, 20], [23, 17], [24, 17], [24, 14], [25, 14], [25, 11], [24, 11], [24, 9], [22, 9], [22, 7], [21, 7], [21, 4]], sigue: [[21.5, 3.4], [21.8, 1], [21.8, -6]] },
+  { id: 'cauca', ancho: 0.18, camino: [[12, 31], [12, 30], [13, 30], [13, 26], [14, 26], [14, 24], [15, 24], [15, 23], [16, 23], [16, 20], [17, 20], [17, 15], [19, 15], [19, 13], [20, 13], [20, 11], [23, 11], [23, 10], [24, 10]], sigue: [] },
+  { id: 'atrato', ancho: 0.17, camino: [[13, 21], [12, 21], [12, 17], [11, 17], [11, 13]], sigue: [[11.5, 12.4], [11.6, 11.4]] },
+  { id: 'meta', ancho: 0.2, camino: [[28, 26], [29, 26], [29, 24], [31, 24], [31, 22], [34, 22], [34, 21], [37, 21], [37, 20], [39, 20]], sigue: [] },
+  { id: 'guaviare', ancho: 0.2, camino: [[24, 30], [25, 30], [25, 31], [31, 31], [31, 30], [34, 30], [34, 28], [38, 28], [38, 27], [39, 27]], sigue: [] },
+  { id: 'orinoco', ancho: 0.26, camino: [[39, 30], [39, 19]], sigue: [[40.4, 17.6], [42.5, 15.2], [48, 13.8], [57, 13.2]] },
+  { id: 'caqueta', ancho: 0.22, camino: [[15, 34], [19, 34], [19, 35], [24, 35], [24, 36], [29, 36], [29, 37], [33, 37], [33, 38], [36, 38]], sigue: [[38.5, 38.6], [43, 39.8], [49, 40.4], [57, 42]] },
+  { id: 'putumayo', ancho: 0.2, camino: [[13, 35], [16, 35], [16, 36], [23, 36], [23, 37], [26, 37], [26, 38], [29, 38], [29, 39], [32, 39], [32, 40], [36, 40]], sigue: [[38.5, 40.6], [42.5, 42.4], [47, 46], [51, 57]] },
 ];
 // La Amazonía es el sur de los Llanos (y la selva de fuera a esa altura). La usan el clima, las plantas, el color del suelo y la vista 2D.
-export const FILA_AMAZONIA = 21;
+export const FILA_AMAZONIA = 30;
 export const enAmazonia = (t) => t.region === 'llanos' && t.j > FILA_AMAZONIA;
 
 // Ruido determinista para que el mapa sea igual en cada partida.
@@ -72,42 +86,50 @@ export function hash(a, b = 0, c = 0) {
 // El campo: qué hay en cada baldosa construible que no es ciudad (letras de USOS, en campo.js; '.' es monte). En blanco: ciudad, cordillera, río, mar o tierra de fuera.
 // INV: a cada región le quedan de ciudad las baldosas que piden las empresas y los barrios de la partida más llena (tools/toque.prueba.js lo mide): si faltan, ocupacion.js deja empresas sin sitio.
 const SIEMBRA = [
-  '                           SSy      ',
-  '                         bby.y      ',
-  '                         bqCC       ',
-  '                         qqC        ',
-  '                         g          ',
-  '           gm                       ',
-  '          gg                        ',
-  '        bbg             u xx        ',
-  '     ..                   x.        ',
-  '    .X                    PP        ',
-  '    .X                    g.        ',
-  '   ..                  i  .g        ',
-  '   x. X               yu  gP   r    ',
-  '   .X O                  E       g  ',
-  '   .. .                  t       g. ',
-  '   x. X      k           f          ',
-  '  .x. .       k                   gg',
-  '  .       kk kr                 rgg.',
-  '  x      zzz k             q    r.g.',
-  '             r            qrgP      ',
-  '  .X         g k         Pq    rg.  ',
-  '  x.         r kg      P    qg.g.   ',
-  '  .x         h kP  gg.x..g.x...g    ',
-  '  x.        th   Pg.x.....x....     ',
-  '   .x        t gPx.X....x......     ',
-  '   x.q     .xgX    X.x.g.....       ',
-  '        ux ..x..gX    X......       ',
-  '          ..x.....x.X    X...       ',
-  '           ....x....x..X            ',
-  '              ....x.. ..X...        ',
-  '                  ...x......        ',
-  '                     .......        ',
-  '                        ....        ',
-  '                         ...        ',
-  '                         ..         ',
-  '                                    ',
+  '                                            ',
+  '   .                            y.y         ',
+  '                              y.y.          ',
+  '                            .SS.y           ',
+  '                            bbC.            ',
+  '                             C              ',
+  '                            C.              ',
+  '                            q               ',
+  '               gg           C               ',
+  '              ggm.         xx               ',
+  '            bbgg.mg       q.x               ',
+  '          . bbg.ggm.      qq                ',
+  '          . gg..gg.X Xrg. q.                ',
+  '          . g..gO     .q. q                 ',
+  '        ..x ..         .                    ',
+  '        ..X ..         .                    ',
+  '         .. ..                  P.g.        ',
+  '         ..  .                y rP.g        ',
+  '         x.. .          Pu      grP.g       ',
+  '         .xX            Puig    .P.gP.g     ',
+  '         .X  .            h E   r.g.g       ',
+  '          .              f htt rgr    .     ',
+  '         ..    k            t      g.g.     ',
+  '                                  g.g.g     ',
+  '                k                  g..g     ',
+  '                k                  .g..     ',
+  '                z k                g..g     ',
+  '                z k        qq      g..      ',
+  '                 k        Pqq               ',
+  '                 k       Pqgg.   x .X..     ',
+  '                 r r      g.x.x    ..x.     ',
+  '       .X     z    g gx..       ..X...X.    ',
+  '      qxu           g..x..x...x.....X...    ',
+  '     xx.x x   P   ggx...x...x....X...       ',
+  '     xx.  . xg.     .x..... ..X.....        ',
+  '         ..x.    x.      ...X....X...       ',
+  '                              ......        ',
+  '                           ..     .X.       ',
+  '                         .    ...           ',
+  '                            .    ....       ',
+  '                               .            ',
+  '                                 ....       ',
+  '                                  ...       ',
+  '                                            ',
 ];
 
 export function buildMap() {
@@ -120,7 +142,7 @@ export function buildMap() {
     for (let i = 0; i < cols; i++) {
       const ch = MASK[j][i];
       const region = CODE_TO_REGION[ch.toLowerCase()] ?? null;
-      const t = { i, j, ch, region, water: ch === '~', foreign: ch === '.', h: 0, idx: tiles.length, sierra: !!region && ch !== ch.toLowerCase(), rio: null, hito: null, siembra: SIEMBRA[j][i] };
+      const t = { i, j, ch, region, pais: PAISES[ch] ?? null, water: ch === '~', foreign: !region && ch !== '~', h: 0, idx: tiles.length, sierra: !!region && ch !== ch.toLowerCase(), rio: null, hito: null, siembra: SIEMBRA[j][i] };
       // Alturas de la vista 2D: la cordillera arriba, los Andes a media altura.
       if (t.sierra) t.h = 2;
       else if (region === 'andina' || region === 'santanderes' || region === 'antioquia') t.h = 1;
