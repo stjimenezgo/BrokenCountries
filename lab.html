@@ -79,6 +79,7 @@
         <button data-tab="sim" class="active">País</button>
         <button data-tab="scp">Estructura · Conducta · Desempeño</button>
         <button data-tab="debt">Deuda y prestamistas</button>
+        <button data-tab="fronteras">Fronteras y escuela</button>
         <button data-tab="laffer">Curva de Laffer</button>
         <button data-tab="mc">Tasa de países quebrados</button>
         <button data-tab="doc">Modelo matemático</button>
@@ -116,6 +117,17 @@
           <div class="card"><h3>Spread vs. probabilidad de default percibida</h3><canvas id="ch-spread"></canvas></div>
         </div>
         <div class="card"><h3>Prestamistas activos</h3><div class="table-wrap"><table id="lender-table"></table></div></div>
+      </section>
+
+      <section class="tab" id="tab-fronteras" hidden>
+        <p class="lead">Tensión con los cinco países vecinos, grupos armados que cruzan a refugiarse, coca y contrabando, desplazamiento, migración de entrada y de salida, y escolaridad. Las ecuaciones están en «Modelo matemático», sección 19. La partida de una persona corre con ellas; «En el terreno» y la mesa de varias personas, no; aquí se prenden aparte, y las pestañas de Laffer y de países quebrados corren sin ellas.</p>
+        <label class="inline"><input id="con-fronteras" type="checkbox"> Prenderlas (empieza la partida de nuevo)</label>
+        <div class="grid2" id="fr-graficas" hidden>
+          <div class="card"><h3>Tensión en cada frontera (0 a 100 %)</h3><canvas id="ch-tension"></canvas></div>
+          <div class="card"><h3>Grupos armados, cocaína y contrabando (año base = 100)</h3><canvas id="ch-armados"></canvas></div>
+          <div class="card"><h3>Personas al año: desplazadas, que entran y que se van (miles)</h3><canvas id="ch-migra"></canvas></div>
+          <div class="card"><h3>Años de estudio y cobertura en secundaria</h3><canvas id="ch-escuela"></canvas></div>
+        </div>
       </section>
 
       <section class="tab" id="tab-laffer" hidden>

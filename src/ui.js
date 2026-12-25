@@ -1,6 +1,6 @@
 // Interfaz del laboratorio: palancas, tablero de regiones, gráficas y experimentos.
 import { createWorld, step, setPolicy, actions } from './model.js';
-import { DEFAULT_POLICY, LEVERS, TOGGLES, SECTORS, SECTOR_KEYS, LENDER_TYPES } from './config.js';
+import { DEFAULT_POLICY, LEVERS, TOGGLES, SECTORS, SECTOR_KEYS, LENDER_TYPES, BORDERS } from './config.js';
 import { STRATEGIES, monteCarlo, lafferScan } from './experiments.js';
 import * as Debt from './debt.js';
 
@@ -92,7 +92,7 @@ function applyPreset(id) {
 function newGame() {
   stop();
   const seed = Number($('#seed').value) || 1;
-  ui.w = createWorld({ seed, policy: ui.policy });
+  ui.w = createWorld({ seed, policy: ui.policy, fronteras: $('#con-fronteras').checked });
   render();
 }
 
@@ -128,6 +128,7 @@ function bindControls() {
   try { ideo.value = localStorage.getItem('bc-ideology') ?? ''; } catch { /* sin almacenamiento */ }
   ideo.addEventListener('change', () => { try { localStorage.setItem('bc-ideology', ideo.value); } catch { /* sin almacenamiento */ } });
   $$('#tabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  $('#con-fronteras').addEventListener('change', newGame);
   $('#btn-laffer').addEventListener('click', runLaffer);
   $('#btn-mc').addEventListener('click', runMC);
   $('#btn-ablate').addEventListener('click', runAblation);
@@ -146,6 +147,7 @@ function exportGame() {
   const w = ui.w;
   const data = {
     version: 1,
+    fronteras: !!w.fr,
     ideology: $('#ideology').value || null,
     seed: w.seed,
     quarters: w.t,
@@ -181,6 +183,7 @@ function render() {
   if (ui.tab === 'sim') { renderKPIs(); renderMap(); renderSimCharts(); }
   if (ui.tab === 'scp') renderSCP();
   if (ui.tab === 'debt') renderDebt();
+  if (ui.tab === 'fronteras') renderFronteras();
 }
 
 function renderBanner() {
@@ -381,6 +384,19 @@ function renderSCP() {
   feed(lineChart('ch-lerner', SECTOR_KEYS.map((k) => ({ label: SECTORS[k].name, borderColor: SECTORS[k].color }))), L, SECTOR_KEYS.map((k) => h.map((r) => r.lerner[k])));
   feed(lineChart('ch-barrier', SECTOR_KEYS.map((k) => ({ label: SECTORS[k].name, borderColor: SECTORS[k].color })), { scales: { x: { ticks: { maxTicksLimit: 10 } }, y: {} } }),
     L, SECTOR_KEYS.map((k) => h.map((r) => r.barrier[k])));
+}
+
+function renderFronteras() {
+  $('#fr-graficas').hidden = !ui.w.fr;
+  if (!ui.w.fr) return;
+  const h = ui.w.hist, L = labelsOf(h), de = (f) => h.map((r) => f(r.fr)), b = h[0].fr, libre = { scales: { x: { ticks: { maxTicksLimit: 10 } }, y: {} } };
+  feed(lineChart('ch-tension', BORDERS.map((v, i) => ({ label: v.name, borderColor: PALETTE[i] })), { scales: { x: { ticks: { maxTicksLimit: 10 } }, y: pctAxis({ min: 0, max: 1 }) } }), L, BORDERS.map((v) => de((x) => x.tension[v.id])));
+  feed(lineChart('ch-armados', [{ label: 'Grupos armados', borderColor: PALETTE[2] }, { label: 'Combatientes al otro lado', borderColor: PALETTE[6] }, { label: 'Cocaína', borderColor: PALETTE[4] }, { label: 'Contrabando', borderColor: PALETTE[1] }], libre),
+    L, [de((x) => 100 * x.armados), de((x) => (100 * x.armados * x.refugio) / b.refugio), de((x) => 100 * x.cocaina), de((x) => (100 * x.contrabando) / b.contrabando)]);
+  feed(lineChart('ch-migra', [{ label: 'Desplazadas por la violencia', borderColor: PALETTE[2] }, { label: 'Extranjeros que entran', borderColor: PALETTE[0] }, { label: 'Se van, con educación superior', borderColor: PALETTE[6] }, { label: 'Se van, sin educación superior', borderColor: PALETTE[7] }], libre),
+    L, [de((x) => x.desplazados / 1e3), de((x) => x.entran / 1e3), de((x) => x.salenSuperior / 1e3), de((x) => x.salenResto / 1e3)]);
+  feed(lineChart('ch-escuela', [{ label: 'Años de estudio', borderColor: PALETTE[0], yAxisID: 'y' }, { label: 'Cobertura en secundaria', borderColor: PALETTE[4], yAxisID: 'y1' }],
+    { scales: { x: { ticks: { maxTicksLimit: 10 } }, y: { position: 'left' }, y1: pctAxis({ position: 'right', grid: { drawOnChartArea: false } }) } }), L, [de((x) => x.escolaridad), de((x) => x.cobertura)]);
 }
 
 function renderDebt() {

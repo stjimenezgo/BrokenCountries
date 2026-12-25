@@ -5,6 +5,7 @@ import { makeRng } from './rng.js';
 import { solveCournot } from './cournot.js';
 import * as Debt from './debt.js';
 import { parametrosDelMundo, anclasDelMundo, regionAnclada, subsistenciaPara } from './anclas.js';
+import { iniciarFronteras, pasoFronteras, ingresoFronteras, efectoContrabando, aprobacionFronteras, filaFronteras } from './fronteras.js';
 
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const sigmoid = (x) => 1 / (1 + Math.exp(-x));
@@ -102,7 +103,8 @@ function relocationProb(w, f) {
 // `anclas` arranca el motor en un año real y `parametros` le da un juego de parámetros aparte (src/anclas.js).
 // INV: sin ninguno de los dos, w.par trae los valores de config.js, w.ancla es null y el mundo es el de siempre.
 // INV: ni las anclas ni los parámetros consumen sorteos de w.rng.
-export function createWorld({ seed = 1, policy = {}, anclas, parametros } = {}) {
+// `fronteras: true` prende las fronteras, los grupos armados, la migración y la escolaridad (src/fronteras.js). Sin ella w.fr es null y nada cambia.
+export function createWorld({ seed = 1, policy = {}, anclas, parametros, fronteras = false } = {}) {
   const rng = makeRng(seed);
   const par = parametrosDelMundo(parametros), a = anclasDelMundo(anclas);
   const infA = a?.inflacion ?? P.inflTargetA, piT = infA / 4;
@@ -125,7 +127,7 @@ export function createWorld({ seed = 1, policy = {}, anclas, parametros } = {}) 
     calib: { laborScale: [], logA0: {}, otherRev: 0, formal0: 0.5, K0: {}, display: 1 },
     flow: { entries: 0, exits: 0, relocations: 0, fires: 0 }, totals: { entries: 0, exits: 0, relocations: 0, fires: 0 },
     hist: [], events: [], outcome: { default: null, lostElection: null, estallido: null },
-    policyHist: [], lenders: [], debt: null,
+    policyHist: [], lenders: [], debt: null, fr: null,
   };
   w.log = (kind, text) => {
     w.events.push({ t: w.t, kind, text });
@@ -215,6 +217,7 @@ export function createWorld({ seed = 1, policy = {}, anclas, parametros } = {}) 
   w.macro.poverty = P.poverty0;
   for (const f of w.firms) f.piHat = f.profit;
   Debt.initDebt(w);
+  if (fronteras) iniciarFronteras(w);
   record(w, fl, true);
   Object.assign(w.policy, policy);
   w.policyHist.push(snapshot(w.policy));
@@ -277,6 +280,7 @@ export function step(w) {
   updateMacro(w, fl);
   updateStrikes(w);
   updateRegions(w, fl);
+  if (w.fr) pasoFronteras(w);
   firmDynamics(w);
   updateBarriers(w);
   Debt.defaultDynamics(w);
@@ -356,22 +360,25 @@ function clearMarkets(w) {
   const bySector = Object.fromEntries(SECTOR_KEYS.map((k) => [k, []]));
   for (const f of w.firms) bySector[f.sector].push(f);
   const dNat = nationalDemand(w);
+  // Con fronteras, el tamaño del mercado sigue a la población y el importado compite con contrabando. Sin ellas los tres factores son 1.
+  const F = P.fronteras, pobNat = w.fr ? w.fr.pob ** F.mercado : 1, contra = w.fr ? efectoContrabando(w).costo : 1;
+  const pobReg = (r) => (w.fr ? r.N ** F.mercado * (1 - F.cierre.servicios * r.cierre) : 1);
   w.markets = {};
   for (const k of SECTOR_KEYS) {
     const S = SECTORS[k], sec = w.sectors[k], list = bySector[k];
     sec.n = list.length;
     if (S.kind === 'tradable') {
       const rel = w.relocated.filter((f) => f.sector === k);
-      const cF = w.calib.K0[k] * m.fxReal * (1 + pol.tariff);
+      const cF = w.calib.K0[k] * m.fxReal * (1 + pol.tariff) * contra;
       const relC = rel.map((f) => (neighborCost(w, f) * m.fxReal * (1 + pol.tariff)) / (1 - NEIGHBOR.transport));
       const costs = list.map((f) => f.c).concat(new Array(S.nForeign).fill(cF), relC);
-      const M = sec.M * g * dNat;
+      const M = sec.M * g * dNat * pobNat;
       const A = P.demandA / vatF, B = (P.demandA - 1) / M / vatF;
       const res = solveCournot(A, B, costs);
       list.forEach((f, i) => setOutput(w, f, res.P, res.q[i], g));
       rel.forEach((f, i) => { f.q = res.q[list.length + S.nForeign + i]; f.price = res.P; });
       let impQ = 0, impBill = 0;
-      for (let j = list.length; j < costs.length; j++) { impQ += res.q[j]; impBill += res.q[j] * costs[j]; }
+      for (let j = list.length; j < costs.length; j++) { impQ += res.q[j]; impBill += res.q[j] * (j < list.length + S.nForeign ? costs[j] / contra : costs[j]); }  // el arancel se cobra sobre el precio legal, sin la rebaja del contrabando
       sec.importQ = impQ;
       sec.importBill = impBill;
       sec.price = res.P;
@@ -382,7 +389,7 @@ function clearMarkets(w) {
       let hhiW = 0, Qtot = 0, pq = 0;
       for (const r of w.regions) {
         const loc = list.filter((f) => f.region === r.idx);
-        const M = r.Mserv * g * r.d;
+        const M = r.Mserv * g * r.d * pobReg(r);
         const A = P.demandA / vatF, B = (P.demandA - 1) / M / vatF;
         const costs = loc.map((f) => f.c);
         const res = solveCournot(A, B, costs);
@@ -435,11 +442,12 @@ function accounting(w) {
     fl.privVA += va;
     fl.sectorVA[f.sector] = (fl.sectorVA[f.sector] || 0) + va;
   }
+  const aduana = w.fr ? efectoContrabando(w).aduana : 1;  // lo que el contrabando deja recaudar en la frontera
   for (const k of SECTOR_KEYS) {
     const sec = w.sectors[k];
     if (SECTORS[k].kind !== 'tradable') continue;
-    fl.tariff += (pol.tariff / (1 + pol.tariff)) * sec.importBill;
-    fl.vat += pol.vat * sec.price * sec.importQ * P.consShare;
+    fl.tariff += (pol.tariff / (1 + pol.tariff)) * sec.importBill * aduana;
+    fl.vat += pol.vat * sec.price * sec.importQ * P.consShare * aduana;
   }
   fl.govVA = govShare(ex) * m.gdpTrendReal;
   fl.gdpReal = fl.privVA + fl.govVA;
@@ -464,7 +472,7 @@ function government(w, fl) {
   const settle = w.settlement * trendN;
   w.settlement = 0;
   const disc = (ex.transfers + ex.infra + ex.education + ex.security + ex.health + ex.fire) * trendN + settle;
-  const fixedSp = (ex.enforcement + ex.competition + P.inflexibleSpending) * trendN;
+  const fixedSp = (ex.enforcement + ex.competition + P.inflexibleSpending + (w.fr ? w.fr.costo : 0)) * trendN;
   const monet = pol.monetization * trendN;
   let interest = Debt.interestDue(w);
   let netNeed = disc + fixedSp + interest - revenue - monet;
@@ -529,7 +537,8 @@ function updateMacro(w, fl) {
   const s = d.status === 'normal' ? d.spread : 0.25;
   const dep = (m.inflQ - P.worldInflQ) + 0.6 * (s - m.prevSpread)
     - 0.25 * (Math.log(m.commodity) - Math.log(m.prevCommodity))
-    + 0.4 * m.monetQ + m.fxShockNext - 0.05 * Math.log(m.fxReal) + 0.012 * rng.normal();
+    + 0.4 * m.monetQ + m.fxShockNext - 0.05 * Math.log(m.fxReal) + 0.012 * rng.normal()
+    - (w.fr ? P.fronteras.cambio * (w.fr.dolares - w.fr.dolaresPrev) : 0);
   m.fxShockNext = 0;
   m.prevSpread = s;
   m.fx *= Math.exp(dep);
@@ -547,13 +556,13 @@ function updateMacro(w, fl) {
 
 function updateRegions(w, fl, calibrating = false) {
   const m = w.macro, ex = w.exec, g = growthFactor(w), a = focusWeights(w), rng = w.rng;
-  const income = (r, i) => (fl.wages[i] + fl.pubWages[i]) * m.realWage + fl.transfers[i] + fl.profitsHH[i];
+  const income = (r, i) => (fl.wages[i] + fl.pubWages[i]) * m.realWage + fl.transfers[i] + fl.profitsHH[i] + (w.fr ? ingresoFronteras(w, r) * m.gdpTrendReal : 0);
   const natRatio = sum(w.regions.map(income)) / sum(w.regions.map((r) => r.yTrend));
   w.regions.forEach((r, i) => {
     // Quien no consigue empleo en una empresa o en el Estado: una parte se rebusca
     // (informalidad de subsistencia) y el resto queda desempleado.
     const jobs = (fl.jobs[i] + fl.pubJobs[i]) * w.calib.laborScale[i];
-    r.lf = r.lfShare * sum(w.regions.map((x) => x.pop)) * (1 + w.par.gLF) ** w.t;
+    r.lf = r.lfShare * sum(w.regions.map((x) => x.pop)) * (1 + w.par.gLF) ** w.t * (w.fr ? r.N : 1);
     const out = clamp(1 - jobs / r.lf, 0, 0.9);
     const sub = r.subsistence ?? P.subsistence; // propia de la región solo con informalidad de ancla
     r.u = clamp((1 - sub) * out, 0.02, 0.5);
@@ -568,13 +577,14 @@ function updateRegions(w, fl, calibrating = false) {
     // Los bienes públicos se acercan lentamente a lo que el gasto (y su reparto regional) puede sostener.
     const reach = (k) => Math.sqrt((ex[k] * a[i]) / P.spendRef[k]);
     r.infra += P.infraSpeed * (r.infra0 * reach('infra') - r.infra);
-    r.hc += P.hcSpeed * (r.hc0 * reach('education') - r.hc);
+    if (w.fr) r.gEdu = (ex.education * a[i]) / P.spendRef.education;  // el capital humano lo lleva la escolaridad (src/fronteras.js)
+    else r.hc += P.hcSpeed * (r.hc0 * reach('education') - r.hc);
     r.sec = clamp(r.sec + P.secSpeed * (r.sec0 * reach('security') - r.sec), 0.05, 1.2);
     r.health = clamp(r.health + P.healthSpeed * (r.health0 * reach('health') - r.health), 0.05, 1.3);
     r.fire = clamp(r.fire + P.fireSpeed * (reach('fire') - r.fire), 0.02, 1.6);
     // Crimen: sube con desempleo y pobreza, baja con policía y justicia.
     const C = P.crime;
-    const crimeT = r.crimeBase * (r.u / r.u0) ** C.eU * (m.poverty / P.poverty0) ** C.ePov * (r.sec0 / r.sec) ** C.eSec;
+    const crimeT = r.crimeBase * (r.u / r.u0) ** C.eU * (m.poverty / P.poverty0) ** C.ePov * (r.sec0 / r.sec) ** C.eSec * (w.fr ? r.armados ** P.fronteras.violencia.crimen : 1);
     const before = r.crime;
     r.crime = clamp(r.crime + C.speed * (crimeT - r.crime), 0.05, 3);
     if (r.crime > 1.25 * r.crimeBase && before <= 1.25 * r.crimeBase) w.log('social', `Ola de robos y extorsión en ${r.name}: producir allí sale más caro.`);
@@ -730,7 +740,7 @@ function updateApproval(w, fl) {
   // Pobreza monetaria: sube con desempleo, informalidad e inflación; baja con transferencias.
   m.poverty = clamp(P.poverty0 + 0.9 * (m.uNat - P.targetUnemployment) + 0.4 * (m.informality - w.calib.informality0)
     + 0.3 * Math.max(0, m.inflA - 0.04) - 2.5 * (ex.transfers - 0.07) - 0.5 * (m.realWage - 1)
-    - 1.0 * (ex.health - 0.03) + 0.5 * sum(w.regions.map((r) => r.sick * r.pop)), 0.05, 0.8);
+    - 1.0 * (ex.health - 0.03) + 0.5 * sum(w.regions.map((r) => r.sick * r.pop)) + (w.fr ? P.fronteras.desplazados.pobreza * w.fr.transicion : 0), 0.05, 0.8);
   m.crimeIdx = sum(w.regions.map((r) => r.crime * r.pop)) / sum(w.regions.map((r) => r.crimeBase * r.pop));
   // Cada parte con su nombre, para que la pantalla pueda decir de dónde sale la aprobación. INV: se suman en este orden; otro orden cambia el último decimal y con él toda la partida.
   m.porque = {
@@ -738,6 +748,7 @@ function updateApproval(w, fl) {
     subsidios: 4 * (ex.transfers - 0.07), gasto: 3 * (ex.infra + ex.education + ex.security - 0.09), salud: 4 * (ex.health - 0.03),
     crimen: -1.0 * (m.crimeIdx - 1), paro: -4 * m.strike, impuestos: -5 * m.taxShock, recorte: -4 * w.austerity, deuda: d.status === 'default' ? -0.6 : 0,
   };
+  if (w.fr) m.porque.fronteras = aprobacionFronteras(w);
   const x = sum(Object.values(m.porque));
   const target = 0.45 + 0.33 * Math.tanh(x);
   m.approval = clamp(0.75 * m.approval + 0.25 * target, 0.02, 0.98);
@@ -807,6 +818,7 @@ function record(w, fl, initial = false) {
     fires: w.flow.fires ?? 0,
     sick: sum(w.regions.map((r) => r.sick * r.pop)),
   };
+  if (w.fr) row.fr = filaFronteras(w);
   if (prev && prev.rating !== row.rating && row.rating !== 'D') {
     const order = ['A-', 'BBB', 'BB+', 'BB-', 'B', 'CCC', 'CC', 'D'];
     const down = order.indexOf(row.rating) > order.indexOf(prev.rating);

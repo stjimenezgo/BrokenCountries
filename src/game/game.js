@@ -62,11 +62,11 @@ const H = { stats: {}, demand: {}, alerts: new Map(), reg: null, adv: new Map(),
 // ------------------------------------------------------------ partida
 
 // `mundo`: el de la mesa, que ya viene creado con sus reglas (mesa.js). Sin él, partida de una persona.
-function newGame({ seed = 1, preset = 'statu_quo', ideology = '', mundo = null } = {}) {
+function newGame({ seed = 1, preset = 'statu_quo', ideology = '', mundo = null, fronteras = true } = {}) {
   const S = STRATEGIES.find((s) => s.id === preset) ?? STRATEGIES[0];
   if (!mundo) mesa.terminar();
   terreno.terminar();
-  G.w = mundo ?? createWorld({ seed, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} } });
+  G.w = mundo ?? createWorld({ seed, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} }, fronteras });
   G.base = { ...G.w.policy };
   G.ideology = ideology;
   G.preset = preset;
@@ -367,6 +367,7 @@ function construirRegion(box) {
       <div><span class="k">Crimen <small>(base = 100)</small></span><b data-f="crimen"></b></div>
       <div><span class="k">Costo del capital</span><b data-f="rcap"></b></div>
       <div><span class="k">Demanda local</span><b data-f="d"></b></div>
+      ${G.w.fr ? '<div><span class="k">Grupos armados <small>(base = 100)</small></span><b data-f="armados"></b></div><div><span class="k">Desplazados al año</span><b data-f="desplaza"></b></div><div><span class="k">Años de estudio</span><b data-f="escolar"></b></div>' : ''}
       <div class="mal" data-f="epi" hidden><span class="k">Epidemia</span><b>${ic('virus')}activa</b></div>
     </div>
     <div class="sect">Bienes públicos <span>(Bogotá = 1)</span></div>
@@ -375,13 +376,13 @@ function construirRegion(box) {
     <div class="rg-mezcla" aria-hidden="true">${SECTOR_KEYS.map((k) => `<i data-sec="${k}" style="background:${SECTORS[k].color}"></i>`).join('')}</div>
     <div class="chips">${SECTOR_KEYS.map((k) => `<span data-sec="${k}"><i style="background:${SECTORS[k].color}"></i>${SECTOR_CORTO(k)} <b></b></span>`).join('')}</div>
     <div class="sect">Prioridad de inversión</div>
-    <div class="law"><div class="lab"><span>Infraestructura, policía, salud y bomberos</span><b id="focus-v"></b></div>
+    <div class="law"><div class="lab"><span>Infraestructura, educación, policía, salud y bomberos</span><b id="focus-v"></b></div>
       <input type="range" id="focus" min="0.25" max="3" step="0.25" value="1">
       <div class="hint">El total del gasto no cambia: lo que pongas aquí se lo quitas a las demás regiones.</div></div>`);
   const f = (n) => box.querySelector(`[data-f="${n}"]`);
   H.reg = {
     id: G.selected, vecino: false, ...refsCabeza(box),
-    f: { u: f('u'), inf: f('inf'), crimen: f('crimen'), rcap: f('rcap'), d: f('d'), epi: f('epi') },
+    f: { u: f('u'), inf: f('inf'), crimen: f('crimen'), rcap: f('rcap'), d: f('d'), epi: f('epi'), armados: f('armados'), desplaza: f('desplaza'), escolar: f('escolar') },
     med: Object.fromEntries(MEDIDORES.map(([k]) => { const m = box.querySelector(`.med[data-m="${k}"]`); return [k, { el: m, b: m.querySelector('b'), i: m.querySelector('.meter i') }]; })),
     mix: Object.fromEntries(SECTOR_KEYS.map((k) => [k, box.querySelector(`.rg-mezcla i[data-sec="${k}"]`)])),
     chip: Object.fromEntries(SECTOR_KEYS.map((k) => [k, box.querySelector(`.chips span[data-sec="${k}"] b`)])),
@@ -445,6 +446,7 @@ function renderRegion() {
     setText(R.pk, 'Desempleo'); setText(R.pb, pct(r.u));
     setText(R.f.u, pct(r.u)); setText(R.f.inf, pct(r.informality, 0)); setText(R.f.crimen, String(Math.round((r.crime / r.crimeBase) * 100)));
     setText(R.f.rcap, pct(r.rcap)); setText(R.f.d, String(Math.round(r.d * 100)));
+    if (w.fr) { setText(R.f.armados, String(Math.round(r.armados * 100))); setText(R.f.desplaza, `${num(r.desplaza * 100, 1)}\u00a0%`); setText(R.f.escolar, num(r.escolaridad, 1)); }
     R.f.epi.toggleAttribute('hidden', !(r.sick > 0.01));
     for (const [k, , max] of MEDIDORES) {
       const m = R.med[k], v = r[k], ratio = Math.max(0, Math.min(1, v / max));
@@ -975,7 +977,7 @@ function checkElection() {
 function exportGame() {
   const w = G.w;
   const data = {
-    version: 1, source: 'juego', ideology: G.ideology || null, preset: G.preset, seed: w.seed, quarters: w.t,
+    version: 1, source: 'juego', fronteras: !!w.fr, ideology: G.ideology || null, preset: G.preset, seed: w.seed, quarters: w.t,
     outcome: w.outcome, finalPolicy: w.policy, policyPath: w.policyHist,
     history: w.hist.map(({ t, gdp, growth, u, informality, poverty, inflation, debtGDP, spread, rating, status, deficit, approval, relocatedTotal, crime, strike }) =>
       ({ t, gdp, growth, u, informality, poverty, inflation, debtGDP, spread, rating, status, deficit, approval, relocatedTotal, crime, strike })),
@@ -1117,7 +1119,8 @@ const terreno = crearTerreno({
 });
 
 function empezarTerreno(seed = 1) {
-  newGame({ seed });
+  // Sin las fronteras: el país «sin tus decisiones» de toque/reglas.js corre sin ellas, y con las dos distintas no hacer nada ya cambiaría la aprobación.
+  newGame({ seed, fronteras: false });
   closeWins();
   setSpeed(0);
   terreno.empezar();
