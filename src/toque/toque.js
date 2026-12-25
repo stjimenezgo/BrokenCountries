@@ -22,7 +22,7 @@ const EN_EL_CAMPO = { agro: ['agro', 'de cultivos'], ganado: ['tienda', 'de gana
 const PORQUE = {
   empleo: ['el empleo', 'el desempleo'], pobreza: ['menos pobreza', 'la pobreza'], precios: ['los precios estables', 'la inflación'], crecimiento: ['una economía que crece', 'una economía que crece poco'],
   subsidios: ['los subsidios', 'el recorte de subsidios'], gasto: ['el gasto en educación, vías y policía', 'el recorte en educación, vías o policía'], salud: ['el gasto en salud', 'el recorte en salud'], crimen: ['menos crimen', 'el crimen'],
-  paro: ['', 'el paro'], impuestos: ['', 'los impuestos nuevos'], recorte: ['', 'el recorte de emergencia'], deuda: ['', 'no haber pagado la deuda'], fronteras: ['fronteras más tranquilas y menos desplazados', 'la tensión en las fronteras y los desplazados'], terreno: ['lo que hiciste en el mapa', 'el malestar en las regiones'], casas: ['', 'las casas dañadas sin reparar'],
+  paro: ['', 'el paro'], impuestos: ['', 'los impuestos nuevos'], recorte: ['', 'el recorte de emergencia'], deuda: ['', 'no haber pagado la deuda'], fronteras: ['menos tensión en las fronteras o menos desplazados', 'la tensión en las fronteras o los desplazados'], terreno: ['lo que hiciste en el mapa', 'el malestar en las regiones'], casas: ['', 'las casas dañadas sin reparar'],
 };
 
 export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
@@ -177,7 +177,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   function frontera() {
     if (!Q.w.fr) return '';
     const r = T.region, V = BORDERS.map((b, i) => ({ ...Q.w.fr.paises[i], T0: b.T0, toca: b.alcance[r.id] })).filter((v) => v.toca), n = Math.round(100 * r.armados);
-    return `<h3>Grupos armados${V.length ? ' y fronteras' : ''}</h3><ul class="tq-pesa"><li>Grupos armados: <b class="${n > 100 ? 'ba' : n < 100 ? 'su' : ''}">${n}</b> (al comenzar eran 100).</li><li>Cada año la violencia desplaza al <b>${num(100 * r.desplaza, 1)} %</b> de la gente.</li><li>La gente estudia en promedio <b>${num(r.escolaridad, 1)} años</b>.</li>
+    return `<h3>Grupos armados${V.length ? ' y fronteras' : ''}</h3><ul class="tq-pesa"><li>Fuerza de los grupos armados: <b class="${n > 100 ? 'ba' : n < 100 ? 'su' : ''}">${n}</b> (al comenzar, 100).</li><li>Cada año la violencia desplaza a <b>${num(1e4 * r.desplaza)}</b> de cada 10.000 personas.</li><li>La gente estudia en promedio <b>${num(r.escolaridad, 1)} años</b>.</li>
       ${V.map((v) => `<li>Frontera con ${v.name}: tensión de <b>${num(100 * v.T)}</b> sobre 100 (al comenzar, ${num(100 * v.T0)})${v.cerrada ? ', <b class="ba">cerrada</b>' : ''}.</li>`).join('')}</ul>`;
   }
   function delCampo({ tile, c }) {

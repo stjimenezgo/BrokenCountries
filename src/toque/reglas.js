@@ -98,6 +98,8 @@ export function crearPais({ w, oc, map, fenomenos = true }) {
   Q.dilema = Q.resumen = null; Q.politica0 = { ...w.policy };
   Q.llega = {}; Q.huellas = []; Q.cuenta = new Map();   // el gasto que ya le llega a la gente (correr), lo decidido en los dilemas y los puntos de aprobación por causa (anotar)
   const semilla = fenomenos === true ? w.seed : fenomenos;
+  // El mundo de este modo siempre es el de la semilla 1: sin esto, la crisis de un vecino caería el mismo trimestre en todas las partidas. sinDecidir pasa la misma semilla.
+  if (w.fr && semilla) w.fr.rng = makeRng(semilla * 6151 + 31);
   Q.azar = semilla ? { semilla, rng: makeRng(semilla * 7919 + 13), sitios: [...fijas.casas.values()].map((b) => b.tile), sin: 0 } : null;
   // El fenómeno del trimestre que viene se sortea desde ahora, para poder avisarlo. INV: el sorteo no mira nada de lo que se construye.
   Q.viene = Q.azar && sortear(Q.azar, w.t + 1);
@@ -588,7 +590,9 @@ export function trimestre(Q) {
   const partes = { ...w.macro.porque, terreno: 3 * terreno / 0.33, casas: 3 * casas / 0.33 }, orden = Object.entries(partes).filter(([, v]) => Math.abs(v) > 0.02).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
   Q.resumen = {
     t: w.t, aprobacion: [a0, w.macro.approval], suma: orden.filter(([, v]) => v > 0).slice(0, 3).map(([k]) => k), resta: orden.filter(([, v]) => v < 0).slice(0, 3).map(([k]) => k),
-    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, tramites, impuestos, ajuste, callado, humedad, avisos,
+    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, tramites, impuestos, ajuste, callado, humedad,
+    // Lo que llega de afuera (una frontera que se cierra, la crisis de un vecino) va primero: como aviso suelto casi nunca sale, porque `social` tiene prioridad y solo caben dos.
+    avisos: [...(w.fr ? w.events.filter((e) => e.t === w.t && e.kind === 'externo').map((e) => e.text) : []), ...avisos],
     ganas: familias.filter((f) => votaria(f) && !votaban.has(f)), pierdes: familias.filter((f) => !votaria(f) && votaban.has(f)),
     abren: w.firms.filter((f) => !habia.has(f.id)).length, cierran: [...habia].filter((id) => !w.firms.some((f) => f.id === id)).length,
   };

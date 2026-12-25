@@ -446,7 +446,7 @@ function renderRegion() {
     setText(R.pk, 'Desempleo'); setText(R.pb, pct(r.u));
     setText(R.f.u, pct(r.u)); setText(R.f.inf, pct(r.informality, 0)); setText(R.f.crimen, String(Math.round((r.crime / r.crimeBase) * 100)));
     setText(R.f.rcap, pct(r.rcap)); setText(R.f.d, String(Math.round(r.d * 100)));
-    if (w.fr) { setText(R.f.armados, String(Math.round(r.armados * 100))); setText(R.f.desplaza, `${num(r.desplaza * 100, 1)}\u00a0%`); setText(R.f.escolar, num(r.escolaridad, 1)); }
+    if (w.fr) { setText(R.f.armados, String(Math.round(r.armados * 100))); setText(R.f.desplaza, `${num(r.desplaza * 100, r.desplaza < 0.001 ? 2 : 1)}\u00a0%`); setText(R.f.escolar, num(r.escolaridad, 1)); }
     R.f.epi.toggleAttribute('hidden', !(r.sick > 0.01));
     for (const [k, , max] of MEDIDORES) {
       const m = R.med[k], v = r[k], ratio = Math.max(0, Math.min(1, v / max));

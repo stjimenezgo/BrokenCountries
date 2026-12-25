@@ -613,7 +613,7 @@ con $q_r$ la calidad, que se acerca a $(G^H_r/\bar G^H)^{0.33}$ al mismo ritmo $
 | Pobreza y crimen | Desplazados en transición y grupos armados |
 | Aprobación | $-0.10\,(D/D_0 - 1) - 0.2\,(\bar T - \bar T_0)$ se suma a $x_t$ (sección 12). $\bar T$ pondera cada frontera por su contrabando del año base |
 
-**En «En el terreno»** el mapa sigue a la región: las baldosas de coca siguen a $C_r$ y las de minería ilegal a $A_r$. Si el índice baja 5 % en un trimestre, cada baldosa de ese uso se va con probabilidad de 5 %; si sube, avanza sobre el monte vecino en la misma proporción, hasta 1,15 veces las del comienzo por el índice. En sentido contrario, sustituir la coca o sacar la minería ilegal del mapa sube la seguridad de la región, y con eso bajan los grupos armados y la coca. Los colegios que se construyen en el mapa suman a la calidad $q_r$.
+**En «En el terreno»** el mapa sigue a la región: las baldosas de coca siguen a $C_r$ y las de minería ilegal a $A_r$. Si el índice baja 5 % en un trimestre, cada baldosa de ese uso se va con probabilidad de 5 %; si sube, avanza sobre el monte vecino en la misma proporción. Además, aunque el índice no se mueva, cada baldosa toma otra de monte con probabilidad de 1 % por trimestre. El tope es 1,15 veces las del comienzo por el índice, redondeado hacia arriba. También hay efecto en sentido contrario: sustituir la coca o sacar la minería ilegal del mapa sube la seguridad de la región, y con eso bajan los grupos armados y la coca; si lo ilegal crece en el mapa, la seguridad baja. La suerte de las fronteras es distinta en cada partida y la misma para el país «sin tus decisiones». Los colegios que se construyen en el mapa suman a la calidad $q_r$.
 
 ### 19.10 De dónde sale cada número
 

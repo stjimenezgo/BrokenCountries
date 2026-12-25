@@ -78,16 +78,16 @@ export function pasarCampo(T, semilla) {
     flota.push({ tile: c.tile, texto: nombreDeUso(c), bueno: true });
   }
   if (semilla) {
-    const suerte = (c, n) => hash(c.tile.idx + 1, semilla * 31 + t, n);
+    const suerte = (c, n) => hash(c.tile.idx + 1, semilla * 31 + t, n), recien = new Set();   // recien: lo que volvió este trimestre no se va en el mismo pase
     for (const c of L) if (c.vuelve) {
       if (t > c.vuelve.hasta || c.obra) c.vuelve = null;
-      else if (c.uso === 'monte' && !cuidada(T, c.tile) && suerte(c, 611) < VUELVE) { volvio[c.vuelve.uso]++; c.uso = c.vuelve.uso; c.vuelve = null; flota.push({ tile: c.tile, texto: 'Volvieron', bueno: false }); }
+      else if (c.uso === 'monte' && !cuidada(T, c.tile) && suerte(c, 611) < VUELVE) { volvio[c.vuelve.uso]++; recien.add(c); c.uso = c.vuelve.uso; c.vuelve = null; flota.push({ tile: c.tile, texto: 'Volvieron', bueno: false }); }
     }
     for (const uso of ILEGAL) {
       const base = L.filter((c) => c.uso0 === uso).length, nivel = T.region[NIVEL[uso]] ?? 1, cambia = nivel / T.nivel[uso] - 1;
       T.nivel[uso] = nivel;
       let hay = L.filter((c) => c.uso === uso).length;
-      for (const c of L) if (c.uso === uso && !c.obra && suerte(c, 614) < -cambia) { c.uso = 'monte'; hay--; cede[uso]++; flota.push({ tile: c.tile, texto: uso === 'coca' ? 'Menos coca' : 'Se fue la mina', bueno: true }); }
+      for (const c of L) if (c.uso === uso && !c.obra && !recien.has(c) && suerte(c, 614) < -cambia) { c.uso = 'monte'; hay--; cede[uso]++; flota.push({ tile: c.tile, texto: uso === 'coca' ? 'Menos coca' : 'Se fue la mina', bueno: true }); }
       for (const c of L) if (c.uso === uso && !c.obra && hay < Math.ceil(base * TOPE * nivel) && suerte(c, 612) < AVANZA + Math.max(0, cambia)) {
         const D = [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([i, j]) => T.campo.get(T.map.at(c.tile.i + i, c.tile.j + j)?.idx)).filter((x) => x?.uso === 'monte' && !x.obra && !cuidada(T, x.tile));
         if (!D.length) continue;
@@ -101,8 +101,9 @@ export function pasarCampo(T, semilla) {
   if (listas.finca) avisos.push(listas.finca === 1 ? 'Una finca nueva empieza a producir.' : `${listas.finca} fincas nuevas empiezan a producir.`);
   if (volvio.coca) avisos.push('Volvieron a sembrar coca donde se arrancó.');
   if (volvio.minailegal) avisos.push('Volvieron las dragas a donde hubo un operativo.');
-  // El saldo del trimestre, sin decir la causa: el índice de la región también baja por el empleo o porque la coca se va a otra región.
-  if (avanza.coca !== cede.coca) avisos.push(avanza.coca > cede.coca ? 'La coca avanzó sobre el monte.' : 'Hay menos coca que hace tres meses.');
-  if (avanza.minailegal !== cede.minailegal) avisos.push(avanza.minailegal > cede.minailegal ? 'Se abrió otra mina ilegal.' : 'Hay menos minería ilegal que hace tres meses.');
+  // El saldo del trimestre, sin decir la causa: el índice de la región también baja por el empleo o porque la coca se va a otra región. En pasado: la Gaceta y la cinta los repiten varios trimestres.
+  // INV: «retrocedió» cuenta también lo que volvió, o saldría con las mismas baldosas de antes.
+  if (avanza.coca > cede.coca) avisos.push('La coca avanzó sobre el monte.'); else if (avanza.coca + volvio.coca < cede.coca) avisos.push('La coca retrocedió.');
+  if (avanza.minailegal > cede.minailegal) avisos.push('Se abrió otra mina ilegal.'); else if (avanza.minailegal + volvio.minailegal < cede.minailegal) avisos.push('La minería ilegal retrocedió.');
   return { flota, avisos };
 }
