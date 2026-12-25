@@ -13,7 +13,7 @@
 // INV: la malla usa la rejilla y la diagonal de relieve.js; aplicar() solo cambia COLOR bajo las baldosas ocupadas, nunca la altura.
 // TRAMPA: con ?congelar el cuadro trae dt = 0: los fundidos (capa, selección) saltan a su fin en vez de quedarse a medias.
 import * as THREE from 'three';
-import { PALETA, REGION_CODIGO, BIOMA_CODIGO, rampa, clamp } from './comun.js';
+import { MITAD, FILA_AMAZONIA, enAmazonia, PALETA, REGION_CODIGO, BIOMA_CODIGO, rampa, clamp } from './comun.js';
 
 const LAMINA = 0.08;
 const RADIO_ANILLO = 700;
@@ -57,7 +57,7 @@ export function crearTerreno(ctx) {
   const celdas = [];
   for (let gj = 0; gj < G - 1; gj++) for (let gi = 0; gi < G - 1; gi++) {
     if (!abierto) {
-      const cx = (xs[gi] + xs[gi + 1]) / 2 + 13, cz = (xs[gj] + xs[gj + 1]) / 2 + 13;
+      const cx = (xs[gi] + xs[gi + 1]) / 2 + MITAD, cz = (xs[gj] + xs[gj + 1]) / 2 + MITAD;
       if (!relieve.enBloque(Math.floor(cx), Math.floor(cz))) continue;
     }
     celdas.push(gj * (G - 1) + gi);
@@ -125,8 +125,8 @@ export function crearTerreno(ctx) {
   for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) {
     const t = map.at(i, j), c = relieve.clase(i, j), o = ((j - j0) * DW + (i - i0)) * 4;
     let reg = 0, bio = 0;
-    if (c === 'fuera') bio = j > 16 ? 10 : BIOMA_CODIGO.fuera;
-    else if (c !== 'mar') { reg = REGION_CODIGO[c]; bio = c === 'llanos' && j > 16 && t ? BIOMA_CODIGO.amazonia : BIOMA_CODIGO[c]; }
+    if (c === 'fuera') bio = j > FILA_AMAZONIA ? 10 : BIOMA_CODIGO.fuera;
+    else if (c !== 'mar') { reg = REGION_CODIGO[c]; bio = t && enAmazonia(t) ? BIOMA_CODIGO.amazonia : BIOMA_CODIGO[c]; }
     dat.set([reg, bio, 0, 0], o);
     bioDe[(j - j0) * DW + (i - i0)] = bio;
   }
@@ -196,7 +196,7 @@ float lin(float d, float w, float aa){ return 1.0 - smoothstep(w - aa, w + aa, d
       .replace('#include <color_fragment>', `#include <color_fragment>
 float gRiser = 0.0; float gTerr = 0.0; float gFade = 0.0; vec3 gN = vec3(0.0, 1.0, 0.0); vec3 gSuave = vec3(0.0, 1.0, 0.0);
 {
-  vec2 tcw = vWPos.xz + 13.0 - uOrigen;
+  vec2 tcw = vWPos.xz + ${MITAD}.0 - uOrigen;
   vec2 fl = floor(tcw); vec2 f = tcw - fl;
   bool dentro = tcw.x >= 0.0 && tcw.y >= 0.0 && tcw.x < uDims.x && tcw.y < uDims.y;
   ivec2 ci = ivec2(fl);
@@ -293,7 +293,7 @@ float gRiser = 0.0; float gTerr = 0.0; float gFade = 0.0; vec3 gN = vec3(0.0, 1.
       col *= vec3(1.0 + 0.16 * (m1 - 0.5) + 0.1 * (m0 - 0.5), 1.0, 1.0 - 0.18 * (m1 - 0.5) - 0.1 * (m0 - 0.5));   // matiz: parcelas más cálidas y más frías
       float alto = smoothstep(0.12, 0.35, y);
       float roca = smoothstep(0.20, 0.40, slope + 0.08 * (n1 - 0.5)) * alto;
-      col = mix(col, mix(ROCA, ROCA_S, rocaS) * (0.9 + 0.2 * n2), roca * 0.8);
+      col = mix(col, mix(ROCA, ROCA_S, rocaS) * (0.9 + 0.2 * n2), roca * mix(0.45 + 0.35 * rocaS, 0.8, fueraW));   // la cordillera del país es verde; la de Santander, de tierra roja
       float par = smoothstep(0.92, 1.12, y + 0.1 * (n1 - 0.5));
       col = mix(col, PARAMO * (0.92 + 0.16 * n1), par * (1.0 - 0.5 * roca) * (1.0 - fueraW));
       float sn = y - 1.45 + 0.10 * (n1 - 0.5) - 0.12 * slope;   // con más peso de la pendiente la nieve salía en jirones

@@ -1,21 +1,22 @@
 // Relieve fijo del país (A1). Una sola fuente de alturas para la malla del terreno, la cámara, los lotes y el rayo de selección.
 // INV: depende SOLO del mapa y de la calidad; nunca de w ni de qué baldosas están ocupadas.
 // INV: alturaEn(x, z) devuelve exactamente lo que dibuja la malla (misma diagonal por celda; ver terreno.js).
-// Coordenadas: baldosa (i, j) ocupa u ∈ [i, i+1] con u = x + 13; el centro de la baldosa es x = i − 12.5.
-// La rejilla es rectilínea y NO uniforme: S celdas por baldosa dentro del 0..26, 2 en las 2 baldosas de fuera más cercanas y 1 más lejos.
+// Coordenadas: baldosa (i, j) ocupa u ∈ [i, i+1] con u = x + MITAD; el centro de la baldosa es x = i − MEDIO.
+// La rejilla es rectilínea y NO uniforme: S celdas por baldosa dentro del 0..N, 2 en las 2 baldosas de fuera más cercanas y 1 más lejos.
 // NÚCLEO (regiones y vecino): superficie CONTINUA con pendiente acotada (|gx|+|gz| ≤ PEND). Cualquier baldosa puede ser un lote, así que el
 // desnivel de la huella (0,88 u) queda en ≤ ~0,1 u sin escalones ni juntas por baldosa. La subida acumulada es amplia porque la cota se calcula
 // como «el techo con esa pendiente desde las costas y los llanos lejanos» (campo macro, ver macro()), no baldosa por baldosa.
 // FUERA del núcleo no hay lotes: ahí sí hay montaña de verdad (macizos con crestas, cañadas que siguen los ríos).
 // TRAMPA: no volver a la terraza plana por baldosa: dejaba una rejilla visible (calle-rampa de 0,12 u) en toda la tierra sin lote.
 import * as THREE from 'three';
-import { hash } from '../map.js';
-import { N, LOTE, lerp, clamp, suave } from './comun.js';
+import { hash, CAUCES, baldosasDe } from '../map.js';
+import { MITAD, MEDIO, N, LOTE, lerp, clamp, suave } from './comun.js';
 
 const MONTANA = new Set(['antioquia', 'andina', 'santanderes']);
 const PEND = 0.1;                               // pendiente máxima del núcleo: la huella de un lote (0,88) varía ≤ 0,09 u (≤ 0,12 con el detalle)
+const PEND_SIERRA = 0.3;                        // dentro de la cordillera, donde no hay lotes
 const TECHO_MESETA = 0.86;                      // cota de las mesetas urbanas si la pendiente permite subir hasta ahí
-const TOPE_CELDAS_ALTO = 230;                   // 2·230² + anillo ≈ 106 mil triángulos: tope de terreno en alto (hay holgura en el presupuesto de calidad.js)
+const TOPE_CELDAS_ALTO = 246;                   // 2·246² + anillo ≈ 121 mil triángulos: tope de terreno en alto (hay holgura en el presupuesto de calidad.js)
 const RC = 4;                                   // celdas por baldosa del campo macro
 
 function vnoise(x, y, s = 0) {
@@ -31,48 +32,37 @@ function ridged(x, y) {
 }
 function fbm(x, y, s = 0) { return 0.55 * vnoise(x, y, s) + 0.3 * vnoise(x * 2.1, y * 2.1, s + 1) + 0.15 * vnoise(x * 4.3, y * 4.3, s + 2); }
 
-// Cauces en coordenadas de baldosa (u = columna, v = fila), de la fuente a la desembocadura. Nacen al pie de la cordillera y siguen hacia fuera
-// del mapa. Magdalena al Caribe, Meta y Guaviare a los Llanos, Caquetá a la Amazonía, Atrato al Pacífico.
+// Cauces: salen de CAUCES (map.js), que dice por qué baldosas pasa cada río. Aquí el camino se vuelve una curva: centros con un vaivén pequeño y dos
+// pasadas de recorte de esquinas, en coordenadas de baldosa (u = columna, v = fila), de la fuente a la desembocadura.
+// INV: la curva no se sale de sus baldosas (vaivén de 0,1 y el recorte va siempre por dentro): el lote de al lado no se moja.
 // `ancho` es el ancho en la desembocadura; el cauce nace angosto y se ensancha con la distancia recorrida (ver distRio).
-export const RIOS = [
-  { id: 'magdalena', ancho: 0.19, puntos: [[10.7, 18.4], [10.3, 15.6], [10.2, 13.0], [11.5, 10.8], [12.6, 9.0], [13.6, 7.4], [14.5, 5.9], [15.0, 4.2], [14.8, 2.2], [14.6, 0.2], [14.5, -3], [14.4, -9]] },
-  { id: 'meta', ancho: 0.19, puntos: [[18.4, 11.4], [19.6, 10.2], [21.5, 9.6], [24, 9.3], [27, 9.4], [30, 9.8], [34, 10.0], [39, 10.2]] },
-  { id: 'guaviare', ancho: 0.19, puntos: [[15.6, 18.6], [18, 19.2], [21, 19.0], [24, 18.6], [28, 18.2], [33, 17.8], [39, 17.6]] },
-  { id: 'caqueta', ancho: 0.19, puntos: [[12.6, 19.9], [14, 20.5], [16, 20.7], [18, 21.5], [19.5, 22.9], [20.3, 24.6], [21, 28], [22.2, 32], [22.8, 39]] },
-  { id: 'atrato', ancho: 0.16, puntos: [[7.2, 12.0], [6.5, 10.2], [6.1, 8.4], [5.9, 7.0], [5.8, 5.4]] },
-];
-for (const r of RIOS) {
-  r.cum = [0];
-  for (let k = 0; k < r.puntos.length - 1; k++) r.cum.push(r.cum[k] + Math.hypot(r.puntos[k + 1][0] - r.puntos[k][0], r.puntos[k + 1][1] - r.puntos[k][1]));
-  r.largo = r.cum[r.cum.length - 1];
-}
-
-// Cordilleras (ejes en baldosas): su amplitud y su ancho solo dan el RUMBO de la cresta ancha del núcleo y las lomas de fuera; el relieve del
-// núcleo lo manda la pendiente máxima, no estos números.
-const CORDILLERAS = [
-  { id: 'occidental', amp: 0.4, ancho: [1.0, 0.9], semilla: 3, pts: [[6.5, 5.7], [6.2, 8.2], [6.4, 10.6], [7.6, 12.8], [8.8, 15.2], [9.8, 17.6], [10.6, 20.2]] },
-  { id: 'central', amp: 0.5, ancho: [1.15, 1.15], semilla: 11, pts: [[13.3, 5.4], [12.7, 7.2], [12.1, 9.0], [11.3, 11.2], [10.4, 13.2], [10.2, 15.8], [10.6, 18.8]] },
-  { id: 'oriental', amp: 0.62, ancho: [1.8, 0.85], semilla: 19, pts: [[10.9, 19.8], [13.0, 17.9], [14.8, 16.3], [16.2, 14.4], [17.2, 12.4], [17.6, 10.2], [18.4, 8.2], [19.6, 6.4], [20.2, 4.4], [19.6, 2.8]] },
-];
-for (const c of CORDILLERAS) {
-  c.L = 0;
-  c.seg = [];
-  for (let k = 0; k < c.pts.length - 1; k++) {
-    const [ax, ay] = c.pts[k], [bx, by] = c.pts[k + 1], len = Math.hypot(bx - ax, by - ay);
-    c.seg.push({ ax, ay, dx: bx - ax, dy: by - ay, len, s0: c.L });
-    c.L += len;
+export const RIOS = CAUCES.map((r) => {
+  let puntos = baldosasDe(r).map(([i, j]) => [i + 0.5 + 0.2 * (hash(i, j, 71) - 0.5), j + 0.5 + 0.2 * (hash(i, j, 72) - 0.5)]).concat(r.sigue);
+  for (let k = 0; k < 2; k++) {
+    const f = [puntos[0]];
+    for (let q = 0; q < puntos.length - 1; q++) { const [a, b] = puntos[q], [c, d] = puntos[q + 1]; f.push([lerp(a, c, 0.25), lerp(b, d, 0.25)], [lerp(a, c, 0.75), lerp(b, d, 0.75)]); }
+    puntos = [...f, puntos[puntos.length - 1]];
   }
-}
-// Macizos de FUERA del país (sin lotes): Sierra Nevada de Santa Marta en la esquina noreste y la serranía oriental al borde este. Varias crestas.
+  const cum = [0];
+  for (let k = 0; k < puntos.length - 1; k++) cum.push(cum[k] + Math.hypot(puntos[k + 1][0] - puntos[k][0], puntos[k + 1][1] - puntos[k][1]));
+  const us = puntos.map((q) => q[0]), vs = puntos.map((q) => q[1]);
+  return { id: r.id, ancho: r.ancho, puntos, cum, largo: cum[cum.length - 1], caja: [Math.min(...us) - 3, Math.max(...us) + 3, Math.min(...vs) - 3, Math.max(...vs) + 3] };
+});
+
+// Cumbres con nieve de la cordillera [columna, fila, cuánto suben sobre la cresta, radio]: Sierra Nevada, Cocuy, Ruiz, Huila y los volcanes del sur.
+// Por aquí la cordillera baja y deja pasar la carretera [columna, fila]: La Línea, entre el valle del Cauca y el del Magdalena.
+const PASOS = [[12.5, 19]];
+const NEVADOS = [[21.6, 5.4, 0.95, 1.5], [25.4, 10.2, 0.6, 1.4], [12.2, 16.6, 0.75, 1.1], [12.0, 22.6, 0.6, 1.1], [11.0, 24.9, 0.45, 1.0]];
+// Macizos de FUERA del país (sin lotes): los Andes que siguen al noreste y al sur, y un macizo bajo al este. Varias crestas.
 const MACIZOS = [
-  { u: 23.4, v: 3.3, r: 2.6, amp: 1.35, sem: 71, satelites: [[-1.9, 1.5, 0.62, 1.5], [1.7, 1.2, 0.5, 1.3], [0.3, -1.9, 0.45, 1.2]] },
-  { u: 31.2, v: 3.2, r: 2.4, amp: 1.0, sem: 83, satelites: [[1.4, 2.8, 0.55, 1.6], [-0.6, 5.6, 0.5, 1.7], [0.9, 8.4, 0.45, 1.7]] },
-  { u: 32.4, v: 13.8, r: 3.0, amp: 0.8, sem: 97, satelites: [[1.0, 3.0, 0.5, 2.0], [-1.2, -3.2, 0.4, 1.8]] },
+  { u: 34.2, v: 7.4, r: 2.6, amp: 1.2, sem: 71, satelites: [[2.6, -1.6, 0.62, 1.5], [5.0, -2.6, 0.5, 1.3], [-1.4, 1.6, 0.4, 1.2]] },
+  { u: 9.0, v: 36.0, r: 2.6, amp: 1.2, sem: 83, satelites: [[1.4, 2.8, 0.6, 1.6], [2.2, 6.0, 0.5, 1.7], [-1.0, -2.0, 0.4, 1.3]] },
+  { u: 44.0, v: 24.0, r: 3.0, amp: 0.6, sem: 97, satelites: [[1.0, 3.0, 0.5, 2.0], [-1.2, -3.2, 0.4, 1.8]] },
 ];
 
 export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   const abierto = marco !== 'maqueta';
-  const dominio = abierto ? { i0: -12, j0: -12, i1: 38, j1: 38 } : { i0: 0, j0: 0, i1: N, j1: N };
+  const dominio = abierto ? { i0: -12, j0: -12, i1: N + 12, j1: N + 12 } : { i0: 0, j0: 0, i1: N, j1: N };
   const { i0, j0, i1, j1 } = dominio, DW = i1 - i0, DH = j1 - j0;
 
   // Subdivisión: S celdas por baldosa dentro del mapa; en alto baja a lo que quepa en el tope de triángulos.
@@ -87,7 +77,7 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   const tk = (i, j) => (j - j0) * DW + (i - i0);
 
   // ---- clase de cada baldosa del dominio: 'mar' | 'fuera' | id de región.
-  // Más allá del 0..26: al norte y al occidente siempre mar; al oriente y al sur, la tierra de fuera continúa donde el borde es tierra.
+  // Más allá del 0..N: al norte y al occidente siempre mar; al oriente y al sur, la tierra de fuera continúa donde el borde es tierra.
   const tipo = (i, j) => {
     const t = map.at(i, j);
     if (t) return t.water ? 'mar' : (t.region ?? 'fuera');
@@ -98,6 +88,9 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   const K = new Array(DW * DH);
   for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) K[tk(i, j)] = tipo(i, j);
   const claseDe = (i, j) => K[tk(clamp(i, i0, i1 - 1), clamp(j, j0, j1 - 1))];
+
+  // Baldosas sin lotes dentro de una región: la cordillera (montaña de verdad) y los ríos (valle).
+  const esSierra = (i, j) => !!map.at(i, j)?.sierra, esRio = (i, j) => !!map.at(i, j)?.rio;
 
   // ---- mesetas (fijas): el ~45 % más cercano a la capital de cada región de montaña, ordenado por map.byRegion
   const mesetas = new Set();
@@ -157,21 +150,28 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     return lerp(lerp(get(arr, bi, bj), get(arr, bi + 1, bj), tx), lerp(get(arr, bi, bj + 1), get(arr, bi + 1, bj + 1), tx), ty);
   };
 
-  // ---- cordilleras anchas (solo el rumbo de la cresta del núcleo) y macizos de fuera
-  const cordillera = (c, u, v, ws = 1) => {
-    let best = null, bd = 1e9;
-    for (const s of c.seg) {
-      const t = clamp(((u - s.ax) * s.dx + (v - s.ay) * s.dy) / (s.len * s.len));
-      const cx = s.ax + s.dx * t, cy = s.ay + s.dy * t, d = Math.hypot(u - cx, v - cy);
-      if (d < bd) { bd = d; best = { d, s: s.s0 + t * s.len, lado: u - cx }; }
+  // ---- la cordillera del núcleo y los macizos de fuera
+  // Cuánto se mete (u, v) dentro de la cordillera: 0 en el borde de la baldosa y fuera, hasta 1 adentro. Distancia exacta a la baldosa sin cordillera más cercana.
+  const adentro = (u, v) => {
+    const i = Math.floor(u), j = Math.floor(v);
+    if (!esSierra(i, j)) return 0;
+    let d = 1;
+    for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if ((a || b) && !esSierra(i + a, j + b)) {
+      const du = a < 0 ? u - i : a > 0 ? i + 1 - u : 0, dv = b < 0 ? v - j : b > 0 ? j + 1 - v : 0;
+      d = Math.min(d, Math.hypot(du, dv));
     }
-    const x = bd / ((best.lado >= 0 ? c.ancho[1] : c.ancho[0]) * ws);
-    if (x > 2.3) return 0;
-    const taper = suave(0, 1.6, best.s) * suave(0, 1.6, c.L - best.s);
-    const mod = 0.72 + 0.5 * vnoise(best.s * 0.55 + c.semilla, 0.5, 31);
-    return c.amp * Math.exp(-2 * x * x) * taper * mod;
+    return d;
   };
-  const cresta = (u, v) => { let s = 0; for (const c of CORDILLERAS) s += cordillera(c, u, v, 2.4); return s; };
+  // Alto de la montaña sobre el suelo: ladera desde el borde, cresta con picos y cañadas, y los nevados encima.
+  // INV: vale 0 en el borde de la baldosa de cordillera: el lote vecino conserva su pendiente.
+  const sierraEn = (u, v) => {
+    const d = adentro(u, v);
+    if (d <= 0) return 0;
+    let alto = 0.55 + 0.45 * vnoise(u * 0.7, v * 0.7, 31) + 0.75 * (ridged(u * 1.15 + 3, v * 1.15) - 0.55);
+    for (const [a, b, h, r] of NEVADOS) { const q = Math.hypot(u - a, v - b) / r; if (q < 2) alto += h * Math.exp(-1.6 * q * q); }
+    for (const [a, b] of PASOS) alto *= 1 - 0.85 * Math.exp(-(((u - a) ** 2 + (v - b) ** 2) / 0.3));
+    return Math.max(0.12, alto) * (1 - Math.exp(-3 * d)) * suave(0, 0.18, d);
+  };
   // Un macizo: cumbre principal y satélites [du, dv, fracción de amplitud, fracción de radio]; la cresta es ruido en cresta (varias aristas), no un cono.
   const macizo = (m, u, v) => {
     const pico = (cu, cv, amp, r, sem) => {
@@ -190,8 +190,8 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   const distRio = (u, v) => {
     let best = { d: 9, w: 0, s: 0 };
     const cmin = Math.max(celdaEn(u), celdaEn(v));
-    const lejos = suave(26, 34, Math.max(u, v)), mean = (0.18 + 0.35 * lejos) * (vnoise(u * 0.55, v * 0.55, 5) - 0.5) + 0.05 * Math.sin(u * 5.3 + v * 3.1);
-    for (const r of RIOS) for (let k = 0; k < r.puntos.length - 1; k++) {
+    const lejos = suave(N, N + 8, Math.max(u, v)), mean = (0.18 + 0.35 * lejos) * (vnoise(u * 0.55, v * 0.55, 5) - 0.5) + 0.05 * Math.sin(u * 5.3 + v * 3.1);
+    for (const r of RIOS) if (u > r.caja[0] && u < r.caja[1] && v > r.caja[2] && v < r.caja[3]) for (let k = 0; k < r.puntos.length - 1; k++) {
       const [ax, ay] = r.puntos[k], [bx, by] = r.puntos[k + 1];
       const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
       const t = clamp(((u - ax) * dx + (v - ay) * dy) / L2);
@@ -227,7 +227,8 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
       if ((cc === 'mar' || cc === 'fuera') && Math.hypot(u - (i + di + 0.5), v - (j + dj + 0.5)) < 1.12) { costa = true; break; }
     }
     let techo = 1e9;
-    if (MONTANA.has(c)) techo = esMeseta(i, j) ? TECHO_MESETA : 0.7 + 0.5 * cresta(u, v);
+    if (esRio(i, j)) techo = 0.03;                             // valle: sin este techo el cauce quedaría en alto y no se vería el agua
+    else if (MONTANA.has(c)) techo = esMeseta(i, j) ? TECHO_MESETA : 0.7;
     else if (c === 'vecino') techo = 0.2;
     else if (c === 'pacifico') techo = 0.6;
     else if (c === 'caribe') techo = 0.3;
@@ -236,8 +237,10 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     techoC[q] = techo;
   }
   {
-    const paso = PEND / RC, F = techoC;
-    const rel = (q, nb) => { if (valida[nb] && F[nb] + paso < F[q]) F[q] = F[nb] + paso; };
+    // Dentro de la cordillera no hay lotes: ahí el suelo puede subir más rápido y la meseta de un lado queda más alta que el valle del otro.
+    const F = techoC, paso = new Float32Array(CW * CH);
+    for (let b = 0; b < CH; b++) for (let a = 0; a < CW; a++) paso[b * CW + a] = (esSierra(Math.floor(cu(a)), Math.floor(cv(b))) ? PEND_SIERRA : PEND) / RC;
+    const rel = (q, nb) => { if (valida[nb] && F[nb] + paso[q] < F[q]) F[q] = F[nb] + paso[q]; };
     for (let ronda = 0; ronda < 2; ronda++) {
       for (let b = 0; b < CH; b++) for (let a = 0; a < CW; a++) {
         const q = b * CW + a; if (!valida[q]) continue;
@@ -347,7 +350,7 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     const tierra = suave(0.4, 0.62, cm);
     if (tierra > 0) {
       const dn = distNucleo(u, v), wf = suave(0.8, 3.4, dn);
-      let t = nucleoEn(u, v);
+      let t = nucleoEn(u, v) + sierraEn(u, v);
       if (wf > 0) t = lerp(t, fueraEn(u, v, dn), wf);
       h = lerp(h, t, tierra);
       h = Math.max(h, lerp(h, 0.04, tierra));      // sin hoyos bajo el nivel del mar tierra adentro (se verían como cráteres secos)
@@ -384,7 +387,7 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   us.push(i1);
   const G = us.length;                                        // vértices por lado
   const U = Float64Array.from(us);                             // búsqueda en doble precisión
-  const xs = Float32Array.from(us, (u) => u - 13);
+  const xs = Float32Array.from(us, (u) => u - MITAD);
   const H = new Float32Array(G * G), Hs = new Float32Array(G * G);   // Hs = sin ríos: la costa es solo la del mar
   // INV: ningún vértice de una baldosa del núcleo (borde incluido) queda bajo la orilla: la huella de un lote costero nunca se moja. El mar empieza en el
   // primer vértice fuera de la baldosa. (La interpolación de las esquinas convexas en diagonal dejaba el vértice de la esquina bajo el agua.)
@@ -412,7 +415,7 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   };
   // Altura y gradiente (dy/dx, dy/dz) por el plano del triángulo. Fuera de la rejilla se repite el borde (el anillo es plano).
   const evaluar = (x, z, out) => {
-    const [gi, fx, dx] = celda(x + 13), [gj, fz, dz] = celda(z + 13);
+    const [gi, fx, dx] = celda(x + MITAD), [gj, fz, dz] = celda(z + MITAD);
     const k = gj * G + gi;
     const Ha = H[k], Hb = H[k + 1], Hc = H[k + G], Hd = H[k + G + 1];
     let h, sx, sz;
@@ -429,13 +432,13 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   const normalEn = (x, z, out = new THREE.Vector3()) => { evaluar(x, z, _g); return out.set(-_g.x, 1, -_g.y).normalize(); };
   const tl = (a, b) => (typeof a === 'object' ? a : { i: a, j: b });
   const alturaLote = (a, b) => {
-    const t = tl(a, b), cx = t.i - 12.5, cz = t.j - 12.5, m = LOTE / 2;
+    const t = tl(a, b), cx = t.i - MEDIO, cz = t.j - MEDIO, m = LOTE / 2;
     let h = -Infinity;
     for (let p = -2; p <= 2; p++) for (let q = -2; q <= 2; q++) h = Math.max(h, alturaEn(cx + (p * m) / 2, cz + (q * m) / 2));
     return h + 0.004;
   };
   const pendiente = (a, b) => {
-    const t = tl(a, b), cx = t.i - 12.5, cz = t.j - 12.5, h0 = alturaEn(cx, cz);
+    const t = tl(a, b), cx = t.i - MEDIO, cz = t.j - MEDIO, h0 = alturaEn(cx, cz);
     let g = 0;
     for (const [p, q] of [[0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4], [0.3, 0.3], [-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3]]) g = Math.max(g, Math.abs(alturaEn(cx + p, cz + q) - h0) / Math.hypot(p, q));
     return Math.min(1, g);
@@ -480,7 +483,7 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
   }
   for (let k = 0; k < dCosta.length; k++) if (Hs[k] <= 0) dCosta[k] = -dCosta[k];
   const distanciaCosta = (x, z) => {
-    const [gi, fx] = celda(x + 13), [gj, fz] = celda(z + 13), k = gj * G + gi;
+    const [gi, fx] = celda(x + MITAD), [gj, fz] = celda(z + MITAD), k = gj * G + gi;
     return lerp(lerp(dCosta[k], dCosta[k + 1], fx), lerp(dCosta[k + G], dCosta[k + G + 1], fx), fz);
   };
 
@@ -496,7 +499,7 @@ export function crearRelieve(map, CAL, { marco = 'abierto' } = {}) {
     return false;
   };
   const meseta = (a, b) => { const t = tl(a, b), tt = map.at(t.i, t.j); return !!tt && mesetas.has(tt.idx); };
-  const capitalY = (id) => { const c = map.capitals[id]; return alturaEn(c.i - 12.5, c.j - 12.5); };
+  const capitalY = (id) => { const c = map.capitals[id]; return alturaEn(c.i - MEDIO, c.j - MEDIO); };
 
   return {
     S, dominio, rejilla: { G, H, xs, diag, dCosta, cuenta: cuentaTile },

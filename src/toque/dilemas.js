@@ -79,7 +79,7 @@ export const DILEMAS = {
   contratista(T) {
     const o = T.obras.find((x) => x.listaEn > T.w.t);
     if (!o) return null;
-    const O = R.OBRAS[o.tipo], la = o.tipo === 'via' ? 'la' : 'el', nombre = O.nombre.toLowerCase(), costo = Math.round(O.costo / 20) * 5;
+    const O = R.OBRAS[o.tipo], la = o.tipo === 'via' || o.tipo === 'estacion' ? 'la' : 'el', nombre = O.nombre.toLowerCase(), costo = Math.round(O.costo / 20) * 5;
     const demora = () => { o.listaEn++; return `Otro contratista toma ${la} ${nombre}. Se demora un trimestre más.`; };
     return {
       tile: o.tile, titulo: 'El contratista pide más plata', texto: `Quien construye ${la} ${nombre} en ${T.region.name} dice que subieron el cemento y el hierro.`,

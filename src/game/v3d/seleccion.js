@@ -1,7 +1,7 @@
 // Selección (A6): de un punto de pantalla (px CSS del canvas) a la baldosa del mapa.
 // Orden: 1) ficha de región (HTML, pegada a la capital), 2) raycast contra los edificios (servicios.edificios.pickables),
 // 3) marcha del rayo sobre relieve.alturaEn con bisección. El agua cuenta como suelo a y = 0 (se ve y se toca ahí).
-// Devuelve la baldosa de map.tiles (puede ser mar) o null si cae fuera del mapa de 26×26 o en el cielo.
+// Devuelve la baldosa de map.tiles (puede ser mar) o null si cae fuera del mapa o en el cielo.
 // INV: las fichas no reciben clics del DOM (pointer-events: none): rueda, arrastre y clic pasan por el canvas y por aquí,
 //      así una ficha no frena el zoom ni el paneo y un clic sobre ella elige su región.
 // Contorno de la región elegida (oro) y de la del puntero (blanco, más fino): cinta de geometría opaca sobre el borde de la región.
@@ -11,7 +11,7 @@
 // INV: material sin tonemapping (el oro sale exacto) y con depthTest normal; solo MSAA, nada de difuminados.
 // TRAMPA: vista3d.js solo avisa ponerSeleccion a terreno y etiquetas; etiquetas.ponerSeleccion reenvía aquí. ponerHover sí llega a todos.
 import * as THREE from 'three';
-import { aBaldosa, clamp, facil } from './comun.js';
+import { MITAD, MEDIO, aBaldosa, clamp, facil } from './comun.js';
 import { N, PASO as LADO } from '../../toque/interior.js';
 
 const Y_MAX = 2.1, Y_MIN = -0.05, PASO = 0.08;   // la tierra más alta mide ~1,7; el agua es el suelo en y = 0
@@ -53,16 +53,17 @@ export function crearSeleccion(ctx) {
   // ------------------------------------------------------------ contorno de región
   // Tramos del borde de la región (aristas de baldosa con vecina de otra región, mar o fuera del mapa), cada 0,25 u.
   function tramos(id) {
-    const out = [], cap = map.capitals[id], c = cap ? { x: cap.i - 12.5, z: cap.j - 12.5 } : { x: 0, z: 0 };
+    const out = [], cap = map.capitals[id], c = cap ? { x: cap.i - MEDIO, z: cap.j - MEDIO } : { x: 0, z: 0 };
     let rMax = 0;
-    for (const t of map.byRegion[id] ?? []) {
+    for (const t of map.tiles) {
+      if (t.region !== id) continue;
       const hIn = relieve.alturaLote(t);
       for (const [di, dj] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
         const v = map.at(t.i + di, t.j + dj);
         if (v && v.region === id) continue;
         const hOut = v ? relieve.alturaLote(v) : -Infinity;
         // arista: extremos en el borde de la baldosa (x = i − 13 … i − 12)
-        const x0 = di ? t.i - 13 + (di > 0 ? 1 : 0) : t.i - 13, z0 = dj ? t.j - 13 + (dj > 0 ? 1 : 0) : t.j - 13;
+        const x0 = di ? t.i - MITAD + (di > 0 ? 1 : 0) : t.i - MITAD, z0 = dj ? t.j - MITAD + (dj > 0 ? 1 : 0) : t.j - MITAD;
         const sx = di ? 0 : 1, sz = dj ? 0 : 1;
         const n = Math.round(1 / MUESTRA);
         for (let k = 0; k < n; k++) {
@@ -176,7 +177,7 @@ export function crearSeleccion(ctx) {
       if (!r) return null;
       let q = suelo ? null : r.intersectObjects(ed?.pickables ?? [], false).find((h) => ed.baldosaDeInstancia(h.object, h.instanceId) === t.idx)?.point;
       if (!q) { const o = r.ray.origin, d = r.ray.direction; if (d.y > -1e-4) return null; q = p.copy(d).multiplyScalar((relieve.alturaLote(t) + 0.012 - o.y) / d.y).add(o); }
-      const x = Math.floor((q.x - t.i + 12.5) / LADO + N / 2), y = Math.floor((q.z - t.j + 12.5) / LADO + N / 2);
+      const x = Math.floor((q.x - t.i + MEDIO) / LADO + N / 2), y = Math.floor((q.z - t.j + MEDIO) / LADO + N / 2);
       return x < 0 || y < 0 || x >= N || y >= N ? null : y * N + x;
     },
     // Punto del mundo bajo el píxel ({x, y, z}) o null: lo usan las pruebas.

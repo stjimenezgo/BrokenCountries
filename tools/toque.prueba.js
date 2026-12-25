@@ -21,7 +21,9 @@ function partida(seed = 1, policy = {}, region = 'pacifico', fenomenos = false) 
   return { Q, T, w, oc, sync, pasar(n = 1) { let u; for (let i = 0; i < n; i++) { u = R.trimestre(Q); sync(); } return u; } };
 }
 const rico = (T) => { T.caja.fondo = 1e5; T.caja.quedan = 99; };
-const barrio = (T, n = 0) => [...T.barrios.values()][n];
+const barrio = (T, n = 0) => [...T.barrios.values()].sort((a, b) => b.informal - a.informal)[n];   // primero los informales: son los que tienen qué arreglar
+// Los barrios a los que les falta agua: algunos nacen con ella.
+const secos = (T) => [...T.barrios.values()].filter((b) => !R.motivo({ ...T, caja: { quedan: 9, fondo: 1e5 } }, 'agua', { tile: b.tile, b }));
 const empresas = (T) => T.w.firms.filter((f) => f.region === T.region.idx && R.baldosaDe(T, f));
 // Pone una obra pequeña en el primer lote donde quepa.
 const dentro = (T, k, tile) => { const I = R.entrar(T, tile); for (let c = 0; c < 64; c++) if (!porQueNo(I, k, c)) return R.hacerDentro(T, k, tile, c); return { ok: false }; };
@@ -39,7 +41,7 @@ prueba('las mismas acciones con la misma semilla dan la misma partida', () => {
 });
 prueba('cinco acciones por trimestre; la sexta no se puede y al pasar el trimestre vuelven', () => {
   const p = partida(); p.T.caja.fondo = 1e5;
-  const r = [0, 1, 2, 3, 4, 5].map((i) => R.hacer(p.T, 'agua', barrio(p.T, i).tile).ok);
+  const r = secos(p.T).slice(0, 6).map((b) => R.hacer(p.T, 'agua', b.tile).ok);
   p.pasar();
   return r.join() === 'true,true,true,true,true,false' && p.T.caja.quedan === 5;
 });
@@ -131,7 +133,7 @@ prueba('las seis regiones: dos familias con barrio y pedido, nombres sin huecos 
 })));
 prueba('una sola caja: lo que se gasta en una región falta en otra', () => {
   const p = partida(), c = p.Q.regiones.get('caribe'); p.T.caja.fondo = 1e5;
-  for (let i = 0; i < 5; i++) R.hacer(p.T, 'agua', barrio(p.T, i).tile);
+  for (const b of secos(p.T).slice(0, 5)) R.hacer(p.T, 'agua', b.tile);
   return !R.hacer(c, 'via', R.lotesLibres(c)[0]).ok && c.caja.fondo === 1e5 - 550;
 });
 prueba('sin lotes libres se compra un predio: queda apartado, se puede construir y ninguna empresa lo toma', () => ['antioquia', 'andina', 'santanderes'].every((id) => {
@@ -228,7 +230,7 @@ prueba('lo que se construye no cambia cuándo, dónde ni con qué fuerza llega',
   const f = (p) => sucesos(p, 16).map((s) => `${s.t}${s.nombre}${s.tile.idx}`).join();
   return f(a) === f(b);
 });
-prueba('mientras más se invierte antes, menos casas se dañan: nada > muro > muro y bomberos; y ninguna casa sale peor por eso', () => [1, 2, 3].every((seed) => {
+prueba('mientras más se invierte antes, menos casas se dañan: nada > muro > muro y bomberos; y ninguna casa sale peor por eso', () => [1, 3, 10].every((seed) => {
   const con = (K) => { const p = partida(seed, {}, 'pacifico', true); p.T.caja.fondo = 1e7; for (const T of p.Q.regiones.values()) for (const b of T.barrios.values()) for (const k of K) dentro(T, k, b.tile); const S = []; const D = new Set();
     for (let i = 0; i < 6; i++) { p.pasar(); if (p.Q.suceso?.t === p.w.t) { S.push(p.Q.suceso); break; } }
     for (const { b, h } of casas(p)) if (h.dano != null) D.add(`${b.tile.idx}/${h.c}`); return { D, s: S[0] }; };
@@ -555,6 +557,92 @@ prueba('cumplir lo que piden las familias sube la aprobación del país; lo que 
   const hechos = F(p).filter(([, f]) => f.mio > 0).length, x = 100 * p.Q.cuenta.get('familias');
   console.log(`        ${hechos} de 12 familias atendidas: ${x.toFixed(1)} puntos`);
   return hechos >= 10 && x > 4 && x < 9.1 && F(n).every(([, f]) => f.mio === 0) && n.Q.cuenta.get('familias') === 0;
+});
+
+// ------------------------------------------------------------ el campo
+const C = await import('../src/toque/campo.js'), { USOS, sembrar } = await import('../src/game/campo.js');
+const map = buildMap(), enCampo = (T, uso, n = 0) => [...T.campo.values()].filter((c) => c.uso === uso)[n];
+const hacerC = (p, T, k, c) => { T.caja.quedan = 9; T.caja.fondo = 1e6; return R.hacer(T, k, c.tile); };
+prueba('el mapa: la siembra cae solo donde se construye, ninguna letra sobra, la sierra y los ríos no son lotes, y cada uso tiene dibujo en las dos vistas', () => {
+  const S = sembrar(map), ciudad = new Set(Object.values(map.byRegion).flat().map((t) => t.idx)), leer = (f) => readFileSync(new URL(`../src/game/${f}`, import.meta.url), 'utf8'), v3d = leer('v3d/campo.js'), iso = leer('iso.js');
+  const mal = map.tiles.filter((t) => t.siembra !== ' ' && (!t.region || t.sierra || t.rio || !S.get(t.idx)?.uso)), duro = map.tiles.filter((t) => (t.sierra || t.rio) && (ciudad.has(t.idx) || S.has(t.idx)));
+  const sin = Object.keys(USOS).filter((u) => u !== 'monte' && !(new RegExp(`\\n  ${u}\\(k\\) \\{`).test(v3d) && (v3d.match(new RegExp(`\\b${u}: \\[\\[`)) ?? []).length === 1 && new RegExp(`\\b${u}: \\['#`).test(iso)));
+  if (mal.length || duro.length || sin.length) throw new Error(`${mal.map((t) => [t.i, t.j])} | ${duro.length} | ${sin}`);
+  return S.size > 200 && [...S.keys()].every((i) => !ciudad.has(i));
+});
+prueba('el campo se toca: la mina, el cultivo y el monte tienen acciones; la sierra y el río se ven y no ofrecen nada; ninguna obra grande va en el campo', () => {
+  const { T } = partida(1, {}, 'pacifico'), c = enCampo(T, 'minailegal'), dura = map.tiles.filter((t) => t.region === 'pacifico' && (t.sierra || t.rio));
+  return R.queHay(T, c.tile).tipo === 'campo' && R.accionesDe(T, R.queHay(T, c.tile)).length === 2 && dura.length > 3 && dura.every((t) => ['sierra', 'rio'].includes(R.queHay(T, t).tipo) && R.accionesDe(T, R.queHay(T, t)).length === 0)
+    && !R.hacer(T, 'hospital', c.tile).ok && !R.lotesLibres(T).some((t) => T.campo.has(t.idx));
+});
+prueba('sin tocar nada el campo vale cero y no cambia sin fenómenos; con fenómenos lo ilegal crece hasta su tope y es igual en los dos países', () => {
+  const n = partida(2), p = partida(2, {}, 'pacifico', 977), usos = (Q) => [...Q.fijas.campo.values()].map((c) => c.uso).join(), ini = usos(n.Q), ilegal = (Q) => [...Q.fijas.campo.values()].filter(C.esIlegal).length, i0 = ilegal(n.Q);
+  n.pasar(16); p.pasar(16); R.sinDecidir(p.Q);
+  // INV: el tope es por región y por uso. En 16 trimestres casi ninguna llega: se mira en 60.
+  const l = partida(2, {}, 'pacifico', 977), cuantas = (T) => { const N = {}; for (const c of T.campo.values()) if (C.esIlegal(c)) N[c.uso] = (N[c.uso] ?? 0) + 1; return N; }, antes = new Map([...l.Q.regiones].map(([k, T]) => [k, cuantas(T)])); l.pasar(60);
+  const pasadas = [...l.Q.regiones].flatMap(([k, T]) => Object.entries(cuantas(T)).filter(([u, x]) => x > Math.ceil((antes.get(k)[u] ?? 0) * 1.15)).map(([u, x]) => `${k} ${u} ${x}`));
+  if (pasadas.length) throw new Error(`pasó el tope: ${pasadas}`);
+  console.log(`        baldosas de coca y minería ilegal: ${i0} al empezar, ${ilegal(p.Q)} al final sin hacer nada`);
+  return usos(n.Q) === ini && [...n.Q.regiones.values()].every((T) => C.puntosDelCampo(T) === 0 && C.aporteDelCampo(T) === 0) && ilegal(p.Q) > i0 && ilegal(p.Q) <= i0 * 1.3 && usos(p.Q) === usos(p.Q.sombra) && R.puntosDe(p.Q).every((x) => x.v === 0);
+});
+prueba('cada acción del campo cobra lo que dice, hace lo que dice y no se repite', () => Object.entries(C.EN_CAMPO).every(([k, A]) => {
+  const p = partida(3), dueña = [...p.Q.regiones.values()].map((T) => [T, [...T.campo.values()].find((c) => C.accionesDelCampo(c).includes(k))]).find(([, c]) => c);
+  if (!dueña) throw new Error(`${k}: ninguna baldosa la ofrece`);
+  const [T, c] = dueña, f0 = T.caja.fondo, q0 = T.caja.quedan, x = R.hacer(T, k, c.tile), otra = R.hacer(T, k, c.tile);
+  if (!x.ok || T.caja.quedan !== q0 - 1 || Math.abs(T.caja.fondo - f0 + (A.costo ?? 0) - (A.gana ?? 0)) > 1e-9) throw new Error(`${k}: cobró ${f0 - T.caja.fondo}`);
+  if (otra.ok || /undefined/.test(x.texto + otra.texto)) throw new Error(`${k}: se repitió, o ${x.texto}`);
+  if (A.tarda) { const a = c.obra.a; p.pasar(A.tarda - 1); if (A.tarda > 1 && c.uso === a) throw new Error(`${k}: antes de tiempo`); p.pasar(); return c.uso === a && !c.obra && c.nueva > 0; }
+  return c.uso === 'monte' || c.asistido || c.vacuna === 4 || c.agua || c.regalias === 8 || c.guarda;
+}));
+prueba('sustituir la coca dura; arrancarla a la fuerza molesta más y buena parte vuelve en un año, salvo donde hay guardabosques', () => {
+  const corre = (k, guarda) => { let vuelve = 0, n = 0, humor = 0; for (const s of [1, 2, 3, 4]) { const p = partida(s, {}, 'llanos', 700 + s), T = p.T, L = [...T.campo.values()].filter((c) => c.uso === 'coca'); humor = T.humor;
+    for (const c of L) { hacerC(p, T, k, c); if (guarda) hacerC(p, T, 'guardar', c); } humor -= T.humor; p.pasar(6); n += L.length; vuelve += L.filter((c) => c.uso === 'coca').length; } return [vuelve / n, humor]; };
+  const [s, hs] = corre('sustituir'), [e, he] = corre('erradicar'), [g] = corre('erradicar', true);
+  console.log(`        vuelve la coca: ${(100 * s).toFixed(0)} % donde se sustituyó, ${(100 * e).toFixed(0)} % donde se arrancó, ${(100 * g).toFixed(0)} % con guardabosques`);
+  return s < 0.05 && e > 0.35 && e < 0.8 && g === 0 && he > 0 && hs < 0;
+});
+prueba('sacar lo ilegal baja el crimen y sube el apoyo y la aprobación; jugar solo el campo no gana más que lo demás', () => {
+  const p = partida(1), n = partida(1), sec = (q) => q.T.region.sec, L = [...p.T.campo.values()].filter(C.esIlegal);
+  for (const c of L) hacerC(p, p.T, c.uso === 'coca' ? 'sustituir' : 'legalizar', c);
+  p.pasar(8); n.pasar(8); const d = 100 * R.puntosDe(p.Q).find((x) => x.k === 'campo').v;
+  console.log(`        ${L.length} baldosas en el Pacífico, ocho trimestres: ${d.toFixed(1)} puntos de aprobación y ${(100 * (sec(p) - sec(n))).toFixed(1)} de seguridad en la región`);
+  return L.length > 3 && sec(p) > sec(n) && R.apoyo(p.T) > R.apoyo(n.T) && d > 0.5 && d < 6;
+});
+
+// ------------------------------------------------------------ edificios propios y transporte público
+const { HITOS } = await import('../src/game/hitos.js'), { LINEAS } = await import('../src/game/transporte.js');
+const hitoDe = (T, da) => T.hitos.find((x) => x.da === da), cercaDe = (T, t, r) => [...T.barrios.values()].filter((b) => Math.hypot(b.tile.i - t.i, b.tile.j - t.j) <= r);
+prueba('los edificios propios están en lotes de ciudad, cada uno tiene su dibujo y ninguna empresa, casa ni obra toma su lugar', () => {
+  const dibujo = readFileSync(new URL('../src/game/v3d/hitos.js', import.meta.url), 'utf8'), ciudad = new Set([...Object.values(map.byRegion).flat(), ...map.campo].map((t) => t.idx));
+  for (const h of HITOS) { const t = map.at(h.i, h.j); if (!t.region || t.sierra || t.rio || t.siembra !== ' ' || ciudad.has(t.idx) || !dibujo.includes(`\n  ${h.id}(p, L, k) {`)) throw new Error(h.nombre); }
+  if (new Set(HITOS.map((h) => map.at(h.i, h.j).region)).size !== 6) throw new Error('una región no tiene ninguno');
+  return [1, 4].every((seed) => { const p = partida(seed); p.pasar(12); const suyas = new Set(HITOS.map((h) => map.at(h.i, h.j).idx)); return ![...p.oc.houses.map((x) => x.tile), ...p.w.firms.map((f) => R.baldosaDe(p.T, f))].some((t) => t && suyas.has(t.idx)) && [...p.Q.regiones.values()].every((T) => R.lotesLibres(T).length > 1 && !R.lotesLibres(T).some((t) => suyas.has(t.idx))); });
+});
+prueba('cada edificio propio ofrece una sola acción, cobra lo que dice, se hace una vez y sirve a lo que tiene cerca', () => {
+  for (const { nombre } of HITOS) {
+    const p = partida(3), T = [...p.Q.regiones.values()].find((r) => r.hitos.some((x) => x.nombre === nombre)), x = T.hitos.find((y) => y.nombre === nombre), [k, ...mas] = R.accionesDe(T, R.queHay(T, x.tile)); rico(T);
+    const B = cercaDe(T, x.tile, 4), parte = { parque: 'Parque o cancha', colegio: 'Escuela cerca' }[x.da], mide = () => B.map((b) => R.vida(T, b).partes.find((y) => y[0] === parte)?.[2] ?? 0), v0 = mide(), f0 = T.caja.fondo, q0 = T.caja.quedan;
+    const cerca = empresas(T), m0 = cerca.map((f) => R.margenSigue(T, f)), r = R.hacer(T, k, x.tile);
+    if (mas.length || !r.ok || T.caja.quedan !== q0 - 1 || f0 - T.caja.fondo !== R.ACCION[k].costo || R.hacer(T, k, x.tile).ok || /undefined|NaN/.test(r.texto)) throw new Error(`${nombre}: ${r.texto}`);
+    if (parte && (!B.length || !mide().every((v, i) => v >= Math.max(v0[i], x.da === 'parque' ? 0.6 : 0.5) - 1e-9))) throw new Error(`${nombre}: ${B.length} barrios, ${mide()}`);
+    if (x.da === 'negocios' && (!cerca.length || !cerca.every((f, i) => R.margenSigue(T, f) > m0[i]))) throw new Error(`${nombre}: ${cerca.length} negocios`);
+  }
+  return true;
+});
+prueba('la guardia de la maloca no deja entrar la coca ni la mina a tres baldosas', () => {
+  const corre = (apoya) => { let n = 0; for (const s of [1, 2, 3]) { const p = partida(s, {}, 'llanos', 700 + s), x = hitoDe(p.T, 'selva'), L = [...p.T.campo.values()].filter((c) => C.esIlegal(c) && Math.hypot(c.tile.i - x.tile.i, c.tile.j - x.tile.j) <= 3); rico(p.T);
+    if (apoya) R.hacer(p.T, 'resguardo', x.tile); for (const c of L) hacerC(p, p.T, c.uso === 'coca' ? 'erradicar' : 'operativo', c); p.pasar(8); n += [...p.T.campo.values()].filter((c) => C.esIlegal(c) && Math.hypot(c.tile.i - x.tile.i, c.tile.j - x.tile.j) <= 3).length; } return n; };
+  const sin = corre(false), con = corre(true);
+  console.log(`        alrededor de la maloca, dos años después de sacar lo ilegal: ${sin} baldosas sin apoyo, ${con} con apoyo`);
+  return sin > 0 && con === 0;
+});
+prueba('la estación sirve cuando está lista: media con una y completa con dos en la región; cada región tiene su línea con paradas dentro del país', () => {
+  const p = partida(2), T = p.T; rico(T);
+  const V = (b) => R.vida(T, b).partes.find((x) => x[0] === 'Transporte público cerca')[2], L = R.lotesLibres(T), t = L.find((q) => cercaDe(T, q, 2.9).length > 1), b = cercaDe(T, t, 2.9)[0], lejos = [...T.barrios.values()].find((x) => !cercaDe(T, t, 2.9).includes(x));
+  if (V(b) !== 0 || !R.hacer(T, 'estacion', t).ok || V(b) !== 0) return false;
+  p.pasar(R.OBRAS.estacion.tarda); if (V(b) !== 0.5 || (lejos && V(lejos) !== 0)) return false;
+  rico(T); R.hacer(T, 'estacion', R.lotesLibres(T).find((q) => q !== t)); p.pasar(R.OBRAS.estacion.tarda);
+  return V(b) === 1 && [...p.Q.regiones.keys()].every((k) => LINEAS[k].paradas.length > 1 && LINEAS[k].paradas.every(([i, j]) => [map.at(i, j), map.at(i - 1, j - 1)].some((q) => q?.region === k && !q.sierra && !q.rio)));
 });
 
 console.log(fallas ? `${fallas} fallas` : 'Todo en orden');

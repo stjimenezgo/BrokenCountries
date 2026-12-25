@@ -11,7 +11,7 @@
 // INV: lee CAL.ondas en cada cuadro (el gobernador lo cambia en vivo) y todo el tiempo sale de cuadro.t (congelable).
 // TRAMPA: fuera del dominio del relieve (abierto) la profundidad vale «hondo»; se funde en 4,5 baldosas para no ver el borde.
 import * as THREE from 'three';
-import { N, clamp } from './comun.js';
+import { MITAD, N, clamp } from './comun.js';
 import { MAR_LEJANO } from './luz.js';
 
 const VS = `
@@ -122,7 +122,7 @@ float crestas(vec2 p, float a, float px){
 
 // Tinte del río de una baldosa (ij = índice de baldosa, con la textura de regiones en NearestFilter).
 vec3 tintRio(vec2 ij){
-  int c = int(texture2D(uRegiones, clamp((ij + 0.5) / 26.0, 0.5 / 26.0, 25.5 / 26.0)).r * 255.0 + 0.5);
+  int c = int(texture2D(uRegiones, clamp((ij + 0.5) / ${N}.0, 0.5 / ${N}.0, ${N - 0.5} / ${N}.0)).r * 255.0 + 0.5);
   return uRio[c < 8 ? c : 0];
 }
 
@@ -171,7 +171,7 @@ void main(){
   cuerpo = mix(cuerpo, mix(uMedio, uSomero, 0.55) * 1.25, clamp(crestas(p, lf, px), 0.0, 1.0));   // cresta = tramo más claro y turquesa
   // Río: verde-turquesa hondo con el matiz del bioma (mezcla bilineal de las 4 baldosas vecinas: sin costura en el borde de región).
   if (rio > 0.01) {
-    vec2 t = p + 13.0 - 0.5, f = fract(t), i0 = floor(t);
+    vec2 t = p + ${MITAD}.0 - 0.5, f = fract(t), i0 = floor(t);
     vec3 tr = mix(mix(tintRio(i0), tintRio(i0 + vec2(1.0, 0.0)), f.x), mix(tintRio(i0 + vec2(0.0, 1.0)), tintRio(i0 + vec2(1.0)), f.x), f.y);
     cuerpo = mix(cuerpo, mix(tr, tr * 0.62, smoothstep(0.03, 0.30, d)), rio);
   }
@@ -252,7 +252,7 @@ export function crearAgua(ctx) {
   const { relieve, CAL, U } = ctx;
   const abierto = ctx.marco !== 'maqueta';
   const { i0, j0, i1, j1 } = relieve.dominio;
-  const x0 = i0 - 13, z0 = j0 - 13, x1 = i1 - 13, z1 = j1 - 13;
+  const x0 = i0 - MITAD, z0 = j0 - MITAD, x1 = i1 - MITAD, z1 = j1 - MITAD;
 
   // ---- textura de profundidad: altura del relieve (m) remuestreada a una rejilla uniforme de media precisión.
   const res = clamp(Math.round(CAL.subdiv), 4, 8);            // muestras por baldosa
@@ -314,7 +314,7 @@ export function crearAgua(ctx) {
     const pos = [], idx = [];
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
       if (!relieve.enBloque(i, j)) continue;
-      const b = pos.length / 3, x = i - 13, z = j - 13;
+      const b = pos.length / 3, x = i - MITAD, z = j - MITAD;
       pos.push(x, 0, z, x + 1, 0, z, x, 0, z + 1, x + 1, 0, z + 1);
       idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3);
     }

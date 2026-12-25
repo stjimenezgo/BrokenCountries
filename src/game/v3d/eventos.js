@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { SECTORS } from '../../config.js';
 import { hash } from '../map.js';
-import { PALETA, aMundo, clamp, lerp, suave, facil, colorDe } from './comun.js';
+import { MEDIO, PALETA, aMundo, clamp, lerp, suave, facil, colorDe } from './comun.js';
 import { Pool, matriz, crearPiezas, escalaMin } from './humo.js';
 
 const DUR_LLAMA = 8000, DUR_HUMO = 12000, RUTA_EXTRA = 1500;   // llamas 0-8 s, humo hasta 12 s, ruta hasta llegada + 1,5 s
@@ -332,7 +332,7 @@ export function crearEventos(ctx) {
 
   // ------------------------------------------------------------ ciclo
   function limpiar() { for (const f of incendios.values()) humo()?.quitar(f.humoH); incendios.clear(); gruas.clear(); camiones.clear(); }
-  const enTile = (tile, tipo, regionId) => ({ tipo, x: tile.i - 12.5, z: tile.j - 12.5, regionId });
+  const enTile = (tile, tipo, regionId) => ({ tipo, x: tile.i - MEDIO, z: tile.j - MEDIO, regionId });
 
   const api = {
     aplicar(c) {

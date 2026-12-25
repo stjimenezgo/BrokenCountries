@@ -60,6 +60,7 @@
 .en-dentro .v3d-capa { display: none; }   /* los nombres de las regiones estorban por dentro */
 .en-dentro #toque-obras { flex-wrap: wrap; justify-content: center; }
 .en-dentro #toque-obras button { min-width: 5.5rem; padding: 0.4rem 0.35rem; font-size: 0.82rem; } .en-dentro #toque-obras svg { width: 1.35rem; height: 1.35rem; }
+.tq-campo { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; } .tq-campo button { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.6rem; font-size: 0.88rem; } .tq-campo svg { width: 1rem; height: 1rem; }
 .tq-partes .medio { color: var(--ink2); } .tq-partes .medio svg, .tq-partes .medio em { color: var(--warn); }
 .tq-tira { display: none; }
 .tq-suceso { margin-bottom: 0.9rem; padding: 0.75rem 0.85rem; border: 2px solid var(--bad); border-radius: 0.7rem; } .tq-suceso h3 { display: flex; align-items: center; gap: 0.45rem; margin: 0; } .tq-suceso svg { width: 1.3rem; height: 1.3rem; color: var(--bad); } .tq-suceso small { color: var(--ink2); } .tq-suceso p { margin: 0.4rem 0 0; font-size: 0.94rem; } .tq-suceso button { width: 100%; margin-top: 0.6rem; min-height: 2.4rem; }

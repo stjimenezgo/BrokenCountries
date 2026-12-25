@@ -1,7 +1,7 @@
 // El clima de cada región y las casas que salen de él. Lo leen la vista 3D (casas.js, viviendas.js, interior.js, edificios.js), las fichas de «en el terreno» y sus reglas (toque/reglas.js).
 // INV: el motor no lee esto. TRAMPA: `temp` y `hum` mueven el juego (cuánto vale cada cosa y cuántas casas se dañan). La misma casa da siempre el mismo tipo (sale de hash).
 // temp (°C) y hum (% de humedad relativa): promedio del año, redondeado, de las estaciones del IDEAM en las ciudades de `de`.
-import { hash } from './map.js';
+import { hash, enAmazonia } from './map.js';
 
 export const CLIMA = {
   caribe: { temp: 29, hum: 81, de: 'Barranquilla', texto: 'Calor todo el año y brisa del mar. Se busca la sombra: corredores, terrazas y techos de palma.', pobres: ['palma', 'palma', 'tabla'], buenas: ['corredor', 'colonial', 'terraza'] },
@@ -13,7 +13,7 @@ export const CLIMA = {
   // La mitad sur de la región: otra tierra y otras casas, el mismo clima en la ficha.
   amazonia: { pobres: ['palafitoPalma', 'palma'], buenas: ['maloca', 'tambo'] },
 };
-export const zonaDe = (t) => (t.region === 'llanos' && t.j > 16 ? 'amazonia' : t.region);
+export const zonaDe = (t) => (enAmazonia(t) ? 'amazonia' : t.region);
 
 // Cómo se llama cada tipo en la ficha de la casa. INV: una entrada por cada tipo de CLIMA y un dibujo con el mismo nombre en v3d/casas.js.
 export const CASAS = {
