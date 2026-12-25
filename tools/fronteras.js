@@ -13,7 +13,7 @@ const fila = (nombre, ws, cols) => console.log(nombre.padEnd(26) + cols.map(([, 
 const cabeza = (cols) => console.log(''.padEnd(26) + cols.map(([n]) => n.padStart(9)).join(''));
 const h = (f) => (w) => f(w.hist.at(-1));
 
-const general = [['PIB', h((r) => r.gdp), 0], ['desemp', h((r) => 100 * r.u)], ['pobreza', h((r) => 100 * r.poverty)], ['aprob', (w) => 100 * media(w.hist.map((r) => r.approval))], ['deuda', h((r) => 100 * r.debtGDP)], ['crimen', h((r) => 100 * r.crime)],
+const general = [['PIB', h((r) => r.gdp), 0], ['desemp', h((r) => 100 * r.u)], ['pobreza', h((r) => 100 * r.poverty)], ['aprob', h((r) => 100 * r.approval)], ['deuda', h((r) => 100 * r.debtGDP)], ['crimen', h((r) => 100 * r.crime)],
   ['impago%', (w) => (w.outcome.default != null ? 100 : 0)], ['pierde%', (w) => (w.outcome.lostElection != null ? 100 : 0)], ['estall%', (w) => (w.outcome.estallido != null ? 100 : 0)]];
 console.log(`Sin tocar palancas, ${N} semillas, trimestre ${T}`);
 cabeza(general);
@@ -23,7 +23,7 @@ fila('con fronteras', base, general);
 
 const f = (g) => h((r) => g(r.fr));
 const cols = [['T.Venez', f((x) => 100 * x.tension.venezuela)], ['T.Ecuad', f((x) => 100 * x.tension.ecuador)], ['armados', f((x) => 100 * x.armados)], ['refugio', f((x) => 100 * x.refugio)], ['cocaina', f((x) => 100 * x.cocaina)], ['contrab', f((x) => 100 * x.contrabando)],
-  ['despl.k', f((x) => x.desplazados / 1e3), 0], ['entran.k', f((x) => x.entran / 1e3), 0], ['sal.sup', f((x) => x.salenSuperior / 1e3), 0], ['sal.res', f((x) => x.salenResto / 1e3), 0], ['escolar', f((x) => x.escolaridad), 2], ['superior', f((x) => 100 * x.superior)], ['poblac', f((x) => 100 * x.poblacion)], ['PIB', h((r) => r.gdp), 0], ['aprob', (w) => 100 * media(w.hist.map((r) => r.approval))]];
+  ['despl.k', f((x) => x.desplazados / 1e3), 0], ['entran.k', f((x) => x.entran / 1e3), 0], ['sal.sup', f((x) => x.salenSuperior / 1e3), 0], ['sal.res', f((x) => x.salenResto / 1e3), 0], ['escolar', f((x) => x.escolaridad), 2], ['superior', f((x) => 100 * x.superior)], ['poblac', f((x) => 100 * x.poblacion)], ['PIB', h((r) => r.gdp), 0], ['aprob', h((r) => 100 * r.approval)]];
 console.log(`\nCon fronteras, moviendo una palanca, trimestre ${T}`);
 cabeza(cols);
 fila('sin tocar', base, cols);

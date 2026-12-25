@@ -640,10 +640,10 @@ con $q_r$ la calidad, que se acerca a $(G^H_r/\bar G^H)^{0.33}$ al mismo ritmo $
 
 | Sin tocar palancas | PIB | Desempleo | Pobreza | Aprobación | Impago | Estallido |
 |---|---|---|---|---|---|---|
-| Trimestre 16, sin el bloque | 1.737 | 10,9 % | 34,8 % | 44,7 % | 1 % | 2,5 % |
-| Trimestre 16, con el bloque | 1.736 | 11,0 % | 34,9 % | 44,5 % | 1 % | 3,5 % |
-| Trimestre 40, sin el bloque | 1.947 | 13,1 % | 39,2 % | 38,7 % | 34 % | 48 % |
-| Trimestre 40, con el bloque | 1.920 | 13,6 % | 40,3 % | 37,8 % | 42 % | 60 % |
+| Trimestre 16, sin el bloque | 1.737 | 10,9 % | 34,8 % | 41,4 % | 1 % | 2,5 % |
+| Trimestre 16, con el bloque | 1.736 | 11,0 % | 34,9 % | 41,0 % | 1 % | 3,5 % |
+| Trimestre 40, sin el bloque | 1.947 | 13,1 % | 39,2 % | 28,3 % | 34 % | 48 % |
+| Trimestre 40, con el bloque | 1.920 | 13,6 % | 40,3 % | 25,4 % | 42 % | 60 % |
 
 En el primer gobierno casi no se nota. A diez años el país que no hace nada queda peor: cuando la economía se daña, crecen los grupos armados, el desplazamiento y la fuga, y eso la daña más.
 
