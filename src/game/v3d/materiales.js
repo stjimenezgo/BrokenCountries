@@ -494,6 +494,9 @@ function trabajar(R, ms) {
   if (R.colaIdx >= R.cola.length) { R.cola.length = 0; R.colaIdx = 0; }
 }
 
+// Termina de una vez lo encolado: lo usa preparar() (vista3d.js), porque el primer cuadro reemplaza una foto donde las ciudades ya están completas.
+export function* vaciarCola(ctx, ahora) { const R = ciudad(ctx); R.ahora = ahora; while (R.cola.length) { trabajar(R, 4); yield; } }
+
 // Registra las piezas de un Grupo para el picking: idx de baldosa por (lote, id). Con idx < 0 no se registra.
 export function registrar(R, grupo, idx) {
   for (const p of grupo.piezas) R.meta.get(p.lote)?.set(p.id, idx);

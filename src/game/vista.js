@@ -36,7 +36,7 @@ function opcionesDe(prueba) {
 // Un archivo que no llega (un corte de la red) se vuelve a pedir: mientras tanto se juega con la foto (espera.js). A la octava vez se pasa a la clásica.
 async function traerModulo() {
   for (let k = 1; ; k++) {
-    try { return await import('./v3d/vista3d.js?v=2'); } catch (e) { if (k === 8 || !(e instanceof TypeError)) throw e; }   // TypeError: no llegó; lo demás es un error del archivo
+    try { return await import('./v3d/vista3d.js'); } catch (e) { if (k === 8 || !(e instanceof TypeError)) throw e; }   // TypeError: no llegó; lo demás es un error del archivo
     await new Promise((f) => setTimeout(f, 3000));
   }
 }

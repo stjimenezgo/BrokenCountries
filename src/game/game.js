@@ -2,7 +2,7 @@
 import { createWorld, step, setPolicy, actions } from '../model.js';
 import { DEFAULT_POLICY, LEVERS, TOGGLES, SECTORS, SECTOR_KEYS, LENDER_TYPES, REGIONS, BORDERS, NEIGHBOR, P } from '../config.js';
 import { STRATEGIES } from '../experiments.js';
-import { crearVista, preferenciaVista } from './vista.js?v=2';
+import { crearVista, preferenciaVista } from './vista.js';
 import { VistaEnEspera } from './espera.js';
 import { leerPrueba } from './escenas.js';
 import { advise } from './advisors.js';
@@ -1339,7 +1339,7 @@ async function traerVista(opciones = {}) {
   clearTimeout(lenta);
   if (en3D) {
     let visto = null;
-    for (let k = 0; k < 3 && visto !== espera.cambios; k++) { visto = espera.cambios; nueva.oc.continuar(espera.oc); await nueva.preparar(G.w); }
+    for (let k = 0; k < 3 && visto !== espera.cambios; k++) { visto = espera.cambios; nueva.oc.continuar(espera.oc); await nueva.preparar(G.w, performance.now() - 2000); }   // 2 s atrás: los edificios de la foto ya están en pie, no se levantan otra vez
     if (visto !== espera.cambios) { nueva.oc.continuar(espera.oc); nueva.sync(G.w); }
   } else {
     soloCon3D();

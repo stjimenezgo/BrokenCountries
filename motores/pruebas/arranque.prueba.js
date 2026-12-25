@@ -1,10 +1,10 @@
-// El arranque rápido depende de dos cosas hechas de antemano (herramientas/arranque): la lista de módulos que pide index.html y las fotos del mapa.
+// El arranque rápido depende de dos cosas hechas de antemano (herramientas/arranque): los módulos que index.html pide y las fotos del mapa.
 // Estas pruebas se ponen rojas cuando una de las dos se queda atrás.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { bloque, escrito } from '../../herramientas/arranque/precarga.mjs';
+import { alDia } from '../../herramientas/arranque/precarga.mjs';
 import { huella } from '../../herramientas/arranque/huella.mjs';
 import { buildMap } from '../../src/game/map.js';
 import { createWorld } from '../../src/model.js';
@@ -13,13 +13,13 @@ import { Ocupacion } from '../../src/game/ocupacion.js';
 import { VistaEnEspera } from '../../src/game/espera.js';
 
 const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const html = readFileSync(path.join(raiz, 'index.html'), 'utf8');
+const html = readFileSync(path.join(raiz, 'index.html'), 'utf8').replaceAll('\r', '');   // git puede dejarlo con CRLF en Windows
 const guardada = JSON.parse(readFileSync(path.join(raiz, 'recursos', 'arranque', 'huella.json'), 'utf8'));
 const FOTOS = 'las fotos de arranque muestran otro país: node herramientas/arranque/foto.mjs';
 
 export const pruebas = [
   ['index.html pide por adelantado los módulos que el juego usa hoy', () => {
-    assert.equal(escrito(html), bloque(), 'la lista quedó atrás: node herramientas/arranque/precarga.mjs');
+    assert.equal(html, alDia(html), 'index.html quedó atrás: node herramientas/arranque/precarga.mjs');
   }],
   ['las fotos de arranque son del país de hoy, y hay una por cada corte de index.html', () => {
     assert.deepEqual(huella(), guardada, FOTOS);

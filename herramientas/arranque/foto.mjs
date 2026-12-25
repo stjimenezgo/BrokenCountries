@@ -13,7 +13,7 @@ import { huella } from './huella.mjs';
 
 const [, , url, pw, modo] = process.argv;
 const carpeta = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'recursos', 'arranque');
-const CORTES = [150, 162, 175, 189, 204, 220, 223, 230, 238], ANCHO = 430, HORA = 14.4, CALIDAD = 0.85;
+const CORTES = [150, 162, 175, 189, 204, 220, 238], ANCHO = 430, HORA = 14.4, CALIDAD = 0.85;
 const { chromium } = createRequire(import.meta.url)(path.resolve(pw));
 const nav = await chromium.launch({ headless: true, args: ['--use-angle=default', '--enable-gpu', '--ignore-gpu-blocklist'] });
 mkdirSync(carpeta, { recursive: true });

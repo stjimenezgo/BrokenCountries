@@ -23,7 +23,8 @@ export class VistaEnEspera {
     const oir = (que, fn) => canvas.addEventListener(que, fn, { signal: this._oir.signal });
     oir('pointerdown', (e) => { baja = e.isPrimary && e.button === 0 && this.modo === 'juego' ? { x: e.clientX, y: e.clientY } : null; });
     oir('pointerup', (e) => { if (baja && Math.hypot(e.clientX - baja.x, e.clientY - baja.y) < 8) this._anotar(e.clientX, e.clientY); baja = null; });
-    document.addEventListener('pointerdown', (e) => { if (e.target !== canvas) this._olvidar(); }, { signal: this._oir.signal });   // ya está en otra cosa: cumplir el toque viejo la desharía
+    // Ya está en otra cosa: cumplir el toque viejo la desharía, y con una obra en la mano la construiría y la cobraría.
+    for (const q of ['pointerdown', 'keydown']) document.addEventListener(q, (e) => { if (e.target !== canvas) this._olvidar(); }, { capture: true, signal: this._oir.signal });
   }
 
   // El toque queda marcado en el mapa hasta que la 3D lo cumple: sin la marca parecería que no se sintió. INV: hay marca si y solo si hay toque por cumplir.
@@ -42,11 +43,10 @@ export class VistaEnEspera {
     this._modo = m;
     const f = document.getElementById('foto');
     if (!f?.dataset.corte || f.getAttribute('src') === this._foto(m)) return;
-    // INV: la foto y su encuadre (clase portada) cambian a la vez y con la nueva ya lista: la de la portada con el encuadre del juego es una mancha de selva.
-    const otra = f.cloneNode();
-    otra.src = this._foto(m);
-    otra.classList.toggle('portada', m === 'fondo');
-    otra.decode().then(() => { if (this._modo === m && !this._oir.signal.aborted) document.getElementById('foto')?.replaceWith(otra); }, nada);
+    f.src = this._foto(m);
+    f.classList.toggle('portada', m === 'fondo');
+    // Mientras llega, el fondo: el navegador deja a la vista la anterior, y la de la portada sin el panel encima es una mancha de selva.
+    if (!f.complete) { f.style.visibility = 'hidden'; f.addEventListener('load', () => { f.style.visibility = ''; }, { once: true }); }
   }
 
   sync(w, now = performance.now()) { this.cambios++; return this.oc.sync(w, now); }

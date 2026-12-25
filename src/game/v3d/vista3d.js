@@ -11,7 +11,7 @@ import { elegirCalidad, gpuNombre, Gobernador } from './calidad.js';
 import { MEDIO, clamp, texturaRegiones, REGION_CODIGO } from './comun.js';
 import { crearKit } from './kit.js';
 import { crearRelieve } from './relieve.js';
-import { crearMateriales } from './materiales.js';
+import { crearMateriales, vaciarCola } from './materiales.js';
 import { crearLuz } from './luz.js';
 import { crearTerreno } from './terreno.js';
 import { crearMarco } from './marco.js';
@@ -345,7 +345,7 @@ export class Vista3D {
       if (w) { this._acabarSync(); this._pasosSync = this._sincronizar(w, now); }
       if (this._pasosSync && !await porPartes(this._pasosSync, sigue)) return;
       this._pasosSync = null;
-      if (!await porPartes(this._pedirProgramas(), sigue)) return;
+      if (!await porPartes(vaciarCola(this.ctx, now), sigue) || !await porPartes(this._pedirProgramas(), sigue)) return;
       await this._calentar(sigue);
       if (!sigue()) return;
       luz.ponerHora(typeof this._hora === 'number' ? this._hora : luz.horaDe(0));   // draw() arranca el reloj en 0: la misma hora, y no la repite

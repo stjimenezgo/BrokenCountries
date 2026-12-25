@@ -138,6 +138,7 @@ h3 svg.ic { color: var(--oro); width: 1.2em; height: 1.2em; }
    cámara centra el país: 60 % del alto en el juego y 13 % en la portada (centroEncuadre y centroFondo de camara.js). */
 #foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; pointer-events: none; transition: opacity 0.25s linear; }
 #foto.portada { object-position: 50% 13%; }
+@media (min-width: 451px) { .ti-panel:has(#paq-radios:empty) { visibility: hidden; } }   /* sin foto (computador): el panel sale completo cuando llega el programa; a medias, saltaba */
 body:not(.en-toque) img#foto:not(.portada) { translate: 0 7px; }   /* la foto es la del terreno; con las barras de la partida normal el país queda ese poco más abajo */
 #foto.fuera { opacity: 0; }
 @media (min-aspect-ratio: 4/5) { img#foto { display: none; } }   /* se giró el celular: la foto vertical quedaría estirada */
