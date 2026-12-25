@@ -100,7 +100,8 @@ const SOMBRA_DERIVA_H = 0.008;
 // Armar la vista, la primera sincronización y la puesta a punto son generadores: cada `yield` es un sitio donde se puede soltar el hilo.
 // `agotar` los corre de un tirón (constructor, sync, _recuperar); `porPartes`, cediendo cada TRAMO_MS para que la pantalla siga viva.
 const TRAMO_MS = 8, TOPE_PROGRAMAS_MS = 12000, MALLAS_POR_TANDA = 24;
-const ceder = () => globalThis.scheduler?.yield?.() ?? new Promise((f) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); f(); }; c.port2.postMessage(0); });
+// TRAMPA: scheduler.yield no sirve: se cuela por delante de los temporizadores y de la red, que se quedaban segundos sin turno.
+const ceder = () => new Promise((f) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); f(); }; c.port2.postMessage(0); });
 const pausa = (ms) => new Promise((f) => setTimeout(f, ms));
 function agotar(pasos) { let p; do p = pasos.next(); while (!p.done); return p.value; }
 // Devuelve false si `sigue` dejó de cumplirse: lo que faltaba queda sin hacer.
@@ -167,7 +168,7 @@ export class Vista3D {
   _conectar() {
     const { canvas, opciones } = this;
     this._perdido = this.renderer.getContext().isContextLost();   // armando por partes se pudo perder antes de escuchar el evento
-    this._alPerder = (e) => { e.preventDefault(); this._perdido = true; this._estadoPerdido = this.estadoCamara; };
+    this._alPerder = (e) => { e.preventDefault(); this._perdido = true; };
     this._alRecuperar = () => this._recuperar();
     this._alSalir = () => this._alMover(null);
     canvas.addEventListener('webglcontextlost', this._alPerder);
@@ -259,7 +260,7 @@ export class Vista3D {
   }
 
   _recuperar() {
-    const estado = this._estadoPerdido, w = this.w;
+    const estado = this.estadoCamara, w = this.w;   // la cámara de ahora: mientras no había imagen se pudo mover (el relevo, un acercamiento)
     this._turno++; this._preparando = false; this._pasosSync = null;   // lo que estuviera a medias en preparar() es de los módulos que se botan
     this._demoler();
     agotar(this._construir());

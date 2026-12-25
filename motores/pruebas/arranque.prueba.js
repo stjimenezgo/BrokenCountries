@@ -33,7 +33,7 @@ export const pruebas = [
   }],
   ['la vista que releva a la de espera deja cada negocio donde estaba, también si hubo quiebras mientras se armaba', async () => {
     const { step } = await import('../../src/model.js');
-    globalThis.document ??= { getElementById: () => null };
+    globalThis.document ??= { getElementById: () => null, addEventListener() {} };
     const w = createWorld({ seed: 3, policy: { ...DEFAULT_POLICY, focus: {} }, fronteras: true }), espera = new VistaEnEspera({ addEventListener() {} });
     const nueva = new Ocupacion(espera.map), sitios = (oc) => JSON.stringify([...oc.slots].filter(([, s]) => !s.dying).map(([id, s]) => [id, s.tile.idx]).sort((a, b) => a[0] - b[0]));
     espera.sync(w, 0); nueva.continuar(espera.oc); nueva.sync(w, 0);

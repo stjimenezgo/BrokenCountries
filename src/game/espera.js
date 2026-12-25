@@ -6,7 +6,6 @@ import { buildMap } from './map.js';
 import { Ocupacion } from './ocupacion.js';
 
 const nada = () => {};
-const DURA_TOQUE = 5000;   // ms: un toque más viejo ya no se cumple, quien juega está en otra cosa
 
 export class VistaEnEspera {
   constructor(canvas, { map = buildMap(), oc = null, estado = null } = {}) {
@@ -20,21 +19,21 @@ export class VistaEnEspera {
     this.selected = null; this._modo = 'juego'; this.overlay = null; this.hora = null; this.zonaSegura = null; this.panelRegion = null;
     this.servicios = { camara: { autoFit: true, distancia: Infinity, volarA: (a) => { this.pedido = (v) => { const c = v.servicios.camara; c.autoFit = false; c.volarA({ ...a, dist: Math.min(a.dist, c.distancia) }); }; } } };
     let baja = null;
-    if (document.getElementById('foto')?.dataset.corte) Object.assign(new Image(), { fetchPriority: 'low', src: this._foto('juego') });   // que ya esté si se empieza a jugar antes de que llegue la 3D
     this._oir = new AbortController();
     const oir = (que, fn) => canvas.addEventListener(que, fn, { signal: this._oir.signal });
     oir('pointerdown', (e) => { baja = e.isPrimary && e.button === 0 && this.modo === 'juego' ? { x: e.clientX, y: e.clientY } : null; });
     oir('pointerup', (e) => { if (baja && Math.hypot(e.clientX - baja.x, e.clientY - baja.y) < 8) this._anotar(e.clientX, e.clientY); baja = null; });
+    document.addEventListener('pointerdown', (e) => { if (e.target !== canvas) this._olvidar(); }, { signal: this._oir.signal });   // ya está en otra cosa: cumplir el toque viejo la desharía
   }
 
-  // El toque queda marcado en el mapa hasta que la 3D lo cumple: sin la marca parecería que no se sintió.
+  // El toque queda marcado en el mapa hasta que la 3D lo cumple: sin la marca parecería que no se sintió. INV: hay marca si y solo si hay toque por cumplir.
   _anotar(x, y) {
     const r = this.canvas.getBoundingClientRect();
-    this.toque = { x: x - r.left, y: y - r.top, t: performance.now() };
+    this.toque = { x: x - r.left, y: y - r.top };
     this._marca ??= this.canvas.parentElement.appendChild(Object.assign(document.createElement('i'), { className: 'marca-toque' }));
     this._marca.style.translate = `${this.toque.x}px ${this.toque.y}px`;
   }
-  get toqueVigente() { return this.toque && performance.now() - this.toque.t < DURA_TOQUE ? this.toque : null; }
+  _olvidar() { this.toque = null; this._marca?.remove(); this._marca = null; }
 
   // La foto que toca: la de la portada o la del país. INV: los nombres son los de index.html y herramientas/arranque/foto.mjs; la tapa de cambiarCalidad no tiene corte y no se cambia.
   _foto(modo) { return `recursos/arranque/${modo === 'fondo' ? 'portada' : 'pais'}-${document.getElementById('foto').dataset.corte}.webp`; }
@@ -42,7 +41,12 @@ export class VistaEnEspera {
   set modo(m) {
     this._modo = m;
     const f = document.getElementById('foto');
-    if (f?.dataset.corte && f.getAttribute('src') !== this._foto(m)) f.src = this._foto(m);
+    if (!f?.dataset.corte || f.getAttribute('src') === this._foto(m)) return;
+    // INV: la foto y su encuadre (clase portada) cambian a la vez y con la nueva ya lista: la de la portada con el encuadre del juego es una mancha de selva.
+    const otra = f.cloneNode();
+    otra.src = this._foto(m);
+    otra.classList.toggle('portada', m === 'fondo');
+    otra.decode().then(() => { if (this._modo === m && !this._oir.signal.aborted) document.getElementById('foto')?.replaceWith(otra); }, nada);
   }
 
   sync(w, now = performance.now()) { this.cambios++; return this.oc.sync(w, now); }
@@ -51,6 +55,6 @@ export class VistaEnEspera {
   enfocar(que) { this.pedido = (v) => v.enfocar(que); }
   puntoDe() { return null; }
   loteEn() { return null; }
-  dispose() { this._oir.abort(); this._marca?.remove(); }
+  dispose() { this._oir.abort(); this._olvidar(); }
 }
 for (const m of ['draw', 'zoomBy', 'zoomAt', 'rotateBy', 'resaltar', 'entrar']) VistaEnEspera.prototype[m] = nada;

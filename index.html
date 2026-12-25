@@ -15,28 +15,29 @@
       if (['escena', 'semilla', 'trimestres'].some((k) => q.has(k))) return;
       const clasica = q.has('2d') || calidad === '2d';
       A.portada = clasica || !q.has('toque');
-      addEventListener('click', window.__anotar = (e) => { window.__boton = e.target.closest('button'); });   // game.js lo cumple al llegar
-      if (clasica || r < 125 || innerWidth > 760) return;
-      const corte = [150, 162, 175, 189, 204, 220, 238].find((c) => c >= r - 1) ?? 238;
-      A.foto = Object.assign(new Image(), { id: 'foto', alt: '', fetchPriority: 'high' });
+      window.__botones = [];   // lo que se toque antes de que llegue el programa: game.js lo cumple en orden
+      addEventListener('click', window.__anotar = (e) => { const b = e.target.closest('button'); if (b) __botones.push(b); });
+      if (clasica || r < 125 || innerWidth > 480) return;   // más ancha, la foto se estiraría y se vería borrosa
+      const corte = [150, 162, 175, 189, 204, 220, 223, 230, 238].find((c) => c >= r - 1) ?? 238;
+      A.foto = Object.assign(new Image(), { id: 'foto', className: A.portada ? 'portada' : '', alt: '', fetchPriority: 'high' });
       A.foto.dataset.corte = corte;
       A.foto.src = `recursos/arranque/${A.portada ? 'portada' : 'pais'}-${corte}.webp`;
     })();
   </script>
   <link rel="icon" type="image/svg+xml" href="recursos/favicon.svg">
   <link rel="preload" href="recursos/fuentes/saira-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/game.css?v=2">
   <link rel="stylesheet" href="css/v3d.css">
   <link rel="stylesheet" href="css/mesa.css">
   <link rel="stylesheet" href="css/toque.css">
   <!-- INV: el importmap va ANTES de cualquier <script type="module">. three va vendorizado (sin CDN ni descargas). -->
   <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
   <!-- precarga:inicio (la escribe herramientas/arranque/precarga.mjs) -->
-  <link rel="modulepreload" href="src/game/game.js">
+  <link rel="modulepreload" href="src/game/game.js?v=2">
   <link rel="modulepreload" href="src/model.js">
   <link rel="modulepreload" href="src/config.js">
   <link rel="modulepreload" href="src/experiments.js">
-  <link rel="modulepreload" href="src/game/vista.js">
+  <link rel="modulepreload" href="src/game/vista.js?v=2">
   <link rel="modulepreload" href="src/game/espera.js">
   <link rel="modulepreload" href="src/game/escenas.js">
   <link rel="modulepreload" href="src/game/advisors.js">
@@ -65,7 +66,7 @@
   <link rel="modulepreload" href="src/toque/dilemas.js">
   <link rel="modulepreload" href="src/toque/fenomenos.js">
   <template id="precarga-3d">
-    <link rel="modulepreload" href="src/game/v3d/vista3d.js">
+    <link rel="modulepreload" href="src/game/v3d/vista3d.js?v=2">
     <link rel="modulepreload" href="vendor/three/build/three.module.js">
     <link rel="modulepreload" href="src/game/v3d/calidad.js">
     <link rel="modulepreload" href="src/game/v3d/comun.js">
@@ -106,7 +107,7 @@
      clases .win .chrome .g-speed .g-tools .g-zoom. Las 9 cifras (.stat[data-k]) viven aquí y game.js solo cambia su texto y clases.
      La escena (#iso) ocupa todo el visor: .g-stage es fixed e inset 0 y el HUD flota encima. -->
 <body>
-  <script>if (__arranque.portada) document.body.className = 'arranque en-titulo'; else if (__arranque.portada === false) document.body.className = 'en-toque en-pausa';</script>
+  <script>if (__arranque.portada) document.body.className = __arranque.foto ? 'arranque en-titulo' : 'en-titulo'; else if (__arranque.portada === false) document.body.className = 'en-toque en-pausa';</script>
   <header class="g-top">
     <div class="g-brand" title="Broken Countries">
       <svg class="marca" aria-hidden="true"><use href="recursos/iconos.svg#i-marca"/></svg>
@@ -434,7 +435,7 @@
     </nav>
   </div>
 
-  <script>if (__arranque.portada) document.getElementById('win-new').hidden = false;</script>
+  <script>if (__arranque.portada && __arranque.foto) document.getElementById('win-new').hidden = false;</script>
 
   <!-- Ajustes. INV: #aj-calidad y #aj-hora son la fuente de verdad (game.js lee .value y escucha 'change'); los radios los reflejan. -->
   <div class="win chrome" id="win-ajustes" hidden>
@@ -495,11 +496,13 @@
   <nav class="chrome" id="toque-obras" aria-label="Construir" hidden></nav>
   <aside class="chrome" id="toque-lado" aria-label="En el terreno" hidden></aside>
 
-  <!-- Los archivos de la vista 3D, después del primer cuadro y de la foto -->
+  <!-- Después del primer cuadro y de la foto: la del país, por si se empieza a jugar enseguida, y los archivos de la vista 3D -->
   <script>
-    { const pedir = () => { requestAnimationFrame(() => setTimeout(() => document.head.append(document.getElementById('precarga-3d').content))); }, f = __arranque.foto;
+    { const pedir = () => { if (f && __arranque.portada) new Image().src = f.getAttribute('src').replace('portada', 'pais'); requestAnimationFrame(() => setTimeout(() => document.head.append(document.getElementById('precarga-3d').content))); }, f = __arranque.foto;
       if (f && !f.complete) f.onload = f.onerror = pedir; else pedir(); }
   </script>
-  <script type="module" src="src/game/game.js"></script>
+  <!-- INV: ?v= sube, aquí y en los import de vista.js y vista3d.js, cuando uno de esos archivos o game.css le pide a otro algo que antes no tenía. GitHub Pages deja
+       cada archivo diez minutos en el celular: sin el número, recién publicado, el programa viejo no sabría quitar la foto. -->
+  <script type="module" src="src/game/game.js?v=2"></script>
 </body>
 </html>

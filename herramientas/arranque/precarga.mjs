@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const leer = (r) => readFileSync(path.join(raiz, r), 'utf8');
+const leer = (r) => readFileSync(path.join(raiz, r.split('?')[0]), 'utf8');   // la dirección puede llevar ?v=
 const MAPA = JSON.parse(leer('index.html').match(/<script type="importmap">(.*?)<\/script>/)[1]).imports;
 
 function resolver(desde, que) {
@@ -22,7 +22,8 @@ function grafo(raices, ya = new Set()) {
   return [...v];
 }
 export function bloque() {
-  const partida = grafo(['src/game/game.js']), vista = grafo(['src/game/v3d/vista3d.js'], new Set(partida));
+  const partida = grafo([leer('index.html').match(/<script type="module" src="([^"]+)"/)[1]]);
+  const vista = grafo([resolver('src/game/vista.js', leer('src/game/vista.js').match(/import\('(\.\/v3d\/[^']+)'\)/)[1])], new Set(partida));
   const enlace = (r) => `  <link rel="modulepreload" href="${r}">`;
   return [...partida.map(enlace), '  <template id="precarga-3d">', ...vista.map((r) => `  ${enlace(r)}`), '  </template>'].join('\n');
 }

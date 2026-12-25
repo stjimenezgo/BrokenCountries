@@ -2,7 +2,7 @@
 import { createWorld, step, setPolicy, actions } from '../model.js';
 import { DEFAULT_POLICY, LEVERS, TOGGLES, SECTORS, SECTOR_KEYS, LENDER_TYPES, REGIONS, BORDERS, NEIGHBOR, P } from '../config.js';
 import { STRATEGIES } from '../experiments.js';
-import { crearVista, preferenciaVista } from './vista.js';
+import { crearVista, preferenciaVista } from './vista.js?v=2';
 import { VistaEnEspera } from './espera.js';
 import { leerPrueba } from './escenas.js';
 import { advise } from './advisors.js';
@@ -30,7 +30,7 @@ const G = { w: null, speed: 0, resume: 2, last: 0, frac: 0, overlay: null, selec
 // vista en espera y traerVista pone la 3D cuando su primer cuadro ya está listo.
 // INV: antes de todo se deja pintar la página. Armar la partida toma medio segundo en un celular y retrasaba la foto, que ya estaba lista.
 // TRAMPA: un requestAnimationFrame no alcanza: corre antes de pintar. Una pestaña de fondo no pinta: no se espera; el tope es para un navegador que no avise.
-if (!document.hidden) await new Promise((f) => { new PerformanceObserver(f).observe({ type: 'paint', buffered: true }); setTimeout(f, 2000); });
+if (window.__arranque?.foto && !document.hidden) await new Promise((f) => { new PerformanceObserver(f).observe({ type: 'paint', buffered: true }); setTimeout(f, 2000); });
 const prueba = leerPrueba(location.search);   // null en el juego normal; con ?escena, ?semilla o ?trimestres corre una partida de prueba
 let iso = prueba || preferenciaVista() === '2d' ? await crearVista($('#iso'), prueba) : new VistaEnEspera($('#iso'));
 if (iso instanceof VistaEnEspera) document.body.classList.add('vista-3d');
@@ -1200,6 +1200,8 @@ function init() {
   $('#new-preset').innerHTML = paquetes.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
   $('#paq-radios').innerHTML = paquetes.map((s, i) => `<label><input type="radio" name="paquete" value="${s.id}" ${i === 0 ? 'checked' : ''}><span><b>${s.name}</b><small>${s.desc}</small></span></label>`).join('');
   try { $('#new-ideology').value = localStorage.getItem('bc-ideology') ?? ''; } catch { /* sin almacenamiento */ }
+  const marcada = $('#ideo-radios input:checked');   // lo que se escogió antes de que llegara este archivo manda sobre lo guardado
+  if (!marcada.defaultChecked) $('#new-ideology').value = marcada.value;
   enlazarRadios('#ideo-radios', '#new-ideology');
   enlazarRadios('#paq-radios', '#new-preset');
   $('#new-body').addEventListener('click', (e) => {
@@ -1315,11 +1317,11 @@ function init() {
   }
   window.__juego = { listo: true, prueba, G, mesa, terreno, get iso() { return iso; } };
   requestAnimationFrame(loop);
-  // Lo que se tocó antes de que este archivo llegara: los radios ya cambiaron solos y el último botón lo anotó index.html.
+  // Lo que se tocó antes de que este archivo llegara: los radios ya cambiaron solos y los botones los anotó index.html.
   elegirModo($('#new-modo input:checked').value);
   removeEventListener('click', window.__anotar);
-  window.__boton?.click();
-  if (iso instanceof VistaEnEspera) llegada = traerVista();
+  for (const b of window.__botones ?? []) if (!b.closest('[hidden]')) b.click();
+  if (iso instanceof VistaEnEspera) llegada = traerVista().catch(sinMapa);
 }
 
 // Los botones de giro y «En el terreno» solo tienen sentido con la vista 3D.
@@ -1332,7 +1334,9 @@ function soloCon3D() {
 // La vista en espera (iso) deja su lugar a la 3D, o a la clásica si la 3D no se pudo armar.
 // INV: lo que se jugó mientras se preparaba cuenta: si el país cambió, se prepara otra vez con lo último; a la tercera se muestra sin esperar más.
 async function traerVista(opciones = {}) {
+  const lenta = setTimeout(() => toast({ kind: 'info', text: 'El mapa sigue llegando: la conexión está lenta. Puedes seguir gobernando.' }), 12000);
   const espera = iso, nueva = await crearVista($('#iso'), prueba, { ...opciones, map: espera.map }), en3D = document.body.classList.contains('vista-3d');
+  clearTimeout(lenta);
   if (en3D) {
     let visto = null;
     for (let k = 0; k < 3 && visto !== espera.cambios; k++) { visto = espera.cambios; nueva.oc.continuar(espera.oc); await nueva.preparar(G.w); }
@@ -1342,7 +1346,7 @@ async function traerVista(opciones = {}) {
     if (terreno.activa) { newGame({}); setSpeed(0); openWin('new'); }   // INV: antes del relevo: la clásica no sabe salir del terreno
     nueva.sync(G.w);
   }
-  const toque = espera.toqueVigente;
+  const { toque } = espera;
   iso = nueva;
   conectarVista();
   paintOverlay();
@@ -1353,7 +1357,7 @@ async function traerVista(opciones = {}) {
   G.firmaZona = null;
   const fondo = ['new', 'end'].find((n) => !$(`#win-${n}`).hidden);
   medirZonaSegura(fondo ? ventanaFondo(fondo) : null);
-  if (espera.estado) iso.estadoCamara = espera.estado; else iso.fit();
+  if (espera.estado && iso.modo === 'juego') iso.estadoCamara = espera.estado; else iso.fit();
   espera.pedido?.(iso);
   if (mesa.activa) mesa.pintar();   // los nombres de quienes gobiernan van en el mapa
   // INV: el ciclo de dibujo ya tiene pedido el próximo cuadro; esto corre después, con el mapa dibujado debajo de la foto.
@@ -1363,6 +1367,12 @@ async function traerVista(opciones = {}) {
     if (foto) { foto.classList.add('fuera'); setTimeout(() => foto.remove(), 300); }
     if (toque && iso.modo === 'juego' && $$('.win').every((x) => x.hidden)) iso.tocarEn?.(toque.x, toque.y);
   });
+}
+
+// Ni la 3D ni la clásica llegaron: la foto se queda y se dice qué pasó.
+function sinMapa(e) {
+  console.error('El mapa no llegó:', e);
+  toast({ kind: 'crisis', text: 'El mapa no terminó de llegar. Revisa la conexión y vuelve a cargar la página.' });
 }
 
 // Clics y puntero de la vista (se vuelven a conectar al cambiar de nivel de calidad en vivo).
@@ -1411,6 +1421,7 @@ function cambiarCalidad(nivel) {
   }
   if (!es3D) return;
   llegada = llegada.then(() => {
+    if (!document.body.classList.contains('vista-3d')) return;   // la 3D que se esperaba no se pudo armar
     const vieja = iso, foto = document.createElement('canvas');   // el último cuadro tapa el lienzo mientras se arma la otra calidad
     vieja.draw(performance.now());
     foto.id = 'foto'; foto.width = vieja.canvas.width; foto.height = vieja.canvas.height;
@@ -1421,7 +1432,7 @@ function cambiarCalidad(nivel) {
     iso.sync(G.w);
     vieja.dispose();
     return traerVista({ calidad: nivel === 'auto' ? undefined : nivel });
-  });
+  }).catch(sinMapa);
 }
 
 init();

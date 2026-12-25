@@ -33,11 +33,19 @@ function opcionesDe(prueba) {
   return { calidad: prueba?.calidad ?? q.get('calidad') ?? undefined, hora, marco, congelar: cong, prueba: !!prueba, zona: prueba?.zona ?? null, gobernador: q.has('gobernador') ? true : undefined };
 }
 
+// Un archivo que no llega (un corte de la red) se vuelve a pedir: mientras tanto se juega con la foto (espera.js). A la octava vez se pasa a la clásica.
+async function traerModulo() {
+  for (let k = 1; ; k++) {
+    try { return await import('./v3d/vista3d.js?v=2'); } catch (e) { if (k === 8 || !(e instanceof TypeError)) throw e; }   // TypeError: no llegó; lo demás es un error del archivo
+    await new Promise((f) => setTimeout(f, 3000));
+  }
+}
+
 // TRAMPA: si Vista3D falla después de pedir el contexto webgl2, el canvas ya no da 2D: se reemplaza por un clon.
 export async function crearVista(canvas, prueba = leerPrueba(location.search), extra = {}) {
   if (preferenciaVista() === '3d') {
     try {
-      const { Vista3D } = await import('./v3d/vista3d.js');
+      const { Vista3D } = await traerModulo();
       const v = await Vista3D.crear(canvas, { ...opcionesDe(prueba), ...extra });
       document.body.classList.add('vista-3d');
       return v;
