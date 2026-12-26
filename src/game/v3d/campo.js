@@ -155,6 +155,43 @@ function encima(k) {
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
 const EJE_Z = new THREE.Vector3(0, 0, 1);
 
+// Lo que recibe un dibujo para poner sus piezas en el Grupo `g`, puesto en el centro de la baldosa (i, j). También dibuja con él las fincas de los vecinos (vecinos.js).
+export function pincel(L, relieve, g, i, j, zona, pocas) {
+  const x = i - MEDIO, z = j - MEDIO, y = relieve.alturaEn(x, z), cota = (a, b) => relieve.alturaEn(x + a, z + b) - y, h = (n) => hash(i, j, 7000 + n);
+  return {
+    L, h, zona, pocas, cota, n: (n) => (pocas ? Math.max(3, n - 3) : n),
+    en: (lote, a, dy, b, ...r) => g.pieza(lote, a, cota(a, b) + dy, b, ...r),
+    // Un conjunto que no se dobla con el terreno: se apoya en lo más alto de su huella.
+    sitio: (a, b, r = 0, giro = 0) => { let m = cota(a, b); if (r) for (const [p, q] of [[r, r], [-r, r], [r, -r], [-r, -r]]) m = Math.max(m, cota(a + p, b + q)); return pintor(g, a, m, b, giro); },
+    arbol: (a, b, alto, n) => arbolDe(zona, (...q) => g.pieza(...q), L, a, cota(a, b), b, alto, h(n)),
+    casa: (a, b, e, tipo = CASA[zona]) => ponerCasa(pintor(g, a, cota(a, b), b, 0, e, e), L, tipo, (n) => h(300 + n), false),
+  };
+}
+export const dibujarUso = (uso, k) => DIBUJO[uso](k);
+export function parcelasDe(uso, x, z, h) {
+  const [colores, modo] = SUELO[uso], partes = colores.length > 1 ? 2 : 1, w = ANCHO / partes, dir = h(50) < 0.5 ? 0 : 1, P = [];
+  for (let a = 0; a < partes; a++) for (let b = 0; b < partes; b++) {
+    P.push({ cx: x + (a - (partes - 1) / 2) * w, cz: z + (b - (partes - 1) / 2) * w, w: w * (partes > 1 ? 0.985 : 1), modo: MODO[modo] + (modo === 'liso' ? 0 : dir), color: new THREE.Color(colores[Math.floor(h(60 + a * 2 + b) * colores.length)]) });
+  }
+  return P;
+}
+// Una malla con todas las parcelas P, cada una de NP × NP cuadros, acostada sobre el relieve. Una vía es una parcela angosta: `d` es su otro lado, `alza` la pone encima de las demás y `piso` la pasa en puente sobre un río.
+export function mallaDeParcelas(P, NP, relieve, material) {
+  const V = (NP + 1) ** 2, pos = new Float32Array(P.length * V * 3), col = new Float32Array(P.length * V * 3), sur = new Float32Array(P.length * V), idx = new Uint32Array(P.length * NP * NP * 6);
+  P.forEach((p, n) => {
+    for (let j = 0; j <= NP; j++) for (let i = 0; i <= NP; i++) {
+      const o = n * V + j * (NP + 1) + i, x = p.cx + (i / NP - 0.5) * p.w, z = p.cz + (j / NP - 0.5) * (p.d ?? p.w);
+      pos[o * 3] = x; pos[o * 3 + 1] = Math.max(relieve.alturaEn(x, z), p.piso ?? -9) + 0.006 + (p.alza ?? 0); pos[o * 3 + 2] = z; col[o * 3] = p.color.r; col[o * 3 + 1] = p.color.g; col[o * 3 + 2] = p.color.b; sur[o] = p.modo;
+      if (i < NP && j < NP) { const q = (n * NP * NP + j * NP + i) * 6; idx[q] = o; idx[q + 1] = idx[q + 4] = o + NP + 1; idx[q + 2] = idx[q + 3] = o + 1; idx[q + 5] = o + NP + 2; }
+    }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('aSurco', new THREE.BufferAttribute(sur, 1)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+  g.computeVertexNormals();
+  const mesh = new THREE.Mesh(g, material); mesh.receiveShadow = true; mesh.frustumCulled = false;
+  return mesh;
+}
+
 export function crearCampo(ctx) {
   const { kit, relieve, mats } = ctx, R = ciudad(ctx), { L } = R;
   const pocas = ctx.CAL.nivel === 'celular', NP = pocas ? 3 : 6;   // en el celular, menos matas: cada pieza cuenta dos veces, por la sombra
@@ -167,24 +204,11 @@ export function crearCampo(ctx) {
   function levantar(idx, c, firma, t, now) {
     const { i, j } = c.tile, x = i - MEDIO, z = j - MEDIO, y = relieve.alturaEn(x, z), o = { firma, x, y, z, nace: now, parcelas: [], vigas: [] };
     o.g = kit.grupo(base(o, 1).clone());
-    const cota = (a, b) => relieve.alturaEn(x + a, z + b) - y, h = (n) => hash(i, j, 7000 + n), zona = zonaDe(c.tile);
     const k = {
-      c, t, L, h, zona, pocas, n: (n) => (pocas ? Math.max(3, n - 3) : n),
-      en: (lote, a, dy, b, ...r) => o.g.pieza(lote, a, cota(a, b) + dy, b, ...r),
-      // Un conjunto que no se dobla con el terreno: se apoya en lo más alto de su huella.
-      sitio: (a, b, r = 0, giro = 0) => { let m = cota(a, b); if (r) for (const [p, q] of [[r, r], [-r, r], [r, -r], [-r, -r]]) m = Math.max(m, cota(a + p, b + q)); return pintor(o.g, a, m, b, giro); },
-      arbol: (a, b, alto, n) => arbolDe(zona, (...q) => o.g.pieza(...q), L, a, cota(a, b), b, alto, h(n)),
-      casa: (a, b, e, tipo = CASA[zona]) => ponerCasa(pintor(o.g, a, cota(a, b), b, 0, e, e), L, tipo, (n) => h(300 + n), false),
-      balancin: (a, b, alto) => { const v = { g: kit.grupo(new THREE.Matrix4()), x: x + a, y: y + cota(a, b) + alto, z: z + b, f: h(90 + a * 10) * 6 }; v.g.pieza(L.met, 0, 0, 0, 0.22, 0.018, 0.022, '#d9a22b'); v.g.pieza(L.met, -0.11, -0.03, 0, 0.022, 0.05, 0.028, '#3a3f44'); v.g.pieza(L.met, 0.09, -0.014, 0, 0.05, 0.03, 0.03, '#3a3f44'); registrar(R, v.g, idx); o.vigas.push(v); },
+      c, t, ...pincel(L, relieve, o.g, i, j, zonaDe(c.tile), pocas),
+      balancin: (a, b, alto) => { const v = { g: kit.grupo(new THREE.Matrix4()), x: x + a, y: y + k.cota(a, b) + alto, z: z + b, f: k.h(90 + a * 10) * 6 }; v.g.pieza(L.met, 0, 0, 0, 0.22, 0.018, 0.022, '#d9a22b'); v.g.pieza(L.met, -0.11, -0.03, 0, 0.022, 0.05, 0.028, '#3a3f44'); v.g.pieza(L.met, 0.09, -0.014, 0, 0.05, 0.03, 0.03, '#3a3f44'); registrar(R, v.g, idx); o.vigas.push(v); },
     };
-    if (c.uso !== 'monte') {
-      const [colores, modo] = SUELO[c.uso], partes = colores.length > 1 ? 2 : 1, w = ANCHO / partes;
-      for (let a = 0; a < partes; a++) for (let b = 0; b < partes; b++) {
-        const q = a * 2 + b, dir = h(50) < 0.5 ? 0 : 1;
-        o.parcelas.push({ cx: x + (a - (partes - 1) / 2) * w, cz: z + (b - (partes - 1) / 2) * w, w: w * (partes > 1 ? 0.985 : 1), modo: MODO[modo] + (modo === 'liso' ? 0 : dir), color: new THREE.Color(colores[Math.floor(h(60 + q) * colores.length)]) });
-      }
-      DIBUJO[c.uso](k); sucio = true;
-    }
+    if (c.uso !== 'monte') { o.parcelas = parcelasDe(c.uso, x, z, k.h); dibujarUso(c.uso, k); sucio = true; }
     encima(k);
     registrar(R, o.g, idx);
     if (now != null) o.g.ponerBase(base(o, 0));
@@ -194,20 +218,9 @@ export function crearCampo(ctx) {
   function suelo() {
     sucio = false;
     if (mesh) { ctx.grupos.ciudad.remove(mesh); mesh.geometry.dispose(); mesh = null; }
-    const P = [...hechos.values()].flatMap((o) => o.parcelas), V = (NP + 1) ** 2;
+    const P = [...hechos.values()].flatMap((o) => o.parcelas);
     if (!P.length) return;
-    const pos = new Float32Array(P.length * V * 3), col = new Float32Array(P.length * V * 3), sur = new Float32Array(P.length * V), idx = new Uint32Array(P.length * NP * NP * 6);
-    P.forEach((p, n) => {
-      for (let j = 0; j <= NP; j++) for (let i = 0; i <= NP; i++) {
-        const o = n * V + j * (NP + 1) + i, x = p.cx + (i / NP - 0.5) * p.w, z = p.cz + (j / NP - 0.5) * p.w;
-        pos[o * 3] = x; pos[o * 3 + 1] = relieve.alturaEn(x, z) + 0.006; pos[o * 3 + 2] = z; col[o * 3] = p.color.r; col[o * 3 + 1] = p.color.g; col[o * 3 + 2] = p.color.b; sur[o] = p.modo;
-        if (i < NP && j < NP) { const q = (n * NP * NP + j * NP + i) * 6; idx[q] = o; idx[q + 1] = idx[q + 4] = o + NP + 1; idx[q + 2] = idx[q + 3] = o + 1; idx[q + 5] = o + NP + 2; }
-      }
-    });
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('aSurco', new THREE.BufferAttribute(sur, 1)); g.setIndex(new THREE.BufferAttribute(idx, 1));
-    g.computeVertexNormals();
-    mesh = new THREE.Mesh(g, mats.campo); mesh.name = 'c-sembrado'; mesh.receiveShadow = true; mesh.frustumCulled = false;
+    mesh = mallaDeParcelas(P, NP, relieve, mats.campo); mesh.name = 'c-sembrado';
     ctx.grupos.ciudad.add(mesh);
   }
 

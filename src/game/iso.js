@@ -4,12 +4,13 @@ import { buildMap, hash, enAmazonia } from './map.js';
 import { SECTORS, NEIGHBOR } from '../config.js';
 import { MARITIMOS, NOMBRES, dentro, lineasDeTierra } from './limites.js';
 import { Ocupacion } from './ocupacion.js';
+import { claveDe, selvaDeFuera, poblar } from './vecinos.js';
 
 const TW = 64, TH = 32, HU = 9;
 
 const LAND = {
   caribe: '#bccf78', antioquia: '#8cbf68', andina: '#7db36a', santanderes: '#a9bb6c',
-  pacifico: '#4e9b5c', llanos: '#c4c56c', vecino: '#cdb894',
+  pacifico: '#4e9b5c', llanos: '#c4c56c', vecino: '#bcc286',
 };
 const AMAZON = '#3f8a4f';
 // Por uso del campo (game/campo.js): color del suelo y seña: nada = surcos, 'hato' = animales, [oscuro, claro] = instalaciones.
@@ -39,6 +40,7 @@ export class IsoView {
     this.ctx = canvas.getContext('2d');
     this.map = buildMap();
     this.limites = [...lineasDeTierra(this.map), ...MARITIMOS.map((m) => m.linea.filter((q) => dentro(this.map, q)))];
+    this.vecinos = poblar(this.map);
     this.cam = { x: 0, y: 0, z: 1 };
     this.overlay = null;          // { key, values: {regionId: 0..1}, label }
     this.selected = null;
@@ -201,6 +203,7 @@ export class IsoView {
       if (s) this.drawBuilding(t, s, now, strike);
       else if (houseAt.has(t.idx)) this.drawHouse(t, houseAt.get(t.idx));
       else if (t.hito) this.drawHito(t);
+      else if (this.vecinos.has(claveDe(t.i, t.j))) this.drawVecino(t, this.vecinos.get(claveDe(t.i, t.j)));
       else { const c = this.oc.campo.get(t.idx); if (c && c.uso !== 'monte') this.drawField(t, c.uso); }
     }
     this.drawLimites();
@@ -221,7 +224,7 @@ export class IsoView {
 
   tileColor(t) {
     if (t.water || t.rio) return this.dark ? '#1d4e78' : '#4f93c9';
-    if (t.foreign) return this.dark ? '#77735f' : '#d8d0b6';
+    if (t.foreign) return selvaDeFuera(t.i, t.j) ? (this.dark ? '#4c6650' : '#86a77c') : this.dark ? '#74775a' : '#c6ca98';
     if (enAmazonia(t)) return AMAZON;
     return LAND[t.region];
   }
@@ -313,6 +316,21 @@ export class IsoView {
     const p = this.toScreen(t.i, t.j, t.h);
     this.diamond(p.x, p.y, TW / 2 - 4, TH / 2 - 2); this.ctx.fillStyle = '#e3dac4'; this.ctx.fill();
     this.box(p.x - 4, p.y, 12, 6, 12, '#b98a3c', '#f2c230', '#d9a22b'); this.box(p.x + 10, p.y + 2, 5, 2.5, 26, '#b98a3c', '#f2c230', '#d9a22b');
+  }
+
+  // Lo que hay en un país vecino (vecinos.js), más tenue que lo de Colombia: solo es dibujo.
+  drawVecino(t, v) {
+    const ctx = this.ctx, p = this.toScreen(t.i, t.j, t.h);
+    ctx.globalAlpha = 0.78;
+    if (v.tipo === 'finca') this.drawField(t, v.uso);
+    else {
+      this.diamond(p.x, p.y, TW / 2 - 1, TH / 2 - 0.5); ctx.fillStyle = '#b9b3a4'; ctx.fill();
+      for (const [k, x, y] of [[0, 0, -8], [1, -14, -1], [2, 14, -1], [3, 0, 6]]) {
+        const h = hash(t.i, t.j, 40 + k), alto = v.nivel === 3 ? 14 + 22 * h : v.nivel === 2 ? 8 + 10 * h : 5 + 3 * h;
+        if (alto > 9) this.box(p.x + x, p.y + y, 6, 3, alto, '#d9d5ca', '#a9b4bf', '#8b98a5'); else this.box(p.x + x, p.y + y, 7, 3.5, alto, '#b8604a', '#e6ddcc', '#cfc5b0');
+      }
+    }
+    ctx.globalAlpha = 1;
   }
 
   // Una baldosa del campo (game/campo.js): color del cultivo con sus surcos, o una seña de lo que se cría o se saca.

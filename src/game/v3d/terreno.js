@@ -13,7 +13,8 @@
 // INV: la malla usa la rejilla y la diagonal de relieve.js; aplicar() solo cambia COLOR bajo las baldosas ocupadas, nunca la altura.
 // TRAMPA: con ?congelar el cuadro trae dt = 0: los fundidos (capa, selección) saltan a su fin en vez de quedarse a medias.
 import * as THREE from 'three';
-import { MITAD, FILA_AMAZONIA, enAmazonia, PALETA, REGION_CODIGO, BIOMA_CODIGO, rampa, clamp } from './comun.js';
+import { MITAD, enAmazonia, PALETA, REGION_CODIGO, BIOMA_CODIGO, rampa, clamp } from './comun.js';
+import { selvaDeFuera } from '../vecinos.js';
 
 const LAMINA = 0.08;
 const RADIO_ANILLO = 700;
@@ -129,7 +130,7 @@ export function crearTerreno(ctx) {
   for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) {
     const t = map.at(i, j), c = relieve.clase(i, j), o = ((j - j0) * DW + (i - i0)) * 4;
     let reg = 0, bio = 0;
-    if (c === 'fuera') bio = j > FILA_AMAZONIA ? 10 : BIOMA_CODIGO.fuera;
+    if (c === 'fuera') bio = selvaDeFuera(i, j) ? 10 : BIOMA_CODIGO.fuera;
     else if (c !== 'mar') { reg = REGION_CODIGO[c]; bio = t && enAmazonia(t) ? BIOMA_CODIGO.amazonia : BIOMA_CODIGO[c]; }
     dat.set([reg, bio, 0, 0], o);
     bioDe[(j - j0) * DW + (i - i0)] = bio;
@@ -155,7 +156,7 @@ export function crearTerreno(ctx) {
   const B = PALETA.bioma;
   const BIO = [
     new THREE.Color('#000000'), hexLin(B.caribe), hexLin(B.antioquia), hexLin(B.andina), hexLin(B.santanderes), hexLin(B.pacifico),
-    hexLin(B.llanos), hexLin(B.vecino), apagado(B.llanos, 0.08), hexLin(B.amazonia), apagado(B.amazonia, 0.08),
+    hexLin(B.llanos), hexLin(B.vecino), apagado(B.sabanaFuera, 0.08), hexLin(B.amazonia), apagado(B.amazonia, 0.08),
   ];
   // Amplitud del moteado por bioma: selva y bosque con copa marcada; sabana más suave; vecino y yeso casi liso.
   const AMP = [0, 0.9, 1.5, 1.0, 1.1, 1.6, 0.8, 0.8, 1.1, 1.6, 1.7];
