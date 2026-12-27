@@ -215,17 +215,20 @@ export function crearCamara(ctx) {
     const x = t.i - MEDIO + dx, z = t.j - MEDIO + dz;
     return new THREE.Vector3(x, suelo(x, z) + 0.15, z);
   });
+  // Las baldosas nacionales con mar por los cuatro lados: San Andrés y Providencia.
+  const esIsla = (t) => ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => map.at(t.i + a, t.j + b)?.region);
   const puntosNacionales = () => map.tiles.filter((t) => t.region && t.region !== 'vecino').flatMap(esquinas);
   function puntosGenerales() {
     if (vertical()) {
       // En vertical, el NÚCLEO de las regiones nacionales: las baldosas a ≤ RADIO_NUCLEO de su capital (donde están los edificios).
       // La periferia vacía (costa, llanura, selva) se recorta por los bordes: así el país llena el ancho del celular y no queda
       // pequeño con aire arriba y abajo. TRAMPA: con todas las baldosas nacionales el país es casi un cuadrado y el ancho manda.
+      // Las islas sí entran: quedaban fuera de la pantalla. Cuestan entre 8 y 15 % del tamaño de la baldosa.
       const pts = [];
       for (const t of map.tiles) {
         if (!t.region || t.region === 'vecino') continue;
         const c = map.capitals[t.region];
-        if (c && Math.hypot(t.i - c.i, t.j - c.j) <= RADIO_NUCLEO) pts.push(...esquinas(t));
+        if (c && Math.hypot(t.i - c.i, t.j - c.j) <= RADIO_NUCLEO || esIsla(t)) pts.push(...esquinas(t));
       }
       return pts.length ? pts : puntosNacionales();
     }
