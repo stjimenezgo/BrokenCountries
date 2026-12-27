@@ -82,7 +82,7 @@ export function rampaCss(v) {
 export const PALETA = {
   bioma: {
     caribe: '#c9b46a', antioquia: '#5f9448', andina: '#86a85a', santanderes: '#b39558', pacifico: '#2f6b45',
-    llanos: '#bfae62', amazonia: '#2a6038', vecino: '#d2bb92',
+    llanos: '#bfae62', amazonia: '#2a6038', vecino: '#a9b06c', sabanaFuera: '#a2ab58',
     fuera: '#9c9a86',          // tierra de fuera en abierto (A1 la mezcla con el bioma vecino)
     fueraMaqueta: '#ddd6c8',   // yeso de la maqueta
     paramo: '#a49a6a', nieve: '#f2f4f6', rocaSantanderes: '#a8664a',

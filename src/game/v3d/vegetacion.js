@@ -7,7 +7,8 @@
 //         decide qué partes se tiñen con el color de la instancia (copas) y cuáles no (troncos, luces).
 // TRAMPA: los lotes del kit crecen ×2 al llenarse y reemplazan la malla; aquí se dimensionan una vez para que no crezcan.
 import * as THREE from 'three';
-import { MITAD, MEDIO, FILA_AMAZONIA, hash, baldosaExt, biomaDe, clamp, lerp, suave } from './comun.js';
+import { MITAD, MEDIO, hash, baldosaExt, biomaDe, clamp, lerp, suave } from './comun.js';
+import { selvaDeFuera } from '../vecinos.js';
 
 const CLAVE = (i, j) => (j + 40) * 128 + (i + 40);
 
@@ -395,8 +396,8 @@ export function crearVegetacion(ctx) {
         const dj = l[0].j - j, di = Math.max(l[0].i - i, i - l[l.length - 1].i, 0);
         if (di * di + dj * dj < md) l.forEach(mide);
       }
-      // INV: igual que terreno.js: la tierra de fuera a la altura de la Amazonía es amazónica (húmeda); el resto, sabana seca como los Llanos.
-      r = { bio: j > FILA_AMAZONIA ? 'amazonia' : 'llanos', d: Math.sqrt(md), fuera: true };
+      // INV: igual que terreno.js (selvaDeFuera): la tierra de fuera a la altura de la Amazonía y la de Centroamérica es húmeda; el resto, sabana seca como los Llanos.
+      r = { bio: selvaDeFuera(i, j) ? 'amazonia' : 'llanos', d: Math.sqrt(md), fuera: true };
     }
     cacheBioma.set(k, r);
     return r;
@@ -445,7 +446,7 @@ export function crearVegetacion(ctx) {
   // ---- generación: una vez, determinista
   function generar() {
     const { i0, j0, i1, j1 } = relieve.dominio;
-    const vias = ctx.servicios.vias;
+    const { vias, vecinos } = ctx.servicios;
     // (si, sj) = baldosa de la semilla (solo siembra los hash); la baldosa de la instancia sale de su posición.
     // o = { esc, alto, ry, rank } pisa los valores por defecto (los racimos dan a cada miembro su tamaño y su rank).
     sembrada = CAL.vegetacion;
@@ -471,7 +472,7 @@ export function crearVegetacion(ctx) {
       if (y < 0.025 || y > 1.32) return null;
       if (relieve.normalEn(x, z, _n).y < (map.at(Math.floor(x + MITAD), Math.floor(z + MITAD))?.sierra ? 0.5 : 0.74)) return null;   // en la cordillera el bosque sube por la ladera
       if (cercaDeRio(x, z, 0.07)) return null;
-      if (vias?.bloqueaArbol?.(x, z, E[esp].radio * 0.35)) return null;
+      if (vias?.bloqueaArbol?.(x, z, E[esp].radio * 0.35) || vecinos?.bloqueaArbol(x, z, E[esp].radio * 0.35)) return null;
       return y;
     };
     // ---- racimos secos (vecino, Llanos, Caribe): manchas de 2-4 acacias de distinto tamaño con matorral y pajón;
@@ -704,6 +705,7 @@ export function crearVegetacion(ctx) {
     for (const idx of c.ocupadas) { const q = map.tiles[idx]; if (q) nuevo.add(CLAVE(q.i, q.j)); }
     for (const s of c.oc.slots.values()) if (s.sector === 'agro') nuevo.add(CLAVE(s.tile.i, s.tile.j));   // la parcela agro no entra en ocupadas
     for (const q of c.oc.campo.values()) if (q.uso !== 'monte') nuevo.add(CLAVE(q.tile.i, q.tile.j));
+    for (const q of ctx.servicios.vecinos?.lugares ?? []) nuevo.add(CLAVE(q.i, q.j));
     // Baldosas que quedaron libres tras una quiebra, incendio o mudanza guardan escombros o ruina: sin árboles 2 trimestres.
     for (const k of bloqueada) if (!nuevo.has(k) && !c.reset && !ruinas.has(k)) ruinas.set(k, t);
     for (const k of nuevo) ruinas.delete(k);
