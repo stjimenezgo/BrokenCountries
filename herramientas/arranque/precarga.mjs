@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const VERSION = 4;
+const VERSION = 5;
 const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const leer = (r) => readFileSync(path.join(raiz, r), 'utf8');
 const FIJOS = { three: './vendor/three/build/three.module.js', 'three/addons/': './vendor/three/examples/jsm/' };   // three va vendorizado (sin CDN ni descargas)
