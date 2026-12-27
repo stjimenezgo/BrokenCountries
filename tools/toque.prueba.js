@@ -725,7 +725,7 @@ prueba('cada edificio propio ofrece una sola acción, cobra lo que dice, se hace
     const B = cercaDe(T, x.tile, 4), parte = { parque: 'Parque o cancha', colegio: 'Escuela cerca' }[x.da], mide = () => B.map((b) => R.vida(T, b).partes.find((y) => y[0] === parte)?.[2] ?? 0), v0 = mide(), f0 = T.caja.fondo, q0 = T.caja.quedan;
     const cerca = empresas(T), m0 = cerca.map((f) => R.margenSigue(T, f)), r = R.hacer(T, k, x.tile);
     if (mas.length || !r.ok || T.caja.quedan !== q0 - 1 || f0 - T.caja.fondo !== R.ACCION[k].costo || R.hacer(T, k, x.tile).ok || /undefined|NaN/.test(r.texto)) throw new Error(`${nombre}: ${r.texto}`);
-    if (parte && (!B.length || !mide().every((v, i) => v >= Math.max(v0[i], x.da === 'parque' ? 0.6 : 0.5) - 1e-9))) throw new Error(`${nombre}: ${B.length} barrios, ${mide()}`);
+    if (parte && (!B.length || !mide().every((v, i) => v === 1))) throw new Error(`${nombre}: ${B.length} barrios, ${mide()}`);
     if (x.da === 'negocios' && (!cerca.length || !cerca.every((f, i) => R.margenSigue(T, f) > m0[i]))) throw new Error(`${nombre}: ${cerca.length} negocios`);
   }
   return true;
@@ -739,12 +739,42 @@ prueba('la guardia de la maloca no deja entrar la coca ni la mina a tres baldosa
 });
 prueba('la estación sirve cuando está lista: media con una y completa con dos en la región; cada región tiene su línea con paradas dentro del país', () => {
   const p = partida(2), T = p.T; rico(T);
-  const V = (b) => R.vida(T, b).partes.find((x) => x[0] === 'Transporte público cerca')[2], L = R.lotesLibres(T), t = L.find((q) => cercaDe(T, q, 2.9).length > 1), b = cercaDe(T, t, 2.9)[0], lejos = [...T.barrios.values()].find((x) => !cercaDe(T, t, 2.9).includes(x));
+  const V = (b) => R.vida(T, b).partes.find((x) => x[0] === 'Transporte público cerca')[2], L = R.lotesLibres(T), t = L.find((q) => cercaDe(T, q, R.OBRAS.estacion.radio).length > 1), b = cercaDe(T, t, R.OBRAS.estacion.radio)[0], lejos = [...T.barrios.values()].find((x) => !cercaDe(T, t, R.OBRAS.estacion.radio).includes(x));
   if (V(b) !== 0 || !R.hacer(T, 'estacion', t).ok || V(b) !== 0) return false;
   p.pasar(R.OBRAS.estacion.tarda); if (V(b) !== 0.5 || (lejos && V(lejos) !== 0)) return false;
   rico(T); R.hacer(T, 'estacion', R.lotesLibres(T).find((q) => q !== t)); p.pasar(R.OBRAS.estacion.tarda);
   return V(b) === 1 && [...p.Q.regiones.keys()].every((k) => LINEAS[k].paradas.length > 1 && LINEAS[k].paradas.every(([i, j]) => [map.at(i, j), map.at(i - 1, j - 1)].some((q) => q?.region === k && !q.sierra && !q.rio)));
 });
+// Suma de lo que hace buena la vida en un barrio, sin el empleo ni el crimen de la región.
+const servicios = (T, b) => R.vida(T, b).partes.reduce((s, [, n, p]) => s + n * p, 0);
+prueba('cada obra grande mejora por sí sola la vida de los barrios que alcanza', () => [['hospital', 20], ['acueducto', 7], ['estacion', 9]].every(([k, minimo]) => {
+  const a = partida(1, {}, 'caribe'), b = partida(1, {}, 'caribe'); rico(b.T);
+  const t = R.lotesLibres(b.T).sort((x, y) => R.alcance(b.T, k, y).barrios.length - R.alcance(b.T, k, x).barrios.length)[0], B = R.alcance(b.T, k, t).barrios.filter((x) => !conRed(x.I, 'tubo').size);
+  R.hacer(b.T, k, t); a.pasar(R.OBRAS[k].tarda); b.pasar(R.OBRAS[k].tarda);
+  const d = B.map((x) => servicios(b.T, x) - servicios(a.T, a.T.barrios.get(x.tile.idx)));
+  console.log(`        ${k}: ${d.map((x) => x.toFixed(1)).join(', ')}`);
+  return d.length > 0 && d.every((x) => x >= minimo - 1e-9);
+}));
+// Cada trimestre, la obra que más barrios nuevos alcanza por lo que cuesta. Se mira lo que pone la vida en los barrios y no la aprobación final: con las mismas obras, la economía la mueve unos 5 puntos por azar.
+prueba('gobernar solo con obras se nota: más de 8 puntos de aprobación por la vida en los barrios', () => [977, 1954].every((suerte) => {
+  const { Q, pasar } = partida(1, {}, 'pacifico', suerte), VALE = { hospital: 23, estacion: 14, acueducto: 7, parque: 6, colegio: 9 };
+  for (let t = 0; t < 16; t++) {
+    for (let v = 0; v < R.ACCIONES; v++) {
+      const J = [...Q.regiones.values()].flatMap((T) => {
+        const nuevos = (k, tile) => R.alcance(T, k, tile).barrios.filter((b) => !T.obras.some((o) => o.tipo === k && Math.hypot(o.tile.i - b.tile.i, o.tile.j - b.tile.j) <= R.OBRAS[k].radio)).length;
+        const x = (k, tile, vale, n) => [T, k, tile, (vale * n * T.region.lf) / T.barrios.size / R.costoDe(T, k, tile)];
+        return [...T.hitos.filter((h) => !h.abierto && VALE[h.da]).map((h) => { const k = R.accionesDe(T, { tipo: 'hito', x: h })[0]; return x(k, h.tile, VALE[h.da], R.alcance(T, k, h.tile).barrios.length); }),
+          ...['hospital', 'estacion', 'acueducto'].flatMap((k) => R.lotesLibres(T).map((q) => x(k, q, VALE[k], nuevos(k, q))))];
+      }).filter(([T, k, q, n]) => n > 0 && !R.motivo(T, k, R.queHay(T, q)));
+      if (!J.length) break;
+      const [T, k, q] = J.sort((a, b) => b[3] - a[3])[0]; R.hacer(T, k, q);
+    }
+    pasar();
+  }
+  const d = 100 * R.puntosDe(Q).find((x) => x.k === 'barrios').v;
+  console.log(`        suerte ${suerte}: ${d.toFixed(1)} puntos`);
+  return d > 8;
+}));
 
 console.log(fallas ? `${fallas} fallas` : 'Todo en orden');
 process.exitCode = fallas ? 1 : 0;
