@@ -57,7 +57,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const OBRAS = {
   hospital:  { nombre: 'Hospital', lista: 'Queda listo el hospital.', icono: 'salud', costo: 600, mant: 30, tarda: 2, radio: 5, hace: 'Atiende a los barrios cercanos: menos enfermos y mejor vida.' },
   via:       { nombre: 'Vía', lista: 'Queda lista la vía.', icono: 'via', costo: 260, mant: 5, tarda: 1, radio: 5, hace: 'Conecta a los barrios cercanos con la ciudad, y a los negocios les cuesta menos producir y vender.' },
-  acueducto: { nombre: 'Acueducto', lista: 'Queda listo el acueducto.', icono: 'globo', costo: 450, mant: 12, tarda: 2, radio: 5, hace: 'Pone pilas de agua en los barrios cercanos: media agua para cada casa. Ahí la tubería sale a la quinta parte.' },
+  acueducto: { nombre: 'Acueducto', lista: 'Queda listo el acueducto.', icono: 'globo', costo: 450, mant: 12, tarda: 2, radio: 5, hace: 'Da agua a toda hora en los barrios cercanos y pone pilas donde no hay tubería: media agua para cada casa. Ahí la tubería sale a la quinta parte.' },
   estacion:  { nombre: 'Estación', lista: 'Queda lista la estación: la línea ya para ahí.', icono: 'bus', costo: 300, mant: 14, tarda: 1, radio: 5, hace: 'Suma una parada al transporte público: los barrios cercanos llegan antes al trabajo y al estudio. Con dos en la región sirve el doble.' },
 };
 // Lo que se puede hacer en un edificio propio de la ciudad, según lo que da (game/hitos.js). Una sola vez cada uno.
@@ -238,12 +238,13 @@ export const porHumedad = (T, B = [...T.barrios.values()]) => pudre(T) * suma(B.
 // Lo que hace buena la vida en una casa: [nombre, puntos, de 0 a 1 en esa casa, lo que le suma el clima].
 // Lo de las obras grandes (hospital 9 + 14, estación 18, media agua del acueducto) es alto a propósito. Medido con un gobierno que solo hace obras, en doce suertes: con 9, 6 y nada no ganaba ninguna; así, 5.
 // La vía (12) va con ellas: sola con lo que abarata a los negocios no movía la aprobación (−1 ± 2 puntos en diez mundos); así suma unos 6, por peso gastado como el hospital.
+// El acueducto (10, además de la media agua): solo con la media agua subía 2 puntos, porque a los barrios que ya tienen tubería no les daba nada; así sube 8, y la tubería barata va aparte.
 // INV: nada de eso existe al empezar; por eso no mueve al país sin decisiones.
 const PARTES = [
   ['Agua limpia', 14, (T, b, h) => (tieneAgua(b, h) ? 1 : cerca(T, b.tile, 'acueducto') ? 0.5 : 0), porCalor], ['Casas arregladas', 10, (T, b, h) => +!h.informal, porFrio], ['Títulos de propiedad', 6, (T, b, h) => +(h.titulo != null)], ['Calle hasta la casa', 6, (T, b, h) => +conRed(b.I, 'calle').has(h)],
   ['Escuela cerca', 9, (T, b, h, O) => servicio(T, b.tile, h, 'colegio', O)], ['Médico cerca', 9, (T, b, h, O) => servicio(T, b.tile, h, 'hospital', O)], ['Seguridad', 7, (T, b, h, O) => servicio(T, b.tile, h, 'policia', O)],
   ['Parque o cancha', 6, (T, b, h, O) => servicio(T, b.tile, h, 'parque', O), porCalor], ['Tienda cerca', 4, (T, b, h, O) => servicio(T, b.tile, h, 'comercio', O)],
-  ['Casas en pie', 14, (T, b, h) => +(h.dano == null)], ['Transporte público cerca', 18, (T, b) => servicio(T, b.tile, null, 'transporte')], ['Hospital cerca', 14, (T, b) => +cerca(T, b.tile, 'hospital')], ['Vía cerca', 12, (T, b) => +cerca(T, b.tile, 'via')],
+  ['Casas en pie', 14, (T, b, h) => +(h.dano == null)], ['Transporte público cerca', 18, (T, b) => servicio(T, b.tile, null, 'transporte')], ['Hospital cerca', 14, (T, b) => +cerca(T, b.tile, 'hospital')], ['Vía cerca', 12, (T, b) => +cerca(T, b.tile, 'via')], ['Acueducto cerca', 10, (T, b) => +cerca(T, b.tile, 'acueducto')],
 ];
 // Sin `h`, el promedio de las casas del barrio.
 function partesDe(T, b, h = null) {
@@ -292,6 +293,7 @@ export const ACCION = {
   multar: { nombre: 'Multarlo', icono: 'recibo', gana: 50, hace: 'Entra plata ya. El negocio queda golpeado y al barrio no le gusta.' },
   tolerar: { nombre: 'Dejarlo trabajar tranquilo', icono: 'aprobacion', costo: 0, hace: 'A la gente le gusta. Los negocios de al lado ven que no pasa nada y se vuelven más informales.' },
   comprar: { nombre: 'Comprar el predio', icono: 'recibo', costo: 140, hace: 'El negocio cierra y el lote queda apartado para una obra. Quienes trabajaban ahí pierden el empleo.' },
+  mejorar: { nombre: 'Mejorar todo el barrio', icono: 'corazon', hace: 'Agua, títulos, calles y las obras pequeñas que falten, de una sola vez.' },
   agua: { nombre: 'Agua para todas las casas', icono: 'globo', costo: 110, hace: 'Un contratista traza la tubería que falta.' },
   titulos: { nombre: 'Títulos para todo el barrio', icono: 'politica', costo: 50, hace: 'Con título y agua, en dos trimestres la gente arregla su casa.' },
   calles: { nombre: 'Calle hasta todas las casas', icono: 'via', costo: 70, hace: 'Un contratista traza las calles que faltan.' },
@@ -304,7 +306,7 @@ export const ACCION = {
 export function accionesDe(T, q) {
   if (!q) return [];
   if (q.tipo === 'empresa') return [...(q.N && danadas(q.N).length ? ['levantar'] : []), ...(esInformal(q.f) ? ['formalizar', 'multar', 'tolerar'] : ['tramites', 'inspeccionar']), 'credito', ...(enApuros(q.f) ? ['cerrar'] : []), ...(q.f.sector === 'servicios' || q.f.sector === 'agro' ? ['comprar'] : [])];
-  if (q.tipo === 'barrio') return [...(q.b && danadas(q.b.I).length ? ['reconstruir'] : []), 'agua', 'titulos', 'calles', 'reubicar'];
+  if (q.tipo === 'barrio') return ['mejorar', ...(q.b && danadas(q.b.I).length ? ['reconstruir'] : []), 'agua', 'titulos', 'calles', 'reubicar'];
   if (q.tipo === 'obra') return ['demoler'];
   if (q.tipo === 'campo') return accionesDelCampo(q.c);
   if (q.tipo === 'hito') return Object.keys(EN_HITO).filter((k) => EN_HITO[k].da === q.x.da);
@@ -312,14 +314,57 @@ export function accionesDe(T, q) {
   return q.I && !vacio(q.I) ? [] : Object.keys(OBRAS);
 }
 // Con el acueducto cerca, la tubería cuesta la quinta parte.
-export const costoDe = (T, k, tile) => (k === 'reconstruir' || k === 'levantar' ? danadas(interiorDe(T, tile)).length : 1) * ((OBRAS[k] ?? ACCION[k] ?? CHICAS[k]).costo ?? 0) * ((k === 'agua' || k === 'tubo') && cerca(T, tile, 'acueducto') ? 0.2 : 1);
+export const costoDe = (T, k, tile) => (k === 'mejorar' ? paquete(T, T.barrios.get(tile.idx)).costo : (k === 'reconstruir' || k === 'levantar' ? danadas(interiorDe(T, tile)).length : 1) * ((OBRAS[k] ?? ACCION[k] ?? CHICAS[k]).costo ?? 0) * ((k === 'agua' || k === 'tubo') && cerca(T, tile, 'acueducto') ? 0.2 : 1));
 
 export const danadas = (I) => (I.puestos ?? I.casas).filter((x) => x.dano != null);
 
+// Los contratos para un barrio entero: los usan las acciones sueltas y «Mejorar todo el barrio».
+const CONTRATO = {
+  reconstruir: { texto: 'Las casas dañadas del barrio vuelven a estar en pie.', hace: (T, I) => { for (const h of danadas(I)) h.dano = null; } },
+  titulos: { texto: 'Las familias del barrio reciben los títulos de sus casas.', hace: (T, I) => { for (const h of I.casas) h.titulo ??= T.w.t; } },
+  agua: { texto: 'El agua llega a todas las casas del barrio.', hace: (T, I) => completar(I, 'tubo') },
+  calles: { texto: 'Las calles del barrio quedan pavimentadas.', hace: (T, I) => completar(I, 'calle') },
+};
+// Las obras pequeñas de «Mejorar todo el barrio» y el servicio que da cada una. TRAMPA: las de cuatro lotes van antes que las de uno, o no caben. Parques y tiendas, solo donde no cupo la cancha o el mercado, que alcanzan a todo el barrio.
+const PEQUENAS = { escuela: 'colegio', cancha: 'parque', parque: 'parque', policia: 'policia', salud: 'hospital', mercado: 'comercio', tienda: 'comercio' };
+// Lo que le falta a un barrio por dentro y lo que se haría hoy con la plata que hay: { todo: [{ k, c, costo }], total, hace, costo }. c: el lote, en las obras pequeñas.
+// `hace` va en el orden de `todo` y se salta lo que no alcance. Cobra lo mismo que hacerlo cosa por cosa.
+// INV: no cambia nada (la ficha lo pide cada vez que se pinta): las redes y las obras se ponen en una copia. Las casas de la copia son las mismas del barrio: aquí no se tocan.
+// INV: el lote de cada obra sale del plan completo aunque no alcance la plata: así lo que se hace hoy no le quita el sitio a lo que falta.
+// Lo que está en obra cuenta como hecho, también un hospital: si no, se pagaría dos veces.
+export function paquete(T, b) {
+  const I = { ...b.I, obras: [...b.I.obras], que: new Map(b.I.que), tubo: new Set(b.I.tubo), calle: new Set(b.I.calle), cache: null }, libre = { ...T, caja: { quedan: 1, fondo: Infinity } }, todo = [];
+  for (const k of Object.keys(CONTRATO)) {
+    if (k === 'reconstruir' ? !danadas(I).length : motivo(libre, k, { b, tile: b.tile })) continue;
+    todo.push({ k, costo: costoDe(T, k, b.tile) });
+    if (k === 'agua' || k === 'calles') CONTRATO[k].hace(T, I);
+  }
+  const listas = T.chicas.map((o) => ({ ...o, listaEn: 0 }));
+  for (const [k, da] of Object.entries(PEQUENAS)) {
+    if (k === 'salud' && T.obras.some((o) => o.tipo === 'hospital' && dist(o.tile, b.tile) <= OBRAS.hospital.radio)) continue;
+    for (;;) {
+      const faltan = I.casas.filter((h) => servicio(T, b.tile, h, da, listas) < SERVICIO[da][k]);
+      let m = null;
+      for (let c = 0; c < 64; c++) if (!porQueNo(I, k, c)) { const n = faltan.filter((h) => alcanzaCasa({ tipo: k, tile: b.tile, c }, h)).length; if (n > (m?.n ?? 0)) m = { n, c }; }
+      if (!m) break;
+      todo.push({ k, c: m.c, costo: CHICAS[k].costo }); listas.push(ponerObra(I, k, m.c, 0));
+    }
+  }
+  let costo = 0;
+  const hace = todo.filter((x) => { const si = costo + x.costo <= T.caja.fondo; if (si) costo += x.costo; return si; });
+  return { todo, total: suma(todo.map((x) => x.costo)), hace, costo };
+}
+
+const SIN_ACCIONES = 'Ya usaste las cinco acciones de este trimestre.';
 export function motivo(T, k, q) {
   const { b, f } = q ?? {}, no = EN_CAMPO[k] && motivoDelCampo(T, k, q.c);
   if (no) return no;
   if (EN_HITO[k] && q.x.abierto) return 'Ya se hizo.';
+  if (k === 'mejorar') {
+    const { todo } = paquete(T, b);
+    if (!todo.length) return 'Ya no falta nada que se pueda hacer aquí por dentro.';
+    return T.caja.quedan < 1 ? SIN_ACCIONES : sinPlata(T, Math.min(...todo.map((x) => x.costo)))?.replace(/\.$/, ' para lo que sigue.') ?? null;
+  }
   if (k === 'agua' && parte(b, 'tubo') === 1) return 'Todas las casas ya tienen agua.';
   if (k === 'titulos' && b.I.casas.every((h) => h.titulo != null)) return 'Ya tienen títulos.';
   if (k === 'calles' && parte(b, 'calle') === 1) return 'La calle ya llega a todas las casas.';
@@ -329,7 +374,7 @@ export function motivo(T, k, q) {
   if (k === 'inspeccionar' && T.topes.has(f.id)) return 'Está en regla.';
   if (k === 'tolerar' && f.tolerado) return 'Ya se le dejó tranquilo.';
   if (k === 'reubicar' && !lotesLibres(T).length) return 'No hay lotes libres en esta región. Se puede comprar un predio.';
-  if (T.caja.quedan < 1) return 'Ya usaste las cinco acciones de este trimestre.';
+  if (T.caja.quedan < 1) return SIN_ACCIONES;
   return sinPlata(T, costoDe(T, k, q.tile));
 }
 const sinPlata = (T, costo) => (costo > T.caja.fondo ? `Faltan ${Math.ceil(costo - T.caja.fondo)} mil millones en el fondo.` : null);
@@ -341,12 +386,19 @@ function pagar(T, x) {
 }
 export const bajarCosto = (f, k) => { f.A *= 1 + k; };
 
+// Lo que trae el paquete, dicho en una frase: «títulos, agua, calles, escuela y 2 parques».
+const DICHO = { reconstruir: ['casas reparadas'], titulos: ['títulos'], agua: ['agua'], calles: ['calles'], escuela: ['escuela'], cancha: ['cancha'], parque: ['parque', 'parques'], policia: ['policía'], salud: ['puesto de salud'], mercado: ['mercado'], tienda: ['tienda', 'tiendas'] };
+export function enLista(hace) {
+  const L = [...new Set(hace.map((x) => x.k))].map((k) => { const n = hace.filter((x) => x.k === k).length; return n > 1 ? `${n} ${DICHO[k][1]}` : DICHO[k][0]; });
+  return L.length > 1 ? `${L.slice(0, -1).join(', ')} y ${L.at(-1)}` : L[0];
+}
+
 // Hace la acción. `destino`: baldosa para reubicar. Devuelve { ok, texto, flota: [{ tile, texto, bueno }] } o { ok: false, texto }.
 export function hacer(T, k, tile, destino = null) {
   const q = queHay(T, tile), no = !q || !accionesDe(T, q).includes(k) ? 'Aquí no se puede hacer eso.' : motivo(T, k, q);
   if (no) return { ok: false, texto: no };
   if (ACCION[k]?.lugar && queHay(T, destino)?.tipo !== 'lote') return { ok: false, texto: 'Tiene que ser un lote libre de la misma región.' };
-  const { b, f } = q, antes = b ? vida(T, b).valor : 0, flota = [];
+  const { b, f } = q, antes = b ? vida(T, b).valor : 0, flota = [], P = k === 'mejorar' ? paquete(T, b) : null;   // antes de pagar: depende de lo que haya en el fondo
   let texto;
   T.caja.quedan--;
   if (costoDe(T, k, tile)) pagar(T, costoDe(T, k, tile));
@@ -388,10 +440,11 @@ export function hacer(T, k, tile, destino = null) {
   } else if (k === 'comprar') {
     T.w.firms = T.w.firms.filter((x) => x !== f); T.fijas.lotes.add(tile.idx); T.humor -= 1; texto = `${nombreDe(f)} vende el predio. El lote queda libre.`; di('Lote libre');
   } else if (k === 'levantar') { for (const p of danadas(q.N)) p.dano = null; texto = `${nombreDe(f)}: todos los puestos vuelven a funcionar.`;
-  } else if (k === 'agua') { completar(b.I, 'tubo'); texto = 'El agua llega a todas las casas del barrio.'; }
-  else if (k === 'titulos') { for (const h of b.I.casas) h.titulo ??= T.w.t; texto = 'Las familias del barrio reciben los títulos de sus casas.'; }
-  else if (k === 'calles') { completar(b.I, 'calle'); texto = 'Las calles del barrio quedan pavimentadas.'; }
-  else if (k === 'reconstruir') { for (const h of danadas(b.I)) h.dano = null; texto = 'Las casas dañadas del barrio vuelven a estar en pie.'; }
+  } else if (CONTRATO[k]) { CONTRATO[k].hace(T, b.I); texto = CONTRATO[k].texto;
+  } else if (P) {
+    for (const x of P.hace) { if (x.c == null) CONTRATO[x.k].hace(T, b.I); else T.chicas.push(ponerObra(b.I, x.k, x.c, T.w.t + CHICAS[x.k].tarda)); }
+    texto = `El barrio recibe ${enLista(P.hace)}.${P.hace.some((x) => CHICAS[x.k]?.tarda) ? ' Lo que queda en obra se entrega en un trimestre.' : ''}`;
+  }
   else if (k === 'reubicar') {
     // Llegan con sus casas y sus títulos; redes y obras pequeñas se quedan atrás.
     for (const m of [T.barrios, T.fijas.casas, T.fijas.dentro]) m.delete(tile.idx);

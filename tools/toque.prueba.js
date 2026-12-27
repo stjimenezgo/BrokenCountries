@@ -225,6 +225,42 @@ prueba('con el acueducto cerca la tubería cuesta la quinta parte', () => {
   const [b, c] = R.alcance(p.T, 'acueducto', L).barrios.flatMap((x) => x.I.casas.map((y) => [x, y.c])).find(([x, y]) => R.plan(p.T, 'tubo', x.tile, y).costo > 0), a = R.plan(p.T, 'tubo', b.tile, c).costo; R.hacer(p.T, 'acueducto', L); p.pasar(2);
   return Math.abs(R.plan(p.T, 'tubo', b.tile, c).costo - a / 5) < 1e-9;
 });
+// Mirar el precio no puede cambiar nada: la ficha lo pide cada vez que se pinta.
+const foto = (T, b) => JSON.stringify([T.caja, T.chicas.length, b.I.obras.length, [...b.I.tubo], [...b.I.calle], [...b.I.que.keys()], b.I.casas.map((h) => [h.titulo, h.dano, h.informal])]);
+prueba('mejorar todo el barrio, en los barrios de las seis regiones: gasta una acción, cobra lo que dice, que es lo mismo que cosa por cosa, y no deja nada pendiente por dentro', () => REGIONES.every((id) => {
+  const p = partida(1, {}, id), { T } = p; rico(T);
+  const hechos = [...T.barrios.values()].filter((b) => {
+    const q = { tipo: 'barrio', b, tile: b.tile }, a = foto(T, b), x = R.paquete(T, b); R.motivo(T, 'mejorar', q);
+    if (foto(T, b) !== a) throw new Error('mirar el precio cambió el barrio');
+    if (!x.hace.length) return false;
+    const suelto = x.hace.reduce((s, y) => s + (y.c == null ? R.costoDe(T, y.k, b.tile) : CHICAS[y.k].costo), 0), { fondo, quedan } = T.caja, r = R.hacer(T, 'mejorar', b.tile);
+    if (!r.ok || quedan - T.caja.quedan !== 1 || Math.abs(fondo - T.caja.fondo - x.costo) > 1e-9 || x.costo !== suelto || x.costo !== x.total) throw new Error(`${id}: ${r.texto}`);
+    return true;
+  });
+  p.pasar();
+  const L = hechos.map((b) => Object.fromEntries(R.vida(T, b).partes.map(([n, , v]) => [n, v])));
+  console.log(`        ${id}: ${hechos.length} de ${T.barrios.size}; tienda ${L.map((x) => Math.round(100 * x['Tienda cerca'])).join(', ')}`);
+  return hechos.length > 0 && [...T.barrios.values()].every((b) => /^Ya no falta/.test(R.motivo(T, 'mejorar', { tipo: 'barrio', b, tile: b.tile }) ?? ''))
+    && L.every((x) => ['Agua limpia', 'Títulos de propiedad', 'Escuela cerca', 'Seguridad', 'Parque o cancha'].every((k) => x[k] === 1) && x['Médico cerca'] >= 0.5 && x['Tienda cerca'] > 0.7 && x['Calle hasta la casa'] > 0.7);
+}));
+prueba('mejorar todo el barrio con poca plata hace lo que alcance, nunca queda debiendo, y después completa lo que faltó', () => [0, 40, 60, 130, 300, 500].every((fondo) => {
+  const p = partida(), { T } = p, b = secos(T)[0], q = { tipo: 'barrio', b, tile: b.tile }, todo = R.paquete(T, b).total;
+  T.caja.fondo = fondo;
+  const x = R.paquete(T, b), no = R.motivo(T, 'mejorar', q), r = R.hacer(T, 'mejorar', b.tile);
+  if (!x.hace.length) return fondo < 50 && !r.ok && /^Faltan \d+ mil millones/.test(no);
+  const bien = r.ok && T.caja.fondo >= 0 && Math.abs(T.caja.fondo - (fondo - x.costo)) < 1e-9 && x.costo < todo && x.total === todo;
+  rico(T); const y = R.paquete(T, b); R.hacer(T, 'mejorar', b.tile);
+  return bien && x.costo + y.costo === todo && /^Ya no falta/.test(R.motivo(T, 'mejorar', q));
+}));
+prueba('mejorar todo el barrio repara lo dañado, usa la tubería barata del acueducto y no paga un puesto de salud si ya viene un hospital', () => {
+  const p = partida(), { T } = p; rico(T);
+  const [L, b] = R.lotesLibres(T).flatMap((t) => R.alcance(T, 'hospital', t).barrios.filter((x) => secos(T).includes(x)).map((x) => [t, x]))[0], de = () => Object.fromEntries(R.paquete(T, b).todo.map((x) => [x.k, x.costo])), antes = de();
+  R.hacer(T, 'hospital', L); const conHospital = de();
+  T.obras.push({ tipo: 'acueducto', tile: L, desde: 0, listaEn: 0 }); for (const h of b.I.casas.slice(0, 3)) h.dano = 0;
+  const x = de(), r = R.hacer(T, 'mejorar', b.tile);
+  return antes.salud === 110 && antes.agua === 110 && !antes.reconstruir && !('salud' in conHospital) && conHospital.escuela === antes.escuela
+    && x.reconstruir === 36 && x.agua === 22 && r.ok && /casas reparadas/.test(r.texto) && !R.danadas(b.I).length && conRed(b.I, 'tubo').size === b.I.casas.length;
+});
 prueba('un lote con obras pequeñas ya no recibe una obra grande; vacío, sí', () => {
   const p = partida(); rico(p.T); const [a, b] = R.lotesLibres(p.T); R.entrar(p.T, a); R.salir(p.T, a);
   dentro(p.T, 'parque', b);
@@ -761,7 +797,7 @@ prueba('la estación sirve cuando está lista: media con una y completa con dos 
 });
 // Suma de lo que hace buena la vida en un barrio, sin el empleo ni el crimen de la región.
 const servicios = (T, b) => R.vida(T, b).partes.reduce((s, [, n, p]) => s + n * p, 0);
-prueba('cada obra grande mejora por sí sola la vida de los barrios que alcanza', () => [['hospital', 20], ['acueducto', 7], ['estacion', 9], ['via', 8]].every(([k, minimo]) => {
+prueba('cada obra grande mejora por sí sola la vida de los barrios que alcanza', () => [['hospital', 20], ['acueducto', 17], ['estacion', 9], ['via', 8]].every(([k, minimo]) => {
   const a = partida(1, {}, 'caribe'), b = partida(1, {}, 'caribe'); rico(b.T);
   const t = R.lotesLibres(b.T).sort((x, y) => R.alcance(b.T, k, y).barrios.length - R.alcance(b.T, k, x).barrios.length)[0], B = R.alcance(b.T, k, t).barrios.filter((x) => !conRed(x.I, 'tubo').size);
   R.hacer(b.T, k, t); a.pasar(R.OBRAS[k].tarda); b.pasar(R.OBRAS[k].tarda);
@@ -769,9 +805,16 @@ prueba('cada obra grande mejora por sí sola la vida de los barrios que alcanza'
   console.log(`        ${k}: ${d.map((x) => x.toFixed(1)).join(', ')}`);
   return d.length > 0 && d.every((x) => x >= minimo - 1e-9);
 }));
+prueba('el acueducto también les sirve a los barrios que ya tienen tubería', () => {
+  const p = partida(1, {}, 'santanderes'), con = [...p.T.barrios.values()].filter((b) => conRed(b.I, 'tubo').size === b.I.casas.length); rico(p.T);
+  if (!R.lotesLibres(p.T).length) R.hacer(p.T, 'comprar', R.baldosaDe(p.T, empresas(p.T).find((f) => f.sector === 'servicios')));
+  const L = R.lotesLibres(p.T)[0], B = R.alcance(p.T, 'acueducto', L).barrios.filter((b) => con.includes(b)), antes = B.map((b) => servicios(p.T, b));
+  R.hacer(p.T, 'acueducto', L); p.pasar(2);
+  return B.length > 0 && B.every((b, k) => servicios(p.T, b) - antes[k] >= 10 - 1e-9);
+});
 // Cada trimestre, la obra que más barrios nuevos alcanza por lo que cuesta. Se mira lo que pone la vida en los barrios y no la aprobación final: con las mismas obras, la economía la mueve unos 5 puntos por azar.
 prueba('gobernar solo con obras se nota: más de 8 puntos de aprobación por la vida en los barrios', () => [977, 1954].every((suerte) => {
-  const { Q, pasar } = partida(1, {}, 'pacifico', suerte), VALE = { hospital: 23, estacion: 14, acueducto: 7, parque: 6, colegio: 9 };
+  const { Q, pasar } = partida(1, {}, 'pacifico', suerte), VALE = { hospital: 23, estacion: 14, acueducto: 17, parque: 6, colegio: 9 };
   for (let t = 0; t < 16; t++) {
     for (let v = 0; v < R.ACCIONES; v++) {
       const J = [...Q.regiones.values()].flatMap((T) => {
