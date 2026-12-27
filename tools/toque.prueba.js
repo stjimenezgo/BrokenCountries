@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import * as R from '../src/toque/reglas.js';
 import { APELLIDOS, CHICAS, conRed, crearInterior, porQueNo, paseo } from '../src/toque/interior.js';
 import { FENOMENOS } from '../src/toque/fenomenos.js';
-import { AFILIAR, OFICIOS, condiciones, crearNegocio, puestosDe, rendimiento } from '../src/toque/negocios.js';
+import { AFILIAR, EN_PUESTO, OFICIOS, condiciones, crearNegocio, puestosDe, rendimiento } from '../src/toque/negocios.js';
 import { DILEMAS } from '../src/toque/dilemas.js';
 import { step } from '../src/model.js';
 import { buildMap } from '../src/game/map.js';
@@ -261,6 +261,30 @@ prueba('mejorar todo el barrio repara lo dañado, usa la tubería barata del acu
   return antes.salud === 110 && antes.agua === 110 && !antes.reconstruir && !('salud' in conHospital) && conHospital.escuela === antes.escuela
     && x.reconstruir === 36 && x.agua === 22 && r.ok && /casas reparadas/.test(r.texto) && !R.danadas(b.I).length && conRed(b.I, 'tubo').size === b.I.casas.length;
 });
+const planta = (T, N) => JSON.stringify([T.caja, T.chicas.length, N.obras.length, [...N.que.keys()], N.puestos]);
+prueba('mejorar todo el negocio, en los negocios de las seis regiones: gasta una acción, cobra lo mismo que puesto por puesto y no deja nada pendiente por dentro', () => REGIONES.every((id) => {
+  const p = partida(1, {}, id), { T } = p; rico(T);
+  const L = empresas(T).map((f) => {
+    const tile = R.baldosaDe(T, f), N = R.negocioDe(T, f), q = R.queHay(T, tile), a = planta(T, N), x = R.paqueteDe(T, 'modernizar', q); R.motivo(T, 'modernizar', { ...q, tile });
+    if (planta(T, N) !== a) throw new Error('mirar el precio cambió el negocio');
+    const suelto = x.hace.reduce((s, y) => s + (EN_PUESTO[y.k] ?? CHICAS[y.k]).costo, 0), { fondo, quedan } = T.caja, r = R.hacer(T, 'modernizar', tile);
+    if (!r.ok || quedan - T.caja.quedan !== 1 || Math.abs(fondo - T.caja.fondo - x.costo) > 1e-9 || x.costo !== suelto || x.costo !== x.total) throw new Error(`${id}: ${r.texto}`);
+    return [f, N, x.costo];
+  });
+  T.chicas.forEach((o) => { o.listaEn = T.w.t; });
+  console.log(`        ${id}: ${L.length} negocios, de $${Math.min(...L.map((x) => x[2]))} a $${Math.max(...L.map((x) => x[2]))}`);
+  return L.length > 0 && L.every(([f, N]) => Math.abs(condiciones(N, T.w.t).valor - 100) < 1e-9 && /^Ya no falta/.test(R.motivo(T, 'modernizar', { ...R.queHay(T, R.baldosaDe(T, f)), tile: R.baldosaDe(T, f) })));
+}));
+prueba('mejorar todo el negocio con poca plata repara primero, no pone equipo en un puesto dañado, nunca queda debiendo y después completa lo que faltó', () => [0, 4, 7, 20, 45, 90].every((fondo) => {
+  const p = partida(), { T } = p, f = empresas(T).find((x) => R.negocioDe(T, x).puestos.filter((y) => !y.equipo).length > 2), N = R.negocioDe(T, f), tile = R.baldosaDe(T, f), q = { ...R.queHay(T, tile), tile };
+  const D = N.puestos.filter((y) => !y.equipo).slice(0, 2); for (const y of D) y.dano = 0;
+  const todo = R.paqueteDe(T, 'modernizar', q).total; T.caja.fondo = fondo;
+  const x = R.paqueteDe(T, 'modernizar', q), no = R.motivo(T, 'modernizar', q), r = R.hacer(T, 'modernizar', tile);
+  if (!x.hace.length) return fondo < 5 && !r.ok && /^Faltan \d+ mil millones/.test(no);
+  const bien = r.ok && T.caja.fondo >= 0 && Math.abs(T.caja.fondo - (fondo - x.costo)) < 1e-9 && x.total === todo && N.puestos.every((y) => !y.mio.equipo || y.dano == null) && (fondo < 16 || !R.danadas(N).length);
+  rico(T); const y = R.paqueteDe(T, 'modernizar', q); R.hacer(T, 'modernizar', tile);
+  return bien && x.costo + y.costo === todo && /^Ya no falta/.test(R.motivo(T, 'modernizar', q));
+}));
 prueba('un lote con obras pequeñas ya no recibe una obra grande; vacío, sí', () => {
   const p = partida(); rico(p.T); const [a, b] = R.lotesLibres(p.T); R.entrar(p.T, a); R.salir(p.T, a);
   dentro(p.T, 'parque', b);

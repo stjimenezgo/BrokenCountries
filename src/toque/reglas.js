@@ -17,7 +17,7 @@ import { HITOS } from '../game/hitos.js';
 import { EN_CAMPO, accionesDelCampo, aporteDelCampo, hacerEnCampo, limpio, motivoDelCampo, pasarCampo, puntosDelCampo } from './campo.js';
 import { sortearDilema } from './dilemas.js';
 import { FENOMENOS, deRegion, sortear } from './fenomenos.js';
-import { EN_PUESTO, crearNegocio, contratar, cuadrar, logro, puestosDe, rendimiento, renovar, tope } from './negocios.js';
+import { EN_PUESTO, condiciones, crearNegocio, contratar, cuadrar, logro, puestosDe, rendimiento, renovar, tope } from './negocios.js';
 import { APELLIDOS, CHICAS, cambio, camino, completar, conRed, crearInterior, ponerObra, porQueNo, posDe, quitarObra, vacio } from './interior.js';
 
 export const ACCIONES = 5, FONDO0 = 1200, APORTE = 450;   // plata en miles de millones de pesos
@@ -294,6 +294,7 @@ export const ACCION = {
   tolerar: { nombre: 'Dejarlo trabajar tranquilo', icono: 'aprobacion', costo: 0, hace: 'A la gente le gusta. Los negocios de al lado ven que no pasa nada y se vuelven más informales.' },
   comprar: { nombre: 'Comprar el predio', icono: 'recibo', costo: 140, hace: 'El negocio cierra y el lote queda apartado para una obra. Quienes trabajaban ahí pierden el empleo.' },
   mejorar: { nombre: 'Mejorar todo el barrio', icono: 'corazon', hace: 'Agua, títulos, calles y las obras pequeñas que falten, de una sola vez.' },
+  modernizar: { nombre: 'Mejorar todo el negocio', icono: 'corazon', hace: 'Equipo, capacitación, salud y pensión para todos, comedor y jardín infantil, de una sola vez.' },
   agua: { nombre: 'Agua para todas las casas', icono: 'globo', costo: 110, hace: 'Un contratista traza la tubería que falta.' },
   titulos: { nombre: 'Títulos para todo el barrio', icono: 'politica', costo: 50, hace: 'Con título y agua, en dos trimestres la gente arregla su casa.' },
   calles: { nombre: 'Calle hasta todas las casas', icono: 'via', costo: 70, hace: 'Un contratista traza las calles que faltan.' },
@@ -305,7 +306,7 @@ export const ACCION = {
 };
 export function accionesDe(T, q) {
   if (!q) return [];
-  if (q.tipo === 'empresa') return [...(q.N && danadas(q.N).length ? ['levantar'] : []), ...(esInformal(q.f) ? ['formalizar', 'multar', 'tolerar'] : ['tramites', 'inspeccionar']), 'credito', ...(enApuros(q.f) ? ['cerrar'] : []), ...(q.f.sector === 'servicios' || q.f.sector === 'agro' ? ['comprar'] : [])];
+  if (q.tipo === 'empresa') return ['modernizar', ...(q.N && danadas(q.N).length ? ['levantar'] : []), ...(esInformal(q.f) ? ['formalizar', 'multar', 'tolerar'] : ['tramites', 'inspeccionar']), 'credito', ...(enApuros(q.f) ? ['cerrar'] : []), ...(q.f.sector === 'servicios' || q.f.sector === 'agro' ? ['comprar'] : [])];
   if (q.tipo === 'barrio') return ['mejorar', ...(q.b && danadas(q.b.I).length ? ['reconstruir'] : []), 'agua', 'titulos', 'calles', 'reubicar'];
   if (q.tipo === 'obra') return ['demoler'];
   if (q.tipo === 'campo') return accionesDelCampo(q.c);
@@ -314,7 +315,7 @@ export function accionesDe(T, q) {
   return q.I && !vacio(q.I) ? [] : Object.keys(OBRAS);
 }
 // Con el acueducto cerca, la tubería cuesta la quinta parte.
-export const costoDe = (T, k, tile) => (k === 'mejorar' ? paquete(T, T.barrios.get(tile.idx)).costo : (k === 'reconstruir' || k === 'levantar' ? danadas(interiorDe(T, tile)).length : 1) * ((OBRAS[k] ?? ACCION[k] ?? CHICAS[k]).costo ?? 0) * ((k === 'agua' || k === 'tubo') && cerca(T, tile, 'acueducto') ? 0.2 : 1));
+export const costoDe = (T, k, tile) => (PAQUETE[k] ? PAQUETE[k](T, queHay(T, tile)).costo : (k === 'reconstruir' || k === 'levantar' ? danadas(interiorDe(T, tile)).length : 1) * ((OBRAS[k] ?? ACCION[k] ?? CHICAS[k]).costo ?? 0) * ((k === 'agua' || k === 'tubo') && cerca(T, tile, 'acueducto') ? 0.2 : 1));
 
 export const danadas = (I) => (I.puestos ?? I.casas).filter((x) => x.dano != null);
 
@@ -327,8 +328,14 @@ const CONTRATO = {
 };
 // Las obras pequeñas de «Mejorar todo el barrio» y el servicio que da cada una. TRAMPA: las de cuatro lotes van antes que las de uno, o no caben. Parques y tiendas, solo donde no cupo la cancha o el mercado, que alcanzan a todo el barrio.
 const PEQUENAS = { escuela: 'colegio', cancha: 'parque', parque: 'parque', policia: 'policia', salud: 'hospital', mercado: 'comercio', tienda: 'comercio' };
-// Lo que le falta a un barrio por dentro y lo que se haría hoy con la plata que hay: { todo: [{ k, c, costo }], total, hace, costo }. c: el lote, en las obras pequeñas.
+// Un paquete es lo que falta y lo que se haría hoy con la plata que hay: { todo: [{ k, c, costo }], total, hace, costo }. c: el lote, en las obras pequeñas y los puestos.
 // `hace` va en el orden de `todo` y se salta lo que no alcance. Cobra lo mismo que hacerlo cosa por cosa.
+function loQueAlcance(T, todo) {
+  let costo = 0;
+  const hace = todo.filter((x) => { const si = costo + x.costo <= T.caja.fondo; if (si) costo += x.costo; return si; });
+  return { todo, total: suma(todo.map((x) => x.costo)), hace, costo };
+}
+// Lo que le falta a un barrio por dentro.
 // INV: no cambia nada (la ficha lo pide cada vez que se pinta): las redes y las obras se ponen en una copia. Las casas de la copia son las mismas del barrio: aquí no se tocan.
 // INV: el lote de cada obra sale del plan completo aunque no alcance la plata: así lo que se hace hoy no le quita el sitio a lo que falta.
 // Lo que está en obra cuenta como hecho, también un hospital: si no, se pagaría dos veces.
@@ -350,18 +357,26 @@ export function paquete(T, b) {
       todo.push({ k, c: m.c, costo: CHICAS[k].costo }); listas.push(ponerObra(I, k, m.c, 0));
     }
   }
-  let costo = 0;
-  const hace = todo.filter((x) => { const si = costo + x.costo <= T.caja.fondo; if (si) costo += x.costo; return si; });
-  return { todo, total: suma(todo.map((x) => x.costo)), hace, costo };
+  return loQueAlcance(T, todo);
 }
+// Lo que le falta a un negocio: todo lo que cuenta en sus condiciones de trabajo. Capacitar va antes de afiliar porque compensa lo que cuesta.
+// INV: reparar va de primero. Así, si no alcanza para reparar un puesto, tampoco para su equipo, que cuesta más: no se pone equipo en un puesto dañado.
+function paqueteNegocio(T, N) {
+  const de = (k, si) => N.puestos.filter(si).map((p) => ({ k, c: p.c, costo: EN_PUESTO[k].costo })), I = { ...N, obras: [...N.obras], que: new Map(N.que) };
+  const todo = [...de('arreglar', (p) => p.dano != null), ...de('capaz', (p) => !p.capaz), ...de('formal', (p) => !p.formal), ...de('equipo', (p) => !p.equipo)];
+  for (const k of ['jardin', 'comedor']) for (let c = N.patio; c < 64; c++) if (!porQueNo(I, k, c)) { todo.push({ k, c, costo: CHICAS[k].costo }); ponerObra(I, k, c, 0); break; }
+  return loQueAlcance(T, todo);
+}
+const PAQUETE = { mejorar: (T, q) => paquete(T, q.b), modernizar: (T, q) => paqueteNegocio(T, negocioDe(T, q.f)) };
+export const paqueteDe = (T, k, q) => PAQUETE[k]?.(T, q) ?? null;
 
 const SIN_ACCIONES = 'Ya usaste las cinco acciones de este trimestre.';
 export function motivo(T, k, q) {
   const { b, f } = q ?? {}, no = EN_CAMPO[k] && motivoDelCampo(T, k, q.c);
   if (no) return no;
   if (EN_HITO[k] && q.x.abierto) return 'Ya se hizo.';
-  if (k === 'mejorar') {
-    const { todo } = paquete(T, b);
+  if (PAQUETE[k]) {
+    const { todo } = PAQUETE[k](T, q);
     if (!todo.length) return 'Ya no falta nada que se pueda hacer aquí por dentro.';
     return T.caja.quedan < 1 ? SIN_ACCIONES : sinPlata(T, Math.min(...todo.map((x) => x.costo)))?.replace(/\.$/, ' para lo que sigue.') ?? null;
   }
@@ -387,7 +402,8 @@ function pagar(T, x) {
 export const bajarCosto = (f, k) => { f.A *= 1 + k; };
 
 // Lo que trae el paquete, dicho en una frase: «títulos, agua, calles, escuela y 2 parques».
-const DICHO = { reconstruir: ['casas reparadas'], titulos: ['títulos'], agua: ['agua'], calles: ['calles'], escuela: ['escuela'], cancha: ['cancha'], parque: ['parque', 'parques'], policia: ['policía'], salud: ['puesto de salud'], mercado: ['mercado'], tienda: ['tienda', 'tiendas'] };
+const DICHO = { reconstruir: ['casas reparadas'], titulos: ['títulos'], agua: ['agua'], calles: ['calles'], escuela: ['escuela'], cancha: ['cancha'], parque: ['parque', 'parques'], policia: ['policía'], salud: ['puesto de salud'], mercado: ['mercado'], tienda: ['tienda', 'tiendas'],
+  arreglar: ['un puesto reparado', 'puestos reparados'], capaz: ['una capacitación', 'capacitaciones'], formal: ['una afiliación a salud y pensión', 'afiliaciones a salud y pensión'], equipo: ['un equipo nuevo', 'equipos nuevos'], jardin: ['jardín infantil'], comedor: ['comedor'] };
 export function enLista(hace) {
   const L = [...new Set(hace.map((x) => x.k))].map((k) => { const n = hace.filter((x) => x.k === k).length; return n > 1 ? `${n} ${DICHO[k][1]}` : DICHO[k][0]; });
   return L.length > 1 ? `${L.slice(0, -1).join(', ')} y ${L.at(-1)}` : L[0];
@@ -398,7 +414,7 @@ export function hacer(T, k, tile, destino = null) {
   const q = queHay(T, tile), no = !q || !accionesDe(T, q).includes(k) ? 'Aquí no se puede hacer eso.' : motivo(T, k, q);
   if (no) return { ok: false, texto: no };
   if (ACCION[k]?.lugar && queHay(T, destino)?.tipo !== 'lote') return { ok: false, texto: 'Tiene que ser un lote libre de la misma región.' };
-  const { b, f } = q, antes = b ? vida(T, b).valor : 0, flota = [], P = k === 'mejorar' ? paquete(T, b) : null;   // antes de pagar: depende de lo que haya en el fondo
+  const { b, f } = q, antes = b ? vida(T, b).valor : 0, flota = [], P = paqueteDe(T, k, q);   // antes de pagar: depende de lo que haya en el fondo
   let texto;
   T.caja.quedan--;
   if (costoDe(T, k, tile)) pagar(T, costoDe(T, k, tile));
@@ -442,8 +458,14 @@ export function hacer(T, k, tile, destino = null) {
   } else if (k === 'levantar') { for (const p of danadas(q.N)) p.dano = null; texto = `${nombreDe(f)}: todos los puestos vuelven a funcionar.`;
   } else if (CONTRATO[k]) { CONTRATO[k].hace(T, b.I); texto = CONTRATO[k].texto;
   } else if (P) {
-    for (const x of P.hace) { if (x.c == null) CONTRATO[x.k].hace(T, b.I); else T.chicas.push(ponerObra(b.I, x.k, x.c, T.w.t + CHICAS[x.k].tarda)); }
-    texto = `El barrio recibe ${enLista(P.hace)}.${P.hace.some((x) => CHICAS[x.k]?.tarda) ? ' Lo que queda en obra se entrega en un trimestre.' : ''}`;
+    const I = b ? b.I : negocioDe(T, f), va = b ? 0 : condiciones(I, T.w.t).valor;
+    for (const x of P.hace) {
+      if (CONTRATO[x.k]) CONTRATO[x.k].hace(T, I);
+      else if (EN_PUESTO[x.k]) enPuesto(T, I, x.k, I.que.get(x.c).puesto);
+      else T.chicas.push(ponerObra(I, x.k, x.c, T.w.t + CHICAS[x.k].tarda));
+    }
+    if (f) di(`+${Math.round(condiciones(I, T.w.t).valor - va)} en condiciones`);
+    texto = `${b ? 'El barrio' : nombreDe(f)} recibe ${enLista(P.hace)}.${P.hace.some((x) => CHICAS[x.k]?.tarda) ? ' Lo que queda en obra se entrega en un trimestre.' : ''}`;
   }
   else if (k === 'reubicar') {
     // Llegan con sus casas y sus títulos; redes y obras pequeñas se quedan atrás.

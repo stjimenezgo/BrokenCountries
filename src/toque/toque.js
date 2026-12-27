@@ -227,7 +227,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir, guiaVist
 
   const cabFicha = (icono, titulo, sub) => `<div class="tq-fh"><span class="rg-ic">${ic(icono, '')}</span><div><h3>${titulo}</h3><small>${sub}</small></div><button class="x" data-t="soltar" aria-label="Volver">${ic('cerrar', '')}</button></div>`;
   function accion(k, q) {
-    const A = R.OBRAS[k] ?? R.ACCION[k], no = R.motivo(T, k, q), obra = !!R.OBRAS[k], P = k === 'mejorar' ? R.paquete(T, q.b) : null;
+    const A = R.OBRAS[k] ?? R.ACCION[k], no = R.motivo(T, k, q), obra = !!R.OBRAS[k], P = R.paqueteDe(T, k, q);
     const precio = A.gana ? `<b class="su">+${plata(A.gana)}</b>` : P ? `<b>${P.total ? plata(P.costo || P.total) : ''}</b>` : A.costo ? `<b>${plata(R.costoDe(T, k, q.tile))}</b>` : '<b>Gratis</b>';
     return `<button class="tq-a" data-t="${obra ? 'obra' : 'accion'}" data-v="${k}" ${no ? 'disabled' : ''}>${ic(A.icono)}<span><b>${A.nombre}</b><small>${no && !/^Faltan|^Ya usaste/.test(no) ? no : P?.costo ? queTrae(P) : A.hace}${obra ? ` <u>Alcanza ${alcanza(k, q.tile)}.</u>` : ''}</small>${no && /^Faltan|^Ya usaste/.test(no) ? `<small class="ba">${no}</small>` : ''}</span>${precio}</button>`;
   }
