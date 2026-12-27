@@ -53,10 +53,10 @@ const TRABAJO = 0.5;   // puntos de apoyo por cada punto que mejoran las condici
 const suma = (a) => a.reduce((s, x) => s + x, 0);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
-// radio: en baldosas, entre centros (con 3, un hospital o una estación alcanzaban la mitad de los barrios de su región). mant: lo que cuesta sostenerla cada trimestre. tarda: trimestres en obra.
+// radio: en baldosas, entre centros (con 3, un hospital o una estación alcanzaban la mitad de los barrios de su región, y la vía ni eso). mant: lo que cuesta sostenerla cada trimestre. tarda: trimestres en obra.
 export const OBRAS = {
   hospital:  { nombre: 'Hospital', lista: 'Queda listo el hospital.', icono: 'salud', costo: 600, mant: 30, tarda: 2, radio: 5, hace: 'Atiende a los barrios cercanos: menos enfermos y mejor vida.' },
-  via:       { nombre: 'Vía', lista: 'Queda lista la vía.', icono: 'via', costo: 260, mant: 5, tarda: 1, radio: 2.3, hace: 'A los negocios cercanos les cuesta menos producir y vender.' },
+  via:       { nombre: 'Vía', lista: 'Queda lista la vía.', icono: 'via', costo: 260, mant: 5, tarda: 1, radio: 5, hace: 'Conecta a los barrios cercanos con la ciudad, y a los negocios les cuesta menos producir y vender.' },
   acueducto: { nombre: 'Acueducto', lista: 'Queda listo el acueducto.', icono: 'globo', costo: 450, mant: 12, tarda: 2, radio: 5, hace: 'Pone pilas de agua en los barrios cercanos: media agua para cada casa. Ahí la tubería sale a la quinta parte.' },
   estacion:  { nombre: 'Estación', lista: 'Queda lista la estación: la línea ya para ahí.', icono: 'bus', costo: 300, mant: 14, tarda: 1, radio: 5, hace: 'Suma una parada al transporte público: los barrios cercanos llegan antes al trabajo y al estudio. Con dos en la región sirve el doble.' },
 };
@@ -87,17 +87,16 @@ export function nombreDe(f) {
 // ------------------------------------------------------------ crear
 
 // El país: una T por región (casi todas las funciones reciben una T) y una sola caja de plata y acciones para todas.
-// `fenomenos`: la semilla de los fenómenos naturales (la pantalla manda una distinta en cada partida); true = la del mundo, false = sin fenómenos.
+// `fenomenos`: la semilla de los fenómenos naturales y de las familias (la pantalla manda una distinta en cada partida); true = la del mundo, false = sin fenómenos.
 // `oc`: función que devuelve la Ocupacion viva (en pantalla es la de la vista, que se rehace al cambiar de calidad).
 export function crearPais({ w, oc, map, fenomenos = true }) {
   const caja = { quedan: ACCIONES, fondo: FONDO0 }, fijas = { obras: new Map(), casas: new Map(), lotes: new Set(), dentro: new Map(), campo: new Map(), hitos: new Map(HITOS.map((h) => { const tile = map.at(h.i, h.j); return [tile.idx, { ...h, tile, abierto: false }]; })) };
-  const Q = { w, oc, map, caja, fijas, regiones: new Map(), hist: [] };
+  const Q = { w, oc, map, caja, fijas, regiones: new Map(), hist: [] }, semilla = fenomenos === true ? w.seed : fenomenos;
   for (const [idx, { tile, uso }] of sembrar(map)) fijas.campo.set(idx, { tile, uso, uso0: uso, asistido: false, vacuna: -1, agua: false, regalias: -1, guarda: false, nueva: 0, vuelve: null, obra: null });
-  for (const [k, region] of w.regions.entries()) Q.regiones.set(region.id, crearToque({ w, oc, map, caja, fijas, region, k }));
+  for (const [k, region] of w.regions.entries()) Q.regiones.set(region.id, crearToque({ w, oc, map, caja, fijas, region, k, semilla }));
   Q.suceso = null;   // el último fenómeno (golpear)
   Q.dilema = Q.resumen = null; Q.politica0 = { ...w.policy };
   Q.llega = {}; Q.huellas = []; Q.cuenta = new Map();   // el gasto que ya le llega a la gente (correr), lo decidido en los dilemas y los puntos de aprobación por causa (anotar)
-  const semilla = fenomenos === true ? w.seed : fenomenos;
   // El mundo de este modo siempre es el de la semilla 1: sin esto, la crisis de un vecino caería el mismo trimestre en todas las partidas. sinDecidir pasa la misma semilla.
   if (w.fr && semilla) w.fr.rng = makeRng(semilla * 6151 + 31);
   Q.azar = semilla ? { semilla, rng: makeRng(semilla * 7919 + 13), sitios: [...fijas.casas.values()].map((b) => b.tile), sin: 0 } : null;
@@ -146,7 +145,7 @@ export function puntosDe(Q) {
   return L.sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
 }
 
-function crearToque({ w, oc, map, caja, fijas, region, k }) {
+function crearToque({ w, oc, map, caja, fijas, region, k, semilla }) {
   const T = {
     w, oc, map, region, caja, fijas, rng: makeRng(w.seed * 6007 + 29 + 101 * k), humor: 0,
     barrios: new Map(), obras: [], chicas: [], topes: new Map(), creditos: [], vias: new Map(), familias: [], hist: [], negocios: new Map(), nivel: { coca: 1, minailegal: 1 },
@@ -154,7 +153,7 @@ function crearToque({ w, oc, map, caja, fijas, region, k }) {
   };
   for (const h of oc().houses.filter((x) => x.region === region.id).slice(0, BARRIOS)) nuevoBarrio(T, h.tile, h.informal);
   T.agua0 = conAgua(T);
-  T.familias = crearFamilias(T);
+  T.familias = crearFamilias(T, semilla, k);
   for (const f of T.familias) { f.animo = f.animo0 = metaAnimo(T, f); f.pedido = elegirPedido(T, f); }
   T.hist.push(foto(T));
   return T;
@@ -238,12 +237,13 @@ export const porHumedad = (T, B = [...T.barrios.values()]) => pudre(T) * suma(B.
 
 // Lo que hace buena la vida en una casa: [nombre, puntos, de 0 a 1 en esa casa, lo que le suma el clima].
 // Lo de las obras grandes (hospital 9 + 14, estación 18, media agua del acueducto) es alto a propósito. Medido con un gobierno que solo hace obras, en doce suertes: con 9, 6 y nada no ganaba ninguna; así, 5.
+// La vía (12) va con ellas: sola con lo que abarata a los negocios no movía la aprobación (−1 ± 2 puntos en diez mundos); así suma unos 6, por peso gastado como el hospital.
 // INV: nada de eso existe al empezar; por eso no mueve al país sin decisiones.
 const PARTES = [
   ['Agua limpia', 14, (T, b, h) => (tieneAgua(b, h) ? 1 : cerca(T, b.tile, 'acueducto') ? 0.5 : 0), porCalor], ['Casas arregladas', 10, (T, b, h) => +!h.informal, porFrio], ['Títulos de propiedad', 6, (T, b, h) => +(h.titulo != null)], ['Calle hasta la casa', 6, (T, b, h) => +conRed(b.I, 'calle').has(h)],
   ['Escuela cerca', 9, (T, b, h, O) => servicio(T, b.tile, h, 'colegio', O)], ['Médico cerca', 9, (T, b, h, O) => servicio(T, b.tile, h, 'hospital', O)], ['Seguridad', 7, (T, b, h, O) => servicio(T, b.tile, h, 'policia', O)],
   ['Parque o cancha', 6, (T, b, h, O) => servicio(T, b.tile, h, 'parque', O), porCalor], ['Tienda cerca', 4, (T, b, h, O) => servicio(T, b.tile, h, 'comercio', O)],
-  ['Casas en pie', 14, (T, b, h) => +(h.dano == null)], ['Transporte público cerca', 18, (T, b) => servicio(T, b.tile, null, 'transporte')], ['Hospital cerca', 14, (T, b) => +cerca(T, b.tile, 'hospital')],
+  ['Casas en pie', 14, (T, b, h) => +(h.dano == null)], ['Transporte público cerca', 18, (T, b) => servicio(T, b.tile, null, 'transporte')], ['Hospital cerca', 14, (T, b) => +cerca(T, b.tile, 'hospital')], ['Vía cerca', 12, (T, b) => +cerca(T, b.tile, 'via')],
 ];
 // Sin `h`, el promedio de las casas del barrio.
 function partesDe(T, b, h = null) {
@@ -779,25 +779,56 @@ function efectosDeObras(T, r) {
 // ------------------------------------------------------------ las familias
 
 // Dos familias por región. La primera vive de vender en la calle y tiene hijos; en la segunda, uno trabaja en un negocio del mapa y cuida a su mamá.
+// De estas listas sale la gente de cada partida. INV: el nombre de quien vende termina en un solo apellido (`corto` se lo quita), y ningún apellido de `casas` está en APELLIDOS: serían tocayos de un vecino.
 const GENTE = {
-  caribe: [{ nombre: 'Yadira Pertuz', hijo: 'Breiner', quienes: 'Vive con su hijo Breiner, de 8 años.', oficio: 'Vende fritos en la playa', orden: ['agua', 'titulos', 'colegio', 'policia', 'parque'] }, { nombre: 'Los Epiayú', cabeza: 'Jairo', mayor: 'Remedios', edad: 69, viaje: 'en moto', orden: ['agua', 'hospital', 'calles', 'titulos', 'policia'] }],
-  antioquia: [{ nombre: 'Marta Zapata', hijo: 'Salomé', quienes: 'Vive con su hija Salomé, de 10 años.', oficio: 'Vende arepas en la esquina', orden: ['policia', 'agua', 'colegio', 'titulos', 'parque'] }, { nombre: 'Los Giraldo', cabeza: 'Óscar', mayor: 'Amparo', edad: 74, viaje: 'en chiva', orden: ['calles', 'hospital', 'agua', 'titulos', 'policia'] }],
-  andina: [{ nombre: 'Sandra Cárdenas', hijo: 'Nicolás', quienes: 'Vive con su hijo Nicolás, de 7 años.', oficio: 'Vende tintos y empanadas', orden: ['colegio', 'agua', 'policia', 'parque', 'titulos'] }, { nombre: 'Los Rojas', cabeza: 'Diego', mayor: 'Blanca', edad: 78, viaje: 'en dos buses', orden: ['policia', 'agua', 'hospital', 'calles', 'titulos'] }],
-  santanderes: [{ nombre: 'Luz Dary Carreño', hijo: 'Valentina', quienes: 'Vive con su hija Valentina, de 11 años.', oficio: 'Vende obleas en el parque', orden: ['titulos', 'agua', 'parque', 'colegio', 'policia'] }, { nombre: 'Los Suárez', cabeza: 'Édgar', mayor: 'Ofelia', edad: 73, viaje: 'en bus por la montaña', orden: ['hospital', 'calles', 'agua', 'titulos', 'policia'] }],
-  pacifico: [{ nombre: 'Rosa Mosquera', hijo: 'Kevin', quienes: 'Vive con su hijo Kevin, de 9 años.', oficio: 'Vende comida en la calle', orden: ['agua', 'colegio', 'policia', 'titulos', 'parque'] }, { nombre: 'Los Angulo', cabeza: 'Wilmer', mayor: 'Carmen', edad: 71, viaje: 'en lancha', orden: ['hospital', 'agua', 'calles', 'titulos', 'policia'] }],
-  llanos: [{ nombre: 'Nubia Cuéllar', hijo: 'Esteban', quienes: 'Vive con su hijo Esteban, de 9 años.', oficio: 'Vende pescado en el puerto', orden: ['colegio', 'agua', 'titulos', 'parque', 'policia'] }, { nombre: 'Los Tovar', cabeza: 'Freddy', mayor: 'Elisa', edad: 70, viaje: 'en lancha por el río', orden: ['agua', 'hospital', 'titulos', 'calles', 'policia'] }],
+  caribe: {
+    vende: ['Yadira Pertuz', 'Denis Julio', 'Candelaria Mercado', 'Nellys Padilla', 'Zenith Castro'], hijos: ['hijo Breiner', 'hija Yulieth', 'hijo Jesús David', 'hija Keila', 'hijo Moisés'],
+    oficios: ['Vende fritos en la playa', 'Vende frutas en el malecón', 'Vende bollos y queso en la esquina', 'Vende raspao en la plaza'],
+    casas: ['Epiayú', 'Blanco', 'Torregrosa', 'Narváez', 'Simanca'], trabaja: ['Jairo', 'Álvaro', 'Ledys', 'Manuel', 'Osiris'], mayores: ['Remedios', 'Josefa', 'Digna', 'Petrona', 'Ana Dolores'], viajes: ['en moto', 'en bus hasta la capital', 'en canoa por la ciénaga', 'en el carro de un vecino'],
+  },
+  antioquia: {
+    vende: ['Marta Zapata', 'Gloria Builes', 'Dora Echeverri', 'Beatriz Tobón', 'Luz Elena Agudelo'], hijos: ['hija Salomé', 'hijo Emmanuel', 'hija Mariana', 'hijo Samuel', 'hija Isabela'],
+    oficios: ['Vende arepas en la esquina', 'Vende empanadas en la terminal', 'Vende flores en el semáforo', 'Vende mazamorra por las casas'],
+    casas: ['Giraldo', 'Úsuga', 'Bedoya', 'Marín', 'Gallego'], trabaja: ['Óscar', 'Rubén', 'Liliana', 'Darío', 'Nelson'], mayores: ['Amparo', 'Ligia', 'Rosalba', 'Fabiola', 'Inés'], viajes: ['en chiva', 'en taxi', 'en moto por la trocha', 'en el bus del pueblo'],
+  },
+  andina: {
+    vende: ['Sandra Cárdenas', 'Yolanda Sarmiento', 'Nancy Rubiano', 'Esperanza Páez', 'Flor Alba Nieto'], hijos: ['hijo Nicolás', 'hija Laura', 'hijo Santiago', 'hija Danna', 'hijo Julián'],
+    oficios: ['Vende tintos y empanadas', 'Vende almojábanas en el paradero', 'Vende dulces en los buses', 'Vende gorros y paraguas en la calle'],
+    casas: ['Rojas', 'Castiblanco', 'Garzón', 'Sánchez', 'Beltrán'], trabaja: ['Diego', 'Wilson', 'Marcela', 'Gonzalo', 'Johana'], mayores: ['Blanca', 'Rosa Elvira', 'Hortensia', 'Mercedes', 'Graciela'], viajes: ['en dos buses', 'en taxi', 'en bus y a pie', 'en el carro de un vecino'],
+  },
+  santanderes: {
+    vende: ['Luz Dary Carreño', 'Nelly Villamizar', 'Socorro Duarte', 'Aura Jaimes', 'Belkis Rondón'], hijos: ['hija Valentina', 'hijo Brayan', 'hija Karen', 'hijo Sergio', 'hija Dayana'],
+    oficios: ['Vende obleas en el parque', 'Vende pasteles de yuca en la terminal', 'Vende limonada en el puente', 'Vende bocadillos en la carretera'],
+    casas: ['Suárez', 'Sepúlveda', 'Vera', 'Camacho', 'Rangel'], trabaja: ['Édgar', 'Ramiro', 'Yaneth', 'Libardo', 'Claudia'], mayores: ['Ofelia', 'Teresa', 'Eulalia', 'Hilda', 'Margarita'], viajes: ['en bus por la montaña', 'en moto por la trocha', 'en la camioneta de un vecino', 'en taxi'],
+  },
+  pacifico: {
+    vende: ['Rosa Mosquera', 'Marleny Cuesta', 'Luz Marina Ibargüen', 'Nidia Arboleda', 'Deyanira Mina'], hijos: ['hijo Kevin', 'hija Dayra', 'hijo Yeison', 'hija Luz Ángela', 'hijo Stiven'],
+    oficios: ['Vende comida en la calle', 'Vende pescado en la galería', 'Vende cocadas en el muelle', 'Vende chontaduro en la esquina'],
+    casas: ['Angulo', 'Banguera', 'Grueso', 'Sinisterra', 'Montaño'], trabaja: ['Wilmer', 'Édinson', 'Nilsa', 'Harold', 'Marlin'], mayores: ['Carmen', 'Tomasa', 'Juana', 'Modesta', 'Ana Julia'], viajes: ['en lancha', 'en canoa', 'en moto por el destapado', 'en el bote de un vecino'],
+  },
+  llanos: {
+    vende: ['Nubia Cuéllar', 'Amanda Peralta', 'Miryam Riveros', 'Leonor Ávila', 'Dora Inés Pulido'], hijos: ['hijo Esteban', 'hija Luisa', 'hijo Camilo', 'hija Paula', 'hijo Duván'],
+    oficios: ['Vende pescado en el puerto', 'Vende casabe en la plaza', 'Vende jugos de copoazú', 'Vende hayacas en la terminal'],
+    casas: ['Tovar', 'Yucuna', 'Macías', 'Cisneros', 'Bejarano'], trabaja: ['Freddy', 'Elkin', 'Rocío', 'Albeiro', 'Sonia'], mayores: ['Elisa', 'Bárbara', 'Celmira', 'Rosario', 'Ernestina'], viajes: ['en lancha por el río', 'en canoa', 'en moto por la sabana', 'en camión por la trocha'],
+  },
 };
-function crearFamilias(T) {
+// Lo que piden, además de lo urgente (elegirPedido).
+const PIDEN = [['agua', 'colegio', 'policia', 'titulos', 'parque'], ['hospital', 'agua', 'calles', 'titulos', 'policia']];
+// `semilla`: la suerte de la partida. INV: sinDecidir pasa la misma, así los dos países tienen las mismas familias. Sin ella, siempre las primeras de cada lista.
+function crearFamilias(T, semilla, k) {
+  const azar = semilla ? makeRng(semilla * 4093 + 37 * k + 3) : null, uno = (L) => L[azar ? Math.floor(azar.next() * L.length) : 0];
+  const mezclar = (L) => (azar ? L.map((x) => [azar.next(), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x) : L);
   const todos = [...T.barrios.values()].sort((a, b) => a.tile.dist - b.tile.dist), ranchos = todos.filter((b) => b.informal), B = ranchos.length > 1 ? ranchos : todos;
-  const emp = empresas(T).filter((f) => baldosaDe(T, f)).sort((a, b) => margen(a) - margen(b));   // trabaja en el negocio que menos gana: hay algo que cuidar
-  return GENTE[T.region.id].map((g, k) => {
-    const barrio = B[Math.floor(B.length * (k ? 0.8 : 0.35))], casa = barrio.I.casas[k];
+  const emp = empresas(T).filter((f) => baldosaDe(T, f)).sort((a, b) => margen(a) - margen(b));   // trabaja en uno de los tres negocios que menos ganan: hay algo que cuidar
+  const G = GENTE[T.region.id], viven = azar ? mezclar(B) : [B[Math.floor(B.length * 0.35)], B[Math.floor(B.length * 0.8)]];
+  const nombre = uno(G.vende), hijo = uno(G.hijos), cabeza = uno(G.trabaja), mayor = uno(G.mayores);
+  return [
+    { nombre, corto: nombre.replace(/ \S+$/, ''), hijo: hijo.slice(5), quienes: `Vive con su ${hijo}, de ${uno([9, 6, 7, 8, 10, 11])} años.`, oficio: uno(G.oficios), base: 1100, trabajo: null },
+    { nombre: `Los ${uno(G.casas)}`, cabeza, mayor, viaje: uno(G.viajes), quienes: `${cabeza} y su mamá ${mayor}, de ${uno([71, 67, 69, 74, 78, 81])} años.`, base: 1500, trabajo: uno(emp.slice(0, 3))?.id ?? null },
+  ].map((g, n) => {
+    const barrio = viven[n], casa = barrio.I.casas[n];
     casa.nombre = g.nombre;
-    return {
-    ...g, id: `${T.region.id}${k}`, corto: k ? g.nombre : g.nombre.replace(/ \S+$/, ''), base: k ? 1500 : 1100, trabajo: k ? emp[0]?.id ?? null : null,
-    quienes: g.quienes ?? `${g.cabeza} y su mamá ${g.mayor}, de ${g.edad} años.`, barrio, casa,
-    animo: 50, animo0: 50, bono: 0, mio: 0, golpe: 0, espera: 0, pedido: null, cumplidos: 0, historia: [],
-    };
+    return { corto: g.nombre, ...g, id: `${T.region.id}${n}`, orden: mezclar(PIDEN[n]), barrio, casa, animo: 50, animo0: 50, bono: 0, mio: 0, golpe: 0, espera: 0, pedido: null, cumplidos: 0, historia: [] };
   });
 }
 export const empresaDe = (T, f) => (f.trabajo == null ? null : T.w.firms.find((x) => x.id === f.trabajo) ?? null);

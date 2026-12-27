@@ -1,7 +1,7 @@
 // Reglas de «en el terreno» (src/toque/reglas.js). node tools/toque.prueba.js  → sale con código 1 si algo falla.
 import { readFileSync } from 'node:fs';
 import * as R from '../src/toque/reglas.js';
-import { CHICAS, conRed, crearInterior, porQueNo, paseo } from '../src/toque/interior.js';
+import { APELLIDOS, CHICAS, conRed, crearInterior, porQueNo, paseo } from '../src/toque/interior.js';
 import { FENOMENOS } from '../src/toque/fenomenos.js';
 import { AFILIAR, OFICIOS, condiciones, crearNegocio, puestosDe, rendimiento } from '../src/toque/negocios.js';
 import { DILEMAS } from '../src/toque/dilemas.js';
@@ -131,6 +131,20 @@ prueba('las seis regiones: dos familias con barrio y pedido, nombres sin huecos 
   return T.familias.length === 2 && T.familias.every((f) => T.barrios.get(f.barrio.tile.idx) === f.barrio && f.pedido) && textos.every((x) => x && !/undefined|null|NaN/.test(x))
     && T.map.byRegion[id].every((t) => R.accionesDe(T, R.queHay(T, t)).length > 0);
 })));
+prueba('cada partida trae otras familias: gente, barrio, negocio y pedidos; con la misma suerte, las mismas, y el país de comparación tiene las de la partida', () => {
+  const de = (s) => { const { Q } = partida(1, {}, 'pacifico', s); return Q; }, foto = (Q) => [...Q.regiones.values()].map((T) => T.familias.map((f) => [f.nombre, f.quienes, f.oficio, f.barrio.tile.idx, f.trabajo, f.orden.join(), f.pedido.k]));
+  const L = Array.from({ length: 12 }, (_, k) => 977 * (k + 1)).map((s) => [s, de(s)]);
+  for (const [s, Q] of L) for (const T of Q.regiones.values()) {
+    const [a, b] = T.familias, textos = T.familias.flatMap((f) => [f.nombre, f.corto, f.quienes, R.oficioDe(T, f), R.textoPedido(f)]);
+    if (T.familias.length !== 2 || a.barrio === b.barrio || !a.corto.trim() || a.corto === a.nombre) throw new Error(`${s} ${T.region.id}: ${textos.join(' / ')}`);
+    if (textos.some((x) => !x || /undefined|null|NaN/.test(x)) || !T.barrios.has(a.barrio.tile.idx) || !R.empresaDe(T, b)) throw new Error(`${s} ${T.region.id}: ${textos.join(' / ')}`);
+    if (APELLIDOS[T.region.id].some((x) => b.nombre === `Los ${x}`)) throw new Error(`${b.nombre} se llaman como un vecino`);
+  }
+  const F = L.map(([, Q]) => foto(Q)), distintos = [0, 1, 2, 3, 4, 5, 6].map((c) => F[0].map((_, r) => [0, 1].map((k) => new Set(F.map((x) => x[r][k][c])).size)));
+  console.log(`        en 12 partidas, por región: ${distintos[0].map((x) => x.join(' y ')).join(', ')} nombres; ${distintos[3].map((x) => x.join(' y ')).join(', ')} barrios; ${distintos[6].map((x) => x.join(' y ')).join(', ')} primeros pedidos`);
+  const Q = de(977); R.sinDecidir(Q);
+  return distintos[0].flat().every((x) => x >= 3) && distintos[3].flat().every((x) => x >= 2) && distintos[6].flat().every((x) => x >= 2) && JSON.stringify(foto(de(977))) === JSON.stringify(F[0]) && JSON.stringify(foto(Q.sombra)) === JSON.stringify(F[0]);
+});
 prueba('una sola caja: lo que se gasta en una región falta en otra', () => {
   const p = partida(), c = p.Q.regiones.get('caribe'); p.T.caja.fondo = 1e5;
   for (const b of secos(p.T).slice(0, 5)) R.hacer(p.T, 'agua', b.tile);
@@ -747,7 +761,7 @@ prueba('la estación sirve cuando está lista: media con una y completa con dos 
 });
 // Suma de lo que hace buena la vida en un barrio, sin el empleo ni el crimen de la región.
 const servicios = (T, b) => R.vida(T, b).partes.reduce((s, [, n, p]) => s + n * p, 0);
-prueba('cada obra grande mejora por sí sola la vida de los barrios que alcanza', () => [['hospital', 20], ['acueducto', 7], ['estacion', 9]].every(([k, minimo]) => {
+prueba('cada obra grande mejora por sí sola la vida de los barrios que alcanza', () => [['hospital', 20], ['acueducto', 7], ['estacion', 9], ['via', 8]].every(([k, minimo]) => {
   const a = partida(1, {}, 'caribe'), b = partida(1, {}, 'caribe'); rico(b.T);
   const t = R.lotesLibres(b.T).sort((x, y) => R.alcance(b.T, k, y).barrios.length - R.alcance(b.T, k, x).barrios.length)[0], B = R.alcance(b.T, k, t).barrios.filter((x) => !conRed(x.I, 'tubo').size);
   R.hacer(b.T, k, t); a.pasar(R.OBRAS[k].tarda); b.pasar(R.OBRAS[k].tarda);
