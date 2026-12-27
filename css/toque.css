@@ -4,7 +4,7 @@
 .en-toque .g-zoom { left: var(--zl); }
 .en-toque .g-toasts { right: calc(var(--lado-w) + var(--gap) * 2); bottom: auto; top: calc(var(--zt) + 0.7rem); }
 .en-toque .g-alerts { left: var(--zl); right: calc(var(--lado-w) + var(--gap) * 2); }
-.en-titulo :is(#toque-lado, #toque-obras, #toque-capa), body:has(#g-region:not([hidden])) #toque-lado { display: none !important; }
+.en-titulo :is(#toque-lado, #toque-obras, #toque-capa, #toque-guia), body:has(#g-region:not([hidden])) #toque-lado { display: none !important; }
 :is(#toque-lado, #toque-obras) em, #toque-lado u { font-style: normal; text-decoration: none; }
 
 #toque-lado { position: fixed; z-index: 5; right: var(--gap); top: var(--zt); bottom: var(--zb); width: var(--lado-w); display: flex; flex-direction: column; }
@@ -78,7 +78,19 @@
 .tq-pin.avi { --c: #ffb020; border-style: dashed; }
 .tq-balance { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 0.9rem; margin: 0.9rem 0 0.6rem; } .tq-balance b { font-size: 1.25rem; text-align: right; }
 .tq-puntos, .tq-nov .tq-puntos { display: grid; gap: 0.2rem; margin: 0 0 0.7rem; padding: 0; list-style: none; font-size: 0.92rem; } .tq-puntos li { display: grid; grid-template-columns: 2.1rem 1fr; } .tq-puntos b { font-variant-numeric: tabular-nums; } .tq-puntos .su { color: var(--ok); } .tq-puntos .ba { color: var(--bad); }
-#help-toque, .en-toque #win-help .help > :not(#help-toque) { display: none; } .en-toque #help-toque { display: block; }   /* la ayuda es la del modo que se está jugando */
+#help-toque, :is(.en-toque:not(.en-titulo), .en-titulo:has(#new-modo [value="terreno"]:checked)) #win-help .help > :not(#help-toque) { display: none; }
+:is(.en-toque:not(.en-titulo), .en-titulo:has(#new-modo [value="terreno"]:checked)) #help-toque { display: block; }   /* la ayuda es la del modo que se está jugando o, desde la portada, la del que está marcado */
+
+/* Guía de la primera partida. Lo que toca oprimir en cada paso late: la barra de herramientas en el 2, «Pasar el trimestre» en el 3. */
+#toque-guia { position: fixed; z-index: 5; top: calc(var(--zt) + 0.2rem); left: var(--zl); display: flex; align-items: center; gap: 0.9rem; max-width: 34rem; padding: 0.8rem 0.9rem 0.8rem 1.05rem; border: 2px solid var(--oro); }
+#toque-guia[hidden] { display: none; }
+#toque-guia div { flex: 1; } #toque-guia b { color: var(--oro); font-size: 0.92rem; } #toque-guia p { margin: 0.15rem 0 0; font-size: 1.02rem; line-height: 1.35; } #toque-guia button { flex: none; }
+.tq-pin.guia { background: var(--oro); color: var(--oro-ink); font-size: 1rem; animation: guia-salta 1.2s var(--ease) infinite alternate; } .tq-pin.guia svg { color: inherit; }
+[data-guia="2"] :is(#toque-obras, .tq-tira button), [data-guia="3"] .tq-pie button.primary { animation: guia-late 1.1s ease-in-out infinite alternate; }
+@media (min-width: 761px) and (max-width: 1400px) and (min-height: 501px) { .en-toque:has(#toque-guia:not([hidden])) .g-toasts { top: calc(var(--zt) + 9rem); } }   /* a este ancho los avisos quedaban encima del cartel */
+@keyframes guia-salta { to { margin-top: -0.6rem; } }
+@keyframes guia-late { from { box-shadow: 0 0 0 0 rgba(255, 194, 61, 0.9); } to { box-shadow: 0 0 0 0.45rem rgba(255, 194, 61, 0.25); } }
+@media (prefers-reduced-motion: reduce) { .tq-pin.guia { animation: none; } [data-guia="2"] :is(#toque-obras, .tq-tira button), [data-guia="3"] .tq-pie button.primary { animation: none; box-shadow: 0 0 0 0.3rem rgba(255, 194, 61, 0.6); } }
 
 /* Celular (angosto o acostado). Una línea arriba (fecha, aprobación, fondo, acciones) y una abajo (menú, novedades, pasar); lo demás se abre al tocarlo.
    INV: sin nada abierto el mapa ocupa al menos tres cuartas partes de la pantalla, y ninguna letra baja de 13 px. */
@@ -134,6 +146,10 @@
   .letra-grande .en-toque .g-tools.abierto { grid-template-columns: repeat(auto-fit, minmax(calc(3.9 * var(--u)), 1fr)); }
   .en-toque .g-zoom { left: auto; bottom: calc(var(--lado-h) + var(--gap)); } .en-toque .g-zoom button:not([data-zoom="fit"]), .en-dentro .g-zoom { display: none; }   /* con dos dedos se acerca; por dentro taparía lotes */
 
+  #toque-guia { top: calc(var(--top-h) + env(safe-area-inset-top) + var(--gap)); left: var(--gap); right: var(--gap); max-width: none; gap: 0.6rem; padding: 0.55rem 0.6rem 0.55rem 0.8rem; }
+  #toque-guia b { font-size: 0.85rem; } #toque-guia p { font-size: 0.95rem; } #toque-guia button { min-height: var(--tap); }
+  body:has(#toque-lado.abierto:not([hidden])) #toque-guia { display: none; }   /* la hoja abierta ya ocupa media pantalla */
+
   /* La hoja abierta: rueda entera, con «Cerrar» siempre abajo. Con algo tocado en el mapa sube menos, para que se siga viendo. */
   #toque-lado.abierto { flex-flow: column nowrap; align-items: stretch; max-height: 58vh; max-height: 58dvh; overflow: auto; padding: 0.7rem 0.5rem 0; z-index: 7; }
   #toque-lado.abierto.leer { max-height: 72vh; max-height: 72dvh; }
@@ -146,6 +162,7 @@
 }
 /* Acostado: la hoja abierta va a la derecha y el mapa queda a la izquierda; el nombre de lo escogido va en el mismo renglón de los botones. */
 @media (max-height: 500px) {
+  #toque-guia { right: auto; width: min(24rem, 44vw); }   /* a la izquierda, como los avisos: de lado a lado no dejaba alto para el país */
   #toque-lado.abierto, #toque-lado.abierto.leer { left: auto; top: calc(var(--top-h) + env(safe-area-inset-top)); width: min(24rem, 55vw); max-height: none; border-radius: 0; }
   #toque-lado:not(.abierto) .tq-cab { flex: 1 1 14rem; order: 2; }
   #toque-lado:not(.abierto) .tq-hoja { flex: 0 1 11rem; } #toque-lado.pais:not(.abierto) .tq-hoja { flex-basis: 20rem; } .tq-pie button { margin-left: auto; }

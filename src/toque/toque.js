@@ -26,15 +26,16 @@ const PORQUE = {
   paro: ['', 'el paro'], impuestos: ['', 'los impuestos nuevos'], recorte: ['', 'el recorte de emergencia'], deuda: ['', 'no haber pagado la deuda'], fronteras: ['menos tensión en las fronteras o menos desplazados', 'la tensión en las fronteras o los desplazados'], terreno: ['lo que hiciste en el mapa', 'el malestar en las regiones'], casas: ['', 'las casas dañadas sin reparar'],
 };
 
-export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
+export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir, guiaVista }) {
   const $ = (s) => document.querySelector(s);
-  const lado = $('#toque-lado'), barra = $('#toque-obras'), capa = $('#toque-capa'), mini = $('#tq-mini');
+  const lado = $('#toque-lado'), barra = $('#toque-obras'), capa = $('#toque-capa'), mini = $('#tq-mini'), cartel = $('#toque-guia');
   new ResizeObserver(() => document.body.style.setProperty('--lado-h', `${lado.offsetHeight}px`)).observe(lado);   // también al girar el teléfono, que no pasa por pintar()
   const movil = () => matchMedia('(max-width: 760px), (max-height: 500px)').matches;   // la misma de game.js y de los @media de css/
   // Q: el país (null si el modo no está activo). T: la región que se mira (null = todo el país).
   // E.dentro: la baldosa que se mira por dentro (null = el mapa). E.f: su empresa, si es un negocio. E.lote: el lote tocado. E.mano: la herramienta escogida. E.sobre: el lote bajo el puntero.
   // E.res: si el resumen del trimestre está desplegado (null = según lo que haya que mirar).
-  let Q = null, T = null, E = null, abierta = 0, camara = null;
+  // guia: la de la primera partida (null = ya se vio). tile: el barrio que señala; hecho: ya se mejoró algo; paso: ya se pasó un trimestre.
+  let Q = null, T = null, E = null, abierta = 0, camara = null, guia = null;
   const pines = new Map(), flotas = [];
 
   // ------------------------------------------------------------ ayudas de texto
@@ -84,7 +85,21 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     barra.innerHTML = botones();
     document.body.classList.toggle('en-dentro', !!E.dentro);
     vista().servicios.etiquetas?.ocultar(T?.region.id ?? null);
+    pintarGuia();
     resaltar();
+  }
+
+  // ------------------------------------------------------------ guía de la primera partida
+  // INV: el paso se deduce de lo que ya se hizo, no se lleva una cuenta: así no se traba si se sale del barrio sin mejorar nada o se pasa el trimestre antes de tiempo.
+  const pasoGuia = () => (!guia ? 0 : guia.paso ? 4 : guia.hecho ? 3 : E.dentro ? 2 : 1);
+  function pintarGuia() {
+    const n = pasoGuia(), clave = `${n}${n === 2 && E.f ? 'f' : ''}`;
+    if (cartel.dataset.n === clave) return;   // se lee en voz alta al cambiar: no se reescribe con cada toque
+    cartel.dataset.n = clave; cartel.hidden = !n; document.body.dataset.guia = n;
+    if (!n) return;
+    const texto = ['Entra a un barrio: tócalo, o acércate hasta que se abra.', `Escoge una herramienta de la barra de abajo y toca ${E.f ? 'uno de los puestos o lotes' : 'una de las casas o lotes'} que se marcan.`,
+      'Pasa el trimestre para que se note. Antes puedes hacer más mejoras: salen de tu fondo.', `Así se juega: mejora, pasa el trimestre y mira en «Qué cambió» qué sumó y qué restó. Ganas si llegas a las elecciones con ${porc(R.META)} de aprobación.`][n - 1];
+    cartel.innerHTML = `<div><b>${n < 4 ? `Paso ${n} de 3` : 'Listo'}</b><p>${texto}</p></div>${n === 1 ? '<button class="primary" data-t="guia-ir">Llévame a uno</button>' : n === 4 ? '<button class="primary" data-t="guia-fin">Entendido</button>' : ''}${n < 4 ? `<button class="x" data-t="guia-fin" aria-label="Cerrar la guía">${ic('cerrar', '')}</button>` : ''}`;
   }
 
   // La misma barra para las obras grandes (en el mapa) y las herramientas de adentro; en el celular la de adentro va en la hoja.
@@ -324,6 +339,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     const foco = E.poner ? E.encima ?? E.tile : E.tile, r = R.regionDe(Q, foco), tipo = E.poner ?? (E.tile && R.queHay(T, E.tile)?.o?.tipo);
     if (tipo && foco && (!E.poner || R.queHay(r, foco)?.tipo === 'lote')) for (const t of R.alcance(r, tipo, foco).baldosas) m.set(t.idx, { tile: t, color: MARCA.alcance });
     if (foco) m.set(foco.idx, { tile: foco, color: MARCA.elegida });
+    else if (pasoGuia() === 1 && !poniendo) m.set(guia.tile.idx, { tile: guia.tile, color: MARCA.elegida });
     if (E.mudar && E.encima) m.set(E.encima.idx, { tile: E.encima, color: MARCA.elegida });
     vista().resaltar([...m.values()]);
   }
@@ -339,6 +355,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     const s = Q.suceso, d = R.dilemaDe(Q), av = R.avisoDe(Q);
     if (av) quiere.set('aviso', { tile: av.tile, zona: true, alto: 0.95, cls: 'avi', html: `${ic('atencion', '')}<b>Aviso: ${av.nombre.toLowerCase()}</b>` });
     if (d) quiere.set('dilema', { tile: d.tile, zona: true, alto: 1.15, cls: 'obra', html: `${ic('politica', '')}<b>${d.titulo}</b>` });
+    if (pasoGuia() === 1) quiere.set('guia', { tile: guia.tile, alto: 0.3, cls: 'guia', html: `${ic('abajo', '')}<b>Empieza aquí</b>` });
     if (s?.t === Q.w.t) quiere.set('suceso', { tile: s.tile, zona: true, alto: 0.95, cls: 'mal', html: `${ic('alarma', '')}<b>${s.nombre}</b>` });
     if (T) for (const b of T.barrios.values()) { const n = R.danadas(b.I).length; if (n) quiere.set(`r${b.tile.idx}`, { tile: b.tile, alto: 0.3, cls: 'mal', html: `${ic('mazo', '')}<b>${n}</b>` }); }
     // De lejos, solo las obras: con las doce familias encima no se leían los nombres de las regiones.
@@ -406,6 +423,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     const r = R.hacer(mirar(tile), k, tile, destino);
     E.aviso = r.texto;
     if (r.ok) {
+      if (guia) guia.hecho = true;
       E.poner = E.mudar = E.encima = null; if (k === 'reubicar') E.tile = null;
       if (E.f && !negocio()) { salir(); E.aviso = r.texto; if (k === 'comprar') { E.tile = tile; lado.classList.add('abierto'); } }   // cerró: queda el lote
       refrescar(); flotar(r.flota); avisar(); } else pintar();
@@ -413,7 +431,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   function usar(k, c) {
     const r = R.hacerDentro(T, k, E.dentro, c);
     E.aviso = r.texto;
-    if (r.ok) { refrescar(); flotar(r.flota); avisar(); } else pintar();
+    if (r.ok) { if (guia) guia.hecho = true; refrescar(); flotar(r.flota); avisar(); } else pintar();
   }
   function entrar(tile, c = null) {
     if (E.dentro) R.salir(T, E.dentro);
@@ -463,13 +481,17 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
       if (q?.tipo !== 'lote') { E.aviso = `${['campo', 'sierra', 'rio'].includes(q?.tipo) ? 'Las obras van en los lotes de la ciudad' : 'Ahí ya hay algo'}. Escoge un lote verde.`; pintar(); return true; }
       if (!movil()) { ejecutar(E.poner, tile); return true; }   // en el celular no hay puntero encima: primero se ve el alcance y luego se confirma
     }
-    if (!E.poner && (q?.tipo === 'barrio' || q?.tipo === 'empresa' || (q?.I && q.I.obras.length))) { entrar(tile); return true; }
+    abrir(tile, q);
+    return true;
+  }
+  // Lo que pasa al tocar una baldosa, o al acercarse a ella hasta el tope (tope()).
+  function abrir(tile, q = R.queHay(R.regionDe(Q, tile), tile)) {
+    if (!E.poner && (q?.tipo === 'barrio' || q?.tipo === 'empresa' || (q?.I && q.I.obras.length))) { entrar(tile); return; }
     mirar(tile); E.tile = tile; E.aviso = null;
     if (!lado.classList.contains('abierto')) { lado.classList.add('abierto'); abierta = performance.now(); }
     pintar();
     // En el celular la hoja tapa lo que se tocó. Va en el cuadro siguiente: game.js mide la zona libre después de este toque.
     if (movil()) requestAnimationFrame(() => { if (Q && E.tile === tile && (vista().puntoDe(tile)?.y ?? 0) > lado.offsetTop - 30) volar(tile); });
-    return true;
   }
   function verRegion(id) {
     if (E.dentro) salir();
@@ -523,6 +545,8 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     if (!Q || !b || (movil() && performance.now() - abierta < 400)) return;
     const k = b.dataset.t, v = b.dataset.v;
     if (k === 'pasar') pasar();
+    else if (k === 'guia-ir') entrar(guia.tile);
+    else if (k === 'guia-fin') { guia = null; guiaVista(true); letreros(); pintar(); medir(); }
     else if (k === 'hoja') { lado.classList.toggle('abierto'); E.tile = E.lote = null; pintar(); lado.scrollTop = 0; }
     else if (k === 'soltar') soltar();
     else if (k === 'region') verRegion(v);
@@ -546,6 +570,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
   }
   lado.addEventListener('click', alClic);
   barra.addEventListener('click', alClic);
+  cartel.addEventListener('click', alClic);
   addEventListener('keydown', (e) => { if (Q && e.key === 'Escape' && !$('.win:not([hidden])')) soltar(); });
   addEventListener('beforeunload', (e) => { if (Q && (Q.w.t > 0 || Q.caja.fondo !== R.FONDO0)) e.preventDefault(); });   // la partida no se guarda: salir de la página la borra
 
@@ -555,10 +580,22 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     get fijas() { return Q?.fijas ?? null; },
     get pais() { return Q; },
     tocar, encima, cuadro,
+    // El zoom llegó al punto en que abre o cierra (camara.js): acercándose, como si se tocara la baldosa; alejándose por dentro, sale. true = pasó algo.
+    // INV: con una obra o una mudanza en la mano no abre: ahí tocar es construir.
+    tope(tile) {
+      if (E.dentro) { salir(); return true; }
+      if (E.poner || E.mudar || E.tile === tile || !R.regionDe(Q, tile)) return false;
+      // Quien apunta de lejos al letrero de la guía cae una o dos baldosas al lado: si ahí no hay a dónde entrar, se abre el barrio señalado.
+      const g = pasoGuia() === 1 && guia.tile, cerca = g && Math.hypot(tile.i - g.i, tile.j - g.j) <= 3 && !['barrio', 'empresa'].includes(R.queHay(R.regionDe(Q, tile), tile)?.tipo);
+      abrir(cerca ? g : tile);
+      return true;
+    },
     empezar() {
       Q = R.crearPais({ w: G.w, oc: () => vista().oc, map: vista().map, fenomenos: 1 + Math.floor(Math.random() * 1e5) });
       vista().oc.fijas = Q.fijas;
       E = { dentro: null, f: null, lote: null, mano: null, sobre: null, tile: null, poner: null, mudar: null, encima: null, res: null, aviso: null };
+      // Empieza por el barrio donde peor se vive: ahí cualquier mejora se nota.
+      guia = guiaVista() ? null : { tile: [...Q.regiones.values()].flatMap((t) => [...t.barrios.values()].map((b) => [R.vida(t, b).valor, b.tile])).sort((a, b) => a[0] - b[0])[0][1] };
       document.body.classList.add('en-toque');
       lado.hidden = barra.hidden = false;
       refrescar();
@@ -574,7 +611,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
         ${nada.length ? `<p>No llegaron a mover un punto: ${enlista(nada.map((x) => x.texto))}.</p>` : ''}
         <p>${si.length ? `Votaron por ti: ${nombres(si)}.` : 'Ninguna de las doce familias votó por ti.'}${si.length && no.length ? ` No votaron por ti: ${nombres(no)}.` : ''}</p>`;
     },
-    paso() { E.salida = R.trimestre(Q); E.res = null; },
+    paso() { E.salida = R.trimestre(Q); E.res = null; if (guia) { guia.paso = true; guiaVista(true); } },
     // Lo que se lleva del fondo lo que se cambió en el Presupuesto, para decirlo en esa ventana. '' si no se juega en el terreno.
     gasto() {
       if (!Q) return '';
@@ -601,7 +638,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir }) {
     terminar() {
       if (!Q) return;
       vista().oc.fijas = null; vista().entrar(null); vista().resaltar([]); vista().servicios.etiquetas?.ocultar(null);
-      Q = T = E = null; lado.hidden = barra.hidden = true; capa.replaceChildren(); pines.clear(); flotas.length = 0;
+      Q = T = E = guia = null; pintarGuia(); lado.hidden = barra.hidden = true; capa.replaceChildren(); pines.clear(); flotas.length = 0;
       document.body.classList.remove('en-toque', 'en-dentro');
     },
   };

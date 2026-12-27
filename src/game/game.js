@@ -75,6 +75,7 @@ function newGame({ seed = 1, preset = 'statu_quo', ideology = '', mundo = null }
   const S = STRATEGIES.find((s) => s.id === preset) ?? STRATEGIES[0];
   if (!mundo) mesa.terminar();
   terreno.terminar();
+  G.sinEmpezar = false;
   G.w = mundo ?? createWorld({ seed, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} }, fronteras: true, comercio: true });
   G.base = { ...G.w.policy };
   G.ideology = ideology;
@@ -1054,6 +1055,11 @@ function openWin(name) {
   medirZonaSegura(fondo ? ventanaFondo(name) : null);
 }
 
+// Cerrar la portada sin haber empezado ninguna partida es empezar la que está marcada: detrás solo hay un país en pausa que no responde.
+function cerrar() {
+  if (G.sinEmpezar && !$('#win-new').hidden) $('#new-go').click(); else closeWins();
+}
+
 function closeWins() {
   document.body.classList.remove('arranque');   // la portada solo entra sin animarse la primera vez
   for (const x of $$('.win')) x.hidden = true;
@@ -1097,6 +1103,7 @@ function medirZonaSegura(ventana = null) {
     else z.right = Math.max(z.right, C.right - x0);
   };
   for (const sel of ['.g-top', '.g-tools', '#g-ticker', '#mesa-lado', '#toque-lado']) acumular($(sel));
+  if (terreno.dentro && movil()) acumular($('#toque-guia'));   // INV: con el país a la vista no cuenta: correría el encuadre y la foto de arranque no coincidiría
   const obras = $('#toque-obras');   // por dentro de una baldosa la barra es alta y taparía los lotes de abajo
   if (terreno.dentro && obras.offsetHeight) z.bottom = Math.max(z.bottom, C.bottom - obras.getBoundingClientRect().top);
   acumular(ventana);
@@ -1149,6 +1156,7 @@ const terreno = crearTerreno({
   pasar() { G.last = performance.now(); G.frac = 0; tick(); },
   medir: () => medirZonaSegura(),
   avisar() { G.seenEvents = G.w.events.length; },   // lo que se acaba de hacer ya se ve en el mapa: no sale además como aviso
+  guiaVista: (ya) => (ya ? guardar('bc-guia', '1') : leer('bc-guia', '')),   // la guía de la primera partida sale una vez por navegador
 });
 
 function empezarTerreno(seed = 1) {
@@ -1213,7 +1221,7 @@ function init() {
   document.addEventListener('click', (e) => {
     const w = e.target.closest('[data-win]');
     if (w) { const win = $(`#win-${w.dataset.win}`); if (win) { if (win.hidden) openWin(w.dataset.win); else closeWins(); } }
-    if (e.target.closest('[data-close]')) closeWins();
+    if (e.target.closest('[data-close]')) cerrar();
     const a = e.target.closest('[data-act]');
     if (a) act(a.dataset.act);
     const c = e.target.closest('[data-chart]');
@@ -1271,7 +1279,7 @@ function init() {
   addEventListener('keydown', (e) => {
     if (e.target.matches?.('input, select, textarea') && !(e.key === 'Escape' && e.target.type === 'range')) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;   // Ctrl+D, Ctrl+L… son del navegador
-    if (e.key === 'Escape') { closeWins(); return; }
+    if (e.key === 'Escape') { cerrar(); return; }
     if (document.body.classList.contains('en-titulo')) return;   // en el título no hay mapa ni ventanas que abrir
     if (e.code === 'Space') { e.preventDefault(); setSpeed(G.speed ? 0 : G.resume); }
     const k = { a: 'advisors', b: 'budget', l: 'laws', d: 'debt', c: 'trade', g: 'charts', p: 'news' }[e.key.toLowerCase()];
@@ -1314,6 +1322,7 @@ function init() {
     newGame({});
     setSpeed(0);
     openWin('new');
+    G.sinEmpezar = true;
   }
   window.__juego = { listo: true, prueba, G, mesa, terreno, get iso() { return iso; } };
   requestAnimationFrame(loop);
@@ -1328,7 +1337,9 @@ function init() {
 function soloCon3D() {
   const en3D = document.body.classList.contains('vista-3d');
   for (const b of $$('.g-zoom [data-zoom^="rot"]')) b.hidden = !en3D;
-  $('#new-modo [value="terreno"]').closest('label').hidden = !en3D;
+  const terr = $('#new-modo [value="terreno"]');
+  terr.closest('label').hidden = !en3D;
+  if (!en3D && terr.checked) { $('#new-modo [value="una"]').checked = true; elegirModo('una'); }
 }
 
 // La vista en espera (iso) deja su lugar a la 3D, o a la clásica si la 3D no se pudo armar.
@@ -1379,6 +1390,7 @@ function sinMapa(e) {
 function conectarVista() {
   if (iso.oc) iso.oc.fijas = terreno.fijas;   // la vista nueva trae otra Ocupacion
   iso.onSelect = (id, tile, sx, sy) => { if (terreno.activa && terreno.tocar(id, tile, sx, sy)) { id = null; $('#g-tip').hidden = true; } else if (!mesa.activa) id ??= tile?.pais ?? null; G.selected = iso.selected = id; renderRegion(); medirZonaSegura(); };
+  iso.onTope = (tile) => { if (!terreno.activa || !terreno.tope(tile)) return false; $('#g-tip').hidden = true; G.selected = iso.selected = null; renderRegion(); medirZonaSegura(); return true; };
   iso.onHover = (t, x, y) => {
     const tip = $('#g-tip');
     const r = t && G.w.regions.find((q) => q.id === t.region), v = t && !r && G.w.fr?.paises.find((q) => q.id === t.pais), toque = terreno.activa ? terreno.encima(t, x, y) : null;
