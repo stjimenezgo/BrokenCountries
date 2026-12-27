@@ -41,7 +41,7 @@ const OLVIDO = 0.9, HUELLA = 0.01 / 1.77;
 // Lo que quita a la aprobación nacional, cada trimestre, una casa dañada que sigue sin reparar.
 const PESAR = 0.0003, SOLOS = 6;   // SOLOS: trimestres que tarda una familia (o un negocio) en reparar sin ayuda
 const RURAL = 0.0003, PUEBLO = 0.25;   // por cada punto del campo (toque/campo.js: asistir una finca vale 1): lo que suma a la aprobación nacional cada trimestre y al apoyo de la región
-const HITO = 4, USO = { parque: 0.6, colegio: 0.5 };   // edificios propios: hasta dónde sirven, en baldosas (con 3, algunos no alcanzaban ningún barrio), y cuánto valen frente a una obra hecha para eso
+const HITO = 4;   // edificios propios: hasta dónde sirven, en baldosas (con 3, algunos no alcanzaban ningún barrio)
 // El clima. Cada grado que la región se aleja de TEMPLADO suma GRADO puntos a lo que más se necesita ahí: con calor, el agua y la sombra de un parque; con frío, una casa arreglada.
 // Cada punto de humedad sobre HUMEDO le suma PUDRE a la probabilidad de que una casa sin arreglar se dañe en el trimestre: 2 % en el Pacífico, 0 en Antioquia.
 // Medido en 12 partidas (6 mundos), contra lo mismo sin clima: no hacer nada, −4 puntos; jugar solo negocios, o llevar agua sin atender las casas, −2; reparándolas o arreglándolas, de 0 a +1.
@@ -53,17 +53,17 @@ const TRABAJO = 0.5;   // puntos de apoyo por cada punto que mejoran las condici
 const suma = (a) => a.reduce((s, x) => s + x, 0);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
-// radio: en baldosas, entre centros. mant: lo que cuesta sostenerla cada trimestre. tarda: trimestres en obra.
+// radio: en baldosas, entre centros (con 3, un hospital o una estación alcanzaban la mitad de los barrios de su región). mant: lo que cuesta sostenerla cada trimestre. tarda: trimestres en obra.
 export const OBRAS = {
-  hospital:  { nombre: 'Hospital', lista: 'Queda listo el hospital.', icono: 'salud', costo: 600, mant: 30, tarda: 2, radio: 3.2, hace: 'Atiende a los barrios cercanos: menos enfermos y mejor vida.' },
+  hospital:  { nombre: 'Hospital', lista: 'Queda listo el hospital.', icono: 'salud', costo: 600, mant: 30, tarda: 2, radio: 5, hace: 'Atiende a los barrios cercanos: menos enfermos y mejor vida.' },
   via:       { nombre: 'Vía', lista: 'Queda lista la vía.', icono: 'via', costo: 260, mant: 5, tarda: 1, radio: 2.3, hace: 'A los negocios cercanos les cuesta menos producir y vender.' },
-  acueducto: { nombre: 'Acueducto', lista: 'Queda listo el acueducto.', icono: 'globo', costo: 450, mant: 12, tarda: 2, radio: 2.9, hace: 'Trae el agua hasta los barrios cercanos: ahí la tubería sale a la quinta parte.' },
-  estacion:  { nombre: 'Estación', lista: 'Queda lista la estación: la línea ya para ahí.', icono: 'bus', costo: 300, mant: 14, tarda: 1, radio: 2.9, hace: 'Suma una parada al transporte público: los barrios cercanos llegan antes al trabajo y al estudio. Con dos en la región sirve el doble.' },
+  acueducto: { nombre: 'Acueducto', lista: 'Queda listo el acueducto.', icono: 'globo', costo: 450, mant: 12, tarda: 2, radio: 5, hace: 'Pone pilas de agua en los barrios cercanos: media agua para cada casa. Ahí la tubería sale a la quinta parte.' },
+  estacion:  { nombre: 'Estación', lista: 'Queda lista la estación: la línea ya para ahí.', icono: 'bus', costo: 300, mant: 14, tarda: 1, radio: 5, hace: 'Suma una parada al transporte público: los barrios cercanos llegan antes al trabajo y al estudio. Con dos en la región sirve el doble.' },
 };
 // Lo que se puede hacer en un edificio propio de la ciudad, según lo que da (game/hitos.js). Una sola vez cada uno.
 const EN_HITO = {
   abrir:    { da: 'parque', nombre: 'Abrirlo a los barrios', icono: 'ok', costo: 140, hace: 'Entrada libre y programas toda la semana: los barrios cercanos lo usan como parque.' },
-  ensenar:  { da: 'colegio', nombre: 'Abrirlo a los barrios', icono: 'educacion', costo: 180, hace: 'Cursos y tareas por la tarde: a los barrios cercanos les sirve como media escuela.' },
+  ensenar:  { da: 'colegio', nombre: 'Abrirlo a los barrios', icono: 'educacion', costo: 180, hace: 'Cursos y tareas por la tarde: a los barrios cercanos les sirve como una escuela.' },
   ampliar:  { da: 'negocios', nombre: 'Ampliarlo', icono: 'contenedor', costo: 220, hace: 'Los negocios de toda la región venden por fuera y les cuesta menos producir.' },
   resguardo: { da: 'selva', nombre: 'Apoyar al resguardo', icono: 'politica', costo: 90, hace: 'Su guardia cuida la selva: a tres baldosas no entran la coca ni la minería ilegal.' },
 };
@@ -185,7 +185,7 @@ export function servicio(T, tile, h, k, cuales = T.chicas) {
   if (k === 'transporte') return cerca(T, tile, 'estacion') ? (lista(T).filter((o) => o.tipo === 'estacion').length > 1 ? 1 : 0.5) : 0;
   const p = posDe(tile, h?.c ?? null);
   let m = 0;
-  for (const x of T.hitos) if (x.abierto && x.da === k && dist(x.tile, tile) <= HITO) m = USO[k];
+  for (const x of T.hitos) if (x.abierto && x.da === k && dist(x.tile, tile) <= HITO) return 1;
   for (const o of cuales) { const v = SERVICIO[k][o.tipo] ?? 0; if (v > m && o.listaEn <= T.w.t && dist(o.pos, p) <= CHICAS[o.tipo].radio) m = v; }
   return m;
 }
@@ -237,11 +237,13 @@ const pudre = (T) => PUDRE * Math.max(0, CLIMA[T.region.id].hum - HUMEDO);
 export const porHumedad = (T, B = [...T.barrios.values()]) => pudre(T) * suma(B.map((b) => b.I.casas.filter((h) => h.informal && h.dano == null).length));
 
 // Lo que hace buena la vida en una casa: [nombre, puntos, de 0 a 1 en esa casa, lo que le suma el clima].
+// Lo de las obras grandes (hospital 9 + 14, estación 18, media agua del acueducto) es alto a propósito. Medido con un gobierno que solo hace obras, en doce suertes: con 9, 6 y nada no ganaba ninguna; así, 5.
+// INV: nada de eso existe al empezar; por eso no mueve al país sin decisiones.
 const PARTES = [
-  ['Agua limpia', 14, (T, b, h) => +tieneAgua(b, h), porCalor], ['Casas arregladas', 10, (T, b, h) => +!h.informal, porFrio], ['Títulos de propiedad', 6, (T, b, h) => +(h.titulo != null)], ['Calle hasta la casa', 6, (T, b, h) => +conRed(b.I, 'calle').has(h)],
+  ['Agua limpia', 14, (T, b, h) => (tieneAgua(b, h) ? 1 : cerca(T, b.tile, 'acueducto') ? 0.5 : 0), porCalor], ['Casas arregladas', 10, (T, b, h) => +!h.informal, porFrio], ['Títulos de propiedad', 6, (T, b, h) => +(h.titulo != null)], ['Calle hasta la casa', 6, (T, b, h) => +conRed(b.I, 'calle').has(h)],
   ['Escuela cerca', 9, (T, b, h, O) => servicio(T, b.tile, h, 'colegio', O)], ['Médico cerca', 9, (T, b, h, O) => servicio(T, b.tile, h, 'hospital', O)], ['Seguridad', 7, (T, b, h, O) => servicio(T, b.tile, h, 'policia', O)],
   ['Parque o cancha', 6, (T, b, h, O) => servicio(T, b.tile, h, 'parque', O), porCalor], ['Tienda cerca', 4, (T, b, h, O) => servicio(T, b.tile, h, 'comercio', O)],
-  ['Casas en pie', 14, (T, b, h) => +(h.dano == null)], ['Transporte público cerca', 6, (T, b) => servicio(T, b.tile, null, 'transporte')],
+  ['Casas en pie', 14, (T, b, h) => +(h.dano == null)], ['Transporte público cerca', 18, (T, b) => servicio(T, b.tile, null, 'transporte')], ['Hospital cerca', 14, (T, b) => +cerca(T, b.tile, 'hospital')],
 ];
 // Sin `h`, el promedio de las casas del barrio.
 function partesDe(T, b, h = null) {
