@@ -20,6 +20,7 @@ import { MEDIO, lerp, clamp, suave, facil, aMundo } from './comun.js';
 const RAD = Math.PI / 180, D_MIN = 3.5, CAJA = 14, ELEV_GENERAL = 47 * RAD, ELEV_VERTICAL = 64 * RAD;   // general ~47°: así lo jugable llena ≥ 80 % del ancho y ≥ 90 % del alto; en vertical sube a 64° para llenar más alto
 const ELEV_PANO = 17 * RAD, FOV_PANO = 52, ELEV_FONDO = 17 * RAD, FOV_FONDO = 56;   // panorama: ver el cabecero del archivo
 const ELEV_DENTRO = 52 * RAD, D_MIN_DENTRO = 1.3;                                    // por dentro de una baldosa: más desde arriba y más cerca
+const D_ABRE = 5.5, K_SALE = 1.7;                                                   // zoom que abre y cierra (ver alTope): una baldosa a 5,5 ocupa un quinto del ancho en el computador y más de la mitad en el celular; se sale al alejarse 1,7 veces la distancia con que se entró
 const ELEV_FONDO_CORTO = 36 * RAD;                                                  // fondo con la zona libre baja (celular con la ventana de título): el horizonte no cabe y el país quedaba tras el panel
 const D_MAX_K = 1.7, PANO_D0 = 1.1, PANO_D1 = 1.7;                                  // múltiplos de dAjuste: zoom máximo y rampa del panorama (a 2,1× el país era un punto y se veían los bordes del mundo)
 const FONDO_K = 0.85, FONDO_DESV = 0.1;                                            // fondo: distancia = 0,85 de la que encaja el país y el país queda 10 % de la zona más abajo, para que el horizonte caiga en el tercio superior
@@ -39,13 +40,14 @@ export function crearCamara(ctx) {
   // WebGL (_recuperar) y sin esto el país volvería a encuadrarse en el lienzo entero.
   const memoria = (cam.userData.camaraA6 ??= { zona: { top: 0, right: 0, bottom: 0, left: 0 }, modo: 'juego', panel: null });
   const zona = memoria.zona;
-  let _modo = memoria.modo, _panel = memoria.panel, sucia = true, vuelo = null, alTocarCb = null, alMoverCb = null;
+  let _modo = memoria.modo, _panel = memoria.panel, sucia = true, vuelo = null, alTocarCb = null, alMoverCb = null, alTopeCb = null;
   let metaDist = 40, zoomAnc = null;            // zoom suavizado: distancia objetivo y punto del suelo bajo el cursor
   const vel = { x: 0, z: 0 };                   // inercia del paneo (u/s)
   let velAz = 0, pivoteGiro = null;             // inercia del giro (rad/s) y su punto fijo
   let fondoK = 0, fondoPivote = null;           // mezcla hacia el panorama de fondo (0..1) y punto sobre el que orbita el fondo
   let fovBase = cam.fov, fovPuesto = cam.fov;   // FOV de Vista3D y el último que puso esta cámara
-  let dentro = null, dentroK = 0, afuera = null;   // baldosa que se mira por dentro, su mezcla (0..1) y la pose a la que se vuelve al salir
+  let dentro = null, dentroK = 0, afuera = null, distDentro = 0;   // baldosa que se mira por dentro, su mezcla (0..1), la pose a la que se vuelve al salir y la distancia con que se entró
+  let sobra = false, ultRueda = 0;              // el gesto que abrió o cerró una baldosa sigue llegando: no cuenta (ver alTope)
   const dMin = () => (dentro ? D_MIN_DENTRO : D_MIN);
   let pendiente = null, hoverPend = null;       // región por traer a la zona y puntero por avisar (una vez por cuadro)
   let toqueAnt = null;
@@ -69,6 +71,7 @@ export function crearCamara(ctx) {
     },
     alTocar(fn) { alTocarCb = fn; },
     alMover(fn) { alMoverCb = fn; },
+    alTope(fn) { alTopeCb = fn; },
   };
 
   // ------------------------------------------------------------ pose y geometría de pantalla
@@ -270,7 +273,7 @@ export function crearCamara(ctx) {
       const y = relieve.alturaLote(tile), p = [];
       for (const a of [-0.45, 0.45]) for (const b of [-0.45, 0.45]) for (const h of [0, 0.1]) p.push(new THREE.Vector3(tile.i - MEDIO + a, y + h, tile.j - MEDIO + b));
       const { t, d } = encajar(p, az, () => ELEV_DENTRO);
-      fin = { x: t.x, y: t.y, z: t.z, dist: d, az };
+      fin = { x: t.x, y: t.y, z: t.z, dist: distDentro = d, az };
       pose();   // encajar() deja la cámara en una pose de prueba
     } else dentro = afuera = null;
     api.autoFit = false; vel.x = vel.z = velAz = 0; zoomAnc = null;
@@ -340,13 +343,21 @@ export function crearCamara(ctx) {
   // ------------------------------------------------------------ zoom
   // Zoom suavizado (τ = 0,12 s) que mantiene bajo el cursor el punto del suelo que estaba bajo él al empezar.
   api.zoomAt = function zoomAt(sx, sy, k) {
+    if (sobra && vuelo) return;
     vuelo = null; api.autoFit = false; vel.x = vel.z = 0;
     metaDist = clamp(metaDist / k, dMin(), D_MAX_K * api.dAjuste);
     const P = puntoBajo(sx, sy);
     zoomAnc = P ? { P, sx, sy } : null;
     if (reducido()) { api.distancia = metaDist; pose(); if (zoomAnc) fijarPunto(P, sx, sy); zoomAnc = null; }
+    alTope(sx, sy, k);
   };
   api.zoomBy = function zoomBy(k) { const z = zonaPx(); api.zoomAt(z.cx, z.cy, k); };
+  // El zoom que abre y cierra: acercarse hasta D_ABRE, o alejarse estando por dentro. Quien escucha decide si pasa algo (true).
+  // INV: lo que sobra de ese gesto se descarta; si no, la rueda que sigue girando (o los dedos que siguen abriéndose) corta el vuelo a medio camino.
+  function alTope(sx, sy, k) {
+    if (dentro ? k >= 1 || metaDist < K_SALE * distDentro : k <= 1 || metaDist > D_ABRE) return;
+    if (alTopeCb?.(sx, sy)) { sobra = true; pellizco = arrastre = null; }
+  }
   function zoomDirecto(k) { api.distancia = clamp(api.distancia / k, dMin(), D_MAX_K * api.dAjuste); metaDist = api.distancia; zoomAnc = null; }
 
   // ------------------------------------------------------------ región tapada por el panel
@@ -409,7 +420,7 @@ export function crearCamara(ctx) {
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { canvas.setPointerCapture(e.pointerId); } catch { /* puntero sintético */ }
     vuelo = null; vel.x = vel.z = velAz = 0; metaDist = api.distancia; zoomAnc = null; pivoteGiro = null; pendiente = null;
-    if (pts.size === 2) { pellizco = dedos(); arrastre = null; return; }
+    if (pts.size === 2) { pellizco = dedos(); pellizco.d0 = pellizco.d; arrastre = null; return; }
     if (pts.size > 2) return;
     const [sx, sy] = rel(e);
     iniciarPaneo(sx, sy, false, e.pointerType === 'touch' ? 8 : 4, e.button, e.timeStamp);
@@ -425,7 +436,9 @@ export function crearCamara(ctx) {
       api.az += angCorto(pellizco.ang, p.ang);   // dos dedos que giran en el sentido del reloj giran el mapa igual
       pose();
       if (P) fijarPunto(P, p.mx - r.left, p.my - r.top);
-      pellizco = p; return;
+      p.d0 = pellizco.d0; pellizco = p;
+      if (Math.abs(p.d / p.d0 - 1) > 0.1) alTope(p.mx - r.left, p.my - r.top, p.d / p.d0);   // girar con dos dedos también los acerca o separa un poco: eso no abre nada
+      return;
     }
     const [sx, sy] = rel(e);
     if (arrastre) {
@@ -486,7 +499,10 @@ export function crearCamara(ctx) {
     e.preventDefault();
     if (_modo === 'fondo') return;
     const [sx, sy] = rel(e), dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
-    pendiente = null;
+    const seguida = e.timeStamp - ultRueda < 200;
+    ultRueda = e.timeStamp;
+    if (sobra && (vuelo || seguida)) return;
+    sobra = false; pendiente = null;
     api.zoomAt(sx, sy, Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)));
   };
   const onSalir = () => { hoverPend = null; alMoverCb?.(null); };
@@ -553,7 +569,7 @@ export function crearCamara(ctx) {
     canvas.removeEventListener('pointerleave', onSalir); canvas.removeEventListener('wheel', onRueda);
     canvas.removeEventListener('contextmenu', sinMenu);
     canvas.style.touchAction = tactilPrevio; canvas.style.cursor = '';
-    pts.clear(); arrastre = null; pellizco = null; vuelo = null; alTocarCb = alMoverCb = null;
+    pts.clear(); arrastre = null; pellizco = null; vuelo = null; alTocarCb = alMoverCb = alTopeCb = null;
   };
   ctx.servicios.camara = api;
   pose();

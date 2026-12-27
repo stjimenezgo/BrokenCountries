@@ -68,7 +68,7 @@ export const CONTRATO = {
   capas: { fn: ['ponerCapa', 'actualizar'] },
   etiquetas: { fn: ['aplicar', 'ponerCapa', 'ponerSeleccion', 'colocar', 'alElegir'] },
   seleccion: { fn: ['baldosaEn'] },
-  camara: { fn: ['fit', 'recenter', 'zoomBy', 'zoomAt', 'rotateBy', 'volarA', 'vista', 'alTocar', 'alMover', 'actualizar'], props: ['modo', 'zona', 'objetivo', 'distancia', 'dAjuste', 'az', 'elev'] },
+  camara: { fn: ['fit', 'recenter', 'zoomBy', 'zoomAt', 'rotateBy', 'volarA', 'vista', 'alTocar', 'alMover', 'alTope', 'actualizar'], props: ['modo', 'zona', 'objetivo', 'distancia', 'dAjuste', 'az', 'elev'] },
 };
 
 // Devuelve la lista de lo que falta ([] = cumple). Se llama al crear cada módulo y desde __banco.contrato().
@@ -125,7 +125,7 @@ export class Vista3D {
     this.opciones = opciones;
     this.map = opciones.map ?? buildMap();   // INV: al cambiar la calidad se recibe el de la vista anterior: el terreno guarda baldosas y las compara por objeto
     this.w = null;
-    this.onSelect = null; this.onHover = null;
+    this.onSelect = null; this.onHover = null; this.onTope = null;
     this.CAL = elegirCalidad({ forzada: opciones.calidad });
     this.marcoModo = opciones.marco === 'maqueta' ? 'maqueta' : 'abierto';
     this._hora = opciones.hora ?? 'ciclo';
@@ -241,6 +241,7 @@ export class Vista3D {
     const S = ctx.servicios;
     S.camara?.alTocar((sx, sy) => this._alTocar(sx, sy));
     S.camara?.alMover((sx, sy) => this._alMover(sx, sy));
+    S.camara?.alTope((sx, sy) => this.onTope?.(S.seleccion?.baldosaEn(sx, sy) ?? null));
     S.etiquetas?.alElegir((id) => this.onSelect?.(id));
   }
 
