@@ -704,6 +704,14 @@ body.arranque :is(.win.titulo, .win.titulo *) { animation: none; }   /* al abrir
 .paquetes input:checked + span small { max-height: 4.5rem; margin-top: 0.15rem; opacity: 1; }
 .ti-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem 1rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
 .ti-pie .grande { flex: 1 1 14rem; }
+.ti-guardada { display: grid; gap: 0.4rem; margin: 0.8rem 0 0.4rem; }
+.ti-guardada button { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; text-align: left; white-space: normal; }
+.ti-guardada button small { display: block; font-size: 0.86rem; font-weight: 600; letter-spacing: 0; opacity: 0.85; }
+/* con la partida guardada el panel crece: sin el lema cabe debajo de la marca, y en una pantalla baja se desliza por dentro en vez de salirse por arriba */
+@media (min-width: 761px) and (min-height: 501px) {
+  .win.titulo:has(.ti-guardada:not([hidden])) .ti-lema { display: none; }
+  .ti-panel { max-height: calc(100vh - 6rem); }
+}
 .semilla { align-items: center; margin: 0; }
 .semilla label { font-size: 0.86rem; color: var(--ink2); white-space: nowrap; }
 .semilla small { color: var(--ink3); }
@@ -739,6 +747,7 @@ button.grande:hover svg { transform: translateX(0.25rem); }
 .re-meta { position: absolute; left: var(--meta); top: -0.45rem; bottom: -0.45rem; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); }
 .re-meta span { position: absolute; bottom: calc(100% + 0.3rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.8rem; font-style: normal; font-weight: 650; letter-spacing: 0.04em; color: var(--ink); }
 .re-escala { display: flex; justify-content: space-between; margin-top: 0.35rem; font-size: 0.8rem; color: var(--ink3); }
+.re-tit { margin: 0 0 0.25rem; font-size: 1.05rem; } .re-como { margin: 0 0 0.7rem; font-size: 0.92rem; color: var(--ink2); }
 .re-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; margin-bottom: 1rem; }
 .re-c { --c: var(--ink2); display: flex; flex-direction: column; gap: 0.2rem; padding: 0.65rem 0.75rem; border-radius: var(--r-s); background: var(--p1); border: 1px solid var(--line); animation: ventana 0.45s var(--ease-out) both; }
 .re-c:nth-child(n + 5) { animation-delay: 0.12s; }
@@ -747,6 +756,7 @@ button.grande:hover svg { transform: translateX(0.25rem); }
 .re-c b svg { width: 0.95rem; height: 0.95rem; color: var(--ink3); }
 .re-c em { display: inline-flex; align-items: center; gap: 0.2rem; font-style: normal; font-size: 0.8rem; font-weight: 650; color: var(--c); }
 .re-c em svg { width: 0.9rem; height: 0.9rem; }
+.re-c em::first-letter { text-transform: uppercase; } .re-c small { font-size: 0.8rem; color: var(--ink2); line-height: 1.25; }
 .re-c.peor { --c: var(--bad); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--bad) 60%, transparent); }
 .re-c.mejor { --c: var(--ok); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--ok) 60%, transparent); }
 

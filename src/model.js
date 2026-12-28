@@ -1,7 +1,7 @@
 // Motor de simulación de Broken Countries.
 // Un trimestre = un paso. Las ecuaciones están documentadas en docs/MODELO.md.
 import { REGIONS, SECTORS, SECTOR_KEYS, TAX_KEYS, SPEND_KEYS, DEFAULT_POLICY, NEIGHBOR, P } from './config.js';
-import { makeRng } from './rng.js';
+import { COSA, azarDe, makeRng } from './rng.js';
 import { solveCournot } from './cournot.js';
 import * as Debt from './debt.js';
 import { parametrosDelMundo, anclasDelMundo, regionAnclada, subsistenciaPara } from './anclas.js';
@@ -106,13 +106,13 @@ function relocationProb(w, f) {
 // INV: ni las anclas ni los parámetros consumen sorteos de w.rng.
 // `fronteras: true` prende las fronteras, los grupos armados, la migración y la escolaridad (src/fronteras.js). Sin ella w.fr es null y nada cambia.
 // `comercio: true` prende los socios, los acuerdos y los recargos (src/comercio.js). Sin ella w.com es null y nada cambia.
-export function createWorld({ seed = 1, policy = {}, anclas, parametros, fronteras = false, comercio = false } = {}) {
+export function createWorld({ seed = 1, policy = {}, anclas, parametros, fronteras = false, comercio = false, mismaSuerte = 0 } = {}) {
   const rng = makeRng(seed);
   const par = parametrosDelMundo(parametros), a = anclasDelMundo(anclas);
   const infA = a?.inflacion ?? P.inflTargetA, piT = infA / 4;
   const petroleo0 = a?.indice_petroleo ?? 1;
   const w = {
-    seed, rng, t: 0, nextId: 1, nextLenderId: 1, par, ancla: a,
+    seed, rng, mismaSuerte, t: 0, nextId: 1, nextLenderId: 1, par, ancla: a,
     // El año base siempre se calibra con la política de referencia; la del jugador se aplica después.
     policy: { ...DEFAULT_POLICY },
     regions: REGIONS.map((r) => regionAnclada(r, a)).map((r, idx) => ({ ...r, idx, infra0: r.infra, hc0: r.hc, sec0: r.sec, health0: r.health, fire: 1, crimeBase: 1.3 - r.sec, crime: 1.3 - r.sec, sick: 0, d: 1, u: P.targetUnemployment, informality: 0, lf: r.pop, lfShare: r.pop, income: 1, income0: 1, rcap: 0.06, Mserv: 0, firms: 0 })),
@@ -301,7 +301,7 @@ export function run(w, n) {
 }
 
 function exogenous(w) {
-  const m = w.macro, rng = w.rng;
+  const m = w.macro, rng = azarDe(w, COSA.mundo);
   m.prevCommodity = m.commodity;
   m.commodityLog = 0.93 * m.commodityLog + 0.06 * rng.normal();
   m.commodity = Math.exp(m.commodityLog);
@@ -536,7 +536,7 @@ function government(w, fl) {
 }
 
 function updateMacro(w, fl) {
-  const m = w.macro, rng = w.rng, d = w.debt;
+  const m = w.macro, rng = azarDe(w, COSA.precios), d = w.debt;
   const piT = P.inflTargetA / 4;
   const dNat = nationalDemand(w);
   m.inflQ = clamp(piT + 0.4 * (m.inflQ - piT) + 1.0 * m.monetQ + 0.25 * m.lastDep + 0.08 * (dNat - 1) + 0.002 * rng.normal()
@@ -567,7 +567,7 @@ function updateMacro(w, fl) {
 }
 
 function updateRegions(w, fl, calibrating = false) {
-  const m = w.macro, ex = w.exec, g = growthFactor(w), a = focusWeights(w), rng = w.rng;
+  const m = w.macro, ex = w.exec, g = growthFactor(w), a = focusWeights(w);
   const income = (r, i) => (fl.wages[i] + fl.pubWages[i]) * m.realWage + fl.transfers[i] + fl.profitsHH[i] + (w.fr ? ingresoFronteras(w, r) * m.gdpTrendReal : 0) - (w.com ? w.com.sobrecosto * r.pop : 0);
   const natRatio = sum(w.regions.map(income)) / sum(w.regions.map((r) => r.yTrend));
   w.regions.forEach((r, i) => {
@@ -602,7 +602,7 @@ function updateRegions(w, fl, calibrating = false) {
     if (r.crime > 1.25 * r.crimeBase && before <= 1.25 * r.crimeBase) w.log('social', `Ola de robos y extorsión en ${r.name}: producir allí sale más caro.`);
     // Epidemias: más probables donde el sistema de salud está débil.
     r.sick *= P.epidemic.decay;
-    if (rng.next() < P.epidemic.p0 * (r.health0 / r.health) ** 3) {
+    if (azarDe(w, COSA.salud, i).next() < P.epidemic.p0 * (r.health0 / r.health) ** 3) {
       r.sick += P.epidemic.hit;
       w.log('social', `Brote epidémico en ${r.name}: hospitales saturados y trabajadores enfermos.`);
     }
@@ -620,13 +620,12 @@ function updateRegions(w, fl, calibrating = false) {
 
 // Entrada, salida, informalidad, productividad y relocalización de empresas.
 function firmDynamics(w) {
-  const rng = w.rng;
   const flow = (w.flow = { entries: 0, exits: 0, relocations: 0, fires: 0 });
   const relocBySector = {};
   for (const k of SECTOR_KEYS) Object.assign(w.sectors[k], { entries: 0, exits: 0, relocs: 0 });
   const keep = [];
   for (const f of w.firms) {
-    const S = SECTORS[f.sector], r = w.regions[f.region], sec = w.sectors[f.sector];
+    const S = SECTORS[f.sector], r = w.regions[f.region], sec = w.sectors[f.sector], rng = azarDe(w, COSA.empresa, f.id);
     f.age++;
     f.piHat = 0.6 * f.piHat + 0.4 * f.profit;
     f.lossStreak = f.piHat < 0 ? f.lossStreak + 1 : 0;
@@ -652,7 +651,7 @@ function firmDynamics(w) {
     keep.push(f);
   }
   w.firms = keep;
-  w.relocated = w.relocated.filter(() => rng.next() > 0.02);
+  w.relocated = w.relocated.filter((f) => azarDe(w, COSA.afuera, f.id).next() > 0.02);
   for (const [k, n] of Object.entries(relocBySector)) {
     w.log('empresas', `${n} empresa${n > 1 ? 's' : ''} de ${SECTORS[k].name.toLowerCase()} se ${n > 1 ? 'fueron' : 'fue'} al ${'país vecino'}.`);
   }
@@ -666,14 +665,14 @@ function firmDynamics(w) {
 
 // Entrantes potenciales: entran si el valor esperado después de entrar supera la barrera.
 function entry(w) {
-  const m = w.macro, pol = w.policy, rng = w.rng, g = growthFactor(w);
-  for (const k of SECTOR_KEYS) {
+  const m = w.macro, pol = w.policy, g = growthFactor(w);
+  for (const [nk, k] of SECTOR_KEYS.entries()) {
     const S = SECTORS[k], sec = w.sectors[k];
     const logA = w.calib.logA0[k] + w.par.gA * P.frontierGrowth * w.t;
     const mult = 1 + 2 * pol.regulation + sec.barrier;
     const F = S.entryCost * sec.sTypical * g * mult;
     sec.entryBarrier = S.entryCost * mult;
-    const tries = [];
+    const tries = [], rng = azarDe(w, COSA.entrada, nk);
     if (S.kind === 'local') {
       for (const r of w.regions) {
         const n = rng.poisson(S.entryRate * (0.4 + 3 * r.pop));
@@ -683,9 +682,9 @@ function entry(w) {
       const n = rng.poisson(S.kind === 'commodity' ? S.entryRate * m.commodity : S.entryRate);
       for (let i = 0; i < n; i++) tries.push(rng.pick(w.regions.map(LOCATION[k])));
     }
-    for (const ri of tries) {
-      const f = newFirm(w, k, ri, Math.exp(logA - 0.02 + P.entrantSigma * rng.normal()));
-      if (S.kind === 'commodity') f.cap = sec.capTypical * Math.sqrt(g) * Math.exp(0.3 * rng.normal());
+    for (const [n, ri] of tries.entries()) {
+      const suya = azarDe(w, COSA.nueva, nk * 1000 + n), f = newFirm(w, k, ri, Math.exp(logA - 0.02 + P.entrantSigma * suya.normal()));
+      if (S.kind === 'commodity') f.cap = sec.capTypical * Math.sqrt(g) * Math.exp(0.3 * suya.normal());
       f.e = chooseInformality(w, f, 0.06);
       f.c = firmCost(w, f);
       let pi, mk = null;
@@ -733,7 +732,7 @@ function updateStrikes(w) {
     return;
   }
   m.strike = 0;
-  if (w.rng.next() < S.pmax * sigmoid((m.grievance - S.mid) / S.width)) {
+  if (azarDe(w, COSA.huelga).next() < S.pmax * sigmoid((m.grievance - S.mid) / S.width)) {
     m.strike = 0.04 + 0.04 * Math.min(1, m.grievance);
     m.strikeKind = w.austerity > 0.1 ? 'paro de maestros y trabajadores de la salud'
       : m.taxShock > 0.03 ? 'paro camionero contra los impuestos nuevos'

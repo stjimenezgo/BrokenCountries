@@ -7,7 +7,8 @@ const MS_TRIMESTRE = 5000;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const suma = (a) => a.reduce((s, x) => s + x, 0);
 
-export function crearControl({ G, ic, num, pct, correr, vista, abrirNueva }) {
+// jugar(paso, …): lo que cambia el país pasa por ahí y queda en la partida guardada (partida.js). Aquí, de reglas.js solo se lee.
+export function crearControl({ G, ic, num, pct, correr, vista, abrirNueva, jugar, guardar, balance }) {
   const $ = (s) => document.querySelector(s);
   const caja = $('#mesa-panel'), lado = $('#mesa-lado'), cifras = $('#mesa-stats'), turno = $('#mesa-turno');
   let M = null, E = null, reloj = 0;
@@ -52,7 +53,7 @@ export function crearControl({ G, ic, num, pct, correr, vista, abrirNueva }) {
       ${R.MEDIDAS.map((m) => `<em class="${hay ? tono(f.mejora[m.k]) : ''}">${hay ? conSigno(f.mejora[m.k]) : '·'}</em>`).join('')}
       <span class="pt">${f.puntos}${f.delAnio ? `<small>+${f.delAnio}</small>` : ''}</span>`;
     return `<section class="ms-sec"><h3>Tabla de la partida</h3>
-      <p>Cuánto mejora cada región frente a lo que le habría pasado si nadie la gobernara. Cada año suma puntos.</p>
+      <p>Cuánto mejora cada región frente a lo que le habría pasado, con la misma suerte, si nadie la gobernara. Cada año suma puntos.</p>
       <div class="tb"><span></span><span></span><span class="h">Aprob.</span><span class="h">Bien.</span><span class="h">Gobern.</span><span class="h">Puntos</span>${T.map(fila).join('')}</div></section>`;
   }
   function influenciasHtml() {
@@ -152,7 +153,7 @@ export function crearControl({ G, ic, num, pct, correr, vista, abrirNueva }) {
           <span class="mo">${conSigno(sube.d) !== '0' && sube.d > 0 ? `Lo que más subió: ${sube.n.toLowerCase()} (${conSigno(sube.d)}).` : 'Nada subió.'} ${conSigno(baja.d) !== '0' && baja.d < 0 ? `Lo que más bajó: ${baja.n.toLowerCase()} (${conSigno(baja.d)}).` : ''}</span></div>`;
       };
       return `${cab(`Cierre del año ${M.anio - (M.fin ? 0 : 1)}`, 'Cambios frente al año pasado y puntos que suma cada persona')}
-        <div class="cis">${R.tabla(M).map(col).join('')}</div>${pie(`En cada medida, quien más mejora suma ${M.jugadores.length} puntos, quien sigue ${M.jugadores.length - 1}, y así hasta 1.`, boton('sigue-cierre', M.fin ? 'Ver el resultado' : E.toca ? 'A elecciones' : `Seguir al año ${M.anio}`, 'primary'))}`;
+        <div class="cis">${R.tabla(M).map(col).join('')}</div>${pie(`En cada medida, quien más mejora suma ${M.jugadores.length} puntos, quien sigue ${M.jugadores.length - 1}, y así hasta 1. Con la misma cifra, los mismos puntos.`, boton('sigue-cierre', M.fin ? 'Ver el resultado' : E.toca ? 'A elecciones' : `Seguir al año ${M.anio}`, 'primary'))}`;
     },
 
     eleccion: () => `${cab('Elecciones', 'La presidencia es de quien tenga la aprobación más alta en su región')}
@@ -160,11 +161,12 @@ export function crearControl({ G, ic, num, pct, correr, vista, abrirNueva }) {
       ${pie(E.eleccion.antes === E.eleccion.ahora ? `<b>${persona(M.presidencia)} sigue en la presidencia.</b>` : `<b>La presidencia pasa de ${persona(E.eleccion.antes)} a ${persona(M.presidencia)}.</b>`, boton('a-plan', `Empezar el año ${M.anio}`, 'primary'))}`,
 
     fin: () => {
-      const T = R.tabla(M), perdida = M.fin.motivo === 'soberania', p = M.hist.at(-1).pais, i = M.hist[0].pais;
-      return `${cab(perdida ? 'Nadie gana' : `Gana ${esc(T[0].nombre)}`, perdida ? `La soberanía de Colombia bajó de ${R.SOBERANIA_MIN}: otros deciden por el país` : `${corto(T[0].region)} fue la región que más mejoró en ${M.puntos.length} años`, perdida ? null : T[0].region)}
+      const T = R.tabla(M), perdida = M.fin.motivo === 'soberania', W = R.ganadores(M), varios = W.length > 1, p = M.hist.at(-1).pais, i = M.hist[0].pais;
+      return `${cab(perdida ? 'Nadie gana' : varios ? `Empate: ${W.map((f) => esc(f.nombre)).join(', ')}` : `Gana ${esc(T[0].nombre)}`, perdida ? `La soberanía de Colombia bajó de ${R.SOBERANIA_MIN}: otros deciden por el país` : varios ? 'Sus regiones suman los mismos puntos y mejoraron lo mismo' : `Con ${corto(T[0].region)} sumó más puntos en ${M.puntos.length} años`, perdida || varios ? null : T[0].region)}
         <div class="finn"><section><h4>Puntos por año</h4><table><tr><th></th>${M.puntos.map((_, k) => `<th>${k + 1}</th>`).join('')}<th>Total</th></tr>${T.map((f) => `<tr style="--j:${COLOR[f.region]}"><th><i class="cj"></i>${esc(f.nombre)} <small>${corto(f.region)}</small></th>${M.puntos.map((x) => `<td>${x[f.region]}</td>`).join('')}<td><b>${f.puntos}</b></td></tr>`).join('')}</table></section>
         <section><h4>Cómo queda Colombia</h4>${[['Gobernabilidad', 'gobernabilidad'], ['Aprobación', 'aprobacion'], ['Bienestar', 'bienestar'], ['Soberanía', 'soberania']].map(([n, k]) => `<div class="cf"><span>${n}</span>${barra(p[k], k === 'soberania' ? 'var(--azul)' : nivel(p[k]), i[k])}<b>${k === 'soberania' ? sob(p[k]) : num(p[k])}</b><em class="${tono(p[k] - i[k])}">${conSigno(p[k] - i[k])}</em></div>`).join('')}
           <p class="nota">${Object.keys(M.concesiones).length + Object.keys(M.garantias).length ? `Se cedieron ${Object.keys(M.concesiones).length + Object.keys(M.garantias).length} bienes.` : 'No se cedió ningún bien.'} La marca blanca es el punto de partida.</p></section></div>
+        <section class="fin-c"><h4>Lo que cambiaron sus decisiones</h4>${balance(M.sombra.w)}</section>
         ${pie('', `${boton('mirar', 'Mirar el mapa')}${boton('nueva', 'Nueva partida', 'primary')}`)}`;
     },
   };
@@ -199,12 +201,15 @@ export function crearControl({ G, ic, num, pct, correr, vista, abrirNueva }) {
     turno.innerHTML = id ? `<small>Turno de</small><b style="--j:${COLOR[id]}">${esc(quien(id))}</b>` : E.vista === 'voto' ? '<small>Turno de</small><b>Todos</b>' : `<small>Año</small><b>${M.anio} de ${M.anios}</b>`;
     turno.innerHTML += boton('tabla', document.body.classList.contains('mesa-tabla') ? 'Cerrar' : 'Tabla', 'solo-cel');   // en el celular el panel tapa la tabla
     document.body.classList.toggle('mesa-fin', !!M.fin);
+    guardar();   // con la pantalla en que va
     vista().servicios?.etiquetas?.ponerDuenos?.(Object.fromEntries(M.jugadores.map((j) => [j.region, { nombre: j.nombre, color: COLOR[j.region], preside: j.region === M.presidencia }])));
   }
 
   // ------------------------------------------------------------ pasos de la partida
   const ir = (v, mas = {}) => { Object.assign(E, { vista: v, aviso: null }, mas); pintar(); };
   const alPlan = () => ir('plan', { prop: E.prop && E.anioProp === M.anio ? E.prop : M.plan, anioProp: M.anio, oferta: null, region: null });
+  // INV: mirar las ofertas por primera vez sortea quién está detrás del consorcio: es un paso de la partida y va antes de pintar.
+  const aOfertas = (mas) => { if (M.fachada == null) jugar('ofertas'); ir('ofertas', { oferta: null, ...mas }); };
   function aRegiones() {
     const orden = M.jugadores.map((j) => j.region);
     // Empieza quien sigue a la presidencia, para que no siempre decida primero la misma persona.
@@ -229,23 +234,23 @@ export function crearControl({ G, ic, num, pct, correr, vista, abrirNueva }) {
   }
   function unTrimestre() {
     const antes = R.enImpago(M);
-    correr(() => R.trimestre(M));        // game.js sincroniza el mapa y saca los avisos
+    correr(() => jugar('trimestre'));    // game.js sincroniza el mapa y saca los avisos
     E.hechos += 1;
-    if (M.fin) { R.cerrarAnio(M); return ir('fin'); }
-    if (!antes && R.enImpago(M)) return ir('ofertas', { oferta: null, enAnio: true });
+    if (M.fin) { jugar('cerrar'); return ir('fin'); }
+    if (!antes && R.enImpago(M)) return aOfertas({ enAnio: true });
     if (E.hechos < 4) { pintar(); reloj = setTimeout(unTrimestre, MS_TRIMESTRE); return; }
     cerrar();
   }
   function cerrar() {
     const toca = R.tocaElegir(M);
-    R.cerrarAnio(M);
+    jugar('cerrar');
     ir('cierre', { toca });
   }
   // Después de firmar: si fue en medio del año, el año sigue; si no, se vuelve al plan.
   function firmada() {
     E.firmoAnio = M.anio;
     correr();   // sin paso: solo saca los avisos de lo que se acaba de firmar
-    if (M.fin) { R.cerrarAnio(M); return ir('fin'); }
+    if (M.fin) { jugar('cerrar'); return ir('fin'); }
     if (E.enAnio) { E.enAnio = false; E.oferta = null; return E.hechos < 4 ? correrAnio(E.hechos) : cerrar(); }
     return alPlan();
   }
@@ -266,31 +271,30 @@ export function crearControl({ G, ic, num, pct, correr, vista, abrirNueva }) {
       case 'restaurar': E.prop = M.plan; E.aviso = null; pintar(); break;
       case 'a-voto': if (cambios(E.prop).length) aVotar(); else aRegiones(); break;
       case 'si': case 'no': E.votos[v] = m === 'si'; pintar(); break;
-      case 'ley': if (of) { R.firmar(M, of.id, 'ley', of.region, E.votos); firmada(); } else { R.aprobarPlan(M, E.prop, 'ley', E.votos); aRegiones(); } break;
-      case 'decreto': if (of) { R.firmar(M, of.id, 'decreto', of.region); firmada(); } else { R.aprobarPlan(M, E.prop, 'decreto'); aRegiones(); } break;
-      case 'anterior': R.rechazarPlan(M); E.prop = M.plan; aRegiones(); break;
+      case 'ley': if (of) { jugar('firmar', of.id, 'ley', of.region, E.votos); firmada(); } else { jugar('plan', E.prop, 'ley', E.votos); aRegiones(); } break;
+      case 'decreto': if (of) { jugar('firmar', of.id, 'decreto', of.region); firmada(); } else { jugar('plan', E.prop, 'decreto'); aRegiones(); } break;
+      case 'anterior': jugar('rechazar'); E.prop = M.plan; aRegiones(); break;
       case 'revisar': E.reviso = true; ir('plan', { oferta: null }); break;
-      case 'ofertas': ir('ofertas', { oferta: null, enAnio: false }); break;
+      case 'ofertas': aOfertas({ enAnio: false }); break;
       case 'oferta': E.oferta = { id: v, region: null }; pintar(); break;
       case 'bien': E.oferta = { ...of, region: v }; pintar(); break;
       case 'of-voto': aVotar(of); break;
-      case 'of-decreto': R.firmar(M, of.id, 'decreto', of.region); firmada(); break;
-      case 'volver-oferta': ir('ofertas', { oferta: null }); break;
-      case 'nada': R.firmar(M, 'nada', 'ley'); firmada(); break;
+      case 'of-decreto': jugar('firmar', of.id, 'decreto', of.region); firmada(); break;
+      case 'volver-oferta': aOfertas(); break;
+      case 'nada': jugar('firmar', 'nada', 'ley'); firmada(); break;
       case 'parejo': E.fichas = R.fichasParejas(); pintar(); break;
       case 'region-lista': {
-        M.fichas[E.cola[0]] = E.fichas;
+        jugar('fichas', E.cola[0], E.fichas);
         const cola = E.cola.slice(1);
         if (cola.length) ir('region', { cola, fichas: M.fichas[cola[0]] }); else correrAnio();
         break;
       }
-      case 'sigue-cierre': if (M.fin) ir('fin'); else if (E.toca) ir('eleccion', { eleccion: R.elegir(M), toca: false }); else alPlan(); break;
+      case 'sigue-cierre': if (M.fin) ir('fin'); else if (E.toca) ir('eleccion', { eleccion: jugar('elegir'), toca: false }); else alPlan(); break;
       case 'mirar': ir(null); break;
       case 'nueva': abrirNueva(); break;
     }
   }
   for (const el of [caja, lado, turno]) el.addEventListener('click', (e) => { const b = e.target.closest('button[data-m]'); if (b && !b.disabled) accion(b.dataset.m, b.dataset.v); });
-  addEventListener('beforeunload', (e) => { if (M && !M.fin && M.w.t > 0) e.preventDefault(); });   // recargar por error borra la partida
 
   return {
     get activa() { return !!M; },
@@ -298,8 +302,11 @@ export function crearControl({ G, ic, num, pct, correr, vista, abrirNueva }) {
     get E() { return E; },
     accion,
     // jugadores: [{ nombre, region }]. Devuelve el mundo para que game.js lo dibuje.
-    crear({ jugadores, seed, anios = 8 }) { M = R.crearMesa({ seed, jugadores, anios }); E = { vista: 'comienzo', prop: null, hechos: 0, region: null }; return M.w; },
-    mostrar() { document.body.classList.add('en-mesa'); lado.hidden = cifras.hidden = turno.hidden = false; pintar(); },
+    crear({ jugadores, seed, anios }) { M = R.crearMesa({ seed, jugadores, anios }); E = { vista: 'comienzo', prop: null, hechos: 0, region: null }; return M.w; },
+    get pantalla() { return E; },   // en qué iba la mesa, para la partida guardada: solo datos
+    retomar(m, pantalla) { M = m; E = { ...pantalla, vista: pantalla.vista ?? 'fin' }; },
+    // Si se cerró con el año corriendo, sigue en el trimestre en que iba.
+    mostrar() { document.body.classList.add('en-mesa'); lado.hidden = cifras.hidden = turno.hidden = false; if (E.vista === 'anio') correrAnio(E.hechos); else pintar(); },
     terminar() { clearTimeout(reloj); M = E = null; document.body.classList.remove('en-mesa', 'mesa-fin', 'mesa-tabla'); caja.hidden = lado.hidden = cifras.hidden = turno.hidden = true; vista().servicios?.etiquetas?.ponerDuenos?.(null); },
     verRegion(id) { if (E) { E.region = id && id !== 'vecino' ? id : null; if (E.region) document.body.classList.add('mesa-tabla'); pintar(); } },
     pintar,

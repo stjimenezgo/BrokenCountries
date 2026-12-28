@@ -33,3 +33,13 @@ export function makeRng(seed) {
   };
   return { next, normal, poisson, pick };
 }
+
+// El sorteo de una sola cosa en el trimestre que corre (una empresa, una región, una huelga). Con w.mismaSuerte sale de la semilla, la fecha y la cosa, no de un sorteo en
+// cadena: dos países con la misma semilla viven lo mismo aunque decidan distinto. TRAMPA: con el hilo único basta una tienda de menos para correr todos los sorteos que siguen, y al
+// comparar «con tus decisiones» y «sin ellas» se medía la suerte (a los 16 trimestres, 6,6 puntos de aprobación por una sola tienda).
+// Es un número: con otro, la misma semilla vive otro camino de la economía. INV: sin w.mismaSuerte es w.rng, el hilo de siempre: el laboratorio y la huella de tools/regresion.js no cambian.
+export const COSA = { mundo: 1, precios: 2, huelga: 3, salud: 4, empresa: 5, afuera: 6, entrada: 7, nueva: 8, credito: 9, prestamista: 10 };
+export function azarDe(w, cosa, n = 0) {
+  if (!w.mismaSuerte) return w.rng;
+  return makeRng(Math.imul(w.seed + 65537 * w.mismaSuerte, 0x9E3779B1) ^ Math.imul(w.t + 1, 0x85EBCA6B) ^ Math.imul(cosa * 1000003 + n + 1, 0xC2B2AE35));
+}

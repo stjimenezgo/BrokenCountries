@@ -3,6 +3,7 @@
 // aversión al riesgo y su recuperación esperada, y tiene un tope por mandato.
 // El spread es el mínimo que hace que la demanda total cubra el saldo de deuda.
 import { LENDER_TYPES, RATINGS, P } from './config.js';
+import { COSA, azarDe } from './rng.js';
 
 const sigmoid = (x) => 1 / (1 + Math.exp(-x));
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
@@ -48,9 +49,9 @@ export function initDebt(w) {
   w.lenders.forEach((L, i) => { L.h = H[i] / tot; });
 }
 
-function addLender(w, type) {
+function addLender(w, type, rng = w.rng) {
   const T = LENDER_TYPES[type];
-  const L = { id: w.nextLenderId++, type, W: T.W * Math.exp(0.3 * w.rng.normal()), bias: T.bias + 0.3 * w.rng.normal(), h: 0, hold: 0, idle: 0, since: w.t };
+  const L = { id: w.nextLenderId++, type, W: T.W * Math.exp(0.3 * rng.normal()), bias: T.bias + 0.3 * rng.normal(), h: 0, hold: 0, idle: 0, since: w.t };
   w.lenders.push(L);
   return L;
 }
@@ -301,18 +302,19 @@ export function settleHoldouts(w) {
 
 // Entrada y salida de prestamistas: spreads altos atraen capital con otro apetito de riesgo.
 export function lenderDynamics(w) {
-  const d = w.debt, rng = w.rng;
+  const d = w.debt;
   const s = d.status === 'normal' ? d.spread : 0.15;
   const lam = 0.12 + Math.min(2.5, (Math.max(0, s - 0.03) / 0.02) * 0.5) + (d.status === 'default' ? 1.0 : 0);
-  const n = rng.poisson(lam);
+  const n = azarDe(w, COSA.credito).poisson(lam);
   const arrived = { hedge: 0, buitre: 0 };
   for (let i = 0; i < n; i++) {
+    const rng = azarDe(w, COSA.prestamista, i);
     let weights;
     if (d.status !== 'normal' || s > 0.08) weights = [0, 0, 0.4, 0.6];
     else if (s > 0.04) weights = [0, 0.3, 0.6, 0.1];
     else weights = [0.3, 0.6, 0.1, 0];
     const type = ['local', 'global', 'hedge', 'buitre'][rng.pick(weights)];
-    addLender(w, type).h = 0;
+    addLender(w, type, rng).h = 0;
     if (type in arrived) arrived[type]++;
   }
   const spr = d.status === 'normal' ? `un spread de ${Math.round(s * 10000)} pb` : 'bonos en default a precio de remate';

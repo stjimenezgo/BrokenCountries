@@ -26,7 +26,8 @@ const PORQUE = {
   paro: ['', 'el paro'], impuestos: ['', 'los impuestos nuevos'], recorte: ['', 'el recorte de emergencia'], deuda: ['', 'no haber pagado la deuda'], fronteras: ['menos tensión en las fronteras o menos desplazados', 'la tensión en las fronteras o los desplazados'], terreno: ['lo que hiciste en el mapa', 'el malestar en las regiones'], casas: ['', 'las casas dañadas sin reparar'],
 };
 
-export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir, guiaVista }) {
+// jugar(paso, …): lo que cambia el país pasa por ahí y queda en la partida guardada (partida.js). Aquí, de reglas.js solo se lee.
+export function crearTerreno({ G, ic, num, vista, jugar, pasar, avisar, medir, guiaVista }) {
   const $ = (s) => document.querySelector(s);
   const lado = $('#toque-lado'), barra = $('#toque-obras'), capa = $('#toque-capa'), mini = $('#tq-mini'), cartel = $('#toque-guia');
   new ResizeObserver(() => document.body.style.setProperty('--lado-h', `${lado.offsetHeight}px`)).observe(lado);   // también al girar el teléfono, que no pasa por pintar()
@@ -420,7 +421,8 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir, guiaVist
 
   // ------------------------------------------------------------ lo que hace quien juega
   function ejecutar(k, tile, destino = null) {
-    const r = R.hacer(mirar(tile), k, tile, destino);
+    mirar(tile);
+    const r = jugar('hacer', k, tile.idx, destino?.idx);
     E.aviso = r.texto;
     if (r.ok) {
       if (guia) guia.hecho = true;
@@ -429,20 +431,20 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir, guiaVist
       refrescar(); flotar(r.flota); avisar(); } else pintar();
   }
   function usar(k, c) {
-    const r = R.hacerDentro(T, k, E.dentro, c);
+    const r = jugar('dentro', k, E.dentro.idx, c);
     E.aviso = r.texto;
     if (r.ok) { if (guia) guia.hecho = true; refrescar(); flotar(r.flota); avisar(); } else pintar();
   }
   function entrar(tile, c = null) {
-    if (E.dentro) R.salir(T, E.dentro);
+    if (E.dentro) jugar('salir', E.dentro.idx);
     T = R.regionDe(Q, tile) ?? T;   // TRAMPA: con mirar() los letreros se rehacen mientras E.dentro es todavía el lote anterior, que ya no tiene interior. Los rehace refrescar().
-    if (!R.entrar(T, tile)) return;
+    if (!jugar('entrar', tile.idx)) return;
     Object.assign(E, { dentro: tile, f: R.queHay(T, tile).f ?? null, lote: c, mano: null, sobre: null, tile: null, poner: null, mudar: null, encima: null, aviso: null });
     lado.classList.remove('abierto');
     refrescar(); medir(); vista().entrar(tile, negocio());
   }
   function salir() {
-    R.salir(T, E.dentro);
+    jugar('salir', E.dentro.idx);
     Object.assign(E, { dentro: null, f: null, lote: null, mano: null, sobre: null, aviso: null });
     lado.classList.remove('abierto');
     vista().entrar(null); refrescar(); medir();
@@ -552,12 +554,12 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir, guiaVist
     else if (k === 'region') verRegion(v);
     else if (k === 'pais') verRegion(null);
     else if (k === 'ir') { const f = T.familias.find((x) => x.barrio.tile.idx === +v && x.id === b.dataset.f); entrar(f.barrio.tile, f.casa.c); }
-    else if (k === 'trabajo') { const f = T.familias.find((x) => x.id === b.dataset.f), t = R.baldosaDe(T, R.empresaDe(T, f)); R.entrar(T, t); entrar(t, R.puestoDe(T, f)?.c); }
+    else if (k === 'trabajo') { const f = T.familias.find((x) => x.id === b.dataset.f), t = R.baldosaDe(T, R.empresaDe(T, f)); jugar('entrar', t.idx); entrar(t, R.puestoDe(T, f)?.c); }
     else if (k === 'campo') { const L = [...T.campo.values()].filter((c) => USOS[c.uso].familia === v), t = L[(L.findIndex((c) => c.tile === E.tile) + 1) % L.length].tile; E.tile = t; E.aviso = null; pintar(); volar(t, movil() ? 18 : 13); }
     else if (k === 'afuera') salir();
     else if (k === 'resumen') { E.res = b.getAttribute('aria-expanded') !== 'true'; pintar(); }
     else if (k === 'ver') { const d = R.dilemaDe(Q); T = Q.regiones.get(d.region); E.tile = E.poner = E.mudar = E.encima = null; if (movil()) lado.classList.remove('abierto'); letreros(); pintar(); vista().enfocar(`region:${d.region}`); }
-    else if (k === 'decidir') { const r = R.decidir(Q, +v); E.aviso = r.texto; if (r.ok) { refrescar(); flotar(r.flota); avisar(); } else pintar(); }
+    else if (k === 'decidir') { const r = jugar('decidir', +v); E.aviso = r.texto; if (r.ok) { refrescar(); flotar(r.flota); avisar(); } else pintar(); }
     else if (k === 'suceso') { T = Q.regiones.get(Q.suceso.region); entrar(R.masDanado(Q)); }
     else if (k === 'entrar') entrar(E.tile);
     else if (k === 'salir') salir();
@@ -572,7 +574,6 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir, guiaVist
   barra.addEventListener('click', alClic);
   cartel.addEventListener('click', alClic);
   addEventListener('keydown', (e) => { if (Q && e.key === 'Escape' && !$('.win:not([hidden])')) soltar(); });
-  addEventListener('beforeunload', (e) => { if (Q && (Q.w.t > 0 || Q.caja.fondo !== R.FONDO0)) e.preventDefault(); });   // la partida no se guarda: salir de la página la borra
 
   return {
     get activa() { return !!Q; },
@@ -590,15 +591,17 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir, guiaVist
       abrir(cerca ? g : tile);
       return true;
     },
-    empezar() {
-      Q = R.crearPais({ w: G.w, oc: () => vista().oc, map: vista().map, fenomenos: 1 + Math.floor(Math.random() * 1e5) });
+    // `hecho`: el país de una partida que se retoma; sin él, uno nuevo.
+    empezar(fenomenos, hecho = null) {
+      Q = hecho ?? R.crearPais({ w: G.w, oc: () => vista().oc, map: vista().map, fenomenos });
       vista().oc.fijas = Q.fijas;
       E = { dentro: null, f: null, lote: null, mano: null, sobre: null, tile: null, poner: null, mudar: null, encima: null, res: null, aviso: null };
       // Empieza por el barrio donde peor se vive: ahí cualquier mejora se nota.
-      guia = guiaVista() ? null : { tile: [...Q.regiones.values()].flatMap((t) => [...t.barrios.values()].map((b) => [R.vida(t, b).valor, b.tile])).sort((a, b) => a[0] - b[0])[0][1] };
+      guia = hecho || guiaVista() ? null : { tile: [...Q.regiones.values()].flatMap((t) => [...t.barrios.values()].map((b) => [R.vida(t, b).valor, b.tile])).sort((a, b) => a[0] - b[0])[0][1] };
       document.body.classList.add('en-toque');
       lado.hidden = barra.hidden = false;
       refrescar();
+      return Q;
     },
     // Para la ventana de elecciones: cómo cambió el país y qué votó cada familia.
     balance() {
@@ -611,7 +614,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir, guiaVist
         ${nada.length ? `<p>No llegaron a mover un punto: ${enlista(nada.map((x) => x.texto))}.</p>` : ''}
         <p>${si.length ? `Votaron por ti: ${nombres(si)}.` : 'Ninguna de las doce familias votó por ti.'}${si.length && no.length ? ` No votaron por ti: ${nombres(no)}.` : ''}</p>`;
     },
-    paso() { E.salida = R.trimestre(Q); E.res = null; if (guia) { guia.paso = true; guiaVista(true); } },
+    paso() { E.salida = jugar('trimestre'); E.res = null; if (guia) { guia.paso = true; guiaVista(true); } },
     // Lo que se lleva del fondo lo que se cambió en el Presupuesto, para decirlo en esa ventana. '' si no se juega en el terreno.
     gasto() {
       if (!Q) return '';

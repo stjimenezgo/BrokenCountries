@@ -47,6 +47,8 @@ function partida(seed, personas, asignar, presid, { oferta = 'organismo', favor 
   }
   return { M, est, impagos, t: R.tabla(M) };
 }
+// Un empate reparte la victoria entre quienes empatan: con todos parejos nadie mejora y empatan las seis regiones.
+const ganan = (M, f) => { const W = R.ganadores(M); for (const x of W) f(x.region, 1 / W.length); };
 const p100 = (x) => `${Math.round(100 * x)}%`.padStart(4);
 
 if (process.argv[1].endsWith('mesa.sim.mjs')) {
@@ -55,19 +57,19 @@ if (process.argv[1].endsWith('mesa.sim.mjs')) {
   console.log('           ', 'país', JSON.stringify(Object.fromEntries(Object.entries(M0.inicio.pais).map(([k, v]) => [k, +v.toFixed(1)]))));
   for (const id of ['andina', 'llanos']) console.log('  ', id, Object.entries(M0.inicio.reg[id].componentes).map(([k, v]) => `${k} ${v.toFixed(0)}`).join(' '));
   // La mesa sin decisiones debe dar lo mismo que el motor solo.
-  const A = R.crearMesa({ seed: 5, jugadores: [], conReferencia: false }), B = createWorld({ seed: 5, policy: { ...DEFAULT_POLICY, focus: {} } });
+  const A = R.crearMesa({ seed: 5, jugadores: [], conReferencia: false }), B = createWorld({ seed: 5, policy: { ...DEFAULT_POLICY, focus: {} }, mismaSuerte: 1 });
   for (let i = 0; i < 16; i++) { R.trimestre(A); step(B); }
   const a = A.w.hist.at(-1), b = B.hist.at(-1);
   console.log('mesa quieta vs motor solo, 16 trim.:', ['gdp', 'u', 'approval', 'crime', 'debtGDP'].map((k) => `${k} ${(a[k]).toFixed(5)}/${b[k].toFixed(5)}`).join('  '));
 
   console.log('\n6 personas, estilos al azar, presidencia quieta: % que gana cada REGIÓN y cada ESTILO (parejo = 17%)');
   const gR = {}, gE = {}, nE = {}; let pres = 0;
-  for (let s = 1; s <= N; s++) { const x = partida(s, IDS, () => uno(Object.keys(ESTILOS)), 'quieta'); const g = x.t[0].region; gR[g] = (gR[g] ?? 0) + 1; gE[x.est[g]] = (gE[x.est[g]] ?? 0) + 1; for (const e of Object.values(x.est)) nE[e] = (nE[e] ?? 0) + 1; if (x.M.presidentes.includes(g)) pres++; }
+  for (let s = 1; s <= N; s++) { const x = partida(s, IDS, () => uno(Object.keys(ESTILOS)), 'quieta'); ganan(x.M, (g, n) => { gR[g] = (gR[g] ?? 0) + n; gE[x.est[g]] = (gE[x.est[g]] ?? 0) + n; if (x.M.presidentes.includes(g)) pres += n; }); for (const e of Object.values(x.est)) nE[e] = (nE[e] ?? 0) + 1; }
   console.log(' ', IDS.map((id) => `${id}${p100((gR[id] ?? 0) / N)}`).join('  '));
   console.log(' ', Object.keys(ESTILOS).map((e) => `${e}${p100((gE[e] ?? 0) / nE[e])}`).join('  '), '  (por cada vez que se usó)');
   console.log('  quien ganó pasó por la presidencia:', p100(pres / N));
   console.log('\nTodos parejos: % que gana cada región');
-  const gP = {}; for (let s = 1; s <= N; s++) { const g = partida(s, IDS, () => 'parejo', 'quieta').t[0].region; gP[g] = (gP[g] ?? 0) + 1; }
+  const gP = {}; for (let s = 1; s <= N; s++) ganan(partida(s, IDS, () => 'parejo', 'quieta').M, (g, n) => { gP[g] = (gP[g] ?? 0) + n; });
   console.log(' ', IDS.map((id) => `${id}${p100((gP[id] ?? 0) / N)}`).join('  '));
   console.log('\nMejora final por estilo en una región (las demás parejas), mediana');
   const med = (v) => v.sort((x, y) => x - y)[v.length >> 1];
@@ -83,7 +85,7 @@ if (process.argv[1].endsWith('mesa.sim.mjs')) {
     console.log('  ', pr.padEnd(11), of.padEnd(11), `impagos ${(imp / n).toFixed(2)}  soberanía ${(sob / n).toFixed(0)}  perdidas ${p100(per / n)}  aprob ${(ap / n).toFixed(0)}  bien ${(bi / n).toFixed(0)}`);
   }
   console.log('\nPresidencia que se da 50 % más: % que gana quien empieza presidiendo (parejo = 17%)');
-  let w0 = 0; for (let s = 1; s <= N; s++) { const x = partida(s, IDS, () => 'parejo', 'quieta', { favor: 0.5 }); if (x.t[0].region === x.M.presidentes[0]) w0++; }
+  let w0 = 0; for (let s = 1; s <= N; s++) { const x = partida(s, IDS, () => 'parejo', 'quieta', { favor: 0.5 }); ganan(x.M, (g, n) => { if (g === x.M.presidentes[0]) w0 += n; }); }
   console.log('  ', p100(w0 / N));
 }
 export { partida };

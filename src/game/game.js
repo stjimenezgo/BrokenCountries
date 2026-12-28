@@ -1,7 +1,8 @@
 // Controlador del juego: une el motor (model.js) con la vista del mapa (3D o clásica) y la interfaz de consola.
-import { createWorld, step, setPolicy, actions } from '../model.js';
-import { DEFAULT_POLICY, LEVERS, TOGGLES, SECTORS, SECTOR_KEYS, LENDER_TYPES, REGIONS, BORDERS, NEIGHBOR, P } from '../config.js';
+import { setPolicy } from '../model.js';
+import { LEVERS, TOGGLES, SECTORS, SECTOR_KEYS, LENDER_TYPES, REGIONS, BORDERS, NEIGHBOR, P } from '../config.js';
 import { STRATEGIES } from '../experiments.js';
+import { MODOS, abrirLibreta, dar, guardada, mundoDe, paquete, retomar, sinDecisiones } from '../partida.js';
 import { crearVista, preferenciaVista } from './vista.js';
 import { VistaEnEspera } from './espera.js';
 import { leerPrueba } from './escenas.js';
@@ -10,6 +11,7 @@ import { crearControl, formulario, leerFormulario } from '../mesa/mesa.js';
 import { crearTerreno } from '../toque/toque.js';
 import { filasPais, pintarComercio } from './comercio.js';
 import { alternarAcuerdo, vendeRegion } from '../comercio.js';
+import { comparar, enFrase } from './comparar.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -70,18 +72,20 @@ const H = { stats: {}, demand: {}, alerts: new Map(), reg: null, adv: new Map(),
 
 // ------------------------------------------------------------ partida
 
-// `mundo`: el de la mesa, que ya viene creado con sus reglas (mesa.js). Sin él, partida de una persona.
-function newGame({ seed = 1, preset = 'statu_quo', ideology = '', mundo = null } = {}) {
-  const S = STRATEGIES.find((s) => s.id === preset) ?? STRATEGIES[0];
+// `mundo`: el de la mesa, que ya viene creado con sus reglas (mesa.js). Sin él, partida de una persona o del terreno. `vuelta`: la partida guardada que se retoma (partida.js).
+function newGame({ seed = 1, preset = 'statu_quo', ideology = '', modo = 'una', mundo = null, vuelta = null } = {}) {
+  const S = paquete(preset);
   if (!mundo) mesa.terminar();
   terreno.terminar();
   G.sinEmpezar = false;
-  G.w = mundo ?? createWorld({ seed, policy: { ...DEFAULT_POLICY, ...S.policy, focus: {} }, fronteras: true, comercio: true });
-  G.base = { ...G.w.policy };
+  G.partida = vuelta ?? { modo, w: mundo ?? mundoDe({ modo, seed, preset }), M: mesa.M, map: iso.map };
+  G.libreta = null;   // la abre quien empieza a jugar (anotarDesde): el país de fondo de la portada y las partidas de prueba no se guardan
+  G.w = G.partida.w;
+  G.base = vuelta?.base ?? { ...G.w.policy };
   G.ideology = ideology;
   G.preset = preset;
   G.seenEvents = G.w.events.length;
-  G.flows = Object.fromEntries(SECTOR_KEYS.map((k) => [k, []]));
+  G.flows = Object.fromEntries(SECTOR_KEYS.map((k) => [k, (vuelta?.flujos ?? []).slice(-6).map((x) => x[k])]));
   G.shownElection.clear();
   iso.selected = G.selected = null;
   G.advice = advise(G.w);
@@ -89,20 +93,36 @@ function newGame({ seed = 1, preset = 'statu_quo', ideology = '', mundo = null }
   G.saidAt = {};
   $('#g-toasts').replaceChildren();
   for (const s of Object.values(H.stats)) s.ultimo = null;   // la primera cifra de la partida no destella
+  if (vuelta) iso.oc?.continuar(vuelta.oc);   // cada negocio, en la baldosa donde estaba
   iso.sync(G.w);
   iso.fit();
   refresh();
   G.last = performance.now();
   G.frac = 0;
   qbarSync(0);
-  setTicker([mundo ? 'Comienza la partida de la mesa.' : `Comienza tu gobierno con el paquete «${S.name}». Elige Normal (o pulsa Espacio) para que corra el tiempo.`]);
+  setTicker([vuelta ? 'Sigues tu partida donde la dejaste.' : mundo ? 'Comienza la partida de la mesa.' : `Comienza tu gobierno con el paquete «${S.name}». Elige Normal (o pulsa Espacio) para que corra el tiempo.`]);
 }
+
+// Todo lo que cambia el país pasa por aquí (menos lo que se escribe en w.policy): queda anotado y la partida se guarda sola.
+function jugar(...paso) {
+  const r = G.libreta ? G.libreta.jugar(...paso) : dar(G.partida, paso);
+  guardarPartida();
+  return r;
+}
+function guardarPartida() {
+  if (!G.libreta) return;
+  const pudo = G.libreta.guardar(mesa.pantalla);
+  // Después de las noticias del trimestre: en el mazo solo se lee entero el último aviso.
+  if (!pudo && !G.sinGuardar) setTimeout(() => toast({ kind: 'info', text: 'Este navegador no deja guardar la partida: si cierras la página, se pierde.' }));
+  G.sinGuardar = !pudo;
+}
+function anotarDesde(inicio, pasos) { G.libreta = prueba ? null : abrirLibreta(G.partida, inicio, pasos); }
 
 // GANCHO 2 (INV): tick(now) pasa el reloj de animación a iso.sync(w, now) (ocupacion.js mide born y dying con él).
 // `paso`: en la mesa, el trimestre lo corren sus reglas, que llaman al mismo step.
 function tick(now = performance.now(), paso = null) {
   const w = G.w;
-  if (paso) paso(); else if (terreno.activa) terreno.paso(); else step(w);
+  if (paso) paso(); else if (terreno.activa) terreno.paso(); else jugar('trimestre');
   for (const k of SECTOR_KEYS) {
     const s = w.sectors[k];
     G.flows[k].push(s.entries - s.exits - s.relocs);
@@ -962,7 +982,7 @@ function checkElection() {
   const w = G.w;
   if (w.t % P.electionEvery !== 0 || G.shownElection.has(w.t)) return;
   G.shownElection.add(w.t);
-  const h = w.hist.at(-1), h0 = w.hist[0];
+  const h = w.hist.at(-1);
   const won = h.approval >= 0.4;
   const term = w.t / P.electionEvery;
   const final = won && term >= 2;
@@ -972,17 +992,7 @@ function checkElection() {
   $('#win-end').classList.toggle('gano', won);
   $('#win-end').classList.toggle('perdio', !won);
   setText($('#end-kicker span'), `Elecciones · fin del año ${Math.floor(w.t / 4)}`);
-  // Cada cifra: antes → después, con «mejor» o «peor» según el sentido (dir +1: subir es bueno; −1: bajar es bueno).
-  const celda = (k, a, b, ta, tb, dir, em = null) => {
-    const d = (typeof b === 'number' ? b : 0) - (typeof a === 'number' ? a : 0);
-    const cls = !dir || Math.abs(d) < 1e-9 || (ta && ta === tb) ? '' : d * dir > 0 ? 'mejor' : 'peor';
-    const texto = em ?? (cls ? cls : '');
-    const flecha = d === 0 || (ta && ta === tb) ? '' : ic(d > 0 ? 'sube' : 'baja', '');
-    return `<div class="re-c ${cls}"><span class="k">${k}</span><b>${ta}${ic('flecha', '')}${tb}</b>${texto ? `<em>${flecha}${texto}</em>` : ''}</div>`;
-  };
-  const idx = (r) => Math.max(0, RATING_ORDER.indexOf(r));
-  const cambioPib = h0.gdp ? `${h.gdp >= h0.gdp ? '+' : ''}${pct(h.gdp / h0.gdp - 1)}` : '';
-  const cierres = w.hist.filter((x, i) => x.strike > 0 && !(w.hist[i - 1]?.strike > 0)).length;
+  const sin = sinDecisiones(G.partida), ap = sin.hist.at(-1).approval, B = compararCon(sin, 'Sin tus decisiones');
   $('#end-body').innerHTML = `
     <p class="re-lead">${won ? `Tu coalición gana con <b>${pct(h.approval, 0)}</b> de aprobación.` : `Tu coalición saca <b>${pct(h.approval, 0)}</b>: necesitabas 40\u00a0%.`}
     ${w.outcome.default != null ? 'El país entró en default durante tu gobierno.' : 'El país nunca dejó de pagar.'}</p>
@@ -990,21 +1000,16 @@ function checkElection() {
       <div class="re-pista"><i class="re-llena"></i><i class="re-meta"><span>Para reelegirte · 40\u00a0%</span></i></div>
       <div class="re-escala"><span>0\u00a0%</span><span>25\u00a0%</span><span>50\u00a0%</span><span>75\u00a0%</span><span>100\u00a0%</span></div>
     </div>
-    <div class="re-grid">
-      ${celda('PIB (billones)', h0.gdp, h.gdp, num(h0.gdp), num(h.gdp), +1, cambioPib)}
-      ${celda('Desempleo', h0.u, h.u, pct(h0.u), pct(h.u), -1)}
-      ${celda('Informalidad', h0.informality, h.informality, pct(h0.informality, 0), pct(h.informality, 0), -1)}
-      ${celda('Pobreza', h0.poverty, h.poverty, pct(h0.poverty, 0), pct(h.poverty, 0), -1)}
-      ${celda('Deuda/PIB', h0.debtGDP, h.debtGDP, pct(h0.debtGDP, 0), pct(h.debtGDP, 0), -1)}
-      ${celda('Calificación', idx(h0.rating), idx(h.rating), h0.rating, h.rating, -1)}
-      <div class="re-c"><span class="k">Empresas que se fueron al vecino</span><b>${w.totals.relocations}</b></div>
-      <div class="re-c"><span class="k">Incendios · huelgas</span><b>${w.totals.fires} · ${cierres}</b></div>
-    </div>
-    ${terreno.balance()}
+    <h3 class="re-tit">Lo que cambiaron tus decisiones</h3>
+    <p class="re-como">${enFrase(B, 'Tus decisiones')} Cada cifra va del comienzo a hoy; debajo, cómo habría quedado el país con la misma suerte y sin nada de lo que decidiste${G.preset === 'statu_quo' ? '' : ', tampoco el paquete con el que empezaste'}.</p>
+    ${B.html}
+    ${terreno.balance() || `<p>Sin tus decisiones habrías sacado <b>${pct(ap, 0)}</b>${ap >= 0.4 === won ? '' : ap >= 0.4 ? ': habrías ganado' : ': habrías perdido'}.</p>`}
     <p class="hint">Exporta la partida para sumar tu resultado al experimento: ¿qué tan seguido deja de pagar el país según lo que cada quien cree?</p>
     <div class="row-end"><button data-act="export">${ic('exportar', '')}Exportar partida (JSON)</button>${final ? '' : `<button ${won ? 'class="primary"' : ''} data-act="continue">${won ? 'Seguir gobernando' : 'Seguir de todas formas'}</button>`}<button ${won ? '' : 'class="primary"'} data-act="new">Nueva partida</button></div>`;
   openWin('end');
 }
+
+const compararCon = (sin, comoSeDice) => comparar(G.w, sin, { num, pct, ic, notas: RATING_ORDER, sin: comoSeDice });
 
 function exportGame() {
   const w = G.w;
@@ -1037,6 +1042,7 @@ function openWin(name) {
   const win = $(`#win-${name}`);
   // Las ventanas donde se decide paran el tiempo; closeWins lo reanuda a la misma velocidad.
   if (['budget', 'laws', 'debt', 'trade'].includes(name) && G.speed > 0) { G.pausaVentana = G.speed; setSpeed(0); }
+  if (name === 'new') { guardarPartida(); pintarGuardada(); }
   if (name === 'budget') renderBudget();
   if (name === 'laws') renderLaws();
   if (name === 'debt') renderDebt();
@@ -1119,11 +1125,11 @@ function medirZonaSegura(ventana = null) {
 
 function act(name) {
   const w = G.w;
-  if (name === 'negotiate') actions.negotiateStrike(w);
+  if (name === 'negotiate') jugar('negociar');
   else if (name === 'open-debt') openWin('debt');
-  else if (name === 'default') actions.defaultNow(w);
-  else if (name === 'restructure') actions.restructure(w, +$('#haircut').value);
-  else if (name === 'settle') actions.settleHoldouts(w);
+  else if (name === 'default') jugar('impago');
+  else if (name === 'restructure') jugar('reestructurar', +$('#haircut').value);
+  else if (name === 'settle') jugar('pagarPleitos');
   else if (name === 'deselect') { G.selected = iso.selected = null; }
   else if (name === 'reset-budget') { for (const [k] of [...TAX_ROWS, ...SPEND_ROWS]) w.policy[k] = G.base[k]; renderBudget(); }
   else if (name === 'export') exportGame();
@@ -1139,7 +1145,8 @@ function act(name) {
 
 // La mesa (varias personas en este computador): sus reglas y pantallas están en src/mesa/.
 const mesa = crearControl({
-  G, ic, num, pct, vista: () => iso, abrirNueva: () => openWin('new'),
+  G, ic, num, pct, vista: () => iso, abrirNueva: () => openWin('new'), jugar, guardar: () => guardarPartida(),
+  balance: (sin) => { const B = compararCon(sin, 'Sin ustedes'); return `<p class="re-como">${enFrase(B, 'Sus decisiones')} Cada cifra va del comienzo a hoy; debajo, cómo habría quedado el país con la misma suerte si nadie lo gobernara.</p>${B.html}`; },
   // Sin paso, solo saca los avisos que las reglas dejaron en w.events al firmar algo.
   correr(paso) {
     if (paso) { tick(performance.now(), paso); return; }
@@ -1151,7 +1158,7 @@ const mesa = crearControl({
 
 // En el terreno (el país, baldosa por baldosa): reglas y pantallas en src/toque/. Es la partida de una persona con eso encima.
 const terreno = crearTerreno({
-  G, ic, num, vista: () => iso,
+  G, ic, num, vista: () => iso, jugar,
   // El reloj del trimestre arranca de nuevo: el que venía corriendo no se suma al que se acaba de pasar.
   pasar() { G.last = performance.now(); G.frac = 0; tick(); },
   medir: () => medirZonaSegura(),
@@ -1159,14 +1166,18 @@ const terreno = crearTerreno({
   guiaVista: (ya) => (ya ? guardar('bc-guia', '1') : leer('bc-guia', '')),   // la guía de la primera partida sale una vez por navegador
 });
 
-function empezarTerreno(seed = 1) {
-  newGame({ seed });
+function empezarTerreno(seed = 1, vuelta = null, pasos = []) {
+  const inicio = vuelta?.inicio ?? { modo: 'terreno', seed, fenomenos: 1 + Math.floor(Math.random() * 1e5) };
+  newGame({ seed, modo: 'terreno', vuelta });
   closeWins();
   setSpeed(0);
-  terreno.empezar();
+  G.partida.Q = terreno.empezar(inicio.fenomenos, vuelta?.Q);
+  anotarDesde(inicio, pasos);
+  const lote = pasos.findLast(([que]) => que === 'entrar' || que === 'salir');
+  if (lote?.[0] === 'entrar') jugar('salir', lote[1]);   // se cerró la página mirando un lote por dentro; se retoma sobre el mapa
   medirZonaSegura();
   iso.fit();
-  setTicker(['Ganas si llegas a las elecciones con 40 % de aprobación. Tienes cinco acciones por trimestre. Toca un barrio para entrar y construir lote por lote. El presupuesto, las leyes y la deuda siguen en el menú.']);
+  if (!vuelta) setTicker(['Ganas si llegas a las elecciones con 40 % de aprobación. Tienes cinco acciones por trimestre. Toca un barrio para entrar y construir lote por lote. El presupuesto, las leyes y la deuda siguen en el menú.']);
 }
 
 function elegirModo(modo) {
@@ -1174,7 +1185,36 @@ function elegirModo(modo) {
   $('#new-terreno').hidden = modo !== 'terreno';
   $('#new-una').hidden = modo !== 'una';
   $('#new-varias').hidden = !varias;
-  $('#new-go').firstChild.data = varias ? 'Empezar la partida' : 'Empezar a gobernar';
+  pintarGuardada();
+}
+
+// La partida guardada del modo que está marcado: una por modo.
+function pintarGuardada() {
+  const modo = $('#new-modo input:checked').value, g = guardada(modo), f = g?.ficha;
+  $('#new-guardada').hidden = !g;
+  $('#new-go').classList.toggle('primary', !g);
+  $('#new-go').firstChild.data = g ? 'Empezar otra' : modo === 'varias' ? 'Empezar la partida' : 'Empezar a gobernar';
+  $('#new-falla').hidden = true;
+  if (!g) return;
+  const anio = Math.floor(f.t / 4) + 1;
+  setText($('#new-seguir small'), f.fin ? `Terminada: ver el resultado · ${f.quienes.join(', ')}` : f.quienes ? `Año ${Math.min(anio, g.inicio.anios)} de ${g.inicio.anios} · ${f.quienes.join(', ')}` : `Año ${anio}, trimestre ${(f.t % 4) + 1} · ${pct(f.aprobacion, 0)} de aprobación`);
+}
+
+function seguir() {
+  const modo = $('#new-modo input:checked').value, g = guardada(modo), P = g && retomar(g, iso.map, () => iso.oc);
+  if (!P) { $('#new-falla').hidden = false; return; }
+  const { seed, preset, ideology } = g.inicio;
+  P.inicio = g.inicio;
+  if (modo === 'terreno') empezarTerreno(seed, P, g.pasos);
+  else {
+    if (P.M) { mesa.terminar(); mesa.retomar(P.M, g.pantalla); }
+    newGame({ seed, preset, ideology, modo, mundo: P.M ? P.w : null, vuelta: P });
+    closeWins();
+    setSpeed(0);
+    anotarDesde(g.inicio, g.pasos);
+    if (P.M) { mesa.mostrar(); medirZonaSegura(); }
+  }
+  if (!P.M && P.w.t > 0) checkElection();   // se cerró con el resultado en pantalla
 }
 
 function empezarMesa() {
@@ -1183,9 +1223,11 @@ function empezarMesa() {
   if (jugadores.length < 2) return;
   mesa.terminar();
   const seed = Math.max(1, +$('#new-seed').value || 1);
-  newGame({ seed, mundo: mesa.crear({ jugadores, seed }) });
+  const inicio = { modo: 'varias', seed, jugadores, anios: 8 };
+  newGame({ seed, modo: 'varias', mundo: mesa.crear(inicio) });
   closeWins();
   setSpeed(0);
+  anotarDesde(inicio);
   mesa.mostrar();
   medirZonaSegura();
 }
@@ -1210,6 +1252,9 @@ function init() {
   try { $('#new-ideology').value = localStorage.getItem('bc-ideology') ?? ''; } catch { /* sin almacenamiento */ }
   const marcada = $('#ideo-radios input:checked');   // lo que se escogió antes de que llegara este archivo manda sobre lo guardado
   if (!marcada.defaultChecked) $('#new-ideology').value = marcada.value;
+  // La portada abre en el modo de la última partida guardada, si no se había escogido otro.
+  const ultima = MODOS.map(guardada).filter(Boolean).sort((a, b) => b.cuando - a.cuando)[0], modo0 = $('#new-modo input:checked');
+  if (ultima && modo0.defaultChecked) $(`#new-modo [value="${ultima.inicio.modo}"]`).checked = true;
   enlazarRadios('#ideo-radios', '#new-ideology');
   enlazarRadios('#paq-radios', '#new-preset');
   $('#new-body').addEventListener('click', (e) => {
@@ -1272,10 +1317,17 @@ function init() {
     if (modo === 'terreno') { empezarTerreno(Math.max(1, +$('#new-seed').value || 1)); return; }
     const ideology = $('#new-ideology').value;
     try { localStorage.setItem('bc-ideology', ideology); } catch { /* sin almacenamiento */ }
-    newGame({ seed: Math.max(1, +$('#new-seed').value || 1), preset: $('#new-preset').value, ideology });
+    const inicio = { modo, seed: Math.max(1, +$('#new-seed').value || 1), preset: $('#new-preset').value, ideology };
+    newGame(inicio);
+    anotarDesde(inicio);
     closeWins();
     setSpeed(2);
   });
+  $('#new-seguir').addEventListener('click', seguir);
+  // Lo que se cambió en el Presupuesto o en las leyes y todavía no pasó un trimestre. En el celular, salir de la página muchas veces solo avisa que se ocultó.
+  addEventListener('pagehide', guardarPartida);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) guardarPartida(); });
+  addEventListener('beforeunload', (e) => { guardarPartida(); if (G.sinGuardar && G.libreta) e.preventDefault(); });
   addEventListener('keydown', (e) => {
     if (e.target.matches?.('input, select, textarea') && !(e.key === 'Escape' && e.target.type === 'range')) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;   // Ctrl+D, Ctrl+L… son del navegador

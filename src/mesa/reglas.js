@@ -98,7 +98,7 @@ export const INFLUENCIAS = [
 // ------------------------------------------------------------ crear la partida
 
 export function crearMesa({ seed = 1, jugadores, anios = 8, conReferencia = true }) {
-  const w = createWorld({ seed, policy: { ...DEFAULT_POLICY, focus: {}, autopilot: !jugadores.length } });
+  const w = createWorld({ seed, policy: { ...DEFAULT_POLICY, focus: {}, autopilot: !jugadores.length }, mismaSuerte: 1 });
   const ids = w.regions.map((r) => r.id);
   const M = {
     w, seed, anios, rng: makeRng(seed * 7919 + 17), jugadores, fase: 'plan', anio: 1, trim: 0,
@@ -119,7 +119,7 @@ export function crearMesa({ seed = 1, jugadores, anios = 8, conReferencia = true
   M.presidentes.push(M.presidencia);
   M.inicio = medir(M);
   M.hist.push({ t: 0, ...M.inicio });
-  M.referencia = conReferencia ? referencia(anios * 4) : null;
+  M.sombra = conReferencia ? crearMesa({ seed, jugadores: [], anios, conReferencia: false }) : null;
   return M;
 }
 
@@ -127,22 +127,9 @@ export const fichasParejas = () => Object.fromEntries(RENGLONES.map((r) => [r.k,
 export const jugador = (M, id) => M.jugadores.find((j) => j.region === id) ?? null;
 export const regionesJugadas = (M) => M.jugadores.map((j) => j.region);
 
-// Camino de cada región cuando nadie la gobierna: promedio de varias suertes con todo como hoy. La tabla compara contra esto, no contra
-// el arranque: sin esa resta, Orinoquía pierde aunque la gobiernen bien (su desempleo sube solo) y la Andina gana sin hacer nada.
-let cacheRef = null;
-function referencia(T) {
-  if (cacheRef && cacheRef.length > T) return cacheRef;
-  const N = 24, acc = [];
-  for (let s = 0; s < N; s++) {
-    const M = crearMesa({ seed: 9001 + s, jugadores: [], conReferencia: false });
-    for (let t = 1; t <= T; t++) trimestre(M, { soloMedir: true });
-    M.hist.forEach((h, t) => {
-      acc[t] ??= {};
-      for (const [id, v] of Object.entries(h.reg)) for (const m of MEDIDAS) { const c = (acc[t][id] ??= {}); c[m.k] = (c[m.k] ?? 0) + v[m.k] / N; }
-    });
-  }
-  return (cacheRef = acc);
-}
+// M.sombra: el mismo país, con la misma semilla y la misma suerte, si nadie lo gobernara. La tabla compara contra él, no contra el arranque: sin esa resta, Orinoquía pierde aunque la
+// gobiernen bien (su desempleo sube solo) y la Andina gana sin hacer nada. INV: sin decidir nada, la mejora de cada región es cero exacto.
+// TRAMPA: comparar con el promedio de otras suertes premiaba la suerte: con las seis personas quietas, quien quedaba de primero le sacaba 94 puntos a la última.
 
 // ------------------------------------------------------------ el reparto
 
@@ -189,6 +176,7 @@ export function trimestre(M, { soloMedir = false } = {}) {
   const m = medir(M);
   M.hist.push({ t: w.t, ...m });
   if (soloMedir) return;
+  if (M.sombra) { M.sombra.presidencia = M.presidencia; trimestre(M.sombra, { soloMedir: true }); }   // preside la misma región: responder por el país también es suerte si el país cae solo
   // El motor anuncia elecciones de un solo gobierno cada 16 trimestres; aquí la presidencia se decide de otra forma.
   for (let i = w.events.length - 1; i >= n0; i--) if (/^Elecciones: tu coalición/.test(w.events[i].text)) w.events.splice(i, 1);
   const cayo = w.debt.status === 'default' && estadoAntes !== 'default';
@@ -304,24 +292,26 @@ export function medir(M) {
 
 // Cuánto ha mejorado una región frente a lo que le habría pasado sola, en cada medida.
 export function mejora(M, id) {
-  const h = M.hist.at(-1), ref = M.referencia[Math.min(h.t, M.referencia.length - 1)][id];
-  return Object.fromEntries(MEDIDAS.map((m) => [m.k, h.t === 0 ? 0 : h.reg[id][m.k] - ref[m.k]]));
+  const h = M.hist.at(-1).reg[id], sola = M.sombra.hist.at(-1).reg[id];
+  return Object.fromEntries(MEDIDAS.map((m) => [m.k, h[m.k] - sola[m.k]]));
 }
 
 // Puntos del año: en cada medida, quien más mejoró se lleva tantos puntos como personas jueguen y quien menos, uno. Se suman año a año:
 // si solo contara el último, convendría endeudar al país para un buen final.
+// INV: se compara la cifra entera que muestra la tabla: con el mismo número, los mismos puntos. Sin eso, un empate en cero lo ganaba quien estuviera de último en la lista.
 function puntosDelAnio(M) {
-  const v = M.jugadores.map((j) => ({ id: j.region, m: mejora(M, j.region), p: 0 }));
-  for (const m of MEDIDAS) [...v].sort((a, b) => a.m[m.k] - b.m[m.k]).forEach((f, i) => { f.p += i + 1; });
-  return Object.fromEntries(v.map((f) => [f.id, f.p]));
+  const v = M.jugadores.map((j) => ({ id: j.region, m: mejora(M, j.region) })), entera = (f, k) => Math.round(f.m[k]);
+  return Object.fromEntries(v.map((f) => [f.id, suma(MEDIDAS.map(({ k }) => v.length - v.filter((o) => entera(o, k) > entera(f, k)).length))]));
 }
 
 export function tabla(M) {
   const h = M.hist.at(-1), ult = M.puntos.at(-1);
   const filas = M.jugadores.map((j) => ({ ...j, mejora: mejora(M, j.region), valor: h.reg[j.region], puntos: suma(M.puntos.map((p) => p[j.region])), delAnio: ult?.[j.region] ?? 0 }));
-  const total = (f) => suma(Object.values(f.mejora));
   return filas.sort((a, b) => b.puntos - a.puntos || total(b) - total(a));   // empate: mejora total
 }
+const total = (f) => suma(Object.values(f.mejora));
+// Casi siempre una sola persona. Varias si empatan en puntos y en mejora total: por ejemplo, si nadie decidió nada.
+export function ganadores(M) { const T = tabla(M); return T.filter((f) => f.puntos === T[0].puntos && total(f) === total(T[0])); }
 
 // ------------------------------------------------------------ el plan del año y los votos
 
