@@ -214,9 +214,11 @@ float gRiser = 0.0; float gTerr = 0.0; float gFade = 0.0; vec3 gN = vec3(0.0, 1.
   bool cercaArista = min(min(f.x, 1.0 - f.x) / fwx0, min(f.y, 1.0 - f.y) / fwz0) < 24.0 || min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y)) < 0.13;
   vec4 tl = T0, tr = T0, tu = T0, td = T0;
   if (cercaArista) { tl = tex(ci + ivec2(-1, 0)); tr = tex(ci + ivec2(1, 0)); tu = tex(ci + ivec2(0, -1)); td = tex(ci + ivec2(0, 1)); }
-  float nr[4] = float[4](floor(tl.r * 255.0 + 0.5), floor(tr.r * 255.0 + 0.5), floor(tu.r * 255.0 + 0.5), floor(td.r * 255.0 + 0.5));
-  float nb[4] = float[4](floor(tl.g * 255.0 + 0.5), floor(tr.g * 255.0 + 0.5), floor(tu.g * 255.0 + 0.5), floor(td.g * 255.0 + 0.5));
-  float dd[4] = float[4](f.x, 1.0 - f.x, f.y, 1.0 - f.y);
+  // TRAMPA: nada de arreglos con valores calculados (float x[4] = float[4](...)): el compilador de las Mali los rechaza (S0032, «no default precision») y el suelo entero
+  // no se dibuja: se ve el agua debajo de los lotes. Un vec4 se indexa igual.
+  vec4 nr = floor(vec4(tl.r, tr.r, tu.r, td.r) * 255.0 + 0.5);
+  vec4 nb = floor(vec4(tl.g, tr.g, tu.g, td.g) * 255.0 + 0.5);
+  vec4 dd = vec4(f.x, 1.0 - f.x, f.y, 1.0 - f.y);
   float fwx = fwidth(tcw.x) + 1e-5, fwz = fwidth(tcw.y) + 1e-5;
   float y = vWPos.y;
   float px = 0.5 * (fwidth(vWPos.x) + fwidth(vWPos.z)) + 1e-6;       // unidades de mundo por píxel
