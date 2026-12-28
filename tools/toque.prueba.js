@@ -1,6 +1,7 @@
 // Reglas de «en el terreno» (src/toque/reglas.js). node tools/toque.prueba.js  → sale con código 1 si algo falla.
 import { readFileSync } from 'node:fs';
 import * as R from '../src/toque/reglas.js';
+import { mundoDe } from '../src/partida.js';
 import { APELLIDOS, CHICAS, conRed, crearInterior, porQueNo, paseo } from '../src/toque/interior.js';
 import { FENOMENOS } from '../src/toque/fenomenos.js';
 import { AFILIAR, EN_PUESTO, OFICIOS, condiciones, crearNegocio, puestosDe, rendimiento } from '../src/toque/negocios.js';
@@ -766,8 +767,8 @@ prueba('con las fronteras prendidas, los colegios del mapa mejoran la educación
   return sin > 0.005 && Math.abs(con / sin - 1) < 0.25;
 });
 prueba('el país de estas pruebas es el que arma el juego: con las fronteras prendidas', () => {
-  const texto = readFileSync(new URL('../src/game/game.js', import.meta.url), 'utf8'), juego = texto.match(/G\.w = mundo \?\? createWorld\((.*)\);/)[1], p = partida(1, {}, 'pacifico', 977); p.pasar(); R.sinDecidir(p.Q);
-  return /fronteras: true/.test(juego) && /function empezarTerreno\(seed = 1\) \{\s+newGame\(\{ seed \}\);/.test(texto) && !!R.mundo().fr && !!p.Q.sombra.w.fr;
+  const texto = readFileSync(new URL('../src/game/game.js', import.meta.url), 'utf8'), p = partida(1, {}, 'pacifico', 977); p.pasar(); R.sinDecidir(p.Q);
+  return /w: mundo \?\? mundoDe\(\{ modo, seed, preset \}\)/.test(texto) && /newGame\(\{ seed, modo: 'terreno', vuelta \}\);/.test(texto) && !!mundoDe({ modo: 'terreno', seed: 1 }).fr && !!R.mundo().fr && !!p.Q.sombra.w.fr;
 });
 prueba('la suerte de las fronteras cambia en cada partida, y el país «sin tus decisiones» vive la misma', () => {
   const huella = (w) => w.fr.paises.map((v) => [v.s, v.dip, v.g].join()).join('|'), F = [977, 1954].map((s) => { const p = partida(1, {}, 'pacifico', s); p.pasar(6); R.sinDecidir(p.Q); return [huella(p.w), huella(p.Q.sombra.w)]; });

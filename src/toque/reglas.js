@@ -130,7 +130,7 @@ function ajustarGasto(Q) {
 // Se guarda y solo avanza lo que falte. INV: sin tocar nada da exactamente la misma aprobación.
 export function sinDecidir(Q) {
   if (!Q.sombra) {
-    const w = createWorld({ seed: Q.w.seed, policy: { ...Q.politica0 }, fronteras: !!Q.w.fr, comercio: !!Q.w.com }), oc = new Ocupacion(Q.map); let now = 0;
+    const w = createWorld({ seed: Q.w.seed, policy: { ...Q.politica0 }, fronteras: !!Q.w.fr, comercio: !!Q.w.com, mismaSuerte: Q.w.mismaSuerte }), oc = new Ocupacion(Q.map); let now = 0;
     oc.sync(w, now);
     const S = Q.sombra = crearPais({ w, oc: () => oc, map: Q.map, fenomenos: Q.azar?.semilla ?? false });
     oc.fijas = S.fijas; S.avanzar = () => { trimestre(S); oc.sync(w, (now += 12000)); };
@@ -163,8 +163,11 @@ function crearToque({ w, oc, map, caja, fijas, region, k, semilla }) {
   T.hist.push(foto(T));
   return T;
 }
-// El mismo mundo que arma newGame en game.js, para las pruebas y las medidas: si allá cambia una opción de createWorld, aquí también.
-export function mundo({ seed = 1, policy = {}, fronteras = true, comercio = true } = {}) { return createWorld({ seed, policy: { ...DEFAULT_POLICY, focus: {}, ...policy }, fronteras, comercio }); }
+// El mundo de «Una persona» y de «En el terreno»: lo arman aquí newGame (game.js), la partida que se retoma (partida.js), el país sin decisiones y las pruebas.
+// CAMINO: el número de w.mismaSuerte (rng.js) de cada modo. TRAMPA: el terreno está afinado sobre un solo camino de la economía, el de la semilla 1: con otro número, no hacer nada pasa de
+// 26 % de aprobación a 40 % y se gana sin jugar. Estos dos son los que más se parecen a los que se jugaban antes de darle a cada cosa su sorteo.
+export const CAMINO = { una: 420, terreno: 1124 };
+export function mundo({ seed = 1, policy = {}, fronteras = true, comercio = true, mismaSuerte = CAMINO.terreno } = {}) { return createWorld({ seed, policy: { ...DEFAULT_POLICY, focus: {}, ...policy }, fronteras, comercio, mismaSuerte }); }
 
 function nuevoBarrio(T, tile, informal) {
   // `partes0` es de dónde partió el barrio: lo que suba de ahí es obra de quien juega.
@@ -643,10 +646,7 @@ function correr(Q) {
     const d = DE_A_POCO[k], v0 = Q.politica0[k], falta = d * (v - v0);
     w.policy[k] = Q.llega[k] = falta > 0 ? d * Math.min(d * v, Math.max(d * (Q.llega[k] ?? v0), d * v0) + falta / 4) : v;
   }
-  // Los dos países (este y el de sinDecidir) sortean lo mismo cada trimestre. TRAMPA: con un solo hilo de azar bastaba que cambiara un negocio para que se corrieran todos los sorteos
-  // siguientes, y la comparación medía la suerte: a quien jugaba bien le decía que había restado 14 puntos.
-  if (Q.azar) w.rng = makeRng(w.seed * 7907 + 613 * w.t + 1);
-  step(w);
+  step(w);   // con w.mismaSuerte (mundo), los dos países sortean lo mismo: ver azarDe en rng.js
   for (const [k, v] of pide) w.policy[k] = v;
 }
 

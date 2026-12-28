@@ -137,6 +137,7 @@
 .el.on { background: rgba(255, 194, 61, 0.12); box-shadow: inset 0 0 0 1px rgba(255, 194, 61, 0.5); }
 .finn { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.8rem; }
 .finn table { width: 100%; border-collapse: collapse; font-size: 0.95rem; } .finn th { font-weight: 600; color: var(--ink2); padding: 0.35rem 0.3rem; text-align: center; } .finn tr > th:first-child { text-align: left; color: var(--ink); white-space: nowrap; } .finn td { text-align: center; padding: 0.35rem 0.3rem; } .finn tr + tr { border-top: 1px solid var(--line); } .finn td:last-child { font-size: 1.15rem; color: var(--oro); } .finn th small { font-weight: 400; color: var(--ink2); } .finn th .cj { height: 1.1rem; margin-right: 0.45rem; vertical-align: -0.15rem; }
+.fin-c { margin-top: 1rem; } .fin-c .re-grid { margin: 0; }
 .finn .cf { grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 1.9rem 2rem; }
 
 /* mientras corre el año, el panel se encoge y deja ver el mapa */

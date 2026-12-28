@@ -26,78 +26,80 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="recursos/favicon.svg">
   <link rel="preload" href="recursos/fuentes/saira-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/game.css?v=10">
-  <link rel="stylesheet" href="css/v3d.css?v=10">
-  <link rel="stylesheet" href="css/mesa.css?v=10">
-  <link rel="stylesheet" href="css/toque.css?v=10">
+  <link rel="stylesheet" href="css/game.css?v=11">
+  <link rel="stylesheet" href="css/v3d.css?v=11">
+  <link rel="stylesheet" href="css/mesa.css?v=11">
+  <link rel="stylesheet" href="css/toque.css?v=11">
   <!-- precarga:inicio (la escribe herramientas/arranque/precarga.mjs). INV: el importmap va ANTES de cualquier módulo o modulepreload -->
-  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/","./src/game/game.js":"./src/game/game.js?v=10","./src/model.js":"./src/model.js?v=10","./src/config.js":"./src/config.js?v=10","./src/experiments.js":"./src/experiments.js?v=10","./src/game/vista.js":"./src/game/vista.js?v=10","./src/game/espera.js":"./src/game/espera.js?v=10","./src/game/escenas.js":"./src/game/escenas.js?v=10","./src/game/advisors.js":"./src/game/advisors.js?v=10","./src/mesa/mesa.js":"./src/mesa/mesa.js?v=10","./src/toque/toque.js":"./src/toque/toque.js?v=10","./src/game/comercio.js":"./src/game/comercio.js?v=10","./src/comercio.js":"./src/comercio.js?v=10","./src/rng.js":"./src/rng.js?v=10","./src/cournot.js":"./src/cournot.js?v=10","./src/debt.js":"./src/debt.js?v=10","./src/anclas.js":"./src/anclas.js?v=10","./src/fronteras.js":"./src/fronteras.js?v=10","./src/game/map.js":"./src/game/map.js?v=10","./src/game/ocupacion.js":"./src/game/ocupacion.js?v=10","./src/mesa/reglas.js":"./src/mesa/reglas.js?v=10","./src/toque/reglas.js":"./src/toque/reglas.js?v=10","./src/game/clima.js":"./src/game/clima.js?v=10","./src/game/campo.js":"./src/game/campo.js?v=10","./src/game/transporte.js":"./src/game/transporte.js?v=10","./src/toque/campo.js":"./src/toque/campo.js?v=10","./src/toque/interior.js":"./src/toque/interior.js?v=10","./src/toque/negocios.js":"./src/toque/negocios.js?v=10","./src/game/limites.js":"./src/game/limites.js?v=10","./src/game/hitos.js":"./src/game/hitos.js?v=10","./src/game/tipos.js":"./src/game/tipos.js?v=10","./src/toque/dilemas.js":"./src/toque/dilemas.js?v=10","./src/toque/fenomenos.js":"./src/toque/fenomenos.js?v=10","./src/game/v3d/vista3d.js":"./src/game/v3d/vista3d.js?v=10","./src/game/v3d/calidad.js":"./src/game/v3d/calidad.js?v=10","./src/game/v3d/comun.js":"./src/game/v3d/comun.js?v=10","./src/game/v3d/kit.js":"./src/game/v3d/kit.js?v=10","./src/game/v3d/relieve.js":"./src/game/v3d/relieve.js?v=10","./src/game/v3d/materiales.js":"./src/game/v3d/materiales.js?v=10","./src/game/v3d/luz.js":"./src/game/v3d/luz.js?v=10","./src/game/v3d/terreno.js":"./src/game/v3d/terreno.js?v=10","./src/game/v3d/marco.js":"./src/game/v3d/marco.js?v=10","./src/game/v3d/agua.js":"./src/game/v3d/agua.js?v=10","./src/game/v3d/vegetacion.js":"./src/game/v3d/vegetacion.js?v=10","./src/game/v3d/vias.js":"./src/game/v3d/vias.js?v=10","./src/game/v3d/humo.js":"./src/game/v3d/humo.js?v=10","./src/game/v3d/edificios.js":"./src/game/v3d/edificios.js?v=10","./src/game/v3d/viviendas.js":"./src/game/v3d/viviendas.js?v=10","./src/game/v3d/obras.js":"./src/game/v3d/obras.js?v=10","./src/game/v3d/campo.js":"./src/game/v3d/campo.js?v=10","./src/game/v3d/hitos.js":"./src/game/v3d/hitos.js?v=10","./src/game/v3d/transporte.js":"./src/game/v3d/transporte.js?v=10","./src/game/v3d/limites.js":"./src/game/v3d/limites.js?v=10","./src/game/v3d/vecinos.js":"./src/game/v3d/vecinos.js?v=10","./src/game/v3d/interior.js":"./src/game/v3d/interior.js?v=10","./src/game/v3d/eventos.js":"./src/game/v3d/eventos.js?v=10","./src/game/v3d/sociales.js":"./src/game/v3d/sociales.js?v=10","./src/game/v3d/capas.js":"./src/game/v3d/capas.js?v=10","./src/game/v3d/etiquetas.js":"./src/game/v3d/etiquetas.js?v=10","./src/game/v3d/seleccion.js":"./src/game/v3d/seleccion.js?v=10","./src/game/v3d/camara.js":"./src/game/v3d/camara.js?v=10","./src/game/vecinos.js":"./src/game/vecinos.js?v=10","./src/game/v3d/casas.js":"./src/game/v3d/casas.js?v=10","./src/game/v3d/formas.js":"./src/game/v3d/formas.js?v=10","./src/game/iso.js":"./src/game/iso.js?v=10"}}</script>
-  <link rel="modulepreload" href="src/game/game.js?v=10">
-  <link rel="modulepreload" href="src/model.js?v=10">
-  <link rel="modulepreload" href="src/config.js?v=10">
-  <link rel="modulepreload" href="src/experiments.js?v=10">
-  <link rel="modulepreload" href="src/game/vista.js?v=10">
-  <link rel="modulepreload" href="src/game/espera.js?v=10">
-  <link rel="modulepreload" href="src/game/escenas.js?v=10">
-  <link rel="modulepreload" href="src/game/advisors.js?v=10">
-  <link rel="modulepreload" href="src/mesa/mesa.js?v=10">
-  <link rel="modulepreload" href="src/toque/toque.js?v=10">
-  <link rel="modulepreload" href="src/game/comercio.js?v=10">
-  <link rel="modulepreload" href="src/comercio.js?v=10">
-  <link rel="modulepreload" href="src/rng.js?v=10">
-  <link rel="modulepreload" href="src/cournot.js?v=10">
-  <link rel="modulepreload" href="src/debt.js?v=10">
-  <link rel="modulepreload" href="src/anclas.js?v=10">
-  <link rel="modulepreload" href="src/fronteras.js?v=10">
-  <link rel="modulepreload" href="src/game/map.js?v=10">
-  <link rel="modulepreload" href="src/game/ocupacion.js?v=10">
-  <link rel="modulepreload" href="src/mesa/reglas.js?v=10">
-  <link rel="modulepreload" href="src/toque/reglas.js?v=10">
-  <link rel="modulepreload" href="src/game/clima.js?v=10">
-  <link rel="modulepreload" href="src/game/campo.js?v=10">
-  <link rel="modulepreload" href="src/game/transporte.js?v=10">
-  <link rel="modulepreload" href="src/toque/campo.js?v=10">
-  <link rel="modulepreload" href="src/toque/interior.js?v=10">
-  <link rel="modulepreload" href="src/toque/negocios.js?v=10">
-  <link rel="modulepreload" href="src/game/limites.js?v=10">
-  <link rel="modulepreload" href="src/game/hitos.js?v=10">
-  <link rel="modulepreload" href="src/game/tipos.js?v=10">
-  <link rel="modulepreload" href="src/toque/dilemas.js?v=10">
-  <link rel="modulepreload" href="src/toque/fenomenos.js?v=10">
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/","./src/game/game.js":"./src/game/game.js?v=11","./src/model.js":"./src/model.js?v=11","./src/config.js":"./src/config.js?v=11","./src/experiments.js":"./src/experiments.js?v=11","./src/partida.js":"./src/partida.js?v=11","./src/game/vista.js":"./src/game/vista.js?v=11","./src/game/espera.js":"./src/game/espera.js?v=11","./src/game/escenas.js":"./src/game/escenas.js?v=11","./src/game/advisors.js":"./src/game/advisors.js?v=11","./src/mesa/mesa.js":"./src/mesa/mesa.js?v=11","./src/toque/toque.js":"./src/toque/toque.js?v=11","./src/game/comercio.js":"./src/game/comercio.js?v=11","./src/comercio.js":"./src/comercio.js?v=11","./src/game/comparar.js":"./src/game/comparar.js?v=11","./src/rng.js":"./src/rng.js?v=11","./src/cournot.js":"./src/cournot.js?v=11","./src/debt.js":"./src/debt.js?v=11","./src/anclas.js":"./src/anclas.js?v=11","./src/fronteras.js":"./src/fronteras.js?v=11","./src/mesa/reglas.js":"./src/mesa/reglas.js?v=11","./src/toque/reglas.js":"./src/toque/reglas.js?v=11","./src/game/ocupacion.js":"./src/game/ocupacion.js?v=11","./src/game/map.js":"./src/game/map.js?v=11","./src/game/clima.js":"./src/game/clima.js?v=11","./src/game/campo.js":"./src/game/campo.js?v=11","./src/game/transporte.js":"./src/game/transporte.js?v=11","./src/toque/campo.js":"./src/toque/campo.js?v=11","./src/toque/interior.js":"./src/toque/interior.js?v=11","./src/toque/negocios.js":"./src/toque/negocios.js?v=11","./src/game/limites.js":"./src/game/limites.js?v=11","./src/game/tipos.js":"./src/game/tipos.js?v=11","./src/game/hitos.js":"./src/game/hitos.js?v=11","./src/toque/dilemas.js":"./src/toque/dilemas.js?v=11","./src/toque/fenomenos.js":"./src/toque/fenomenos.js?v=11","./src/game/v3d/vista3d.js":"./src/game/v3d/vista3d.js?v=11","./src/game/v3d/calidad.js":"./src/game/v3d/calidad.js?v=11","./src/game/v3d/comun.js":"./src/game/v3d/comun.js?v=11","./src/game/v3d/kit.js":"./src/game/v3d/kit.js?v=11","./src/game/v3d/relieve.js":"./src/game/v3d/relieve.js?v=11","./src/game/v3d/materiales.js":"./src/game/v3d/materiales.js?v=11","./src/game/v3d/luz.js":"./src/game/v3d/luz.js?v=11","./src/game/v3d/terreno.js":"./src/game/v3d/terreno.js?v=11","./src/game/v3d/marco.js":"./src/game/v3d/marco.js?v=11","./src/game/v3d/agua.js":"./src/game/v3d/agua.js?v=11","./src/game/v3d/vegetacion.js":"./src/game/v3d/vegetacion.js?v=11","./src/game/v3d/vias.js":"./src/game/v3d/vias.js?v=11","./src/game/v3d/humo.js":"./src/game/v3d/humo.js?v=11","./src/game/v3d/edificios.js":"./src/game/v3d/edificios.js?v=11","./src/game/v3d/viviendas.js":"./src/game/v3d/viviendas.js?v=11","./src/game/v3d/obras.js":"./src/game/v3d/obras.js?v=11","./src/game/v3d/campo.js":"./src/game/v3d/campo.js?v=11","./src/game/v3d/hitos.js":"./src/game/v3d/hitos.js?v=11","./src/game/v3d/transporte.js":"./src/game/v3d/transporte.js?v=11","./src/game/v3d/limites.js":"./src/game/v3d/limites.js?v=11","./src/game/v3d/vecinos.js":"./src/game/v3d/vecinos.js?v=11","./src/game/v3d/interior.js":"./src/game/v3d/interior.js?v=11","./src/game/v3d/eventos.js":"./src/game/v3d/eventos.js?v=11","./src/game/v3d/sociales.js":"./src/game/v3d/sociales.js?v=11","./src/game/v3d/capas.js":"./src/game/v3d/capas.js?v=11","./src/game/v3d/etiquetas.js":"./src/game/v3d/etiquetas.js?v=11","./src/game/v3d/seleccion.js":"./src/game/v3d/seleccion.js?v=11","./src/game/v3d/camara.js":"./src/game/v3d/camara.js?v=11","./src/game/vecinos.js":"./src/game/vecinos.js?v=11","./src/game/v3d/casas.js":"./src/game/v3d/casas.js?v=11","./src/game/v3d/formas.js":"./src/game/v3d/formas.js?v=11","./src/game/iso.js":"./src/game/iso.js?v=11"}}</script>
+  <link rel="modulepreload" href="src/game/game.js?v=11">
+  <link rel="modulepreload" href="src/model.js?v=11">
+  <link rel="modulepreload" href="src/config.js?v=11">
+  <link rel="modulepreload" href="src/experiments.js?v=11">
+  <link rel="modulepreload" href="src/partida.js?v=11">
+  <link rel="modulepreload" href="src/game/vista.js?v=11">
+  <link rel="modulepreload" href="src/game/espera.js?v=11">
+  <link rel="modulepreload" href="src/game/escenas.js?v=11">
+  <link rel="modulepreload" href="src/game/advisors.js?v=11">
+  <link rel="modulepreload" href="src/mesa/mesa.js?v=11">
+  <link rel="modulepreload" href="src/toque/toque.js?v=11">
+  <link rel="modulepreload" href="src/game/comercio.js?v=11">
+  <link rel="modulepreload" href="src/comercio.js?v=11">
+  <link rel="modulepreload" href="src/game/comparar.js?v=11">
+  <link rel="modulepreload" href="src/rng.js?v=11">
+  <link rel="modulepreload" href="src/cournot.js?v=11">
+  <link rel="modulepreload" href="src/debt.js?v=11">
+  <link rel="modulepreload" href="src/anclas.js?v=11">
+  <link rel="modulepreload" href="src/fronteras.js?v=11">
+  <link rel="modulepreload" href="src/mesa/reglas.js?v=11">
+  <link rel="modulepreload" href="src/toque/reglas.js?v=11">
+  <link rel="modulepreload" href="src/game/ocupacion.js?v=11">
+  <link rel="modulepreload" href="src/game/map.js?v=11">
+  <link rel="modulepreload" href="src/game/clima.js?v=11">
+  <link rel="modulepreload" href="src/game/campo.js?v=11">
+  <link rel="modulepreload" href="src/game/transporte.js?v=11">
+  <link rel="modulepreload" href="src/toque/campo.js?v=11">
+  <link rel="modulepreload" href="src/toque/interior.js?v=11">
+  <link rel="modulepreload" href="src/toque/negocios.js?v=11">
+  <link rel="modulepreload" href="src/game/limites.js?v=11">
+  <link rel="modulepreload" href="src/game/tipos.js?v=11">
+  <link rel="modulepreload" href="src/game/hitos.js?v=11">
+  <link rel="modulepreload" href="src/toque/dilemas.js?v=11">
+  <link rel="modulepreload" href="src/toque/fenomenos.js?v=11">
   <template id="precarga-3d">
-    <link rel="modulepreload" href="src/game/v3d/vista3d.js?v=10">
+    <link rel="modulepreload" href="src/game/v3d/vista3d.js?v=11">
     <link rel="modulepreload" href="vendor/three/build/three.module.js">
-    <link rel="modulepreload" href="src/game/v3d/calidad.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/comun.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/kit.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/relieve.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/materiales.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/luz.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/terreno.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/marco.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/agua.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/vegetacion.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/vias.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/humo.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/edificios.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/viviendas.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/obras.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/campo.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/hitos.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/transporte.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/limites.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/vecinos.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/interior.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/eventos.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/sociales.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/capas.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/etiquetas.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/seleccion.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/camara.js?v=10">
+    <link rel="modulepreload" href="src/game/v3d/calidad.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/comun.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/kit.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/relieve.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/materiales.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/luz.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/terreno.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/marco.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/agua.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/vegetacion.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/vias.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/humo.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/edificios.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/viviendas.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/obras.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/campo.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/hitos.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/transporte.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/limites.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/vecinos.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/interior.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/eventos.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/sociales.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/capas.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/etiquetas.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/seleccion.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/camara.js?v=11">
     <link rel="modulepreload" href="vendor/three/build/three.core.js">
-    <link rel="modulepreload" href="src/game/vecinos.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/casas.js?v=10">
-    <link rel="modulepreload" href="src/game/v3d/formas.js?v=10">
+    <link rel="modulepreload" href="src/game/vecinos.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/casas.js?v=11">
+    <link rel="modulepreload" href="src/game/v3d/formas.js?v=11">
     <link rel="modulepreload" href="vendor/three/examples/jsm/utils/BufferGeometryUtils.js">
   </template>
   <!-- precarga:fin -->
@@ -391,6 +393,11 @@
           <label><input type="radio" name="modo" value="una"><span><b>Una persona</b><small>Gobiernas todo el país desde el menú.</small></span></label>
           <label><input type="radio" name="modo" value="varias"><span><b>Varias personas</b><small>Cada una gobierna una región.</small></span></label>
           <label><input type="radio" name="modo" value="terreno" checked><span><b>En el terreno</b><small>Tocas y construyes en el mapa.</small></span></label>
+        </div>
+        <div class="ti-guardada" id="new-guardada" hidden>
+          <button class="primary grande" id="new-seguir"><span>Seguir tu partida<small></small></span><svg aria-hidden="true"><use href="recursos/iconos.svg#i-flecha"/></svg></button>
+          <p class="hint">Se guarda sola en este navegador. Si empiezas otra en este modo, la reemplaza.</p>
+          <p class="mesa-falta" id="new-falla" role="alert" hidden>El juego cambió desde que guardaste esta partida y ya no se puede seguir. Empieza otra.</p>
         </div>
         <div id="new-varias" hidden>
           <div class="paso"><span class="paso-n">1</span><p><b>¿Quién gobierna cada región?</b> Mínimo dos personas, por turnos en este mismo equipo. La región sin nombre sigue como hoy.</p></div>

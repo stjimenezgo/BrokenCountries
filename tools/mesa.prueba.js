@@ -2,6 +2,7 @@
 import * as R from '../src/mesa/reglas.js';
 import { createWorld, step } from '../src/model.js';
 import { DEFAULT_POLICY, REGIONS } from '../src/config.js';
+import { ESTILOS } from './mesa.sim.mjs';
 
 const IDS = REGIONS.map((r) => r.id), CUATRO = ['caribe', 'antioquia', 'andina', 'pacifico'].map((region, i) => ({ nombre: `P${i}`, region }));
 const mesa = (o = {}) => R.crearMesa({ seed: 3, jugadores: CUATRO, conReferencia: false, ...o });
@@ -10,7 +11,7 @@ let fallas = 0;
 const prueba = (nombre, fn) => { let ok = false, por = ''; try { ok = fn(); } catch (e) { por = ` (${e.message})`; } if (!ok) fallas++; console.log(`${ok ? 'ok   ' : 'FALLA'}  ${nombre}${por}`); };
 
 prueba('sin decisiones, la mesa da lo mismo que el motor solo (24 trimestres, región por región)', () => {
-  const M = mesa({ seed: 5, jugadores: [] }), w = createWorld({ seed: 5, policy: { ...DEFAULT_POLICY, focus: {} } });
+  const M = mesa({ seed: 5, jugadores: [] }), w = createWorld({ seed: 5, policy: { ...DEFAULT_POLICY, focus: {} }, mismaSuerte: 1 });
   for (let i = 0; i < 24; i++) { R.trimestre(M); step(w); }
   const a = M.w.hist.at(-1), b = w.hist.at(-1);
   return ['gdp', 'u', 'inflation', 'approval', 'crime', 'debtGDP'].every((k) => cerca(a[k], b[k])) && w.regions.every((r, i) => ['u', 'hc', 'sec', 'health', 'infra', 'crime'].every((k) => cerca(M.w.regions[i][k], r[k])));
@@ -67,11 +68,40 @@ prueba('la inteligencia fuerte dice quién está detrás del consorcio; la débi
   const aviso = (x) => { const M = mesa(); M.plan = { ...M.plan, inteligencia: M.plan.inteligencia * x }; M.fachada = true; return R.ofertas(M).find((o) => o.id === 'consorcio').aviso; };
   return /no se sabe/i.test(aviso(1)) && /otro Estado/.test(aviso(2));
 });
-prueba('ganar es relativo: los puntos de cada año suman lo mismo y la tabla ordena por ellos', () => {
+const jugar = (M, fichas = {}, alCerrar = () => {}) => { while (!M.fin) { Object.assign(M.fichas, fichas); for (let i = 0; i < 4; i++) R.trimestre(M); alCerrar(R.cerrarAnio(M)); if (!M.fin && M.anio % 4 === 1) R.elegir(M); } return M; };
+const SEIS = IDS.map((region, i) => ({ nombre: `P${i}`, region }));
+prueba('si nadie cambia nada, nadie gana por suerte: todas las regiones quedan en cero y empatan (12 semillas, con cambio de presidencia)', () => {
+  for (let seed = 1; seed <= 12; seed++) {
+    const M = jugar(R.crearMesa({ seed, jugadores: SEIS }));
+    if (M.w.outcome.default != null) continue;   // si el país deja de pagar, no negociar ya es decidir
+    if (!SEIS.every((j) => R.MEDIDAS.every((m) => R.mejora(M, j.region)[m.k] === 0))) throw new Error(`semilla ${seed}: ${JSON.stringify(R.mejora(M, 'andina'))}`);
+    if (R.ganadores(M).length !== 6 || new Set(R.tabla(M).map((f) => f.puntos)).size !== 1) throw new Error(`semilla ${seed}: alguien quedó adelante`);
+  }
+  return true;
+});
+prueba('lo que decide una región les llega a las demás por igual, a través del país, y no como suerte (16 trimestres, 12 semillas)', () => {
+  const v = [];
+  for (let seed = 1; seed <= 12; seed++) {
+    const M = R.crearMesa({ seed, jugadores: SEIS, anios: 4 });
+    jugar(M, { caribe: ESTILOS.seguridad });
+    const otras = IDS.filter((id) => id !== 'caribe' && id !== M.presidencia).map((id) => R.mejora(M, id).aprobacion);
+    v.push(Math.max(...otras) - Math.min(...otras));
+  }
+  v.sort((a, b) => a - b);
+  if (v[10] < 3) return true;
+  throw new Error(`entre la más y la menos favorecida, ${v[10].toFixed(1)} puntos`);
+});
+prueba('con la misma cifra en la tabla, los mismos puntos; quien más mejora suma tantos como personas juegan', () => {
   const M = R.crearMesa({ seed: 3, jugadores: CUATRO });
-  while (!M.fin) { for (let i = 0; i < 4; i++) R.trimestre(M); R.cerrarAnio(M); }
-  const T = R.tabla(M);
-  return M.fin.motivo === 'plazo' && M.puntos.length === 8 && M.puntos.every((p) => Object.values(p).reduce((s, x) => s + x, 0) === 30) && T.every((f, i) => !i || T[i - 1].puntos >= f.puntos);
+  M.fichas.caribe = ESTILOS.seguridad;
+  for (let i = 0; i < 4; i++) R.trimestre(M);
+  const m = Object.fromEntries(CUATRO.map((j) => [j.region, R.mejora(M, j.region)])); R.cerrarAnio(M);
+  const espera = Object.fromEntries(CUATRO.map((j) => [j.region, R.MEDIDAS.reduce((s, { k }) => s + 4 - CUATRO.filter((x) => Math.round(m[x.region][k]) > Math.round(m[j.region][k])).length, 0)]));
+  return JSON.stringify(espera) === JSON.stringify(M.puntos[0]) && Object.values(M.puntos[0]).some((p) => p > 3);
+});
+prueba('la partida dura ocho años y la tabla ordena por puntos', () => {
+  const M = jugar(R.crearMesa({ seed: 3, jugadores: CUATRO }), { andina: ESTILOS.obras, pacifico: ESTILOS.seguridad }), T = R.tabla(M);
+  return M.fin.motivo === 'plazo' && M.puntos.length === 8 && T.every((f, i) => !i || T[i - 1].puntos >= f.puntos);
 });
 prueba('la presidencia pasa a quien tenga la aprobación más alta', () => {
   const M = mesa(); for (let i = 0; i < 16; i++) R.trimestre(M);
