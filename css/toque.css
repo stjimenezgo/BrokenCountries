@@ -18,7 +18,7 @@
 .tq-m { position: relative; display: block; height: 0.55rem; border-radius: 0.3rem; background: var(--p3); overflow: hidden; }
 .tq-m i { position: absolute; inset: 0 auto 0 0; border-radius: 0.3rem; background: var(--c); transition: width 0.6s var(--ease); }
 .tq-cuentas { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; }
-.tq-cuentas small { display: block; font-size: 0.8rem; color: var(--ink2); } .tq-cuentas b { font-size: 1.25rem; } .tq-cuentas em { font-size: 0.85rem; color: var(--ink2); }
+.tq-cuentas small { display: block; font-size: 0.8rem; color: var(--ink2); } .tq-cuentas b { font-size: 1.25rem; } .tq-cuentas em { font-size: 0.85rem; color: var(--ink2); } .tq-cuentas em.av { color: var(--warn); }
 .tq-acc > span { display: flex; gap: 0.3rem; margin-top: 0.4rem; }
 .tq-acc i { width: 1.05rem; height: 1.05rem; border-radius: 0.25rem; border: 2px solid var(--p4); background: var(--p2); } .tq-acc i.on { background: var(--oro); border-color: var(--oro2); }
 
@@ -110,7 +110,7 @@
   .en-toque .g-stats-toggle, .en-toque .g-top.abierto .g-stats-toggle { width: auto; padding: 0 calc(0.5 * var(--u)); background: none; border-color: transparent; box-shadow: none; color: var(--ink); font-size: calc(1.02 * var(--u)); }
   .en-toque .g-stats-toggle > :not(.tq-mini, .sr) { display: none; }
   .en-toque .tq-mini { display: flex; align-items: center; justify-content: space-between; gap: calc(0.35 * var(--u)); width: 100%; }
-  .tq-mini > span { display: flex; align-items: center; gap: 0.3em; } .tq-mini svg { width: 1.1em; height: 1.1em; color: var(--ink2); } .tq-mini .su, .tq-mini .su svg { color: var(--ok); } .tq-mini .ba, .tq-mini .ba svg { color: var(--bad); }
+  .tq-mini > span { display: flex; align-items: center; gap: 0.3em; } .tq-mini svg { width: 1.1em; height: 1.1em; color: var(--ink2); } .tq-mini .su, .tq-mini .su svg { color: var(--ok); } .tq-mini .ba, .tq-mini .ba svg { color: var(--bad); } .tq-mini .av, .tq-mini .av svg { color: var(--warn); }
   .tq-mini > .tq-pips { gap: 3px; } .tq-pips i { width: calc(0.5 * var(--u)); height: calc(0.95 * var(--u)); border-radius: 2px; background: var(--p4); } .tq-pips i.on { background: var(--oro); }
   .g-top.abierto .tq-mini > svg { transform: rotate(180deg); }
 
