@@ -73,8 +73,9 @@ prueba('con hospital y policía la región tiene mejor salud y menos crimen que 
 prueba('el crédito le sube la ganancia al negocio y se paga en cuatro trimestres', () => {
   const a = partida(3), b = partida(3), id = empresas(a.T)[1].id, f = (p) => p.w.firms.find((x) => x.id === id);
   R.hacer(b.T, 'credito', R.baldosaDe(b.T, f(b))); const f0 = b.T.caja.fondo;
-  a.pasar(); b.pasar(); const m = R.margen(f(b)) > R.margen(f(a)); b.pasar(4);
-  return m && b.T.creditos.length === 0 && Math.abs(b.T.caja.fondo - f0 - 5 * R.APORTE - 176) < 1e-6;
+  a.pasar(); b.pasar(); const m = R.margen(f(b)) > R.margen(f(a)); let perdido = b.Q.resumen.perdido;
+  for (let k = 0; k < 4; k++) { b.pasar(); perdido += b.Q.resumen.perdido; }
+  return m && b.T.creditos.length === 0 && Math.abs(b.T.caja.fondo + perdido - f0 - 5 * R.APORTE - 176) < 1e-6;
 });
 prueba('formalizar dura: el motor no lo devuelve a la informalidad', () => {
   const p = partida(), f = empresas(p.T).find(R.esInformal), t = R.baldosaDe(p.T, f);
@@ -501,6 +502,22 @@ prueba('entrar a mirar los negocios por dentro no cambia la partida, aunque un f
   for (let k = 0; k < 7; k++) { for (const T of p.Q.regiones.values()) for (const f of empresas(T)) R.entrar(T, R.baldosaDe(T, f)); p.pasar(); ok &&= R.sinDecidir(p.Q) === p.w.macro.approval; }
   return ok;
 }));
+prueba('el fondo guarda hasta el tope: lo que no cabe se pierde, se avisa antes por el valor exacto y el resumen lo dice', () => [1, 2, 3].every((s) => {
+  const p = partida(s); let total = R.FONDO0, perdido = 0, avisado = true;
+  for (let k = 0; k < 16; k++) { const va = R.noCabe(p.Q); p.pasar(); const r = p.Q.resumen; avisado &&= Math.abs(r.perdido - va) < 1; total += R.APORTE + r.entra - r.mant - r.gasto; perdido += r.perdido; if (p.Q.caja.fondo > R.TOPE_FONDO) return false; }
+  return avisado && perdido > 4000 && p.Q.caja.fondo === R.TOPE_FONDO && Math.abs(total - perdido - p.Q.caja.fondo) < 1e-6;
+}));
+prueba('el tope no quita lo que ya había en el fondo ni cobra cuando sale más de lo que entra', () => {
+  const pasa = (fondo, d = 0) => { const p = partida(); p.Q.caja.fondo = fondo; p.w.policy.transfers += d; p.pasar(); return [p.Q.caja.fondo, p.Q.resumen]; };
+  const [lleno, a] = pasa(R.TOPE_FONDO + 300), [sale, b] = pasa(R.TOPE_FONDO, 0.02), [bajo, c] = pasa(100);
+  return lleno === R.TOPE_FONDO + 300 && Math.abs(a.perdido - R.APORTE - a.entra + a.mant) < 1e-6 && b.gasto > R.APORTE && b.perdido === 0 && sale < R.TOPE_FONDO && c.perdido === 0 && Math.abs(bajo - 100 - R.APORTE - c.entra + c.mant) < 1e-6;
+});
+prueba('todo lo que se compra cuesta menos que el tope del fondo, también mejorar completo el barrio o el negocio más caro', () => {
+  let caro = Math.max(...Object.values(R.OBRAS).map((o) => o.costo));
+  for (const id of REGIONES) { const { T } = partida(1, {}, id), tiles = [...T.barrios.values()].map((b) => b.tile).concat(empresas(T).map((f) => R.baldosaDe(T, f))); for (const t of tiles) { const q = R.queHay(T, t); for (const k of R.accionesDe(T, q)) caro = Math.max(caro, R.paqueteDe(T, k, q)?.total ?? R.costoDe(T, k, t)); } }
+  console.log(`        lo más caro: $${caro} de $${R.TOPE_FONDO}`);
+  return caro > 500 && caro < R.TOPE_FONDO;
+});
 prueba('lo que se sube un gasto en el Presupuesto sale del fondo cada trimestre; bajarlo no da plata', () => {
   const f = (d) => { const p = partida(); p.w.policy.transfers += d; p.pasar(); return [p.T.caja.fondo, p.Q.resumen.gasto]; };
   const [n] = f(0), [s, x] = f(0.001), [b, y] = f(-0.01);
@@ -578,7 +595,7 @@ prueba('el resumen dice lo que cambió: aprobación, votos, plata y negocios cua
     const a = p.w.macro.approval, F = [...p.Q.regiones.values()].flatMap((T) => T.familias), v = F.map((f) => R.votaria(f)), ids = new Set(p.w.firms.map((f) => f.id)), f0 = p.Q.caja.fondo;
     p.pasar(); const r = p.Q.resumen, hoy = new Set(p.w.firms.map((f) => f.id));
     ok &&= r.t === p.w.t && r.aprobacion[0] === a && r.aprobacion[1] === p.w.macro.approval && r.ganas.length === F.filter((f, i) => !v[i] && R.votaria(f)).length && r.pierdes.length === F.filter((f, i) => v[i] && !R.votaria(f)).length;
-    ok &&= r.abren === [...hoy].filter((x) => !ids.has(x)).length && r.cierran === [...ids].filter((x) => !hoy.has(x)).length && Math.abs(p.Q.caja.fondo - f0 - (R.APORTE + r.entra - r.mant - r.gasto)) < 1;
+    ok &&= r.abren === [...hoy].filter((x) => !ids.has(x)).length && r.cierran === [...ids].filter((x) => !hoy.has(x)).length && Math.abs(p.Q.caja.fondo - f0 - (R.APORTE + r.entra - r.mant - r.gasto - r.perdido)) < 1;
   }
   return ok;
 });

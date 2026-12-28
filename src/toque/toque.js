@@ -62,7 +62,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir, guiaVist
 
   // ------------------------------------------------------------ columna: el país, una región con sus familias o lo que se tocó
   function pintar() {
-    const ap = T ? R.apoyo(T) : R.apoyoPais(Q), d = ap - (T ? T.hist[0].apoyo : Q.hist[0]), entra = R.aportePais(Q), b = E.dentro && barrio(), N = E.dentro && negocio(), vb = b ? R.vida(T, b).valor : N ? condiciones(N, Q.w.t).valor : 0;
+    const ap = T ? R.apoyo(T) : R.apoyoPais(Q), d = ap - (T ? T.hist[0].apoyo : Q.hist[0]), entra = R.aportePais(Q), pierde = Math.round(R.noCabe(Q)), b = E.dentro && barrio(), N = E.dentro && negocio(), vb = b ? R.vida(T, b).valor : N ? condiciones(N, Q.w.t).valor : 0;
     const tira = lado.querySelector('.tq-tira')?.scrollLeft ?? 0;
     lado.innerHTML = `
       <header class="tq-cab">
@@ -71,16 +71,16 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir, guiaVist
         ${meta()}
         <div class="tq-cuentas">
           <span class="tq-acc" title="Acciones que quedan este trimestre"><small>Acciones</small><span aria-label="Quedan ${Q.caja.quedan} de ${R.ACCIONES}">${Array.from({ length: R.ACCIONES }, (_, k) => `<i class="${k < Q.caja.quedan ? 'on' : ''}"></i>`).join('')}</span></span>
-          <span title="Miles de millones de pesos, para todo el país. Entran ${plata(entra)} cada trimestre"><small>Fondo, miles de millones</small><b>${plata(Math.floor(Q.caja.fondo))}</b> <em>${signo(entra)} por trimestre</em></span>
+          <span title="Miles de millones de pesos, para todo el país. Entran ${plata(entra)} cada trimestre. Guarda hasta ${plata(R.TOPE_FONDO)}"><small>Fondo, miles de millones</small><b>${plata(Math.floor(Q.caja.fondo))}</b> ${pierde ? `<em class="av">se pierden ${plata(pierde)}</em>` : `<em>${signo(entra)} por trimestre</em>`}</span>
         </div>
       </header>
       ${E.dentro ? `<div class="tq-tira">${botones()}</div>` : ''}
       <button class="tq-hoja${R.dilemaDe(Q) || R.avisoDe(Q) || Q.suceso?.t === Q.w.t ? ' hay' : ''}" data-t="hoja"><span>${!E.dentro && R.dilemaDe(Q) ? `Por decidir: ${R.dilemaDe(Q).titulo.toLowerCase()}` : b ? 'Cómo va el barrio' : N ? 'Cómo va el negocio' : E.dentro ? 'Qué se puede construir' : T ? 'Las dos familias' : Q.suceso?.t === Q.w.t ? `Qué pasó: ${Q.suceso.nombre.toLowerCase()}` : R.avisoDe(Q) ? `Aviso: ${R.avisoDe(Q).nombre.toLowerCase()}` : Q.resumen ? 'Qué cambió y las regiones' : 'Las regiones'}</span><span>Cerrar</span></button>
       <div class="tq-cuerpo">${novedades()}${E.dentro ? adentro() : E.tile ? ficha() : T ? familias() : regiones()}</div>
-      <footer class="tq-pie"><p role="status"${E.aviso ? '' : ' class="falta"'}>${E.aviso ?? (R.dilemaDe(Q) ? `Falta decidir. Si pasas el trimestre, ${R.dilemaDe(Q).nada.hace}` : '')}</p><button class="primary" data-t="pasar">Pasar el trimestre${ic('flecha', '')}</button></footer>`;
+      <footer class="tq-pie"><p role="status"${E.aviso ? '' : ' class="falta"'}>${E.aviso ?? (R.dilemaDe(Q) ? `Falta decidir. Si pasas el trimestre, ${R.dilemaDe(Q).nada.hace}` : '')}</p>${pierde ? `<p class="av">Si pasas el trimestre así, se pierden ${plata(pierde)}: el fondo guarda hasta ${plata(R.TOPE_FONDO)}.</p>` : ''}<button class="primary" data-t="pasar">Pasar el trimestre${ic('flecha', '')}</button></footer>`;
     if (tira) lado.querySelector('.tq-tira')?.scrollTo(tira, 0);
     // Celular: las cuentas van en la barra de arriba y la hoja cerrada es un renglón. `pais`: nada escogido. `leer`: no hay nada tocado en el mapa que convenga dejar a la vista.
-    mini.innerHTML = `<span class="${Q.w.macro.approval >= R.META ? 'su' : 'ba'}" title="Aprobación">${ic('aprobacion', '')}${porc(Q.w.macro.approval)}</span><span title="Fondo, miles de millones">${ic('banco', '')}${plata(Math.floor(Q.caja.fondo))}</span><span class="tq-pips" aria-label="Quedan ${Q.caja.quedan} de ${R.ACCIONES} acciones">${Array.from({ length: R.ACCIONES }, (_, k) => `<i class="${k < Q.caja.quedan ? 'on' : ''}"></i>`).join('')}</span>${ic('abajo', '')}`;
+    mini.innerHTML = `<span class="${Q.w.macro.approval >= R.META ? 'su' : 'ba'}" title="Aprobación">${ic('aprobacion', '')}${porc(Q.w.macro.approval)}</span><span${pierde ? ' class="av"' : ''} title="Fondo, miles de millones">${ic('banco', '')}${plata(Math.floor(Q.caja.fondo))}</span><span class="tq-pips" aria-label="Quedan ${Q.caja.quedan} de ${R.ACCIONES} acciones">${Array.from({ length: R.ACCIONES }, (_, k) => `<i class="${k < Q.caja.quedan ? 'on' : ''}"></i>`).join('')}</span>${ic('abajo', '')}`;
     lado.classList.toggle('pais', !T && !E.dentro); lado.classList.toggle('leer', !E.tile && E.lote == null);
     barra.innerHTML = botones();
     document.body.classList.toggle('en-dentro', !!E.dentro);
@@ -143,7 +143,7 @@ export function crearTerreno({ G, ic, num, vista, pasar, avisar, medir, guiaVist
       <p>${d ? `${d > 0 ? 'Sube' : 'Baja'} ${cuenta(Math.abs(d), 'punto', 'puntos')}.` : 'Sigue igual.'}${di(r.suma, 0) ? ` A favor: ${di(r.suma, 0)}.` : ''}${di(r.resta, 1) ? ` En contra: ${di(r.resta, 1)}.` : ''} Sin tus decisiones, con la misma suerte, estarías en <b>${porc(sin)}</b>.${pts.lista ? ' Lo que suma o quita cada cosa:' : ''}</p>${pts.lista}
       <ul>${r.callado ? `<li>No decidiste. ${r.callado}</li>` : ''}
         ${r.ganas.length ? `<li class="su">Ahora ${r.ganas.length > 1 || !r.ganas[0].hijo ? 'votarían' : 'votaría'} por ti: ${quienes(r.ganas)}.</li>` : ''}${r.pierdes.length ? `<li class="ba">Ya no ${r.pierdes.length > 1 || !r.pierdes[0].hijo ? 'votarían' : 'votaría'} por ti: ${quienes(r.pierdes)}.</li>` : ''}
-        <li>Al fondo entraron ${plata(R.APORTE + r.entra)}${salen.length ? ` y salieron ${enlista(salen)}` : ''}.</li>${r.ajuste ? '<li class="ba">El fondo no alcanzó para todo lo que cambiaste en el Presupuesto o en los trámites: quedó en lo que se podía pagar.</li>' : ''}
+        <li>Al fondo entraron ${plata(R.APORTE + r.entra)}${salen.length ? ` y salieron ${enlista(salen)}` : ''}.</li>${r.ajuste ? '<li class="ba">El fondo no alcanzó para todo lo que cambiaste en el Presupuesto o en los trámites: quedó en lo que se podía pagar.</li>' : ''}${r.perdido >= 1 ? `<li class="ba">Se perdieron ${plata(r.perdido)}: el fondo guarda hasta ${plata(R.TOPE_FONDO)}.</li>` : ''}
         ${r.humedad.length ? `<li class="ba">La humedad dañó casas sin arreglar: ${enlista(r.humedad.map(([donde, n]) => `${n} en ${donde}`))}.</li>` : ''}
         ${mueven.length ? `<li>En el país ${enlista(mueven)}.</li>` : ''}
         ${r.avisos.slice(0, 5).map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</section>`;

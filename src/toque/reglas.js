@@ -21,6 +21,8 @@ import { EN_PUESTO, condiciones, crearNegocio, contratar, cuadrar, logro, puesto
 import { APELLIDOS, CHICAS, cambio, camino, completar, conRed, crearInterior, ponerObra, porQueNo, posDe, quitarObra, vacio } from './interior.js';
 
 export const ACCIONES = 5, FONDO0 = 1200, APORTE = 450;   // plata en miles de millones de pesos
+// Lo más que guarda el fondo. Sin esto, no hacer nada tres años y gastarlo todo en el cuarto ganaba la mitad de las partidas; a quien gobierna desde el comienzo no le cambia el resultado.
+export const TOPE_FONDO = 2000;
 export const META = 0.4;   // la aprobación con la que se gana (game.js, checkElection)
 // Lo que le quita al fondo, cada trimestre, subir un punto del PIB cualquier gasto del Presupuesto. Sin esto, con una sola barra (policía, subsidios, salud) se ganaba sin tocar el mapa.
 export const PRECIO = 900;
@@ -110,6 +112,9 @@ export const regionDe = (Q, tile) => Q.regiones.get(tile?.region) ?? null;
 const peso = (Q, T) => T.region.lf / suma(Q.w.regions.map((r) => r.lf));   // cada región pesa por su gente
 export const apoyoPais = (Q) => suma([...Q.regiones.values()].map((T) => peso(Q, T) * apoyo(T)));
 export const aportePais = (Q) => APORTE + suma([...Q.regiones.values()].map((T) => aporte(T).total)) - gastoDeMas(Q);
+// Lo que se perdería al pasar el trimestre porque no cabe. INV: solo se pierde lo que entra; si el fondo ya tenía más que el tope, eso no se quita.
+export const noCabe = (Q) => sobra(Q.caja.fondo, Q.caja.fondo + aportePais(Q));
+const sobra = (habia, queda) => Math.max(0, queda - Math.max(habia, TOPE_FONDO));
 // Lo que cuesta cada trimestre haber movido los trámites o los impuestos y haber subido el gasto. INV: se mira gasto por gasto; bajar otro no devuelve plata, o se ganaba recortando educación para dar subsidios.
 export const costoTramites = (Q) => 10 * TRAMITES * Math.abs(Q.w.policy.regulation - Q.politica0.regulation);
 export const costoImpuestos = (Q) => 100 * (IVA * Math.max(0, Q.politica0.vat - Q.w.policy.vat) + ARANCEL * Math.abs(Q.w.policy.tariff - Q.politica0.tariff));
@@ -653,12 +658,15 @@ export function trimestre(Q) {
   const gasto = gastoDeMas(Q), tramites = costoTramites(Q), impuestos = costoImpuestos(Q);
   w.macro.approval += x;
   correr(Q); anotar(Q, A);
+  const tenia = Q.caja.fondo;
   Q.caja.fondo += APORTE - gasto;
   const flota = [], avisos = [], platas = [], s = Q.viene;
   Q.viene = Q.azar && sortear(Q.azar, w.t + 1);
   const humedad = Q.azar ? humedecer(Q) : [];   // antes que golpear: después, una casa que el muro salvó (s.salvadas) podría salir dañada ese mismo trimestre
   if (s) golpear(Q, s);
   R.forEach((T, k) => { const s = pasarRegion(T, antes[k], Q.azar?.semilla ?? null); flota.push(...s.flota); avisos.push(...s.avisos.map((a) => `${T.region.name}: ${a}`)); platas.push(s.plata); });
+  const perdido = sobra(tenia, Q.caja.fondo);   // con todas las regiones ya sumadas: lo que cuesta mantener las obras sale antes de que algo se pierda
+  Q.caja.fondo -= perdido;
   // En la zona golpeada el mapa ya dice cuántas casas se dañaron: un texto más por barrio se monta encima.
   if (s) { const z = new Set(Q.suceso.baldosas); for (let k = flota.length - 1; k >= 0; k--) if (z.has(flota[k].tile) && !flota[k].bueno) flota.splice(k, 1); }
   Q.caja.quedan = ACCIONES;
@@ -667,7 +675,7 @@ export function trimestre(Q) {
   const partes = { ...w.macro.porque, terreno: 3 * terreno / 0.33, casas: 3 * casas / 0.33 }, orden = Object.entries(partes).filter(([, v]) => Math.abs(v) > 0.02).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
   Q.resumen = {
     t: w.t, aprobacion: [a0, w.macro.approval], suma: orden.filter(([, v]) => v > 0).slice(0, 3).map(([k]) => k), resta: orden.filter(([, v]) => v < 0).slice(0, 3).map(([k]) => k),
-    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, tramites, impuestos, ajuste, callado, humedad,
+    entra: suma(platas.map((p) => p.entra + p.cuotas)), mant: suma(platas.map((p) => p.mant)), gasto, tramites, impuestos, perdido, ajuste, callado, humedad,
     // Lo que llega de afuera (una frontera que se cierra, la crisis de un vecino) va primero: como aviso suelto casi nunca sale, porque `social` tiene prioridad y solo caben dos.
     avisos: [...(w.fr ? w.events.filter((e) => e.t === w.t && e.kind === 'externo').map((e) => e.text) : []), ...avisos],
     ganas: familias.filter((f) => votaria(f) && !votaban.has(f)), pierdes: familias.filter((f) => !votaria(f) && votaban.has(f)),
