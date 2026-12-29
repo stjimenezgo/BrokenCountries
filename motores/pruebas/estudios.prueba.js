@@ -1,14 +1,14 @@
-// Pruebas de lo que rinden la educación, las obras, la salud y el salario mínimo (P.estudios; fuentes en docs/MODELO.md, sección 21).
+// Pruebas de lo que rinden la educación, las obras, la salud, el salario mínimo y el IVA (P.estudios; fuentes en docs/MODELO.md, sección 21).
 // Cada una compara dos mundos con la misma suerte: el que mueve una sola cosa y el que no. Las bandas son las de los estudios, no las del modelo.
 import assert from 'node:assert/strict';
 import { createWorld, step } from '../../src/model.js';
 import { P } from '../../src/config.js';
 
 const SEMILLAS = [1, 2, 3, 4, 5, 6], media = (a) => a.reduce((x, y) => x + y, 0) / a.length;
-const nuevo = (seed) => createWorld({ seed, fronteras: true, comercio: true, estudios: true, mismaSuerte: 1 });
+const nuevo = (seed, estudios = true) => createWorld({ seed, fronteras: true, comercio: true, estudios, mismaSuerte: 1 });
 const entre = (x, lo, hi, que) => assert.ok(x >= lo && x <= hi, `${que}: ${x.toFixed(2)} y debía quedar entre ${lo} y ${hi}`);
 const FILA = {
-  pib: (h) => 100 * Math.log(h.gdp), desempleo: (h) => 100 * h.u, informalidad: (h) => 100 * h.informality, formal: (h) => 100 * Math.log((1 - h.u) * (1 - h.informality)),
+  pib: (h) => 100 * Math.log(h.gdp), desempleo: (h) => 100 * h.u, informalidad: (h) => 100 * h.informality, formal: (h) => 100 * Math.log((1 - h.u) * (1 - h.informality)), recaudo: (h) => 100 * h.revenue,
 };
 const resta = (pares, t) => Object.fromEntries(Object.entries(FILA).map(([k, f]) => [k, media(pares.map(([a, b]) => f(a.hist[t]) - f(b.hist[t])))]));
 
@@ -22,7 +22,7 @@ function acervo(k, n = 16) {
   }), n);
 }
 // TRAMPA: la medida se cambia con el mundo ya creado, como quien juega. Dada en createWorld no cuenta como cambio de reglas y el costo de moverla no se ve.
-const decision = (policy, n) => resta(SEMILLAS.map((seed) => [policy, {}].map((p) => { const w = nuevo(seed); Object.assign(w.policy, p); for (let i = 0; i < n; i++) step(w); return w; })), n);
+const decision = (policy, n, estudios) => resta(SEMILLAS.map((seed) => [policy, {}].map((p) => { const w = nuevo(seed, estudios); Object.assign(w.policy, p); for (let i = 0; i < n; i++) step(w); return w; })), n);
 const conParametro = (k, v, fn) => { const a = P.estudios[k]; P.estudios[k] = v; try { return fn(); } finally { P.estudios[k] = a; } };
 const debeFallar = (fn, que) => assert.throws(fn, assert.AssertionError, `el mutante no se detectó: ${que}`);
 
@@ -35,6 +35,13 @@ const minimo = () => {
   entre(d.informalidad, 1, 7, 'informalidad, dos años después de subir 10 % el mínimo');
   entre(d.pib, -2, 0.3, 'PIB, dos años después de subir 10 % el mínimo');
 };
+// Lo que cambia el PIB, en puntos, por cada punto del PIB que recauda.
+const iva = (puntos, estudios) => () => {
+  const d = decision({ vat: 0.19 + puntos / 100 }, 8, estudios);
+  entre(d.pib / d.recaudo, -2.8, -1, `PIB por cada peso de IVA, dos años después de moverlo ${puntos} puntos`);
+  entre(d.desempleo / puntos, 0.05, 0.4, `desempleo, en puntos, por cada punto de IVA (${puntos})`);
+  entre(d.recaudo / puntos, 0.15, 0.35, `recaudo, en puntos del PIB, por cada punto de IVA (${puntos})`);
+};
 
 export const pruebas = [
   ['estudios: con la gente 10 % mejor preparada el país produce entre 4 y 9,5 % más y el desempleo no sube', gente],
@@ -42,6 +49,8 @@ export const pruebas = [
   ['estudios: 10 % más de salud sube el PIB entre 0,5 y 2,5 %', salud],
   ['estudios: subir 10 % el salario mínimo quita entre 4 y 11 % del empleo formal en dos años y casi no toca el PIB', minimo],
   ['estudios: bajar el salario mínimo no baja el PIB', () => entre(decision({ minWage: 0.855 }, 8).pib, -0.3, 2, 'PIB, dos años después de bajar 10 % el mínimo')],
+  ['estudios: subir 3 puntos el IVA le quita al PIB entre 1 y 2,8 pesos por peso recaudado en dos años', iva(3)],
+  ['estudios: bajar 3 puntos el IVA le devuelve al PIB entre 1 y 2,8 pesos por peso que deja de entrar', iva(-3)],
   ['estudios: un punto más del PIB en educación, a deuda, rinde más a los ocho años que al primero', () => {
     const p = { education: 0.055 }, uno = decision(p, 4).pib, ocho = decision(p, 32).pib;
     assert.ok(ocho > uno + 0.5, `PIB +${uno.toFixed(2)} % al año y +${ocho.toFixed(2)} % a los ocho`);
@@ -53,4 +62,5 @@ export const pruebas = [
   }],
   ['MUTANTE: si la preparación de la gente no agranda la economía, sube el desempleo y se detecta', () => debeFallar(() => conParametro('hc', 0, gente), 'gente')],
   ['MUTANTE: si toda la nómina formal gana el mínimo, se detecta', () => debeFallar(() => conParametro('minimo', 1, minimo), 'mínimo')],
+  ['MUTANTE: si el IVA baja el precio de todas las ventas y encarece el crédito, como sin la opción, se detecta', () => debeFallar(iva(3, false), 'IVA')],
 ];

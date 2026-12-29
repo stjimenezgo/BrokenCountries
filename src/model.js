@@ -118,7 +118,7 @@ function relocationProb(w, f) {
 // INV: ni las anclas ni los parámetros consumen sorteos de w.rng.
 // `fronteras: true` prende las fronteras, los grupos armados, la migración y la escolaridad (src/fronteras.js). Sin ella w.fr es null y nada cambia.
 // `comercio: true` prende los socios, los acuerdos y los recargos (src/comercio.js). Sin ella w.com es null y nada cambia.
-// `estudios: true` hace que educación, obras, salud y salario mínimo rindan lo que miden los estudios (P.estudios). Sin ella w.rinde es 1 y nada cambia.
+// `estudios: true` hace que educación, obras, salud, salario mínimo e IVA pesen lo que miden los estudios (P.estudios). Sin ella w.rinde es 1 y nada cambia.
 export function createWorld({ seed = 1, policy = {}, anclas, parametros, fronteras = false, comercio = false, estudios = false, mismaSuerte = 0 } = {}) {
   const rng = makeRng(seed);
   const par = parametrosDelMundo(parametros), a = anclasDelMundo(anclas);
@@ -325,12 +325,13 @@ function exogenous(w) {
   if (m.rf - rfPrev > 0.005) w.log('externo', 'La Reserva Federal sube tasas: el capital global se encarece.');
 }
 
+// Con estudios, el mínimo (se decreta cada año) y el IVA (lo paga el consumo, no la inversión) no cuentan como cambio de reglas.
 function policyVolatility(w) {
   const h = w.policyHist;
   let ss = 0;
   for (let i = Math.max(1, h.length - 12); i < h.length; i++) {
-    for (const k of TAX_KEYS) ss += (h[i][k] - h[i - 1][k]) ** 2;
-    if (!w.estudios) ss += 0.25 * (h[i].minWage - h[i - 1].minWage) ** 2;  // el mínimo se decreta cada año: con estudios, moverlo no cuenta como cambio de reglas
+    for (const k of TAX_KEYS) if (!w.estudios || k !== 'vat') ss += (h[i][k] - h[i - 1][k]) ** 2;
+    if (!w.estudios) ss += 0.25 * (h[i].minWage - h[i - 1].minWage) ** 2;
   }
   return Math.sqrt(ss);
 }
@@ -374,7 +375,9 @@ function setOutput(w, f, price, q, g) {
 // Mercados: Cournot nacional con importaciones (transables), Cournot regional (servicios),
 // tomadores de precio (minería).
 function clearMarkets(w) {
-  const pol = w.policy, m = w.macro, g = growthFactor(w), vatF = 1 + pol.vat;
+  const pol = w.policy, m = w.macro, g = growthFactor(w), vatF = 1 + pol.vat, iva0 = DEFAULT_POLICY.vat;
+  // Lo que el IVA le quita al precio del productor. TRAMPA: con 1 + vat en todas las ventas, el productor paga el doble de lo que se recauda, porque el IVA solo se cobra en el consumo final (consShare).
+  const cuna = w.estudios ? 1 + iva0 + P.consShare * (pol.vat - iva0) : vatF;
   const bySector = Object.fromEntries(SECTOR_KEYS.map((k) => [k, []]));
   for (const f of w.firms) bySector[f.sector].push(f);
   const dNat = nationalDemand(w);
@@ -395,7 +398,7 @@ function clearMarkets(w) {
       const relC = rel.map((f) => (neighborCost(w, f) * m.fxReal * (1 + (w.com ? arancelMudada(w, k) : pol.tariff))) / (1 - NEIGHBOR.transport));
       const costs = list.map((f) => f.c).concat(new Array(S.nForeign).fill(cF), relC);
       const M = sec.M * g * dNat * pobNat;
-      const A = P.demandA / vatF, B = (P.demandA - 1) / M / vatF;
+      const A = P.demandA / cuna, B = (P.demandA - 1) / M / cuna;
       const res = solveCournot(A, B, costs);
       pagaDeMas(k, A, B, costs, res, list.length, S.nForeign);
       list.forEach((f, i) => setOutput(w, f, res.P, h ? res.q[i] * h[f.region] : res.q[i], g));
@@ -413,7 +416,7 @@ function clearMarkets(w) {
       for (const r of w.regions) {
         const loc = list.filter((f) => f.region === r.idx);
         const M = r.Mserv * g * r.d * pobReg(r) * (rindeRegion(w, r) / w.rinde);
-        const A = P.demandA / vatF, B = (P.demandA - 1) / M / vatF;
+        const A = P.demandA / cuna, B = (P.demandA - 1) / M / cuna;
         const costs = loc.map((f) => f.c);
         const res = solveCournot(A, B, costs);
         pagaDeMas(k, A, B, costs, res, loc.length, 0);

@@ -771,7 +771,7 @@ El error estándar es de 0,2 a 0,4 puntos en PIB y de 0,2 a 0,7 en aprobación: 
 2. **Sin este bloque, subir el arancel sale gratis:** el PIB sube 6 % al duplicarlo, porque la sección 5 lo trata solo como protección. Con él, el alza encarece insumos y baja la producción.
 3. **El TLC no protege del recargo:** las flores pagan hoy más en Estados Unidos (12,5 %) que lo que pagarían sin tratado ni recargo (6,1 %).
 
-## 21. Lo que rinden la educación, las obras, la salud y el salario mínimo
+## 21. Lo que pesan la educación, las obras, la salud, el salario mínimo y el IVA
 
 Código en `src/model.js` (`rindeRegion`, `sobrecostoMinimo`) y números en `P.estudios`. Se prende con `createWorld({ estudios: true })`: lo llevan prendido los tres modos del juego. El laboratorio y las tablas de las secciones 15, 19.11 y 20.7 son sin la opción; ahí el motor da lo mismo de siempre.
 
@@ -801,7 +801,25 @@ $$m_r = m_{r,0} + s\,\left(\max(1, \bar w/\omega_r) - m_{r,0}\right)$$
 
 Además, mover el mínimo deja de contar en la inestabilidad de las reglas (sección 4.2): en Colombia se decreta cada año. Antes, **bajarlo** también encarecía el crédito y quitaba 2,9 % del PIB en dos años.
 
-### 21.3 De dónde sale cada número
+### 21.3 El IVA
+
+La cuña de la sección 5.1 divide por $1+\tau_v$ el precio de **todas** las ventas, pero en la sección 8 el IVA solo se cobra sobre la fracción $\gamma_C = 0.45$ que es consumo final. El productor perdía cerca del doble de lo que entraba al fisco. Ahora un cambio frente al año base abre la cuña que corresponde a lo que se cobra:
+
+$$1 + \tau_{v,0} + \gamma_C\,(\tau_v - \tau_{v,0})$$
+
+Además, mover el IVA deja de contar en la inestabilidad de las reglas (sección 4.2), que encarecía el crédito tres años: el IVA lo paga el consumo y no la inversión. Por esa cuenta, **bajarlo** 3 puntos subía el desempleo. Sigue igual lo demás: más IVA empuja a la informalidad, cuesta aprobación y puede traer paros.
+
+No hay número nuevo. Lo que sale se compara con lo medido, después de subirlo 2,2 puntos (mediana de 18 pares de partidas):
+
+| | Antes | Ahora | Medido |
+|---|---|---|---|
+| PIB por cada peso recaudado, al año | −4,6 | −1,5 | −1,2 al subirlo, en 51 países ([Gunter y otros, versión preliminar de 2016](https://www.bde.es/f/webpi/SES/seminars/2017/files/sie1713.pdf)); −0,3 a −0,5 en Colombia con todos los impuestos juntos ([2022](http://www.scielo.org.co/scielo.php?script=sci_arttext&pid=S0121-47722022000200609)) |
+| PIB por cada peso recaudado, a los dos años | −6,3 | −2,2 | −2 en 51 países y −1,8 en los países en desarrollo; −0,2 a −0,6 en Colombia |
+| Recaudo por cada punto de IVA | 0,22 % del PIB | 0,23 % del PIB | 0,2: pasar de 16 a 19 % llevó el recaudo de 4,9 a 5,5 % del PIB ([Clavijo, 2018](https://www.larepublica.co/analisis/sergio-clavijo-500041/impuesto-al-valor-agregado-iva-en-colombia-que-ajustes-requiere-su-estructura-2736630)), sin descontar el ciclo |
+
+Se tomó como referencia el estudio de 51 países porque mide el IVA; el de Colombia junta todos los impuestos y da menos. En el de 51 países el efecto es casi nulo cuando la tarifa inicial es menor de 15 % y llega a −4,7 cuando es de 25 %. El motor no tiene ese cambio de fuerza.
+
+### 21.4 De dónde sale cada número
 
 | Qué | Valor | Fuente |
 |---|---|---|
@@ -815,11 +833,11 @@ Además, mover el mínimo deja de contar en la inestabilidad de las reglas (secc
 
 **Cómo se comprobó el mínimo.** Subirlo 10 % quita entre 6 y 8 % del empleo formal en uno o dos años; [Arango y Rivera (Banco de la República, 2020)](https://www.banrep.gov.co/es/borrador-1107) miden entre 6,2 y 7,2 % en el empleo no calificado de la industria. La informalidad sube 3 puntos; [Arango y Flórez](https://www.banrep.gov.co/es/blog/nueva-evidencia-efecto-salario-minimo-sobre-informalidad-laboral) encuentran hasta 0,7 puntos por cada punto de alza, menos en los trabajadores con más estudio.
 
-**Lo que no está.** El alza del mínimo no sube los precios (el Banco de la República calcula unos 2 puntos de inflación por un alza de 17), y la pobreza no responde al ingreso que trae la educación, solo al empleo, la informalidad y los subsidios. El IVA sigue pesando mucho más de lo medido: un alza que recauda medio punto del PIB le quita 2,3 % al PIB en un año, y [para Colombia se ha estimado](http://www.scielo.org.co/scielo.php?script=sci_arttext&pid=S0121-47722022000200609) una caída de 0,27 por cada peso recaudado.
+**Lo que no está.** El alza del mínimo no sube los precios (el Banco de la República calcula unos 2 puntos de inflación por un alza de 17), y la pobreza no responde al ingreso que trae la educación, solo al empleo, la informalidad y los subsidios. Tampoco los sube el IVA: el [Banco de la República](https://econpapers.repec.org/RePEc:bdr:borrec:1310) calcula 1 punto de inflación por el alza de 16 a 19 %. Los demás impuestos siguen como estaban, y el de renta empresarial tiene el mismo problema que tenía el IVA: subirlo 3 puntos le quita 2,3 % al PIB en dos años y casi no recauda.
 
-### 21.4 Qué produce
+### 21.5 Qué produce
 
-Un punto más del PIB cada año, a deuda, frente a no mover nada; mediana de 18 pares de partidas con la misma suerte.
+Un punto más del PIB cada año, a deuda salvo donde dice IVA (2,2 puntos más de tarifa), frente a no mover nada; mediana de 18 pares de partidas con la misma suerte.
 
 | Decisión | PIB, año 4 | Desempleo | PIB, año 8 | Desempleo | PIB, año 12 | Desempleo |
 |---|---|---|---|---|---|---|
@@ -831,6 +849,10 @@ Un punto más del PIB cada año, a deuda, frente a no mover nada; mediana de 18 
 | Salud, ahora | +1,5 % | −0,4 | +1,5 % | −0,1 | +1,9 % | −0,2 |
 | Mínimo +10 %, antes | −9,6 % | +5,5 | −12,2 % | +2,4 | −19,0 % | +5,4 |
 | Mínimo +10 %, ahora | −1,1 % | +0,8 | −1,6 % | +2,1 | −2,3 % | +0,3 |
+| IVA +2,2 puntos, antes | −4,7 % | +1,7 | −2,9 % | +1,3 | −2,6 % | +0,5 |
+| IVA +2,2 puntos, ahora | −1,1 % | +0,4 | −0,8 % | +0,3 | −0,8 % | +0,1 |
+| Educación con IVA, antes | −3,3 % | +1,7 | −1,6 % | +1,4 | −0,3 % | +0,7 |
+| Educación con IVA, ahora | +1,5 % | −0,2 | +2,4 % | 0,0 | +1,6 % | −0,1 |
 
 A partir del año 15 casi todas las partidas han pasado por un impago, con la medida o sin ella, y la comparación deja de decir algo de la medida.
 
@@ -838,16 +860,16 @@ A partir del año 15 casi todas las partidas han pasado por un impago, con la me
 
 | Paquete | Antes | Ahora |
 |---|---|---|
-| Pro-inversión estable | 51 | 48 |
+| Pro-inversión estable | 51 | 50 |
 | Estado grande con base formal | 49 | 50 |
 | Statu quo | 27 | 27 |
 | Reforma tributaria cada año | 27 | 27 |
-| Más impuestos y más gasto | 4 | 20 |
-| Estado mínimo | 44 | 18 |
+| Más impuestos y más gasto | 4 | 22 |
+| Estado mínimo | 44 | 14 |
 | Consolidación ortodoxa | 14 | 9 |
-| Populismo fiscal | 2 | 4 |
+| Populismo fiscal | 2 | 6 |
 
-Recortar educación, vías y salud ahora le quita producto al país dentro del mismo gobierno. El lado de los impuestos quedó como estaba, con el IVA pesando de más, así que los paquetes que suben impuestos salen todavía peor de lo que saldrían con las cifras de los estudios.
+Recortar educación, vías y salud ahora le quita producto al país dentro del mismo gobierno. Bajar el IVA de 19 a 10 % y nada más, que antes ganaba 3 de 30 elecciones, gana 25, con 7 puntos más de deuda; subirlo a 30 % gana 1.
 
 ## Referencias de los mecanismos
 
