@@ -246,6 +246,10 @@ export const P = {
     mercado: 0.75, remesas: 0.0287, cambio: 4, costoMigrante: 0.07, costoDesplazado: 0.10,
     aprobacion: { desplazados: 0.10, tension: 0.2 }, habitantes: 53e6,
   },
+  // Lo que rinden la educación, las obras, la salud y el salario mínimo (createWorld({ estudios: true })). Cada número con su fuente en docs/MODELO.md, sección 21.
+  // hc, infra y health: exponentes con que crecen los mercados. TRAMPA: el PIB responde más que el exponente, porque el motor suma costos y demanda; al tocarlos se vuelve a medir (motores/pruebas/estudios.prueba.js).
+  // minimo: parte de la nómina formal que se mueve con el salario mínimo.
+  estudios: { hc: 0.56, infra: 0.13, health: 0.08, minimo: 0.3 },
   // Comercio exterior (src/comercio.js). Fuentes y supuestos en docs/MODELO.md, sección 20.
   comercio: {
     // Por origen de lo que se importa: parte, arancel que paga hoy y el que pagaría sin acuerdo.

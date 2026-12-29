@@ -98,7 +98,7 @@ export const INFLUENCIAS = [
 // ------------------------------------------------------------ crear la partida
 
 export function crearMesa({ seed = 1, jugadores, anios = 8, conReferencia = true }) {
-  const w = createWorld({ seed, policy: { ...DEFAULT_POLICY, focus: {}, autopilot: !jugadores.length }, mismaSuerte: 1 });
+  const w = createWorld({ seed, policy: { ...DEFAULT_POLICY, focus: {}, autopilot: !jugadores.length }, estudios: true, mismaSuerte: 1 });
   const ids = w.regions.map((r) => r.id);
   const M = {
     w, seed, anios, rng: makeRng(seed * 7919 + 17), jugadores, fase: 'plan', anio: 1, trim: 0,
