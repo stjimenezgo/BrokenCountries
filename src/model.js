@@ -82,7 +82,8 @@ function enforcementCost(w) {
 function chooseInformality(w, f, margin) {
   const S = SECTORS[f.sector], r = w.regions[f.region], pol = w.policy;
   const mw = sobrecostoMinimo(w, r);
-  const laborSaving = (S.lambda * (mw * (1 + P.nonWageCost + pol.payrollTax) - 1)) / P.lcRef;
+  const aporte0 = DEFAULT_POLICY.payrollTax, aporte = w.estudios ? aporte0 + E.nomina * (pol.payrollTax - aporte0) : pol.payrollTax;
+  const laborSaving = (S.lambda * (mw * (1 + P.nonWageCost + aporte) - 1)) / P.lcRef;
   // TRAMPA: con toda la respuesta, quitar la renta sale gratis: la informalidad cae tanto que los demás impuestos devuelven lo que se dejó de cobrar.
   const renta0 = DEFAULT_POLICY.corpTax, renta = w.estudios ? renta0 + E.renta * (pol.corpTax - renta0) : pol.corpTax;
   const taxSaving = renta * Math.max(0, margin) + (S.kind === 'commodity' ? 0 : pol.vat * P.consShare * 0.5);
@@ -120,7 +121,7 @@ function relocationProb(w, f) {
 // INV: ni las anclas ni los parámetros consumen sorteos de w.rng.
 // `fronteras: true` prende las fronteras, los grupos armados, la migración y la escolaridad (src/fronteras.js). Sin ella w.fr es null y nada cambia.
 // `comercio: true` prende los socios, los acuerdos y los recargos (src/comercio.js). Sin ella w.com es null y nada cambia.
-// `estudios: true` hace que educación, obras, salud, salario mínimo, IVA y renta de empresas pesen lo que miden los estudios (P.estudios). Sin ella w.rinde es 1 y nada cambia.
+// `estudios: true` hace que educación, obras, salud, salario mínimo, IVA, renta de empresas y parafiscales pesen lo que miden los estudios (P.estudios). Sin ella w.rinde es 1 y nada cambia.
 export function createWorld({ seed = 1, policy = {}, anclas, parametros, fronteras = false, comercio = false, estudios = false, mismaSuerte = 0 } = {}) {
   const rng = makeRng(seed);
   const par = parametrosDelMundo(parametros), a = anclasDelMundo(anclas);
@@ -327,19 +328,20 @@ function exogenous(w) {
   if (m.rf - rfPrev > 0.005) w.log('externo', 'La Reserva Federal sube tasas: el capital global se encarece.');
 }
 
-// Con estudios, el mínimo (se decreta cada año) y el IVA (lo paga el consumo, no la inversión) no cuentan como cambio de reglas, y de la renta solo cuenta
-// lo que va y vuelve: subirla una vez, o por tramos, deja reglas nuevas y no inestables; lo que le cuesta a invertir ya está en userCost.
+// Con estudios, el mínimo (se decreta cada año) y el IVA (lo paga el consumo, no la inversión) no cuentan como cambio de reglas, y de la renta y los parafiscales solo cuenta
+// lo que va y vuelve: subirlos una vez, o por tramos, deja reglas nuevas y no inestables; lo que cuestan ya está en userCost y en lc (firmCost).
 function policyVolatility(w) {
   const h = w.policyHist, i0 = Math.max(1, h.length - 12);
-  let ss = 0, renta = 0;
+  let ss = 0;
+  const vaiven = { corpTax: 0, payrollTax: 0 };
   for (let i = i0; i < h.length; i++) {
     for (const k of TAX_KEYS) {
       const d2 = (h[i][k] - h[i - 1][k]) ** 2;
-      if (!w.estudios) ss += d2; else if (k === 'corpTax') renta += d2; else if (k !== 'vat') ss += d2;
+      if (!w.estudios) ss += d2; else if (k in vaiven) vaiven[k] += d2; else if (k !== 'vat') ss += d2;
     }
     if (!w.estudios) ss += 0.25 * (h[i].minWage - h[i - 1].minWage) ** 2;
   }
-  if (w.estudios && h.length > 1) ss += Math.max(0, renta - (h.at(-1).corpTax - h[i0 - 1].corpTax) ** 2);
+  if (w.estudios && h.length > 1) for (const k in vaiven) ss += Math.max(0, vaiven[k] - (h.at(-1)[k] - h[i0 - 1][k]) ** 2);
   return Math.sqrt(ss);
 }
 

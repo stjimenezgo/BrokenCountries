@@ -248,8 +248,8 @@ export const P = {
   },
   // Lo que rinden la educación, las obras, la salud y el salario mínimo (createWorld({ estudios: true })). El IVA también cambia con la opción, sin número propio: usa consShare. Cada número con su fuente en docs/MODELO.md, sección 21.
   // hc, infra y health: exponentes con que crecen los mercados. TRAMPA: el PIB responde más que el exponente, porque el motor suma costos y demanda; al tocarlos se vuelve a medir (motores/pruebas/estudios.prueba.js).
-  // minimo: parte de la nómina formal que se mueve con el salario mínimo. renta: parte de la respuesta de la informalidad a la renta de empresas que se conserva.
-  estudios: { hc: 0.56, infra: 0.13, health: 0.08, minimo: 0.3, renta: 0.3 },
+  // minimo: parte de la nómina formal que se mueve con el salario mínimo. renta: parte de la respuesta de la informalidad a la renta de empresas que se conserva. nomina: lo mismo con los parafiscales.
+  estudios: { hc: 0.56, infra: 0.13, health: 0.08, minimo: 0.3, renta: 0.3, nomina: 0.3 },
   // Comercio exterior (src/comercio.js). Fuentes y supuestos en docs/MODELO.md, sección 20.
   comercio: {
     // Por origen de lo que se importa: parte, arancel que paga hoy y el que pagaría sin acuerdo.

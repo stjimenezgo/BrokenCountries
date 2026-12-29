@@ -771,7 +771,7 @@ El error estándar es de 0,2 a 0,4 puntos en PIB y de 0,2 a 0,7 en aprobación: 
 2. **Sin este bloque, subir el arancel sale gratis:** el PIB sube 6 % al duplicarlo, porque la sección 5 lo trata solo como protección. Con él, el alza encarece insumos y baja la producción.
 3. **El TLC no protege del recargo:** las flores pagan hoy más en Estados Unidos (12,5 %) que lo que pagarían sin tratado ni recargo (6,1 %).
 
-## 21. Lo que pesan la educación, las obras, la salud, el salario mínimo, el IVA y la renta de empresas
+## 21. Lo que pesan la educación, las obras, la salud, el salario mínimo, el IVA, la renta de empresas y los parafiscales
 
 Código en `src/model.js` (`rindeRegion`, `sobrecostoMinimo`) y números en `P.estudios`. Se prende con `createWorld({ estudios: true })`: lo llevan prendido los tres modos del juego. El laboratorio y las tablas de las secciones 15, 19.11 y 20.7 son sin la opción; ahí el motor da lo mismo de siempre.
 
@@ -827,7 +827,7 @@ $$\max\Big(0,\ \sum_q \Delta\tau_{c,q}^2 - \big(\sum_q \Delta\tau_{c,q}\big)^2\B
 
 Subirla una vez, o por tramos, da cero. Subirla 3 puntos y bajarla cada año sigue quitándole 1,4 % al PIB en dos años. Lo que la tarifa le cuesta a la inversión sigue en el costo de uso del capital.
 
-**La informalidad responde menos.** Esconder ventas ahorra la renta, y con toda esa respuesta quitar el impuesto (3,4 % del PIB) no costaba recaudo: bajaba tanto la informalidad que los demás impuestos lo devolvían. La medida más cercana es la reforma de 2012, que bajó 13,5 puntos los aportes sobre la nómina: la informalidad cayó 4,8 puntos entre los trabajadores afectados y unos 2,1 en total ([Fernández y Villar, 2017](https://account.economia.lse.ac.uk/index.php/lse-j-elaceaj/article/download/53/61)). En el motor, quitar 9 puntos de parafiscales la baja 8,9 puntos dentro de las empresas y 5,6 en total. Por punto, lo medido es entre 0,25 y 0,36 de lo que hace el motor. De la respuesta a un cambio de la renta se conserva 0,3. Es una medida de la nómina aplicada a la renta: no se encontró una de la renta sola.
+**La informalidad responde menos.** Esconder ventas ahorra la renta, y con toda esa respuesta quitar el impuesto (3,4 % del PIB) no costaba recaudo: bajaba tanto la informalidad que los demás impuestos lo devolvían. La medida más cercana es la reforma de 2012, que bajó 13,5 puntos los aportes sobre la nómina: la informalidad cayó 4,8 puntos entre los trabajadores afectados y unos 2,1 en total ([Fernández y Villar, 2017](https://account.economia.lse.ac.uk/index.php/lse-j-elaceaj/article/download/53/61)). En el motor, con toda la respuesta, quitar 9 puntos de parafiscales la baja 8,9 puntos dentro de las empresas y 5,6 en total. Por punto, lo medido es entre 0,25 y 0,36 de lo que hace el motor. De la respuesta a un cambio de la renta se conserva 0,3. Es una medida de la nómina aplicada a la renta: no se encontró una de la renta sola.
 
 Después de subirla 3 puntos (mediana de 18 pares de partidas):
 
@@ -837,7 +837,30 @@ Después de subirla 3 puntos (mediana de 18 pares de partidas):
 | PIB, a los cuatro años | −4,0 % | −0,2 % | −0,2 % |
 | Recaudo total por cada punto | 0 | 0,04 % del PIB | Cerca de 0,1 % esperaba el Gobierno en 2021: [6,7 billones por pasar de 31 a 35 %](https://www.larepublica.co/economia/conozca-los-puntos-de-recaudo-que-incluye-el-proyecto-de-ley-de-inversion-social-3229708). Es un cálculo previo, no lo que se recaudó |
 
-### 21.5 De dónde sale cada número
+### 21.5 Los parafiscales
+
+Tenían las dos mismas fallas que la renta de empresas, y aquí la primera pesaba más: **quitarlos** le bajaba 6,4 % al PIB en cuatro años.
+
+**Una sola subida o rebaja no es inestabilidad.** De los parafiscales, como de la renta, solo cuenta lo que va y vuelve en tres años (la fórmula de 21.4). Subirlos 3 puntos y bajarlos cada año sigue quitándole 1,8 % al PIB en dos años.
+
+**La informalidad responde menos.** Lo que ahorra esconder la nómina se calcula con
+
+$$\tau_{n,0} + 0.3\,(\tau_n - \tau_{n,0})$$
+
+El 0,3 sale de la reforma de 2012, la misma de 21.4, que aquí sí mide lo que se mueve. El costo de contratar formalmente (sección 3) sí siente el cambio completo.
+
+Dos años después de moverlos, por cada punto (mediana de 18 pares de partidas):
+
+| | Antes | Ahora | Medido |
+|---|---|---|---|
+| Informalidad dentro de las empresas, al quitarlos | 1,0 punto | 0,28 | 0,36 entre los afectados: 4,8 puntos por 13,5 ([Fernández y Villar, 2017](https://account.economia.lse.ac.uk/index.php/lse-j-elaceaj/article/download/53/61)) |
+| Informalidad total, al quitarlos | 0,66 puntos | 0,36 | 0,16: 2,1 puntos por 13,5 (el mismo estudio) |
+| Empleo formal, al subirlos 3 puntos | −3,7 % | −1,0 % | −0,3 % en plantas que ya eran formales, en los años noventa ([Kugler y Kugler, 2008](https://econ-papers.upf.edu/papers/721.pdf)), y 0,3 % en la reforma de 2012 ([Bernal y otros, 2017](https://account.economia.lse.ac.uk/index.php/lse-j-elaceaj/article/download/51/59)) |
+| Recaudo total, al subirlos 3 puntos | 0,03 % del PIB | 0,28 % del PIB | Sin medida |
+
+El empleo formal responde cerca de tres veces lo que miden esos dos estudios. Ellos siguen a empresas que ya eran formales; el del motor también cuenta a quien pasa de informal a formal sin cambiar de empresa. La reforma de 2012 cambió los aportes por un impuesto a las utilidades, así que no mide una rebaja sola. No se encontró una medida del efecto en el PIB. Como esa reforma fija aquí el número, no sirve para comprobarlo; en los motores históricos sigue reservada para validar.
+
+### 21.6 De dónde sale cada número
 
 | Qué | Valor | Fuente |
 |---|---|---|
@@ -851,9 +874,9 @@ Después de subirla 3 puntos (mediana de 18 pares de partidas):
 
 **Cómo se comprobó el mínimo.** Subirlo 10 % quita entre 6 y 8 % del empleo formal en uno o dos años; [Arango y Rivera (Banco de la República, 2020)](https://www.banrep.gov.co/es/borrador-1107) miden entre 6,2 y 7,2 % en el empleo no calificado de la industria. La informalidad sube 3 puntos; [Arango y Flórez](https://www.banrep.gov.co/es/blog/nueva-evidencia-efecto-salario-minimo-sobre-informalidad-laboral) encuentran hasta 0,7 puntos por cada punto de alza, menos en los trabajadores con más estudio.
 
-**Lo que no está.** El alza del mínimo no sube los precios (el Banco de la República calcula unos 2 puntos de inflación por un alza de 17), y la pobreza no responde al ingreso que trae la educación, solo al empleo, la informalidad y los subsidios. Tampoco los sube el IVA: el [Banco de la República](https://econpapers.repec.org/RePEc:bdr:borrec:1310) calcula 1 punto de inflación por el alza de 16 a 19 %. Los parafiscales, las regalías y el arancel siguen como estaban. A los parafiscales la informalidad les responde unas tres o cuatro veces más de lo que se midió en 2012.
+**Lo que no está.** El alza del mínimo no sube los precios (el Banco de la República calcula unos 2 puntos de inflación por un alza de 17), y la pobreza no responde al ingreso que trae la educación, solo al empleo, la informalidad y los subsidios. Tampoco los sube el IVA: el [Banco de la República](https://econpapers.repec.org/RePEc:bdr:borrec:1310) calcula 1 punto de inflación por el alza de 16 a 19 %. Las regalías y el arancel siguen como estaban.
 
-### 21.6 Qué produce
+### 21.7 Qué produce
 
 Un punto más del PIB cada año, a deuda salvo donde dice IVA (2,2 puntos más de tarifa), frente a no mover nada; mediana de 18 pares de partidas con la misma suerte.
 
@@ -871,6 +894,10 @@ Un punto más del PIB cada año, a deuda salvo donde dice IVA (2,2 puntos más d
 | IVA +2,2 puntos, ahora | −1,1 % | +0,4 | −0,8 % | +0,3 | −0,8 % | +0,1 |
 | Renta de empresas +3 puntos, antes | −4,0 % | +1,5 | −1,9 % | +0,6 | −1,9 % | +0,1 |
 | Renta de empresas +3 puntos, ahora | −0,2 % | +0,1 | −0,3 % | +0,1 | −0,5 % | +0,1 |
+| Parafiscales +3 puntos, antes | −5,3 % | +2,2 | −3,6 % | +1,4 | −4,0 % | +0,7 |
+| Parafiscales +3 puntos, ahora | −0,6 % | +0,4 | −0,2 % | +0,2 | 0,0 % | −0,1 |
+| Sin parafiscales, antes | −6,4 % | +3,1 | −3,9 % | −0,7 | −0,9 % | −0,8 |
+| Sin parafiscales, ahora | +1,5 % | −0,7 | +0,8 % | −0,3 | −1,7 % | +0,3 |
 | Educación con IVA, antes | −3,3 % | +1,7 | −1,6 % | +1,4 | −0,3 % | +0,7 |
 | Educación con IVA, ahora | +1,5 % | −0,2 | +2,4 % | 0,0 | +1,6 % | −0,1 |
 
@@ -880,16 +907,16 @@ A partir del año 15 casi todas las partidas han pasado por un impago, con la me
 
 | Paquete | Antes | Ahora |
 |---|---|---|
-| Pro-inversión estable | 51 | 49 |
-| Estado grande con base formal | 49 | 51 |
+| Estado grande con base formal | 49 | 50 |
+| Pro-inversión estable | 51 | 47 |
+| Más impuestos y más gasto | 4 | 38 |
 | Statu quo | 27 | 27 |
-| Reforma tributaria cada año | 27 | 27 |
-| Más impuestos y más gasto | 4 | 29 |
-| Estado mínimo | 44 | 8 |
+| Reforma tributaria cada año | 6 | 12 |
 | Consolidación ortodoxa | 14 | 9 |
 | Populismo fiscal | 2 | 6 |
+| Estado mínimo | 44 | 5 |
 
-Recortar educación, vías y salud ahora le quita producto al país dentro del mismo gobierno. Bajar el IVA de 19 a 10 % y nada más, que antes ganaba 3 de 30 elecciones, gana 25, con 7 puntos más de deuda; subirlo a 30 % gana 1. Quitar la renta de empresas y nada más gana 22 de 30, con 9 puntos más de deuda; no mover nada gana 15.
+Recortar educación, vías y salud ahora le quita producto al país dentro del mismo gobierno. Bajar el IVA de 19 a 10 % y nada más, que antes ganaba 3 de 30 elecciones, gana 25, con 7 puntos más de deuda; subirlo a 30 % gana 1. Quitar la renta de empresas y nada más gana 22 de 30, con 9 puntos más de deuda. Quitar los parafiscales y nada más gana 18, con 10 puntos más de deuda y seis impagos; quitar las dos cosas gana 1, con 21 impagos. No mover nada gana 15, sin impagos.
 
 ## Referencias de los mecanismos
 
