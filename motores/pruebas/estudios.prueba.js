@@ -1,4 +1,4 @@
-// Pruebas de lo que rinden la educación, las obras, la salud, el salario mínimo, el IVA y la renta de empresas (P.estudios; fuentes en docs/MODELO.md, sección 21).
+// Pruebas de lo que rinden la educación, las obras, la salud, el salario mínimo, el IVA, la renta de empresas y los parafiscales (P.estudios; fuentes en docs/MODELO.md, sección 21).
 // Cada una compara dos mundos con la misma suerte: el que mueve una sola cosa y el que no. Las bandas son las de los estudios, no las del modelo.
 import assert from 'node:assert/strict';
 import { createWorld, step } from '../../src/model.js';
@@ -47,6 +47,13 @@ const renta = (puntos, estudios) => () => {
   entre(d.pib / puntos, -0.2, 0, `PIB, en %, ${que}`);
   entre(d.recaudo / puntos, 0.02, 0.12, `recaudo, en puntos del PIB, ${que}`);
 };
+// La reforma de 2012 bajó la informalidad 0,16 puntos por punto de aportes en total y 0,36 entre los afectados.
+const nomina = (puntos, estudios) => () => {
+  const d = decision({ payrollTax: 0.09 + puntos / 100 }, 8, estudios), que = `por cada punto de parafiscales, dos años después de moverlos ${puntos}`;
+  entre(d.pib / puntos, -0.4, 0, `PIB, en %, ${que}`);
+  entre(d.informalidad / puntos, 0.16, 0.45, `informalidad, en puntos, ${que}`);
+  entre(d.recaudo / puntos, 0.2, 0.37, `recaudo, en puntos del PIB, ${que}`);
+};
 
 export const pruebas = [
   ['estudios: con la gente 10 % mejor preparada el país produce entre 4 y 9,5 % más y el desempleo no sube', gente],
@@ -60,6 +67,9 @@ export const pruebas = [
   ['estudios: bajar 3 puntos la renta de empresas no baja el PIB y sí cuesta recaudo', renta(-3)],
   ['estudios: quitar la renta de empresas no se paga sola: se pierden más de 2 puntos del PIB de recaudo', () => entre(decision({ corpTax: 0 }, 8).recaudo, -3.8, -2, 'recaudo sin renta de empresas')],
   ['estudios: subir y bajar la renta cada año sí cuesta, más de 1 % del PIB en dos años', () => entre(decision((i) => ({ corpTax: (i >> 2) % 2 ? 0.35 : 0.38 }), 8).pib, -6, -1, 'PIB con la renta que va y vuelve')],
+  ['estudios: subir 3 puntos los parafiscales sube la informalidad entre 0,5 y 1,4 puntos y sí recauda', nomina(3)],
+  ['estudios: quitar los parafiscales baja la informalidad, no baja el PIB y sí cuesta recaudo', nomina(-9)],
+  ['estudios: subir y bajar los parafiscales cada año sí cuesta, más de 1 % del PIB en dos años', () => entre(decision((i) => ({ payrollTax: (i >> 2) % 2 ? 0.09 : 0.12 }), 8).pib, -6, -1, 'PIB con los parafiscales que van y vuelven')],
   ['estudios: un punto más del PIB en educación, a deuda, rinde más a los ocho años que al primero', () => {
     const p = { education: 0.055 }, uno = decision(p, 4).pib, ocho = decision(p, 32).pib;
     assert.ok(ocho > uno + 0.5, `PIB +${uno.toFixed(2)} % al año y +${ocho.toFixed(2)} % a los ocho`);
@@ -74,4 +84,6 @@ export const pruebas = [
   ['MUTANTE: si el IVA baja el precio de todas las ventas y encarece el crédito, como sin la opción, se detecta', () => debeFallar(iva(3, false), 'IVA')],
   ['MUTANTE: si una sola subida de la renta cuenta como inestabilidad de las reglas, como sin la opción, se detecta', () => debeFallar(renta(3, false), 'renta')],
   ['MUTANTE: si la informalidad responde a la renta con toda la fuerza, el recaudo se pierde y se detecta', () => debeFallar(() => conParametro('renta', 1, renta(3)), 'informalidad')],
+  ['MUTANTE: si la informalidad responde a los parafiscales con toda la fuerza, se detecta', () => debeFallar(() => conParametro('nomina', 1, nomina(-9)), 'informalidad con la nómina')],
+  ['MUTANTE: si quitar los parafiscales cuenta como inestabilidad de las reglas, como sin la opción, baja el PIB y se detecta', () => debeFallar(nomina(-9, false), 'nómina')],
 ];
