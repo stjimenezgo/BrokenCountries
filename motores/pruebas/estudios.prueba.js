@@ -1,0 +1,56 @@
+// Pruebas de lo que rinden la educación, las obras, la salud y el salario mínimo (P.estudios; fuentes en docs/MODELO.md, sección 21).
+// Cada una compara dos mundos con la misma suerte: el que mueve una sola cosa y el que no. Las bandas son las de los estudios, no las del modelo.
+import assert from 'node:assert/strict';
+import { createWorld, step } from '../../src/model.js';
+import { P } from '../../src/config.js';
+
+const SEMILLAS = [1, 2, 3, 4, 5, 6], media = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+const nuevo = (seed) => createWorld({ seed, fronteras: true, comercio: true, estudios: true, mismaSuerte: 1 });
+const entre = (x, lo, hi, que) => assert.ok(x >= lo && x <= hi, `${que}: ${x.toFixed(2)} y debía quedar entre ${lo} y ${hi}`);
+const FILA = {
+  pib: (h) => 100 * Math.log(h.gdp), desempleo: (h) => 100 * h.u, informalidad: (h) => 100 * h.informality, formal: (h) => 100 * Math.log((1 - h.u) * (1 - h.informality)),
+};
+const resta = (pares, t) => Object.fromEntries(Object.entries(FILA).map(([k, f]) => [k, media(pares.map(([a, b]) => f(a.hist[t]) - f(b.hist[t])))]));
+
+// Un acervo 10 % más alto que en el otro mundo, trimestre a trimestre: lo que rinde el acervo, sin el gasto que lo compra.
+function acervo(k, n = 16) {
+  return resta(SEMILLAS.map((seed) => {
+    const a = nuevo(seed), b = nuevo(seed), pone = () => a.regions.forEach((r, i) => { r[k] = 1.1 * b.regions[i][k]; });
+    pone();
+    for (let i = 0; i < n; i++) { step(a); step(b); pone(); }
+    return [a, b];
+  }), n);
+}
+// TRAMPA: la medida se cambia con el mundo ya creado, como quien juega. Dada en createWorld no cuenta como cambio de reglas y el costo de moverla no se ve.
+const decision = (policy, n) => resta(SEMILLAS.map((seed) => [policy, {}].map((p) => { const w = nuevo(seed); Object.assign(w.policy, p); for (let i = 0; i < n; i++) step(w); return w; })), n);
+const conParametro = (k, v, fn) => { const a = P.estudios[k]; P.estudios[k] = v; try { return fn(); } finally { P.estudios[k] = a; } };
+const debeFallar = (fn, que) => assert.throws(fn, assert.AssertionError, `el mutante no se detectó: ${que}`);
+
+const gente = () => { const d = acervo('hc'); entre(d.pib, 4, 9.5, 'PIB con la gente 10 % mejor preparada'); entre(d.desempleo, -3, 0.2, 'desempleo con la gente 10 % mejor preparada'); };
+const vias = () => { const d = acervo('infra'); entre(d.pib, 1, 3.4, 'PIB con 10 % más de vías'); };
+const salud = () => { const d = acervo('health'); entre(d.pib, 0.5, 2.5, 'PIB con 10 % más de salud'); };
+const minimo = () => {
+  const d = decision({ minWage: 1.045 }, 8);
+  entre(d.formal, -11, -4, 'empleo formal, dos años después de subir 10 % el mínimo');
+  entre(d.informalidad, 1, 7, 'informalidad, dos años después de subir 10 % el mínimo');
+  entre(d.pib, -2, 0.3, 'PIB, dos años después de subir 10 % el mínimo');
+};
+
+export const pruebas = [
+  ['estudios: con la gente 10 % mejor preparada el país produce entre 4 y 9,5 % más y el desempleo no sube', gente],
+  ['estudios: 10 % más de vías sube el PIB entre 1 y 3,4 %', vias],
+  ['estudios: 10 % más de salud sube el PIB entre 0,5 y 2,5 %', salud],
+  ['estudios: subir 10 % el salario mínimo quita entre 4 y 11 % del empleo formal en dos años y casi no toca el PIB', minimo],
+  ['estudios: bajar el salario mínimo no baja el PIB', () => entre(decision({ minWage: 0.855 }, 8).pib, -0.3, 2, 'PIB, dos años después de bajar 10 % el mínimo')],
+  ['estudios: un punto más del PIB en educación, a deuda, rinde más a los ocho años que al primero', () => {
+    const p = { education: 0.055 }, uno = decision(p, 4).pib, ocho = decision(p, 32).pib;
+    assert.ok(ocho > uno + 0.5, `PIB +${uno.toFixed(2)} % al año y +${ocho.toFixed(2)} % a los ocho`);
+  }],
+  ['estudios: sin mover nada, el año base es el mismo con la opción y sin ella', () => {
+    const [a, b] = [true, false].map((estudios) => createWorld({ seed: 3, fronteras: true, comercio: true, estudios, mismaSuerte: 1 }));
+    assert.deepEqual(a.hist[0], b.hist[0]);
+    assert.equal(b.rinde, 1);
+  }],
+  ['MUTANTE: si la preparación de la gente no agranda la economía, sube el desempleo y se detecta', () => debeFallar(() => conParametro('hc', 0, gente), 'gente')],
+  ['MUTANTE: si toda la nómina formal gana el mínimo, se detecta', () => debeFallar(() => conParametro('minimo', 1, minimo), 'mínimo')],
+];

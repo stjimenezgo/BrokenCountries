@@ -14,7 +14,19 @@ const sum = (a) => a.reduce((x, y) => x + y, 0);
 
 export const regionFactor = (r, sens = 1) => (r.infra ** -P.phiInfra * r.hc ** -P.phiHc * r.sec ** -P.phiSec * r.health ** -P.phiHealth) ** sens;
 export const marketWage = (r) => Math.sqrt(r.hc);
-const growthFactor = (w) => (1 + w.par.gM) ** w.t;
+const growthFactor = (w) => (1 + w.par.gM) ** w.t * w.rinde;
+
+// Cuánto más puede producir la región por lo que cambiaron su gente, sus vías y su salud desde el año base (1 = igual que entonces).
+// TRAMPA: sin esto la productividad solo baja precios: las ventas quedan iguales, y una fuerza laboral más preparada gana más por puesto y deja desempleo.
+const E = P.estudios, rindeRegion = (w, r) => (w.estudios ? (r.hc / r.hc0) ** E.hc * (r.infra / r.infra0) ** E.infra * (r.health / r.health0) ** E.health : 1);
+
+// Sobrecosto del salario mínimo en la nómina formal. Con estudios, un cambio frente al año base solo lo siente la parte de la nómina que se mueve con el mínimo.
+function sobrecostoMinimo(w, r) {
+  const m = Math.max(1, w.policy.minWage / marketWage(r));
+  if (!w.estudios) return m;
+  const m0 = Math.max(1, DEFAULT_POLICY.minWage / Math.sqrt(r.hc0));
+  return m0 + E.minimo * (m - m0);
+}
 
 // Dónde nacen las empresas de cada sector (peso por región).
 const LOCATION = {
@@ -36,7 +48,7 @@ function newFirm(w, sector, region, A) {
 export function firmCost(w, f) {
   const S = SECTORS[f.sector], r = w.regions[f.region], pol = w.policy;
   const base = (regionFactor(r, S.regionSens) / f.A) * (S.unitCost ?? 1) * (1 + r.sick + w.macro.strike);
-  const mw = Math.max(1, pol.minWage / marketWage(r));
+  const mw = sobrecostoMinimo(w, r);
   const lc = (1 - f.e) * mw * (1 + P.nonWageCost + pol.payrollTax) + f.e;
   const enf = enforcementCost(w);
   const unit = (1 - S.lambda) * (1 + S.kappa * (userCost(r.rcap, pol.corpTax * (1 - f.e)) - P.rRef))
@@ -69,7 +81,7 @@ function enforcementCost(w) {
 // Informalidad óptima: ahorro marginal de no cumplir vs. costo esperado de que lo pillen.
 function chooseInformality(w, f, margin) {
   const S = SECTORS[f.sector], r = w.regions[f.region], pol = w.policy;
-  const mw = Math.max(1, pol.minWage / marketWage(r));
+  const mw = sobrecostoMinimo(w, r);
   const laborSaving = (S.lambda * (mw * (1 + P.nonWageCost + pol.payrollTax) - 1)) / P.lcRef;
   const taxSaving = pol.corpTax * Math.max(0, margin) + (S.kind === 'commodity' ? 0 : pol.vat * P.consShare * 0.5);
   const target = (laborSaving + taxSaving - enforcementCost(w)) / P.inf.theta;
@@ -106,13 +118,14 @@ function relocationProb(w, f) {
 // INV: ni las anclas ni los parámetros consumen sorteos de w.rng.
 // `fronteras: true` prende las fronteras, los grupos armados, la migración y la escolaridad (src/fronteras.js). Sin ella w.fr es null y nada cambia.
 // `comercio: true` prende los socios, los acuerdos y los recargos (src/comercio.js). Sin ella w.com es null y nada cambia.
-export function createWorld({ seed = 1, policy = {}, anclas, parametros, fronteras = false, comercio = false, mismaSuerte = 0 } = {}) {
+// `estudios: true` hace que educación, obras, salud y salario mínimo rindan lo que miden los estudios (P.estudios). Sin ella w.rinde es 1 y nada cambia.
+export function createWorld({ seed = 1, policy = {}, anclas, parametros, fronteras = false, comercio = false, estudios = false, mismaSuerte = 0 } = {}) {
   const rng = makeRng(seed);
   const par = parametrosDelMundo(parametros), a = anclasDelMundo(anclas);
   const infA = a?.inflacion ?? P.inflTargetA, piT = infA / 4;
   const petroleo0 = a?.indice_petroleo ?? 1;
   const w = {
-    seed, rng, mismaSuerte, t: 0, nextId: 1, nextLenderId: 1, par, ancla: a,
+    seed, rng, mismaSuerte, estudios, rinde: 1, t: 0, nextId: 1, nextLenderId: 1, par, ancla: a,
     // El año base siempre se calibra con la política de referencia; la del jugador se aplica después.
     policy: { ...DEFAULT_POLICY },
     regions: REGIONS.map((r) => regionAnclada(r, a)).map((r, idx) => ({ ...r, idx, infra0: r.infra, hc0: r.hc, sec0: r.sec, health0: r.health, fire: 1, crimeBase: 1.3 - r.sec, crime: 1.3 - r.sec, sick: 0, d: 1, u: P.targetUnemployment, informality: 0, lf: r.pop, lfShare: r.pop, income: 1, income0: 1, rcap: 0.06, Mserv: 0, firms: 0 })),
@@ -317,7 +330,7 @@ function policyVolatility(w) {
   let ss = 0;
   for (let i = Math.max(1, h.length - 12); i < h.length; i++) {
     for (const k of TAX_KEYS) ss += (h[i][k] - h[i - 1][k]) ** 2;
-    ss += 0.25 * (h[i].minWage - h[i - 1].minWage) ** 2;
+    if (!w.estudios) ss += 0.25 * (h[i].minWage - h[i - 1].minWage) ** 2;  // el mínimo se decreta cada año: con estudios, moverlo no cuenta como cambio de reglas
   }
   return Math.sqrt(ss);
 }
@@ -339,6 +352,7 @@ function prepare(w) {
   // Pignorar recursos: una vez comprometidos, quedan amarrados 5 años.
   if (pol.pledge && !d.pledged) { d.pledged = true; d.pledgeUntil = w.t + 20; w.log('deuda', 'Se pignoran las regalías como garantía de la deuda.'); }
   if (!pol.pledge && d.pledged && w.t >= d.pledgeUntil && d.status === 'normal') d.pledged = false;
+  if (w.estudios) w.rinde = sum(w.regions.map((r) => r.pop * rindeRegion(w, r)));
   const spread = d.status === 'normal' ? d.spread : 0.15;
   for (const r of w.regions) {
     r.rcap = m.rf + P.cap.spreadPass * spread + P.cap.policyVol * m.policyVol + P.cap.security * (1 - r.sec) + m.creditCrunch;
@@ -398,7 +412,7 @@ function clearMarkets(w) {
       let hhiW = 0, Qtot = 0, pq = 0;
       for (const r of w.regions) {
         const loc = list.filter((f) => f.region === r.idx);
-        const M = r.Mserv * g * r.d * pobReg(r);
+        const M = r.Mserv * g * r.d * pobReg(r) * (rindeRegion(w, r) / w.rinde);
         const A = P.demandA / vatF, B = (P.demandA - 1) / M / vatF;
         const costs = loc.map((f) => f.c);
         const res = solveCournot(A, B, costs);

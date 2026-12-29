@@ -626,7 +626,7 @@ con $q_r$ la calidad, que se acerca a $(G^H_r/\bar G^H)^{0.33}$ al mismo ritmo $
 | Venezolanos en el país ($M_{v,0}$) | 2,84 millones | Migración Colombia, enero de 2026 |
 | Escolaridad media | 8,7 años; por región, despejada de $H_{r,0}$ con el retorno de 0,10 | Penn World Table (2023); el reparto es una identidad del modelo, no un dato |
 | Adultos con educación superior | 27 % | OCDE, *Education at a Glance* (28-29 %); el reparto por región es supuesto |
-| Retorno de un año de estudio | 0,10 | Supuesto |
+| Retorno de un año de estudio | 0,10 | [Banco Mundial (Montenegro y Patrinos, 2014)](https://documents1.worldbank.org/curated/en/830831468147839247/pdf/WPS7020.pdf): 11 % en Colombia en 2012 |
 | Violencia → escuela | −0,35 en logit | Escogido para dar cerca de −9 % de años al duplicar la violencia; Rodríguez y Sánchez miden −8,8 % por el conflicto |
 | Subsidios → escuela | 0,37 en logit | Familias en Acción: de 5 a 10 puntos más de asistencia entre los 12 y los 17 años |
 | Emigrantes con educación superior | 42 % del flujo | [OCDE, *Connecting with Emigrants*](https://www.oecd.org/content/dam/oecd/en/publications/reports/2015/11/connecting-with-emigrants_g1g583ec/9789264239845-en.pdf): pasaron de 25,1 % de 697 mil a 32,2 % de 1.179 mil entre 2000 y 2010. En 2010 vivía fuera el 3,9 % de los colombianos y el 11,7 % de los que tienen educación superior |
@@ -770,6 +770,84 @@ El error estándar es de 0,2 a 0,4 puntos en PIB y de 0,2 a 0,7 en aprobación: 
 1. **Un acuerdo pesa poco en el total del país y mucho en algunos productos.** Es también lo que encuentran los estudios: antes del TLC con Estados Unidos, Martín y Ramírez (2005) calcularon +0,3 % de PIB y +1,95 % de exportaciones ([resumen en Toro y otros](https://publicaciones.banrepcultural.org/index.php/banrep/article/download/9929/10328/20185)).
 2. **Sin este bloque, subir el arancel sale gratis:** el PIB sube 6 % al duplicarlo, porque la sección 5 lo trata solo como protección. Con él, el alza encarece insumos y baja la producción.
 3. **El TLC no protege del recargo:** las flores pagan hoy más en Estados Unidos (12,5 %) que lo que pagarían sin tratado ni recargo (6,1 %).
+
+## 21. Lo que rinden la educación, las obras, la salud y el salario mínimo
+
+Código en `src/model.js` (`rindeRegion`, `sobrecostoMinimo`) y números en `P.estudios`. Se prende con `createWorld({ estudios: true })`: lo llevan prendido los tres modos del juego. El laboratorio y las tablas de las secciones 15, 19.11 y 20.7 son sin la opción; ahí el motor da lo mismo de siempre.
+
+**Por qué.** En las secciones 4 a 6 la productividad solo abarata: baja el precio, sube la cantidad y las ventas quedan casi iguales, así que el PIB no se entera. Con la gente 10 % mejor preparada el PIB subía 0,4 % a los cuatro años y el desempleo subía 1,4 puntos, porque cada puesto se pagaba mejor y con las mismas ventas alcanzaba para menos puestos. Un punto más del PIB en educación dejaba, a doce años, más desempleo que no hacer nada.
+
+### 21.1 Los acervos agrandan la economía
+
+Cada región puede producir y vender
+
+$$z_r = \left(\frac{H_r}{H_{r,0}}\right)^{0.56}\left(\frac{I_r}{I_{r,0}}\right)^{0.13}\left(\frac{M_r}{M_{r,0}}\right)^{0.08}$$
+
+veces lo del año base, y el país $z = \sum_r n_r z_r$. $z$ multiplica el factor de crecimiento $(1+g_M)^t$ con el que crecen los mercados, los costos fijos y las barreras de entrada; los servicios, que se venden en la región, crecen con $z_r$. En el año base $z = 1$. La velocidad con que se mueve cada acervo es la de la sección 3.
+
+Los exponentes son menores que la respuesta que se busca porque el motor le suma lo suyo (costos más bajos y demanda de los hogares). Se escogieron para que, con el acervo 10 % más alto, la simulación dé lo que miden los estudios:
+
+| Acervo 10 % más alto | Se busca | Da, entre el año 2 y el 12 |
+|---|---|---|
+| Preparación de la gente | PIB +6,4 % | +5 a +8 %; el desempleo no sube |
+| Vías y obras | PIB +2,0 % | +2,0 a +2,4 % |
+| Salud | PIB +1,1 % | +1,2 a +1,4 % en los primeros ocho años |
+
+### 21.2 El salario mínimo
+
+El sobrecosto $m_r$ de la sección 3 le subía el costo a **toda** la nómina formal. Ahora un cambio frente al año base lo siente la parte $s = 0.3$ que se mueve con el mínimo:
+
+$$m_r = m_{r,0} + s\,\left(\max(1, \bar w/\omega_r) - m_{r,0}\right)$$
+
+Además, mover el mínimo deja de contar en la inestabilidad de las reglas (sección 4.2): en Colombia se decreta cada año. Antes, **bajarlo** también encarecía el crédito y quitaba 2,9 % del PIB en dos años.
+
+### 21.3 De dónde sale cada número
+
+| Qué | Valor | Fuente |
+|---|---|---|
+| Preparación de la gente → PIB | 0,67 por cada 1 % | Escogido: dos tercios, la parte del trabajo en el producto. Queda por debajo del [FMI (Baldacci y otros, 2004)](https://www.imf.org/external/pubs/ft/wp/2004/wp04217.pdf), donde un punto más del PIB en educación sube el crecimiento cerca de medio punto al año durante 15 años, porque es una comparación entre países y no un experimento |
+| Un año de estudio → ingreso | 11 % en Colombia en 2012 | [Banco Mundial (Montenegro y Patrinos, 2014)](https://documents1.worldbank.org/curated/en/830831468147839247/pdf/WPS7020.pdf), anexo 1. El motor usa 10 % (sección 19.10) |
+| Gasto por alumno → ingreso del adulto | 10 % más durante doce años: +7,25 % | [Jackson, Johnson y Persico (2016)](https://www.nber.org/papers/w20847), Estados Unidos. Del gasto al acervo el motor es más prudente: 10 % más da +5 % |
+| Cuándo rinde | Dos tercios del efecto en la matrícula, en cinco años; en el trabajo, cuando entran esos estudiantes | FMI (2004), y el relevo de 4,8 % al año de la sección 19.8 |
+| Capital público → producto | 0,11 por cada 1 % | [Jiménez y Sanaú (CEPAL, 2011)](https://repositorio.cepal.org/bitstream/11362/11510/1/104175190I_en.pdf): 0,108 en la industria colombiana, 1990-2005. [Bom y Ligthart (2014)](https://ideas.repec.org/a/bla/jecsur/v28y2014i5p889-916.html): 0,106 en promedio de 578 estimaciones. El índice $I_r$ es la raíz del capital, así que por cada 1 % del índice son 0,21 |
+| Salud → PIB | 0,12 por cada 1 % | Escogido, bajo. El FMI (2004) da 0,4 puntos más de crecimiento por un punto más del PIB en salud; Acemoglu y Johnson (2007) no encuentran que vivir más años suba el ingreso por persona |
+| Parte de la nómina que se mueve con el mínimo | 0,3 | Escogido. Cerca del 40 % de los trabajadores formales gana el mínimo ([Becerra y Morales, Banco de la República, 2025](https://banrep.gov.co/es/print/pdf/node/64170)); ganan menos que el resto, así que pesan menos en la nómina, y el alza arrastra parte de los demás salarios |
+
+**Cómo se comprobó el mínimo.** Subirlo 10 % quita entre 6 y 8 % del empleo formal en uno o dos años; [Arango y Rivera (Banco de la República, 2020)](https://www.banrep.gov.co/es/borrador-1107) miden entre 6,2 y 7,2 % en el empleo no calificado de la industria. La informalidad sube 3 puntos; [Arango y Flórez](https://www.banrep.gov.co/es/blog/nueva-evidencia-efecto-salario-minimo-sobre-informalidad-laboral) encuentran hasta 0,7 puntos por cada punto de alza, menos en los trabajadores con más estudio.
+
+**Lo que no está.** El alza del mínimo no sube los precios (el Banco de la República calcula unos 2 puntos de inflación por un alza de 17), y la pobreza no responde al ingreso que trae la educación, solo al empleo, la informalidad y los subsidios. El IVA sigue pesando mucho más de lo medido: un alza que recauda medio punto del PIB le quita 2,3 % al PIB en un año, y [para Colombia se ha estimado](http://www.scielo.org.co/scielo.php?script=sci_arttext&pid=S0121-47722022000200609) una caída de 0,27 por cada peso recaudado.
+
+### 21.4 Qué produce
+
+Un punto más del PIB cada año, a deuda, frente a no mover nada; mediana de 18 pares de partidas con la misma suerte.
+
+| Decisión | PIB, año 4 | Desempleo | PIB, año 8 | Desempleo | PIB, año 12 | Desempleo |
+|---|---|---|---|---|---|---|
+| Educación, antes | +1,4 % | −0,1 | +0,9 % | +0,7 | +1,1 % | +1,0 |
+| Educación, ahora | +2,5 % | −0,5 | +2,8 % | −0,3 | +3,6 % | 0,0 |
+| Vías y obras, antes | +1,5 % | −0,4 | +1,0 % | +0,2 | +0,9 % | −0,3 |
+| Vías y obras, ahora | +2,7 % | −0,9 | +2,7 % | −0,5 | +3,0 % | −0,2 |
+| Salud, antes | +0,7 % | −0,1 | +0,4 % | +0,3 | −0,2 % | +0,3 |
+| Salud, ahora | +1,5 % | −0,4 | +1,5 % | −0,1 | +1,9 % | −0,2 |
+| Mínimo +10 %, antes | −9,6 % | +5,5 | −12,2 % | +2,4 | −19,0 % | +5,4 |
+| Mínimo +10 %, ahora | −1,1 % | +0,8 | −1,6 % | +2,1 | −2,3 % | +0,3 |
+
+A partir del año 15 casi todas las partidas han pasado por un impago, con la medida o sin ella, y la comparación deja de decir algo de la medida.
+
+**Cambia qué gobiernos ganan.** Elecciones ganadas (40 % de aprobación a los cuatro años) por cada paquete en 51 partidas:
+
+| Paquete | Antes | Ahora |
+|---|---|---|
+| Pro-inversión estable | 51 | 48 |
+| Estado grande con base formal | 49 | 50 |
+| Statu quo | 27 | 27 |
+| Reforma tributaria cada año | 27 | 27 |
+| Más impuestos y más gasto | 4 | 20 |
+| Estado mínimo | 44 | 18 |
+| Consolidación ortodoxa | 14 | 9 |
+| Populismo fiscal | 2 | 4 |
+
+Recortar educación, vías y salud ahora le quita producto al país dentro del mismo gobierno. El lado de los impuestos quedó como estaba, con el IVA pesando de más, así que los paquetes que suben impuestos salen todavía peor de lo que saldrían con las cifras de los estudios.
 
 ## Referencias de los mecanismos
 
