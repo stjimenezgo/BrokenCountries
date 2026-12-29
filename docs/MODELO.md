@@ -771,7 +771,7 @@ El error estándar es de 0,2 a 0,4 puntos en PIB y de 0,2 a 0,7 en aprobación: 
 2. **Sin este bloque, subir el arancel sale gratis:** el PIB sube 6 % al duplicarlo, porque la sección 5 lo trata solo como protección. Con él, el alza encarece insumos y baja la producción.
 3. **El TLC no protege del recargo:** las flores pagan hoy más en Estados Unidos (12,5 %) que lo que pagarían sin tratado ni recargo (6,1 %).
 
-## 21. Lo que pesan la educación, las obras, la salud, el salario mínimo y el IVA
+## 21. Lo que pesan la educación, las obras, la salud, el salario mínimo, el IVA y la renta de empresas
 
 Código en `src/model.js` (`rindeRegion`, `sobrecostoMinimo`) y números en `P.estudios`. Se prende con `createWorld({ estudios: true })`: lo llevan prendido los tres modos del juego. El laboratorio y las tablas de las secciones 15, 19.11 y 20.7 son sin la opción; ahí el motor da lo mismo de siempre.
 
@@ -819,7 +819,25 @@ No hay número nuevo. Lo que sale se compara con lo medido, después de subirlo 
 
 Se tomó como referencia el estudio de 51 países porque mide el IVA; el de Colombia junta todos los impuestos y da menos. En el de 51 países el efecto es casi nulo cuando la tarifa inicial es menor de 15 % y llega a −4,7 cuando es de 25 %. El motor no tiene ese cambio de fuerza.
 
-### 21.4 De dónde sale cada número
+### 21.4 La renta de empresas
+
+**Una sola subida no es inestabilidad.** La cuenta de la sección 4.2 suma el cuadrado de cada cambio, así que subir la tarifa una vez encarecía el crédito tres años, y bajarla también. Ahora de la renta solo cuenta lo que va y vuelve en esos tres años:
+
+$$\max\Big(0,\ \sum_q \Delta\tau_{c,q}^2 - \big(\sum_q \Delta\tau_{c,q}\big)^2\Big)$$
+
+Subirla una vez, o por tramos, da cero. Subirla 3 puntos y bajarla cada año sigue quitándole 1,4 % al PIB en dos años. Lo que la tarifa le cuesta a la inversión sigue en el costo de uso del capital.
+
+**La informalidad responde menos.** Esconder ventas ahorra la renta, y con toda esa respuesta quitar el impuesto (3,4 % del PIB) no costaba recaudo: bajaba tanto la informalidad que los demás impuestos lo devolvían. La medida más cercana es la reforma de 2012, que bajó 13,5 puntos los aportes sobre la nómina: la informalidad cayó 4,8 puntos entre los trabajadores afectados y unos 2,1 en total ([Fernández y Villar, 2017](https://account.economia.lse.ac.uk/index.php/lse-j-elaceaj/article/download/53/61)). En el motor, quitar 9 puntos de parafiscales la baja 8,9 puntos dentro de las empresas y 5,6 en total. Por punto, lo medido es entre 0,25 y 0,36 de lo que hace el motor. De la respuesta a un cambio de la renta se conserva 0,3. Es una medida de la nómina aplicada a la renta: no se encontró una de la renta sola.
+
+Después de subirla 3 puntos (mediana de 18 pares de partidas):
+
+| | Antes | Ahora | Medido |
+|---|---|---|---|
+| PIB, a los dos años | −2,3 % | −0,2 % | −0,1 %: 0,02 puntos de crecimiento al año por cada punto de tarifa, promedio de 441 estimaciones. Al corregir el sesgo de publicación no se distingue de cero ([Gechert y Heimberger, 2021](https://wiiw.ac.at/do-corporate-tax-cuts-boost-economic-growth-p-5821.html)) |
+| PIB, a los cuatro años | −4,0 % | −0,2 % | −0,2 % |
+| Recaudo total por cada punto | 0 | 0,04 % del PIB | Cerca de 0,1 % esperaba el Gobierno en 2021: [6,7 billones por pasar de 31 a 35 %](https://www.larepublica.co/economia/conozca-los-puntos-de-recaudo-que-incluye-el-proyecto-de-ley-de-inversion-social-3229708). Es un cálculo previo, no lo que se recaudó |
+
+### 21.5 De dónde sale cada número
 
 | Qué | Valor | Fuente |
 |---|---|---|
@@ -833,9 +851,9 @@ Se tomó como referencia el estudio de 51 países porque mide el IVA; el de Colo
 
 **Cómo se comprobó el mínimo.** Subirlo 10 % quita entre 6 y 8 % del empleo formal en uno o dos años; [Arango y Rivera (Banco de la República, 2020)](https://www.banrep.gov.co/es/borrador-1107) miden entre 6,2 y 7,2 % en el empleo no calificado de la industria. La informalidad sube 3 puntos; [Arango y Flórez](https://www.banrep.gov.co/es/blog/nueva-evidencia-efecto-salario-minimo-sobre-informalidad-laboral) encuentran hasta 0,7 puntos por cada punto de alza, menos en los trabajadores con más estudio.
 
-**Lo que no está.** El alza del mínimo no sube los precios (el Banco de la República calcula unos 2 puntos de inflación por un alza de 17), y la pobreza no responde al ingreso que trae la educación, solo al empleo, la informalidad y los subsidios. Tampoco los sube el IVA: el [Banco de la República](https://econpapers.repec.org/RePEc:bdr:borrec:1310) calcula 1 punto de inflación por el alza de 16 a 19 %. Los demás impuestos siguen como estaban, y el de renta empresarial tiene el mismo problema que tenía el IVA: subirlo 3 puntos le quita 2,3 % al PIB en dos años y casi no recauda.
+**Lo que no está.** El alza del mínimo no sube los precios (el Banco de la República calcula unos 2 puntos de inflación por un alza de 17), y la pobreza no responde al ingreso que trae la educación, solo al empleo, la informalidad y los subsidios. Tampoco los sube el IVA: el [Banco de la República](https://econpapers.repec.org/RePEc:bdr:borrec:1310) calcula 1 punto de inflación por el alza de 16 a 19 %. Los parafiscales, las regalías y el arancel siguen como estaban. A los parafiscales la informalidad les responde unas tres o cuatro veces más de lo que se midió en 2012.
 
-### 21.5 Qué produce
+### 21.6 Qué produce
 
 Un punto más del PIB cada año, a deuda salvo donde dice IVA (2,2 puntos más de tarifa), frente a no mover nada; mediana de 18 pares de partidas con la misma suerte.
 
@@ -851,6 +869,8 @@ Un punto más del PIB cada año, a deuda salvo donde dice IVA (2,2 puntos más d
 | Mínimo +10 %, ahora | −1,1 % | +0,8 | −1,6 % | +2,1 | −2,3 % | +0,3 |
 | IVA +2,2 puntos, antes | −4,7 % | +1,7 | −2,9 % | +1,3 | −2,6 % | +0,5 |
 | IVA +2,2 puntos, ahora | −1,1 % | +0,4 | −0,8 % | +0,3 | −0,8 % | +0,1 |
+| Renta de empresas +3 puntos, antes | −4,0 % | +1,5 | −1,9 % | +0,6 | −1,9 % | +0,1 |
+| Renta de empresas +3 puntos, ahora | −0,2 % | +0,1 | −0,3 % | +0,1 | −0,5 % | +0,1 |
 | Educación con IVA, antes | −3,3 % | +1,7 | −1,6 % | +1,4 | −0,3 % | +0,7 |
 | Educación con IVA, ahora | +1,5 % | −0,2 | +2,4 % | 0,0 | +1,6 % | −0,1 |
 
@@ -860,16 +880,16 @@ A partir del año 15 casi todas las partidas han pasado por un impago, con la me
 
 | Paquete | Antes | Ahora |
 |---|---|---|
-| Pro-inversión estable | 51 | 50 |
-| Estado grande con base formal | 49 | 50 |
+| Pro-inversión estable | 51 | 49 |
+| Estado grande con base formal | 49 | 51 |
 | Statu quo | 27 | 27 |
 | Reforma tributaria cada año | 27 | 27 |
-| Más impuestos y más gasto | 4 | 22 |
-| Estado mínimo | 44 | 14 |
+| Más impuestos y más gasto | 4 | 29 |
+| Estado mínimo | 44 | 8 |
 | Consolidación ortodoxa | 14 | 9 |
 | Populismo fiscal | 2 | 6 |
 
-Recortar educación, vías y salud ahora le quita producto al país dentro del mismo gobierno. Bajar el IVA de 19 a 10 % y nada más, que antes ganaba 3 de 30 elecciones, gana 25, con 7 puntos más de deuda; subirlo a 30 % gana 1.
+Recortar educación, vías y salud ahora le quita producto al país dentro del mismo gobierno. Bajar el IVA de 19 a 10 % y nada más, que antes ganaba 3 de 30 elecciones, gana 25, con 7 puntos más de deuda; subirlo a 30 % gana 1. Quitar la renta de empresas y nada más gana 22 de 30, con 9 puntos más de deuda; no mover nada gana 15.
 
 ## Referencias de los mecanismos
 
